@@ -429,7 +429,10 @@ capture it: `feat.py` cross-validated R^2 <= 0.30 (45 cells) and <= 0.41 (63 cel
 45 and 51 of 126 at 63; the rest of face and layer 1 = the interior; `runE.sh`, `tx.py rx45.txt rim`; `data/trig/rx45.txt`,
 `rx63.txt`; 800 and 346 deaths): L' of the outer band alone 2.29, 1.14, 0.61 (45 cells, k = 4, 6, 8) and 3.17, 2.31,
 0.23 (63); of the interior alone 3.11, 2.21, 1.52 and 5.64, 4.77, 3.69; of both together 5.82, 4.45, 3.35 and 9.58,
-8.16, 6.98 (errors 0.05-0.45). **[measured]** The interior carries more than the rim band, also per cell (63 cells,
+8.16, 6.98 (errors 0.05-0.45). Re-measured at 63 cells with another seed (700 deaths, `TRIG_MIXC=1 TRIG_NRP=700
+TRIG_KS=4,6,8 TRIG_MIX=1,2,3,15 TRIG_OWNX=4 ... trig 11 4 3 $B63 7671 1200000 0 24`, `data/trig/rx63b.txt`): outer band
+3.17 +- 0.20, 2.10 +- 0.33, 1.25 +- 0.54; interior 5.71 +- 0.08, 4.77 +- 0.12, 3.90 +- 0.15; both 9.59, 8.11, 6.73.
+**[measured]** The interior carries more than the rim band, also per cell (63 cells,
 k = 4: 0.075 against 0.062 nats per transplanted cell), and the two together carry far more than the sum of their
 parts: the warning is spread over the whole face and is not localised at the rim or at a patch (the face's four
 sub-triangles' densities add nothing to a regression either: `feat.py`, set "regions").
@@ -579,6 +582,7 @@ Block 8: 32 true (84 cells: L(2) - L(10) = 6.58 +- 0.10), 33 true (face-only sha
 Block 12: 41 first part **false** (k = 8: 0.45 < 0.5), second part true (k = 4: 0.40 > 0.3), third **false** (a
 layer-1 cell moves it slightly more than a face cell: 0.44 and 0.47 against 0.40 and 0.45).
 Block 12: 42 **false** (L63 - L45 = 3.05 and 2.69 at k = 13, 16 but 0.92 at k = 20).
+Block 13: 43 true.
 Block 9: 34 true (largest deviation 2.0 combined errors), 35 true (gain 0.08-0.28). Block 10: 37 **false** (d = 1
 shows |z| up to 6.7 but D_prod = 0.033 < 0.05; d = 2's D_prod is 0.0035), 38 true (0.0044). 36 **false as stated**: against P(D) the
 enrichments are 0.54, 1.19, 1.14, 1.04, 1.15 (k = 4, 8, 12, 16, 24), so k = 4 falls outside [0.7, 1.4] (a typical
