@@ -152,29 +152,51 @@ enters the differences between coin rows: four layers minus six +0.018 ± 0.022,
 +0.001 ± 0.022, four minus five +0.016 ± 0.018; and the six-cell row is itself a control run through the
 coin code: against this directory's gump rows alone it reads +0.052 ± 0.025.
 
-@@READ84@@
+**Reading of the 84-cell rows** [measured]:
 
-**Reading of the three sizes** [measured]:
+- **The claim's own column, A at d = 4: +0.017 ± 0.023** (+0.034 ± 0.025 against the independent control; 2,004
+  deaths of the watched face in 300 M generations). Zero lies within one error of it and so does the eight-face
+  value: the ± 0.03 asked for is met and does not decide.
+- **Eight faces, four real layers: +0.051 ± 0.013** (+0.068 ± 0.017 against the independent control,
+  +0.070 ± 0.021 against this directory's own gump rows alone). Not gump's lifetime.
+- **Five and six real layers do not remove it**: +0.035 ± 0.013 and +0.033 ± 0.018. The three rows do not differ among
+  themselves (four layers minus the pool of five and six: +0.017 ± 0.016); the pool of five and six reads
+  18.172 ± 0.010 (9,457 deaths): +0.034 ± 0.011 above the anchor, +0.051 ± 0.015 above the independent control,
+  +0.053 ± 0.020 above this directory's own gump. All three eight-face rows pooled: +0.0409 ± 0.0092
+  (+0.058 ± 0.014).
+- So at 84 cells the excess is not a matter of depth any more: **six coins at the centre of the hull, six layers
+  under every face, lengthen every face's life about as much as 114 coins do**. At 63 cells the six central cells do
+  nothing measurable (+0.0006 ± 0.0046; four layers there minus five: +0.0191 ± 0.0041, no control entering), and at
+  45 cells they are the whole d = 4 row (+0.0031 ± 0.0006).
+- What could make this wrong: the three controls (this chain's gump 18.119 ± 0.017, the lead's program 18.122 ± 0.014,
+  the project's 18.141 ± 0.005) are three programs and agree; the coin rows and the gump rows of this directory are
+  one binary and one protocol and differ only by the coins (the guards never fired in either); the chain with coins
+  is bit-exact against the slow reference at this size. What remains is chance: each coin row alone is two to four
+  errors from the control. [Conjectured, not tested: a bath can never fall quiet, and on the 84-cell hull the centre
+  is far enough from the faces for gump's own centre to do something a coin cannot. Nothing here looks at what the
+  centre of the gump hull does before a death.]
+
+**The three sizes** [measured]. Δ with d real layers under every face (eight faces counted):
 
 | real layers under every face | 45 cells | 63 cells | 84 cells |
 |---|---|---|---|
 | 3 | +0.1665 ± 0.0011 | +0.3153 ± 0.0055 | +0.461 ± 0.027 |
 | 4 | +0.0031 ± 0.0006 | +0.0197 ± 0.0046 | +0.051 ± 0.013 |
 | 5 | (no cell left) | +0.0006 ± 0.0046 | +0.035 ± 0.013 |
-| cells replaced at 3 / 4 / 5 layers | 36 / 6 / 0 | 114 / 36 / 6 | 264 / 114 / 36 |
+| 6 | | (no cell left) | +0.033 ± 0.018 |
+| cells replaced at 3 / 4 / 5 / 6 layers | 36 / 6 / 0 | 114 / 36 / 6 | 264 / 114 / 36 / 6 |
+| column A, d = 4 (their main column) | +0.0009 ± 0.0013 | +0.0177 ± 0.0062 | +0.017 ± 0.023 |
 
-- **Four layers are not a threshold.** The excess at four layers is resolved at each size and grows with the face:
-  by a factor 6 ± 2 from 45 to 63 cells and 2.6 ± 0.9 from 63 to 84. **A growing excess is
-  seen.**
-- **It is a steep decay in depth, and less steep on the larger face**: the fourth real layer divides the excess by
-  53 ± 10 (45 cells), 16 ± 4 (63), 9 ± 2 (84).
-- In the eight-face rows at four layers and more the excess per replaced cell is the same to within its errors:
-  5.2 ± 1.0, 5.5 ± 1.3 and 4.5 ± 1.2 × 10⁻⁴ at four layers (6, 36, 114 cells replaced), 1.0 ± 7.7 and
-  9.6 ± 3.7 × 10⁻⁴ at five (6, 36 cells) [measured]. At three layers it is ten times that and not constant
-  (46.2 ± 0.3, 27.7 ± 0.5, 17.5 ± 1.0 × 10⁻⁴). [Conjectured: if 5 × 10⁻⁴ a cell continued, a four-layer skin
-  would be +0.13 off at 108 cells (264 cells replaced) and +0.25 at 135 (510).]
-- Column A at 84 cells (+0.017 ± 0.023) has an eighth of the deaths; it agrees with the eight-face row and does not by
-  itself separate the excess from zero.
+- **Four layers are not a threshold, and a growing excess is seen**: at four layers the excess is +0.0031 ± 0.0006,
+  +0.0197 ± 0.0046, +0.051 ± 0.013: a factor 6 ± 2 from 45 to 63 cells and 2.6 ± 0.9 from 63 to 84.
+  The step from 45 to 63 cells is also there in column A; the step from 63 to 84 is carried by the eight-face rows
+  (column A at 84 cells has a third of their deaths and is compatible with both sizes' values).
+- **From three layers to four the fall is steep at every size**: a factor 53 ± 10 (45 cells),
+  16 ± 4 (63), 9 ± 2 (84). **Below four layers it is not a decay**: at 63 cells the fifth
+  layer takes the excess to zero within ± 0.005; at 84 cells the fifth and the sixth take away nothing resolved.
+- Per replaced cell the eight-face excess at four layers is 5.2 ± 1.0, 5.5 ± 1.3, 4.5 ± 1.2 × 10⁻⁴ (6, 36,
+  114 cells): the same within errors, but the rows at five and six layers do not follow it (1.0 ± 7.7,
+  9.6 ± 3.7, 55.5 ± 30.6 × 10⁻⁴), so it is no law.
 
 ## 4. The coins' bias at d = 4 [measured]
 
