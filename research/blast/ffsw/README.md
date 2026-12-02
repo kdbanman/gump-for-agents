@@ -375,6 +375,21 @@ The brief's alternatives, against the findings above:
   are. And path-space samplers of the dice (`research/blast/noisy/`, `split-hull/`), which reached ± 0.010 on the
   84-cell hull face with about a thousand replications, limited by a heavy-tailed law of single replications.
 
+## Result 8. The loop² 9 tubes by `dens` measure firewalls, not face deaths [measured; the reading conjectured, then forecast]
+
+Gump on the slab (3,0),(0,D), D = 7, 8, 9 (63, 72, 81 cells; shortest loop² 9), `ffsw 3 0 D dens SEED GENS` (the
+queue; seeds 101–103, 3, 6, 16 × 10⁶ generations; rows `data/gumpbrute_3_0_*.txt`, ln τ_face = ln(2·exposure/deaths)
+on the `BASIN` line): **12.1761 ± 0.0080, 12.6424 ± 0.0071, 12.6624 ± 0.0044**. The chords, 0.052 and 0.002 per cell,
+are not a price: `dens` ends a life only when a face is empty, and tubes of girth three are cut by transverse
+firewalls (NOTEBOOK, "A girth of three is different": 1.0, 6.5, 41 firewalls per face death at 63, 72, 81 cells on
+other lattices of loop² 9), after which the cut faces die soon. So these rows measure about −ln(rate of face deaths +
+rate of firewalls): with that code's 14.6191 (72 cells) and 16.3538 (81 cells), 14.619 − ln 7.5 = 12.60 and 16.354 −
+ln 42 = 12.62 against 12.64 and 12.66 here. The 81-cell value was forecast from this reading before it was seen
+(`PREDICTIONS.md`, block 9, item 28: [12.45, 12.80], 75%; true). **Forecast 19 (chords 0.196, 0.193, 0.191) is void
+as posed**: the runs do not measure τ_face in the project's convention, where a firewall ends the life. To measure
+it, `dens` would have to end a life at a firewall (three consecutive dead layers), which it does not test for. [not
+done]
+
 ## The 120-cell tube: what this means for it and what would settle it [arithmetic on the project's numbers]
 
 The question: on (1,18),(0,40) the card reads 24.5086 ± 0.0169 (3,494 deaths, 8 seeds) and its CPU code `fr.c` 24.594 ±

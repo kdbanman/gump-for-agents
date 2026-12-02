@@ -1,0 +1,4 @@
+DENS 3 0 9 seed 103 gens 16000000
+BASIN mode 0 A 81 L 8 exposure 8.181605e+09 deaths 51821 (layer0 26000 layer7 25841) pop_mean 40.8077 pop_sd 6.6317 lntau_face 12.6624 +- 0.0044
+GUARD frozen lanes restarted (state repeats after 840 generations) 153
+LAYERS 0.50380 0.42678 0.39937 0.40888 0.40887 0.39937 0.42677 0.50380
