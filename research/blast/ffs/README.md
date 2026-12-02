@@ -610,7 +610,8 @@ coordinate will not do either: the committor is rough in the configuration (one 
 for 108-135 cells is a coordinate computed by simulation (a short-rollout estimate of the death probability, used
 only at the levels of `ffr`, or a lookahead population), or brute force on more cores: at 84 cells the `trig` basin
 gives about 500 deaths per cpu-hour (0.047 ms per 512-lane generation; 464 deaths in 55 cpu-minutes), so 108 cells
-(ln tau 23.3) costs about 2 cpu-hours a death. (b) The skin chain at 84 cells agrees with gump by brute force (d = 4
+(ln tau 23.3, a layer 1.5 times larger) costs about half a cpu-hour a death [conjectured by scaling: 100 deaths, +- 0.1,
+would be 50 cpu-hours], and 135 cells about 250 cpu-hours a death. (b) The skin chain at 84 cells agrees with gump by brute force (d = 4
 and 6); the `ffs` value there is 1.6 errors high: re-examine the splitting estimator's heavy tail before trusting any
 splitting row beyond 63 cells (another agent found the same for a 96-cell splitting excess, per its commit title).
 (c) Theory: the conjectured chaotic-saddle picture ("What this means") predicts that the price per cell is a property
