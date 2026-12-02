@@ -48,10 +48,11 @@ follows ("The predecessor's account"), its numbers unchanged.
    equal g ≈ 1.21), its ramp far cheaper (0.0893 against 0.1229: a wrapped face is pulled back harder; its θ is flat,
    0.47–0.51 for 0.1 ≤ x ≤ 0.35); the hull's thin rows with the wrapped ramp would be worth 0.221–0.227, the reverse
    0.186–0.189. **What separates the slopes is mostly the drift:** from 63 to 84 cells the hull's law gains 0.128 at
-   84 cells and 0.232 at 108, the wrapped law 0.022 and 0.057 (its thin rows rise, its ramp falls). So: hull 0.2125 +
-   0.004 against wrapped 0.2074 + 0.001 over 84 → 108 (gump 0.2166 against 0.2087): **the difference of the slopes,
-   0.0079, comes out as 0.005 (laws at equal size) + 0.003 (drift) ≈ 0.008** (the drift terms post hoc; forecast 54
-   pending). Not explained: why a thin hull face is quieter and a wrapped face's ramp steeper.
+   84 cells and 0.232 at 108, the wrapped law 0.022 and 0.057 (its thin rows rise, its ramp falls). Over 84 → 108 the
+   gap of the slopes, 0.2166 − 0.2087 = 0.0079, is **0.0051 from the laws at equal size (0.2125 − 0.2074, measured)**
+   and 0.0028 left for the drift (a residual; the drifts measured one step earlier, 0.232/24 = 0.0097 per cell for the
+   hull and 0.057/24 = 0.0024 for the wrapped face at 108 cells, halved for the next step, give 0.0037). The frozen test
+   of the same split is forecast 54 (pending). Not explained: why a thin hull face is quieter and a wrapped face's ramp steeper.
 6. **The tangent estimate and the sweep price are two cases of the formula** (section "Relations").
 
 ## Relations: the tangent estimate and the sweep price (successor)
