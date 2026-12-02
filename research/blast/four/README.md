@@ -132,9 +132,29 @@ while everybody reads layer 3 itself as it is (4 × 10⁶ generations, ± 0.004)
 |---|---|---:|
 | `D31` | layer 3 does not hear layer 1 (its far-up cell) | +0.0275 |
 | `D32` | layer 3 does not hear layer 2 (its triangle above) | +0.091 |
+| `D312` | layer 3 hears neither layer 1 nor layer 2 | +0.0925 |
 | `UD33` | both: layers 0–2 see coins at layer 3 and layer 3 sees coins at layers 1–2 | +0.224 |
 
 A layer 3 that is real, present and read by everybody still costs the face +0.09 when it cannot hear layer 2: it is
-then out of step with what layer 2 holds. Hearing layer 1 through the far link matters three times less (+0.03),
-although being heard by layer 1 through the same link costs +0.095. Layer 3 reading coins from BELOW (`E34`) costs
-+0.016: six times less than reading them from above, on the same kind of link.
+then out of step with what layer 2 holds. Hearing layer 1 as well adds nothing once layer 2 is not heard (+0.0925
+against +0.091), and alone it costs +0.03, although being heard by layer 1 through the same link costs +0.095. Layer
+3 reading coins from BELOW (`E34`) costs +0.016: six times less than reading them from above, on the same kind of
+link. Roughly half of what layers 0–2 need from layer 3 is its direct answer to layer 2; the rest reaches it through
+its own layer.
+
+## 5. When the coupling is used [measured]
+
+Layers 0–2 see coins at layer 3 only while the watched face's population is in a window; otherwise they see gump
+(`NZD_EPOP`; the face has 21.6 ± 4.5 of 45 cells alive; 4 × 10⁶ generations, ± 0.004):
+
+| row | window | share of the time | Δ | Δ ln dips, Δ ln deadliness |
+|---|---|---:|---:|---|
+| `U33` | always | 1 | +0.199 | −0.069, −0.130 |
+| `W15lo` | face ≤ 15 cells | 0.09 | **+0.1245** | −0.026, −0.099 |
+| `W15hi` | face ≥ 16 cells | 0.91 | +0.083 | −0.048, −0.036 |
+
+The two windows add up (+0.208 against +0.199). **Three fifths of what layer 3 does to the face's lifetime it does
+in the tenth of the time when the face is low**, and there it acts on how deadly a dip is; in the other nine tenths
+it acts mostly on how often a dip starts. (Shares of the time: 0.0918 at ≤ 15 cells, 0.0129 at ≤ 10, from the `BYPOP face` line of density's gump layer run,
+`research/blast/density/data/layers/lay3_gump_R9_s9901.txt`.)
+
