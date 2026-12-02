@@ -48,10 +48,11 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    clusters, local neighbour counts) capture at most 30-40% of the spread, cross-validated.
 7. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
    (`ffs` and `density` rows); at 45 cells it read 2.1 errors high (9.8352 +- 0.0070 against 9.8195 +- 0.0027): kept
-   as "probably unbiased", not used for headline numbers. 84 cells, d = 4, `ffs`, 120 replications (rows `p84_d4_s21001`,
-   `_s22001`, `_s51001`, `_s52001`, `data/rows/`): **18.2231 +- 0.0376**; skin(4) - gump = **+0.082 +- 0.038** (the
-   pooled value rose with each row, 18.153, 18.154, 18.198, 18.223 at 30, 60, 90, 120 replications: heavy tails; the
-   error is the replications' scatter). An independent brute-force count of the same chain is running (`dr84`, below).
+   as "probably unbiased", not used for headline numbers. 84 cells, d = 4, `ffs`, 150 replications (rows `p84_d4_s21001`,
+   `_s22001`, `_s51001`, `_s52001`, `_s53001`, `data/rows/`; `pool.py`): **18.2217 +- 0.0330**; skin(4) - gump =
+   **+0.081 +- 0.033** (the pooled value moved with each row, 18.153, 18.154, 18.198, 18.223, 18.222 at 30-150
+   replications: heavy tails; the error is the replications' scatter). At 45 and 63 cells the offset is +0.004 +- 0.007
+   and +0.021 +- 0.008: four real layers may stop being enough as the face grows (d = 6 is being counted, below). An independent brute-force count of the same chain is running (`dr84`, below).
    d = 6 at 84 cells: not produced (the `ffr` queue was stopped at 06:00 to keep two processes; see "State").
 
 ## The predecessor's summary (05:40 UTC), kept for its numbers; item 3 is corrected above
@@ -468,7 +469,7 @@ the first stage). 4 true (+0.159, +0.302). 5: 84 cells true (+0.012 ± 0.068, to
 measured. 6, 7, 8, 10, 12, 14: not measured. 9 **false** (± 0.068 with 30 replications; value inside the interval).
 11 not measured. 13 true. 15 true (acceptance 1.000). 16 true for K = 3 (9.8231 ± 0.0060), **open for K = 2** (9.8352 ± 0.0070, 2.7 errors from its own brute). 17 first part true (0.17/0.45), second false (0.37).
 18 **false** (mean acceptance 0.08-0.13 at K = 3). Not forecast and found: the one-generation fall of the carriers.
-Successor's block 4: 19 true (13.6505 +- 0.0112). 20 open (60 replications: +0.013 +- 0.058, error not yet <= 0.05).
+Successor's block 4: 19 true (13.6505 +- 0.0112). 20 **false** (150 replications: +0.081 +- 0.033, 2.4 errors).
 21 true. 22 **false** (neither glut nor drought: every excess within noise). 23 **false** in its main branch (enrichment
 1.0; the "below 3" branch, 25%). 24 true (the product part is ~0 of 5.6 nats). 25 **false** (D_prod / A ~ 0.00003).
 Block 5: 26 **false** as stated (every |z| < 3.5 held, but D_prod = 0.004 +- 0.002 and 0.018 +- 0.020 are not below
