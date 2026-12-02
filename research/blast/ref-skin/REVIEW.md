@@ -236,10 +236,15 @@ lead into C).
 
 ## Not checked
 
-- D1 at 63 cells for d ≤ 3, and at other sizes; any Lean definition of the measured chains A and B.
-- Coin-proof oscillators on hull or wrapped faces; a Lean proof of D2 beyond R = 5, d = 4.
-- `ofTorus` periodicity on lattices other than the eight tried (five with Lean's `red`, three more in
-  `wrapped_still.py`); no proof that `red` is the quotient in general.
-- §5's kernel costs.
-- The chunk joining of `SkinTorus1013.lean` was trusted to the kernel; `ChainExist.lean` (existence of the dominant
-  law) was not re-read (refereed in `ref-chain/`).
+- D1 at 63 cells for d ≤ 3, and at sizes other than 45 and 63 cells; any Lean definition of the measured chains A
+  and B; why chain C is not monotone in d.
+- Coin-proof oscillators (period > 1) on hull or wrapped faces; the successor's SAT claims (`skin_frozen.py`) beyond
+  the instances re-checked here; a kernel proof of D2 beyond R = 5 (the successor's `SkinCorner` has it at d = 4).
+- D6: whether the gump slab rows' settled stretches are permanent (only 5 of 75 have a dead band); freezes shorter
+  than 4,096 generations in any row; the 45-cell wrapped rows at L = 1, 2 (they cannot freeze, but they are compared
+  with the contaminated gump anchor); `rd.c`'s wrapped mode.
+- `ofTorus` periodicity on lattices other than the ten tried (five with Lean's `red`, three in `wrapped_still.py`,
+  (1,4),(0,15) and (1,4),(0,21) in `slab_iso.py`); no proof that `red` is the quotient in general.
+- §5's and §9.6's kernel costs; the proofs of `SkinMarg` and `SkinDeaf` (statements read only).
+- The chunk joining of `SkinTorus1013.lean` and `SkinTorus1014Fw.lean` was trusted to the kernel; `ChainExist.lean`
+  (existence of the dominant law) was not re-read (refereed in `ref-chain/`).
