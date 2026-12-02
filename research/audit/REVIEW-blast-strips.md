@@ -176,7 +176,7 @@ All but the tetrahedron are rebuilt here (`table.py` sections A, A2, B; ln τ_fa
   between mine and `rim/`, 19.6 between theirs and `rim/` (their "19 on 9"). `rim/`'s errors are too small by about a
   third, or it has a small offset that changes sign from row to row; `strips/`' correction of the mixed difference
   at (4.5 rows, L 4→5) (0.248, not 0.226) stands: here 0.2487 ± 0.0045, pooled 0.2487 ± 0.0030.
-- **[measured] Seeds against each other:** χ² 8.6 on 13 over the 13 vessels run with more than one seed. The one place where seeds scatter is (4, 7): my seeds read 18.9988 ± 0.0352, 19.0812 ± 0.0359 (χ² 2.7 on 1); with their one seed, 19.1106 ± 0.0239, χ² 6.9 on 2; all pooled 19.0771 ± 0.0173.
+- **[measured] Seeds against each other:** χ² 8.7 on 14 over the 14 vessels run with more than one seed. The one place where seeds scatter is (4, 7): my seeds read 18.9988 ± 0.0352, 19.0812 ± 0.0359 (χ² 2.7 on 1); with their one seed, 19.1106 ± 0.0239, χ² 6.9 on 2; all pooled 19.0771 ± 0.0173.
 - **[measured] One derived number does not come back: the length price of the 4-row strip at L 6→7.** Theirs
   0.2177 ± 0.0021 ("flattening near 0.217, not falling to 0.209"); here 0.2120 ± 0.0023; the two pooled 0.2150 ± 0.0016. With the
   pooled value the sequence is 0.2453, 0.2298, 0.2209, 0.2150 at L 3→4 … 6→7 (steps −0.0155, −0.0089, −0.0059 ± 0.0017; on my rows
@@ -195,7 +195,8 @@ theirs pooled; `table.py` sections E, F):
 |---|---|---|---|---|
 | row price, 4 → 5 rows | 0.1700 ± 0.0001 | 0.1943 ± 0.0003 | 0.2052 ± 0.0005 | 0.2112 ± 0.0011 |
 | row price, 5 → 6 rows | 0.1719 ± 0.0003 | 0.1949 ± 0.0007 | 0.2010 ± 0.0015 | |
-| the second minus the first | +0.0019 ± 0.0003 | +0.0006 ± 0.0009 | −0.0042 ± 0.0018 | |
+| row price, 6 → 7 rows (new here: (7, 3) = 12.7793 ± 0.0042, 55,389 deaths, two seeds) | 0.1728 ± 0.0005 | | | |
+| 5 → 6 minus 4 → 5 | +0.0019 ± 0.0003 | +0.0006 ± 0.0009 | −0.0042 ± 0.0018 | |
 | closed tube of that girth, row price (the lead's table, lengths 5 → 6) | 0.196 to 0.209 (lengths 4 → 8) | 0.2070 ± 0.0002 | 0.2083 ± 0.0008 | 0.2101 ± 0.0024 |
 | mixed difference, 4 → 5 rows, L → L+1 | 0.2670 ± 0.0013 | 0.2487 ± 0.0030 | 0.2412 ± 0.0069 | |
 | mixed difference, 5 → 6 rows, L → L+1 | 0.2639 ± 0.0031 | 0.2252 ± 0.0082 | | |
@@ -219,8 +220,10 @@ theirs pooled; `table.py` sections E, F):
   below the tube and 0.0046 ± 0.0015 below what the 1/L² form through its own first two points gives (0.2056). Their answer is
   that the 4-row strip is "thin" from L = 5 on, so that the first pair is inflated; that reading rests on (6, 5)
   alone. Rebuilt here that row is 19.9569 ± 0.0285 (1,231; two seeds) (theirs 19.9156 ± 0.0328), so the two pairs differ at L = 5 by −0.0042 ± 0.0018
-  (2.4σ) with the two codes pooled, and by −0.0031 ± 0.0025 on my rows alone. At L = 3 the difference has the other sign (+0.0019 ± 0.0003, 6σ: the deeper row is the dearer one), so
-  "thin strips die early" is not a rule that holds at every loop.
+  (2.4σ) with the two codes pooled, and by −0.0031 ± 0.0025 on my rows alone. At L = 3 the difference has the other sign and goes on with depth: 0.1700, 0.1719, 0.1728
+  from 4 → 5, 5 → 6, 6 → 7 rows (+0.0019 ± 0.0003, then +0.0009 ± 0.0007). There the deeper row is the dearer one, so "thin
+  strips have dear rows" is not a rule that holds at every loop, and "a row costs the same two and three rows
+  deep" (the report, from L = 3 and 4) holds to 0.002 and not to the errors.
 - [conjectured] So the table allows a row price for long rimmed rows anywhere from about 0.200 (the thick pair has
   levelled, below the wrapped price) to 0.225 (rows cost the same at every depth and the thin pair's curve is the
   curve). The marginal price of the thick pair has one step, 0.264 → 0.2252 ± 0.0082 (theirs alone 0.218 ± 0.012, mine alone
