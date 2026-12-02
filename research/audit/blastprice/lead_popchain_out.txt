@@ -1,0 +1,10 @@
+R 9 seed 11 gens 300000: face-generations 1124812528 deaths 61459 lntau 9.8148
+R 9 seed 12 gens 300000: face-generations 1125201576 deaths 61150 lntau 9.8201
+R 9 seed 13 gens 300000: face-generations 1125326312 deaths 61162 lntau 9.8201
+R 9 seed 14 gens 300000: face-generations 1125428160 deaths 61056 lntau 9.8219
+4 files, deaths 244827: ln tau direct 9.8192 +- 0.0020; boundary formula 9.8192; population chain 9.7987; chain minus direct -0.0205 +- 0.0001 (jackknife over files)
+R 11 seed 21 gens 1000000: face-generations 4087367016 deaths 4855 lntau 13.6434
+R 11 seed 22 gens 1000000: face-generations 4087434448 deaths 4808 lntau 13.6531
+R 11 seed 23 gens 1000000: face-generations 4087143728 deaths 4991 lntau 13.6157
+R 11 seed 24 gens 1000000: face-generations 4087226280 deaths 4934 lntau 13.6272
+4 files, deaths 19588: ln tau direct 13.6348 +- 0.0071; boundary formula 13.6348; population chain 13.6337; chain minus direct -0.0011 +- 0.0001 (jackknife over files)
