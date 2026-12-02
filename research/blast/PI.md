@@ -93,6 +93,13 @@ chain in Lean, `notes/skin.md`), `rh` (a map of the RH archive). Ids under "Sess
 REPORT entry, block 8 scored, `check.sh --mathlib`, commits by path, push, a comment on PR 39, the owner; all before
 11:00 UTC. The paragraphs below are the state of 2026-11-24 and stand where today's do not replace them.
 
+**05:35 UTC, usage.** Fable 0.59 and all-model 0.31 at 05:30 (from 0.03 at 03:51): eight Fable xhigh agents burn
+about 40 Fable points an hour, three times my estimate. Opus agents do not count against the Fable window. So:
+`ffs`, `ffs2`, `ffsw` told to hand over by 05:45; `b2tube`, `b2drift` by 06:15; `b2free`, `four`, `leanskin` by
+06:20; each leaves "State and next steps" in its README. **Successors and referees run on Opus (xhigh)** in the same
+directories from the hand-backs until about 10:00 UTC; my own turns need the last few Fable points (I stop the
+blast at 0.95 on either reading). `rh` finished at 05:00 (three passes: `rh/README.md`, `rh/CORE.md`).
+
 ### State of 17:20 UTC 2026-11-24
 
 **The last-day blast is finished.** Everything is in `REPORT.md` (entry "The last-day blast
