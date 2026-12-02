@@ -152,7 +152,6 @@
     sq(96, w8.f13[1] - base(96), 'var(--s1)', w8.f13[2], () => ['96 cells, girth √13, on your card', 'ln τ = ' + w8.f13[1] + ' ± ' + w8.f13[2] + ' (one code)', w8.l13[4] + ' ± ' + w8.l13[5] + ' below its line of 57 to 75 cells']);
     w8.f16.forEach((r, i) => sq(96 + (i ? 1.6 : -1.6), r[1] - base(96), 'var(--s3)', r[2], () => ['96 cells, girth 4, on your card', 'ln τ = ' + r[1] + ' ± ' + r[2] + ' (one code; about ten firewalls per face death)', 'the pair: ' + w8.l16[2] + ' ± ' + w8.l16[3] + ' below its line']));
     lab6(f, f.X(Lg.A[2]) - 6, f.Y(lyl(Lg.A[2])) + 22, nar ? Lg.c + '/cell' : 'your card: ' + Lg.c + ' per cell', 'end', 't-strong');
-    if (!nar) lab6(f, f.X(133), f.Y(lyl(133)) - 8, 'the same line, extended', 'end', 't-mono');
   });
   tableView(H.parentNode, ['cells', 'girth²', 'ln τ', '± s.e.', 'below the line', 'codes'], W.faces.map(([A, q, y, se, src]) => [A, q || '–', y, se, (y - base(A)).toFixed(3), src]));
   tableView(H.parentNode, ['cells', 'shortest loop²', 'ln τ (your card)', '± s.e.', 'below the line', 'CPU value on file'], W.card.map(([A, q, y, se, cy, cse]) => [A, q, y, se, (y - base(A)).toFixed(4), cy ? cy + ' ± ' + cse : 'none'])).querySelector('summary').textContent = 'Your card’s seven faces';

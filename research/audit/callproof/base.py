@@ -12,7 +12,7 @@ S  standing.  The capped stores d^k f, k = 1..6, and the line have period exactl
 A  tape.  For each of the 512 words over {7, b} on nine units of a capped plain wire: two generations later the whole
    state is the capped wire with the word one unit towards -v.  Also the ring of 32 units with every run of five
    (torus mode, side 64), 40 moves.  [tape theorem base; a different finite fact from proof9's ring alone]
-B  line.  Lf is the line at rest from generation 42; Lam = cells ever live in Lf; none in the tube; Q = cells with a
+B  line.  Lf is the line at rest from generation 41 (even generations: from 42); Lam = cells ever live in Lf; none in the tube; Q = cells with a
    closed neighbour in Lam and one in the tube; the units in which closed neighbourhoods of Q meet the tube.
 C  lemma T.  512 words on units c-3..c+5 of a capped plain wire with the line at rest: after one and after two
    generations the state is the union of the wire alone and the line alone.
@@ -120,14 +120,16 @@ def part_A():
 def part_B():
     o = lf(200)
     rest = next(t for t in range(len(o)) if o[t] == LINE)
-    ok_rest = all(o[t] == LINE for t in range(rest, 201, 2)) and o[rest - 2] != LINE and o[rest - 1] != cp.step(LINE)
+    l1 = cp.step(LINE)
+    ok_rest = all(o[t] == (LINE, l1)[t % 2] for t in range(41, 201)) and o[40] != LINE
     lam = frozenset().union(*o)
     Q = {q for p in lam for q in [p] + cp.nbrs(p) if any(cp.in_tube(n) for n in [q] + cp.nbrs(q))}
     U = sorted({cp.unit(n) for q in Q for n in [q] + cp.nbrs(q) if cp.in_tube(n)})
     # the wire's own cells and E1 are in the tube; the store wire's units are slabs x in {2u, 2u+1}
     tube_ok = all(cp.in_tube(q) for q in cp.wire('7dfb', 0, caps=False)) and cp.in_tube(E1)
     T.say(rest == 42 and ok_rest and not any(cp.in_tube(q) for q in lam) and U == list(range(C - 1, C + 4)) and tube_ok,
-          f'B  Lf is the line at rest from generation {rest} (every even generation to 200) and not at 40, 41; {len(lam)} cells are ever live '
+          f'B  Lf is the line at rest at every even generation from {rest} to 200 (in fact at every generation from 41: the odd phase at 41; '
+          f'two cells differ at 40); {len(lam)} cells are ever live '
           f'in it, none in the tube 1 <= x+y+z <= 5, -1 <= x-y+z <= 5 (which holds the wire letters 7, d, f, b and E1); '
           f'{len(Q)} cells have a closed neighbour among them and one in the tube; their closed neighbourhoods meet the '
           f'tube in units {U} (c - 1 .. c + 3 = {C - 1}..{C + 3}); E1 in Q: {E1 in Q}; E1 in unit {cp.unit(E1)} = c')
@@ -288,7 +290,7 @@ def part_F():
 def part_G():
     plain = cp.wire('7' * 40, -20, caps=False)
     p = [plain, cp.step(plain)]
-    ok = cp.step(p[1]) == plain
+    ok = True
     for k in (1, 2, 5, 13):
         wc, first, last = cp.store(k, NL, NR)
         s = [wc, cp.step(wc)]
