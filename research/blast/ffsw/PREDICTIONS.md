@@ -107,3 +107,20 @@ q ≥ 1/2; "boom" = largest face population in the last 30 generations before de
 25. Decisive reading: the committor passes through middle values (0.1–0.9) for at least 3 generations in the
     median death, so that a ladder on a clone share has room: **30%**. If a 16-clone ladder is built and measured at
     84 cells, its variance gain per unit of computation over plain running exceeds 10: **15%**.
+
+## Scores of block 7 (05:55 UTC; rows `data/qpath_*`, tables `data/qpathtab_*`, `data/qbound_*`)
+
+| item | forecast | outcome |
+|---|---|---|
+| 20. q(1) = q(2) = 1 for every death | 99% | **true**: 600 of 600 states at 63 cells, 300 of 300 at 84 (512 clones each, all died) |
+| 21. median k* in [3, 6] | 75% | **true**: 5 at 63 and at 84 cells |
+| 21. median generations with 0.1 < q < 0.9 ≥ 2 / ≥ 4 | 65% / 25% | **true** (3) / **false** (3; mean 3.4 at 63, 3.7 at 84) |
+| 22. median largest one-generation rise of ln q ≥ 3 | 50% | **true**: 4.14 (63), 4.74 (84) |
+| 22. … more than half of the whole rise | 35% | **false**: 0.44 (63), 0.43 (84) |
+| 23. largest rise 1–3 generations before the boom (median) | 55% | **true**: 2 at both sizes |
+| 24. median ln q at k = 12 below −6 | 70% | **true**: −9.70 (the floor of the window) |
+| 25. middle values for ≥ 3 generations in the median death | 30% | **true**, at the edge (median exactly 3) |
+| 25. a 16-clone ladder gains > 10 at 84 cells | 15% | not built; **false by the bound**: ≤ 4.3 ± 0.4 even with free clones (README, Result 6) |
+
+Record of block 7: 8 true, 2 false, 1 scored by a bound. The reading I gave 30% (room for a ladder) came true in its
+letter and false in its use: the middle values come after most of the rarity has been paid.

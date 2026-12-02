@@ -1,14 +1,24 @@
 # research/blast/ffsw: wrapped faces and tubes by rare-event splitting on the skin chain
 
-Agent `ffsw`, 2026-12-02 (stopped at 05:45 UTC on the PI's order; a queue is still running, see "State and next
-steps" at the end, which is the place to start). Forecasts and their scores: `PREDICTIONS.md`.
+Agent `ffsw` and its successor, 2026-12-02 (the first agent was stopped at 05:45 UTC; the successor continued from
+the repository alone). Forecasts and their scores: `PREDICTIONS.md`. "State and next steps" at the end is the place
+to start.
 
-**Short version.** The splitting estimator exists, is bit-exact and unbiased, and does not do what the brief hoped:
-on a wrapped face it gains a factor 1 (63 cells) to 3–6 (84 cells) in variance over plain running, because a death
-is decided by the state several generations before coins can change it. None of the open numbers (120, 126, 132
-cells, long tubes, wide faces beyond 126) was reached. Measured on the way: four real layers are not enough on a
-wrapped face (+0.067 ± 0.009 at 63 cells), five are; an empty band in a living tube costs 0.213 per cell, more than
-the tube's death; the loop² 12 anchors fit τ ∝ A·e^(0.191 A) better than a pure exponential (2.2 σ).
+**Short version.** The splitting estimator exists, is bit-exact (re-validated on the final source) and unbiased, and
+does not do what the brief hoped: on a wrapped face it gains a factor 1 (63 cells) to 3 (84 cells) in variance over
+plain running. **The decisive diagnostic (Results 5 and 6) says why, and that no coordinate of the kinds tried can do
+much better:** along real death paths the committor q (the chance that a clone of the state, on fresh coins, dies
+too) is exactly 1 for the last two generations, passes through middle values for about three generations
+(median), and climbs from the floor (an ordinary state) to e^−4 in the two generations before the over-full face is
+fixed, while the face still looks ordinary: the rarity is paid in the hidden layers 2–4. The variance gain of any
+estimator that counts crossings of a level and estimates their death chance is at most 1/E[q at the crossing over
+death paths]; for the population, cluster-score and 16-clone-share coordinates that cap is **2.3, 2.3, 4.5 at 63
+cells and 2.8, 2.8, 4.3 at 84** (not growing with the face), and even the exact committor, were it computable, caps at
+about 25 where its crossing states are alike. None of the open numbers (120, 126, 132 cells, long tubes, wide faces
+beyond 126) was reached; they need exposure, not splitting on these coins. Measured on the way: four real layers are
+not enough on a wrapped face (+0.067 ± 0.009 at 63 cells, +0.077 ± 0.036 at 84), five are at 63 cells; an empty
+band in a living tube costs 0.213 per cell, more than the tube's death; the loop² 12 anchors fit τ ∝ A·e^(0.191 A)
+better than a pure exponential (2.2 σ).
 
 ## The chain [exact statement]
 
@@ -39,10 +49,14 @@ generations).
 `ffsw.c`: 512 lanes bit-sliced (AVX-512 through gcc vector types), geometry built in the program, rule as a
 full-adder network, coins from 8 xoshiro256++ streams turned into biased bits bit-serially. Modes: `dens` (gump on
 the slab: layer densities, deaths of either face, optional band-hole statistics), `brute` (the chain by plain
-running; optional death-aligned layer populations and movies), `ffs` (the splitting estimator below).
+running; optional death-aligned layer populations and movies), `ffs`, `ffsphi`, `ffslook` (the splitting estimator
+below), `commit` (aggregate commitment tables) and `qpath` (the committor along death paths, Result 5).
 
-`python3 research/blast/ffsw/validate.py 1000 1,4,21 1,12,28 6,0,6:1 1,18,40:1` (`data/validate_1000.txt`,
-VALIDATION PASSED):
+`python3 research/blast/ffsw/validate.py 1000 1,4,21 1,12,28 6,0,6:1 1,18,40:1`: VALIDATION PASSED on the first
+source (`data/validate_1000.txt`, commit d2bb9ed) and **again on the final source** (`data/validate_final_1000.txt`,
+run at 05:38 UTC on the source of commit 2093218, whose build is byte-identical to the binary the queue ran; the
+`qpath` mode added since lies outside the `-DLIB` part the validation compiles, which is unchanged; the queue's own
+`validate.py 300 1,4,21 1,12,28` passed too):
 - gump on the slab against `reference/oracle.py` on a covering cubic torus (N = HD cubes a side), every cell, every
   generation, 1,000 generations: (1,4),(0,21) and (1,12),(0,28) with 3 lanes, (6,0),(0,6) and (1,18),(0,40) with
   1 lane: all equal. Negative control (one neighbour entry replaced): fails at generations 1, 6, 1, 3.
@@ -194,23 +208,91 @@ establish it. If it holds, "the tube's price per cell keeps falling" is the 1/A 
 2.4 errors below, its CPU code's 24.594 ± 0.040 1.1 above; with the card's point α = 1.40 ± 0.39 and χ² = 4.1 / 4,
 with the CPU point α = 0.89 ± 0.43 and χ² = 1.9 / 4. **This does not decide between the two.**
 
-## State and next steps (written at 05:40 UTC for a successor who has only the repository)
+## Result 5. The committor along real death paths: middle values for three generations, after the rarity is paid [measured]
 
-**Still running when this was written** (one process at a time, everything under `research/scratch/blast/ffsw/out/`,
-nothing is copied into the tracked tree; kill with `kill 27891 26596` if not wanted):
-- PID 26596: `ffsw 1 4 28 ffsphi 21 12 4 0.41582,0.40564 2000000 100000 9 6 0.75` → `out/ffsphi_1_4_28_L4_s21_phi6.txt`
-  (L-test at 84 cells, four layers, 12 replications; expected finish 05:45 UTC).
-- PID 27891: `research/scratch/blast/ffsw/queue_final.sh` (the script is the list), in order, expected finish 06:50 UTC:
-  `out/validate_final.txt` (validate.py 300 on the final source); `out/ffsphi_1_4_28_L5_s22_phi6.txt` (L-test at 84
-  cells, five layers); `out/commit_1_4_21_L5.txt`, `out/commit_1_12_28_L5.txt` (commitment tables: the chance that a
-  clone of the state k generations before a real death also dies, k = 1 … 23; forecast 16); `out/gumpbrute_3_0_{7,8,
-  9,10}_s10{1,2,3,4}.txt` (gump's lifetimes of the loop² 9 tubes of 63, 72, 81, 90 cells; forecast 19; ln τ_face is on the
-  BASIN line); `out/brute_1_12_28_L5_s91.txt` and `movie_84tube.bin` (death movies of the 84-cell tube);
-  `out/ffsphi_1_17_32_L5_s41_phi9.txt`, `out/ffsphi_1_16_36_L5_s42_phi10.txt` (the 96- and 108-cell tube anchors, 4
-  replications each, with the 84-cell tube's coin biases 0.4053, 0.4340; forecast 17).
-- To fold them in: `cp research/scratch/blast/ffsw/out/{ffsphi_1_4_28,ffsphi_1_1[67],commit_,gumpbrute_3_0,brute_1_12_28}*.txt
-  research/blast/ffsw/data/ && python3 research/blast/ffsw/summary.py && python3 research/blast/ffsw/dying.py
-  research/scratch/blast/ffsw/movie_84tube.bin 7`, then score forecasts 2, 3, 16–19 in `PREDICTIONS.md`.
+`ffsw H K D qpath SEED GENS 5 BIASES NDEATH 20 32768 40 STATES > TXT` runs the chain (L = 5) plainly until NDEATH deaths,
+keeps the real layers of the 31 states before each, and for every one of them runs clones on fresh coins (512 at a
+time, until 40 have died or 32,768 have run): q_d(k) = share of clones of the state k generations before death d whose
+face is empty within k + 20 generations. `python3 research/blast/ffsw/qpath.py TXT STATES` gives the tables
+(`data/qpathtab_1_4_21.txt`, `data/qpathtab_1_12_28.txt`; rows `data/qpath_*.txt`; the state files are 0.4 MB and
+regenerate exactly from the command: seeds 211 and 212, `ffsw 1 4 21 qpath 211 4000000 5 0.40564,0.43454 300 20 32768
+40 …`, `ffsw 1 12 28 qpath 212 30000000 5 0.40532,0.43402 150 20 32768 40 …`). 300 deaths of the 63-cell face, 150 of
+the 84-cell tube. A state none of whose clones died is shown as ln(0.5/32768) = −11.09; the "floor" is the chance that
+an ordinary state dies inside the window, (k + 20)/τ ≈ e^−9.5 at 63 cells, below the resolution at 84.
+
+| k (generations before the empty face) | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 63 cells: median ln q | 0 | −0.01 | −0.25 | −0.80 | −1.76 | −3.46 | −5.59 | −8.53 | −9.30 | −9.70 (floor) |
+| 63 cells: share of deaths with 0.1 < q < 0.9 | 0 | 0.23 | 0.72 | 0.82 | 0.63 | 0.34 | 0.23 | 0.16 | 0.13 | 0.04 |
+| 84-cell tube: median ln q | 0 | −0.02 | −0.26 | −0.70 | −1.65 | −3.03 | −5.76 | −9.15 | ≤ −11 | ≤ −11 |
+| 84-cell tube: share with 0.1 < q < 0.9 | 0 | 0.21 | 0.73 | 0.81 | 0.59 | 0.41 | 0.28 | 0.19 | 0.19 | 0.08 |
+
+Aligned on the boom (the largest face population in the last 30 generations; median 47 of 63 cells and 62 of 84, at
+k = 6 in the median), j = generations before the boom:
+
+| j | +4 | +3 | +2 | +1 | 0 (the boom) | −1 | −2 |
+|---|---|---|---|---|---|---|---|
+| 63 cells: median ln q | −9.30 | −6.64 | −3.84 | −1.98 | −1.08 | −0.46 | −0.19 |
+| 84-cell tube: median ln q | ≤ −11 | −9.01 | −4.70 | −2.76 | −1.35 | −0.94 | −0.41 |
+
+Per death (quantiles in `qpathtab_*`): the last k with q ≥ 1/2 has median 5 at both sizes; the number of generations
+with 0.1 < q < 0.9 has median 3 (mean 3.41 at 63 cells, 3.74 at 84); the largest one-generation rise of ln q has median
+4.14 (63) and 4.74 (84), 0.44 and 0.43 of the whole rise, two generations before the boom (median).
+- **[proved, and seen]** q = 1 for k = 1, 2 (600 of 600 and 300 of 300 states): with five real layers the face two
+  generations ahead is a function of the state.
+- **[measured] The fate is not sealed long before the coins can act:** q leaves 1 at k = 3, the first generation coins
+  can reach the face, and passes through middle values for about three generations. A ladder in time has room there.
+- **[measured] But the rarity is paid before that, in two generations the face does not show.** The state two
+  generations before the boom fixes the over-full face (j = +2); from the floor to that point ln q climbs by about 6
+  (63 cells) and more than 6 (84) in the two generations j = +4 → +2, i.e. while the coins fill the hidden layers 2–4
+  (the report's breath), with the face still ordinary. The middle values come afterwards, during the bust (j ≤ +1),
+  where only the last 3–4 e-folds remain.
+- **[measured] Deterministic features do not see the climb.** Least squares of ln q on the populations of layers 0–4
+  now, layers 0–2 one generation ahead, the face two ahead and the cluster scores of the next two faces
+  (`python3 research/blast/ffsw/qfeat.py 1 4 21 TXT STATES`, `data/qfeat_*.txt`): R² = 0.85 (63) and 0.92 (84) overall,
+  but a residual scatter of 2.9 and 2.8 e-folds among the states the fit places at ln q in [−8, −6), 2.2 and 1.6 in
+  [−6, −4) (0.6 where q > e^−1).
+
+## Result 6. What any splitting can gain, read from the death paths [the bound exact; its values measured]
+
+For a coordinate ξ, a basin ξ ≤ b and a level θ > b: on every death path take the state at its last first crossing of θ
+since a visit to the basin (the state a forward-flux run would store for this death), q its committor, and E_d the mean
+over deaths. Any estimator that counts first crossings of θ by plain running and then estimates the death chance of the
+crossing states (forward flux, fixed-effort splitting, look-ahead clones), even at no cost, has per crossing a relative
+variance at least E_c[q²]/E_c[q]² (the count and the spread of q among crossing states; E_c = over crossings), where
+plain running has 1/E_c[q]; the death paths weight crossing states by q, so the ratio is **G = 1/E_d[q]**, an upper
+bound on the variance gain. C = E_d[q]·E_d[1/q] = E_c[q²]/E_c[q]² measures the spread (1: all crossing states equally
+close to death). `python3 research/blast/ffsw/qbound.py research/scratch/blast/ffsw/qfeat_H_K_D.npz` (from `qfeat.py`;
+tables `data/qbound_*.txt`, bootstrap errors over deaths):
+
+| coordinate | G at 63 cells | G at the 84-cell tube | C where G is largest (63 / 84) |
+|---|---|---|---|
+| face population next generation (`ffs`), any level | ≤ 2.3 ± 0.1 | ≤ 2.8 ± 0.2 | 130–140 / 440–1050 |
+| cluster score Φ of the next face (`ffsphi`), any level | ≤ 2.3 ± 0.1 | ≤ 2.8 ± 0.2 | 130–140 / 430–910 |
+| face two generations ahead ≥ θ (the boom), θ = 0.54–0.67 A | ≤ 24 | ≤ 52 | 260–300 / 430–550 |
+| fitted score of Result 5, θ = −8 / −5 / −3 | ≤ 11 / 3.7 / 2.4 | ≤ 14 / 4.1 / 2.7 | 96 / 135 at θ = −8; 16 / 117 at −5 |
+| share of 16 clones that die (binomial from the measured q; the predecessor's proposed ladder, clones free) | ≤ 4.5 ± 0.2 | ≤ 4.3 ± 0.4 | 3.8 / 3.4 |
+| the exact committor, θ = e^−8 / e^−6 / e^−4 (not computable) | ≤ 127 / 29 / 8.1 | ≤ 61 / 23 / 8.7 | 7.4 / 12.6 at e^−8; 4.1 / 3.4 at e^−6 |
+
+- **[measured] The bound agrees with the measured gains:** 1.0 (population, λ_0 = 11), 1.0 and 0.4 (Φ at 4 and 6) at 63
+  cells against bounds of 1.6–1.9; at 84 cells the twelve-replication four-layer run on the wide face (Φ at 6) has
+  gain 2.8 ± 1.2 (sd of a replication 0.125 against 0.209 for plain running on its exposure), the bound for the tube
+  1.8–2.7 (Φ = 6 lies between two tabulated levels). The 3-replication gains of Result 1 (2.9–6.4) are within the noise of a variance estimated from three numbers.
+- **[measured] The caps of the usable coordinates do not grow with the face** (2.3 → 2.8, 4.5 → 4.3 from 63 to 84
+  cells) while plain running's cost grows as e^(0.2 A). Where a crossing is frequent enough to pay (the boom, the fitted
+  score at −8), its crossing states differ in q by C ≈ 100–550, so each later stage collapses onto few roots — the
+  "clones of one state succeed or fail together" of Result 1, now measured as a number.
+- **[conjectured] So no splitting on the coins of this chain, with a coordinate built from what the state shows, can
+  reach the 120-cell question** (which needs a gain of about 10³, see "State and next steps"). The exact committor
+  would allow tens to a hundred, not 10³, and computing it costs clones by the thousand where it matters (q ≈ e^−6).
+
+## State and next steps (successor, kept current; last update in the commit message)
+
+**Running** (one process each; outputs under `research/scratch/blast/ffsw/out/` and `out2/`, nothing tracked until a
+job has finished): the predecessor's queue (PID 27891, `research/scratch/blast/ffsw/queue_final.sh`: after the five-layer
+84-cell L-test, the commitment tables, the loop² 9 tubes, the 84-cell tube's death movies, the 96- and 108-cell
+splitting rows; expected end about 06:50 UTC); the successor's `qpath` on the 96-cell tube (1,17),(0,32), 100 deaths
+(`out2/qpath_1_17_32_L5.txt`).
 
 **What is validated.** Stepper and chain: bit-exact against the oracle with negative controls (`data/validate_1000.txt`,
 commit d2bb9ed; geometry, rule, step and coins are textually unchanged since, checked with diff; the final source's
