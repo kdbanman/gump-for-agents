@@ -203,6 +203,20 @@ weight noise and none gains over α = 0 by more than its error (relative varianc
 law has almost no leverage. (The other code proves the general form for state-independent product tilts: gain ≤
 exp(D_prod), D_prod the relative entropy of the death-conditioned coin marginals, measured ≈ 0; see A8.)
 
+### A7. The coin law has almost no leverage on a face's death [measured]
+
+Brute-force lifetimes of the d = 4 chain with EVERY coin at the same bias b (instead of gump's 0.41–0.42 by depth),
+200,000 generations at 45 cells (`rs 9 run 4700 200000 1 4 "*:b" -`), 600,000 at 63 (`rs 11 run 6700 600000 1 4
+"*:b" -`); `data/is/leverage.sum`:
+
+PENDING_LEV
+
+And on the fate of a dip: 64 copies of each first passage to ≤ L (L ≤ 10), copies 32–63 with every coin at b for
+the whole fate, copies 0–31 with the chain's own coins (`RS_FATETILT="*:b" rs 9 falls 9081 20000 4 … 22 14 10 22 0`;
+63 cells: `11 falls 11081 150000 4 … 32 20 10 32 0`):
+
+PENDING_FATELEV
+
 ### A8. The two codes compared (`research/blast/ffs/README.md`, read after A3–A6 were committed at 834715c)
 
 Item by item; "agree" means within 2 combined standard errors where both have errors.

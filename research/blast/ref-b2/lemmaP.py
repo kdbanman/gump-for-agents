@@ -45,6 +45,28 @@ def instances_random(n, tmax, N, q, seed):
         yield W0, C
 
 
+def instances_wall(n, tmax, N, seed):
+    """adversarial closures for case N: a random set B of columns is closed at every wet site, plus sparse
+    random closures elsewhere (so that |W_t| < n/2 without extinction, and dry components reach level 0)"""
+    import random
+    rng = random.Random(seed)
+    for _ in range(N):
+        k = rng.randint((n + 1) // 2, n)
+        W0 = set(rng.sample(range(n), k))
+        m = rng.randint(1, max(1, n // 2 - 1))
+        B = set(range(m, n)) if rng.random() < 0.5 else set(range(0, n - m))
+        if rng.random() < 0.3:
+            B |= set(rng.sample(range(n), 1))
+        qq = rng.choice([0.0, 0.0, 0.03, 0.1])
+        start = rng.randint(0, 3)
+        C, W = set(), set(W0)
+        for r in range(tmax):
+            Cr = {j for j in W if (j in B and r >= start) or rng.random() < qq}
+            C |= {(j, r) for j in Cr}
+            W = {i for j in W - Cr for i in (j - 1, j, j + 1) if 0 <= i < n}
+        yield W0, C
+
+
 def check(n, tmax, gen=None):
     viol = {}
     nbad = 0
@@ -142,7 +164,10 @@ def check(n, tmax, gen=None):
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'rand':     # lemmaP.py rand n N seed : t = 8n levels (the s_1 of Lemma P), random closures
+    if sys.argv[1] == 'wall':     # lemmaP.py wall n N seed : t = 8n, adversarial closures (case N)
+        n, N, seed = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+        v = check(n, 8 * n, instances_wall(n, 8 * n, N, seed))
+    elif sys.argv[1] == 'rand':     # lemmaP.py rand n N seed : t = 8n levels (the s_1 of Lemma P), random closures
         n, N, seed = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
         qs = [float(a) for a in sys.argv[5].split(',')] if len(sys.argv) > 5 else [0.3, 0.45, 0.6]
         v = check(n, 8 * n, instances_random(n, 8 * n, N, qs, seed))
