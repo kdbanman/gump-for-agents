@@ -249,8 +249,8 @@ exponential lifetime on (1,0),(0,8n) at ρ = (3/5, 7/10). Pass 1 (H = all 4095 n
 (the float run deleted the same 609). **Pass 2: every one of the remaining 3486 half-states fails (upper bounds up to
 0.648, none ≤ 0.135); H is empty.** So no good set exists at ε = 0.135, T = 14 on the largest exact game of the
 most favourable tube [computed: the deletion ran on upper bounds, which agree with floats to 10⁻⁶; a rigorous
-"no" would need lower bounds]. With pass 1's deletions counted as failures, even the best remaining half-state has
-a failure above 0.135. Yet the necessary value is small there: nec(4, T) = 0.423, 0.237, 0.169, 0.134, 0.117,
+"no" would need lower bounds, but the margin is huge]: with pass 1's 609 deletions counted as failures, **every**
+remaining half-state has failure between 0.594 and 0.648 (float re-evaluation, median 0.609; `data/H24_K0.txt`). Yet the necessary value is small there: nec(4, T) = 0.423, 0.237, 0.169, 0.134, 0.117,
 0.102, 0.093, 0.087, 0.083, 0.080, 0.078 at T = 2…12 (`python3 game18.py nec 8 0 12 0.6 0.7`, `data/nec24_K0.txt`;
 lo = 0.066 at T = 12). On this tube nec goes 0.42 → 0.18 → 0.08 at 12 → 18 → 24 cells while ε* goes 0.75 → 0.49 →
 > 0.135: the obstruction is not that halves get emptied but that no set of half-states is closed under the game —
@@ -363,8 +363,8 @@ but needs blocks beyond 24 cells too.
   points, by an amount bounded by the Lipschitz constant of a T-step polynomial, which I did not compute.
 - ε* only at a few (density, T) pairs: (1,1): three at 12 cells, two at 18; (1,0): two T at 12 cells and seven at
   18 cells at (0.6, 0.7) (plus the runs in `data/star18_K0_more.txt`), one (density, T) at 24 cells. Floats
-  throughout, and the 24-cell deletion ran on upper bounds, so its "no good set" is not a proof (margins: every
-  remaining state above 0.135, the largest 0.648; the smallest was not printed).
+  throughout, and the 24-cell deletion ran on upper bounds, so its "no good set" is not a proof (margin: every
+  remaining state at 0.594 or more against 0.135).
 - The Monte Carlo numbers (u = 8–12) are lower bounds on the game value against particular outsides, one seed
   each (u = 12 has two).
 - p_c^{site} ≈ 0.7055 is a numerical literature value, not a rigorous bound; the ceiling statement depends on it.

@@ -5,3 +5,5 @@
 pass 1 (3313 s): |H| = 4095, max over H of the upper bound 1.000000, deleting 609
 pass 2 (2800 s): |H| = 3486, max over H of the upper bound 0.648199, deleting 3486
 H emptied: no good set at eps = 27/200 (upper bounds; floats would agree to 1e-6)
+# the pass-2 set H_1 (3486 half-states, saved by the integer run) re-evaluated in floats, T = 14 (scratchpad m24.py: game2.f_of + 14 steps of game18.CGame + game2.worst_given_half):
+pass-2 set H_1 (3486 half-states), T = 14, float: m over H_1: min 0.5937, quantiles 0.01, 0.1, 0.5: 0.5946 0.5982 0.6094, max 0.6482

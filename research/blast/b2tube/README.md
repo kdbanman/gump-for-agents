@@ -38,8 +38,8 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
 8b. **[computed] The largest exact game, 24 cells of the girth-one tube, run as a certificate, fails:** the deletion
    of Lemma M in integer arithmetic rounded up at ε = 27/200, T = 14, ρ = (3/5, 7/10) (`python3 game18.py Hup 8 0 14
    27/200 3/5 7/10 <file.npy>`; 47–55 min per pass) deletes 609 of the 4095 non-empty half-states in pass 1 and all
-   remaining 3486 in pass 2 (upper bounds up to 0.648): no good set (`data/H24_K0.txt`; upper bounds, so a "no"
-   at the 10⁻⁶ level, not a proof). The necessary value there is already small (nec = 0.078 at T = 12,
+   remaining 3486 in pass 2 (every one at failure 0.594–0.648): no good set (`data/H24_K0.txt`; upper bounds, so
+   not a proof, but the margin is 0.46). The necessary value there is already small (nec = 0.078 at T = 12,
    `data/nec24_K0.txt`): what fails is closure of the good set, not survival. Had it stopped at a non-empty H, that pass would have proved S(4, 14, H, 0.135)
    and an exponential lifetime on (1,0),(0,8n). The same machinery certifies S(3, 14, H, 1/2) at 18 cells
    (`data/cert18_K0.txt`, a test: 1/2 is above every threshold).
