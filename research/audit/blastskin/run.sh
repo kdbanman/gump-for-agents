@@ -20,7 +20,8 @@ L = [l.strip() for l in open(f) if l.strip()]
 plan = [l for l in L if l.startswith('PLAN')][0]
 i = max(k for k, l in enumerate(L) if l.startswith('RES'))
 ages = ' '.join(':'.join(l.split()[1:]) for l in L[i + 1:] if l.startswith('AGE'))
-print(f'ROW {tag} | {plan} | {L[i]} | AGE {ages}')
+opt = ' '.join(l for l in L[i + 1:] if l.startswith('OPT'))
+print(f'ROW {tag} | {plan} | {L[i]} {opt} | AGE {ages}')
 EOF
 }
 case "$1" in

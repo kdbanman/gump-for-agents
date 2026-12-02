@@ -10,6 +10,9 @@
     every cell of N, built here from the definition, with (U < T), U assembled as an integer from the same
     generator (xoshiro256++ re-implemented here).  Negative controls: thresholds + 64 in the reference; coins
     before the step; two cells of N swapped; must fail.
+ 3b. the same with SK_ONLY0=1 SK_RELEVANT=1 (only the watched face looked at; coins only on the cells of N that have
+    a real neighbour), N = every cell at depth >= DW under the watched face (DO = 0): the real cells and the drawn
+    coins equal the slow reference in which only those coins are drawn.
  4. the coins' law: per-cell frequency against T / 65536, successive draws and neighbouring hulls uncorrelated;
     negative control: the frequencies tested against bias + 0.01 must fail.
  6. (validate.py darts) SK_M > 0: sk's states = oracle.step followed by the same darts (binomial number by the
@@ -79,7 +82,7 @@ def fake_dens(dep):
     return 0.12 + 0.07 * (dep[:, 0] % 9) + 0.01 * (dep[:, 1] % 3)
 
 
-def trace_check(R, DW, DO, gens, seed, key='depth', neg=None):
+def trace_check(R, DW, DO, gens, seed, key='depth', neg=None, opt=False):
     cells, nb, dep = skgeom.hull(R)
     n = len(cells)
     nbw = nb
@@ -97,8 +100,16 @@ def trace_check(R, DW, DO, gens, seed, key='depth', neg=None):
     N = [i for i, p in enumerate(cells) if DW > 0 and (R - sum(p)) // 2 >= DW and
          min((R - sum(a * b for a, b in zip(s, p))) // 2 for s in skgeom.SIG[1:]) >= DO]
     assert N == list(np.nonzero(inN)[0])
-    info = subprocess.check_output([SK, path, ppath, 'info']).split()
-    assert int(info[1]) == n and int(info[5]) == len(N) and int(info[7]) == n - len(N), info
+    env = dict(os.environ)
+    keep = np.ones(n, bool)
+    Nall = len(N)
+    if opt:      # SK_ONLY0 and SK_RELEVANT: coins only on the cells of N with a real neighbour; the others are not compared
+        env.update(SK_ONLY0='1', SK_RELEVANT='1')
+        rel = [i for i in N if any(nb[i, j] < n and not inN[nb[i, j]] for j in range(12))]
+        keep = ~inN; keep[rel] = True
+        N = rel
+    info = subprocess.check_output([SK, path, ppath, 'info'], env=env).split()
+    assert int(info[1]) == n and int(info[5]) == len(N) and int(info[7]) == n - Nall and int(info[13]) == Nall, info
     Tn = [int(T[i]) for i in N]
     if neg == 'thr':
         Tn = [t + 64 for t in Tn]
@@ -115,7 +126,7 @@ def trace_check(R, DW, DO, gens, seed, key='depth', neg=None):
         for q in range(4):
             for c in np.nonzero(live[q])[0]:
                 f.write(f'{TR[q]} {c}\n')
-    subprocess.check_call([SK, path, ppath, 'trace', ini, str(gens), tr, str(seed)])
+    subprocess.check_call([SK, path, ppath, 'trace', ini, str(gens), tr, str(seed)], env=env)
     ct = np.unpackbits(np.fromfile(tr, np.uint8).reshape(gens + 1, 4, -1), axis=2, bitorder='little')[:, :, :n]
     os.remove(ini); os.remove(tr); os.remove(ppath)
     grids = []
@@ -139,14 +150,14 @@ def trace_check(R, DW, DO, gens, seed, key='depth', neg=None):
                         fl[flat[c]] = v
         for q in range(4):
             og = grids[q].reshape(-1)
-            if int(og.sum()) != int(og[flat].sum()) or not (ct[g, q] == og[flat]).all():
+            if int(og.sum()) != int(og[flat].sum()) or not (ct[g, q] == og[flat])[keep].all():
                 bad = g; break
         if bad is not None:
             break
     tag = {None: '', 'nbr': '; NEGATIVE CONTROL (neighbour entry)', 'thr': '; NEGATIVE CONTROL (thresholds + 64)',
            'swapN': '; NEGATIVE CONTROL (two cells of N swapped)', 'before': '; NEGATIVE CONTROL (coins before the step)'}[neg]
     res = 'MATCH over %d generations' % gens if bad is None else 'MISMATCH at generation %d' % bad
-    print(f'R {R} n {n} DW {DW} DO {DO} |N| {len(N)} key {key}{tag}: {res}; coins written in the 4 hulls: {ncoin} '
+    print(f'R {R} n {n} DW {DW} DO {DO} |N| {Nall}{" (watched face only; coins on the %d with a real neighbour, %d cells compared)" % (len(N), int(keep.sum())) if opt else ""} key {key}{tag}: {res}; coins written in the 4 hulls: {ncoin} '
           f'({nchg} changed a cell)', flush=True)
     return bad is None
 
@@ -262,7 +273,7 @@ def cstat(R, DW, DO, ng, seed):
     return ok and okneg
 
 
-def recount(R, DW, DO, gens, seed, burn=200):
+def recount(R, DW, DO, gens, seed, burn=200, opt=False):
     cells, nb, dep = skgeom.hull(R)
     path = skgeom.write_vessel(R)[0]
     _, _, inN, T, rows = skgeom.plan(R, DW, DO, np.full(len(cells), 0.4166), 'depth')
@@ -270,6 +281,8 @@ def recount(R, DW, DO, gens, seed, burn=200):
     dens = os.path.join(SCR, f'v_dens_{os.getpid()}.txt')
     skgeom.write_plan(ppath, T)
     env = dict(os.environ, SK_DUMP=dpath, SK_DENS='1', SK_DENSOUT=dens)
+    if opt:
+        env.update(SK_ONLY0='1', SK_RELEVANT='1')
     out = subprocess.check_output([SK, path, ppath, 'run', str(seed), str(gens), str(burn), str(gens)], env=env).decode().split('\n')
     w = [l for l in out if l.startswith('RES')][-1].split()
     get = lambda k, m=1: [int(x) for x in w[w.index(k) + 1:w.index(k) + 1 + m]]
@@ -305,7 +318,7 @@ def recount(R, DW, DO, gens, seed, burn=200):
     dd = skgeom.read_dens(dens) * float(open(dens).readline().split()[1]); os.remove(dens)
     facesum = int(round(dd[dep[:, 0] == 0].sum()))
     ok = mine == theirs and consistent and get('settled')[0] == 0 and facesum == c['popsum']
-    print(f'recount R {R} DW {DW} DO {DO} seed {seed}, {gens} generations x 512 hulls, H {H}: exposure {mine[0]}, deaths '
+    print(f'recount R {R} DW {DW} DO {DO}{" (watched face only)" if opt else ""} seed {seed}, {gens} generations x 512 hulls, H {H}: exposure {mine[0]}, deaths '
           f'{c["d"]}, ties {c["ties"]}, young {c["young"]}, dips {c["dips"]} (cut {c["cdip"]}), to one cell {c["hit1"]} '
           f'(cut {c["chit1"]}), population sum {c["popsum"]} (per-cell counts: {facesum}): '
           f'{"equal to the RES line" if ok else "DIFFERENT: " + str(theirs)}', flush=True)
@@ -339,10 +352,14 @@ if __name__ == '__main__':
         ok &= trace_check(R, DW, DO, gens, 41 + R + DW, key)
     for neg in ('thr', 'before', 'swapN'):
         ok &= not trace_check(11, 4, 3, 200, 9, neg=neg)
+    for R, DW, DO, gens, key in ((9, 4, 0, 300, 'orbit'), (11, 4, 0, 200, 'orbit'), (11, 4, 3, 200, 'depth'), (13, 5, 0, 100, 'orbit')):
+        ok &= trace_check(R, DW, DO, gens, 77 + R + DW, key, opt=True)
+    ok &= not trace_check(11, 4, 0, 100, 9, 'orbit', neg='thr', opt=True)
     ok &= cstat(11, 1, 3, 4000, 5)
     ok &= cstat(13, 4, 3, 2000, 6)
     ok &= recount(9, 0, 0, 30000, 11)
     ok &= recount(9, 4, 3, 30000, 12)
     ok &= recount(9, 1, 1, 30000, 13)
+    ok &= recount(9, 4, 0, 30000, 14, opt=True)
     print('VALIDATION PASSED' if ok else 'VALIDATION FAILED')
     sys.exit(0 if ok else 1)
