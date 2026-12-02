@@ -134,3 +134,10 @@ letter and false in its use: the middle values come after most of the rarity has
 | 3. (block 1) L = 5, \|Δ\| < 0.02 at both 63 and 84 | 55% | **true** as point values (−0.006 ± 0.013, −0.003 ± 0.037), not resolved at 84 |
 | 16. 63 cells: mean p(k) ≥ 0.5 for every k ≤ 4 and ≤ 0.05 for every k ≥ 9 | 60% | **false**: 0.709 at k = 4, but 0.073 at k = 9 (≤ 0.05 from k = 10) |
 | 16. share of deaths with p(6) ≥ 0.9 above 30% | 55% | **false**: 0.027 (the fate is not sealed six generations ahead) |
+
+## Block 8 (06:09 UTC; before the 96-cell q-paths, `ffsw 1 17 32 qpath 213 …`, 100 deaths, are run)
+
+26. The caps G of Result 6 on the 96-cell tube (1,17),(0,32): population and Φ coordinates ≤ 3.5: **80%**; the 16-clone
+    share's cap in [3, 6]: **75%**; the exact committor's cap at θ = e^−8 below 61 (its 84-cell value): **65%**.
+27. 96 cells: median number of generations with 0.1 < q < 0.9 equal to 3: **60%**; median largest one-generation rise
+    of ln q ≥ 4.74 (the 84-cell value): **55%**; median ln q at j = +2 (the state that fixes the boom) below −4.70: 55%.
