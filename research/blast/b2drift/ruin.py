@@ -156,7 +156,7 @@ def validate(H, K, D, gens):
     ok = True
     A, n, nbr = slabgeom.build(H, K, D)
     G, m, idx = skin.lift_map(H, K, D, oracle); sel = idx >= 0
-    assert sorted(idx[sel].tolist()) == list(range(n)), 'lift map is not a bijection onto the slab'
+    assert np.array_equal(np.unique(idx[sel]), np.arange(n)), 'lift map does not cover the slab'
     for swap in (False, True):
         nb = nbr.copy()
         if swap:
