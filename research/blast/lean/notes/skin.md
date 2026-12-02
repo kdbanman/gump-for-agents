@@ -290,8 +290,9 @@ constant is the ratio of the upper vector's extreme entries and is useless as a 
 64 states evaluates both vectors (`Data.rowK`). numpy [measured]: λ = 0.928798453916, the same to 15 digits as
 the chain killed at the face alone (`skin_numpy.py --long`, §6: 0.9287984539, ln τ 2.6422407461): on this face
 the firewall removes no class of positive eigenvalue; the killed chain has one class of 912 states (λ), 63 states
-that reach it and 2,602 that cannot (all transient, spectral radius 0). The face-killed chain from the band-dead
-states is deterministic and dies within a few steps on this face (it has no still life in a layer of 3 cells).
+that reach it and 2,602 that cannot (all transient, spectral radius 0). On this face the band-dead states with a
+live face run deterministically to a dead face (§3: every state of the face chain at d = 4 reaches a dead face),
+so killing them early changes no eigenvalue.
 
 **Wrapped faces in general**: λ < 1 is not proved. [measured, `skin_frozen.py torus`, SAT with a positive
 control]: on the tori (1,0),(0,1); (1,0),(0,2); (1,1),(0,2); (2,0),(0,2); (1,0),(0,3); (1,1),(0,3); (2,1),(0,3);

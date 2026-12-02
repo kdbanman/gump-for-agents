@@ -343,8 +343,9 @@ theorem bndS_shapes (ε : ℝ) (W : ℕ → ℝ) : ∀ f (p : ZMod L) n, bndS W 
       simp only [shapesF, Tf]
       rw [bndS_append, bndS_flatMap, list_sum_range]
       congr 1
-      · simp only [bndS, List.map_map]
-        rw [← List.sum_map_mul_left, ← bndS_shapes ε W f (p + 1) n, bndS]
+      · rw [← bndS_shapes ε W f (p + 1) n]
+        simp only [bndS, List.map_map]
+        rw [← List.sum_map_mul_left]
         congr 1; refine List.map_congr_left fun t _ => ?_; simp [bndT, mul_assoc]
       · refine sum_congr rfl fun i _ => ?_
         rw [← bndS_shapes ε W f _ (n - i - min (n - i) 3)]
@@ -410,12 +411,12 @@ theorem maxgap_overlap {y : σ} {a a' : ZMod L} {m m' : ℕ} (h : maxgap live y 
     · exfalso; apply hl
       have := hd' (k' - k - 1) (by omega)
       rwa [show a' + ((k' - k - 1 : ℕ) : ZMod L) = a - 1 by
-        rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; linear_combination he] at this
+        rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; linear_combination -he] at this
     · exact heq
     · exfalso; apply hl'
       have := hd (k - k' - 1) (by omega)
       rwa [show a + ((k - k' - 1 : ℕ) : ZMod L) = a' - 1 by
-        rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; linear_combination -he] at this
+        rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; linear_combination he] at this
   subst hkk
   have haa : a = a' := by linear_combination he
   subst haa
@@ -424,6 +425,9 @@ theorem maxgap_overlap {y : σ} {a a' : ZMod L} {m m' : ℕ} (h : maxgap live y 
   · exact absurd (hd' m hlt) hr
   · exact heq
   · exact absurd (hd m' hgt) hr'
+
+/-- Two arcs share no site. -/
+def disj (γ γ' : ZMod L × ℕ) : Prop := ∀ k : ℕ, k < γ.2 → ∀ k' : ℕ, k' < γ'.2 → γ.1 + (k : ZMod L) ≠ γ'.1 + (k' : ZMod L)
 
 /-! ### Products of shape sums -/
 
@@ -479,7 +483,7 @@ theorem prodTerms_coef {ε : ℝ} (hε : 0 ≤ ε) : ∀ Γ : List (ZMod L × �
 /-- The parents of a term of a product over pairwise disjoint arcs of length < L start at distinct sites, each
 inside one of the arcs. -/
 theorem prodTerms_parents (ε : ℝ) : ∀ Γ : List (ZMod L × ℕ), (∀ γ ∈ Γ, γ.2 < L) →
-    Γ.Pairwise (fun γ γ' => ∀ k < γ.2, ∀ k' < γ'.2, γ.1 + (k : ZMod L) ≠ γ'.1 + k') →
+    Γ.Pairwise disj →
     ∀ t ∈ prodTerms (Γ.map (fun γ => shapesF ε γ.2 γ.1 γ.2)),
       (∀ q ∈ t.2, ∃ γ ∈ Γ, ∃ k < γ.2, q.1 = γ.1 + k) ∧ (t.2.map Prod.fst).Nodup
   | [], _, _, t, ht => by simp [prodTerms] at ht; rw [ht]; simp
