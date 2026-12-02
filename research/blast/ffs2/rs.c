@@ -364,16 +364,25 @@ static int fallsmode(int argc, char **argv) {
     long t = 0, nfall = 0, nfate = 0, nrd = 0, ndeathf = 0; double expo = 0, dwatch = 0, dany = 0;
     int wjob[W], wstep[W]; u64 wdone[W], wdead[W]; for (int w = 0; w < W; w++) wjob[w] = -1;
     static Job wj[W];
-    int resW[W], resO[W], resR[W];
+    int resW[W], resO[W], resR[W], resWQ[W], resRQ[W];
     u64 *stb = malloc(8 * NRW + 8);
     memcpy(sring, M.S, 8 * SW);
+    /* RS_FATETILT=k:q,...,*:q : in FATE jobs, copies 32..63 draw every coin from the tilted law (leverage test) */
+    static unsigned FQ16[MAXC]; int fatetilt = 0;
+    if (getenv("RS_FATETILT")) { double qk[64]; for (int k = 0; k < 64; k++) qk[k] = pk[k];
+        char buf[1024]; strncpy(buf, getenv("RS_FATETILT"), 1023); buf[1023] = 0; double deep = -1; int set[64] = {0};
+        for (char *tok = strtok(buf, ","); tok; tok = strtok(0, ",")) { char *c = strchr(tok, ':'); if (!c) return 2; *c = 0;
+            if (tok[0] == '*') deep = atof(c + 1); else { int k = atoi(tok); qk[k] = atof(c + 1); set[k] = 1; } }
+        for (int k = 0; k < 64; k++) if (!set[k] && deep >= 0) qk[k] = deep;
+        for (int j = 0; j < NCO; j++) FQ16[coinc[j]] = (unsigned)llround(qk[dep[0][coinc[j]]] * 65536.0);
+        fatetilt = 1; printf("FATETILT"); for (int k = 0; k <= R; k++) if (qk[k] != pk[k]) printf(" %d:%.4f->%.4f", k, pk[k], qk[k]); printf("\n"); }
     for (;;) {
         int maindone = t >= gens;
         /* worker: fill idle words, one generation */
         int busy = 0;
         for (int w = 0; w < W; w++) {
             if (wjob[w] < 0 && qh < nj) {
-                wj[w] = jq[qh++]; Job *J = &wj[w]; wjob[w] = 1; wstep[w] = 0; wdone[w] = 0; wdead[w] = 0; resW[w] = resO[w] = resR[w] = 0;
+                wj[w] = jq[qh++]; Job *J = &wj[w]; wjob[w] = 1; wstep[w] = 0; wdone[w] = 0; wdead[w] = 0; resW[w] = resO[w] = resR[w] = resWQ[w] = resRQ[w] = 0;
                 if (J->type == J_REPLAY || J->type == J_CONTROL) { for (int i = 0; i < 64; i++) load(Wk.S, 64 * w + i, J->st + (size_t)i * NRW); for (int i = 0; i < 64; i++) Fw[64 * w + i] = J->Fst[i]; }
                 else { loadword(Wk.S, w, J->st); for (int i = 0; i < 64; i++) Fw[64 * w + i] = J->Fa; }
             }
@@ -381,6 +390,11 @@ static int fallsmode(int argc, char **argv) {
         }
         if (busy && (maindone || nj - qh >= W || 1)) {
             coins(Wk.S);
+            if (fatetilt) { u64 hm[W]; int anyf = 0;
+                for (int w = 0; w < W; w++) { hm[w] = (wjob[w] >= 0 && wj[w].type == J_FATE) ? 0xffffffff00000000ULL : 0; anyf |= hm[w] != 0; }
+                if (anyf) for (int j = 0; j < NCO; j++) { int c = coinc[j]; unsigned q = FQ16[c]; u64 xq[8] = {0}, r[8];
+                    for (int i = __builtin_ctz(q); i < 16; i++) { vnext(r); if ((q >> i) & 1) for (int w = 0; w < 8; w++) xq[w] |= r[w]; else for (int w = 0; w < 8; w++) xq[w] &= r[w]; }
+                    for (int w = 0; w < W; w++) Wk.S[W * c + w] = (Wk.S[W * c + w] & ~hm[w]) | (xq[w] & hm[w]); } }
             for (int w = 0; w < W; w++) if (wjob[w] >= 0) { Job *J = &wj[w];
                 if (J->type == J_REPLAY || J->type == J_SELF) for (int j = 0; j < NCO; j++) {
                     int bit = (J->cn[(size_t)wstep[w] * ((NCO + 63) / 64) + (j >> 6)] >> (j & 63)) & 1;
@@ -395,11 +409,14 @@ static int fallsmode(int argc, char **argv) {
                 if (J->type == J_FATE) {
                     u64 open = ~wdone[w];
                     u64 e = emp[w] & open, ew = e & wd[w];
+                    resWQ[w] += __builtin_popcountll(ew >> 32);
                     resW[w] += __builtin_popcountll(ew); resO[w] += __builtin_popcountll(e & ~wd[w]); wdone[w] |= e;
                     u64 rec = 0; for (int i = 0; i < 64; i++) if (((open & ~e) >> i) & 1) if (Fw[64 * w + i] >= FREC) rec |= 1ULL << i;
-                    resR[w] += __builtin_popcountll(rec); wdone[w] |= rec;
+                    resR[w] += __builtin_popcountll(rec); resRQ[w] += __builtin_popcountll(rec >> 32); wdone[w] |= rec;
                     if (wdone[w] == ~0ULL || wstep[w] >= 400) {
-                        printf("FATE %d prev %d now %d min %d watched %d other %d recovered %d open %d gens %d\n", J->fid, J->Fb, J->Fa, J->fresh, resW[w], resO[w], resR[w], 64 - resW[w] - resO[w] - resR[w], wstep[w]);
+                        printf("FATE %d prev %d now %d min %d watched %d other %d recovered %d open %d gens %d", J->fid, J->Fb, J->Fa, J->fresh, resW[w], resO[w], resR[w], 64 - resW[w] - resO[w] - resR[w], wstep[w]);
+                        if (fatetilt) printf(" watchedHI %d recoveredHI %d", resWQ[w], resRQ[w]);
+                        printf("\n");
                         free(J->st); wjob[w] = -1;
                     }
                     continue;

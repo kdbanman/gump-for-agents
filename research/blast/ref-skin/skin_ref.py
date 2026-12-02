@@ -464,10 +464,55 @@ def surv_check(lists):
         print(f"{tag}: max_x,t<=400 P_x(T > t) / {r}^t = {worst:.3f} (Lean's constant {C})")
 
 
+def batched_step(h, m, birth=oracle.BIRTH, survive=oracle.SURVIVE, offsets=oracle.offsets):
+    """oracle.step's code on an array (N, N, N, B): B configurations at once (axis 3 is the batch)."""
+    new = np.zeros_like(h)
+    for a in range(3):
+        cnt = np.zeros(h.shape, np.int8)
+        for o in offsets(a):
+            cnt += np.roll(h, tuple(-d for d in o), axis=(0, 1, 2))
+        born = (h == 0) & np.isin(cnt, birth)
+        stay = (h == 1) & np.isin(cnt, survive)
+        new[m[a][..., None] & (born | stay)] = 1
+    return new
+
+
+def batched_row(st, x, M):
+    """next(x, w) for every w < 2^M by one batched step on the torus stepper's array."""
+    B = 1 << M
+    h = np.zeros((st.N,) * 3 + (B,), np.int8)
+    for i, ix in enumerate(st.sr):
+        if (x >> i) & 1:
+            h[ix] = 1
+    for j, ix in enumerate(st.sc):
+        col = np.array([(w >> j) & 1 for w in range(B)], np.int8)
+        h[ix] = col[None, :]
+    n = batched_step(h, st.m)
+    out = np.zeros(B, np.int64)
+    for i, ix in enumerate(st.sr):
+        v = n[ix]                                   # (sites, B)
+        assert (v.min(0) == v.max(0)).all()
+        out |= v[0].astype(np.int64) << i
+    return [int(t) for t in out]
+
+
 def thin4(lists):
-    """The thin wrapped face at d = 4 (notes, section 6: lambda = 0.9287984539, at the face or at the empty skin)."""
+    """The thin wrapped face at d = 4 (notes, section 6: lambda = 0.9287984539, at the face or at the empty skin).
+    The batched step is first checked against oracle.step itself: every row of torus 1 0 1 3 and 64 rows of 1 0 1 4."""
+    rng = random.Random(4)
+    for tag, xs in (("torus 1 0 1 3", range(512)), ("torus 1 0 1 4", rng.sample(range(4096), 64))):
+        real, coin = lists[tag]
+        st = stepper(tag, real, coin)
+        bad = 0
+        for x in xs:
+            row = batched_row(st, x, len(coin))
+            ref = [st.next(x, w) for w in range(1 << len(coin))]
+            bad += sum(a != b for a, b in zip(row, ref))
+        print(f"batched step against oracle.step, {tag}: {len(xs)} rows x {1 << len(coin)}, {bad} differences")
     tag = "torus 1 0 1 4"
-    full = oracle_tables(lists, [tag])
+    real, coin = lists[tag]
+    st = stepper(tag, real, coin)
+    full = {tag: [batched_row(st, x, len(coin)) for x in range(1 << len(real))]}
     rows = full[tag]
     M = len(lists[tag][1])
     A = len(lists[tag][0])

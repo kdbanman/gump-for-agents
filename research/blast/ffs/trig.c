@@ -11,8 +11,8 @@
  *       TRIG_OWNX=x: own_fresh runs x batches of 512 copies (default 1). TRIG_FULLV=0: only own_own, own_fresh, oth_own,
  *       oth_fresh. LF = 0 makes every counted death of an armed lane a "fall" (replays of deaths).
  *       TRIG_MIX="3,7,...": transplant variants mixM: in every eligible lane (its own state at t - k), l's real cells of
- *       the depth classes in the bit mask M (bit 0 face, 1 layer 1, 2 layer 2, 3 depth >= 3 and the other faces' real
- *       cells there) replace the lane's own; fresh coins; TRIG_OWNX batches. mix3 = l's face and layer 1 on other baths.
+ *       the depth classes in the bit mask M (bit d = depth d under the watched face, d = 0..3; bit 4 = depth >= 4, the other faces' real
+ *       layers) replace the lane's own; fresh coins; TRIG_OWNX batches. mix3 = l's face and layer 1 on other baths; mix31 = all.
  *
  * Time convention: X_s = the real cells at time s, C_s = the coins drawn just before the step s -> s+1 (they are read
  * by that step only). sring_[s % KR] holds (X_s, C_s) for every lane. A fall at time t is made by X_{t-k} and
@@ -90,7 +90,7 @@ static void bcast_cells(const u64 *src, const int *cells, int nc, int l) {      
 static int cgrp[4096];       /* group of coin i: 4, 5 or 6 (= depth >= 6) */
 /* mode: own (1) or other (0) states; coinmask(lag j, coin group) says whether lane l's coin is imposed */
 static int mixmask = 0, *mcell, nmcell;    /* transplant: l's real cells whose depth class is in mixmask go into every eligible lane */
-static int dclass(int c) { return dep0[c] <= 2 ? dep0[c] : 3; }       /* 0 face, 1, 2, 3 = depth >= 3 (and the other faces' real layers there) */
+static int dclass(int c) { return dep0[c] <= 3 ? dep0[c] : 4; }       /* 0 face, 1, 2, 3; 4 = depth >= 4 (the other faces' real layers) */
 static int replay(long t, int l, int k, int own, int lagfresh, int depfresh, int allfresh, const uint8_t *elig, int *nel) {
   memcpy(a, sring_[(t - k) % KR], (size_t)(n + 1) * W * 8);
   if (own) bcast_cells(sring_[(t - k) % KR], rcell, nreal, l);
