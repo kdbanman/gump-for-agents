@@ -1,0 +1,36 @@
+R=9 (510 cells) gump seed 101: 3 soups x 1000 generations: identical (state, watched population, 8 face-empty flags)
+R=9 (510 cells) gump seed 202: 3 soups x 1000 generations: identical (state, watched population, 8 face-empty flags)
+R=9 negative control (RS_NEGCTL=1): FAILS as it must, first at lane 0 gen 1
+R=9 skin d=3 (real 474, coins read 36, unread 0): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 1.69 (n >= 8073)
+R=9 skin d=4 (real 483, coins read 27, unread 0): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 0.82 (n >= 8073)
+R=9 skin d=6 (real 501, coins read 9, unread 0): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 0.61 (n >= 8073)
+R=9 skin d=4 negative control: FAILS as it must, first at lane 0 gen 1
+R=11 (876 cells) gump seed 101: 3 soups x 1000 generations: identical (state, watched population, 8 face-empty flags)
+R=11 (876 cells) gump seed 202: 3 soups x 1000 generations: identical (state, watched population, 8 face-empty flags)
+R=11 negative control (RS_NEGCTL=1): FAILS as it must, first at lane 0 gen 1
+R=11 skin d=3 (real 762, coins read 108, unread 6): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 1.33 (n >= 16146)
+R=11 skin d=4 (real 780, coins read 93, unread 3): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 1.65 (n >= 16146)
+R=11 skin d=6 (real 819, coins read 57, unread 0): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 1.70 (n >= 16146)
+R=11 skin d=4 negative control: FAILS as it must, first at lane 0 gen 1
+R=13 (1386 cells) gump seed 101: 3 soups x 1000 generations: identical (state, watched population, 8 face-empty flags)
+R=13 (1386 cells) gump seed 202: 3 soups x 1000 generations: identical (state, watched population, 8 face-empty flags)
+R=13 negative control (RS_NEGCTL=1): FAILS as it must, first at lane 0 gen 1
+R=13 skin d=3 (real 1122, coins read 228, unread 36): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 1.57 (n >= 24219)
+R=13 skin d=4 (real 1152, coins read 207, unread 27): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 2.46 (n >= 24219)
+R=13 skin d=6 (real 1218, coins read 159, unread 9): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 1.26 (n >= 24219)
+R=13 skin d=4 negative control: FAILS as it must, first at lane 0 gen 1
+R=15 (2064 cells) gump seed 101: 3 soups x 1000 generations: identical (state, watched population, 8 face-empty flags)
+R=15 (2064 cells) gump seed 202: 3 soups x 1000 generations: identical (state, watched population, 8 face-empty flags)
+R=15 negative control (RS_NEGCTL=1): FAILS as it must, first at lane 0 gen 1
+R=15 skin d=3 (real 1554, coins read 396, unread 114): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 2.39 (n >= 32292)
+R=15 skin d=4 (real 1599, coins read 369, unread 96): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 1.68 (n >= 32292)
+R=15 skin d=6 (real 1698, coins read 309, unread 57): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 3.62 (n >= 32292)
+R=15 skin d=4 negative control: FAILS as it must, first at lane 0 gen 1
+R=17 (2934 cells) gump seed 101: 3 soups x 1000 generations: identical (state, watched population, 8 face-empty flags)
+R=17 (2934 cells) gump seed 202: 3 soups x 1000 generations: identical (state, watched population, 8 face-empty flags)
+R=17 negative control (RS_NEGCTL=1): FAILS as it must, first at lane 0 gen 1
+R=17 skin d=3 (real 2058, coins read 612, unread 264): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 2.89 (n >= 40365)
+R=17 skin d=4 (real 2121, coins read 579, unread 234): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 1.83 (n >= 40365)
+R=17 skin d=6 (real 2259, coins read 507, unread 168): 3 lanes x 300 generations: real cells = oracle rule on (real, coins) every generation; classes/P16 ok; coin frequency by depth max |z| 1.23 (n >= 40365)
+R=17 skin d=4 negative control: FAILS as it must, first at lane 0 gen 1
+VALIDATION PASSED

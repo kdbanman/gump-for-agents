@@ -327,19 +327,22 @@ int main(int argc, char **argv) {
             coins(B.S);
             for (int c = 0; c < NC; c++) if (cls[c] != 1) for (int w = 0; w < W; w++) if (B.S[W * c + w] != pre[W * c + w]) outside += 1;
             for (int j = 0; j < NCO; j++) { int c = coinc[j], k = dep[0][c]; n[k] += LANES; for (int w = 0; w < W; w++) a[k] += __builtin_popcountll(B.S[W * c + w]); }
-            for (int j = 0; j + 1 < NCO; j++) for (int w = 0; w < W; w++) { u64 x = B.S[W * coinc[j] + w], y = B.S[W * coinc[j + 1] + w]; pn += 64; p1a += __builtin_popcountll(x); p1b += __builtin_popcountll(y); p11 += __builtin_popcountll(x & y); }
-            for (int j = 0; j < NCO; j++) for (int w = 0; w < W; w++) { u64 x = B.S[W * coinc[j] + w], y = (x >> 1) | (B.S[W * coinc[j] + (w + 1) % W] << 63); ln_ += 64; l1a += __builtin_popcountll(x); l1b += __builtin_popcountll(y); l11 += __builtin_popcountll(x & y); }
+            /* covariances about each cell's own bias q = P16/65536: sum of (x - qx)(y - qy) */
+#define COV(x, y, qx, qy) (__builtin_popcountll((x) & (y)) - (qy) * __builtin_popcountll(x) - (qx) * __builtin_popcountll(y) + 64 * (qx) * (qy))
+            for (int j = 0; j + 1 < NCO; j++) for (int w = 0; w < W; w++) { u64 x = B.S[W * coinc[j] + w], y = B.S[W * coinc[j + 1] + w]; double qx = P16[coinc[j]] / 65536.0, qy = P16[coinc[j + 1]] / 65536.0; pn += 64; p11 += COV(x, y, qx, qy); }
+            for (int j = 0; j < NCO; j++) for (int w = 0; w < W; w++) { u64 x = B.S[W * coinc[j] + w], y = (x >> 1) | (B.S[W * coinc[j] + (w + 1) % W] << 63); double q = P16[coinc[j]] / 65536.0; ln_ += 64; l11 += COV(x, y, q, q); }
             memcpy(pre, B.S, sizeof(u64) * W * (NC + 1));
             coins(B.S);
-            for (int j = 0; j < NCO; j++) for (int w = 0; w < W; w++) { u64 x = pre[W * coinc[j] + w], y = B.S[W * coinc[j] + w]; tn += 64; t1a += __builtin_popcountll(x); t1b += __builtin_popcountll(y); t11 += __builtin_popcountll(x & y); }
+            for (int j = 0; j < NCO; j++) for (int w = 0; w < W; w++) { u64 x = pre[W * coinc[j] + w], y = B.S[W * coinc[j] + w]; double q = P16[coinc[j]] / 65536.0; tn += 64; t11 += COV(x, y, q, q); }
         }
         printf("COINTEST R %d D %d NC %d real %d coins-read %d coins-unread %d reps %d coin32 %d: words changed outside the read coins: %.0f\n", R, D, NC, NR, NCO, NC - NR - NCO, reps, coin32, outside);
         for (int k = 0; k < 64; k++) if (n[k] > 0) { double p = pk[k], q = (double)llround(p * 65536.0) / 65536.0, f = a[k] / n[k], s = sqrt(p * (1 - p) / n[k]);
             printf("COINTEST depth %d bias %.5f (P16/65536 %.6f) n %.0f freq %.6f z %+.2f; against bias+0.002: z %+.1f\n", k, p, q, n[k], f, (f - q) / s, (f - q - 0.002) / s); }
         double cv;
-        cv = p11 / pn - (p1a / pn) * (p1b / pn); printf("COINTEST covariance, consecutive coin cells, same lane: %+.2e (z %+.2f)\n", cv, cv / (0.2433 / sqrt(pn)));
-        cv = l11 / ln_ - (l1a / ln_) * (l1b / ln_); printf("COINTEST covariance, adjacent lanes, same cell: %+.2e (z %+.2f)\n", cv, cv / (0.2433 / sqrt(ln_)));
-        cv = t11 / tn - (t1a / tn) * (t1b / tn); printf("COINTEST covariance, one cell in two successive draws: %+.2e (z %+.2f)\n", cv, cv / (0.2433 / sqrt(tn)));
+        cv = p11 / pn; printf("COINTEST covariance (about each cell's bias), consecutive coin cells, same lane: %+.2e (z %+.2f)\n", cv, cv / (0.2433 / sqrt(pn)));
+        cv = l11 / ln_; printf("COINTEST covariance, adjacent lanes, same cell: %+.2e (z %+.2f)\n", cv, cv / (0.2433 / sqrt(ln_)));
+        cv = t11 / tn; printf("COINTEST covariance, one cell in two successive draws: %+.2e (z %+.2f)\n", cv, cv / (0.2433 / sqrt(tn)));
+        (void)p1a; (void)p1b; (void)l1a; (void)l1b; (void)t1a; (void)t1b;
         return 0;
     }
     if (!strcmp(mode, "dens")) {
@@ -423,7 +426,7 @@ int main(int argc, char **argv) {
                     }
                     int b = depthOf[F[l]];
                     if (b < wlvl[l]) { wlvl[l] = 0; nact--; continue; }
-                    whist[F[l]] += wt[b];
+                    whist[F[l]] += wt[b < wdep[l] ? b : wdep[l]];   /* at a down-crossing the carrier stands for all its copies */
                     if (b > wdep[l]) { extract(Wk.S, l, stbuf); spawn(stbuf, wdep[l], b, F[l]); }
                     wdep[l] = b;
                 }
@@ -443,7 +446,7 @@ int main(int argc, char **argv) {
                     if (age[l] < 200) continue;
                     if (age[l] == 200) dcur[l] = 0;
                     int b = depthOf[F[l]];
-                    if (counted) { hist[F[l]] += 1; whist[F[l]] += wt[b]; }
+                    if (counted) { hist[F[l]] += 1; whist[F[l]] += wt[b < dcur[l] ? b : dcur[l]]; }
                     if (b > dcur[l]) { extract(M.S, l, stbuf); spawn(stbuf, dcur[l], b, F[l]); }
                     dcur[l] = b;
                 }

@@ -1,6 +1,6 @@
 # ffs2: forecasts (each block committed before the first look at its rows)
 
-## Block 1 (2026-12-02 04:49 UTC; before any lifetime row of rs.c has been looked at beyond a 0.6 s timing run)
+## Block 1 (2026-12-02 04:24 UTC, commit ce2905b; before any lifetime row of rs.c has been looked at beyond a 0.6 s timing run)
 
 Validation rows. Δ is always against gump on the same code unless a number is quoted.
 

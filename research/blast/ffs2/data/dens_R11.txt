@@ -1,0 +1,10 @@
+DENSRUN R 11 NC 876 face 63 seed 9002 gens 200000 expo 102117391 deaths 116 any 899 facemean 31.2530
+DENS 0 n 3 first 0.51559 second 0.51563 all 0.51561
+DENS 1 n 9 first 0.43011 second 0.43014 all 0.43013
+DENS 2 n 9 first 0.40938 second 0.40934 all 0.40936
+DENS 3 n 18 first 0.41490 second 0.41488 all 0.41489
+DENS 4 n 18 first 0.41656 second 0.41657 all 0.41656
+DENS 5 n 21 first 0.41564 second 0.41566 all 0.41565
+DENS 6 n 21 first 0.41566 second 0.41563 all 0.41565
+DENS 7 n 18 first 0.41656 second 0.41654 all 0.41655
+DENS 8 n 18 first 0.41489 second 0.41489 all 0.41489
