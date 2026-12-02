@@ -88,11 +88,18 @@ class Graph:
         return np.zeros(self.n + 1, np.uint8)
 
     def step(self, s, n=1, rule=GUMP):
-        L = lib(); a = np.ascontiguousarray(s); b = np.empty_like(a)
-        for _ in range(n):
-            L.gstep(a.ctypes.data, b.ctypes.data, self.nb.ctypes.data, self.n, rule[0], rule[1])
-            a, b = b, a
-        return a.copy() if n % 2 == 0 and n > 0 and a is s else a
+        """n generations; the input is never written to."""
+        L = lib(); a = np.ascontiguousarray(s)
+        if n == 0:
+            return a.copy()
+        cur = np.empty_like(a)
+        L.gstep(a.ctypes.data, cur.ctypes.data, self.nb.ctypes.data, self.n, rule[0], rule[1])
+        if n > 1:
+            oth = np.empty_like(a)
+            for _ in range(n - 1):
+                L.gstep(cur.ctypes.data, oth.ctypes.data, self.nb.ctypes.data, self.n, rule[0], rule[1])
+                cur, oth = oth, cur
+        return cur
 
     def step_py(self, s, rule=GUMP):
         cnt = s[self.nb].sum(1)
