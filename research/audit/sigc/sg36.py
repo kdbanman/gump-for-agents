@@ -36,7 +36,7 @@ SIG_UNIT = KS - 24
 UB = 24                                   # the array's top unit (asserted dead: nothing reaches it, T2 on x+-y-z <= 39)
 
 
-def ring_patterns(cells1, flips=()):
+def ring_patterns(cells1, flips=(), down=True):
     """A 2-unit-periodic state given at generation 1 on a ring of 96 units -> P[t % 4][parity] = cells of one unit
     relative to that unit, after checking period 4 in time, period 2 in space, and the rigid motion."""
     R = T.Tube(0, 96, ring=True)
@@ -50,7 +50,7 @@ def ring_patterns(cells1, flips=()):
     for g in range(1, 5):
         U = R.units(seq[g])
         assert all(np.array_equal(U[k], U[k % 2]) for k in range(96)), 'not of period 2 units'
-        assert np.array_equal(np.roll(U, -1, axis=0), R.units(seq[g + 2])), 'two generations are not one unit down'
+        assert np.array_equal(np.roll(U, -1 if down else 1, axis=0), R.units(seq[g + 2])), 'two generations are not one unit along'
         P[g % 4] = [frozenset(R.base[i] for i in np.nonzero(U[par])[0]) for par in (0, 1)]
     return P, least
 
@@ -67,6 +67,12 @@ def patterns():
         _pat['train'], _pat['train_period'] = ring_patterns(tr1)
         _pat['S'], _pat['S_period'] = ring_patterns(tr1, [T.tr(c, 2 * k) for k in range(48) for c in H])
     return _pat
+
+
+def train_patterns(frame):
+    """P[t % 4][parity] for the plain train of a frame ('5f': moving down the units, 'fb': moving up)."""
+    R = T.Tube(0, 96, ring=True)
+    return ring_patterns(R.cells(R.step(R.arr(objs.train0(frame, 0, 96)))), down=frame == '5f')[0]
 
 
 def pat_arr(tb, name, t, ua, ub):
