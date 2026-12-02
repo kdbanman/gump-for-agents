@@ -758,9 +758,16 @@ _Last updated 2026-11-14 by the lead._
   CLAIMS PK1; ledger 239: A 122, B 103, C 13, D 1; `research/audit/blastprice/`). The population chain is short of
   the face's lifetime by 0.0205 ± 0.0001 in ln τ at 45 cells and 0.0011 ± 0.0001 at 63, as that session's referee
   has it. No outside agent was put on `price`; the rest of it (the carried price 0.2110, rule P, the rim mix) is
-  refereed inside that session only. **No agent is running and no run is going.** Next, one at a time: the 108-cell
-  RESTART rows; reading `Skin.P` with `weight_cylinder` against the brief's chain; `four`, `ffsw`, `b2tube`. The
-  owner's say is still owed on building the Lean proofs.
+  refereed inside that session only. **No agent is running and no run is going.** 23:44 UTC: pull request 49 merged
+  after CI (main 6e1bd2e); no pull request is open; the other session's branch is still at its commit of 12:29 UTC.
+  What is left of that session's day, in the order the lead would take it, one agent at a time: reading `Skin.P`
+  with `weight_cylinder` against the brief's chain (by reading, no build); `ffsw` (how a wrapped face dies); `four`
+  (mostly covered by CLAIMS X8); `b2tube`. **The 108-cell RESTART rows cannot be checked cheaply from outside:** a
+  face of 108 cells dies about once in 10¹⁰ generations, so brute force needs some 90 core-hours for a thousand
+  deaths and a second sampler would have to be written and validated first (CLAIMS X6 already says the sampler's
+  error at 108 cells is not to be trusted). They stay unchecked until someone decides they are worth that. The
+  owner's say is still owed on building the Lean proofs. The overview (Version 23) shows 238 claims; the ledger has
+  239 since PK1: republish with the next real update.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
