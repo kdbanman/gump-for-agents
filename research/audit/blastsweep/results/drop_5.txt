@@ -5,3 +5,6 @@ DROP H 2 K 2 D 48 L 5 M 4 cells 24 BURN 70 REC 30 seed 6041 trials 1024000 dead 
 DROP H 2 K 2 D 48 L 5 M 5 cells 30 BURN 70 REC 30 seed 6051 trials 1536000 dead 2641 alive_small 3 mean_pop_alive 111.6 tdead: 61 365 522 474 355 284 198 131 88 55 43 19 21 8 4 4 2 1 1 2 2 0 0 1 0 0 0 0 0 0 0
 DROP H 2 K 2 D 48 L 5 M 6 cells 36 BURN 70 REC 30 seed 6061 trials 2560000 dead 1391 alive_small 2 mean_pop_alive 114.7 tdead: 29 129 247 271 197 166 111 89 46 29 26 19 13 6 2 5 2 0 1 2 0 0 0 0 0 1 0 0 0 0 0
 DROP H 2 K 2 D 48 L 5 M 7 cells 42 BURN 70 REC 30 seed 6071 trials 6144000 dead 992 alive_small 9 mean_pop_alive 117.8 tdead: 15 84 180 153 144 123 88 56 48 38 25 15 12 3 5 1 0 0 1 0 1 0 0 0 0 0 0 0 0 0 0
+DROP H 2 K 2 D 48 L 5 M 8 cells 48 BURN 70 REC 30 seed 6081 trials 10240000 dead 556 alive_small 8 mean_pop_alive 120.9 tdead: 8 43 66 103 86 80 51 40 32 18 11 2 4 3 2 2 3 1 0 0 0 0 1 0 0 0 0 0 0 0 0
+DROP H 2 K 2 D 48 L 5 M 8 cells 48 BURN 70 REC 30 seed 6082 trials 10240000 dead 521 alive_small 13 mean_pop_alive 120.9 tdead: 4 42 69 87 72 81 54 36 18 23 12 7 8 4 2 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+DROP H 2 K 2 D 48 L 5 M 9 cells 54 BURN 70 REC 30 seed 6091 trials 20480000 dead 321 alive_small 26 mean_pop_alive 124.0 tdead: 1 23 50 64 56 36 21 26 13 7 5 4 5 2 3 0 3 1 0 0 1 0 0 0 0 0 0 0 0 0 0
