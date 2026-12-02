@@ -147,7 +147,9 @@ only3 / only4 = 29.4 (1σ range 19.2 .. 61.0); theirs 16 ± 4
    `U3del64` (3 seeds), `U3hi`, `U3rnd`, `U3cell`. The README's test pooled eleven images of two kinds (with and
    without the spatial law) against one coin row of ± 0.005; separated, the two kinds differ by 5.7 σ in my rows.
 4. **"Near-cancellation" reads a difference between two different perturbations** [measured + arithmetic]:
-   `python3 research/blast/ref-four/scale.py -0.0007 0.0033` (mine) and without arguments (theirs).
+   `python3 research/blast/ref-four/scale.py -0.0007 0.0033 0.0235 0.0090` (my 45- and 63-cell rows) and without
+   arguments (theirs); the 63-cell row is `data/rows/A4R11_s43005.txt` (one seed, stopped by the clock at 10:45 as
+   declared in `q3.txt`; 12,586 deaths).
 5. **"In step" is a uniform equal-time correlation** [measured]: `python3 research/blast/ref-four/delta.py
    research/blast/ref-four/data/rows/jt_s41021.txt research/blast/ref-four/data/rows/jt_s41022.txt` (`data/delta_gump.txt`).
 6. **Labels** [read]: "The cause is reading [proved]" (In brief); the per-cell product sum of section 7 is offered as
