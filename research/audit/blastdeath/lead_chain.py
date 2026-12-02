@@ -16,9 +16,10 @@ as a control, in every counted hull at every 64th generation; lag k is the coins
 generation t - k. Printed per depth: mean coin minus bias in units of 1e-4, with z.
 
 usage: lead_chain.py R MODE SEED GENERATIONS      MODE: gump | a number b (every coin of N at bias b) | shift:d
+  LEAD_DO=4 ... 9 1 SEED GENERATIONS: the six cells under four real layers of all eight faces, held alive
   python3 research/audit/blastdeath/lead_chain.py 9 gump 1 300000
 """
-import sys, math, itertools
+import os, sys, math, itertools
 import numpy as np
 
 R = int(sys.argv[1]); MODE = sys.argv[2]; SEED = int(sys.argv[3]); GENS = int(sys.argv[4])
@@ -61,9 +62,11 @@ def depth(p, d):
 
 faces = [np.array([i for p, i in idx.items() if depth(p, d) == 0]) for d in dirs]
 assert all(len(f) == {9: 45, 11: 63}[R] for f in faces)
-N = [i for p, i in idx.items() if depth(p, dirs[0]) >= 4 and all(depth(p, d) >= 3 for d in dirs[1:])]
+DO = int(os.environ.get("LEAD_DO", "3"))   # real layers kept under the other seven faces (4: the six-cell core)
+N = [i for p, i in idx.items() if depth(p, dirs[0]) >= 4 and all(depth(p, d) >= DO for d in dirs[1:])]
 Ndepth = np.array([depth(cells[i], dirs[0]) for i in N])
-assert len(N) == {9: 27, 11: 96}[R], len(N)
+assert DO != 3 or len(N) == {9: 27, 11: 96}[R], len(N)
+assert DO != 4 or R != 9 or len(N) == 6, len(N)
 N = np.array(N)
 if MODE == "gump":
     bias = np.array([DENS[d] for d in Ndepth])
@@ -150,7 +153,7 @@ for g in range(GENS):
             S[:n, w] = (S[:n, w] & ~bit) | (soup[:, k].astype(np.uint64) << np.uint64(b))
             age[h] = 0
 lt = math.log(expo / deaths) if deaths else float("nan")
-print(f"R {R} mode {MODE} seed {SEED} gens {GENS} hulls {NH} counted {expo} deaths {deaths} lives {lives} "
+print(f"R {R} DO {DO} cells of N {len(N)} mode {MODE} seed {SEED} gens {GENS} hulls {NH} counted {expo} deaths {deaths} lives {lives} "
       f"lntau {lt:.4f} +- {1 / math.sqrt(max(deaths, 1)):.4f}")
 old = np.sort(age[age > 30000])        # a life lasts about 2,300 generations: an older hull is frozen or cycling
 print(f"hulls older than 30000 generations at the end: {len(old)} {old.tolist()[:20]}")
