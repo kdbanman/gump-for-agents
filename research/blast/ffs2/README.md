@@ -259,8 +259,9 @@ Item by item; "agree" means within 2 combined standard errors where both have er
 | coins before falls | D_prod ≈ 0; every depth × lag × rim class within noise (63, 45, 84, 108 cells) | every depth × lag within 0.06 binomial sd (45, 63, 84) | agree |
 | a fall's coins on other states | enrichment 1.0 (45, 63), 0.8–1.1 (84, 108) | 1.01 ± 0.04, 0.95 ± 0.07, 1.09 ± 0.19 (45, 63, 84) | agree |
 | "no warning 4 generations before" | withdrawn by its successor: 1/380 was a harmonic mean (attempts per accepted clone); arithmetic mean 0.18 at 63 cells | refuted independently: 0.10 (my fall), lag-4 enrichment 41–105 | agree: the handed claim is wrong |
-| redraw, its definition (first entry to ≤ 17 of 63 since ≥ 31), lags 3, 4, 5 | 0.51, 0.18, 0.048; typical state 0.0036 | PENDING_E63 | PENDING |
-| same at 45 cells (≤ 12 since ≥ 22) | 0.61, 0.26, 0.087; typical 0.011 | PENDING_E45 | PENDING |
+| redraw, its definition (first entry to ≤ 17 of 63 since ≥ 31), lags 3, 4, 5 | 0.51, 0.18, 0.048; typical state 0.0036; 1/ν(17) = 283 | 0.501 ± 0.006, 0.176 ± 0.003, 0.048 ± 0.001; typical 0.0038 ± 0.0001; 1/rate 286 (3,000 falls; `falls/e63_d4.sum`) | agree |
+| same at 45 cells (≤ 12 since ≥ 22) | 0.61, 0.26, 0.087; typical 0.011 | 0.631 ± 0.006, 0.265 ± 0.004, 0.089 ± 0.002; typical 0.0107–0.0117 (`e45_d4.sum`) | agree (lag 3 differs by 0.02, about 2 se if theirs is ± 0.007) |
+| same at 84 cells (≤ 23 since ≥ 42), lag 4 | 0.13; typical P(F_4) = 0.0011 | 0.126 ± 0.004; typical 0.0012 ± 0.0001 (`e84_d4.sum`) | agree |
 | q(5), q(9) at 45 cells | 0.118, 0.018 | 0.1167 ± 0.0018, 0.0183 ± 0.0003 | agree |
 | q(4), q(5), q(8), q(9), q(12) at 63 | 0.178, 0.109, 0.0226, 0.0138, 0.0031 (no errors given) | 0.189 ± 0.008, 0.114 ± 0.005, 0.0229 ± 0.0010, 0.0140 ± 0.0006, 0.00312 ± 0.00012 | agree |
 | q(5), q(9), q(13) at 84 | 0.105, 0.0138, 0.0018 | 0.12 ± 0.06, 0.024 ± 0.012, 0.0024 ± 0.0013 | agree (mine coarse) |
