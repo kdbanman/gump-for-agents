@@ -638,6 +638,12 @@ _Last updated 2026-11-14 by the lead._
   2026-12-02 when it names a commit (one agent at a time); a second program on the 84-cell rows with five and six real
   layers (CLAIMS X8, the B− part); the owner told of the Fable window running out at about 07:30 UTC.
 
+  **In flight since 11:48 UTC 2026-12-02 (one agent, due 14:00 UTC):** a second program on the 84-cell hull with five and
+  six real layers under every face, using the other session's own chain (`research/blast/density/nzd.c`) or its referee's
+  (`research/blast/ref-density/rd.c`), which the outside review did not run. It writes `research/audit/REVIEW-skin-84.md`
+  and `research/audit/blastskin84/`. When it reports: the lead's own check of one row, then CLAIMS X8 (its B− part), the
+  notebook, the site's tile on the plate "What lies beneath a face" (chip "B− at 84"), pull request 44.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
