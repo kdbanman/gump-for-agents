@@ -1,0 +1,1 @@
+line L=3 rho=(0.7,0.6): kernel summed over all 4096 (state, coin pattern) pairs through oracle.step on the torus H=6 against the closed-form kernel: max |difference| = 4.88e-15

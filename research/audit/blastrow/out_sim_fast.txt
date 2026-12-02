@@ -1,0 +1,1 @@
+closed form L=5 rho=(0.7,0.7): 200000 deaths; mean lifetime from the full line 263.89 +- 0.57; exact E_full T = 264.05; z = -0.29

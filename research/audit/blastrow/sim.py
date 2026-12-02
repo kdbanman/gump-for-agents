@@ -75,3 +75,57 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "oracle": cmd_oracle(int(a[1]), float(a[2]), float(a[3]), int(a[4]), *(int(v) for v in a[5:]))
     elif a[0] == "big": cmd_big(int(a[1]), float(a[2]), int(a[3]), int(a[4]), *(int(v) for v in a[5:]))
+
+
+def cmd_kernel(L, r1, r2):
+    """The whole kernel from the oracle: every (state, coin pattern) of the line on the torus H = 2L through
+    oracle.step, weighted by the coin law, against chain.kernel_product (the closed form).  2^(4L) oracle steps."""
+    H = 2 * L
+    geom.FAMILY = geom.is_line
+    cells = geom.line_cells(L); roles = geom.classify(cells, L)
+    ok, prob, _ = geom.realised(cells, geom.is_line, geom.canon_torus(H)); assert ok
+    ct = geom.canon_torus(H); m = oracle.masks(H)
+    li = tuple(np.array([ct(p) for p in cells]).T)
+    coins = [ct(q) for r in roles for q in r["coin1"]] + [ct(q) for r in roles for q in r["coin2"]]
+    cidx = tuple(np.array(coins).T)
+    w1 = np.array([r1] * (2 * L) + [r2] * L)
+    P = np.zeros((1 << L, 1 << L))
+    for xi in range(1 << L):
+        x = np.array([(xi >> j) & 1 for j in range(L)], np.int8)
+        for ci in range(1 << (3 * L)):
+            c = np.array([(ci >> j) & 1 for j in range(3 * L)], np.int8)
+            h = np.zeros((H, H, H), np.int8); h[li] = x; h[cidx] = c
+            y = oracle.step(h, m)[li]
+            P[xi, int(sum(int(v) << j for j, v in enumerate(y)))] += float(np.prod(np.where(c == 1, w1, 1 - w1)))
+    M = chain.kernel_product(L, chain.alive_by_s_line(r1, r2))
+    print(f"line L={L} rho=({r1},{r2}): kernel summed over all {1 << (4 * L)} (state, coin pattern) pairs through "
+          f"oracle.step on the torus H={H} against the closed-form kernel: max |difference| = {np.abs(P - M).max():.2e}")
+
+
+def cmd_fast(L, r1, r2, R, seed=9):
+    """Closed-form simulation, R replicas run to death from the full line: mean lifetime against exact E_full T."""
+    rng = np.random.default_rng(seed)
+    x = np.ones((R, L), np.int8); T = np.zeros(R, np.int64); alive = np.ones(R, bool); t = 0
+    while alive.any():
+        t += 1
+        xa = x[alive]
+        s = xa + np.roll(xa, 1, axis=1) + np.roll(xa, -1, axis=1)
+        n = xa.shape[0]
+        b = (rng.random((n, L)) < r1).astype(np.int8) + (rng.random((n, L)) < r1) + (rng.random((n, L)) < r2)
+        xn = (s + b >= 4).astype(np.int8)
+        x[alive] = xn
+        idx = np.flatnonzero(alive)
+        died = idx[xn.sum(1) == 0]
+        T[died] = t; alive[died] = False
+    M = chain.kernel_product(L, chain.alive_by_s_line(r1, r2))
+    Q = M[1:, 1:]
+    e = np.linalg.solve(np.eye(Q.shape[0]) - Q, np.ones(Q.shape[0]))[-1]
+    se = T.std(ddof=1) / math.sqrt(R)
+    print(f"closed form L={L} rho=({r1},{r2}): {R} deaths; mean lifetime from the full line {T.mean():.2f} +- {se:.2f}; "
+          f"exact E_full T = {e:.2f}; z = {(T.mean() - e) / se:+.2f}")
+
+
+if __name__ == "__main__" and sys.argv[1] == "kernel":
+    cmd_kernel(int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]))
+if __name__ == "__main__" and sys.argv[1] == "fast":
+    cmd_fast(int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]))
