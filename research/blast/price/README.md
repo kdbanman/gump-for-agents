@@ -103,6 +103,27 @@ thin face against a cheaper ramp), the rest in opposite drifts; why the laws dif
 7. **The fall's own exponent is a third to a half of the price and the same on hull and wrapped faces** (section
    "The brief's framing").
 
+## The three laws at 84 cells (successor) [measured]
+
+Cramér root θ per live cell lost, by density x = p/A (interpolated between rows; rows ≤ 5 from the 63-cell face of the
+same kind; `fx.py roots`, `ramp`, `vee`). Hull: `f13` (two seeds, 6,000,000 generations, 313 deaths); wrapped (1,4),(0,28):
+`g84` (two seeds, 12,000,000, 297 deaths); tube (1,12),(0,28): `u84` (6,000,000, 176 deaths).
+
+| x | 0.06 | 0.08 | 0.10 | 0.125 | 0.15 | 0.20 | 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 | ramp | thin | Σθ/A | V (84→108) | gump's slope |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| hull 84 | 0.590 | 0.607 | 0.589 | 0.583 | 0.567 | 0.539 | 0.506 | 0.466 | 0.411 | 0.333 | 0.228 | 0.088 | 0.0914 | 0.1244 | 0.2158 | 0.2116 | 0.2166 |
+| wrapped 84 | 0.458 | 0.494 | 0.513 | 0.489 | 0.498 | 0.484 | 0.491 | 0.509 | 0.503 | 0.451 | 0.348 | 0.181 | 0.1146 | 0.1028 | 0.2174 | 0.2079 | 0.2087 |
+| tube 84 | 0.460 | 0.509 | 0.516 | 0.511 | 0.515 | 0.519 | 0.516 | 0.502 | 0.462 | 0.399 | 0.308 | 0.167 | 0.1076 | 0.1069 | 0.2145 | 0.2111 | 0.2016 |
+| hull 63 | 0.554 | 0.590 | 0.584 | 0.578 | 0.566 | 0.534 | 0.499 | 0.463 | 0.411 | 0.332 | 0.223 | 0.078 | 0.0893 | 0.1193 | 0.2086 | 0.2082 | 0.2147 |
+| wrapped 63 | 0.383 | 0.458 | 0.469 | 0.474 | 0.476 | 0.468 | 0.477 | 0.514 | 0.533 | 0.500 | 0.400 | 0.224 | 0.1229 | 0.0945 | 0.2174 | 0.2059 | 0.2087 |
+
+The hull's root falls steadily from the thin face to the living state (a multiplying thin face that crowds
+gradually); the wrapped and tube roots are flat at 0.47–0.52 up to x ≈ 0.35 and fall late (they multiply freely and
+crash). Σθ/A ranks wrapped ≥ hull ≥ tube; V (after the finite-step loss, 0.004 hull, 0.0095 wrapped: the crash is one
+big step, 0.0034 tube) ranks hull > tube > wrapped; the lifetimes' slopes rank hull > wrapped > tube. Only the hull's
+order is the same in all three: on the wrapped faces and the tube the law of one size does not carry to the next
+(item 5; "Relations").
+
 ## Relations: the tangent estimate and the sweep price (successor)
 
 - **Tangent estimate [proved as algebra; numbers measured].** c = λρ − λ²s²/2 is exactly ∫₀^ρ min(λ, (ρ − x)/s²) dx:
