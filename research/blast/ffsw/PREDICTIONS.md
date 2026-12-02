@@ -196,3 +196,5 @@ against the 12.64 seen.
     replications, seed 61): within 2 of its errors of 17.3175: **75%** (i.e. the settings are not what lifts the 96-
     and 108-cell rows).
 (Item 32 is run with eight replications instead of twelve, for time.)
+| 17. gain above 8 at 96 and above 15 at 108 / below 100 at 108 | 45% / 85% | **false** (4.1 at 96; 10.9 nominal at 108) / **true** (10.9, four replications, untrustworthy) |
+| 4. (block 1) the 108-cell tube anchor within 0.03 | 55% | **false**: +0.299 ± 0.178 |
