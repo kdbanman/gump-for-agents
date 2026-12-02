@@ -67,7 +67,7 @@
     0.1978,
     0.0025
    ],
-   "quote": "Chords: 0.2023 ± 0.0004 (84 to 96 cells), 0.2013 ± 0.0008 (96 to 108), 0.1974 ± 0.0012 (108 to 120), 0.207 ± 0.005 (120 to 126), 0.189 ± 0.011 (126 to 132); 0.1978 ± 0.0025 from 108 to 132.",
+   "quote": "Chords: 0.2023 ± 0.0004 (84 to 96 cells), 0.2013 ± 0.0008 (96 to 108), 0.1974 ± 0.0012 (108 to 120), 0.207 ± 0.005 (120 to 126), 0.189 ± 0.011 (126 to 132); 0.1978 ± 0.0025 from 108 to 132 (the card's figure; the rows as rounded here give 0.1977).",
    "src": "NB 2026-12-02, the long tubes, final rows from the card",
    "how": "quoted; collect.py recomputes the last four chords from the quoted rows and asserts them equal to the quote's rounding"
   },
@@ -489,9 +489,9 @@
  "corrections": [
   {
    "words": [
-    "Not confirmed (2026-11-20)"
+    "Why withdrawn (2026-11-20)"
    ],
-   "quote": "**Not confirmed (2026-11-20):** the CPU second code reads 24.594 ± 0.040 at 120 cells (interim, 613 deaths), 1.9 errors above the card and on the straight line",
+   "quote": "**Why withdrawn (2026-11-20):** the CPU second code reads 24.594 ± 0.040 at 120 cells (interim, 613 deaths), 1.9 errors above the card and on the straight line",
    "src": "CLAIMS WL11 (Not confirmed)",
    "how": "quoted",
    "said": "The 120-cell tube lies four errors below the straight line: a long tube's price per cell is still falling at 120 cells, and every forecast on file was high",
