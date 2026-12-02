@@ -1,0 +1,26 @@
+(4) condition: equality at eps = 1/9, x = 9/4 (exact); largest eps with some x in (1, 21) satisfying it: 0.111111
+    eps = 0.0350: largest x (grid 0.001) = 18.467
+    eps = 0.0500: largest x (grid 0.001) = 11.531
+    eps = 0.0833: largest x (grid 0.001) = 5.246
+    eps = 0.0900: largest x (grid 0.001) = 4.532
+    eps = 0.1000: largest x (grid 0.001) = 3.584
+    eps = 0.1111: largest x (grid 0.001) = 2.250
+(1) G'^(s)_l <= G^(s)_l coefficientwise for s <= 4, l <= 7 - s
+(2) n 2 t 1:     1 minimal histories; at eps = 1/9: sum eps^|M| = 1.235e-02 <= sum over D of G' = 1.235e-02 <= eps^n + n x^-n = 4.074e-01
+(2) n 2 t 2:     1 minimal histories; at eps = 1/9: sum eps^|M| = 1.235e-02 <= sum over D of G' = 1.509e-02 <= eps^n + n x^-n = 4.074e-01
+(2) n 2 t 3:     1 minimal histories; at eps = 1/9: sum eps^|M| = 1.235e-02 <= sum over D of G' = 1.600e-02 <= eps^n + n x^-n = 4.074e-01
+(2) n 2 t 4:     1 minimal histories; at eps = 1/9: sum eps^|M| = 1.235e-02 <= sum over D of G' = 1.641e-02 <= eps^n + n x^-n = 4.074e-01
+(2) n 3 t 1:     1 minimal histories; at eps = 1/9: sum eps^|M| = 1.372e-03 <= sum over D of G' = 1.372e-03 <= eps^n + n x^-n = 2.647e-01
+(2) n 3 t 2:     4 minimal histories; at eps = 1/9: sum eps^|M| = 1.829e-03 <= sum over D of G' = 2.286e-03 <= eps^n + n x^-n = 2.647e-01
+(2) n 3 t 3:    10 minimal histories; at eps = 1/9: sum eps^|M| = 1.931e-03 <= sum over D of G' = 2.743e-03 <= eps^n + n x^-n = 2.647e-01
+(2) n 3 t 4:    22 minimal histories; at eps = 1/9: sum eps^|M| = 1.953e-03 <= sum over D of G' = 2.987e-03 <= eps^n + n x^-n = 2.647e-01
+(2) n 4 t 1:     1 minimal histories; at eps = 1/9: sum eps^|M| = 1.524e-04 <= sum over D of G' = 1.524e-04 <= eps^n + n x^-n = 1.562e-01
+(2) n 4 t 2:     9 minimal histories; at eps = 1/9: sum eps^|M| = 2.879e-04 <= sum over D of G' = 3.556e-04 <= eps^n + n x^-n = 1.562e-01
+(2) n 4 t 3:    41 minimal histories; at eps = 1/9: sum eps^|M| = 3.481e-04 <= sum over D of G' = 4.995e-04 <= eps^n + n x^-n = 1.562e-01
+(2) n 4 t 4:   161 minimal histories; at eps = 1/9: sum eps^|M| = 3.732e-04 <= sum over D of G' = 5.912e-04 <= eps^n + n x^-n = 1.562e-01
+(2) n 5 t 1:     1 minimal histories; at eps = 1/9: sum eps^|M| = 1.694e-05 <= sum over D of G' = 1.694e-05 <= eps^n + n x^-n = 8.672e-02
+(2) n 5 t 2:    16 minimal histories; at eps = 1/9: sum eps^|M| = 4.516e-05 <= sum over D of G' = 5.457e-05 <= eps^n + n x^-n = 8.672e-02
+(2) n 5 t 3:   106 minimal histories; at eps = 1/9: sum eps^|M| = 6.398e-05 <= sum over D of G' = 9.081e-05 <= eps^n + n x^-n = 8.672e-02
+(2) n 6 t 2:    28 minimal histories; at eps = 1/9: sum eps^|M| = 6.969e-06 <= sum over D of G' = 8.224e-06 <= eps^n + n x^-n = 4.625e-02
+(2) n 6 t 3:   268 minimal histories; at eps = 1/9: sum eps^|M| = 1.166e-05 <= sum over D of G' = 1.627e-05 <= eps^n + n x^-n = 4.625e-02
+(2) n 7 t 2:    50 minimal histories; at eps = 1/9: sum eps^|M| = 1.058e-06 <= sum over D of G' = 1.221e-06 <= eps^n + n x^-n = 2.398e-02

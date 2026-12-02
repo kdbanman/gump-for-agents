@@ -433,3 +433,24 @@ if __name__ == '__main__':
     elif mode == 'save': cmd_save([tok(x) for x in sys.argv[2:]])
     elif mode == 'quasi': cmd_quasi([tok(x) for x in sys.argv[2:]])
     elif mode == 'mv': cmd_mv([tok(x) for x in sys.argv[2:]])
+
+
+def cmd_boom(Rs):
+    """Channel test on the measured population chain: forbid the over-full states (entering p >= f A removes the face
+    without a death) and recompute the lifetime. ln tau(no boom) - ln tau = -ln(share of the deaths that do NOT pass
+    through an over-full face on their last excursion), in the chain."""
+    for R in Rs:
+        D = load(R); A = D['A']; K = kernel1(D['H2']); pi, d = qsd1(K); pp = np.arange(A + 1)
+        s = f'== {R} A {A}: ln tau {-math.log(d):.4f};'
+        for f in (0.60, 0.65, 0.70, 0.75, 0.80):
+            c = int(math.ceil(f * A)); K2 = K.copy(); K2[:, c:] = 0; K2[c:, :] = 0
+            q = np.ones(A + 1); q[0] = 0; q[c:] = 0; q /= q.sum()
+            for _ in range(20000):
+                r = q @ K2; r[0] = 0; tot = r.sum(); r /= tot
+                if np.abs(r - q).max() < 1e-15: q = r; break
+                q = r
+            dm = float(q @ K[:, 0]); s += f'  no p >= {c} ({f:.2f} A; living share {pi[c:].sum():.2e}): {-math.log(dm) + math.log(d):+.3f}'
+        print(s)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'boom': cmd_boom([tok(x) for x in sys.argv[2:]])

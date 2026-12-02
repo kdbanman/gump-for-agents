@@ -407,3 +407,48 @@ if __name__ == '__main__':
         L, t, e = int(sys.argv[2]), int(sys.argv[3]), Fr(sys.argv[4])
         R = rhs_poly(L, t)
         print(f'L={L} t={t} eps={e}: RHS = {float(peval(R, e)):.6e}')
+
+
+def rand_check(L, t, N, seed):
+    """random dry-set sequences on long rings: G_s = E(G_{s-1}) u (random set), G_t = Z_L, G_s != Z_L for s < t;
+    Lemma 2 (a)-(d), encoding in Lemma 3's family, decode(encode) = S"""
+    import random
+    rng = random.Random(seed)
+    full = (1 << L) - 1
+    bad = done = 0
+    for _ in range(N):
+        p = rng.choice([0.3, 0.5, 0.7, 0.85])
+        seq = [0]
+        ok = True
+        for s in range(1, t):
+            for _try in range(50):
+                R = sum(1 << j for j in range(L) if rng.random() < p)
+                G = erosion(seq[-1], L) | R
+                if G != full:
+                    break
+            else:
+                ok = False
+            seq.append(G)
+        if not ok:
+            continue
+        seq.append(full)
+        own, par, root = genealogy(seq, L)
+        S, errs = check_lemma2(seq, L, own, par, root)
+        enc = encode(root, L, own, par, root, t)
+        okk, _, _ = check_shape(enc, True, t - 2)
+        if not okk:
+            errs.append('encoding outside the family')
+        if decode(enc, L, t) != S:
+            errs.append('decode != S')
+        done += 1
+        if errs:
+            bad += 1
+            if bad <= 3:
+                print('FAIL', L, t, errs)
+    print(f'rand L={L} t={t}: {done} random sequences, violations {bad}')
+    return bad
+
+
+if __name__ == '__main__' and sys.argv[1] == 'rand':
+    nb = rand_check(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]))
+    print('PASS' if nb == 0 else 'FAIL')
