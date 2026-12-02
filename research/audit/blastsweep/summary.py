@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""summary.py CPU LABEL::GLOB ...: one line a protocol from HIST files (results/hist/...): starts, ln psi at two depths,
+"""summary.py CPU LABEL::GLOB[,GLOB] ...: one line a protocol from HIST files (results/hist/...): starts, ln psi at some depths,
 and count-weighted slopes of -ln psi per cell over several windows of x (units), each with a delete-one jackknife
 error over 32 groups of lanes.  Windows: env WIN="3-8 5-9 6-10 8-12" (units of s)."""
 import sys, os, glob
@@ -12,7 +12,7 @@ print(f"{'protocol':34s} {'starts':>9s} " + " ".join(f"lnpsi({x})".rjust(9) for 
 for arg in sys.argv[2:]:
     label, pat = arg.split("::", 1)
     rows = []
-    for fn in sorted(glob.glob(pat)):
+    for fn in sorted(f for q in pat.split(",") for f in glob.glob(q)):
         for ln in open(fn):
             if ln.startswith("HIST"):
                 t = ln.split()

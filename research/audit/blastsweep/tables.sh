@@ -22,15 +22,15 @@ WIN="2-5 3-5 3-6" XS="2 3 4 5" python3 summary.py 12 \
   "A ladder starts::$H/c16.a3ladder" "B ladder starts::$H/c16m.a3ladder" "A fresh cut::$H/c16.fresh3" \
   "B fresh cut::$H/c16m.fresh3" "A pairs (A+A)::$H/c16.pair3" "B pairs (B+B)::$H/c16m.pair3" > results/protocols16.txt
 WIN="3-8 5-10 6-10" XS="5 8 10" python3 summary.py 6 \
-  "chain: band, two real fronts (b12)::$H/b12.band3" "chain: independent pairs (c12+c12L)::$H/c12*.pair3" \
-  "gump: band, two real fronts (bg12)::$H/bg12.band3" "gump: independent pairs (g12+g12L)::$H/g12*.pair3" \
+  "chain: band, two real fronts (b12)::$H/b12.band3" "chain: independent pairs (c12+c12L)::$H/c12.pair3,$H/c12L_*.pair3" \
+  "gump: band, two real fronts (bg12)::$H/bg12.band3" "gump: independent pairs (g12+g12L)::$H/g12.pair3,$H/g12L_*.pair3" \
   "chain band a=6::$H/b12.band6" "chain pairs a=6::$H/c12.pair6" > results/bands12.txt
 {
 WIN="3-8 5-9 6-10 8-12 9-13 10-13" XS="8 10 12 13" python3 summary.py 6 \
   "chain: c12 (starts 20..100)::$H/c12.a3" "chain: c12L (starts 20..280)::$H/c12L_*.a3" \
-  "chain: c12 + c12L::$H/c12*.a3" "chain: c12L no barrier::$H/c12L_*.a0" "chain: c12L ladder starts::$H/c12L_*.a3ladder" \
-  "gump: g12 (starts 20..100)::$H/g12.a3" "gump: g12L (starts 20..280)::$H/g12L_*.a3" "gump: g12 + g12L::$H/g12*.a3" \
-  "chain + gump::$H/[cg]12*.a3"
+  "chain: c12 + c12L::$H/c12.a3,$H/c12L_*.a3" "chain: c12L no barrier::$H/c12L_*.a0" "chain: c12L ladder starts::$H/c12L_*.a3ladder" \
+  "gump: g12 (starts 20..100)::$H/g12.a3" "gump: g12L (starts 20..280)::$H/g12L_*.a3" "gump: g12 + g12L::$H/g12.a3,$H/g12L_*.a3" \
+  "chain + gump::$H/[cg]12.a3,$H/[cg]12L_*.a3"
 cat $H/c12.a3 $H/c12L_*.a3 | python3 fit.py 6 8 12 "chain, c12 + c12L, a=3: local slopes"
 cat $H/g12.a3 $H/g12L_*.a3 | python3 fit.py 6 8 12 "gump, g12 + g12L, a=3: local slopes"
 } > results/deep12.txt
