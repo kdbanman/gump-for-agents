@@ -13,8 +13,8 @@ plus the drift of that law with the face's size. At 84 cells (three seeds): V = 
 0.0007, drift 0.0056, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63
 cells; at 108 cells rows 6–12 from 84) gives 18.08 at 84 cells and 23.26 at 108 against 18.141 and 23.339. A rule
 with no lifetime in it (the next smaller face's thin rows, the target's own living rows; frozen before its values)
-gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2147/0.2156 (0.2148 for the last with three 84-cell seeds) and
-is low in level by one size step's drift (0.13–0.15). The drift on the hull is the rim leaving the thin face (all of
+gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2147/0.2156 (the last 0.2143 ± 0.0016 over single-seed choices
+of its ingredients) and is low in level by one size step's drift (0.13–0.15). The drift on the hull is the rim leaving the thin face (all of
 it from 45 to 63 cells; from 63 to 84 the rim mix predicts +0.023 in the thin root for +0.018 measured). Rimmed
 against wrapped: the order comes out (frozen forecast); about 45% of the gap (0.0035 of 0.0079) is in the laws at
 equal size, whose ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses
