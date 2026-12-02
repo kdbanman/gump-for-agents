@@ -193,10 +193,17 @@ replications each; `data/is/is_45_63.sum`; brute: 9.8234 ± 0.0044 (Part B) and 
 | 63 | 0 | none | 13.647 ± 0.030 | – / 722 |
 | 63 | 0.5 | depth 4: 0.417 → 0.35 | 13.707 ± 0.065 | 339 / 341 |
 
-Commands: `$S/rs 9 is 4501 8 4000 4 $(cat …bias_R9.txt) 5 8 0 6 6 30 0.0 - 22 14` (seeds 4501–4505 in the order
+Commands (8-replication rows: the build of 8635ba6, whose fall rate lacked the survival factor; no fall rate is quoted
+from them): `$S/rs 9 is 4501 8 4000 4 $(cat …bias_R9.txt) 5 8 0 6 6 30 0.0 - 22 14` (seeds 4501–4505 in the order
 of the table; 63 cells: `11 is 6301 8 30000 4 $(cat …bias_R11.txt) 5 8 0 6 6 30 0.0 - 32 20`), then `iscollect.py`.
 The five 45-cell values scatter about the brute value with χ² = 15.6 for 5 (p ≈ 0.01; errors from 8 replications are
-themselves ± 25%); a 40-replication check is in A7. **No tilt changes the death rate:** the copies that drew their
+themselves ± 25%). The 40-replication check (seeds 4611, 4612, `rs` built from the current source, which also applies
+the survival factor to the fall rate): α = 0: **9.8162 ± 0.0092**; drought α = 0.5, depth 4 at 0.35: **9.8168 ±
+0.0102** (10,418 deaths under Q, 10,551 under P), against brute 9.8234 ± 0.0044: both within 0.7 se. Fall rate
+4.6999e-3 ± 0.0031e-3 and 4.7028e-3 against 4.69e-3 counted (A3). Brute force for comparison (`rs 9 run 4598 300000
+1 4 … -`, `rs 11 run 6398 600000 1 4 … -`; `data/is/brute_speed.sum`): 739 deaths per CPU second at 45 cells
+(relative variance × s = 0.00135; 9.845 ± 0.012), 9.3 at 63 cells (0.107; 13.724 ± 0.055). So the best IS row is
+0.4–0.9 × brute force at 45 cells and 1.0 × at 63 (α = 0, which is brute force on copies); every tilt is worse. **No tilt changes the death rate:** the copies that drew their
 window coins from Q die exactly as often as those that drew them from P (ratios 0.97–1.01), so every tilt only adds
 weight noise and none gains over α = 0 by more than its error (relative variance × CPU second per replication 0.0025,
 0.0015, 0.0051, 0.0020, 0.0090 at 45 cells; 0.10 and 0.48 at 63 cells). The obstruction is measured in A7: the coin
