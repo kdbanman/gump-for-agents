@@ -593,4 +593,10 @@ python3 research/blast/ffsw/qpath.py $S/q63.txt $S/q63.bin; python3 research/bla
 python3 research/blast/ffsw/qfeat.py 1 12 28 $S/q84.txt $S/q84.bin 0.40532,0.43402; python3 research/blast/ffsw/qbound.py $S/qfeat_1_4_21.npz $S/qfeat_1_12_28.npz
 python3 research/blast/ffsw/qperturb.py 1 4 21 $S/q63.txt $S/q63.bin 0.40564,0.43454 0.4157 2048
 MODE=ffsphi TAG=_x sh research/blast/ffsw/run.sh 1 4 28 5 12 2000000 100000 22 9 6 0.75                    # Result 2 at 84 cells (L = 4: seed 21, L 4)
+$S/ffsw_q 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 20 32768 40 $S/q96.bin > $S/q96.txt               # 96 cells; second seeds 214 (84), 215 (96)
+python3 research/blast/ffsw/qlook.py 1 12 28 $S/q84.txt $S/q84.bin 0.40532,0.43402 6 29 19 8                 # clone caps (… 2 16 for 16 clones)
+python3 research/blast/ffsw/qskew.py $S/qfeat_1_17_32.npz 12 9 33111; python3 research/blast/ffsw/qhidden.py $S/qfeat_*.npz
+$S/ffsw_c 1 4 21 cpath 221 4000000 5 0.40564,0.43454 1000 $S/c63.bin; python3 research/blast/ffsw/cpath.py $S/c63.bin 0.40564,0.43454
+$S/ffsw_c 1 4 21 ffsphi 401 400 5 0.40564,0.43454 5000 20000 7 4 0.5                                          # the few-deaths bias (seed 501, G0 1000)
+$S/ffsw_c 1 17 32 ffsphi 51 8 5 0.40533,0.43402 4000000 200000 12 9 0.75                                      # 96-cell reruns (seeds 41, 51, 71)
 ```
