@@ -128,7 +128,7 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
 - **The estimator is unbiased in practice**: at 63 cells its five versions agree with plain running of the same chain,
   13.1564 ± 0.0130 (`data/brute_1_4_21_L5_s51.txt`), within 0.4, 1.0, 1.9, 0.4 and 0.5 combined errors; at 84 cells the
   nine replications pool to 17.352 ± 0.043 against gump's 17.3175 ± 0.0031.
-- **It buys nothing at 63 cells and a factor of 3 to 6 in variance at 84.** The reason is in the last column: the
+- **It buys nothing at 63 cells and a factor of about 3 in variance at 84** (the 3–6 of three replications is within the noise; twelve replications give 2.8 ± 1.2; Result 6 bounds it by 2.8). The reason is in the last column: the
   stored states of the deaths descend from a few hundred to a thousand crossing states, about as many as the deaths
   plain running meets in the same basin run (399–426 at 63 cells, 12–24 at 84). From a crossing state the outcome is
   almost a function of the state: with interfaces two cells apart the number of roots falls by the stage's own
@@ -364,70 +364,79 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 
 ## State and next steps (successor, kept current; last update in the commit message)
 
-**Running** (one process each; outputs under `research/scratch/blast/ffsw/out/` and `out2/`, nothing tracked until a
-job has finished): the predecessor's queue (PID 27891, `research/scratch/blast/ffsw/queue_final.sh`: after the five-layer
-84-cell L-test, the commitment tables, the loop² 9 tubes, the 84-cell tube's death movies, the 96- and 108-cell
-splitting rows; expected end about 06:50 UTC); the successor's `qpath` on the 96-cell tube (1,17),(0,32), 100 deaths
-(`out2/qpath_1_17_32_L5.txt`).
+**Running** (on the PI's order of 06:00 UTC only one process from this directory until 07:45 UTC): the predecessor's
+queue (PID 27891, `research/scratch/blast/ffsw/queue_final.sh`, one job at a time, outputs in
+`research/scratch/blast/ffsw/out/`): the commitment tables (`commit_1_4_21_L5.txt`, `commit_1_12_28_L5.txt`; aggregate
+versions of Result 5's q-paths), then gump on the loop² 9 tubes (`gumpbrute_3_0_{7,8,9,10}_s10{1,2,3,4}.txt`, forecast
+19), the 84-cell tube's death movies (`brute_1_12_28_L5_s91.txt`, `../movie_84tube.bin`), and the splitting rows of the
+96- and 108-cell tubes (`ffsphi_1_17_32_L5_s41_phi9.txt`, `ffsphi_1_16_36_L5_s42_phi10.txt`, forecast 17).
 
-**What is validated.** Stepper and chain: bit-exact against the oracle with negative controls (`data/validate_1000.txt`,
-commit d2bb9ed; geometry, rule, step and coins are textually unchanged since, checked with diff; the final source's
-own run is `out/validate_final.txt`, not seen by me). Estimator: against plain running of the same chain at 63 cells
-(five versions, table of Result 1) and against gump's anchor on the 84-cell tube (17.352 ± 0.043 against 17.3175).
-Not validated: 45 cells (forecast 1's other half), any face above 84 cells, L = 4 or 6 inside the estimator.
+**Stopped at 06:00 UTC on the PI's order** (machine at load 24): the 96-cell q-paths, after about 7 minutes of its
+basin run (nothing kept). Restart (deterministic, about 50 minutes on a free core, then `qfeat.py` and `qbound.py`):
+`S=research/scratch/blast/ffsw; $S/ffsw_q 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 20 32768 40
+$S/out2/qpath_1_17_32_L5.bin > $S/out2/qpath_1_17_32_L5.txt` (`ffsw_q` = `gcc -O3 -march=native -o $S/ffsw_q
+research/blast/ffsw/ffsw.c -lm`).
 
-**Commands for the next rows** (build: `gcc -O3 -march=native -o research/scratch/blast/ffsw/ffsw
+**To fold in the queue's outputs when they exist:** copy each finished file into `data/`; `python3
+research/blast/ffsw/summary.py` prints the commitment tables and the splitting rows with their variance gains (compare
+with Result 6's bounds); ln τ_face of each loop² 9 tube is on its `BASIN` line (`lntau_face`); `python3
+research/blast/ffsw/dying.py research/scratch/blast/ffsw/movie_84tube.bin 7`; score forecasts 16–19 in `PREDICTIONS.md`.
+
+**What is validated.** Stepper and chain: bit-exact against the oracle with negative controls, on the first source
+(`data/validate_1000.txt`) and on the final one (`data/validate_final_1000.txt`; the `qpath` mode added since is outside
+the validated `-DLIB` part, which is unchanged). Estimator: against plain running of the same chain at 63 cells (five
+versions, Result 1) and against gump at 84 cells (the tube, 17.352 ± 0.043 against 17.3175; the wide face, five layers,
+−0.003 ± 0.037). The bound of Result 6 against the measured gains (Result 6, first bullet). Not validated: 45 cells, any
+face above 84 cells, L = 4 or 6 inside the estimator.
+
+**Next steps, in order.** (1) The 96-cell q-paths (command above): do the caps of Result 6 stay flat at 96 cells, and
+does the exact committor's ceiling keep falling? This is the measured basis for "splitting cannot reach 120 cells".
+(2) If anyone wants to try a sampler anyway, the one untested exact idea is the coin tilt of Result 7: first measure,
+on death paths, how much denser than their bias the coins under a breath are (rerun `qpath` keeping the coins of the
+last 31 generations); if the excess is a few percent over a few generations, the likelihood-ratio cost is small. (3) For
+the 120-cell question: the section above (exposure on an independent code; the cheap lattice-specific checks first).
+(4) The predecessor's other open items (band holes on other girths, the 99-cell loop² 9 tube) are in its list of
+commands below.
+
+**Commands for the splitting rows** (the predecessor's; build `gcc -O3 -march=native -o research/scratch/blast/ffsw/ffsw
 research/blast/ffsw/ffsw.c -lm`; `run.sh` measures gump's layer densities for the lattice first and uses layers 5, 6):
 ```sh
 R=research/blast/ffsw/run.sh
-# pilot: read the "basin:" line; choose PHI0 so that the flux is 1e-5 .. 1e-4 per lane-generation (84 cells: PHI0 = 6 -> 1.1e-5, 8 -> 5.4e-5)
-MODE=ffsphi TAG=_pilot sh $R 1 18 40 5 1 200000 2000 1 15 12 0.75
-MODE=ffsphi TAG=_phi12 sh $R 1 18 40 5 8 16000000 200000 51 15 12 0.75     # 120-cell tube (anchors 24.5086 +- 0.0169 / 24.594 +- 0.040)
-MODE=ffsphi TAG=_phi12 sh $R 1 19 42 5 8 16000000 200000 52 15 12 0.75     # 126 cells (25.7572 +- 0.0320)
-MODE=ffsphi TAG=_phi13 sh $R 1 20 44 5 8 16000000 200000 53 16 13 0.75     # 132 cells (26.9057 +- 0.0584)
-# long tubes of loop^2 12: (1,13),(0,54) 162, (1,16),(0,66) 198, (2,2),(0,40) 240 cells; loop^2 9: (3,0),(0,D), 9 D cells; loop^2 16: (1,20),(0,80) 240
-# wide faces: (6,0),(0,6) 108 (anchor 22.5405), (7,0),(0,7) 147, (8,0),(0,8) 192, (9,0),(0,9) 243 cells
+MODE=ffsphi TAG=_phi12 sh $R 1 18 40 5 8 16000000 200000 51 15 12 0.75     # 120-cell tube: expect +- 0.15 at best (Result 6)
+# long tubes of loop^2 12: (1,13),(0,54) 162, (1,16),(0,66) 198, (2,2),(0,40) 240 cells; loop^2 9: (3,0),(0,D), 9 D cells
+# band holes: holes.sh 1 27 81 31 5000000; holes.sh 1 20 80 21 5000000; holes.sh 9 0 9 41 5000000 (7 minutes each)
+# the 99-cell loop^2 9 tube: ffsw 3 0 11 dens SEED 60000000 (about 40 minutes on a free core)
 ```
-**Expect them not to work as they stand.** One replication of 16,000,000 generations is 8 × 10⁹ lane-generations,
-about 10 minutes on one core, in which plain running meets 0.2 deaths of the 120-cell tube; with the gain seen so far
-(1 at 63 cells, 3–6 at 84; the 96- and 108-cell rows in the queue will say how it grows) eight replications give
-± 0.15 at best, not the ± 0.03 that would tell 24.509 from 24.594. Beyond about 150 cells the basin run no longer
-meets the over-full generation at all (its frequency falls like e^(−0.08 A)), and no interface can be placed before
-it: it comes in one step from an ordinary face.
 
 **Pitfalls.** (1) The chain has an immortal class (a face still life over dead layers; "The chain" above): trials are
-cut at 3,000 generations and counted as failures, `brute` restarts stuck faces; a first look-ahead run hung on one
-before the limit existed. (2) L = 4 is not gump on wrapped faces (Result 2); use 5. (3) `ffslook` costs 1 + LK steps
-per particle-generation. (4) Population counters are 9 bits: A ≤ 511. (5) Φ's cluster scores and PMAX = A/3 are
-choices; they change the variance, never the mean. (6) The reservoir of crossing states holds 400,000; a λ_0 that is
-crossed more often wastes the basin run. (7) `bands.py` takes its errors from the scatter of the files: keep the
-files of equal length. (8) Coin biases are 12-bit and must be measured per lattice (`run.sh` does it; the queue's
-96- and 108-cell rows borrow the 84-cell tube's).
-
-**With three more hours, in order.** (1) Read the commitment tables. If the chance p(k) passes through middle values
-over several generations (say 0.9 → 0.01 between k = 4 and k = 10), build the ladder that the single-clone
-look-ahead only hints at (gain 2.1 per particle at 63 cells): score a state by the share of m ≈ 16 clones that bust
-within LK generations, interfaces on that share, one stage a generation. If p(k) falls from 1 to nothing within two
-generations, stop: no splitting in time can work, and say so. (2) Read the gain at 96 and 108 cells; if it does not
-at least triple per 12 cells, the 120-cell question belongs to the GPU (exposure), not to splitting. (3) The loop² 9
-tube rows: do their chords fall with length like c + 1/A (Result 4)? Add 99 cells (`ffsw 3 0 11 dens SEED 60000000`,
-about 40 minutes). (4) Band holes on girths 9 and 16 and round the 9 × 9 torus (`holes.sh 1 27 81 31 5000000`,
-`holes.sh 1 20 80 21 5000000`, `holes.sh 9 0 9 41 5000000`; 7 minutes each) to see whether the hole price 0.213
-depends on girth. (5) A static route to large faces would need the frequency of the over-full generation AND its
-deadliness there; the report's fitted kill law is the only handle so far.
+cut at 3,000 generations and counted as failures, `brute` restarts stuck faces. (2) L = 4 is not gump on wrapped faces
+(Result 2); use 5. (3) `ffslook` costs 1 + LK steps per particle-generation. (4) Population counters are 9 bits: A ≤
+511. (5) Φ's cluster scores and PMAX = A/3 are choices; they change the variance, never the mean. (6) The reservoir of
+crossing states holds 400,000. (7) `bands.py` takes its errors from the scatter of the files: keep them of equal
+length. (8) Coin biases are 12-bit and must be measured per lattice (`run.sh` does it; the queue's 96- and 108-cell
+rows borrow the 84-cell tube's). (9) Gains from three replications are noise (Result 6); use twelve or more. (10)
+`qpath` floors: a state none of whose 32,768 clones died has q < 3 × 10⁻⁵; at 84 cells and above the ordinary state is
+below that, so the floor is a resolution, not a value.
 
 ## Not checked
 
-- Nothing above 84 cells by splitting; none of the brief's open numbers (3a–3d) and no path ensemble of a long tube
-  or a wide face (item 4): the deaths looked at are the 63-cell face's (927, chain L = 4), which repeat the report's
-  boom and bust and add nothing to it.
-- The L-test at 84 cells, the commitment tables, the loop² 9 tubes, the 96/108-cell gains: queued, not seen.
-- 45 cells; L = 6 beyond 63 cells; whether five layers stay enough as the face grows.
+- Nothing above 84 cells by splitting or by q-paths (the 96-cell q-paths were stopped); none of the brief's open
+  numbers (120, 126, 132 cells, long tubes, wide faces beyond 126).
+- The q-paths are 300 deaths at 63 cells and 150 at 84 (one tube lattice), one seed each; the window k + 20 stands for
+  "before returning to the living state"; the 16-clone ladder's bound uses a binomial draw from the measured q with
+  that window, not a run of the ladder with its own look-ahead (a shorter look-ahead would lower q at the crossing's
+  partners and the bound further).
+- The perturbation table is 63 cells only; its "bias of a perturbing splitting" is a product of per-branching ratios,
+  not a run.
+- The coin-tilt importance sampler (Result 7): not tried, not even the coins' excess under a breath measured.
+- 45 cells; L = 6 beyond 63 cells; whether the four-layer excess grows with the face (84 cells: +0.077 ± 0.036, too
+  coarse).
 - The band-hole spectrum is one lattice, two seeds; its rise beyond 75 cells (2 σ) and its girth dependence are open.
 - The fit of Result 4 uses the project's anchors as given, on tori of different twist; α is not established.
 - This program's gump at 63 cells is 13.1524 ± 0.0075, 1.3 errors below the anchor 13.1622; one of its two seeds
   alone is 2.6 errors low (13.1284 ± 0.0128). Taken as chance.
 - The immortal class was met once in 3 × 10⁹ lane-generations (face of 9 cells); its rate was not measured.
+- Throughputs quoted for 120 cells are other codes' (from their READMEs) or interpolated, not timed here.
 
 ## Reproduce
 
@@ -441,4 +450,11 @@ $S/ffsw 1 4 21 ffslook 11 8 5 0.40576,0.43457 400000 100000 22 14 2 6
 MODE=ffsphi TAG=_phi6 sh research/blast/ffsw/run.sh 1 12 28 5 3 1000000 100000 7 9 6 0.75
 sh research/blast/ffsw/holes.sh 2 2 40 11 5000000; python3 research/blast/ffsw/bands.py 2 2 40 30 81      # Result 3
 python3 research/blast/ffsw/tubefit.py none; python3 research/blast/ffsw/summary.py                        # Result 4; all tables
+gcc -O3 -march=native -o $S/ffsw_q research/blast/ffsw/ffsw.c -lm                                          # Results 5-7 (libffsw.so: built by validate.py)
+$S/ffsw_q 1 4 21 qpath 211 4000000 5 0.40564,0.43454 300 20 32768 40 $S/q63.bin > $S/q63.txt
+$S/ffsw_q 1 12 28 qpath 212 30000000 5 0.40532,0.43402 150 20 32768 40 $S/q84.bin > $S/q84.txt
+python3 research/blast/ffsw/qpath.py $S/q63.txt $S/q63.bin; python3 research/blast/ffsw/qfeat.py 1 4 21 $S/q63.txt $S/q63.bin 0.40564,0.43454
+python3 research/blast/ffsw/qfeat.py 1 12 28 $S/q84.txt $S/q84.bin 0.40532,0.43402; python3 research/blast/ffsw/qbound.py $S/qfeat_1_4_21.npz $S/qfeat_1_12_28.npz
+python3 research/blast/ffsw/qperturb.py 1 4 21 $S/q63.txt $S/q63.bin 0.40564,0.43454 0.4157 2048
+MODE=ffsphi TAG=_x sh research/blast/ffsw/run.sh 1 4 28 5 12 2000000 100000 22 9 6 0.75                    # Result 2 at 84 cells (L = 4: seed 21, L 4)
 ```

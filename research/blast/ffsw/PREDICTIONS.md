@@ -124,3 +124,11 @@ q ≥ 1/2; "boom" = largest face population in the last 30 generations before de
 
 Record of block 7: 8 true, 2 false, 1 scored by a bound. The reading I gave 30% (room for a ladder) came true in its
 letter and false in its use: the middle values come after most of the rarity has been paid.
+
+## Scores of block 5, item 18 (06:05 UTC)
+
+| item | forecast | outcome |
+|---|---|---|
+| 18. L-test at 84 cells: four layers above five by more than 0.04 | 60% | **true** as a point value, weakly: +0.080 ± 0.051 (17.6157 ± 0.0361 against 17.5355 ± 0.0366; anchor 17.5387) |
+| 2. (block 1) L = 4, Δ(84) in [0, +0.08] / \|Δ(84)\| < 0.02 | 60% / 35% | **true** (+0.077 ± 0.036) / **false** |
+| 3. (block 1) L = 5, \|Δ\| < 0.02 at both 63 and 84 | 55% | **true** as point values (−0.006 ± 0.013, −0.003 ± 0.037), not resolved at 84 |
