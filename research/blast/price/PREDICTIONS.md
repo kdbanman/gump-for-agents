@@ -248,3 +248,13 @@ row with ≥ 2,000 counts).
 63. Wrapped 84 cells, seed 84003 (`y84`): V (`fx.py vee y84:w63`, slope 84 → 108) within 0.002 of 0.2074: **60%**.
 64. The hull-minus-wrapped difference of the 84-cell laws' V (84 → 108), from the second seeds, within 0.002 of the
     first seeds' 0.0051: **50%**.
+
+## Block 15 (successor, 07:14 UTC): the tube by rule P, before `uR84` and `tR108` are read
+
+Pt84 := `BASE5=w63 fx.py pred w63 t84` (thin rows from the wide wrapped 63-cell face; the tube's own living rows);
+Pt108 := `BASE5=w63 fx.py pred u84 t108` (thin rows from the long 84-cell tube run). Tube anchors (loop² 12): 17.3175 at
+84 cells ((1,12),(0,28)), 22.1557 at 108 ((1,16),(0,36)); slope 0.2016.
+
+65. Pt84 within 0.25 of 17.3175: **35%**; below it: **70%**.
+66. Pt108 within 0.25 of 22.1557: **35%**.
+67. (Pt108 − Pt84)/24 within 0.01 of 0.2016: **40%**; below the wide wrapped formula's slope (Pw108 − Pw84)/24: **60%**.
