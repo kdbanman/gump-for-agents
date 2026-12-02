@@ -18,6 +18,8 @@
  6. (validate.py darts) SK_M > 0: sk's states = oracle.step followed by the same darts (binomial number by the
     same thresholds, checked here against the binomial law; uniform cells by multiply-and-reject; the hit cell
     takes its coin); negative control: darts before the step.
+ 7. (validate.py slab) the wrapped faces (1,4),(0,15) and (1,4),(0,21): sk = oracle.step on a covering cubic torus,
+    without coins and with coins from layer 3 or 4 (SK_ONLY0, SK_RELEVANT); negative control (a neighbour entry).
  5. the bookkeeping: exposure, deaths by face, ties, young lives, dips, descents to one cell, censored ones and
     the population sum of a run are recounted here from a dump of every hull's watched population and empty-face
     mask, and must equal sk's RES line number for number (gump and a skin, R = 9); the bit-sliced population
@@ -245,6 +247,82 @@ def darts_check(R, DW, DO, Md, gens, seed, neg=None):
     return bad is None
 
 
+def slab_check(h, k, d, L, gens, seed, neg=False):
+    """A wrapped face (skgeom.slab) against oracle.step on a covering cubic torus of N = h d cubes a side (the slab
+    recurs every N layers; layers 8..N-1 are dead and stay so by T2).  L = 0: no coins.  L > 0: SK_ONLY0, SK_RELEVANT,
+    every layer >= L in N; compared: the real cells and the coins that a real cell reads."""
+    import itertools
+    cells, nb, dep, key = skgeom.slab(h, k, d)
+    n = len(cells); spec = f's{h}-{k}-{d}'
+    nbw = nb
+    if neg:
+        nbw = nb.copy()
+        i0 = next(i for i in range(n) if nbw[i, 0] != nbw[i + 1, 0] and nbw[i, 0] < n and nbw[i + 1, 0] < n)
+        nbw[i0, 0] = nb[i0 + 1, 0]
+    path = skgeom.write_vessel(spec, nbw, f'v_slab_{h}_{k}_{d}' + ('_neg' if neg else ''))[0]
+    _, _, inN, T, rows = skgeom.plan(spec, L, 0, fake_dens(dep), 'depth')
+    ppath = os.path.join(SCR, f'v_plan_{os.getpid()}.bin')
+    skgeom.write_plan(ppath, T)
+    assert list(np.nonzero(inN)[0]) == [i for i in range(n) if L > 0 and (sum(cells[i]) - 1) // 2 >= L]
+    N = [int(i) for i in np.nonzero(inN)[0]]
+    env = dict(os.environ)
+    keep = np.ones(n, bool)
+    if L:
+        env.update(SK_ONLY0='1', SK_RELEVANT='1')
+        N = [i for i in N if any(nb[i, j] < n and not inN[nb[i, j]] for j in range(12))]
+        keep = ~inN; keep[N] = True
+    Tn = [int(T[i]) for i in N]
+    NN = h * d
+    assert NN >= 11
+    H = 2 * NN
+    pos = [[] for _ in range(n)]
+    idx = {p: i for i, p in enumerate(cells)}
+    for q in itertools.product(range(H), repeat=3):
+        if sum(c % 2 for c in q) != 1:
+            continue
+        sq = sum(q) % H
+        if (sq - 1) // 2 >= 8:
+            continue
+        pos[idx[key((q[0], q[1], sq - q[0] - q[1]))]].append(q)
+    assert len({len(x) for x in pos}) == 1
+    flat = np.array([np.ravel_multi_index(np.array(x).T, (H, H, H)) for x in pos])        # n x copies
+    m = oracle.masks(H)
+    rng = np.random.default_rng(31 * h + 7 * d + L + seed)
+    live = rng.random((4, n)) < 0.35
+    ini = os.path.join(SCR, f'v_ini_{os.getpid()}.txt'); tr = os.path.join(SCR, f'v_tr_{os.getpid()}.bin')
+    with open(ini, 'w') as f:
+        for q in range(4):
+            for c in np.nonzero(live[q])[0]:
+                f.write(f'{TR[q]} {c}\n')
+    subprocess.check_call([SK, path, ppath, 'trace', ini, str(gens), tr, str(seed)], env=env)
+    ct = np.unpackbits(np.fromfile(tr, np.uint8).reshape(gens + 1, 4, -1), axis=2, bitorder='little')[:, :, :n]
+    os.remove(ini); os.remove(tr); os.remove(ppath)
+    grids = []
+    for q in range(4):
+        g = np.zeros(H ** 3, np.int8); g[flat[live[q]].ravel()] = 1; grids.append(g.reshape(H, H, H))
+    gen = Coins(seed)
+    bad = None
+    for g in range(gens + 1):
+        if g:
+            coins = [gen.U() for _ in N]
+            for q in range(4):
+                grids[q] = oracle.step(grids[q], m)
+                fl = grids[q].reshape(-1)
+                for kk, c in enumerate(N):
+                    fl[flat[c]] = int(coins[kk][q] < Tn[kk])
+        for q in range(4):
+            og = grids[q].reshape(-1)
+            cop = og[flat]
+            if not (cop == cop[:, :1]).all() or int(og.sum()) != int(cop.sum()) or not (ct[g, q] == cop[:, 0])[keep].all():
+                bad = g; break
+        if bad is not None:
+            break
+    res = 'MATCH over %d generations' % gens if bad is None else 'MISMATCH at generation %d' % bad
+    print(f'slab ({h},{k}),(0,{d}) n {n}, {len(pos[0])} copies in the oracle torus of side {H}, coins from layer {L if L else "none"} '
+          f'({len(N)} drawn, {int(keep.sum())} cells compared){"; NEGATIVE CONTROL (neighbour entry)" if neg else ""}: {res}', flush=True)
+    return bad is None
+
+
 def cstat(R, DW, DO, ng, seed):
     cells, nb, dep = skgeom.hull(R)
     path = skgeom.write_vessel(R)[0]
@@ -327,6 +405,12 @@ def recount(R, DW, DO, gens, seed, burn=200, opt=False):
 
 if __name__ == '__main__':
     ok = True
+    if 'slab' in sys.argv[1:]:         # the wrapped faces only
+        ok = slab_check(1, 4, 15, 0, 600, 3) and slab_check(1, 4, 21, 0, 400, 4) and slab_check(1, 4, 15, 4, 300, 5)
+        ok &= slab_check(1, 4, 21, 4, 200, 6) and slab_check(1, 4, 21, 3, 150, 7)
+        ok &= not slab_check(1, 4, 15, 0, 100, 3, neg=True)
+        print('SLAB VALIDATION PASSED' if ok else 'SLAB VALIDATION FAILED')
+        sys.exit(0 if ok else 1)
     if 'darts' in sys.argv[1:]:        # the darts mode only (used for the density control)
         ok = darts_check(9, 1, 3, 64, 150, 21) and darts_check(11, 1, 3, 256, 60, 22) and darts_check(11, 6, 3, 16, 100, 23)
         ok &= not darts_check(9, 1, 3, 64, 60, 21, neg='before')
