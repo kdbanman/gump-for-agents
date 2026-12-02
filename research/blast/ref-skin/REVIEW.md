@@ -55,7 +55,8 @@ and A's numbers come from the 8-face vessel, where another face's death ends a l
 differences at d ≤ 3 are far beyond what that could explain; at d = 4 it is not excluded. One lane of the d = 4 run
 was frozen, alive and unchanged at the end, see D2.) At 63 cells only d = 4 was run; other sizes not measured.
 `ofTorus` has no rim and is the slab chain of `density/slab.c` (layers ≥ L coins, the top layer the face), up to the
-per-depth biases [checked by reading `slab.c`'s header only]. Fix: call `ofHull` a third chain in the notes and rows
+per-depth biases [measured: identical neighbour lists under a lattice symmetry, `slab_iso.py`, and the wrapped
+L = 3 row reproduced to 0.001 with the row's biases; see D6]. Fix: call `ofHull` a third chain in the notes and rows
 ("C: the watched face's d layers real, everything under them coins, no other face"), or define A and B in Lean.
 
 **D2 (major for §3's reading and for §8 step 1). Debris that no coin reaches does not need three dead layers.**
