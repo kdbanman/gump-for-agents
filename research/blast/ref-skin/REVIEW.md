@@ -122,8 +122,9 @@ gives L = 4: −0.020. So "four real layers match gump to ±0.03 on the wrapped 
 at 45 cells it depends on how frozen exposure is treated, by up to 0.07; the README's "not understood" higher face
 population at L = 4 (22.7 against 21.4) is the same contamination's sign. The successor's §9.3 sentence "All 117 rows
 ... print `settled 0` ... no simulated life got stuck" covers the `nzd.c`/`rd.c` rows only: the slab rows have no
-such field. (The settled criterion is a proxy: four population counts unchanged for 4,096 generations; it is what
-`nzd.c`'s guard uses on the whole vessel. Forecasts F7–F10 in `PREDICTIONS.md`.)
+such field. (The settled criterion is a proxy: four population counts unchanged for 4,096 generations. `nzd.c`'s guard,
+`settled()`, tests the watched face's population for period 1, 2 or 12 over 4,096 generations and restarts the lane,
+so the hull rows cannot carry this contamination for long. Forecasts F7–F10 in `PREDICTIONS.md`.)
 
 **D3 (minor). The ring theorem is about one state.** `ofHull_ring_fixed` (SkinGeom.lean:326) fixes `ringState R d`
 (every other real cell dead) under every ω and says nothing about the ring with cells alive below it. Under the oracle,
