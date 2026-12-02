@@ -6,3 +6,5 @@ n=8 tmax=64: 3281 bad (W_0, closure) instances checked; violations none; largest
 PASS
 n=10 tmax=80: 1832 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 4.80; cases {'E': 1777, 'N': 55, 'N, a component reaches level 0': 0}
 PASS
+n=6 tmax=48: 2428 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 5.33; cases {'E': 1344, 'N': 1084, 'N, a component reaches level 0': 424}
+PASS

@@ -141,3 +141,16 @@ letter and false in its use: the middle values come after most of the rarity has
     share's cap in [3, 6]: **75%**; the exact committor's cap at θ = e^−8 below 61 (its 84-cell value): **65%**.
 27. 96 cells: median number of generations with 0.1 < q < 0.9 equal to 3: **60%**; median largest one-generation rise
     of ln q ≥ 4.74 (the 84-cell value): **55%**; median ln q at j = +2 (the state that fixes the boom) below −4.70: 55%.
+
+## Block 9 (06:22 UTC; after seeing the loop² 9 tubes of 63 and 72 cells, before 81 and 90)
+
+Seen: `ffsw 3 0 D dens` gives 12.1761 ± 0.0080 (63 cells) and 12.6424 ± 0.0071 (72): a chord of 0.052 per cell, which
+forecast 19 (0.196) misses by a factor four. Reading [conjectured]: `dens` ends a life only when a face is empty, while
+a tube of girth three is cut by transverse firewalls (NOTEBOOK, "A girth of three is different": 1.0, 6.5, 41
+firewalls per face death at 63, 72, 81 cells), after which the cut faces die quickly; so these rows measure about
+−ln(rate of face deaths + rate of firewalls): 14.619 (the other code's 72-cell loop² 9 tube) − ln 7.5 = 12.60
+against the 12.64 seen.
+
+28. `dens` on (3,0),(0,9), 81 cells: ln τ in [12.45, 12.80] (14.354 + 2.0 − ln 42 ≈ 12.6, i.e. nearly flat): **75%**.
+29. (3,0),(0,10), 90 cells: below the 81-cell value (firewalls dominate and their rate grows with the length): **70%**;
+    within 0.15 of it: 70%.
