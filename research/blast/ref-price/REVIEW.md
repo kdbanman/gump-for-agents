@@ -20,11 +20,11 @@ FAILS at generation 0. `data/validate.txt`; command: `python3 research/blast/ref
 | claim | theirs | mine | difference | verdict |
 |---|---|---|---|---|
 | A1 own-size chain = face's lifetime, "identity" | exact; 13.6300 vs 13.6309 (63) | exact relation is a boundary formula; chain − own run −0.0201 (45), −0.0010/−0.0011 (63, two seeds) | 45 cells: their own table shows the same −0.021 | **false as stated** (an estimator identity up to a measured boundary term; holds for any process, Markov or not) |
-| A2 V(hull 84) | 0.2110 ± 0.0007 | their rows, my code: 0.2110; my rows: PENDING_V84 | PENDING | evaluation reproduces; split ramp/thin/finite is by subtraction; V moves 0.2110–0.2125 with the map's floor |
+| A2 V(hull 84) | 0.2110 ± 0.0007 (three seeds) | their rows, my code: 0.2110; my three seeds: **0.2130 ± 0.0005** (0.2119, 0.2136, 0.2127) | +0.0020 (2.4 σ) | evaluation reproduces exactly; measurement 2.4 σ high (six seeds: 0.2120 ± 0.0005); split ramp/thin/finite is by subtraction; map systematic ≈ 0.001 |
 | A2 V(hull 63) 84→108 | 0.2082 / 0.2087 (seeds), 0.2084 pooled | 0.2086 (two seeds pooled) | +0.0002 | reproduces |
 | A3 P63 from 45 cells (rows ≤ 5 from the 63-cell face) | 13.507 | 13.517 (my rows, two target seeds 13.5156/13.5191) | +0.010 (≈ 1.5 σ of my base-seed scatter 0.006) | reproduces |
 | A3 P63, no row of the target below p_c | — | **13.429 ± 0.006** against gump 13.633 | −0.20 | the rule is low by one size step's worth at 63 too |
-| A3 rule P with my own rows at 84 and 108 | P84 17.974 (frozen), 18.012; slope 0.2132 (frozen), 0.2143 ± 0.0016 | P84 18.040; P108 23.199–23.295; slope 0.2149 (p_c 21), 0.2168 (p_c 18, the rule's choice), 0.2190 (p_c 16) | +0.0017 at equal p_c (1.1 σ) | reproduces; p_c moves it by 0.004 |
+| A3 rule P with my own rows at 84 and 108 | P84 17.974 (frozen), 18.012; slope 0.2132 (frozen), 0.2143 ± 0.0016 | P84 18.048; P108 23.172–23.265; slope 0.2135 (p_c 21), 0.2154 (p_c 18, the rule's choice), 0.2174 (p_c 16) | +0.0003 at equal p_c | reproduces; p_c moves it by 0.004 |
 | A3 freeze | block 10, 3518698 | fx.py in that tree = the rule as used; the version 2.5 min earlier (2e758d2) gives P84 17.957, P108 23.064, slope 0.2128 | 0.0004 in slope | **freeze real** (one pre-freeze change, immaterial) |
 | A3 "no lifetime" | none of the target | the base faces' lifetimes carry 0.1857 of the 0.2132 slope (87%) | — | **not a fair summary** (see A3) |
 | A4 rimmed vs wrapped (evaluation) | Pw84 17.250, Pw108 22.102, V 0.2075/0.2070 | 17.2497, 22.1022, 0.2072/0.2070 on their rows | ≤ 0.0003 | evaluation reproduces; measurement not checked; the laws/drift split depends on the map |
@@ -83,7 +83,13 @@ pooled 84-cell law carried to 84/108/135 cells gives ln τ 18.0812, 23.1447, 28.
 (108→135); ladder (slope of Σθ) 0.2276. Seeds: `bR13` 0.2123, `cR13` 0.2109, `nR13` 0.2095 (theirs 0.2125, 0.2109,
 0.2100; the 0.0002–0.0005 differences are their 0.5-count fill, which I do not use).
 
-**My own law [measured]**: PENDING_V84_BLOCK. My 63-cell law (two seeds pooled, `vee g63a+g63b 63 84 108 135`): V =
+**My own law [measured]** (`python3 $ANA vee 'g84a+g84b+g84c|g63a+g63b' 84 108 135`; seeds 8401–8403, 17,000,000
+generations, 922 face deaths, own ln τ 18.140 ± 0.033 against 18.141): **V = 0.2130** (84→108; single seeds 0.2119,
+0.2136, 0.2127, sd 0.0009), 0.2134 (108→135); ladder 0.2303. Against their 0.2110 ± 0.0007: **+0.0020 ± 0.0009 (2.4 σ)**.
+The source of rows ≤ 5 does not matter (my 84-cell rows with their 63-cell rows: 0.2130; theirs with mine: 0.2110); the
+difference is in the noisy thin rows p = 6–12 (θ(6) 0.624 against 0.587, θ(7) 0.589 against 0.620). All six single
+seeds: 0.2120 ± 0.0005 (sd 0.0013). With my V the drift is 0.0036, not 0.0056, and V(hull) − V(wrapped) is 0.0055–0.0058
+(70% of gump's gap), not 0.0035 (45%). My 63-cell law (two seeds pooled, `vee g63a+g63b 63 84 108 135`): V =
 0.2065, 0.2086, 0.2103 against theirs (`iR11`) 0.2062, 0.2084, 0.2100: +0.0002 ± ≈0.0010. The laws themselves
 reproduce: Σθ/A at the face's own size, ramp + thin, is 0.0893 + 0.1199 (mine, 63 cells) against 0.0893 + 0.1197 (`iR11`),
 0.0823 + 0.1120 (mine, 45) against 0.0823 + 0.1122 (`R9`); θ(8), θ(11), θ(16) agree to 0.001. The ramp at 84 and 108 cells: 0.0914
@@ -114,18 +120,19 @@ quoted ± 0.0007. The wrapped and tube V are not stable (0.2058–0.2103), so ev
 vessels inherits the map (claim A4).
 
 **Verdict.** V(hull 84) = 0.2110 reproduces in evaluation (exactly) and, at 63 cells, in measurement with my own
-stepper (+0.0002); the 84-cell measurement PENDING_V84_VERDICT. Its error should be quoted with the map's systematic
-(≈ ± 0.0010 for floors 4–8). The three-term account and the drift are definitions, not findings.
+stepper (+0.0002); at 84 cells my three seeds give 0.2130 ± 0.0005 (+2.4 σ), so V(84) = 0.212 ± 0.001 from six seeds,
+with a map systematic of ≈ ± 0.001 on top (floors 4–8). The drift 0.0056 is then 0.0046 ± 0.0012 and the law share of
+the rimmed–wrapped gap 45–70%: neither is sharp. The three-term account and the drift are definitions, not findings.
 
 ## Claim A3: rule P, "the prediction with no lifetime in it"
 
-**With every ingredient mine [measured]** (`python3 $ANA ruleP g63a+g63b g84a 11`; `python3 $ANA ruleP g84a g108a PC
-g63a+g63b`; 84-cell law `g84a`, seed 8401, 6,000,000 generations, 319 deaths; 108-cell living rows `g108a`, seed 15001,
-1,000,000 generations, no death): P84 = **18.040** (theirs 17.974 frozen, 18.006–18.016 later; gump 18.141); P108 = 23.295,
-**23.244**, 23.199 for p_c = 16, 18 (the rule's own choice: lowest row with ≥ 2,000 counts), 21 (gump 23.339); slope
-0.2190, **0.2168**, 0.2149 against gump's 0.2166 and their 0.2132 (frozen, p_c = 21) / 0.2143 ± 0.0016 (seeds). At equal
-p_c = 21 mine − theirs = +0.0017 (1.1 σ of their seed scatter): reproduces. Moving p_c by five rows moves the slope by
-0.004, more than the claimed agreement.
+**With every ingredient mine [measured]** (`python3 $ANA ruleP g63a+g63b g84a+g84b+g84c 11`; `python3 $ANA ruleP
+g84a+g84b+g84c g108a PC g63a+g63b`; 84-cell law: three seeds, 922 deaths; 108-cell living rows `g108a`, seed 15001,
+1,000,000 generations, no death): P84 = **18.048** (one seed 18.040; theirs 17.974 frozen, 18.006–18.016 later; gump
+18.141); P108 = 23.265, **23.217**, 23.172 for p_c = 16, 18 (the rule's own choice: lowest row with ≥ 2,000 counts), 21
+(gump 23.339); slope 0.2174, **0.2154**, 0.2135 against gump's 0.2166 and their 0.2132 (frozen, p_c = 21) / 0.2143 ±
+0.0016 (their seeds). At equal p_c = 21 mine − theirs = +0.0003: reproduces. Moving p_c by five rows moves the slope
+by 0.004, more than the claimed agreement. Same decomposition with my rows: (L84 − L63)/24 = 0.1863 of 0.2154.
 
 **Freeze [measured].** Commit 3518698 (06:53:46) adds only `PREDICTIONS.md` block 10; `fx.py` entered the tree in the
 PI's snapshots 2e758d2 (06:51:19, fractional base row p_b) and 70aa144 (06:52:26, p_b rounded — the rule block 10
@@ -188,7 +195,7 @@ ends. With rows ≤ 5 from each base (no row of any face ≥ the target): P45 = 
 "Within 0.003 everywhere" holds only with the 63-cell face's death rows inside the 45 → 63 step.
 
 **Verdict.** The numbers reproduce (frozen values exactly; P63 within 0.010 with my own rows; my own 84-cell rows:
-P84 18.040, slope 0.2149–0.2190 by p_c). "The slope is predicted within 0.003 with no lifetime used" is **not a fair summary**: (i) "no lifetime"
+P84 18.048, slope 0.2135–0.2174 by p_c). "The slope is predicted within 0.003 with no lifetime used" is **not a fair summary**: (i) "no lifetime"
 holds only for the 108-cell target; the 84-cell target's rows cost about ten of its deaths, the 45 → 63 step uses the
 63-cell face's own death rows, and the smaller faces' lifetimes enter through their thin rows and carry 87% of the
 84 → 108 slope; (ii) "within 0.003" holds for the README's best ingredients (frozen 84 → 108: 0.0034); with every
@@ -208,7 +215,8 @@ slope 0.2022 (0.2021), hull 0.2132; V(z84) 0.2072 (0.2075), V(r84) 0.2070 (0.207
 size is 0.0010 (map floor 8), 0.0038 (6, theirs), 0.0067 (4), 0.0082 (every row scaled), i.e. 13%, 48%, 85%, 104% of
 gump's 0.0079; with every row scaled the hull and wrapped drifts are equal (0.0153 each) and only the tube's differs.
 "About 45% of the gap is in the laws, the rest in opposite drifts" and "the laws at equal size set the hull apart, the
-drifts order all three" are statements about the floor-6 map, not about gump. The frozen-slope part (hull 0.2132 >
+drifts order all three" are statements about the floor-6 map, not about gump; with my own hull law (V 0.2130) the share
+in the laws is 70% even at floor 6. The frozen-slope part (hull 0.2132 >
 wrapped 0.2021, order right, difference 0.0111 against 0.0079) reproduces in evaluation and inherits A3's caveat: the same exact decomposition gives wrapped 0.2022 = (L84 − L63)/24
 0.1770 (`xR84` with rows ≤ 5 from `wR63`: 17.4107; `wR63`: 13.1622) + 0.0252, hull 0.2132 = 0.1857 + 0.0275, so 0.0087 of the
 frozen difference 0.0111 (78%) is the difference between the base faces' own lifetimes, carried by their death rows.
@@ -277,7 +285,7 @@ link, not tested].
 3. **A1, statement**: "exact at the face's own size [identity proved]" is false; the exact relation has a boundary term
    (−0.020 at 45 cells, −0.16 at 30). `python3 $ANA ident g45a`.
 4. **A4/A2, reading**: the laws/drift split (45% of the gap in the laws; "the drifts order all three") depends on the
-   map's floor; with other floors 13%–104%. `FLOORP=8 SMALLMAX=7 python3 $ANA vee 'theirs:H2_zR84|theirs:H2_wR63' 84 108`.
+   map's floor (13%–104%) and on V(hull 84), which my three seeds put 0.0020 higher (70% at floor 6). `FLOORP=8 SMALLMAX=7 python3 $ANA vee 'theirs:H2_zR84|theirs:H2_wR63' 84 108`.
 5. **A2, presentation**: "thin 0.1362" and "finite steps 0.0167" are differences, the account is an identity; V's
    error omits the map systematic (≈ 0.001). Read `fx.py cmd_account`.
 6. **B, program**: `rs.c` has no settled-lane guard (grep finds none); harmless for ffs2's N at 45 cells (my guarded and
@@ -286,7 +294,7 @@ link, not tested].
    (p_b rounded) between two snapshots 67 seconds apart; immaterial (0.0004 in slope). `git diff 2e758d2 70aa144 --
    research/blast/price/fx.py`.
 
-## Forecasts scored (`PREDICTIONS.md`, blocks 1–2, commits 4d30365 and 4e11b00)
+## Forecasts scored (`PREDICTIONS.md`, blocks 1–3, commits 4d30365, 4e11b00, ee46bd2)
 
 | # | forecast (probability) | outcome | score |
 |---|---|---|---|
@@ -303,8 +311,12 @@ link, not tested].
 | 11 | W coins 0.4157 within 0.15 of 9.819 (45%); below it (70%) | 9.793 | true; true |
 | 12 | W full below 9.0 (60%) | 7.245 | true |
 
-Most forecasts were safe ones, conservative in probability; the one miss (9) was about how cheap rule P's 84-cell rows
-are.
+| 13 | my three-seed V(84) within 0.002 of 0.2110 (65%); above it (60%) | 0.21304 | **false** (by 0.00004); true |
+| 14 | sd of my three single-seed V below 0.002 (60%) | 0.0009 | true |
+| 15 | my pooled 84-cell ln τ within 0.05 of 18.141 (80%) | 18.140 ± 0.033 | true |
+
+Tally: 28 true, 2 false of 30 clauses. Most forecasts were safe ones, conservative in probability; the misses: (9) rule P's 84-cell rows are
+cheaper than I thought (≈ 10 deaths, not ≥ 20); (13) my V(84) is higher than theirs by just over 0.002.
 
 ## Not checked
 
