@@ -240,7 +240,7 @@ affected (their vessel is the whole hull; no stuck run in 117 rows) [measured]. 
 quasi-stationary law for every chain with one returning class, and for the five certified skins [proved].
 (4) The skin's one-cell marginals are the dice surrogate's cell laws for every skin, and the dice arm's certified
 surrogates (9 to 30 cells, ρ₁ = 11/25, ρ₂ = 21/50) are exactly the product of gump's one-layer skin's one-cell
-marginals, while the skin's joint law differs [proved].
+marginals; the skin's own joint law is different (proved on two 3-cell faces) [proved].
 
 New files: `mathlib/GumpMath/SkinKill.lean`, `SkinKillCert.lean`, `SkinDepth.lean`, `SkinTorus1014Fw.lean` with
 `SkinTorus1014FwData.lean`, `SkinHullFrozen.lean`, `SkinCorner.lean`, `SkinUnique.lean`, `SkinUniqueSmall.lean`,
