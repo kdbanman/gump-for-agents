@@ -34,14 +34,16 @@ AOF = {5: 18, 7: 30, 9: 45, 11: 63, 13: 84, 15: 108, 17: 135}
 
 
 def load(R):
-    txt = open(os.path.join(S, f'pk_{PRE}R{R}.txt')).read().split('\n')
+    pre = PRE
+    if isinstance(R, str) and not R.isdigit(): pre, R = R[0], R[1:]          # "w63": wrapped face of 63 cells
+    txt = open(os.path.join(S, f'pk_{pre}R{R}.txt')).read().split('\n')
     t = txt[0].split(); kv = {t[i]: t[i + 1] for i in range(1, len(t) - 1, 2) if t[i + 1] != '+-'}
     A = int(kv['A']); A1 = A + 1
     nk = {}
     for l in txt:
         if l.startswith('NK'):
             nk = {int(s.split(':')[0]): float(s.split(':')[1]) for s in l.split()[1:]}
-    f4 = os.path.join(S, f'h4_{PRE}R{R}.bin'); f3 = os.path.join(S, f'h3_{PRE}R{R}.bin')
+    f4 = os.path.join(S, f'h4_{pre}R{R}.bin'); f3 = os.path.join(S, f'h3_{pre}R{R}.bin')
     H4 = None
     if os.path.exists(f4):
         H4 = np.fromfile(f4, np.uint32).reshape(A1, A1, A1, A1); H3 = H4.sum(0, dtype=np.float64)
@@ -319,7 +321,7 @@ def cmd_theta(Rs):
               f'prefactor ln tau - sum = {lt - S0:.4f}; plateau (0.10 <= x <= 0.25) {plat:.4f}; x* = {pstar / A:.3f}; rows missing {missing}')
         res[R] = (A, t)
     print('theta by density x = p/A (interpolated):')
-    print('x      ' + '  '.join(f'{PRE}R{R:<5d}' for R in Rs))
+    print('x      ' + '  '.join(f'{str(R):<6s}' for R in Rs))
     for x in (0.02, 0.04, 0.06, 0.08, 0.10, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375, 0.4, 0.425, 0.45, 0.475, 0.5, 0.525):
         s = f'{x:.3f}  '
         for R in Rs:
@@ -351,14 +353,17 @@ def cmd_hybrid(Rb, Rts):
         print(f'   target R {Rt} A {A2}: x_c = {xc:.4f} (p = {xc * A2:.0f}); ratios at x_c: drift {rm:.4f}, variance {rv:.4f};  ' + ';  '.join(out), flush=True)
 
 
+def tok(x): return int(x) if x.isdigit() else x
+
+
 if __name__ == '__main__':
     mode = sys.argv[1]
-    if mode == 'tab': cmd_tab([int(x) for x in sys.argv[2:]])
-    elif mode == 'path': cmd_path([int(x) for x in sys.argv[2:]])
-    elif mode == 'scale': cmd_scale(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])
-    elif mode == 'scale2': cmd_scale(int(sys.argv[2]), [int(x) for x in sys.argv[3:]], True)
-    elif mode == 'gauss': cmd_gauss(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])
-    elif mode == 'theta': cmd_theta([int(x) for x in sys.argv[2:]])
-    elif mode == 'hybrid': cmd_hybrid(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])
-    elif mode == 'quasi': cmd_quasi([int(x) for x in sys.argv[2:]])
-    elif mode == 'mv': cmd_mv([int(x) for x in sys.argv[2:]])
+    if mode == 'tab': cmd_tab([tok(x) for x in sys.argv[2:]])
+    elif mode == 'path': cmd_path([tok(x) for x in sys.argv[2:]])
+    elif mode == 'scale': cmd_scale(tok(sys.argv[2]), [int(x) for x in sys.argv[3:]])
+    elif mode == 'scale2': cmd_scale(tok(sys.argv[2]), [int(x) for x in sys.argv[3:]], True)
+    elif mode == 'gauss': cmd_gauss(tok(sys.argv[2]), [int(x) for x in sys.argv[3:]])
+    elif mode == 'theta': cmd_theta([tok(x) for x in sys.argv[2:]])
+    elif mode == 'hybrid': cmd_hybrid(tok(sys.argv[2]), [tok(x) for x in sys.argv[3:]])
+    elif mode == 'quasi': cmd_quasi([tok(x) for x in sys.argv[2:]])
+    elif mode == 'mv': cmd_mv([tok(x) for x in sys.argv[2:]])
