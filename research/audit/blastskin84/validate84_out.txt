@@ -1,0 +1,14 @@
+   (1200 generations, final live counts [642, 631, 566])
+1. coins off, R = 13: nzd = oracle: OK
+1. one neighbour swapped (negative control): fails as it must: state differs at generation 1, lane 0 (1 cells)
+2. region d = 4: N = depth >= 4 under every face, 114 cells: OK
+2. region d = 5: N = depth >= 5 under every face, 36 cells: OK
+2. region d = 6: N = depth >= 6 under every face, 6 cells: OK
+   d = 4: share alive 0.41697 against 0.41660 (+0.82 sigma, 1169640 coins)
+3. full replacement d = 4, bias 0.4166: OK
+   d = 5: share alive 0.41636 against 0.41550 (+1.06 sigma, 369360 coins)
+3. full replacement d = 5, bias 0.4155: OK
+   d = 6: share alive 0.41360 against 0.41531 (-0.86 sigma, 61560 coins)
+3. full replacement d = 6, bias 0.41532: OK
+3. d = 5 coins read as bias + 0.02 (negative control): fails as it must: share alive 0.41636, bias 0.43550 (-23.5 sigma)
+ALL OK
