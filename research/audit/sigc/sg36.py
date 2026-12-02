@@ -347,16 +347,94 @@ def run_line(cells, flips, N, G=None, ua=-8, top=20):
     return g0, P, (min(pops), max(pops)), tb, hist
 
 
+def gun_at(cap, N):
+    """The gun with its first free unit at N: for odd N the gun two generations on (one unit of the train)."""
+    if N % 2 == 0:
+        return frozenset(T.tr(tuple(c), N - KS) for c in cap)
+    tb = T.Tube(-40, UB); s = tb.step(tb.arr(objs.train0('5f', -40, KS) | frozenset(tuple(c) for c in cap)), 2)
+    return frozenset(T.tr(c, N - KS) for c in tb.ucells(s, KS, UB))
+
+
+def make_line(cap, N, end=None):
+    cells, utop = end or objs.push_line_end()
+    return frozenset(cells) | objs.train0('5f', utop + 1, N) | gun_at(cap, N)
+
+
 def clock(Ns):
     i, cap = objs.guns34()[0]; E = objs.kinds5f()['E']; t0 = time.time(); ok = True
     for N in Ns:
-        y0 = objs.line(cap, N)
+        y0 = make_line(cap, N)
         a0, Pa, pa, _, _ = run_line(y0, {}, N, G=6 * N + 100)
         g0, P, pops, tb, hist = run_line(y0, {1: [T.tr(c, 32) for c in E]}, N)
         good = (a0, Pa) == (0, 4) and P == 4 * N - 12; ok &= good
-        print(('PASS' if good else 'FAIL') + f' gun {i}, end 70, N = {N}: alone: period {Pa} from generation {a0}, {pa[1]} cells; E alone at unit 32: least period {P} '
+        print(('PASS' if good else 'FAIL') + f' gun {i}, end 70, N = {N}: alone: period {Pa} from generation {a0}, {pa[0]}..{pa[1]} cells; E alone at unit 32: least period {P} '
               f'(4N - 12 = {4 * N - 12}) from generation {g0} (4N - 72 = {4 * N - 72}), {pops[0]}..{pops[1]} cells', flush=True)
     print(('ALL PASS' if ok else 'SOME FAIL') + f': {len(Ns)} lengths; {time.time() - t0:.0f} s')
+
+
+def M(c):
+    return (c[2] - 4, c[1], c[0] + 4)
+
+
+def mirrored_end(cap):
+    """A receiving end (absorber frame: the (fb) train on units < 6, cap = cells of units >= 6 at generation 0) as an
+    end at the low end of the (5f) train at its generation 0: mirror, then the generation and the shift at which ten
+    units above it are train0('5f'), searched.  Placed so that the train starts at unit 4.  Returns (cells, 3)."""
+    tb = T.Tube(-70, 40)
+    s = tb.arr(objs.train0('fb', -60, KS) | frozenset(tuple(c) for c in cap))
+    for t in range(4):
+        m = frozenset(M(c) for c in tb.ucells(s, -40, 40))          # the cut tail at -60 cannot reach -40 in 3 steps
+        lo = min(T.unit(c) for c in m)
+        for a in range(lo, lo + 14):                                # first unit of the train: units a..a+9 are train0
+            if a % 2 == 0 and frozenset(c for c in m if a <= T.unit(c) < a + 10) == objs.train0('5f', a, a + 10) \
+                    and frozenset(c for c in m if T.unit(c) == a - 1) != objs.train0('5f', a - 1, a):
+                return frozenset(T.tr(c, 4 - a) for c in m if T.unit(c) < a), 3
+        s = tb.step(s)
+    raise AssertionError('no alignment')
+
+
+FAM_ST = [(0, 1, 2), (0, 1, 4)]; FAM_SITES = [(1, 0, 0), (1, 0, 2), (1, 0, 4), (0, 2, 3)]
+
+
+def code(tb, U):
+    """The review's family code per unit: both stators on and nothing else but the four sites -> a hex digit."""
+    st = [tb.bi[c] for c in FAM_ST]; si = [tb.bi[c] for c in FAM_SITES]; fam = np.zeros(tb.nc, bool); fam[st + si] = True
+    return ''.join('_' if not u.any() else ('%x' % sum(int(u[si[k]]) << k for k in range(4)) if u[st].all() and not u[~fam].any() else '#') for u in U)
+
+
+def after_E(cap, end, N):
+    E = objs.kinds5f()['E']
+    y0 = make_line(cap, N, end)
+    a0, Pa, pa, _, _ = run_line(y0, {}, N, G=6 * N + 100)
+    if not (a0 == 0 and Pa is not None and Pa <= 4):
+        return 'the line alone is not periodic from generation 0'
+    g0, P, pops, tb, hist = run_line(y0, {1: [T.tr(c, 32) for c in E]}, N)
+    if P is None:
+        return f'no period up to {6 * N + 40} by generation {16 * N + 400}'
+    if P > 8:
+        return f'CLOCK of period {P} = 4N - {4 * N - P}'
+    c = code(tb, tb.units(hist[-1])[8 - tb.ua:N - 6 - tb.ua])
+    if set(c) <= set('7df'):
+        return 'wire B between the caps' + ('' if set(c) == {'7'} else ', with units of B-prime')
+    if pops[1] < 100:
+        return 'debris (under 100 cells)'
+    return f'another standing object (period {P})'
+
+
+def clockguns(N=80):
+    t0 = time.time(); guns = objs.guns34(); w = objs.caps()['receiving']
+    e70 = mirrored_end(next(e['cap'] for e in w if e['i'] == 70))
+    assert e70 == objs.push_line_end(), 'my mirrored end 70 is not the end of the push\'s line record'
+    res = Counter(r for r in (after_E(cap, e70, N) for i, cap in guns))
+    print(f'N = {N}, E alone at unit 32, the 34 guns with end 70 (my mirrored end 70 is cell for cell the end of the push\'s line record): {dict(res)}')
+    res = Counter()
+    for e in w:
+        heal = 'heals a hole' if e['out'][0] == 'healed' else 'does not heal a hole'
+        res[(heal, after_E(guns[0][1], mirrored_end(e['cap']), N))] += 1
+    print(f'gun {guns[0][0]} with the {len(w)} caps of wireB_caps.json ("heals a hole": the push\'s own census column for the first hole):')
+    for k, v in sorted(res.items()):
+        print(f'   {v:4d}  cap that {k[0]}: {k[1]}')
+    print(f'{time.time() - t0:.0f} s')
 
 
 def main():
@@ -377,6 +455,8 @@ def main():
         c37(sys.argv[2], *(sys.argv[3:4]))
     elif mode == 'clock':
         clock([int(x) for x in sys.argv[2:]] or list(range(80, 122, 2)))
+    elif mode == 'clockguns':
+        clockguns()
 
 
 if __name__ == '__main__':
