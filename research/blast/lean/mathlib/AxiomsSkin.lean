@@ -3,6 +3,15 @@ import GumpMath.SkinTorus1011
 import GumpMath.SkinTorus1012
 import GumpMath.SkinTorus1013
 import GumpMath.SkinHull11
+import GumpMath.SkinKill
+import GumpMath.SkinKillCert
+import GumpMath.SkinDepth
+import GumpMath.SkinTorus1014Fw
+import GumpMath.SkinHullFrozen
+import GumpMath.SkinCorner
+import GumpMath.SkinUnique
+import GumpMath.SkinUniqueSmall
+import GumpMath.SkinTorus1014FwUnique
 open Gump Gump.Skin
 #print axioms Skin.weight_cylinder
 #print axioms Skin.P_eq_filter
@@ -43,3 +52,46 @@ open Gump Gump.Skin
 #print axioms Skin.torus1012_rate
 #print axioms Skin.torus1013_rate
 #print axioms Skin.hull11_rate
+#print axioms Skin.closed_absorbing
+#print axioms Skin.killedBy_death
+#print axioms Skin.fixed_survival
+#print axioms Skin.fixed_lambda_one
+#print axioms Skin.killedBy_fixed
+#print axioms Skin.Data.frozen_spec
+#print axioms Skin.Layered.band_closed
+#print axioms Skin.Layered.deaf
+#print axioms Skin.Layered.fw_closed
+#print axioms Skin.Data.rateK
+#print axioms Skin.low_bits_iff
+#print axioms Skin.countP_offsets_dot
+#print axioms Skin.count_layers
+#print axioms Skin.ofTorus_cfg_layer
+#print axioms Skin.ofHull_cfg_layer
+#print axioms Skin.ofTorus_firewall
+#print axioms Skin.ofHull_firewall
+#print axioms Skin.ofTorus_fw_closed
+#print axioms Skin.ofHull_fw_closed
+#print axioms Skin.ofTorus_no_firewall
+#print axioms Skin.ofHull_no_firewall
+#print axioms Skin.ofTorus_firewall_iff
+#print axioms Skin.ofHull_firewall_iff
+#print axioms Skin.torus1014Fw_rate
+#print axioms Skin.hull54_fw_lambda_one
+#print axioms Skin.hull75_fw_lambda_one
+#print axioms Skin.vcube_still
+#print axioms Skin.vcube_fixed
+#print axioms Skin.vcube_living
+#print axioms Skin.ofHull4_fw_lambda_one
+#print axioms Gump.Chain.KilledChain.OneClass.qsd_unique
+#print axioms Gump.Chain.KilledChain.OneClass.dominant
+#print axioms Skin.Data.oneClass_of
+#print axioms Skin.torus1011U_unique
+#print axioms Skin.torus1011U_unique_lambda
+#print axioms Skin.torus1012U_unique
+#print axioms Skin.torus1012U_unique_lambda
+#print axioms Skin.torus1013U_unique
+#print axioms Skin.torus1013U_unique_lambda
+#print axioms Skin.hull11U_unique
+#print axioms Skin.hull11U_unique_lambda
+#print axioms Skin.torus1014FwU_unique
+#print axioms Skin.torus1014FwU_unique_lambda
