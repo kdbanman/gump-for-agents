@@ -25,6 +25,15 @@ meet.
   of rate θ the root exists and lies below θ (the Cramér case; κ* is the *adjustment coefficient*): θ is the price
   of one die-back, κ* the price at which die-backs accumulate faster than the front recovers. A front is
   "sweep-limited" when κ* is far below θ (many small retreats) and "flash-limited" when it sits just under θ.
+- **Which generating function, exactly (added by the successor).** The front is a Markov additive process: the state
+  seen from the front, E_t (every real layer, translated so that the front sits at 0), is a Markov chain, and
+  r_{t+1} − r_t is a function of E_t and the coins of step t. Then Λ(κ) = ln λ(κ), λ(κ) the Perron eigenvalue of the
+  tilted kernel P_κ(e, de′) = E_e[exp(−κ(r_1 − r_0)); E_1 ∈ de′], which equals the SCGF above whenever that eigenvalue
+  is isolated; its eigenfunction h_κ makes h_κ(E_t)·exp(−κ(r_t − r_0) − tΛ(κ)) an exact martingale, and at κ* it gives
+  the Lundberg sandwich ψ(x | e) ≤ [h(e)/inf h]·e^{−κ* x} (and a lower bound with sup h and the overshoot) for the
+  ruin probability ψ(x | e) = P_e(r reaches r_0 − x before r_0 + a). The lag-1 root uses E e^{−κΔ} = 1 and is wrong
+  for correlated increments; the compound model of `lundberg.py` replaces E_t by four numbers (smooth drift and
+  variance, die-back rate and geometric tail). The ruin curve ψ(x) of §7 needs neither: −ln ψ(x)/x → κ*.
 
 ## 2. The claim [conjectured]
 
