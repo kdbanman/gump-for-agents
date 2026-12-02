@@ -178,19 +178,13 @@ theorem run_maxgap (y : σ) (p : ZMod L) (ℓ : ℕ) (hℓ : 1 ≤ ℓ) (hrun : 
       rwa [show p + (k : ZMod L) - 1 = p - 1 + k by ring] at this
     · rcases Nat.lt_or_ge k (ℓ + 1) with h' | h'
       · have hk : k = ℓ := by omega
-        have := (hrun (ℓ - 1) (by omega)).2.2
-        rwa [show p + ((ℓ - 1 : ℕ) : ZMod L) + 1 = p - 1 + k by rw [hk, Nat.cast_sub hℓ]; push_cast; ring]
+        have := (hrun (ℓ - 1) (by omega)).2.1
+        rwa [show p + ((ℓ - 1 : ℕ) : ZMod L) = p - 1 + k by rw [hk, Nat.cast_sub hℓ]; push_cast; ring]
           at this
       · have hk : k = ℓ + 1 := by omega
         have := (hrun (ℓ - 1) (by omega)).2.2
-        have h2 : dry live y (p + ℓ) := by
-          rwa [show p + ((ℓ - 1 : ℕ) : ZMod L) + 1 = p + ℓ by rw [Nat.cast_sub hℓ]; push_cast; ring] at this
-        rw [hk]; push_cast
-        by_contra hd
-        exact hr ⟨by
-          have := (hrun (ℓ - 1) (by omega)).2.1
-          rwa [show p + ((ℓ - 1 : ℕ) : ZMod L) = p + ℓ - 1 by rw [Nat.cast_sub hℓ]; push_cast; ring] at this,
-          h2, by rwa [show p - 1 + ((ℓ : ZMod L) + 1) = p + ℓ + 1 by ring] at hd⟩
+        rwa [show p + ((ℓ - 1 : ℕ) : ZMod L) + 1 = p - 1 + k by rw [hk, Nat.cast_sub hℓ]; push_cast; ring]
+          at this
   have hright : ¬ dry live y (p + ℓ + 1) := by
     intro hd
     have h1 := hdry ℓ (by omega)
@@ -223,7 +217,7 @@ theorem pal {ε : ℝ} (hε : 0 ≤ ε) (y : σ) : ∀ f (p : ZMod L) n, n ≤ f
       classical
       by_cases hp : inE live y p
       · -- a parent interior starts at p
-        have hex : ∃ ℓ, ¬ inE live y (p + ℓ) := ⟨n + 1, hr⟩
+        have hex : ∃ ℓ : ℕ, ¬ inE live y (p + (ℓ : ZMod L)) := ⟨n + 1, hr⟩
         set ℓ := Nat.find hex with hℓdef
         have hℓr : ¬ inE live y (p + ℓ) := Nat.find_spec hex
         have hℓrun : ∀ k < ℓ, inE live y (p + k) := fun k hk => by
