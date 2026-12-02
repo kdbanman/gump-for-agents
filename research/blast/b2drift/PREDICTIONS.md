@@ -176,3 +176,10 @@ front's ψ(2) = 0.0160 (`grep -E "^FRESH |^PSI " …/plain12_104.txt`); to be re
 Scored 07:37 UTC (`python3 ruinsum.py 3 8 20 …/ruin_d11_*.txt`, `python3 ruinsum.py 6 6 16 …/ruin_d20_*.txt`):
 R5 HIT: surrogate (1,1), 11 replications, slope over x = 8…20 = 0.665 ± 0.022 per unit (within 0.05 of 0.70).
 R7 HIT: surrogate (2,0), 8 replications, slope over x = 6…16 = 1.564 ± 0.046 per unit (within 0.15 of 1.55).
+
+## 2026-12-02 08:02 UTC (before any run on the loop² 13 tube; no loop² 16 or girth-6 plain run seen yet)
+
+R16. Loop² 13 tube (1,3),(0,260): weighted slope of −ln ψ over 18–48 cells (x = 6 … 16 units of 3 cells, a = 6)
+     exceeds the loop² 12 value over the same cells (0.195 ± 0.002). Probability 0.65.
+R17. The order of the front's slopes over 18–48 cells (or 18–54) follows the order of the tubes' lifetime prices:
+     loop² 12 < 13 < 16 < 36. Probability 0.30.

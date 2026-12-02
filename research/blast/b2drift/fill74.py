@@ -75,7 +75,7 @@ if wake:
         for part in w_.split('retreat >= 3 units: ')[1].split('  '):
             k, rest = part.split(':'); m_, c_ = rest.split('(')
             c_ = int(c_.rstrip(')')); tot.setdefault(int(k), [0.0, 0]); tot[int(k)][0] += float(m_) * c_; tot[int(k)][1] += c_
-    wl = ('Before a one-generation retreat of ≥ 3 units (pooled WAKE lines, %d runs), the mean face density of the '
+    wl = ('before a one-generation retreat of ≥ 3 units (pooled WAKE lines, %d runs), the mean face density of the '
           'four units behind the front, k generations earlier, is %s, against %.4f over all generations.'
           % (len(wake), ', '.join('%.3f (k = %d)' % (tot[k][0] / tot[k][1], k) for k in sorted(tot)), np.mean(allm)))
 rep = {'PLAIN12TABLE': table, 'SLOPE38C': f(s38 / per, e38 / per), 'SLOPE38': f(s38, e38, 3), 'SLOPE49C': f(s49 / per, e49 / per),
