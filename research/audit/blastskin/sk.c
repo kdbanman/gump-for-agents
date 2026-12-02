@@ -28,8 +28,9 @@
  *       Every REPORT generations (the last line is the result):
  *       RES n A nN M seed gens exposure d0..d7 ties young settled frozen dips cdip hit1 chit1 popsum
  *         d_f: lives older than BURN at whose end face f was empty (ties: those of d0 with another face empty too);
- *         settled (no coins only): hulls identical to themselves 840 generations before, replaced, not a death;
- *         frozen (coins): hulls whose real cells are identical to 840 generations before (counted, not replaced);
+ *         settled (no coins) / frozen (coins): hulls whose real cells are identical to 840 generations before
+ *         (checked every 840 generations): replaced by a soup, not a death.  On a hull none was ever seen; on a
+ *         wrapped face they are common (the face behind a firewall of dead layers) and would otherwise run for ever;
  *         dips: descents of the watched face from >= H cells to < H in a counted hull-generation; hit1: dips in
  *         which the face reached <= 1 cell (counted at the first such generation); cdip, chit1: dips, and dips that
  *         had reached <= 1, cut short by another face's death (the watched face not empty);
@@ -308,8 +309,7 @@ int main(int argc, char **argv) {
       v8 df = (v8){0};
       for (int k = 0; k < nreal; k++) df |= a[real[k]] ^ snap[real[k]];
       for (int r = 0; r < NREP; r++) if (!((df[r >> 6] >> (r & 63)) & 1)) {
-        if (nN) { frozen++; continue; }
-        settled++;
+        if (nN) frozen++; else settled++;
         u64 age = g - born[r], bit = 1ULL << (r & 63); int w = r >> 6;
         age_exposure(aE, age, burn);
         reseed(a, r); born[r] = g; cm[w] &= ~bit; inexc[w] &= ~bit; hit1[w] &= ~bit;
