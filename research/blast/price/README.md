@@ -10,16 +10,18 @@ follows ("The predecessor's account"), its numbers unchanged.
 
 The hull face's price per cell is the price of its one-generation population law, V = ramp + thin − finite steps,
 plus the drift of that law with the face's size. At 84 cells (three seeds): V = 0.0914 + 0.1362 − 0.0167 = 0.2110 ±
-0.0007, drift 0.0056, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63 cells, at 108 cells rows 6–12 from 84) gives
-18.090 at 84 cells and 23.262 at 108 against 18.141 and 23.339. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
-living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2147/0.2156 (0.2148 for the last with three 84-cell
-seeds) and is low in level by one size step's
-drift (0.14). The drift on the hull is the rim leaving the thin face (all of it from 45 to 63 cells; from 63 to 84 it predicts +0.023 for +0.018 measured). Rimmed against wrapped: the
-order comes out (frozen forecast); about 45% of the gap (0.0035 of 0.0079) is in the laws at equal size, whose
-ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
-(its crash: boom and bust); the rest is in opposite drifts. Over 84 → 108 the three vessels split exactly into fixed
-law + drift as hull 0.2110 + 0.0056, wide wrapped 0.2075 + 0.0009, tube 0.2070 − 0.0054: the laws at equal size set
-the hull apart, the drifts order all three. Why the laws and drifts differ is not explained beyond the hull's rim.
+0.0007, drift 0.0056, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63
+cells; at 108 cells rows 6–12 from 84) gives 18.08 at 84 cells and 23.26 at 108 against 18.141 and 23.339. A rule
+with no lifetime in it (the next smaller face's thin rows, the target's own living rows; frozen before its values)
+gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2147/0.2156 (0.2148 for the last with three 84-cell seeds) and
+is low in level by one size step's drift (0.13–0.15). The drift on the hull is the rim leaving the thin face (all of
+it from 45 to 63 cells; from 63 to 84 the rim mix predicts +0.023 in the thin root for +0.018 measured). Rimmed
+against wrapped: the order comes out (frozen forecast); about 45% of the gap (0.0035 of 0.0079) is in the laws at
+equal size, whose ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses
+more to large steps (its crash: boom and bust); the rest is in opposite drifts. Over 84 → 108 the three vessels split
+exactly into fixed law + drift as hull 0.2110 + 0.0056, wide wrapped 0.2075 + 0.0009, tube 0.2070 − 0.0054: the laws
+at equal size set the hull apart, the drifts order all three. Why the laws and drifts differ is not explained beyond
+the hull's rim.
 
 ## In brief (successor; final, 10:30 UTC)
 
