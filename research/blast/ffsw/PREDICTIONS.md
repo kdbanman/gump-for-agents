@@ -224,3 +224,4 @@ against the 12.64 seen.
 
 37. Pooled over 24 replications each: four layers minus five on (1,4),(0,28) in [+0.03, +0.13]: **70%**; four layers
     minus gump's 17.5387 above +0.04: **75%**; five layers within ± 0.04 of 17.5387: **75%**.
+| 32. 96-cell rerun within 2 own errors of 19.7405 / above 19.90 / pooled excess below 0.15 | 70% / 25% / 65% | **true** (19.872 ± 0.102) / **false** / **false** (+0.19 ± 0.08 by the ln of the mean rate, +0.23 by mean ln τ̂) |

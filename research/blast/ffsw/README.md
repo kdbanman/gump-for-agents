@@ -132,6 +132,7 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
 | 84-cell wide face (1,4),(0,28) | clusters Φ, 6 | 12 | 17.536 ± 0.037 | 2.5 | 7,604 → 267 |
 | 84-cell tube with the 96-cell settings (`ffsw 1 12 28 ffsphi 61 8 5 0.40533,0.43402 2000000 200000 12 9 0.75`) | clusters Φ, 9 | 8 | 17.408 ± 0.046 | 2.1 | 114,261 → 344 |
 | 96-cell tube (1,17),(0,32) (the queue; coin biases of the 84-cell tube) | clusters Φ, 9 | 4 | 20.173 ± 0.131 | 4.1 | 33,111 → 142 |
+| 96-cell tube again, seed 51 (`ffsw 1 17 32 ffsphi 51 8 5 …`, same settings) | clusters Φ, 9 | 8 | 19.872 ± 0.102 | 3.4 | |
 | 108-cell tube (1,16),(0,36) (the queue; same biases) | clusters Φ, 10 | 4 | 22.455 ± 0.178 | 10.9 | 20,259 → 74 |
 
 - **The estimator is unbiased in practice**: at 63 cells its five versions agree with plain running of the same chain,
@@ -142,6 +143,12 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
   `data/ffsphi_1_16_36_L5_s42_phi10.txt`): three high and one low, the shape a right-skewed rate gives when a
   replication's basin holds about one death's worth of exposure (4.1 × 10⁹ lane-generations against τ = e^22.16 =
   4.2 × 10⁹), so its error and its gain (10.9 nominal) are not to be trusted.
+- **The 96-cell rerun** (eight replications, seed 51; `data/ffsphi_1_17_32_L5_s51_phi9.txt`): 19.82, 19.67, 19.80,
+  20.52, 19.69, 19.84, 20.02, 19.61, mean 19.872 ± 0.102. All twelve replications pooled by the ln of the mean rate:
+  **19.932 ± 0.080**, +0.19 ± 0.08 above gump and +0.31 ± 0.13 above the chain's own plain running (19.62 ± 0.10). In
+  the same regime at 63 cells (about 5 deaths' worth a replication) blocks of twelve replications are unbiased this
+  way (+0.005 ± 0.016, scatter 0.093; from the 400-replication run below), so the remainder is a 2.4-error
+  excursion or something specific to 96 cells: [not resolved].
 - **The settings are not what lifts them:** the 84-cell tube with the 96-cell settings (PHIA 12, PHI0 9, M 200,000;
   eight replications) reads 17.408 ± 0.046, +0.091 ± 0.046 (forecast 34: within two errors, 75%; true at 1.96). With
   the earlier 84-cell tube rows the splitting estimates there pool to 17.378 ± 0.031 (+0.061 ± 0.032), while plain
