@@ -4,8 +4,12 @@ Source: `research/blast/b2free/PROOF.md` (Theorem 1, agent `b2free`), refereed o
 `research/blast/ref-b2/REVIEW.md` (correct as stated for the closed-form chain; defect F1: L = 4 is not realised in
 the oracle's array torus). Files (all new): `mathlib/GumpMath/RowLifeDef.lean`, `RowLifeUpper.lean`,
 `RowLifePeierls.lean`, `RowLifeMain.lean`, `RowLifeQSD.lean`, `RowLifeRoot.lean`, `RowLifeSharp.lean`,
+`RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`, `RowLifeKagomeQSD.lean`,
 `mathlib/AxiomsRowLife.lean`, `statements_rowlife.json`,
 this note.
+
+**Also Theorem 2** (§4): the same for the kagome row over gump's real shared coins, ε̃ in place of ε, every even
+L ≥ 4 (`lntau_row`, `row_peierls2`).
 
 **What is now a theorem of Lean's kernel, about gump's own rule** (`Gump.step`, through the skin of `SkinDef.lean`):
 **Theorem 1 of the paper, as stated there** (`lntau_paper`). On a ring of L ≥ 3 cells of one orientation along a line
@@ -22,7 +26,7 @@ space: an induction over time on families of gaps, §2) and on the way proves th
 (ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4)).
 
 Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
-`[propext, Classical.choice, Quot.sound]` for 31 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
+`[propext, Classical.choice, Quot.sound]` for 49 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
 Labels: **[proved]** = kernel-checked Lean theorem. Not refereed.
 
 ## 1. The object (`RowLifeDef.lean`)
@@ -123,13 +127,17 @@ cell. Real coins of gump: the shared cell is one coin, read by both cells.
 | identity (0): P(both closed) = 1 − 2q + ρ1³ρ2² = ε̃², one closed: ε ≤ ε̃; so P(all of S closed) ≤ ε̃^|S| | `block_E`, `rowR_dead_le`, `prod_Ek_le` | **[proved]** |
 | **Theorem 2, survival**: if ε̃ ≤ 1/5, from the full row P(T = t) ≤ (2ε̃)^L (1 + L/4) | `row_peierls2 : … (hq1 : ρ1 ^ 2 * ρ2 < 1) (hε : epsT ρ1 ρ2 ≤ 1 / 5) (t : ℕ) : ∑ y, (PR ρ1 ρ2 ^ t) (fullR N) y * (ind (∃ i, liveR y i = true) * ∑ x, PR ρ1 ρ2 y x * ind (∀ i, dry liveR x i)) ≤ (2 * epsT ρ1 ρ2) ^ (2 * N) * (1 + ((2 * N : ℕ) : ℝ) / 4)` | **[proved]**, every L = 2N ≥ 2 |
 
+| Lemma 5 (b) for the row, Theorem 1′ (i)–(iii) | `reach_fullR` ((ρ1³ρ2²)^(N·N) ≥ q^(L·L/2)), `dead_leR`, `lam_pow_geR`, `hazard_geR`, `lntau_of_deadR` (`RowLifeKagomeQSD.lean`) | **[proved]** |
+| **Theorem 2**: if ε̃ ≤ 1/5, for every even L ≥ 4, L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(R_L) ≤ L·ln(1/β) | `lntau_row : (∃ μ lam, … IsDominantQSD μ lam) ∧ ∀ {μ lam}, … IsQSD μ lam → ((2 * N : ℕ) : ℝ) * Real.log (1 / (2 * epsT ρ1 ρ2)) - Real.log (1 + ((2 * N : ℕ) : ℝ) / 4) - Real.log (4 * Real.log 2 + 2 * ((2 * N : ℕ) : ℝ) ^ 2 * Real.log (1 / q)) ≤ Real.log (lifetime μ) ∧ Real.log (lifetime μ) ≤ ((2 * N : ℕ) : ℝ) * Real.log (1 / β)` | **[proved]**, same statement; 0 ≤ ρ1, ρ2 < 1, q > 0 |
+
 The abstract Peierls theorems (`death2_le`, `death2_gf`) are used unchanged: only (H) changes (ε̃ for ε), which is
-the paper's "remark on dependent sites" made literal.
+the paper's "remark on dependent sites" made literal. The consequences for τ are the line's proofs carried over
+(`RowLifeKagomeQSD.lean` was produced from `RowLifeQSD.lean` by renaming, with the row's own all-heads and all-tails
+weights).
 
 ## 5. Not proved here, not checked
 
-- Theorem 2's bounds on ln τ (the survival bound is proved, §4; Lemma 5 and Theorem 1′ (ii) for the row are not
-  written: the line's proofs carry over with q^(2N·N) replaced by (ρ1³ρ2²)^(N·N) ≥ q^(2N·N)). Theorem 1′ with other certificates as named numbers (the general
+- Theorem 1′ with other certificates as named numbers (the general
   certificate lemma `Wseq_gf` is there, the numbers 1.504 … 4.585 are not instantiated), Corollary 7, Proposition 6.
 - The limit statement liminf/limsup ln τ/L: it follows from `line_lifetime` but is not written as a limit.
 - Uniqueness of the quasi-stationary law (the paper quotes it; the bounds do not need it).
@@ -139,6 +147,7 @@ the paper's "remark on dependent sites" made literal.
 ## Reproduce
 
     cd research/blast/lean/mathlib
-    lake build GumpMath.RowLifeSharp      # builds RowLifeDef, Upper, Peierls, Main, QSD, Root, Sharp (minutes, < 2 GB)
+    lake build GumpMath.RowLifeSharp      # the line: RowLifeDef, Upper, Peierls, Main, QSD, Root, Sharp (minutes, < 2 GB)
+    lake build GumpMath.RowLifeKagomeQSD  # the row: RowLifeKagome, KagomeH, KagomeMain, KagomeQSD
     lake env lean AxiomsRowLife.lean
     cd .. && python3 statements.py --check

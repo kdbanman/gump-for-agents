@@ -1990,7 +1990,43 @@ theorem row_peierls2 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 
 ```
 
 - **Meant to be:** PROOF.md Theorem 2: if ε̃ ≤ 1/5 then from the full row P(T = t) ≤ (2ε̃)^L (1 + L/4) for every t ≥ 1, every even L ≥ 4.
-- **Difference:** Same, for every L = 2N ≥ 2, with ρ1²ρ2 < 1 (so ε̃ > 0). The ln τ bounds of Theorem 2 are not formalised (the line's are, `lntau_paper`; the same argument needs Lemma 5 for the row).
+- **Difference:** Same, for every L = 2N ≥ 2, with ρ1²ρ2 < 1 (so ε̃ > 0).
+
+### `reach_fullR` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem reach_fullR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (y : StR N) (hy : ∃ i, liveR y i = true) : ((((ρ1 ^ 3 * ρ2 ^ 2) ^ N : ℚ)) : ℝ) ^ (N) ≤ (PR ρ1 ρ2 ^ (N)) y (fullR N)
+```
+
+- **Meant to be:** PROOF.md §6, Lemma 5 (b) for the row: by (0), P(all of a set of sites open) ≥ q^(number of sites).
+- **Difference:** P(full row after N = L/2 generations) ≥ (ρ1³ρ2²)^(N·N) (all coins heads); ρ1³ρ2² ≥ q², so this is ≥ q^(L·L/2), the paper's bound.
+
+### `hazard_geR` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem hazard_geR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) {μ : (row N).Living (2 * N) → ℝ} {lam : ℝ} (hμ : ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1' h2')).IsQSD μ lam) : ((((1 - ρ1) ^ 3 * (1 - ρ2) ^ 2) ^ N : ℚ) : ℝ) ≤ ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1' h2')).hazard μ
+```
+
+- **Meant to be:** PROOF.md §6, (iii) for the row: when all coins are dead every cell is dead next, probability (1−ρ1)^{3L/2}(1−ρ2)^L ≥ β^L.
+- **Difference:** The death rate from every quasi-stationary law is ≥ ((1−ρ1)³(1−ρ2)²)^N; `lntau_row` uses ≥ β^{2N}.
+
+### `lntau_of_deadR` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem lntau_of_deadR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 0 < ρ1 ^ 3 * ρ2 ^ 2) {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 4) (hdead : ∀ n, deadPR (N := N) ρ1 ρ2 n ≤ n * δ) {μ : (row N).Living (2 * N) → ℝ} {lam : ℝ} (hμ : ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).IsQSD μ lam) : -Real.log δ - Real.log (4 * Real.log 2 + 4 * (N : ℝ) * N * Real.log (1 / ((ρ1 ^ 3 * ρ2 ^ 2 : ℚ) : ℝ))) ≤ Real.log (((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (ii) for the row.
+- **Difference:** Same as `lntau_of_dead` with (ρ1³ρ2²)^(N·N) in place of q^(L·⌊L/2⌋).
+
+### `lntau_row` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem lntau_row {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hε : epsT ρ1 ρ2 ≤ 1 / 5) (hq0 : 0 < ρ1 ^ 2 * ρ2) (hN2 : 2 ≤ N) : (∃ μ lam, ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).IsDominantQSD μ lam) ∧ ∀ {μ : (row N).Living (2 * N) → ℝ} {lam : ℝ}, ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).IsQSD μ lam → ((2 * N : ℕ) : ℝ) * Real.log (1 / (2 * epsT ρ1 ρ2)) - Real.log (1 + ((2 * N : ℕ) : ℝ) / 4) - Real.log (4 * Real.log 2 + 2 * ((2 * N : ℕ) : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).lifetime μ) ∧ Real.log (((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).lifetime μ) ≤ ((2 * N : ℕ) : ℝ) * Real.log (1 / (((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ) : ℝ))
+```
+
+- **Meant to be:** PROOF.md Theorem 2: if ε̃ ≤ 1/5 then for every even L ≥ 4, L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(R_L) ≤ L·ln(1/β).
+- **Difference:** **Same statement**, for every quasi-stationary law of the row killed at its death, L = 2N ≥ 4, with 0 ≤ ρ1, ρ2 < 1 and q > 0, plus existence of a dominant law; ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²). Realisation: the one-period quotient by (2N, −2N, 0) (the paper's own check used the oracle's torus H = L).
 
 ## The skin chain: gump's own rule over fresh coins (BRIEF-2026-12-02 item 1; mathlib/GumpMath/SkinDef.lean, SkinChain.lean, SkinRate.lean)
 

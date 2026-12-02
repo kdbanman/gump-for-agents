@@ -195,7 +195,27 @@
    [
     "row_peierls2",
     "PROOF.md Theorem 2: if ε̃ ≤ 1/5 then from the full row P(T = t) ≤ (2ε̃)^L (1 + L/4) for every t ≥ 1, every even L ≥ 4.",
-    "Same, for every L = 2N ≥ 2, with ρ1²ρ2 < 1 (so ε̃ > 0). The ln τ bounds of Theorem 2 are not formalised (the line's are, `lntau_paper`; the same argument needs Lemma 5 for the row)."
+    "Same, for every L = 2N ≥ 2, with ρ1²ρ2 < 1 (so ε̃ > 0)."
+   ],
+   [
+    "reach_fullR",
+    "PROOF.md §6, Lemma 5 (b) for the row: by (0), P(all of a set of sites open) ≥ q^(number of sites).",
+    "P(full row after N = L/2 generations) ≥ (ρ1³ρ2²)^(N·N) (all coins heads); ρ1³ρ2² ≥ q², so this is ≥ q^(L·L/2), the paper's bound."
+   ],
+   [
+    "hazard_geR",
+    "PROOF.md §6, (iii) for the row: when all coins are dead every cell is dead next, probability (1−ρ1)^{3L/2}(1−ρ2)^L ≥ β^L.",
+    "The death rate from every quasi-stationary law is ≥ ((1−ρ1)³(1−ρ2)²)^N; `lntau_row` uses ≥ β^{2N}."
+   ],
+   [
+    "lntau_of_deadR",
+    "PROOF.md Theorem 1′ (ii) for the row.",
+    "Same as `lntau_of_dead` with (ρ1³ρ2²)^(N·N) in place of q^(L·⌊L/2⌋)."
+   ],
+   [
+    "lntau_row",
+    "PROOF.md Theorem 2: if ε̃ ≤ 1/5 then for every even L ≥ 4, L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(R_L) ≤ L·ln(1/β).",
+    "**Same statement**, for every quasi-stationary law of the row killed at its death, L = 2N ≥ 4, with 0 ≤ ρ1, ρ2 < 1 and q > 0, plus existence of a dominant law; ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²). Realisation: the one-period quotient by (2N, −2N, 0) (the paper's own check used the oracle's torus H = L)."
    ]
   ]
  }
