@@ -1,0 +1,6 @@
+gump on the slab (1,4),(0,21) [A = 63]: 1000 generations x 3 lanes against the oracle on its cover: ALL EQUAL
+   negative control (one neighbour replaced): fails as it must: state differs at generation 1, lane 0 (21 sites)
+gump on the slab (1,12),(0,28) [A = 84]: 1000 generations x 3 lanes against the oracle on its cover: ALL EQUAL
+   negative control (one neighbour replaced): fails as it must: state differs at generation 6, lane 0 (28 sites)
+gump on the slab (6,0),(0,6) [A = 108]: 1000 generations x 1 lanes against the oracle on its cover: ALL EQUAL
+   negative control (one neighbour replaced): fails as it must: state differs at generation 1, lane 0 (36 sites)

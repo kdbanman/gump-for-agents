@@ -1,0 +1,249 @@
+/* ffsw.c (research/blast/ffsw): rare-event splitting (fixed-effort forward flux) for the death of a wrapped face on
+ * the SKIN CHAIN, 512 lanes bit-sliced (AVX-512 through gcc vector extensions).
+ *
+ * Vessel: 8 consecutive {111} layers l = 0..7 (cubes (i,j,k), l = i+j+k; a cell = the +a face of a cube, doubled
+ * coordinates 2(i,j,k)+e_a), periodic in the plane under cube translations (x,y,-x-y), (x,y) in the lattice spanned
+ * by (H,K),(0,D); A = 3HD cells a layer; cell id = (l*H*D + i'*D + j')*3 + a with i' = i mod H, j' = (j - floor(i/H)K)
+ * mod D; everything outside the 8 layers is dead (T2).
+ *
+ * Skin chain with L real layers: the state is the configuration of layers 0..L-1 (L*A bits). One step: draw every
+ * cell of layers L and L+1 (L+1 only if < 8) as an independent coin of its layer's bias (CB-bit thresholds), then
+ * apply gump's rule B45/S345 synchronously to layers 0..L-1 (they read layers <= L+1 only). Death: layer 0 empty
+ * (absorbing by T2). L = 8 is gump itself on the slab (no coins).
+ *
+ *   ffsw H K D dens SEED GENS                       gump (L = 8): layer densities, face population, deaths of either face
+ *   ffsw H K D brute SEED GENS L B_L,B_L+1          the chain by brute force: exposure, deaths, ln tau
+ *   ffsw H K D ffs SEED REPS L B_L,B_L+1 G0 M ZA Z0 DLAM [DUMPFILE]
+ *        REPS independent replications of: basin run of G0 generations x 512 lanes (after 200 of ageing) counting
+ *        first crossings of lam0 since the last visit to {pop >= lamA}; then for interfaces lam0 > lam0-DLAM > ... > 0,
+ *        M trials each, every trial started from a uniformly drawn stored crossing state of the previous interface
+ *        and run until pop <= next interface (stored) or pop >= lamA (failed). rate = flux * prod(successes/M).
+ *        lamA = round(mu - ZA*sd), lam0 = round(mu - Z0*sd) from one pilot run (seed 99991, the same for every REP).
+ *   -DLIB: the stepper, the coins and the lane tools for validate.py.
+ */
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+typedef uint64_t u64;
+#define W 8
+#define NL 512
+#define NB 9
+#define T0 200
+#define CB 12
+#define MLAY 8
+typedef u64 vec __attribute__((vector_size(64)));
+static int H_, K_, D_, A, n, Lr = 8;
+static int *nb;
+static vec *a, *b;
+static unsigned cth[MLAY];
+static u64 sm;
+static vec xs0, xs1, xs2, xs3;
+static inline u64 fin64(u64 z) { z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL; z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL; return z ^ (z >> 31); }
+static inline u64 rnd(void) { return fin64(sm += 0x9e3779b97f4a7c15ULL); }
+static inline vec rotl(vec x, int k) { return (x << k) | (x >> (64 - k)); }
+static inline vec vnext(void) {                       /* 8 independent xoshiro256++ streams */
+  vec r = rotl(xs0 + xs3, 23) + xs0, t = xs1 << 17;
+  xs2 ^= xs0; xs3 ^= xs1; xs1 ^= xs2; xs0 ^= xs3; xs2 ^= t; xs3 = rotl(xs3, 45); return r;
+}
+void seed_all(u64 seed) {
+  sm = fin64(seed * 0x2545F4914F6CDD1DULL + 7); u64 s2 = fin64(fin64(seed + 0x632BE59BD9B4E019ULL) ^ 0xD1B54A32D192ED03ULL);
+  vec *st[4] = {&xs0, &xs1, &xs2, &xs3};
+  for (int v = 0; v < 4; v++) for (int w = 0; w < W; w++) (*st[v])[w] = fin64(s2 += 0x9e3779b97f4a7c15ULL);
+}
+static int fdiv(int x, int m) { int q = x / m; if (x % m < 0) q--; return q; }
+static int cid(int l, int i, int j, int ax) { int q = fdiv(i, H_); i -= q * H_; j = (((j - q * K_) % D_) + D_) % D_; return (l * H_ * D_ + i * D_ + j) * 3 + ax; }
+int geom(int H, int K, int D) {
+  H_ = H; K_ = K; D_ = D; A = 3 * H * D; n = MLAY * A;
+  nb = malloc(sizeof(int) * 12 * (size_t)n);
+  for (int l = 0; l < MLAY; l++) for (int i = 0; i < H; i++) for (int j = 0; j < D; j++) for (int ax = 0; ax < 3; ax++) {
+    int k = l - i - j, me = cid(l, i, j, ax), p[3] = {2 * i, 2 * j, 2 * k}, bx = (ax + 1) % 3, cx = (ax + 2) % 3, t = 0, o[12][3];
+    p[ax] += 1; memset(o, 0, sizeof o);
+    for (int sb = -2; sb <= 2; sb += 4) for (int sc = -2; sc <= 2; sc += 4) { o[t][bx] = sb; o[t][cx] = sc; t++; }
+    for (int sa = -1; sa <= 1; sa += 2) for (int u = 0; u < 2; u++) for (int st = -1; st <= 1; st += 2) { o[t][ax] = sa; o[t][u ? cx : bx] = st; t++; }
+    for (t = 0; t < 12; t++) {
+      int q[3] = {p[0] + o[t][0], p[1] + o[t][1], p[2] + o[t][2]}, a2 = (q[0] & 1) ? 0 : (q[1] & 1) ? 1 : 2, c[3];
+      for (int x = 0; x < 3; x++) c[x] = (q[x] - (x == a2)) / 2;
+      int l2 = c[0] + c[1] + c[2];
+      nb[12 * me + t] = (l2 >= 0 && l2 < MLAY) ? cid(l2, c[0], c[1], a2) : n;
+    }
+  }
+  a = aligned_alloc(64, (size_t)(n + 1) * 64); b = aligned_alloc(64, (size_t)(n + 1) * 64);
+  memset(a, 0, (size_t)(n + 1) * 64); memset(b, 0, (size_t)(n + 1) * 64); return n;
+}
+#define FA(s, c, p, q, r) do { vec t_ = (p) ^ (q); s = t_ ^ (r); c = ((p) & (q)) | (t_ & (r)); } while (0)
+static inline vec rule(const vec *x, vec me) {         /* B45/S345 on the 12-neighbour count */
+  vec s0, c0, s1, c1, s2, c2, s3, c3, u, cu, b0, cv, p, cp, q, cq, b1, cw, b2, b3;
+  FA(s0, c0, x[0], x[1], x[2]); FA(s1, c1, x[3], x[4], x[5]); FA(s2, c2, x[6], x[7], x[8]); FA(s3, c3, x[9], x[10], x[11]);
+  FA(u, cu, s0, s1, s2); b0 = u ^ s3; cv = u & s3;
+  FA(p, cp, c0, c1, c2); FA(q, cq, c3, cu, cv); b1 = p ^ q; cw = p & q;
+  FA(b2, b3, cp, cq, cw);
+  return ~b3 & ((b2 & ~b1) | (me & ~b2 & b1 & b0));
+}
+void step(void) {                                      /* layers 0..Lr-1 from the present state of layers 0..Lr+1 */
+  int nr = Lr * A;
+  for (int i = 0; i < nr; i++) { const int *q = nb + 12 * (size_t)i; vec x[12]; for (int t = 0; t < 12; t++) x[t] = a[q[t]]; b[i] = rule(x, a[i]); }
+  vec *t = a; a = b; b = t;
+}
+void coins(void) {                                     /* fresh coins on layers Lr, Lr+1 of the present state */
+  for (int l = Lr; l < Lr + 2 && l < MLAY; l++) {
+    unsigned th = cth[l]; vec *x = a + (size_t)l * A;
+    if (th == 0) { memset(x, 0, (size_t)A * 64); continue; }
+    if (th >= (1u << CB)) { memset(x, 0xff, (size_t)A * 64); continue; }
+    int z = __builtin_ctz(th);
+    for (int i = 0; i < A; i++) { vec r = vnext(); for (int k = z + 1; k < CB; k++) { vec y = vnext(); r = ((th >> k) & 1) ? (y | r) : (y & r); } x[i] = r; }
+  }
+}
+static vec cc[NB];
+static void popcount(int layer) { for (int k = 0; k < NB; k++) cc[k] = (vec){0};
+  const vec *x0 = a + (size_t)layer * A;
+  for (int i = 0; i < A; i++) { vec x = x0[i]; for (int k = 0; k < NB; k++) { vec t = cc[k] & x; cc[k] ^= x; x = t; } } }
+static inline int lanepop(int l) { int p = 0, w = l >> 6, s = l & 63; for (int k = 0; k < NB; k++) p |= (int)((cc[k][w] >> s) & 1) << k; return p; }
+static vec lt_const(int c) { vec lt = (vec){0}, eq = ~(vec){0};      /* lanes with pop < c */
+  if (c >= (1 << NB)) return eq; if (c <= 0) return lt;
+  for (int k = NB - 1; k >= 0; k--) { if ((c >> k) & 1) { lt |= eq & ~cc[k]; eq &= cc[k]; } else eq &= ~cc[k]; } return lt; }
+static void lane_load(int l, const u64 *cfg, int nbits) { int w = l >> 6; u64 bit = 1ULL << (l & 63);
+  for (int i = 0; i < nbits; i++) { u64 x = a[i][w]; a[i][w] = (x & ~bit) | ((0 - ((cfg[i >> 6] >> (i & 63)) & 1)) & bit); } }
+static void lane_store(int l, u64 *cfg, int nbits) { int w = l >> 6, s = l & 63; memset(cfg, 0, (size_t)((nbits + 63) / 64) * 8);
+  for (int i = 0; i < nbits; i++) cfg[i >> 6] |= ((a[i][w] >> s) & 1) << (i & 63); }
+static void soup(int l) { int w = l >> 6; u64 bit = 1ULL << (l & 63), th = (u64)(0.35 * 18446744073709551616.0); int nr = Lr * A;
+  for (int i = 0; i < nr; i++) { if (rnd() < th) a[i][w] |= bit; else a[i][w] &= ~bit; } }
+#ifdef LIB
+void v_set(int lane, const uint8_t *c) { for (int i = 0; i < n; i++) a[i][lane >> 6] = (a[i][lane >> 6] & ~(1ULL << (lane & 63))) | ((u64)(c[i] & 1) << (lane & 63)); }
+void v_get(int lane, uint8_t *c) { for (int i = 0; i < n; i++) c[i] = (a[i][lane >> 6] >> (lane & 63)) & 1; }
+void v_clear(void) { memset(a, 0, (size_t)(n + 1) * 64); memset(b, 0, (size_t)(n + 1) * 64); }
+void v_swap(int i, int j, int v) { nb[12 * i + j] = v; }
+int v_nb(int i, int j) { return nb[12 * i + j]; }
+void v_chain(int L, int t0, int t1) { Lr = L; if (L < MLAY) cth[L] = t0; if (L + 1 < MLAY) cth[L + 1] = t1; }
+int v_A(void) { return A; }
+void v_pops(int layer, int *out) { popcount(layer); for (int l = 0; l < NL; l++) out[l] = lanepop(l); }
+void v_lt(int layer, int c, uint8_t *out) { popcount(layer); vec m = lt_const(c); for (int l = 0; l < NL; l++) out[l] = (m[l >> 6] >> (l & 63)) & 1; }
+void v_roundtrip(int from, int to) { int nbits = Lr * A; u64 *cfg = malloc((size_t)((nbits + 63) / 64) * 8); lane_store(from, cfg, nbits); lane_load(to, cfg, nbits); free(cfg); }
+#else
+typedef struct { long cnt, cap; int nw; u64 *cfg; int *par, *tm; short *pop; } pool;
+static void pool_init(pool *p, long cap, int nw) { p->cnt = 0; p->cap = cap; p->nw = nw; p->cfg = malloc((size_t)cap * nw * 8); p->par = malloc(sizeof(int) * cap); p->tm = malloc(sizeof(int) * cap); p->pop = malloc(sizeof(short) * cap);
+  if (!p->cfg || !p->par || !p->tm || !p->pop) { fprintf(stderr, "out of memory\n"); exit(3); } }
+static void pool_free(pool *p) { free(p->cfg); free(p->par); free(p->tm); free(p->pop); p->cfg = 0; p->cnt = 0; }
+#define MAXST 400
+static int lamA, lam0, dlam, nst, lam[MAXST];
+static double pilot_mu, pilot_sd;
+
+/* basin / brute run. mode 0: gump (Lr = 8, a life ends when layer 0 or layer 7 is empty); mode 1: chain brute;
+ * mode 2: chain, also collecting first crossings of lam0 into P (reservoir of P->cap). Returns exposure. */
+static double basin(long gens, int mode, pool *P, long *ncross_, long *deaths_, double *mu_, double *sd_, int verbose) {
+  static long age[NL]; static unsigned char armed[NL]; static int p7[NL];
+  double E = 0, s1 = 0, s2 = 0, LYs[MLAY] = {0}, LYn = 0; long ncross = 0, deaths = 0, d0 = 0, d7 = 0;
+  int nbits = Lr * A; static long hist[1 << NB]; memset(hist, 0, sizeof hist);
+  for (int l = 0; l < NL; l++) { soup(l); age[l] = 0; armed[l] = 0; }
+  coins();
+  for (long g = 0; g < gens + T0; g++) {
+    step(); coins();
+    if (mode == 0) { popcount(7); for (int l = 0; l < NL; l++) p7[l] = lanepop(l);
+      if (g >= T0 && (g & 7) == 0) { for (int y = 0; y < MLAY; y++) { popcount(y); for (int l = 0; l < NL; l++) if (age[l] + 1 > T0) LYs[y] += lanepop(l); } for (int l = 0; l < NL; l++) if (age[l] + 1 > T0) LYn += 1; } }
+    popcount(0);
+    for (int l = 0; l < NL; l++) {
+      int p = lanepop(l); age[l]++; int counted = age[l] > T0;
+      if (counted) { E += 1; s1 += p; s2 += (double)p * p; hist[p]++; }
+      int dead0 = p == 0, dead7 = mode == 0 && p7[l] == 0;
+      if (dead0 || dead7) { if (counted) { deaths++; d0 += dead0; d7 += dead7; } soup(l); age[l] = 0; armed[l] = 0; continue; }
+      if (mode == 2) {
+        if (p >= lamA) armed[l] = 1;
+        else if (armed[l] && p <= lam0) { armed[l] = 0;
+          if (counted) { long slot = -1; if (P->cnt < P->cap) slot = P->cnt++; else { u64 j = rnd() % (u64)(ncross + 1); if (j < (u64)P->cap) slot = (long)j; }
+            ncross++; if (slot >= 0) { lane_store(l, P->cfg + (size_t)slot * P->nw, nbits); P->par[slot] = -1; P->tm[slot] = 0; P->pop[slot] = (short)p; } } }
+      }
+    }
+  }
+  double mu = s1 / E, sd = sqrt(s2 / E - mu * mu);
+  if (verbose) {
+    printf("BASIN mode %d A %d L %d exposure %.6e deaths %ld (layer0 %ld layer7 %ld) pop_mean %.4f pop_sd %.4f", mode, A, Lr, E, deaths, d0, d7, mu, sd);
+    if (deaths) printf(" lntau_face %.4f +- %.4f", log((mode == 0 ? 2 : 1) * E / (mode == 0 ? d0 + d7 : deaths)), 1 / sqrt((double)(mode == 0 ? d0 + d7 : deaths)));
+    printf("\n");
+    if (mode == 0) { printf("LAYERS"); for (int y = 0; y < MLAY; y++) printf(" %.5f", LYs[y] / LYn / A); printf("\n"); }
+    if (verbose > 1) { printf("HIST"); for (int p = 0; p <= A; p++) if (hist[p]) printf(" %d:%ld", p, hist[p]); printf("\n"); }
+  }
+  if (ncross_) *ncross_ = ncross; if (deaths_) *deaths_ = deaths; if (mu_) *mu_ = mu; if (sd_) *sd_ = sd;
+  return E;
+}
+
+static double ffs_once(u64 seed, long G0, long M, int verbose, const char *dump, double *flux_out) {
+  seed_all(seed);
+  int nbits = Lr * A, nw = (nbits + 63) / 64; long N0cap = M < 400000 ? M : 400000;
+  static pool pools[MAXST]; int keep = dump != 0;
+  pool_init(&pools[0], N0cap, nw);
+  long ncross, bdeaths; double E = basin(G0, 2, &pools[0], &ncross, &bdeaths, 0, 0, 0);
+  double flux = (double)ncross / E, lnP = 0; if (flux_out) *flux_out = flux;
+  if (verbose) printf("  basin: exposure %.4e crossings %ld stored %ld deaths %ld flux %.6e\n", E, ncross, pools[0].cnt, bdeaths, flux);
+  if (ncross == 0) return INFINITY;
+  static int src[NL], t0s[NL]; static long start[NL]; long gstep = 0; double tot_lanegens = 0;
+  for (int s = 0; s < nst; s++) {
+    pool *cur = &pools[s], *nxt = &pools[s + 1]; int ln = lam[s + 1];
+    pool_init(nxt, M, nw);
+    long launched = 0, done = 0, succ = 0; u64 run[W] = {0}; int nrun = 0; double dur_s = 0, dur_f = 0, tm_s = 0;
+    while (done < M) {
+      if (launched < M && nrun < NL) for (int l = 0; l < NL && launched < M; l++) {
+        if ((run[l >> 6] >> (l & 63)) & 1) continue;
+        for (;;) {
+          if (launched >= M) break;
+          long r = (long)(rnd() % (u64)cur->cnt); launched++;
+          if (cur->pop[r] <= ln) { long k = nxt->cnt++; memcpy(nxt->cfg + (size_t)k * nw, cur->cfg + (size_t)r * nw, (size_t)nw * 8); nxt->par[k] = (int)r; nxt->tm[k] = cur->tm[r]; nxt->pop[k] = cur->pop[r]; succ++; done++; tm_s += cur->tm[r]; continue; }
+          lane_load(l, cur->cfg + (size_t)r * nw, nbits); src[l] = (int)r; t0s[l] = cur->tm[r]; start[l] = gstep; run[l >> 6] |= 1ULL << (l & 63); nrun++; break;
+        }
+      }
+      if (nrun == 0) continue;
+      step(); coins(); gstep++; tot_lanegens += nrun;
+      popcount(0); vec le = lt_const(ln + 1), ge = ~lt_const(lamA);
+      for (int w = 0; w < W; w++) { u64 f = (le[w] | ge[w]) & run[w];
+        while (f) { int bpos = __builtin_ctzll(f); f &= f - 1; int l = w * 64 + bpos; long tt = gstep - start[l];
+          if ((le[w] >> bpos) & 1) { long k = nxt->cnt++; lane_store(l, nxt->cfg + (size_t)k * nw, nbits); nxt->par[k] = src[l]; nxt->tm[k] = t0s[l] + (int)tt; nxt->pop[k] = (short)lanepop(l); succ++; dur_s += tt; tm_s += t0s[l] + tt; }
+          else dur_f += tt;
+          done++; run[w] &= ~(1ULL << bpos); nrun--; } }
+    }
+    double P = (double)succ / M; lnP += log(P);
+    if (verbose) printf("  stage %2d lam %3d -> %3d pool %7ld P %.5f cum_lnP %9.4f dur_succ %7.2f dur_fail %7.2f mean_time_since_lam0 %8.2f\n", s, lam[s], ln, cur->cnt, P, lnP, succ ? dur_s / succ : 0.0, M - succ ? dur_f / (M - succ) : 0.0, succ ? tm_s / succ : 0.0);
+    if (!keep) pool_free(cur);
+    if (succ == 0) { for (int q = 0; q <= s + 1; q++) if (pools[q].cfg) pool_free(&pools[q]); return INFINITY; }
+  }
+  if (verbose) printf("  lane-generations in trials %.4e\n", tot_lanegens);
+  if (keep) {       /* lineages of deaths, and a sample of every interface's crossing ensemble */
+    FILE *f = fopen(dump, "wb"); pool *fin = &pools[nst]; int nlin = fin->cnt < 4000 ? (int)fin->cnt : 4000, nsamp = 1000;
+    int hd[8] = {A, Lr, nbits, nw, nst + 1, nlin, nsamp, lamA}; fwrite(hd, 4, 8, f); fwrite(lam, 4, nst + 1, f);
+    for (int q = 0; q < nlin; q++) { long idx = fin->cnt <= 4000 ? q : (long)(rnd() % (u64)fin->cnt); long chain[MAXST];
+      for (int s = nst; s >= 0; s--) { chain[s] = idx; idx = pools[s].par[idx]; }
+      for (int s = 0; s <= nst; s++) { int rec[3] = {pools[s].tm[chain[s]], pools[s].pop[chain[s]], (int)chain[s]}; fwrite(rec, 4, 3, f); fwrite(pools[s].cfg + (size_t)chain[s] * nw, 8, nw, f); } }
+    for (int s = 0; s <= nst; s++) for (int q = 0; q < nsamp; q++) { long idx = (long)(rnd() % (u64)pools[s].cnt); int rec[3] = {pools[s].tm[idx], pools[s].pop[idx], (int)idx}; fwrite(rec, 4, 3, f); fwrite(pools[s].cfg + (size_t)idx * nw, 8, nw, f); }
+    fclose(f);
+  }
+  for (int q = 0; q <= nst; q++) if (pools[q].cfg) pool_free(&pools[q]);
+  return -log(flux) - lnP;
+}
+
+static void parse_bias(const char *s) { char buf[256]; strncpy(buf, s, 255); buf[255] = 0; int l = Lr;
+  for (char *t = strtok(buf, ","); t && l < MLAY; t = strtok(0, ","), l++) cth[l] = (unsigned)floor(atof(t) * (1 << CB) + 0.5); }
+
+int main(int argc, char **argv) {
+  if (argc < 7) { fprintf(stderr, "usage: see the head of ffsw.c\n"); return 2; }
+  geom(atoi(argv[1]), atoi(argv[2]), atoi(argv[3])); u64 seed = strtoull(argv[5], 0, 10);
+  if (!strcmp(argv[4], "dens")) { Lr = 8; seed_all(seed); printf("DENS %s %s %s seed %llu gens %s\n", argv[1], argv[2], argv[3], (unsigned long long)seed, argv[6]); basin(atol(argv[6]), 0, 0, 0, 0, 0, 0, 2); return 0; }
+  if (!strcmp(argv[4], "brute") && argc >= 9) { Lr = atoi(argv[7]); parse_bias(argv[8]); seed_all(seed);
+    printf("BRUTE %s %s %s seed %llu gens %s L %d biases %.5f %.5f\n", argv[1], argv[2], argv[3], (unsigned long long)seed, argv[6], Lr, Lr < 8 ? cth[Lr] / (double)(1 << CB) : -1, Lr < 7 ? cth[Lr + 1] / (double)(1 << CB) : -1);
+    basin(atol(argv[6]), 1, 0, 0, 0, 0, 0, 2); return 0; }
+  if (!strcmp(argv[4], "ffs") && argc >= 14) {
+    int reps = atoi(argv[6]); Lr = atoi(argv[7]); parse_bias(argv[8]); long G0 = atol(argv[9]), M = atol(argv[10]); double zA = atof(argv[11]), z0 = atof(argv[12]); dlam = atoi(argv[13]);
+    const char *dump = argc > 14 ? argv[14] : 0;
+    seed_all(99991); basin(2000, 1, 0, 0, 0, &pilot_mu, &pilot_sd, 0);
+    lamA = (int)floor(pilot_mu - zA * pilot_sd + 0.5); lam0 = (int)floor(pilot_mu - z0 * pilot_sd + 0.5); if (lam0 >= lamA) lam0 = lamA - 1;
+    nst = 0; lam[0] = lam0; while (lam[nst] > 0) { lam[nst + 1] = lam[nst] - dlam > 0 ? lam[nst] - dlam : 0; nst++; }
+    printf("FFS %s %s %s A %d L %d biases %.5f %.5f seed %llu reps %d G0 %ld M %ld pilot_mu %.3f pilot_sd %.3f lamA %d lam0 %d dlam %d stages %d\n", argv[1], argv[2], argv[3], A, Lr,
+           Lr < 8 ? cth[Lr] / (double)(1 << CB) : -1, Lr < 7 ? cth[Lr + 1] / (double)(1 << CB) : -1, (unsigned long long)seed, reps, G0, M, pilot_mu, pilot_sd, lamA, lam0, dlam, nst);
+    double s1 = 0, s2 = 0, r1 = 0, r2 = 0; int ok = 0;
+    for (int r = 0; r < reps; r++) { double flux; double lt = ffs_once(seed + 1000003ULL * (u64)r, G0, M, r == 0, r == 0 ? dump : 0, &flux);
+      printf("REP %d seed %llu flux %.6e lntau %.5f\n", r, (unsigned long long)(seed + 1000003ULL * (u64)r), flux, lt); fflush(stdout);
+      if (isfinite(lt)) { ok++; s1 += lt; s2 += lt * lt; } double rate = isfinite(lt) ? exp(-lt) : 0; r1 += rate; r2 += rate * rate; }
+    double m = s1 / ok, sd = ok > 1 ? sqrt((s2 - ok * m * m) / (ok - 1)) : 0, rm = r1 / reps, rsd = reps > 1 ? sqrt((r2 - reps * rm * rm) / (reps - 1)) : 0;
+    printf("RESULT %s %s %s A %d L %d reps %d finite %d mean_lntau %.5f sd_rep %.5f sem %.5f | ln_tau_of_mean_rate %.5f +- %.5f\n", argv[1], argv[2], argv[3], A, Lr, reps, ok, m, sd, sd / sqrt((double)ok), -log(rm), rsd / rm / sqrt((double)reps));
+    return 0; }
+  fprintf(stderr, "bad mode\n"); return 2;
+}
+#endif
