@@ -320,3 +320,18 @@ Between this and a certificate of S:
 - N2 and N3 are proved for the families Λ_n = (nH,nK),(0,nD) (N3: n ∈ n_1ℕ); other growing families were not treated.
 - The constants of Theorem R were not optimised and its numerical line was not machine-checked.
 - Nothing here is in Lean.
+
+## 9. Finite checks named in this file (all reproducible from this directory)
+
+| claim | command | output to look for |
+|---|---|---|
+| kernel table, graph, stepper | `python3 kern.py table`; `python3 kern.py check` | fractions of §1; `ALL OK` |
+| N1 on small faces (direction of the inequality) | `python3 n1check.py 1 0 2`; `python3 n1check.py 1 1 3` | `>= bound: True` twice each |
+| best set certificate, 9 and 12 cells | `python3 peel.py 1 1 3 6`; `python3 peel.py 2 0 2 6` | table of §2 |
+| N3 identity, Lemma J | `python3 checks.py n3` | `2.4e-15`; `violated in 0 of 20000` |
+| N2 illustration | `python3 checks.py n2 80` | half-empty state moves by 0.033 |
+| Lemma P, deterministic part | `python3 percheck.py n q instances seed [qwall]` (grid in README) | `failures 0` |
+| evidence for S | `sh run_drop.sh`; `python3 droptab.py` | `data_drop_final.txt` |
+| sweep price (§5, conjecture) | `sh run_sweep.sh` | `data_clone.txt`, `data_life_10.txt`, `data_tube_11.txt` |
+
+N1, N2, N3 and Lemma C need no computation: their proofs use only (F1)–(F3), the light cone and `decay_bounds`.

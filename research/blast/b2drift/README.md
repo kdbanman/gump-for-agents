@@ -84,6 +84,10 @@ On the girth-one tube the slope reaches the cloned 0.059 at D = 40→56 but is s
 and the living density falls with length (0.36 → 0.27): that tube has no full living phase, the test is void.
 Errors of the cloned roots are from blocks of 20 generations; the weights exp(κ·die-back) are heavy-tailed near the
 root, so every cloned Λ is biased downward and every root upward by die-backs too rare to be sampled.
+Cross-check of the cloning at moderate tilt on (1,1) (`data_tube_11.txt`, direct averages, 1.5·10⁶ increments):
+ln E exp(−0.4·increment over L generations)/L = −0.076, −0.085, −0.091, −0.094 at L = 1, 2, 5, 10, against the cloned
+Λ(0.45) = −0.095: the increments are not independent (which is why the lag-1 root 0.63–0.64 is too small), and
+the two estimators agree where both are reliable. Die-back tail rate of that front: 0.82 per unit of length.
 `life.py` reproduces rigour's ln τ of (1,0),(0,8): 5.539 ± 0.005 against 5.529; of (1,0),(0,12): 6.313 against 6.308.
 
 Front of the tube (1,1) (`python3 sweep.py tube 1 1 420 300 3000 2`): speed 0.354 units of length a generation,
