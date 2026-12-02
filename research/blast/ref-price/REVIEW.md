@@ -174,14 +174,16 @@ ends. With rows ≤ 5 from each base (no row of any face ≥ the target): P45 = 
 
 "Within 0.003 everywhere" holds only with the 63-cell face's death rows inside the 45 → 63 step.
 
-**Verdict.** The numbers reproduce (frozen values exactly, P63 within 0.010 with my own rows). "The slope is predicted
-within 0.003 with no lifetime used" is **not a fair summary**: (i) "no lifetime" holds only for the 108-cell target;
-the 84-cell target's rows cost about ten of its deaths, and the smaller faces' lifetimes enter through their thin rows
-and carry 87% of the 84 → 108 slope; (ii) within 0.003 is true for the README's best ingredients and for the frozen
-84 → 108 slope only to 0.0034, and the previous step's slope does as well at 63 → 84 and 84 → 108 (0.0028, 0.0019)
-and better in level. A fair summary: "carrying the next smaller face's law up one size step, with the target's own
-living rows, gives gump's slope to 0.003 and its level 0.13–0.25 low; it beats the trivial extrapolations only at
-45 → 63."
+**Verdict.** The numbers reproduce (frozen values exactly; P63 within 0.010 with my own rows; my own 84-cell rows:
+PENDING_P84). "The slope is predicted within 0.003 with no lifetime used" is **not a fair summary**: (i) "no lifetime"
+holds only for the 108-cell target; the 84-cell target's rows cost about ten of its deaths, the 45 → 63 step uses the
+63-cell face's own death rows, and the smaller faces' lifetimes enter through their thin rows and carry 87% of the
+84 → 108 slope; (ii) "within 0.003" holds for the README's best ingredients (frozen 84 → 108: 0.0034); with every
+ingredient strictly from smaller faces the 45 → 63 slope is off by +0.013; and the previous step's slope, which uses
+the same smaller faces' lifetimes, does as well at 63 → 84 and 84 → 108 (−0.0028, −0.0019) and better in level. A fair
+summary: "carrying the next smaller face's law (its lifetime included) up one size step, with the target's own
+living rows, gives gump's slope to 0.002–0.004 from 63 cells on and its level 0.13–0.25 low; no better than
+continuing the previous step's slope."
 
 ## Claim A4: rimmed against wrapped; the split into law and drift
 
@@ -194,8 +196,9 @@ size is 0.0010 (map floor 8), 0.0038 (6, theirs), 0.0067 (4), 0.0082 (every row 
 gump's 0.0079; with every row scaled the hull and wrapped drifts are equal (0.0153 each) and only the tube's differs.
 "About 45% of the gap is in the laws, the rest in opposite drifts" and "the laws at equal size set the hull apart, the
 drifts order all three" are statements about the floor-6 map, not about gump. The frozen-slope part (hull 0.2132 >
-wrapped 0.2021, order right, difference 0.0111 against 0.0079) reproduces in evaluation and inherits A3's caveat (the
-bases' lifetimes, `wR63` 11,798 deaths and `xR84`, carry most of each slope).
+wrapped 0.2021, order right, difference 0.0111 against 0.0079) reproduces in evaluation and inherits A3's caveat: the same exact decomposition gives wrapped 0.2022 = (L84 − L63)/24
+0.1770 (`xR84` with rows ≤ 5 from `wR63`: 17.4107; `wR63`: 13.1622) + 0.0252, hull 0.2132 = 0.1857 + 0.0275, so 0.0087 of the
+frozen difference 0.0111 (78%) is the difference between the base faces' own lifetimes, carried by their death rows.
 
 ## Claim B: "the floor has almost no leverage" (ffs2 A7)
 
