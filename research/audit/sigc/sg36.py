@@ -198,20 +198,27 @@ def canon(tb, base, cap, tp):
                  for t in range(4))
 
 
+CMIN = []
+
+
 def distinct(listfile, verbose=True):
     d = json.load(open(listfile)); assert d['complete'] and d['frame'] == '5f'
     tb = T.Tube(-60, UB); base = tb.arr(objs.train0('5f', -60, KS))
     tp = [pat_arr(tb, 'train', t, tb.ua, tb.ub) for t in range(4)]
-    seen = {}; out = []
+    seen = {}; out = []; del CMIN[:]
     for cap in d['list']:
         k = canon(tb, base, cap, tp)
         if k not in seen:
             seen[k] = len(out); out.append([tuple(c) for c in cap])
+            # the least bound C at which the gun fits when its first unit that ever differs from the train is unit 6:
+            # every cell of its orbit inside x+y-z <= C and x-y-z <= C
+            CMIN.append(max(max(c[0] + c[1] - c[2], c[0] - c[1] - c[2]) for g in k for c in (T.tr(q, KS) for q in g)))
     mine = {canon(tb, base, cap, tp): i for i, cap in objs.guns34()}
     ids34 = {seen[k]: i for k, i in mine.items() if k in seen}
     if verbose:
         print(f'{len(d["list"])} list entries at C <= {d["C"]}, {len(out)} distinct guns by the own key; the review\'s 34 guns are {len(ids34)} distinct guns of the list '
-              f'(positions {min(ids34)}..{max(ids34)} in order of first appearance)')
+              f'(positions {min(ids34)}..{max(ids34)} in order of first appearance); distinct guns by the least bound C they fit in: {dict(sorted(Counter(CMIN).items()))}; '
+              f'the 34 fit at C = {sorted(set(CMIN[n] for n in ids34))}')
     return out, ids34
 
 
@@ -266,6 +273,38 @@ def classify_all(listfile, G, sigs, only=None, tag=None):
     print(f'{len(rows)} guns x {sigs} at generations {G - 12}..{G} (train cut at unit {ulo}; units >= -76 exact); {time.time() - t0_:.0f} s; {out}')
     report(rows, sigs)
     return rows
+
+
+def late(listfile, G2, sig='E', src='all_600.json'):
+    """The guns whose row in `src` is not settled (gun region or the units below it not periodic), run to G2."""
+    guns, ids34 = distinct(listfile, False)
+    rows = json.load(open(os.path.join(SCR, src)))['rows']
+    todo = [r['n'] for r in rows if 'not periodic' in (r['out'][sig]['gun'], r['out'][sig]['below'], r['out'][sig]['far'])]
+    tb, base, ulo = setup(G2, 84); o = -tb.ua; t0_ = time.time(); W = 1300; res = Counter(); ex = {}; out = []
+    for n in todo:
+        seq, _ = run_gun(tb, base, guns[n], sig, G2, G2 - W)
+        V = {t: seq[t][o - 76:] for t in seq}
+        p = next((p for p in range(1, W // 2 + 1) if all(np.array_equal(V[t], V[t - p]) for t in range(G2, G2 - W // 2, -1))), None)
+        gun = 'empty' if not seq[G2][o:].any() else f'{int(seq[G2][o:].sum())} cells'
+        bel = below(seq, o, G2, tb, a=-76, b=0)
+        k = ('units >= -76 of period ' + ('1, 2 or 4' if p in (1, 2, 4) else ('8 or 12' if p in (8, 12) else 'over 12')) if p else f'units >= -76: no period up to {W // 2}') \
+            + '; units >= 0 ' + ('empty' if gun == 'empty' else 'not empty') + '; units -76..-1: ' + bel.split(',')[0]
+        res[k] += 1; ex.setdefault(k, n); out.append(dict(n=n, period=p, gun=gun, below=bel))
+    json.dump(dict(G=G2, sig=sig, rows=out), open(os.path.join(SCR, f'late_{sig}_{G2}.json'), 'w'))
+    print(f'{len(todo)} guns not settled under {sig} in {src}, run to generation {G2} (train cut at unit {ulo}; units >= -76 exact; period sought over the last {W // 2} generations); {time.time() - t0_:.0f} s')
+    for k, v in sorted(res.items(), key=lambda kv: -kv[1]):
+        print(f'   {v:4d}  {k}   (e.g. gun {ex[k]})')
+    print('   periods over 12:', dict(sorted(Counter(r['period'] for r in out if r['period'] and r['period'] > 12).items())))
+
+
+def c37(listfile, src='all_600.json'):
+    guns, ids34 = distinct(listfile, False)
+    d = json.load(open(os.path.join(SCR, src))); rows = d['rows']
+    small = [r for r in rows if CMIN[r['n']] <= 37]
+    print(f'{len(small)} distinct guns fit at C <= 37 (of {len(rows)}); of the 34: {sum(1 for r in small if r["review_id"] is not None)}')
+    for sig in rows[0]['out']:
+        ct = Counter(('RESTORED' if r['out'][sig]['restored'] else 'not restored') + '; below the gun: ' + r['out'][sig]['below'].split(',')[0] for r in small)
+        print(f'   {sig}: ' + '; '.join(f'{v} {k}' for k, v in sorted(ct.items(), key=lambda kv: -kv[1])))
 
 
 def report(rows, sigs):
@@ -332,6 +371,10 @@ def main():
         G = int(sys.argv[3]) if len(sys.argv) > 3 else 600
         sigs = sys.argv[4].split(',') if len(sys.argv) > 4 else ['E', 'N1', 'EE', 'U']
         classify_all(sys.argv[2], G, sigs)
+    elif mode == 'late':
+        late(sys.argv[2], int(sys.argv[3]), *(sys.argv[4:5]))
+    elif mode == 'c37':
+        c37(sys.argv[2], *(sys.argv[3:4]))
     elif mode == 'clock':
         clock([int(x) for x in sys.argv[2:]] or list(range(80, 122, 2)))
 
