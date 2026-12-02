@@ -41,7 +41,7 @@ row)
   $S/sk $S/hull_$R.bin $S/out/${TAG}_s$SEED.plan run $SEED $GENS 200 ${REPORT:-2000000} >> $O
   line $TAG $SEED $O ;;
 table) python3 $A/collect.py ;;
-all)   # every row of rows.txt, as it was run (about 9 core-hours; each line is independent of the others once the dens rows exist)
+all)   # every row of rows.txt, as it was run (about 11 core-hours; each line is independent of the others once the dens rows exist)
   r() { sh $A/run.sh row "$@"; }
   f() { SK_ONLY0=1 SK_RELEVANT=1 sh $A/run.sh row "$@" --key orbit; }       # the face and DW - 1 layers over a bath: DO = 0
   sh $A/run.sh dens 9 9001 6000000; sh $A/run.sh dens 11 11001 16000000; sh $A/run.sh dens 13 13001 10000000
@@ -57,25 +57,24 @@ all)   # every row of rows.txt, as it was run (about 9 core-hours; each line is 
   r B9_d4 9 4 4 9204 6000000 --key orbit; r B9_d4 9 4 4 9214 12000000 --key orbit; r B9_d4 9 4 4 9224 12000000 --key orbit
   r B11_d4 11 4 4 11204 24000000 --key orbit; r B11_d4 11 4 4 11214 32000000 --key orbit; r B11_d5 11 5 5 11205 24000000 --key orbit
   # 84 cells
-  r A13_d4 13 4 3 13104 100000000; r A13_d4 13 4 3 13114 100000000; r A13_d4 13 4 3 13124 100000000; r A13_d5 13 5 3 13105 60000000
+  r A13_d4 13 4 3 13104 100000000; r A13_d4 13 4 3 13114 100000000; r A13_d4 13 4 3 13124 100000000
   r B13_d4 13 4 4 13204 60000000 --key orbit; r B13_d4 13 4 4 13214 60000000 --key orbit; r B13_d4 13 4 4 13224 60000000 --key orbit
   r B13_d5 13 5 5 13205 60000000 --key orbit; r B13_d5 13 5 5 13215 60000000 --key orbit; r B13_d5 13 5 5 13225 60000000 --key orbit
   r B13_d6 13 6 6 13206 60000000 --key orbit; r B13_d6 13 6 6 13216 60000000 --key orbit; r B13_d6 13 6 6 13226 60000000 --key orbit   # six cells at the centre of the 84-cell hull
   # the bias of the coins at d = 4
   r A9_d4m 9 4 3 9304 6000000 --shift -0.01; r A9_d4p 9 4 3 9314 6000000 --shift 0.01
   r A9_d4m5 9 4 3 9324 6000000 --shift -0.05; r A9_d4p5 9 4 3 9334 6000000 --shift 0.05; r A9_d4f 9 4 3 9404 6000000 --fair
-  r A11_d4m 11 4 3 11304 32000000 --shift -0.01; r A11_d4p 11 4 3 11314 32000000 --shift 0.01; r A11_d4f 11 4 3 11404 32000000 --fair
   # the rim: fewer real layers under the other seven faces (DO = 2, 1), and none (F: only the watched face is real)
   r W9_d4_do2 9 4 2 9702 6000000 --key orbit; r W9_d4_do1 9 4 1 9701 6000000 --key orbit; r W9_d5_do1 9 5 1 9711 6000000 --key orbit
   f F9_d3 9 3 0 9603 6000000; f F9_d4 9 4 0 9604 6000000; f F9_d5 9 5 0 9605 6000000
-  f F11_d4 11 4 0 11604 32000000; f F11_d5 11 5 0 11605 32000000; f F13_d4 13 4 0 13604 100000000; f F13_d5 13 5 0 13605 100000000
+  f F11_d4 11 4 0 11604 32000000; f F11_d5 11 5 0 11605 32000000
   # wrapped faces (slab tori of 8 layers, s<h>-<k>-<d>): gump with both faces looked at (SK_NF=2), then the face and
   # L - 1 layers over coins at gump's density of each layer, only the face looked at
   w() { SK_ONLY0=1 SK_RELEVANT=1 sh $A/run.sh row "$@"; }
   SK_NF=2 sh $A/run.sh dens s1-4-15 4501 12000000; SK_NF=2 sh $A/run.sh dens s1-4-21 6301 32000000
   w T45_L3 s1-4-15 3 0 4503 6000000; w T45_L4 s1-4-15 4 0 4524 12000000; w T45_L5 s1-4-15 5 0 4525 12000000
   w T45_L6 s1-4-15 6 0 4526 12000000; w T45_L7 s1-4-15 7 0 4527 12000000
-  w T63_L4 s1-4-21 4 0 6304 32000000; w T63_L5 s1-4-21 5 0 6305 32000000; w T63_L7 s1-4-21 7 0 6307 32000000
+  w T63_L4 s1-4-21 4 0 6304 32000000; w T63_L5 s1-4-21 5 0 6305 32000000
   # the same without the guard against settled and frozen hulls (what research/blast/density/slab.c does):
   SK_NF=2 SK_NOGUARD=1 sh $A/run.sh row gump45w_noguard s1-4-15 0 0 4551 1000000
   SK_NF=2 SK_NOGUARD=1 sh $A/run.sh row gump45w_noguard s1-4-15 0 0 4552 1000000
