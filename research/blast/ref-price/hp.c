@@ -250,7 +250,7 @@ int main(int argc, char **argv) {
                 setface0 += F[0][l];
                 if (cnt) for (int f = 0; f < 8; f++) { int p = F[f][l]; CENS[p] += 1; if (f == 0) CENS0[p] += 1; }
             }
-            if (any || settle) { if (cnt || any) lives += 1; soup(l); age[l] = 0; }
+            if (any || settle) { lives += 1; soup(l); age[l] = 0; lastrep[l] = 0; }
         }
         if (g % 100000 == 0 || g == G) {
             char fn1[512]; snprintf(fn1, sizeof fn1, "%s.txt", out); FILE *fo = fopen(fn1, "w");
