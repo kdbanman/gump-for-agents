@@ -10,3 +10,4 @@ rho=(0.98,0.98) 2N=6: ln tau walled row (Theorem 2's chain) 48.2202; freed row (
 rho=(0.98,0.98) 2N=8: ln tau walled row (Theorem 2's chain) 63.6022; freed row (12 cells) 5.4196
 rho=(0.995,0.995) 2N=4: ln tau walled row (Theorem 2's chain) 45.4083; freed row (6 cells) 4.2772
 rho=(0.995,0.995) 2N=6: ln tau walled row (Theorem 2's chain) 68.2656; freed row (9 cells) 5.5668
+rho=(0.995,0.995) 2N=8: ln tau walled row (Theorem 2's chain) 90.1564; freed row (12 cells) 6.8931
