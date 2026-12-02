@@ -31,3 +31,27 @@ Baseline it must beat, known in advance: "ln τ proportional to A from 63 cells"
     is all rim; 45 against 63: 85%).
 11. Tail price λ (slope of ln ν(k) between k = 3 and 0.2 A) is 0.50 ± 0.03 at 45 and 63 cells: **70%**; the tangent
     estimate λρ − λ²s²/2 with the hull's own ρ, s² is below ln τ / A by more than 0.01 at both: **75%**.
+
+## Block 2 (06:04 UTC): the Cramér–Lundberg form, written after seeing ONLY the 30-cell face (`pk_R7`)
+
+Seen: at 30 cells the population chain has ln τ 6.636 (the protocol's 6.797: faces of so small a hull die together);
+Gaussian steps from m(x), v(x) give 6.725; the Gaussian price ∫2(m−x)/v dx is 0.154, its discrete-time form 0.156,
+the cheapest path of the measured kernel (cost relative to each row's mode) 0.196; λ(x) = 2(m−x)/v is a plateau
+0.42–0.49 for 0.15 ≤ x ≤ 0.30 falling to 0 at the fixed point 0.509. Not seen: anything of 45 or 63 cells.
+
+The formula: **ln τ(A) = Σ_{p=1}^{p*} θ_A(p) + O(ln A), θ_A(p) > 0 the root of E[exp(−θ(p_{t+1} − p_t)) | p_t = p] = 1**
+(the Cramér–Lundberg root of the one-generation increment of the face's population at population p; p* the largest p
+with E[p_{t+1} | p] > p); c = ∫_0^{x*} θ(x) dx if θ_A(xA) → θ(x). Gaussian increments: θ = 2(m − x)/v; thin face:
+θ = λ = 2(g − 1)/w, g and w the mean and variance of next-generation cells per live cell.
+
+12. c63 := (1/63) Σ θ_63(p) is within 0.01 of gump's slope 0.2166: **25%** (I expect 0.18–0.20: the 30-cell face has a
+    prefactor of 0.7–2 in ln τ). Within 0.02: **50%**.
+13. Collapse: c45 := (1/45) Σ θ_45(p) and c63 differ by less than 0.01: **50%**; c63 > c45: **65%**.
+14. Prefactor ln τ − Σθ at 45 and 63 cells: both between 0.5 and 3.0: **65%**; equal to 0.3: **35%**.
+15. Prediction rule "ln τ(A2) = ln τ(63) + (A2 − 63)·c63" lands within 0.25 of 18.141 at 84 cells: **40%**
+    (0.25 = 0.012 per cell); within 0.10: **20%**.
+16. The plateau of θ (mean over 0.10 ≤ x ≤ 0.25) at 63 cells is 0.50 ± 0.04: **55%**; larger than at 30 cells
+    (0.44): **75%**.
+17. Wrapped face of 63 cells against the hull face of 63: plateau of θ lower on the wrapped face: **65%** (its dips
+    are deadlier: ffsw's 0.21 against 0.11 at five cells); c_wrapped63 < c_hull63: **65%**; the difference
+    c_hull63 − c_wrapped63 within 0.005 of 0.0074: **25%**.

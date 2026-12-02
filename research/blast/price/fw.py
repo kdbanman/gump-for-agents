@@ -289,6 +289,46 @@ def cmd_mv(Rs):
         print(s)
 
 
+def theta_rows(H2, minrow=2000):
+    """theta(p) = the positive root of sum_p' K(p'|p) exp(-theta (p' - p)) = 1 for rows with E[p'] > p (0 otherwise)."""
+    A = H2.shape[0] - 1; pp = np.arange(A + 1); rs = H2.sum(1); out = []
+    for p in range(1, A + 1):
+        if rs[p] < minrow: continue
+        k = H2[p] / rs[p]; d = pp - p; mean = (k * d).sum()
+        if mean <= 0 or k[:p].sum() == 0: out.append((p, 0.0, mean, rs[p])); continue
+        f = lambda th: (k * np.exp(-th * d)).sum() - 1.0
+        lo, hi = 1e-9, 0.05
+        while f(hi) < 0 and hi < 60: hi *= 2
+        for _ in range(80):
+            mid = 0.5 * (lo + hi)
+            if f(mid) < 0: lo = mid
+            else: hi = mid
+        out.append((p, 0.5 * (lo + hi), mean, rs[p]))
+    return np.array(out)
+
+
+def cmd_theta(Rs):
+    res = {}
+    for R in Rs:
+        D = load(R); A = D['A']; t = theta_rows(D['H2']); K = kernel1(D['H2']); pi, d = qsd1(K); lt = -math.log(d)
+        pos = t[t[:, 1] > 0]; pstar = int(pos[:, 0].max()); S0 = pos[:, 1].sum(); missing = [p for p in range(1, pstar) if p not in set(t[:, 0].astype(int))]
+        m = mv(D['H2'], 2000); md = {int(round(r[0] * A)): r for r in m}
+        SG = sum(2 * (md[p][1] * A - p) / (md[p][2] * A) for p in pos[:, 0].astype(int) if p in md)
+        plat = np.mean([r[1] for r in t if 0.10 <= r[0] / A <= 0.25])
+        print(f'== {PRE}R {R} A {A}: sum of theta over p = 1..{pstar}: {S0:.4f} = {S0 / A:.4f} A (Gaussian form sum 2(m-p)/v: {SG:.4f} = {SG / A:.4f} A); ln tau chain {lt:.4f}, protocol {math.log(D["E"] / D["deaths"]):.4f}; '
+              f'prefactor ln tau - sum = {lt - S0:.4f}; plateau (0.10 <= x <= 0.25) {plat:.4f}; x* = {pstar / A:.3f}; rows missing {missing}')
+        res[R] = (A, t)
+    print('theta by density x = p/A (interpolated):')
+    print('x      ' + '  '.join(f'{PRE}R{R:<5d}' for R in Rs))
+    for x in (0.02, 0.04, 0.06, 0.08, 0.10, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375, 0.4, 0.425, 0.45, 0.475, 0.5, 0.525):
+        s = f'{x:.3f}  '
+        for R in Rs:
+            A, t = res[R]; xs = t[:, 0] / A
+            s += (f'{np.interp(x, xs, t[:, 1]):.4f}  ' if xs[0] <= x <= xs[-1] else '   -    ')
+        print(s)
+    return res
+
+
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'tab': cmd_tab([int(x) for x in sys.argv[2:]])
@@ -296,5 +336,6 @@ if __name__ == '__main__':
     elif mode == 'scale': cmd_scale(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])
     elif mode == 'scale2': cmd_scale(int(sys.argv[2]), [int(x) for x in sys.argv[3:]], True)
     elif mode == 'gauss': cmd_gauss(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])
+    elif mode == 'theta': cmd_theta([int(x) for x in sys.argv[2:]])
     elif mode == 'quasi': cmd_quasi([int(x) for x in sys.argv[2:]])
     elif mode == 'mv': cmd_mv([int(x) for x in sys.argv[2:]])
