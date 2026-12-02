@@ -214,3 +214,15 @@ Pw108 := `BASE5=w63 fx.py pred x84 w108` (rule P, unchanged). Wrapped anchors: 1
     (the hull's 63 → 84 excess was +0.014): **50%**.
 56. Hull 108 long run: rows with ≥ 2,000 counts reach p ≤ 14: **60%**; θ at equal density x ∈ [0.13, 0.19] exceeds the
     84-cell long run's by more than 0.005 on average: **45%**.
+
+## Block 12 (successor, 07:03 UTC): the loop² 12 tube (1,12),(0,28), 84 cells, before `run_q4.sh` runs
+
+Seen: the tube's living rows of 1,000,000 generations (`tR84`, rows ≥ 12), b2drift's sweep price κ* = 0.201 ± 0.005 per
+cell, i.e. a constant Cramér root κ*/ρ ≈ 0.39 per live cell lost if the population moved only by two fronts.
+
+57. In the long tube run (`uR84`), θ(p) averaged over 0.08 ≤ x ≤ 0.20 is below the wide wrapped 63-cell face's at
+    equal density by more than 0.04 (a band is cheaper to widen than a thin face is to ruin): **50%**.
+58. θ(p) of the tube is flatter than the wide face's: its range over 0.08 ≤ x ≤ 0.35 is less than half the wide
+    face's: **35%**.
+59. V of the tube's law (`fx.py vee u84:w63`, slope 108 → 135) within 0.005 of the tube's lifetime slope 0.2018:
+    **35%**; below the wide wrapped 63-cell law's 0.2072: **70%**.
