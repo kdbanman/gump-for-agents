@@ -15,7 +15,7 @@ coins look ordinary too: the rarity is paid in the arrangement of the hidden lay
 estimator that counts crossings of a level and estimates their death chance is at most 1/E[q at the crossing over death
 paths] (proved under stated hypotheses); for the population and cluster-score coordinates that cap is **2.3, 2.8, 3.4
 at 63, 84, 96 cells**; clone look-aheads see the hidden climb and their caps grow, but per step computed they stay at
-**≤ 3.9 (one clone) and ≤ 2.6 (16 clones) at 96 cells**, about 10 and 6 at 120 by extrapolation, against the 10³ the
+**≤ 3.9 (one clone) and ≤ 2.4 (16 clones) at 96 cells**, about 10 and 6 at 120 by extrapolation, against the 10³ the
 120-cell question needs. Perturbing real cells at the branch point biases the rate by a factor 0.56–0.72 (63 cells); a uniform
 coin tilt finds nothing (0.018 nats). None of the open numbers was reached; they need exposure on an independent code
 (section "The 120-cell tube"). Measured on the way: four real layers are not enough on a wrapped face (+0.067 ± 0.009 at
@@ -359,9 +359,9 @@ spends its effort on.
 | face two generations ahead ≥ θ (the boom), θ = 0.54–0.67 A | ≤ 24 | ≤ 52 | 260–300 / 430–550 |
 | fitted score of Result 5, θ = −8 / −5 / −3 | ≤ 11 / 3.7 / 2.4 | ≤ 14 / 4.1 / 2.7 | 96 / 135 at θ = −8; 16 / 117 at −5 |
 | share of 16 clones that die within the window (binomial from the measured q; clones free) | ≤ 4.5 ± 0.2 | ≤ 4.3 ± 0.4 | 3.8 / 3.4 |
-| one clone's smallest face over 6 generations (`ffslook`; arm ≥ 0.35 A, cross ≤ 0.22 A) | ≤ 11.8 ± 1.0 | ≤ 22.5 ± 3.3 | |
-| share of 16 clones that bust (face ≤ 0.22 A within 6 generations) ≥ 1/16 / ≥ 8/16 (the predecessor's proposed ladder) | ≤ 64–74 / 12 | ≤ 131–139 / 25–27 | |
-| at the 96-cell tube: one clone / 16 clones bust ≥ 1/16 / 16-clone death share / exact committor e^−8, e^−6 | | ≤ 27 ± 7 / 222–249 / 4.3 ± 0.4 / 78 ± 18, 22 ± 4 | |
+| one clone's smallest face over 6 generations (`ffslook`; arm ≥ 0.35 A, cross ≤ 0.22 A) | ≤ 11.8 ± 1.1 | ≤ 22.5 ± 3.6 (second seed 22.6 ± 4.2) | |
+| share of 16 clones that bust (face ≤ 0.22 A within 6 generations) ≥ 1/16 / ≥ 8/16 (the predecessor's proposed ladder) | ≤ 69 ± 11 / 12 ± 1 | ≤ 135 ± 60 / 26 ± 3 (second seed 270 ± 68 / 25 ± 4) | |
+| at the 96-cell tube: one clone / 16 clones bust ≥ 1/16 / 16-clone death share / exact committor e^−8, e^−6 | | ≤ 27 ± 7 / 235 ± 108 / 4.3 ± 0.4 / 78 ± 18, 22 ± 4 | |
 | the exact committor, θ = e^−8 / e^−6 / e^−4 (not computable) | ≤ 127 / 29 / 8.1 | ≤ 61 / 23 / 8.7 | 7.4 / 12.6 at e^−8; 4.1 / 3.4 at e^−6 |
 
 - **[measured] The bound agrees with the measured gains:** 1.0 (population, λ_0 = 11), 1.0 and 0.4 (Φ at 4 and 6) at 63
@@ -372,11 +372,12 @@ spends its effort on.
 - **[measured] Clones see the hidden climb; nothing cheaper does, and clones cost what they reveal.** The look-ahead
   rows (`python3 research/blast/ffsw/qlook.py 1 4 21 TXT STATES 0.40564,0.43454 6 22 14 8` and the same with `2 16`;
   at 84 cells `… 1 12 28 … 0.40532,0.43402 6 29 19 …`; `data/qlook_*.txt`; spread over 8 and 2 independent sets of
-  clones): a clone's bust shows the coming boom while the face is ordinary, so these caps are high and **double from
-  63 to 84 cells** (11.8 → 22.5, 70 → 135), where the population, cluster-score and death-share caps stay flat (2.3 →
-  2.8, 4.5 → 4.3), and keep growing at 96 cells (27, 222–249; population and Φ 3.4). But evaluated every generation of
-  the basin run they cost 1 + M·LK steps a generation, so per step computed the caps are ≤ 1.7 → 3.2 → 3.9 (one
-  clone) and ≤ 0.8 → 1.4 → 2.6 (16 clones × 6 generations) at 63, 84, 96 cells; the measured one-clone run had 2.1 per
+  clones; bootstrap errors over deaths; at 84 cells two seeds of death paths, 212 and 214): a clone's bust shows the
+  coming boom while the face is ordinary, so these caps are high and **grow with the face** (one clone 11.8, 22.5,
+  27; 16 clones 69, about 200 (the two seeds 135 ± 60 and 270 ± 68), 235 ± 108 at 63, 84, 96 cells), where the
+  population, cluster-score and death-share caps grow slowly or not at all (2.3, 2.8, 3.4; 4.5, 4.3, 4.3). But
+  evaluated every generation of the basin run they cost 1 + M·LK steps a generation, so per step computed the caps
+  are ≤ 1.7, 3.2, 3.9 (one clone) and ≤ 0.7, about 2, 2.4 (16 clones × 6 generations) at 63, 84, 96 cells; the measured one-clone run had 2.1 per
   basin generation (cap 11.8) and 0.3 per step computed. [conjectured] Extrapolated at the growth seen from 84 to 96
   cells (about e^(0.04 A)), at 120 cells they are about 10 (one clone) and 6 (16 clones) per step computed:
   two orders of magnitude short of the 10³ the 120-cell question needs, and caps, not gains (evaluating the clones
@@ -477,7 +478,7 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
   slab-generations); an error of ± 0.02 is about 2,500 deaths, 6 × 10¹³ slab-generations. On one core of this machine
   that is about 10³ core-hours, so a method would need a variance gain near 10³ per unit of computation to settle it
   in an hour. The caps (Result 6, measured at 63, 84 and 96 cells) are 2.3, 2.8, 3.4 for the coordinates already built
-  and, per step computed, 1.7, 3.2, 3.9 (one look-ahead clone) and 0.8, 1.4, 2.6 (a 16-clone ladder); extrapolated to
+  and, per step computed, 1.7, 3.2, 3.9 (one look-ahead clone) and 0.7, about 2, 2.4 (a 16-clone ladder); extrapolated to
   120 cells about 4, 10 and 6 [conjectured]. The exact committor, were it free, caps at 127, 61, 78 at θ = e^−8.
   Splitting rows at 96 and 108 cells also showed that a replication must hold tens of deaths' worth of exposure, or
   its mean ln τ̂ reads high by half its variance (Result 1).

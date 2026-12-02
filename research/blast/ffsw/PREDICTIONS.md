@@ -217,3 +217,5 @@ against the 12.64 seen.
 36. For each of the population/Φ cap, the one-clone and 16-clone bust caps and the 16-clone death-share cap, the second
     seed's value lies within 1.5 combined (bootstrap or clone-set) errors of the first seed's: **80%** for each row, all
     rows at both sizes: 40%. Median generations in middle values = 3 for both seeds: 70%.
+| 36. 84 cells, second seed within 1.5 combined errors, row by row | 80% each | population/Φ 2.8 vs 2.8 **true**; one clone 22.6 vs 22.5 **true**; death share 4.2 vs 4.3 **true**; 16-clone bust 270 ± 68 vs 135 ± 60: 1.50 errors, **at the edge**; exact committor e^−8 84 ± 14 vs 61 ± 11 **true** (1.3) |
+| 36. median middle generations = 3 for both seeds (84 cells) | 70% | **true** (3 and 3) |
