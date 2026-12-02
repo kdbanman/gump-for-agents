@@ -3,7 +3,7 @@
 Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk output: `research/scratch/blast/ffs/`
 (`rows/`, `out/`, `lay/`, `trig/`); small copies of every row or table quoted here are in `data/`.
 
-## In brief (successor; state at 07:45 UTC)
+## In brief (successor; state at 09:15 UTC)
 
 1. **[measured] The coins that enter the skin before a fall or a death are ordinary coins.** 53,985 falls at 63 cells
    (first entries to <= 17 of 63 since the face was last at its mean), 145,629 at 45 cells (<= 12), 5,082 deaths at 45
@@ -55,11 +55,15 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    up to 6.7 s.e. in the last five generations, still only 0.03 nats; at d = 3 and 4, nothing in the mean).
 7. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
    (`ffs` and `density` rows); at 45 cells it read 2.1 errors high (9.8352 +- 0.0070 against 9.8195 +- 0.0027): kept
-   as "probably unbiased", not used for headline numbers. 84 cells, d = 4, `ffs`, 150 replications (rows `p84_d4_s21001`,
+   as "probably unbiased", not used for headline numbers. **84 cells by brute force** (independent of all splitting):
+   d = 4, `trig` basin, 464 deaths: **18.1332 +- 0.0464**, skin(4) - gump = **-0.008 +- 0.046**; d = 6, `nzd.c`, 332
+   deaths: **18.1607 +- 0.0549** (more chunks running); skin(6) - skin(4) = +0.028 +- 0.072. Four real layers are
+   still enough at 84 cells. 84 cells, d = 4, `ffs`, 150 replications (rows `p84_d4_s21001`,
    `_s22001`, `_s51001`, `_s52001`, `_s53001`, `data/rows/`; `pool.py`): **18.2217 +- 0.0330**; skin(4) - gump =
    **+0.081 +- 0.033** (the pooled value moved with each row, 18.153, 18.154, 18.198, 18.223, 18.222 at 30-150
-   replications: heavy tails; the error is the replications' scatter). At 45 and 63 cells the offset is +0.004 +- 0.007
-   and +0.021 +- 0.008: four real layers may stop being enough as the face grows (d = 6 is being counted, below). An independent brute-force count of the same chain is running (`dr84`, below).
+   replications: heavy tails; the error is the replications' scatter). It lies 1.6 combined errors above the brute
+   count of the same chain (18.1332 +- 0.0464): the splitting value at 84 cells is probably biased high by its heavy
+   tail, and its quoted error too small; the brute count is the one to use. An independent brute-force count of the same chain is running (`dr84`, below).
    d = 6 at 84 cells: not produced (the `ffr` queue was stopped at 06:00 to keep two processes; see "State").
 
 ## The predecessor's summary (05:40 UTC), kept for its numbers; item 3 is corrected above
@@ -351,7 +355,18 @@ errors = bootstrap over deaths, `feat.py`):
 | L(k), 45 cells | 9.78 | 9.57 | 8.97 +- 0.02 | 6.88 +- 0.03 | 4.95 +- 0.04 | 3.68 +- 0.05 | 2.25 +- 0.10 | 1.20 +- 0.15 | 0.22 +- 0.08 | 0.04 +- 0.05 |
 | L(2) - L(k), 63 minus 45 | | 0.09 | 0.20 | 0.40 | 0.19 | 0.23 | 0.69 | 1.41 | 2.96 | |
 
-The endgame (the last ten generations) is the same at 45 and 63 cells within 0.2-0.4 nats; the 3.9 nats by which the
+84 cells (464 brute-force deaths, `runF.sh`: `TRIG_UNTIL=... TRIG_NRP=1000 TRIG_KS=2,4,6,8,10 TRIG_MIX=1,3 TRIG_OWNX=8
+TRIG_FULLV=0 TRIG_CTRL=0 trig 13 4 3 $B13 7901 100000000 0 12`; `data/trig/feat_dr84.txt`, `tx84.txt`, `anat_dr84.txt`):
+L(k) = 18.08, 17.00 +- 0.04, 14.91 +- 0.07, 13.05 +- 0.07, 11.50 +- 0.10 (k = 2, 4, 6, 8, 10; ln tau = 18.13), so
+L(2) - L(10) = 6.10 +- 0.05, 6.33 +- 0.12, 6.58 +- 0.10 at 45, 63, 84 cells: **[measured]** the last ten generations
+cost a little more as the face grows, 0.012 nats per added cell against 0.21 for the whole lifetime (5-6% of the size
+dependence). Face-only transplant at 84 cells: 15.58, 13.81, 12.28, 10.58, 8.98 (shares 0.86, 0.81, 0.82, 0.81, 0.78);
+face + layer 1: 0.90, 0.84, 0.85, 0.86, 0.86. The face's share of the warning grows with the face (k = 6: 0.55, 0.73,
+0.82 at 45, 63, 84 cells; k = 10: 0.37, 0.64, 0.78), and the face-only information grows from size to size by 3.88 and
+4.63 nats (k = 6) against 3.91 and 4.42 for ln tau. Coins before the 464 deaths (12 lags): largest |z| 2.9 of 36,
+pushes at chance, D_prod = -0.03 +- 0.08 nats.
+
+The endgame (the last ten generations) is nearly the same at 45 and 63 cells (and 84, above); the 3.9 nats by which the
 63-cell face outlives the 45-cell one are acquired between 10 and about 25 generations before death (the time-domain
 form of the predecessor's "q(L) does not depend on the size"). `feat.py` regressions (R^2 in-sample / 2-fold
 cross-validated, ln P on: populations; + next-generation face and layer 1; + face holes, largest dead and live
@@ -522,13 +537,16 @@ the first stage). 4 true (+0.159, +0.302). 5: 84 cells true (+0.012 ± 0.068, to
 measured. 6, 7, 8, 10, 12, 14: not measured. 9 **false** (± 0.068 with 30 replications; value inside the interval).
 11 not measured. 13 true. 15 true (acceptance 1.000). 16 true for K = 3 (9.8231 ± 0.0060), **open for K = 2** (9.8352 ± 0.0070, 2.7 errors from its own brute). 17 first part true (0.17/0.45), second false (0.37).
 18 **false** (mean acceptance 0.08-0.13 at K = 3). Not forecast and found: the one-generation fall of the carriers.
-Successor's block 4: 19 true (13.6505 +- 0.0112). 20 **false** (150 replications: +0.081 +- 0.033, 2.4 errors).
+Successor's block 4: 19 true (13.6505 +- 0.0112). 20 **false** for the splitting value (150 replications: +0.081 +- 0.033,
+2.4 errors); the brute count of the same chain gives -0.008 +- 0.046.
 21 true. 22 **false** (neither glut nor drought: every excess within noise). 23 **false** in its main branch (enrichment
 1.0; the "below 3" branch, 25%). 24 true (the product part is ~0 of 5.6 nats). 25 **false** (D_prod / A ~ 0.00003).
 Block 5: 26 **false** as stated (every |z| < 3.5 held, but D_prod = 0.004 +- 0.002 and 0.018 +- 0.020 are not below
 0.002; both are consistent with zero: the threshold was tighter than the samples could resolve). 27 true (0.8-1.1).
 28 **false** (0.13 at 84 cells, 0.088 at 108); its second part true (0.26, 0.18, 0.13, 0.088).
 Block 7: 30 **false**, 31 **false** (the interior carries more, also per cell).
+Block 8: 32 true (84 cells: L(2) - L(10) = 6.58 +- 0.10), 33 true (face-only share of L(6): 0.82). Block 11: 39
+**false** (-0.008 +- 0.046), 40 open until the last d = 6 chunk.
 Block 9: 34 true (largest deviation 2.0 combined errors), 35 true (gain 0.08-0.28). Block 10: 37 **false** (d = 1
 shows |z| up to 6.7 but D_prod = 0.033 < 0.05; d = 2's D_prod is 0.0035), 38 true (0.0044). 36 **false as stated**: against P(D) the
 enrichments are 0.54, 1.19, 1.14, 1.04, 1.15 (k = 4, 8, 12, 16, 24), so k = 4 falls outside [0.7, 1.4] (a typical

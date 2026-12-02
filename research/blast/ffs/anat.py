@@ -127,6 +127,7 @@ def main(files):
             print(f'k {k} ({len(rp[(k, "own_own")])} falls): ' + '  '.join(out))
             oo = rp[(k, 'oth_own')]; of = rp[(k, 'oth_fresh')]
             Pf = sum(s for s, e, _ in of) / sum(e for s, e, _ in of)
+            if Pf == 0: print(f'   no success with fresh coins on other states at k = {k}: no baseline'); continue
             phis = [(s + 0.5) / (e + 1) for s, e, _ in oo if e > 0]
             zero = sum(1 for s, e, _ in oo if s == 0)
             mlnphi = sum(-math.log(x) for x in phis) / len(phis)
