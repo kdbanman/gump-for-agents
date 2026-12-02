@@ -655,6 +655,14 @@ _Last updated 2026-11-14 by the lead._
   and +0.029, one program) and the essay's paragraph if its "6 percent at 84" needs nothing more; Version 22; the
   totals posted on pull request 39; pull request 44 merged after CI.
 
+  **14:50 UTC 2026-12-02: the other session's whole branch merged, at the owner's word** ("i feel like that agent's
+  work should be getting merged more often", `LEAD.md`, "Other sessions": the routine is there). Its commit 8632428
+  ("the blast of 2026-12-02 finished and recorded", 12:30 UTC; 1,042 commits, 1,045 files, 9.8 MB, all under
+  `research/blast/`) is in the lead's branch as merge 009cbe4. Merged as it stands: of its results of 2026-12-02
+  (prices, the forward-flux samplers `ffs*`, "why four layers" in `four/`, the `b2*` directories, `rh/`, the Lean
+  `Skin*` files) **none has been reviewed from outside yet**; that review is owed, one agent at a time, starting
+  after the lead's 84-cell rows finish (about 15:50 UTC). `CLAUDE.md` now says what `research/blast/` is.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
