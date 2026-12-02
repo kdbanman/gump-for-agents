@@ -353,7 +353,7 @@ spends its effort on.
 `python3 research/blast/ffsw/qbound.py research/scratch/blast/ffsw/qfeat_H_K_D.npz` (from `qfeat.py`; tables
 `data/qbound_*.txt`, bootstrap errors over deaths):
 
-| coordinate | G at 63 cells | G at the 84-cell tube | C where G is largest (63 / 84) |
+| coordinate | G at 63 cells | G at the 84-cell tube (in the rows that say so: the 96-cell tube) | C where G is largest (63 / 84 or 96) |
 |---|---|---|---|
 | face population next generation (`ffs`), any level | ≤ 2.3 ± 0.1 | ≤ 2.8 ± 0.2 | 130–140 / 440–1050 |
 | cluster score Φ of the next face (`ffsphi`), any level | ≤ 2.3 ± 0.1 | ≤ 2.8 ± 0.2 | 130–140 / 430–910 |
@@ -380,8 +380,8 @@ spends its effort on.
   27; 16 clones 69, about 200 (the two seeds 135 ± 60 and 270 ± 68), 235 ± 108 at 63, 84, 96 cells), where the
   population, cluster-score and death-share caps grow slowly or not at all (2.3, 2.8, 3.4; 4.5, 4.3, 4.3). But
   evaluated every generation of the basin run they cost 1 + M·LK steps a generation, so per step computed the caps
-  are ≤ 1.7, 3.2, 3.9 (one clone) and ≤ 0.7, about 2, 2.4 (16 clones × 6 generations) at 63, 84, 96 cells; the measured one-clone run had 2.1 per
-  basin generation (cap 11.8) and 0.3 per step computed. [conjectured] Extrapolated at the growth seen from 84 to 96
+  are ≤ 1.7, 3.2, 3.9 (one clone) and ≤ 0.7, about 2, 2.4 (16 clones × 6 generations) at 63, 84, 96 cells; the
+  measured one-clone run had 2.1 per basin generation (cap 11.8) and 0.3 per step computed. [conjectured] Extrapolated at the growth seen from 84 to 96
   cells (about e^(0.04 A)), at 120 cells they are about 10 (one clone) and 6 (16 clones) per step computed:
   two orders of magnitude short of the 10³ the 120-cell question needs, and caps, not gains (evaluating the clones
   only every third generation would raise them about threefold).
