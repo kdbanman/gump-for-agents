@@ -2,7 +2,9 @@
 """All symmetries g(p) = A p + tau (A in O_h, tau a doubled translation) that preserve the slab torus of a state and map
 its orbit to itself with a time shift k:  g(phase t) = phase t+k for every t.
 
-    python3 research/audit/zooq/symsearch.py 27       # state number (0-based, comments skipped); ~10 s
+    python3 research/audit/zooq/symsearch.py 27 [--moving]   # state (0-based, comments skipped); < 1 s
+
+--moving keeps only the torus components (cells within two neighbour steps of each other) that contain a moving cell.
 """
 import itertools, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -14,6 +16,27 @@ def main():
     n = int(sys.argv[1]); st = load()[n]; L = st['L']; a, k_, b = L
     T = Space(torus_gens(*L), walls=(1, 2 * M - 1)); P = st['P']
     ph = T.run(T.state(st['cells']), P - 1)
+    if '--moving' in sys.argv:          # keep only the torus components (cells within two neighbour steps) that move
+        U = frozenset().union(*ph); comp = {}
+        from lat import OFFS, axis
+        for c in sorted(U):
+            if c in comp:
+                continue
+            comp[c] = c; stack = [c]
+            while stack:
+                p = stack.pop()
+                near = set()
+                for o in OFFS[axis(p)]:
+                    q = (p[0] + o[0], p[1] + o[1], p[2] + o[2]); near.add(T.canon(q))
+                    for o2 in OFFS[axis(q)]:
+                        near.add(T.canon((q[0] + o2[0], q[1] + o2[1], q[2] + o2[2])))
+                for r in near:
+                    if r in U and r not in comp:
+                        comp[r] = c; stack.append(r)
+        roots = {comp[c] for c in U if own_period([c in x for x in ph]) > 1}
+        keep = frozenset(c for c in U if comp[c] in roots)
+        print(f'moving components: {len(roots)}, cells kept {len(keep)} of {len(U)}')
+        ph = [x & keep for x in ph]
     U = frozenset().union(*ph); cp = {c: own_period([c in x for x in ph]) for c in U}
     zero = T.canon((0, 0, 0)); found = []
     for perm in itertools.permutations(range(3)):
