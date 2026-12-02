@@ -204,7 +204,7 @@ measured. 6, 7, 8, 10, 12, 14: not measured. 9 **false** (± 0.068 with 30 repli
   about 07:00), then rows `rows/p84r_d6_s27001.txt`, `_s28001`, ... (84 cells, d = 6, `ffr` K = 3, 30 replications
   each) until 07:10 (a row started before then finishes by about 07:45).
 - PID 27154 `chunks.sh p84_d4 ... 22001` (`ffs_prod` PID 27162): `rows/p84_d4_s22001.txt`, about 06:00; a waiting
-  shell (PID 25312, a `bash -c` looping on `sleep 5`) then runs `chunks.sh p84_d4 13 4 1 51001 30 60000 150000 16 <R13 biases> <07:10>`: rows `p84_d4_s51001`,
+  shell (PID 27521, cwd `research/scratch/blast/ffs`, looping on `sleep 5`) then runs `chunks.sh p84_d4 13 4 1 51001 30 60000 150000 16 <R13 biases> <07:10>`: rows `p84_d4_s51001`,
   `_s52001`, ... (validated estimator, same settings as `p84_d4_s21001`: pool them all).
   To stop everything: `pkill -f chain5.sh; pkill -f chunks.sh; pkill ffs_prod; pkill ffr_prod`.
 
