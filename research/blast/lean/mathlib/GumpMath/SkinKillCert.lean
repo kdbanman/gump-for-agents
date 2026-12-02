@@ -41,7 +41,7 @@ def chk (E Lu Mu Ll Ml W ux vx s : ℕ) : Bool :=
 
 /-- The check at the state x: killed, or both row inequalities hold. -/
 def rowK (kl : ℕ → Bool) (A M E Lu Mu Ll Ml : ℕ) (gu gl : ℕ → ℕ) (x : ℕ) : Bool :=
-  kl x || c.chk E Lu Mu Ll Ml (Nat.pow c.D M) (gu x) (gl x) (c.rowPairK kl A M E gu gl x)
+  kl x || chk E Lu Mu Ll Ml (Nat.pow c.D M) (gu x) (gl x) (c.rowPairK kl A M E gu gl x)
 
 /-- The entries at the state x: killed, or vmin ≤ U(x) and V(x) ≤ wmax. -/
 def entK (kl : ℕ → Bool) (gu gl : ℕ → ℕ) (vmin wmax : ℕ) (x : ℕ) : Bool :=
@@ -137,11 +137,17 @@ theorem Data.rowK_sound (h : c.tabOK K = true) (E Lu Mu Ll Ml : ℕ) (gu gl : �
       Nat.zero_add]
   have hmod : c.rowPairK kl K.A K.M E gu gl x % 2 ^ E = c.sumK kl K.A K.M gl x := by
     rw [c.rowPairK_eq, Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hlt]
-  simp only [Data.rowK, hx, Bool.false_or, Data.chk, Bool.and_eq_true, Nat.ble_eq, Nat.mul_eq,
-    Nat.div_eq, Nat.pow_eq] at hr
-  rw [show Nat.mod (c.rowPairK kl K.A K.M E gu gl x) (2 ^ E) = c.rowPairK kl K.A K.M E gu gl x % 2 ^ E from rfl,
-    hdiv, hmod] at hr
-  exact ⟨by linarith [hr.1], by linarith [hr.2]⟩
+  have hr' : Data.chk E Lu Mu Ll Ml (c.D ^ K.M) (gu x) (gl x) (c.rowPairK kl K.A K.M E gu gl x) = true := by
+    have := hr
+    simp only [Data.rowK, hx, Bool.false_or] at this
+    exact this
+  simp only [Data.chk, Bool.and_eq_true, Nat.ble_eq] at hr'
+  obtain ⟨h1, h2⟩ := hr'
+  have h1' : Mu * (c.rowPairK kl K.A K.M E gu gl x / 2 ^ E) ≤ Lu * c.D ^ K.M * gu x := h1
+  have h2' : Ll * c.D ^ K.M * gl x ≤ Ml * (c.rowPairK kl K.A K.M E gu gl x % 2 ^ E) := h2
+  rw [hdiv] at h1'
+  rw [hmod] at h2'
+  exact ⟨h1', h2'⟩
 
 /-- **From a kernel-checked certificate to the rate of a skin killed on entering `kl`.** With the tables checked
 (`tabOK`), and at every state either killed or both row inequalities and the entry bounds holding, with
