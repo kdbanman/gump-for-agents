@@ -18,7 +18,7 @@ order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is i
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
 (its crash: boom and bust); the rest is in opposite drifts. Why the laws differ is not explained.
 
-## In brief (successor; state at 09:35 UTC; `pkr2` at 84 cells and the (1,4),(0,36) rows pending)
+## In brief (successor; state at 09:50 UTC; a second `pkr2` run at 84 cells pending)
 
 1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
    ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
@@ -27,8 +27,8 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    density, rows ≤ 5 at equal population; `fx.py vee`). So gump's slope between two sizes splits exactly into
    [L_A'(K_A↑A') − L_A(K_A)]/(A' − A) (the law held fixed: ≈ V) plus [L_A'(K_A') − L_A'(K_A↑A')]/(A' − A) (**the drift**:
    how much the law of the larger face is worth more). In Cramér–Lundberg form (1/A)Σ_p θ(p) = ramp (x = p/A ≥ 0.25)
-   + thin (x < 0.25), θ(p) the root of E[e^(−θ(p'−p)) | p] = 1; V is that sum less a finite-step loss (a fall is one
-   large step, not a ladder).
+   + thin (x < 0.25), θ(p) the root of E[e^(−θ(p'−p)) | p] = 1; V is the slope of that sum in A (the "ladder price")
+   less a finite-step loss (a fall is one large step, not a ladder of small ones).
 2. **Where the hull face's constant comes from, in numbers [measured; two seeds at 84 cells, one elsewhere].** The law
    of the 84-cell face (two long runs, 313 deaths, pooled ln τ 18.18 ± 0.06) is worth **V = 0.2116 ± 0.0008** per cell
    (fixed-law slope 84 → 108; seeds 0.2125, 0.2109; 0.2124 at 108 → 135). In slope terms (`fx.py account f13:11`):
@@ -94,8 +94,9 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    With the long runs' living rows and both seeds pooled at 84 cells (hull: P84' 18.006, P108 23.189; wrapped
    (`gR84` = `xR84` + `yR84`, 297 deaths): Pw84' = 17.303 (−0.236), Pw108 = 22.168 (−0.373)) the slopes are 0.2160
    and 0.2027, a difference of 0.013: the sign is robust, the size is not. Rule P is right to 0.001 on the hull and
-   low by 0.006 on the wrapped faces, whose deficit grows from 84 to 108 cells (the 108-cell target is another lattice,
-   (6,0),(0,6), whose ramp is lower; the hull's deficit stays at 0.14). **Laws at equal size, seeds pooled:**
+   low by 0.006 on the wrapped faces, whose deficit grows from 84 to 108 cells (rule P takes the larger face's own
+   ramp, which on wrapped faces is lower, but not its thin rows, which are higher; the hull's deficit stays at 0.14;
+   the (1,4),(0,36) target gives 22.071, within 0.10 of the (6,0),(0,6) one). **Laws at equal size, seeds pooled:**
    V(hull 84) − V(wrapped 84) = 0.2116 − 0.2079 = **0.0037** (84 → 108; the seeds give 0.0051 and 0.0018, forecast 64
    false) and 0.2124 − 0.2106 = 0.0018 (108 → 135): about half of gump's 0.0079; the rest is the drift. **In the
    accounting of item 2 (`fx.py account f13:11 g84:w63`) the half that is in the laws is the wrapped face's big steps:**
@@ -117,7 +118,8 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    left. That is why rule P (which drops the drift) is right on the hull's slope and low by 0.006 on the wrapped one.
    **Not explained: why a thin hull face is quieter, why a wrapped face's ramp is steeper and falls with size, and
    whether the two laws meet at infinite size** (the ramps extrapolate to 0.091 and ≈ 0.10; conjectured).
-6. **The tangent estimate is the formula with a plateau and a tangent** (agreement 0.001 at 84 cells, by cancellation);
+6. **The tangent estimate is the ladder price with a plateau and a tangent** (0.2245 against the ladder 0.2283 at 84
+   cells with λ = 0.59; it misses the finite-step loss and the drift);
    **the sweep price is not in the roots of a tube's law** (the tube's law at fixed size is worth more than the wide
    face's), it shows as the living state's pull weakening with the tube's length (section "Relations").
 7. **The fall's own exponent is a third to a half of the price and the same on hull and wrapped faces** (section
