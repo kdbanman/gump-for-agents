@@ -123,6 +123,11 @@ N1 (period 36). So under each of E, N1 and EE every one of the 833 other guns en
 above, as nothing or as standing periodic remains, with no stream. (Units further down are not covered: the front
 that eats the train runs on for ever.)
 
+The 13 guns whose remains below were not of period ≤ 12 at generation 2,400 under E, or whose far field (units
+−76..−41) was not at 600, were looked at unit by unit at generation 2,400 (cells per unit, and which units change
+during a period): standing debris, or a standing wire (in two of them of two alternating units and period 2), with
+one or two small oscillators of period 5 or 10 in it. None is a stream.
+
 **C ≤ 37** (`python3 sg36.py c37 $S/5f_39_enum7.json`): of the 67, under E none is restored and none fires; below
 the gun 45 leave standing remains, 20 nothing, 2 were unsettled at 600 and are among the 137. N1: 62 nothing, 5
 standing. EE: 58, 8, 1 unsettled. U: 11 restored (the eleven that absorb U), 51 standing, 5 nothing. "All 67 die"
