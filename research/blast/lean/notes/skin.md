@@ -331,8 +331,13 @@ So for hull skins "face dead or band dead" is not the right killing set at any d
 the boundary of the hull, not the depth. **What the next closed set must be.** It must contain every state from
 which the face's future is the same for every coin sequence; the firewall set and the states above are both in
 it. The natural candidate is D = {x : along the all-tails orbit x = x₀, x₁, … every coin pattern gives x_{t+1}}
-("deaf" states; closed by definition, decidable on a finite skin since the orbit is eventually periodic), and the
-chain to certify is the one killed at "face dead or deaf". Whether λ < 1 for it on hull skins is open. A different
+("deaf" states), and the chain to certify is the one killed at "face dead or deaf". [proved, `SkinDeaf.lean`]
+`deaf_closed` (deaf states stay deaf under every coin pattern), `deaf_of_fixed` (coin-proof fixed states are
+deaf), `Layered.deaf_of_band` (dead-band states are deaf), `deafKill_closed` ("face dead or deaf" is closed
+whenever a dead face stays dead), `fw_le_deaf` (it contains the firewall chain's killing set), `vcube_deaf` (the
+vertex cube is deaf, every odd R ≥ 7). `deafKill` uses classical decidability; a kernel-checkable test would
+follow the all-tails orbit until it repeats (finite skin), not written. Whether λ < 1 for that chain on hull
+skins is open. A different
 remedy is a different skin: under a hull face, real and coin cells only in the prism under the face triangle
 (the deep cells of the other faces left out or made coins), which is what a face's own chaos sees; not defined
 here. **For the measurements** [measured, read from the rows]: the simulations are not this chain. In
@@ -389,8 +394,34 @@ the heads among distinct coins and Vandermonde for the two depths at one bias, a
 counts to agree where a cell is its own neighbour (on the thinnest wrapped face each cell sees itself twice in
 its layer; not checked against `Face.nb`).
 
-### 9.6 Not done, not checked
+### 9.6 Not done, not checked; next steps
 
-- λ < 1 for the firewall chain on any wrapped face but the thinnest, and any general argument for it.
+- λ < 1 for the firewall chain on any wrapped face but the thinnest, and any general argument for it (what it
+  must exclude: coin-proof cycles of every period with a live face and band, and closed classes in which coins
+  keep acting but never reach the face; SAT excludes periods 1 and 2 on ten small tori, §9.3).
+- λ < 1 for the chain killed at `deafKill` on any hull skin (`ofHull 5 4` has 78 real cells: beyond enumeration;
+  `ofHull 3 4` has no coin at all). The better next object for hull faces may be a different skin: real and coin
+  cells only in the prism under the face triangle.
 - Whether the rates of the face chain and of the firewall chain coincide beyond the thin face (they do there to
   15 digits, numpy).
+- `ofHull_no_firewall` for R = 5, 7 (the witness cell needs R ≥ 9); `Pd` = `Face.P` beyond the hull of radius 1.
+- The firewall certificate's λ has 12 digits (float eigenvector; exact refinement not done); its survival constant
+  (1.5·10²³) is useless as a number.
+- Kernel cost, as facts (load 12 to 16 on 4 cores): `SkinTorus1014Fw` 10.2 min CPU, 37 min wall (3,577 states ×
+  64 coin patterns, both vectors in one pass); `SkinHullFrozen` 3.2 min CPU (`tabOK` for 78 and 168 real cells);
+  `SkinUniqueSmall` 1.2 min CPU; `SkinTorus1014FwUnique` FWUCPU. A module that fails at its last theorem loses its
+  whole kernel time: test a generated module with its chunk proofs replaced by `sorry` in a scratch copy first
+  (`lake env lean scratch.lean`), as was done here for the rate module after one loss.
+- No referee has read sections 9.1 to 9.5. New definitions to read first: `killedBy`, `ClosedBy`, `bandDead`,
+  `fwKill`, `layerState`, `LayersDead`, `LayersClosed`, `vcube`, `OneClass`, `Pd`, `Deaf`, `deafKill`.
+
+### Reproduce (section 9)
+
+    cd research/blast/lean
+    python3 skin_fwcert.py 1 0 1 4        # firewall-chain certificate, thin face d = 4 (1.5 min; numpy, exact checks)
+    python3 skin_frozen.py lean           # SkinHullFrozen.lean; `search 5 4 7 5 9 6` (SAT, pip python-sat), `torus`
+    python3 skin_unique.py small          # SkinUniqueSmall.lean; `fw` for SkinTorus1014FwUnique.lean
+    cd mathlib && lake build GumpMath.SkinDepth GumpMath.SkinCorner GumpMath.SkinDice GumpMath.SkinDeaf
+    lake build GumpMath.SkinTorus1014Fw       # 37 min wall at load 14; then GumpMath.SkinTorus1014FwUnique
+    lake env lean AxiomsSkin.lean
+    grep -rho "settled [0-9]*" research/blast/density/data research/blast/ref-density/data | sort | uniq -c
