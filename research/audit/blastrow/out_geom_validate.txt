@@ -1,0 +1,7 @@
+line L=3 torus H=6 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 714   PASS
+line L=4 torus H=8 (k=1 periods) geometry realised: False [cell (1, 4, 0) plays roles ['coin2', 'dead']]; 1500 random generations: oracle.step vs closed form mismatches = 1049; negative control = 1522   FAIL
+line L=5 torus H=10 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 1094   PASS
+line L=6 torus H=12 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 1424   PASS
+line L=7 torus H=14 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 1616   PASS
+line L=8 torus H=16 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 1827   PASS
+line L=11 torus H=22 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 2551   PASS
