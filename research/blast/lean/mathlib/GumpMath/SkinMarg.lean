@@ -7,8 +7,10 @@
                 whose coin neighbours are distinct coins (m of them) has the one-cell law of a dice cell with m
                 private coins: the probability that it is alive one generation after x is
                 Σ_h C(m, h) r^h (1 − r)^(m − h) [B45/S345 with k + h live neighbours], k its live real neighbours.
-The dice surrogate's cell law (`aliveProb` with ρ₁ = ρ₂ = r and m₁ + m₂ = m coins) is the same sum by
-Vandermonde's identity; that last step is not written here.
+  `aliveProb_eq` the dice surrogate's cell law with both depths at bias r is that binomial sum (Pascal's rule,
+                by induction on the coins two layers down);
+  `marg_dice`   so the skin's one-cell marginals ARE the dice surrogate's cell laws, for every skin with checked
+                tables whose cells see distinct coins.
 -/
 import GumpMath.SkinDice
 import GumpMath.SkinChain
@@ -183,6 +185,64 @@ theorem Data.marg_binom {K : Skin} (c : Data) (h : c.tabOK K = true) (x : Fin (2
   refine Finset.sum_congr rfl fun ω _ => ?_
   simp only [hbit, hcnt, g]
   rfl
+
+/-- Pascal's rule for the binomial weights inside a sum. -/
+theorem binsum_succ (r : ℚ) (n : ℕ) (f : ℕ → ℚ) :
+    ∑ h ∈ range (n + 1 + 1), Dice.bin (n + 1) r h * f h =
+      (1 - r) * ∑ h ∈ range (n + 1), Dice.bin n r h * f h + r * ∑ h ∈ range (n + 1), Dice.bin n r h * f (h + 1) := by
+  rw [sum_range_succ' (fun h => Dice.bin (n + 1) r h * f h) (n + 1)]
+  simp only [bin_succ_succ, bin_succ_zero, add_mul, sum_add_distrib]
+  rw [sum_range_succ (fun h => (1 - r) * Dice.bin n r (h + 1) * f (h + 1)) n, bin_over,
+    sum_range_succ' (fun h => Dice.bin n r h * f h) n, mul_add, mul_sum, mul_sum]
+  simp only [mul_zero, zero_mul, add_zero, mul_assoc]
+  ring
+
+/-- The dice cell law with two coin depths of one bias is the binomial law of all its coins. -/
+theorem aliveProb_eq (r : ℚ) (m1 : ℕ) (s : Bool) : ∀ (m2 k : ℕ),
+    Dice.aliveProb r r m1 m2 k s =
+      ∑ h ∈ range (m1 + m2 + 1), Dice.bin (m1 + m2) r h * (if rule s (k + h) then 1 else 0)
+  | 0, k => by
+      unfold Dice.aliveProb
+      simp only [Nat.add_zero, zero_add, range_one, sum_singleton]
+      refine sum_congr rfl fun j _ => ?_
+      simp [Dice.bin]
+  | m2 + 1, k => by
+      have ih0 := aliveProb_eq r m1 s m2 k
+      have ih1 := aliveProb_eq r m1 s m2 (k + 1)
+      have e : Dice.aliveProb r r m1 (m2 + 1) k s =
+          (1 - r) * Dice.aliveProb r r m1 m2 k s + r * Dice.aliveProb r r m1 m2 (k + 1) s := by
+        unfold Dice.aliveProb
+        have inner : ∀ j, (∑ l ∈ range (m2 + 1 + 1), if rule s (k + j + l) then Dice.bin m1 r j * Dice.bin (m2 + 1) r l else 0) =
+            (1 - r) * (∑ l ∈ range (m2 + 1), if rule s (k + j + l) then Dice.bin m1 r j * Dice.bin m2 r l else 0) +
+            r * (∑ l ∈ range (m2 + 1), if rule s (k + 1 + j + l) then Dice.bin m1 r j * Dice.bin m2 r l else 0) := by
+          intro j
+          have hb := binsum_succ r m2 (fun l => Dice.bin m1 r j * (if rule s (k + j + l) then 1 else 0))
+          have c1 : ∀ n l, (if rule s (k + j + l) then Dice.bin m1 r j * Dice.bin n r l else 0) =
+              Dice.bin n r l * (Dice.bin m1 r j * (if rule s (k + j + l) then 1 else 0)) := by
+            intro n l; split <;> ring
+          have c2 : ∀ l, (if rule s (k + 1 + j + l) then Dice.bin m1 r j * Dice.bin m2 r l else 0) =
+              Dice.bin m2 r l * (Dice.bin m1 r j * (if rule s (k + j + (l + 1)) then 1 else 0)) := by
+            intro l
+            rw [show k + 1 + j + l = k + j + (l + 1) by omega]
+            split <;> ring
+          simp only [c1, c2]
+          exact hb
+        simp only [inner, sum_add_distrib, ← mul_sum]
+      rw [e, ih0, ih1, show m1 + (m2 + 1) = m1 + m2 + 1 by omega, binsum_succ]
+      congr 2
+      refine sum_congr rfl fun h _ => ?_
+      rw [show k + 1 + h = k + (h + 1) by omega]
+
+/-- **Equal one-cell marginals with the dice surrogate, for every skin**: with the tables checked and every coin
+of bias r = n/D, a real cell whose coin neighbours are m₁ + m₂ distinct coins (for any split into the two depths)
+is alive one generation after x with exactly the dice surrogate's cell probability `aliveProb r r m₁ m₂ k s`
+(k its live real neighbours, s its state): the skin's one-cell marginals are the dice surrogate's. -/
+theorem Data.marg_dice {K : Skin} (c : Data) (h : c.tabOK K = true) (x : Fin (2 ^ K.A)) {i : ℕ} (hi : i < K.A)
+    (hcell : c.C.getD i false = true) (hnd : (c.N.getD i ([], [])).2.Nodup) (m1 m2 : ℕ)
+    (hm : (c.N.getD i ([], [])).2.length = m1 + m2) :
+    K.marg c.ρ x i = Dice.aliveProb ((c.n : ℚ) / c.D) ((c.n : ℚ) / c.D) m1 m2
+      (cnt x (c.N.getD i ([], [])).1) ((x : ℕ).testBit i) := by
+  rw [c.marg_binom h x hi hcell hnd, aliveProb_eq, hm]
 
 end Skin
 end Gump

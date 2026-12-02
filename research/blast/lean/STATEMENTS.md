@@ -2897,7 +2897,25 @@ theorem Data.marg_binom {K : Skin} (c : Data) (h : c.tabOK K = true) (x : Fin (2
 ```
 
 - **Meant to be:** Equal one-cell marginals, in general: a skin cell's one-cell law is the dice surrogate's.
-- **Difference:** For every skin with checked tables and coins of one bias r = n/D, and every real cell whose coin neighbours are distinct coins (m of them): the probability that it is alive next is Σ_h C(m, h) r^h (1 − r)^(m − h) [B45/S345 at k + h], k its live real neighbours: the law of a cell with m private coins. The dice arm's `aliveProb ρ₁ ρ₂ m₁ m₂ k s` at ρ₁ = ρ₂ = r and m₁ + m₂ = m equals that by Vandermonde's identity, which is not written; the tables must be supplied (`tabOK`) for each skin.
+- **Difference:** For every skin with checked tables and coins of one bias r = n/D, and every real cell whose coin neighbours are distinct coins (m of them): the probability that it is alive next is Σ_h C(m, h) r^h (1 − r)^(m − h) [B45/S345 at k + h], k its live real neighbours: the law of a cell with m private coins. The dice arm's cell law is the same sum: `aliveProb_eq`, `Data.marg_dice`. The tables must be supplied (`tabOK`) for each skin.
+
+### `aliveProb_eq` (`mathlib/GumpMath/DiceCert.lean`)
+
+```lean
+theorem aliveProb_eq (n1 d1 n2 d2 m1 m2 k : ℕ) (s : Bool) (h1 : 0 < d1) (hn1 : n1 ≤ d1) (h2 : 0 < d2) (hn2 : n2 ≤ d2) : aliveProb ((n1 : ℚ) / d1) ((n2 : ℚ) / d2) m1 m2 k s = (aliveNum n1 d1 n2 d2 m1 m2 k s : ℚ) / ((d1 : ℚ) ^ m1 * (d2 : ℚ) ^ m2)
+```
+
+- **Meant to be:** (lemma) The dice surrogate's cell law with both depths at one bias is binomial in all its coins.
+- **Difference:** Dice.aliveProb r r m₁ m₂ k s = Σ_h C(m₁ + m₂, h) r^h (1 − r)^(m₁ + m₂ − h) [B45/S345 at k + h], every m₁, m₂, k, s (Pascal's rule, induction on m₂).
+
+### `Data.marg_dice` (`mathlib/GumpMath/SkinMarg.lean`)
+
+```lean
+theorem Data.marg_dice {K : Skin} (c : Data) (h : c.tabOK K = true) (x : Fin (2 ^ K.A)) {i : ℕ} (hi : i < K.A) (hcell : c.C.getD i false = true) (hnd : (c.N.getD i ([], [])).2.Nodup) (m1 m2 : ℕ) (hm : (c.N.getD i ([], [])).2.length = m1 + m2) : K.marg c.ρ x i = Dice.aliveProb ((c.n : ℚ) / c.D) ((c.n : ℚ) / c.D) m1 m2 (cnt x (c.N.getD i ([], [])).1) ((x : ℕ).testBit i)
+```
+
+- **Meant to be:** Equal one-cell marginals: the skin at d = 1 and the dice surrogate (brief item 4), in general.
+- **Difference:** For every skin with checked tables and coins of one bias r = n/D and every real cell whose coin neighbours are distinct coins, split in any way as m₁ + m₂: the probability that it is alive next equals the dice surrogate's `aliveProb r r m₁ m₂ k s`. Stated for any depth d, not only d = 1 (the cell's live real neighbours k may then include cells of other real layers). That the joint laws differ is `hull1_ne`, `torus1_ne` (two faces); 'the dice surrogate of the dice arm' is `Face.P` with that cell law, whose identification with the skin's face (cell lists, k and m₁, m₂ per cell) is proved by the kernel only for the hull of radius 1 and the thinnest torus (`hull1_dice`, `torus1_dice`).
 
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 

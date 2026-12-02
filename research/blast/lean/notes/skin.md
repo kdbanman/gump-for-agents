@@ -413,8 +413,10 @@ surrogate). [measured] the largest total variation between a row of the two kern
 and 0.1735 on the torus (§6). [proved, in general, `SkinMarg.lean`] `sum_heads`: the heads among any set of coins of
 one bias are binomial; `Data.marg_binom`: for every skin (tables checked) with coins of one bias r, a real cell
 whose coin neighbours are m distinct coins has the one-cell law Σ_h C(m, h) r^h (1 − r)^(m − h) [B45/S345 at
-k + h] of a cell with m private coins, which is the dice surrogate's cell law at ρ₁ = ρ₂ = r (by Vandermonde's
-identity, not written). Not proved: `Pd` = `Face.P` on any other face as a matrix identity. In general it needs a binomial lemma for
+k + h] of a cell with m private coins; `aliveProb_eq`: that is the dice surrogate's cell law `aliveProb r r m₁ m₂`
+for any m₁ + m₂ = m (Pascal's rule); `Data.marg_dice`: **the skin's one-cell marginals are the dice surrogate's
+cell laws**, for every skin with checked tables whose cells see distinct coins. Not proved: `Pd` = `Face.P` on
+any other face as a matrix identity (it needs the two definitions' cell lists and in-layer counts matched). In general it needs a binomial lemma for
 the heads among distinct coins and Vandermonde for the two depths at one bias, and the two definitions' in-layer
 counts to agree (on the thinnest wrapped face each cell is its own neighbour twice; there the kernel check shows
 they do).

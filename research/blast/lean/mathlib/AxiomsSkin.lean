@@ -116,3 +116,5 @@ open Gump Gump.Skin
 #print axioms Skin.torus1_ne
 #print axioms Skin.sum_heads
 #print axioms Skin.Data.marg_binom
+#print axioms Skin.aliveProb_eq
+#print axioms Skin.Data.marg_dice

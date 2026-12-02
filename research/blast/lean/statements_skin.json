@@ -425,7 +425,17 @@
    [
     "Data.marg_binom",
     "Equal one-cell marginals, in general: a skin cell's one-cell law is the dice surrogate's.",
-    "For every skin with checked tables and coins of one bias r = n/D, and every real cell whose coin neighbours are distinct coins (m of them): the probability that it is alive next is Σ_h C(m, h) r^h (1 − r)^(m − h) [B45/S345 at k + h], k its live real neighbours: the law of a cell with m private coins. The dice arm's `aliveProb ρ₁ ρ₂ m₁ m₂ k s` at ρ₁ = ρ₂ = r and m₁ + m₂ = m equals that by Vandermonde's identity, which is not written; the tables must be supplied (`tabOK`) for each skin."
+    "For every skin with checked tables and coins of one bias r = n/D, and every real cell whose coin neighbours are distinct coins (m of them): the probability that it is alive next is Σ_h C(m, h) r^h (1 − r)^(m − h) [B45/S345 at k + h], k its live real neighbours: the law of a cell with m private coins. The dice arm's cell law is the same sum: `aliveProb_eq`, `Data.marg_dice`. The tables must be supplied (`tabOK`) for each skin."
+   ],
+   [
+    "aliveProb_eq",
+    "(lemma) The dice surrogate's cell law with both depths at one bias is binomial in all its coins.",
+    "Dice.aliveProb r r m₁ m₂ k s = Σ_h C(m₁ + m₂, h) r^h (1 − r)^(m₁ + m₂ − h) [B45/S345 at k + h], every m₁, m₂, k, s (Pascal's rule, induction on m₂)."
+   ],
+   [
+    "Data.marg_dice",
+    "Equal one-cell marginals: the skin at d = 1 and the dice surrogate (brief item 4), in general.",
+    "For every skin with checked tables and coins of one bias r = n/D and every real cell whose coin neighbours are distinct coins, split in any way as m₁ + m₂: the probability that it is alive next equals the dice surrogate's `aliveProb r r m₁ m₂ k s`. Stated for any depth d, not only d = 1 (the cell's live real neighbours k may then include cells of other real layers). That the joint laws differ is `hull1_ne`, `torus1_ne` (two faces); 'the dice surrogate of the dice arm' is `Face.P` with that cell law, whose identification with the skin's face (cell lists, k and m₁, m₂ per cell) is proved by the kernel only for the hull of radius 1 and the thinnest torus (`hull1_dice`, `torus1_dice`)."
    ]
   ]
  }
