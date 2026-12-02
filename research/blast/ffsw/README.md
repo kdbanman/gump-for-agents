@@ -395,6 +395,20 @@ as posed**: the runs do not measure τ_face in the project's convention, where a
 it, `dens` would have to end a life at a firewall (three consecutive dead layers), which it does not test for. [not
 done]
 
+## Result 9. How the 84-cell tube dies on the chain: boom, bust, then a remnant that shrinks along the tube [measured]
+
+Plain running of the chain L = 5 on (1,12),(0,28) with death movies (the queue: `ffsw 1 12 28 brute 91 10000000 5
+0.40533,0.43402 hist research/scratch/blast/ffsw/movie_84tube.bin`; `data/brute_1_12_28_L5_s91.txt`; analysis `python3
+research/blast/ffsw/dying.py research/scratch/blast/ffsw/movie_84tube.bin 7`, `data/dying_84tube.txt`): 153 deaths,
+ln τ = 17.326 ± 0.081 (gump 17.3175). The largest population of the last 30 generations has median 61 = 0.726 A (the
+living face exceeds it 0.08% of the time), 45 one generation earlier and 20 one generation later, 7 generations before
+death (median); 65% of deaths contain a step from ≥ 0.70 A to ≤ 0.32 A. Cut into 7 bands of 12 cells across the short
+loop: at 3, 2, 1 generations before death the survivors lie inside one band in 18%, 37%, 65% of deaths (two adjacent
+bands: 37%, 58%, 79%), and after the fall the bands empty for good in order towards the last one (correlation of a
+band's last-alive time with its distance from the last band −0.263 ± 0.035; shuffled −0.025). [measured] So on a tube
+the bust is a flash and the last 3–4 generations are a remnant that contracts along the tube to one band: a short
+sweep inside the kill, not a front crossing the tube.
+
 ## The 120-cell tube: what this means for it and what would settle it [arithmetic on the project's numbers]
 
 The question: on (1,18),(0,40) the card reads 24.5086 ± 0.0169 (3,494 deaths, 8 seeds) and its CPU code `fr.c` 24.594 ±
@@ -426,11 +440,11 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 
 ## State and next steps (successor, kept current; last update in the commit message)
 
-**Running** (on the PI's order of 06:00 UTC only one process from this directory until 07:45 UTC): the predecessor's
-queue (PID 27891, `research/scratch/blast/ffsw/queue_final.sh`, one job at a time, outputs in
-`research/scratch/blast/ffsw/out/`; the commitment tables are done and folded into Result 5): gump on the loop² 9 tubes (`gumpbrute_3_0_{7,8,9,10}_s10{1,2,3,4}.txt`, forecast
-19), the 84-cell tube's death movies (`brute_1_12_28_L5_s91.txt`, `../movie_84tube.bin`), and the splitting rows of the
-96- and 108-cell tubes (`ffsphi_1_17_32_L5_s41_phi9.txt`, `ffsphi_1_16_36_L5_s42_phi10.txt`, forecast 17).
+**Running** (on the PI's orders: one process from this directory until 07:00 UTC, two from then; deadline 11:05
+UTC): the predecessor's queue (PID 27891, `research/scratch/blast/ffsw/queue_final.sh`, one job at a time, outputs in
+`research/scratch/blast/ffsw/out/`; the commitment tables, the loop² 9 tubes and the death movies are done and folded
+into Results 5, 8, 9): the splitting rows of the 96- and 108-cell tubes (`ffsphi_1_17_32_L5_s41_phi9.txt`,
+`ffsphi_1_16_36_L5_s42_phi10.txt`, forecast 17).
 
 **Stopped at 06:00 UTC on the PI's order** (machine at load 24): the 96-cell q-paths, after about 7 minutes of its
 basin run (nothing kept). A detached shell reruns it from 07:00 UTC (the PI allows two processes from then) (`out2/start96.log` gets the start and end times; about 50 minutes on a free core; then `qfeat.py`,
