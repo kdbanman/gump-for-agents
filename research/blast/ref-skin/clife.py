@@ -126,6 +126,14 @@ def run(R, d, gens, seed, p=0.42):
     print(f"hull {R} d={d} p={p} seed {seed}: {gens} generations x {L} lanes, deaths {deaths.sum()}, exposure "
           f"{expo.sum()}; ln tau = {lt:.4f} +- {err:.4f} (8 groups); lanes unchanged for the last 1000 generations "
           f"(frozen): {frozen}; oldest lane {age.max()}")
+    X = unpack(S[:ln.A])
+    for j in np.nonzero((gens - last_change) >= 1000)[0]:
+        cells = [ln.real[i] for i in range(ln.A) if X[i, j]]
+        pops = {}
+        for c in cells:
+            pops[sum(c)] = pops.get(sum(c), 0) + 1
+        print(f"  frozen lane {j}: age {age[j]}, unchanged since generation {last_change[j]}, live cells by layer "
+              f"{dict(sorted(pops.items(), reverse=True))}: {cells}")
 
 
 if __name__ == "__main__":
