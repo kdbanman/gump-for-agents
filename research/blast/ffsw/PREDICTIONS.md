@@ -70,3 +70,23 @@ p(k) = the chance that a clone of the state k generations before a real death, o
 19. Chords of ln τ_face per cell: 63→72: 0.196 ± 0.004; 72→81: 0.193 ± 0.004; 81→90: 0.191 ± 0.005. The chord 72→81
     is below the loop² 12 tubes' 0.2019: **85%**. The chord falls from 63→72 to 81→90 by more than 0.002: 60%.
     ln τ(63 cells) = 12.4 ± 0.3.
+
+## Scores (05:40 UTC; rows in README.md)
+
+| item | forecast | outcome |
+|---|---|---|
+| 1. splitting = plain running of the same chain within 2 errors, 45 and 63 cells | 90% | 63 cells: **true** for five versions (largest 1.9); 45 cells not run |
+| 2. L = 4, Δ(63) in [−0.01, +0.05] | 75% | **false**: +0.067 ± 0.009 |
+| 2. L = 4, Δ(63) > +0.01 | 55% | **true** |
+| 2. L = 4 at 84 cells | 60%, 35% | not seen (queued) |
+| 3. L = 5 and L = 6, \|Δ\| < 0.02 | 55%, 65% | 63 cells: −0.006 ± 0.013 both; 84 cells not seen |
+| 4. anchors within 0.03 | 60%, 55% | 84-cell tube +0.035 ± 0.043 (undecided); 96, 108, wide 108 not reached |
+| 5–9, 11, 12, 14 (the open numbers, long tubes, wide faces, how they die there) | | **not reached**: the method failed (README, Result 1) |
+| 10. point of no return at 63 cells between 2 and 5 cells | 70% | **true**: death from ≤ 3 cells 0.46, from ≤ 1 cell 0.86 |
+| 13. band-hole marginal cost at 60–84 cells below 0.215 | 70% | **true** at 60–75 (0.2130–0.2143); 0.2151 ± 0.0010 at 78 |
+| 13. … within 0.004 of the tube's chord 0.2019 | 30% | **false**: 0.213 |
+| 13. ln-fit α in [0.5, 1.5], c in [0.185, 0.200] | 55%, 50% | true as numbers (1.21, 0.1916), but the ln form is a poor fit (χ² 98 against 8.6): the forecast's reading was wrong |
+| 15. the tube anchors cannot tell α = 0 from α = 1 (\|Δχ²\| < 4) | 75% | **false**, barely: Δχ² = 5.1 |
+| 16–19 | | queued, not seen |
+
+Record: of 9 scored statements, 5 true, 4 false. The largest miss was not in this file: I expected the splitting to work.
