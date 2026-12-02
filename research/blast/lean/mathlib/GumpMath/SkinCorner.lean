@@ -177,9 +177,9 @@ theorem vcube_real (R : ℕ) (hR : R % 2 = 1) (h3 : 3 ≤ R) {q : Pt} (hq : vcub
   rw [mem_real4]
   rcases (vcube_iff R q).mp hq with rfl | rfl | rfl | rfl | rfl | rfl
   · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
+  · exact ⟨1, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
   · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
+  · exact ⟨1, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
   · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
   · exact ⟨1, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
 
