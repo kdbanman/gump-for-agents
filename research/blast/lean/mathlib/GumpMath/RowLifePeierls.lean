@@ -102,6 +102,11 @@ theorem evalS_nonneg {ε : ℝ} (hε : 0 ≤ ε) (y : σ) (f : ℕ) (p : ZMod L)
     simp only [List.mem_map] at ha; obtain ⟨t, ht, rfl⟩ := ha
     exact evalT_nonneg live y (coef_nonneg hε f p n t ht)
 
+theorem evalS_nonneg_of (y : σ) {ts : List (Term L)} (h : ∀ t ∈ ts, 0 ≤ t.1) : 0 ≤ evalS live y ts :=
+  List.sum_nonneg fun a ha => by
+    simp only [List.mem_map] at ha; obtain ⟨t, ht, rfl⟩ := ha
+    exact evalT_nonneg live y (h t ht)
+
 theorem evalS_append (y : σ) (a b : List (Term L)) :
     evalS live y (a ++ b) = evalS live y a + evalS live y b := by
   simp [evalS]
@@ -293,16 +298,10 @@ theorem pal {ε : ℝ} (hε : 0 ≤ ε) (y : σ) : ∀ f (p : ZMod L) n, n ≤ f
         refine le_add_of_le_of_nonneg (mul_le_mul_of_nonneg_left ?_ hε) ?_
         · exact pal hε y f (p + 1) n (by omega) (by omega) (by simpa using hp)
             (by rwa [show p + 1 + (n : ZMod L) = p + ((n + 1 : ℕ) : ZMod L) by push_cast; ring])
-        · simp only [evalS, List.flatMap, List.map_flatten, List.sum_flatten, List.map_map]
-          refine List.sum_nonneg fun a ha => ?_
-          simp only [List.mem_map, List.mem_range, Function.comp_apply] at ha
-          obtain ⟨i, _, rfl⟩ := ha
-          refine List.sum_nonneg fun b hb => ?_
-          simp only [List.mem_map] at hb
-          obtain ⟨t, ht, rfl⟩ := hb
-          refine evalT_nonneg live y ?_
-          simp only [List.mem_map] at ht
-          obtain ⟨t', ht', rfl⟩ := ht
+        · refine evalS_nonneg_of live y ?_
+          intro t ht
+          simp only [List.mem_flatMap, List.mem_map, List.mem_range] at ht
+          obtain ⟨i, _, t', ht', rfl⟩ := ht
           exact mul_nonneg (pow_nonneg hε _) (coef_nonneg hε f _ _ t' ht')
 
 end Ring

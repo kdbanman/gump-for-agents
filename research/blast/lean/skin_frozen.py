@@ -4,6 +4,7 @@ alive: the firewall chain of a hull skin still has lambda = 1 (`notes/skin.md`, 
 
     python3 research/blast/lean/skin_frozen.py search 5 4 [7 5 ...]   # SAT: least such states (needs python-sat)
     python3 research/blast/lean/skin_frozen.py lean                  # writes GumpMath/SkinHullFrozen.lean
+    python3 research/blast/lean/skin_frozen.py torus                 # wrapped faces: no such state (SAT, a minute)
 
 A state x is *frozen* when every coin pattern sends it to itself. Cell by cell (the coins of a hull skin are
 distinct cells): with r live real neighbours and c coin neighbours, a dead cell stays dead for every coin pattern
@@ -191,6 +192,93 @@ theorem hull{nm}_fw_lambda_one :
     print('wrote GumpMath/SkinHullFrozen.lean')
 
 
+def counter(pool, cnf, lits, tag, K=8):
+    """sequential counter: ge(k) is a literal true iff at least k of lits are true ('T'/'F' for constants)."""
+    prev = [None] * (K + 1)
+    for jj, l in enumerate(lits):
+        cur = [None] * (K + 1)
+        for k in range(1, K + 1):
+            v = pool.id((tag, jj, k)); cur[k] = v
+            pk, pk1 = prev[k], (prev[k - 1] if k > 1 else 'T')
+            base = [pk] if pk is not None else []
+            if pk1 == 'T':
+                cnf.append([-v] + base + [l]); cnf.append([-l, v])
+            elif pk1 is None:
+                cnf.append([-v] + base)
+            else:
+                cnf.append([-v] + base + [pk1]); cnf.append([-v] + base + [l]); cnf.append([-pk1, -l, v])
+            if pk is not None:
+                cnf.append([-pk, v])
+        prev = cur
+    n = len(lits)
+    return lambda k: 'T' if k <= 0 else ('F' if k > K or k > n else prev[k])
+
+
+def clause(cnf, *ts):
+    out = []
+    for t in ts:
+        neg = isinstance(t, tuple)
+        u = t[1] if neg else t
+        if u == 'T':
+            if neg: continue
+            return
+        if u == 'F':
+            if neg: return
+            continue
+        out.append(-u if neg else u)
+    cnf.append(out)
+
+
+def coin_proof_cycle(real, coin, red, F, band, period):
+    """SAT: states x_0 -> x_1 -> ... -> x_0 (period 1 or 2) such that EVERY coin pattern sends x_t to x_{t+1},
+    with a live face cell and a live band cell in x_0. On a wrapped skin two neighbours of a cell can be the same
+    coin cell (small tori), so the attainable numbers of heads are the subset sums of the multiplicities."""
+    from pysat.formula import IDPool
+    from pysat.solvers import Cadical153 as Solver
+    nbR, nbC = sl.tables(real, coin, red)
+    A = len(real)
+    pool = IDPool(start_from=period * A + 1)
+    cnf = []
+    var = lambda t, i: t * A + i + 1
+    for t in range(period):
+        u = (t + 1) % period
+        for i in range(A):
+            mult = {}
+            for j in nbC[i]:
+                mult[j] = mult.get(j, 0) + 1
+            hs = {0}
+            for m in mult.values():
+                hs = {h + e for h in hs for e in (0, m)}
+            ge = counter(pool, cnf, [var(t, j) for j in nbR[i]], ('c', t, i))
+            x, y = var(t, i), var(u, i)
+            for h in hs:
+                clause(cnf, -y, -x, ge(3 - h)); clause(cnf, -y, -x, ('n', ge(6 - h)))
+                clause(cnf, -y, x, ge(4 - h)); clause(cnf, -y, x, ('n', ge(6 - h)))
+                clause(cnf, y, -x, ('n', ge(3 - h)), ge(6 - h))
+                clause(cnf, y, x, ('n', ge(4 - h)), ge(6 - h))
+    cnf.append([var(0, i) for i in range(F)])
+    cnf.append([var(0, i) for i in band])
+    return Solver(bootstrap_with=cnf).solve()
+
+
+def torus():
+    # control: the same encoding finds the hull's state at R = 5, d = 4
+    real, coin, red = sl.hull(5, 4)
+    F = 18
+    band = [i for i, p in enumerate(real) if sum(p) <= 5 - 2]
+    assert coin_proof_cycle(real, coin, red, F, band, 1) and coin_proof_cycle(real, coin, red, F, band, 2)
+    print('control: ofHull 5 4 has a coin-proof fixed state and a coin-proof period-2 pair (as it must)')
+    for (H, K, D) in ((1, 0, 1), (1, 0, 2), (1, 1, 2), (2, 0, 2), (1, 0, 3), (1, 1, 3), (2, 1, 3), (3, 0, 3),
+                      (2, 0, 4), (4, 1, 4)):
+        for d in (4, 5):
+            real, coin, red = sl.wrapped(H, K, D, d)
+            F = 3 * H * D
+            band = list(range((d - 3) * F, d * F))
+            r = [coin_proof_cycle(real, coin, red, F, band, p) for p in (1, 2)]
+            print(f'torus ({H},{K}),(0,{D}) d={d}: coin-proof fixed state {"FOUND" if r[0] else "none"}, '
+                  f'coin-proof period-2 pair {"FOUND" if r[1] else "none"}', flush=True)
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'search':
         a = [int(t) for t in sys.argv[2:]]
@@ -198,5 +286,7 @@ if __name__ == '__main__':
             cells = search(R, d)
             ok, _ = is_frozen(R, d, cells)
             print(R, d, len(cells), 'frozen' if ok else 'NOT FROZEN', cells, flush=True)
+    elif sys.argv[1] == 'torus':
+        torus()
     else:
         lean()
