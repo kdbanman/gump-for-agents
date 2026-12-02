@@ -42,6 +42,38 @@ follows ("The predecessor's account"), its numbers unchanged.
    measured 1.2155 (forecast 41 true). Whether a wrapped face's law drifts too: pending (`xR84`, `wR108`).
 6. **The tangent estimate and the sweep price are two cases of the same formula** (section "Relations").
 
+## Relations: the tangent estimate and the sweep price (successor)
+
+- **Tangent estimate [proved as algebra; numbers measured].** c = λρ − λ²s²/2 is exactly ∫₀^ρ min(λ, (ρ − x)/s²) dx:
+  the Cramér sum (1/A)Σθ(p) with the ramp θ(x) replaced by the stationary Gaussian's log-slope (ρ − x)/s² (the price
+  of one live cell lost, read off the living law) and the thin part by its plateau λ. For a Gaussian AR(1) law
+  x' = ρ + a(x − ρ) + noise the true ramp root is θ = 2(m − x)/v = (ρ − x)/s² · 2/(1 + a); at 84 cells a = m'(x*) ≈ 0.49,
+  so the tangent's ramp is low by a factor 1.34, while it carries the plateau over [0, ρ − λs²] where θ is in fact
+  the plateau plus the small-number defect. With λ = 0.56 (mean Cramér root over 0.10 ≤ x ≤ 0.25), ρ = 0.5053,
+  s² = 0.4232 (84 cells, long run) it gives 0.2166, against Σθ/A = 0.2158 and V = 0.2125: the agreement at the level
+  0.001 is a cancellation, not a derivation. Its derivatives say what moves c: ∂c/∂λ = ρ − λs² = 0.268, ∂c/∂ρ = λ,
+  ∂c/∂s² = −λ²/2. The hull's thin plateau rises by 0.014–0.03 per size step, which is +0.004–0.008 per cell of c: the
+  size of the hull's drift term (item 4). Hull against wrapped at 63 cells, each with its own λ, ρ, s² (0.548, 0.4961,
+  0.436 and 0.471, 0.5172, 0.388): 0.2064 against 0.2006: the hull's higher plateau outweighs its lower density (the
+  predecessor's "wrong sign" used one λ for both).
+- **Sweep price [proved as algebra; the tube's rows pending].** If the population moves only by two fronts (a band in a
+  tube), p' − p does not depend on p and the Cramér root is the same at every p: θ = κ*/ρ per live cell lost, κ* the
+  front's adjustment coefficient per cell, and (1/A)Σθ = κ*. b2drift's κ* = 0.201 ± 0.005 per cell (SWEEP.md §5) is
+  then θ ≈ 0.39 at every density, below the hull's fading roots everywhere under x ≈ 0.38 (0.46 at 0.3, 0.55 at
+  0.15–0.25) and below the wide wrapped face's thin plateau 0.47: a band is the cheaper way to lose live cells when a
+  short loop lets one form. Rule P and V are the general case (θ depending on x: a fading, branching face); the sweep
+  price is the case θ constant. Test frozen in block 12 (`uR84`).
+
+## Scores of blocks 8–11 (successor; commits 3518698, 3bd7945, dcf843c carry blocks 10–12; block headers' clock times
+## run 2–5 minutes ahead of their commits, the commits count)
+
+Block 8 (84-cell long run, `pk 13 13002 3000000`: 150 deaths, ln τ 18.2212 ± 0.0816): 39 **true** (rows ≥ 2,000 counts
+down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055); 41 g(8) = 1.2155 **true**, θ(8) = 0.578
+**false** (its neighbours 0.604, 0.603); 42 **true** (0.1244). Block 9 (`pkr`, 30/45/63 cells): 43 **true** (0.320,
+0.310, 0.324), 44 **true** (rim 1.015/1.022, inner 1.326/1.346), 45 **true** (0.527 → 0.483). Block 10: 46 false
+(17.974, −0.167), true, true; 47 false (22.879), true, true; 48 **true** (23.091, −0.248), true, true; 49 **true**
+(0.2132), false (0.2044); 50 false (17.250, −0.289), true; 51 true (+0.014), false. Block 11: pending.
+
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
 
 1. **[measured] A face's lifetime is the lifetime of a one-dimensional chain: its population p alone.** One

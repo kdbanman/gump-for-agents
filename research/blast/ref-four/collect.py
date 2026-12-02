@@ -48,6 +48,7 @@ THEIRS = {  # tag: (value, error, what)
     "E13": (0.095, 0.005, "layer 1 alone reads coins at core 3 (far link)"),
     "E23": (0.168, 0.005, "layer 2 alone reads coins at core 3 (triangle)"),
     "U33": (0.199, 0.004, "layers 0-2 read coins at core 3"),
+    "only6": (0.014, 0.005, "core of layer 6 alone coins (layer 3 of the opposite face)"),
 }
 
 
@@ -70,7 +71,8 @@ def main():
           (f"; my row(s) {mine_g[0]:.4f} ± {mine_g[1]:.4f} ({mine_g[3] / 1e6:.0f}M gen.)" if mine_g else "; my gump row not finished"))
     print(f"{'row':9s} {'theirs':>16s} {'mine':>16s} {'diff/σ':>7s}  gens   ln τ")
     out = {}
-    for tag in ["only1", "only2", "only3", "only4", "only5", "A4", "E24", "U3", "U3del1", "U3del2", "U3del64", "E13", "E23", "U33"]:
+    for tag in ["only1", "only2", "only3", "only4", "only5", "only6", "A4", "E24", "U3", "U3del1", "U3del2", "U3del64", "E13", "E23", "U33",
+                "only4c", "only4r", "E24c", "E24r", "U3hi"]:
         if tag not in tags:
             continue
         r = pool(tags[tag])
@@ -78,7 +80,8 @@ def main():
         t = THEIRS.get(tag)
         z = (d - t[0]) / math.hypot(e, t[1]) if t else float("nan")
         out[tag] = (d, e)
-        print(f"{tag:9s} {t[0]:+8.4f} ± {t[1]:.4f} {d:+8.4f} ± {e:.4f} {z:+7.2f}  {r[3] / 1e6:4.1f}M {r[0]:.4f} ± {r[1]:.4f}  ({len(tags[tag])} seed{'s' if len(tags[tag]) > 1 else ''})")
+        th = f"{t[0]:+8.4f} ± {t[1]:.4f}" if t else f"{'—':>16s}"
+        print(f"{tag:9s} {th} {d:+8.4f} ± {e:.4f} {z:+7.2f}  {r[3] / 1e6:4.1f}M {r[0]:.4f} ± {r[1]:.4f}  ({len(tags[tag])} seed{'s' if len(tags[tag]) > 1 else ''})")
     # differences of interest (errors: the rows are independent; the common gump reference cancels)
     def diff(a, b, theirs):
         if a in tags and b in tags:
@@ -93,6 +96,15 @@ def main():
     diff("U3", "U3del2", "+0.056 ± 0.007")
     diff("U3", "U3del64", "+0.005 ± 0.007")
     diff("only3", "only4", "+0.174 ± 0.006")
+    diff("only4c", "only4r", "—")
+    diff("E24c", "E24r", "—")
+    diff("U3hi", "U3del64", "—")
+    diff("U3", "U3hi", "—")
+    if "A4R11" in tags:
+        r = pool(tags["A4R11"])
+        g11 = pool([os.path.join(RD, f) for f in ("gump_R11_s1001.txt", "gump_R11_s1206.txt")])
+        print(f"A4 at R = 11 (63 cells): ln τ {r[0]:.4f} ± {r[1]:.4f} ({r[3] / 1e6:.1f}M gen.); against the anchor 13.633 ± 0.001: "
+              f"{r[0] - 13.633:+.4f} ± {math.hypot(r[1], 0.001):.4f}; against rd.c's two R = 11 gump rows {g11[0]:.4f} ± {g11[1]:.4f}: {r[0] - g11[0]:+.4f} ± {math.hypot(r[1], g11[1]):.4f}")
     if "only3" in out and "only4" in out:
         (a, ea), (b, eb) = out["only3"], out["only4"]
         rat = a / b
