@@ -482,7 +482,9 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
 
 ## Not checked (successor)
 
-- Seeds: two at 84 cells (hull and wrapped), one everywhere else; errors of V are the scatter of two seeds.
+- Seeds: two for the hull at 63, 84 (three if block 24 is scored) and 108 cells, the wrapped (1,4) faces at 63 and 84,
+  the tube at 84; one for 30, 45, the wrapped 48 and every 108-cell wrapped or tube target. Errors of V are the
+  scatter of two seeds (± 0.0003 to ± 0.0028: the tube's two seeds differ most, 0.2111 against 0.2055).
 - The quasi-stationary law by power iteration (`fw.qsd1`) or eigenvectors (`fx.qsd_eig`) agree where both were run
   (63, 84 cells); the chains lose precision above about 160 cells (ln τ ≈ 35), so no V was read beyond 135 cells.
 - Rows p ≤ 5 come from the 63-cell face of the same kind at every size (they drift: q(5) 0.109 → 0.095 from 63 to
@@ -491,8 +493,8 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
   laws meet at infinite size is open. The 135-cell forecast (block 13) has nothing to be scored against here.
 - Why a thin hull face is quieter (w 0.75 against 0.95 at p = 8), why the wrapped and tube laws are flat in x and
   their ramps weaken with size: not studied. The rim mix explains the hull's drift 45 → 63 only (84: block 18).
-- The tube: one long run at 84 cells and living rows at 108; the conjecture that the sweep is the ramp's weakening
-  with length is not tested against b2drift's front statistics.
+- The tube: two long runs at 84 cells and living rows at 108; the conjecture that the sweep is the ramp's weakening
+  with length (the tube's negative drift) is not tested against b2drift's front statistics.
 - Rule P on wrapped faces mixes lattices of different shapes ((1,4),(0,21) → (1,4),(0,28) → (6,0),(0,6)); the shape
   dependence of a wrapped law at equal area was not separated from its size dependence.
 
