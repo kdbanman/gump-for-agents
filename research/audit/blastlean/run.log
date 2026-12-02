@@ -35,3 +35,5 @@ meet_UH: ok -- n = 0, 1, 2, t = 12..21: (n, failures of the front law, failures 
 meet_EH: ok -- n = 0, 1, 2, t = 22..31: (n, failures of the front law, failures of the medium clause, how many of the 4 generations before t = 22 satisfy both): [(0, 0, 0, 1), (1, 0, 0, 1), (2, 0, 0, 1)]
 meet_EK: ok -- n = 0, 1, 2, t = 12..21: (n, failures of the front law, failures of the medium clause, how many of the 4 generations before t = 12 satisfy both): [(0, 0, 0, 2), (1, 0, 0, 2), (2, 0, 0, 2)]
 beam_period: ok -- N = 1..14: (N, run (beam N) 4 = beam N, no smaller period, beam N = the catalogue's Object(N)): [(1, True, True, True), (2, True, True, True), (3, True, True, True), (4, True, True, True), (5, True, True, True), (6, True, True, True), (7, True, True, True), (8, True, True, True), (9, True, True, True), (10, True, True, True), (11, True, True, True), (12, True, True, True), (13, True, True, True), (14, True, True, True)]
+readers: ok -- ten random words each, generations 2..16: the cap unchanged and the word moved n units, cell for cell; (theorem, cap cells, mismatches): [('reader_run', 16, 0), ('reader9_run', 18, 0)]
+laws_oracle: PASS
