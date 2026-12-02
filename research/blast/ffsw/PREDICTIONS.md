@@ -178,3 +178,5 @@ against the 12.64 seen.
     17.3175: **85%**. Its variance gain per basin generation below the cap of Result 6 at its first level (131–139):
     **97%**; above 10: 40%. Its gain per step computed (each basin and trial generation costs 97 steps) below 1.4 (the
     cap): **95%**; below 0.5: **65%**.
+| 17. splitting gain above 8 at 96 cells | 45% (with 108) | **false** at 96: 4.1 nominal, from four replications of an estimate 0.43 ± 0.13 above gump |
+| 4. (block 1) the 96-cell tube anchor within 0.03 | 55% | **false**: +0.433 ± 0.131 |
