@@ -90,3 +90,20 @@ p(k) = the chance that a clone of the state k generations before a real death, o
 | 16–19 | | queued, not seen |
 
 Record: of 9 scored statements, 5 true, 4 false. The largest miss was not in this file: I expected the splitting to work.
+
+## Block 7 (05:41 UTC, successor of ffsw; before any `qpath` run and before reading the queue's commitment tables)
+
+q_d(k) = share of clones (fresh coins) of the state k generations before real death d whose face is empty within
+k + 20 generations, resolved down to about 1/32768 (`ffsw … qpath`, `qpath.py`); chain L = 5; k* = largest k with
+q ≥ 1/2; "boom" = largest face population in the last 30 generations before death, at k_b.
+
+20. q_d(1) = q_d(2) = 1 for every death (the face at t+1, t+2 is a function of the real layers): **99%** (a check).
+21. 63 cells (1,4),(0,21): median k* in [3, 6]: **75%**. Median number of generations with 0.1 < q < 0.9 per death
+    ≥ 2: **65%**; ≥ 4: 25%.
+22. 63 cells: the median over deaths of the largest one-generation rise of ln q is ≥ 3 (a factor 20 in one
+    generation): **50%**; it is more than half of the whole rise from k = 31 to k = 1 in the median death: 35%.
+23. 63 cells: the largest rise sits 1 to 3 generations before the boom (k_jump − k_b in [1, 3] in the median): **55%**.
+24. 63 cells: median ln q at k = 12 below −6: **70%**.
+25. Decisive reading: the committor passes through middle values (0.1–0.9) for at least 3 generations in the
+    median death, so that a ladder on a clone share has room: **30%**. If a 16-clone ladder is built and measured at
+    84 cells, its variance gain per unit of computation over plain running exceeds 10: **15%**.
