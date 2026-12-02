@@ -26,7 +26,7 @@
  * and compared with the hashes at t0+1 .. t0+256. A match = the real cells repeat with period <= 256. For gump, dead
  * and full floors the system is deterministic, so a match means periodic forever: the lane is counted as SETTLED,
  * its exposure since age 200 is reported (SETEXPO) and the lane is re-seeded (not counted as a death). For coin floors
- * a match is only reported (REPEAT), the lane is left alone.
+ * a match is only reported (REPEAT), the lane is left alone. env HP_NOGUARD=1: never re-seed (as rs.c), only report.
  *
  * Usage:
  *   hp R validate SEED GENS FLOOR      lanes 0..2: per generation "R g l <hex>" (state the step reads) and
@@ -212,7 +212,7 @@ int main(int argc, char **argv) {
     double expo = 0, deaths[8] = {0}, deathsall = 0, ties = 0, lives = 0, settled = 0, setexpo = 0, repeats = 0, repeat2 = 0;
     double setface0 = 0;
     static int lastrep[NL];
-    long maxage = 0;
+    long maxage = 0; int noguard = getenv("HP_NOGUARD") != NULL;
     for (int l = 0; l < NL; l++) { soup(l); age[l] = 0; lastrep[l] = 0; }
     for (long g = 1; g <= G; g++) {
         setfloor(); step();
@@ -241,7 +241,7 @@ int main(int argc, char **argv) {
             }
             int settle = 0;
             if (!any && ph == 256 && rep[l]) {
-                if (fmode == 3) { repeats += 1; if (lastrep[l] == (int)(g / 2048)) repeat2 += 1; lastrep[l] = (int)(g / 2048) + 1; }
+                if (fmode == 3 || noguard) { repeats += 1; if (lastrep[l] == (int)(g / 2048)) repeat2 += 1; lastrep[l] = (int)(g / 2048) + 1; }
                 else settle = 1;
             }
             if (settle) {

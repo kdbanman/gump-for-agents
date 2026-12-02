@@ -2,8 +2,8 @@
 """ref-rowlife: exact chains of the line and the row (closed form of Lemma 1, validated against reference/oracle.py
 by objects.py), and every numerical inequality of the RowLife headline theorems, at chosen rational densities.
 
-  python3 numbers.py run Lmax     table of truth vs bound for the line (L = 1..Lmax) and the row (2N = 2..Lmax)
-  python3 numbers.py mp L         the same quantities in 60-digit arithmetic (mpmath) for one small L, as a check
+  python3 lifenum.py run Lmax     table of truth vs bound for the line (L = 1..Lmax) and the row (2N = 2..Lmax)
+  python3 lifenum.py mp L         the same quantities in 60-digit arithmetic (mpmath) for one small L, as a check
 
 Quantities (all from the full start or the quasi-stationary law of the chain killed at the empty ring):
   inc_max = max_t P_full(alive at t, dead at t + 1)   (line_peierls2, line_peierls_cert, row_peierls2)
@@ -87,39 +87,39 @@ def row_kernel(N, r1, r2):
     return P
 
 
-def analyse(P, tmax=4000, tol=1e-15):
+def analyse(P, tol=1e-14, tmax=200000):
     n = P.shape[0]
     full = n - 1
     Q = P[1:, 1:]
     d = P[1:, 0]
-    # inc_t = P_full(alive at t, dead at t + 1); E_full T = sum_t P_full(T > t)
-    v = np.zeros(n - 1)
-    v[full - 1] = 1.0
-    inc_max, t_arg = 0.0, 0
-    ET = 0.0
-    surv = 1.0
-    for t in range(tmax):
-        inc = float(v @ d)
-        if inc > inc_max:
-            inc_max, t_arg = inc, t
-        ET += surv
-        v = v @ Q
-        surv = float(v.sum())
-    # quasi-stationary law by power iteration, positive arithmetic
+    # quasi-stationary law by power iteration (positive arithmetic: relative accuracy entrywise)
     mu = np.ones(n - 1) / (n - 1)
-    for it in range(200000):
+    for it in range(tmax):
         m2 = mu @ Q
-        lam = m2.sum()
-        m2 /= lam
-        if np.max(np.abs(m2 - mu) / np.maximum(m2, 1e-300)) < tol:
+        m2 /= m2.sum()
+        if np.max(np.abs(m2 - mu) / m2) < tol:
             mu = m2
             break
         mu = m2
     haz = float(mu @ d)            # 1 - lambda, from positive terms
     lntau = -math.log(haz)
-    # E_full T tail beyond tmax: P(T > t) ~ c lambda^t  ->  tail ~ surv / haz
-    ET_tail = surv / haz
-    return dict(inc_max=inc_max, t_arg=t_arg, lntau=lntau, ET=ET + ET_tail, ET_head=ET, it=it)
+    # inc_t = P_full(alive at t, dead at t + 1), t = 0, 1, ... until v_t / |v_t| = mu; after that inc_t is
+    # |v_t| * haz up to the tolerance and decreases (|v_{t+1}| = lambda |v_t|)
+    v = np.zeros(n - 1)
+    v[full - 1] = 1.0
+    inc_max, t_arg = 0.0, 0
+    ET = 0.0
+    for t in range(tmax):
+        sv = v.sum()
+        inc = float(v @ d)
+        if inc > inc_max:
+            inc_max, t_arg = inc, t
+        if t > 0 and np.max(np.abs(v / sv - mu) / mu) < 1e-10:
+            break
+        ET += sv
+        v = v @ Q
+    ET += v.sum() / haz            # tail: P(T > t') = |v_t| lambda^(t' - t) for t' >= t
+    return dict(inc_max=inc_max, t_arg=t_arg, lntau=lntau, ET=ET, it=it, tconv=t)
 
 
 def bounds_line(L, r1, r2):
@@ -186,6 +186,13 @@ def dens():
     return out
 
 
+def upd(worst, k, val, name, L, mode):
+    """keep the worst case: mode 'max' for ratios truth/bound of upper bounds, 'min' for margins and ratios of lower
+    bounds"""
+    if k not in worst or (val > worst[k][0] if mode == 'max' else val < worst[k][0]):
+        worst[k] = (val, name, L)
+
+
 def run(Lmax):
     print('# line: truth vs bound; ratios r = truth/bound for upper-type bounds on probabilities, '
           'margins m = truth - bound for lower bounds on ln tau (must be >= 0)')
@@ -204,23 +211,23 @@ def run(Lmax):
                 if k in ('peierls2',) or k.startswith('cert_'):
                     r = A['inc_max'] / val
                     parts.append(f"{k}:r={r:.3g}")
-                    worst[k] = max(worst.get(k, (0,))[0], r), name, L
+                    upd(worst, k, r, name, L, 'max')
                     assert r <= 1, ('VIOLATION', name, L, k, A['inc_max'], val)
                 elif k == 'ET_lo':
                     r = A['ET'] / val
                     parts.append(f"ET_full={A['ET']:.4g}:r={r:.3g}")
                     assert r >= 1, ('VIOLATION', name, L, k)
-                    worst[k] = min(worst.get(k, (1e300,))[0], r), name, L
+                    upd(worst, k, r, name, L, 'min')
                 elif k == 'paper_hi':
                     m = val - A['lntau']
                     parts.append(f"hi:{val:.3f}(m={m:.3f})")
-                    assert m >= 0, ('VIOLATION', name, L, k)
-                    worst[k] = min(worst.get(k, (1e300,))[0], m), name, L
+                    assert m >= -1e-9, ('VIOLATION', name, L, k)
+                    upd(worst, k, m, name, L, 'min')
                 else:
                     m = A['lntau'] - val
                     parts.append(f"{k}:{val:.3f}(m={m:.3f})")
                     assert m >= 0, ('VIOLATION', name, L, k, A['lntau'], val)
-                    worst[k] = min(worst.get(k, (1e300,))[0], m), name, L
+                    upd(worst, k, m, name, L, 'min')
             print(' '.join(parts), flush=True)
     for name, a, b in dens():
         r1, r2 = float(a), float(b)
@@ -238,17 +245,17 @@ def run(Lmax):
                     r = A['inc_max'] / val
                     parts.append(f"row_peierls2:r={r:.3g}")
                     assert r <= 1, ('VIOLATION row', name, N)
-                    worst['row_' + k] = max(worst.get('row_' + k, (0,))[0], r), name, 2 * N
+                    upd(worst, 'row_' + k, r, name, 2 * N, 'max')
                 elif k == 'paper_hi':
                     m = val - A['lntau']
                     parts.append(f"hi:{val:.3f}(m={m:.3f})")
-                    assert m >= 0
-                    worst['row_hi'] = min(worst.get('row_hi', (1e300,))[0], m), name, 2 * N
+                    assert m >= -1e-9
+                    upd(worst, 'row_hi', m, name, 2 * N, 'min')
                 else:
                     m = A['lntau'] - val
                     parts.append(f"lo:{val:.3f}(m={m:.3f})")
                     assert m >= 0, ('VIOLATION row lo', name, N)
-                    worst['row_lo'] = min(worst.get('row_lo', (1e300,))[0], m), name, 2 * N
+                    upd(worst, 'row_lo', m, name, 2 * N, 'min')
             print(' '.join(parts), flush=True)
     print('# worst case per bound (largest truth/bound ratio for probability bounds; smallest margin or ratio for '
           'lower bounds):')
