@@ -371,7 +371,7 @@ cell between two live neighbours dies only when b = 0.
    length ≥ 3 could be the parent of two nodes, the bound would be wrong. `genealogy.py sim` asserts exactly
    these on 15,000 simulated deaths; `genealogy.py w` compares the weights with exact probabilities below the root.
 2. **Lemma 2 (b), the three own sites between two parents**, and the root with a single parent. The series in
-   Lemma 4 uses "at least 3"; with "at least 1" the certificate (1/(2ε), 5) would fail.
+   Lemma 4 uses "at least 3"; with "at least 1" the certificate (1/(2ε), 5) would fail at ε = 1/5 (Ψ(5) would be 17).
 3. **Lemma 4's identity for F_{d+1}** (two free end runs, r interiors, r − 1 inner runs of length ≥ 3; all terms
    non-negative, values possibly infinite before the bound) and the coefficient extraction in Proposition 2.
 4. **Theorem 1′ (ii)**: the step from the full start to an arbitrary quasi-stationary pair (Lemma 5 b and the
