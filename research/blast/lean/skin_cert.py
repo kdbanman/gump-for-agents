@@ -215,12 +215,32 @@ def certificate(nxt, A, M, F, log=print):
                 lam_f=lam_f, second=second, nliving=len(living), nZ=len(Z), ndom=[len(c) for c in dom])
 
 
-def tree(v, A):
-    def go(n, lo):
-        if n == 0:
-            return f'(.leaf {v.get(lo, 0)})'
-        return f'(.node {go(n - 1, lo)} {go(n - 1, lo + (1 << (n - 1)))})'
-    return go(A, 0)
+PK = 256
+
+
+def packed(v, A):
+    """the vector as one natural number, PK bits per state (Lean's `Data.pk`), in hexadecimal."""
+    t = 0
+    for y, a in v.items():
+        assert 0 <= a < (1 << PK)
+        t |= a << (PK * y)
+    return hex(t)
+
+
+def chunks(nm, pred, A, size):
+    """Lean text: the check `pred x = true` for every state x < 2^A, in chunks of `size` rows, one kernel
+    declaration each (the kernel's memory grows with the rows of one declaration), then joined."""
+    n = 1 << A
+    k = (n + size - 1) // size
+    out = []
+    for q in range(k):
+        lo, m = q * size, min(size, n - q * size)
+        out.append(f'theorem {nm}_{q} : Data.rowsFrom ({pred}) {lo} {m} = true := by\n  decide +kernel\n')
+    term = f'Data.rows_zero _'
+    for q in range(k):
+        term = f'Data.rows_step (by norm_num) ({term}) {nm}_{q}'
+    out.append(f'theorem {nm} : ∀ x < 2 ^ {A}, ({pred}) x = true :=\n  {term}\n')
+    return '\n'.join(out)
 
 
 def dec(numer, digits=DIG):
@@ -269,6 +289,7 @@ def main():
         what = f'the skin of {d} real layer{"s" if d > 1 else ""} under the face of the hull of radius {R}'
     low = name[0].lower() + name[1:]
     A, M = len(real), len(coin)
+    CH = max(1, 4096 >> M) if M <= 12 else 1      # rows per kernel declaration: about 4096 coin patterns each
     print(f'{skin}: A = {A} real cells, M = {M} coin cells, face F = {F}')
     C, N = lean_tables(real, coin, red)
     nxt = next_table(C, N, A, M)
@@ -316,11 +337,11 @@ def N : List (List ℕ × List ℕ) := [{', '.join(lean_mt(e) for e in N)}]
 /-- the tables, with coins of bias {NUM}/{DEN} -/
 def data : Gump.Skin.Data := ⟨{NUM}, {DEN}, C, N⟩
 
-/-- the upper vector (positive on every state with a live face cell) -/
-def Vup : Tree := {tree(c['Vup'], A)}
+/-- the upper vector (positive on every state with a live face cell), {PK} bits per state -/
+def Vup : ℕ := {packed(c['Vup'], A)}
 
 /-- the lower vector -/
-def Vlo : Tree := {tree(c['Vlo'], A)}
+def Vlo : ℕ := {packed(c['Vlo'], A)}
 
 def Lup : ℕ := {c['Lup']}
 def Mup : ℕ := {c['Mten']}
@@ -329,7 +350,7 @@ def Mlo : ℕ := {c['Mten']}
 def vmin : ℕ := {c['vmin']}
 
 /-- the vector of the survival bound -/
-def Vs : Tree := {tree(c['Vs'], A)}
+def Vs : ℕ := {packed(c['Vs'], A)}
 
 def Ls : ℕ := {c['Ls']}
 def Ms : ℕ := {c['Ms']}
@@ -367,20 +388,14 @@ theorem hM : ({skin}).M = {M} := by decide +kernel
 
 theorem tab : data.tabOK ({skin}) = true := by decide +kernel
 
-theorem up : Dice.Data.allRows (data.rowUp {F} {A} {M} Lup Mup Vup) (2 ^ {A}) = true := by
-  decide +kernel
-
-theorem lo : Dice.Data.allRows (data.rowLo {F} {A} {M} Llo Mlo Vlo) (2 ^ {A}) = true := by
-  decide +kernel
-
-theorem vu : Dice.Data.allRows (Data.vecGe {F} {A} Vup vmin) (2 ^ {A}) = true := by decide +kernel
-theorem sv : Dice.Data.allRows (data.rowUp {F} {A} {M} Ls Ms Vs) (2 ^ {A}) = true := by
-  decide +kernel
-
-theorem svG : Dice.Data.allRows (Data.vecGe {F} {A} Vs smin) (2 ^ {A}) = true := by decide +kernel
-theorem svL : Dice.Data.allRows (Data.vecLe {F} {A} Vs smax) (2 ^ {A}) = true := by decide +kernel
-theorem vl : Dice.Data.allRows (Data.vecLe {F} {A} Vlo wmax) (2 ^ {A}) = true := by decide +kernel
-theorem vx : Vlo.get {A} {c['x0']} = wx := by decide +kernel
+{chunks('up', f'data.rowUp {F} {A} {M} Lup Mup (Data.pk {PK} Vup)', A, CH)}
+{chunks('lo', f'data.rowLo {F} {A} {M} Llo Mlo (Data.pk {PK} Vlo)', A, CH)}
+{chunks('sv', f'data.rowUp {F} {A} {M} Ls Ms (Data.pk {PK} Vs)', A, CH)}
+{chunks('vu', f'Data.vecGe {F} (Data.pk {PK} Vup) vmin', A, 1 << A)}
+{chunks('vl', f'Data.vecLe {F} (Data.pk {PK} Vlo) wmax', A, 1 << A)}
+{chunks('svG', f'Data.vecGe {F} (Data.pk {PK} Vs) smin', A, 1 << A)}
+{chunks('svL', f'Data.vecLe {F} (Data.pk {PK} Vs) smax', A, 1 << A)}
+theorem vx : Data.pk {PK} Vlo {c['x0']} = wx := by decide +kernel
 
 theorem hρ : data.ρ = bias := by
   funext j; norm_num [Data.ρ, data, bias]
@@ -403,11 +418,11 @@ theorem {low}_rate :
       Real.log ((({skin}).faceChain {F}).lifetime μ) < {b_s}) ∧
     (∀ μ lam, (({skin}).faceChain {F}).IsQSD μ lam → lam ≤ {lu}) ∧
     (∀ t x, (({skin}).faceChain {F}).survFrom t x ≤ {Cs} * ({ls} : ℝ) ^ t) := by
-  have key := data.rate (K := {skin}) {F} Vup Vlo Lup Mup Llo Mlo vmin wmax tab
+  have key := data.rate (K := {skin}) {F} (Data.pk {PK} Vup) (Data.pk {PK} Vlo) Lup Mup Llo Mlo vmin wmax tab
     (by rw [hA, hM]; exact up) (by rw [hA, hM]; exact lo) (by rw [hA]; exact vu) (by rw [hA]; exact vl)
     (by norm_num [Mup]) (by norm_num [Mlo]) (by norm_num [vmin]) x0
-    (by show 0 < Vlo.get ({skin}).A {c['x0']}; rw [hA, vx]; norm_num [wx])
-  have ks := data.surv (K := {skin}) {F} Vs Ls Ms smin smax tab (by rw [hA, hM]; exact sv)
+    (by show 0 < Data.pk {PK} Vlo {c['x0']}; rw [vx]; norm_num [wx])
+  have ks := data.surv (K := {skin}) {F} (Data.pk {PK} Vs) Ls Ms smin smax tab (by rw [hA, hM]; exact sv)
     (by rw [hA]; exact svG) (by rw [hA]; exact svL) (by norm_num [Ms]) (by norm_num [smin])
   rw [faceChain_eq data {F} tab hρ] at key ks
   obtain ⟨kq, -, kd⟩ := key

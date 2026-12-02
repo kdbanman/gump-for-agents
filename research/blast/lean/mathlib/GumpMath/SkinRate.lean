@@ -36,10 +36,10 @@ theorem faceChain_eq {K : Skin} (c : Data) (F : ℕ) (h : c.tabOK K = true) (hρ
 
 /-- **Survival from every state, from a kernel-checked vector.** With the tables checked and a vector
 smin ≤ Vs ≤ smax, smin > 0, with Q Vs ≤ (Ls/Ms) Vs: P_x(T > t) ≤ (smax/smin) (Ls/Ms)^t from every living state. -/
-theorem Data.surv {K : Skin} (c : Data) (F : ℕ) (Vs : Dice.Tree) (Ls Ms smin smax : ℕ) (h : c.tabOK K = true)
-    (hs : Dice.Data.allRows (c.rowUp F K.A K.M Ls Ms Vs) (2 ^ K.A) = true)
-    (hG : Dice.Data.allRows (Data.vecGe F K.A Vs smin) (2 ^ K.A) = true)
-    (hL : Dice.Data.allRows (Data.vecLe F K.A Vs smax) (2 ^ K.A) = true)
+theorem Data.surv {K : Skin} (c : Data) (F : ℕ) (Vs : ℕ → ℕ) (Ls Ms smin smax : ℕ) (h : c.tabOK K = true)
+    (hs : ∀ x < 2 ^ K.A, c.rowUp F K.A K.M Ls Ms Vs x = true)
+    (hG : ∀ x < 2 ^ K.A, Data.vecGe F Vs smin x = true)
+    (hL : ∀ x < 2 ^ K.A, Data.vecLe F Vs smax x = true)
     (hMs : 0 < Ms) (hmin : 0 < smin) (t : ℕ) (x : K.Living F) :
     (c.chain F K h).survFrom t x ≤ (smax : ℝ) / smin * ((Ls : ℝ) / Ms) ^ t := by
   have hminR : (0 : ℝ) < smin := by exact_mod_cast hmin

@@ -23,20 +23,49 @@ theorem hM : (ofHull 1 1).M = 3 := by decide +kernel
 
 theorem tab : data.tabOK (ofHull 1 1) = true := by decide +kernel
 
-theorem up : Dice.Data.allRows (data.rowUp 3 3 3 Lup Mup Vup) (2 ^ 3) = true := by
+theorem up_0 : Data.rowsFrom (data.rowUp 3 3 3 Lup Mup (Data.pk 256 Vup)) 0 8 = true := by
   decide +kernel
 
-theorem lo : Dice.Data.allRows (data.rowLo 3 3 3 Llo Mlo Vlo) (2 ^ 3) = true := by
+theorem up : ∀ x < 2 ^ 3, (data.rowUp 3 3 3 Lup Mup (Data.pk 256 Vup)) x = true :=
+  Data.rows_step (by norm_num) (Data.rows_zero _) up_0
+
+theorem lo_0 : Data.rowsFrom (data.rowLo 3 3 3 Llo Mlo (Data.pk 256 Vlo)) 0 8 = true := by
   decide +kernel
 
-theorem vu : Dice.Data.allRows (Data.vecGe 3 3 Vup vmin) (2 ^ 3) = true := by decide +kernel
-theorem sv : Dice.Data.allRows (data.rowUp 3 3 3 Ls Ms Vs) (2 ^ 3) = true := by
+theorem lo : ∀ x < 2 ^ 3, (data.rowLo 3 3 3 Llo Mlo (Data.pk 256 Vlo)) x = true :=
+  Data.rows_step (by norm_num) (Data.rows_zero _) lo_0
+
+theorem sv_0 : Data.rowsFrom (data.rowUp 3 3 3 Ls Ms (Data.pk 256 Vs)) 0 8 = true := by
   decide +kernel
 
-theorem svG : Dice.Data.allRows (Data.vecGe 3 3 Vs smin) (2 ^ 3) = true := by decide +kernel
-theorem svL : Dice.Data.allRows (Data.vecLe 3 3 Vs smax) (2 ^ 3) = true := by decide +kernel
-theorem vl : Dice.Data.allRows (Data.vecLe 3 3 Vlo wmax) (2 ^ 3) = true := by decide +kernel
-theorem vx : Vlo.get 3 7 = wx := by decide +kernel
+theorem sv : ∀ x < 2 ^ 3, (data.rowUp 3 3 3 Ls Ms (Data.pk 256 Vs)) x = true :=
+  Data.rows_step (by norm_num) (Data.rows_zero _) sv_0
+
+theorem vu_0 : Data.rowsFrom (Data.vecGe 3 (Data.pk 256 Vup) vmin) 0 8 = true := by
+  decide +kernel
+
+theorem vu : ∀ x < 2 ^ 3, (Data.vecGe 3 (Data.pk 256 Vup) vmin) x = true :=
+  Data.rows_step (by norm_num) (Data.rows_zero _) vu_0
+
+theorem vl_0 : Data.rowsFrom (Data.vecLe 3 (Data.pk 256 Vlo) wmax) 0 8 = true := by
+  decide +kernel
+
+theorem vl : ∀ x < 2 ^ 3, (Data.vecLe 3 (Data.pk 256 Vlo) wmax) x = true :=
+  Data.rows_step (by norm_num) (Data.rows_zero _) vl_0
+
+theorem svG_0 : Data.rowsFrom (Data.vecGe 3 (Data.pk 256 Vs) smin) 0 8 = true := by
+  decide +kernel
+
+theorem svG : ∀ x < 2 ^ 3, (Data.vecGe 3 (Data.pk 256 Vs) smin) x = true :=
+  Data.rows_step (by norm_num) (Data.rows_zero _) svG_0
+
+theorem svL_0 : Data.rowsFrom (Data.vecLe 3 (Data.pk 256 Vs) smax) 0 8 = true := by
+  decide +kernel
+
+theorem svL : ∀ x < 2 ^ 3, (Data.vecLe 3 (Data.pk 256 Vs) smax) x = true :=
+  Data.rows_step (by norm_num) (Data.rows_zero _) svL_0
+
+theorem vx : Data.pk 256 Vlo 7 = wx := by decide +kernel
 
 theorem hρ : data.ρ = bias := by
   funext j; norm_num [Data.ρ, data, bias]
@@ -59,11 +88,11 @@ theorem hull11_rate :
       Real.log (((ofHull 1 1).faceChain 3).lifetime μ) < 0.5991114582) ∧
     (∀ μ lam, ((ofHull 1 1).faceChain 3).IsQSD μ lam → lam ≤ 0.4507005050804512387) ∧
     (∀ t x, ((ofHull 1 1).faceChain 3).survFrom t x ≤ 36 * (0.48 : ℝ) ^ t) := by
-  have key := data.rate (K := ofHull 1 1) 3 Vup Vlo Lup Mup Llo Mlo vmin wmax tab
+  have key := data.rate (K := ofHull 1 1) 3 (Data.pk 256 Vup) (Data.pk 256 Vlo) Lup Mup Llo Mlo vmin wmax tab
     (by rw [hA, hM]; exact up) (by rw [hA, hM]; exact lo) (by rw [hA]; exact vu) (by rw [hA]; exact vl)
     (by norm_num [Mup]) (by norm_num [Mlo]) (by norm_num [vmin]) x0
-    (by show 0 < Vlo.get (ofHull 1 1).A 7; rw [hA, vx]; norm_num [wx])
-  have ks := data.surv (K := ofHull 1 1) 3 Vs Ls Ms smin smax tab (by rw [hA, hM]; exact sv)
+    (by show 0 < Data.pk 256 Vlo 7; rw [vx]; norm_num [wx])
+  have ks := data.surv (K := ofHull 1 1) 3 (Data.pk 256 Vs) Ls Ms smin smax tab (by rw [hA, hM]; exact sv)
     (by rw [hA]; exact svG) (by rw [hA]; exact svL) (by norm_num [Ms]) (by norm_num [smin])
   rw [faceChain_eq data 3 tab hρ] at key ks
   obtain ⟨kq, -, kd⟩ := key

@@ -12,7 +12,8 @@ real cells and of the coin cells that are its neighbours. `Data.tabOK` compares 
 (decided by the kernel) and checks that no representative is two cells at once; `next_eq` then says that the
 table stepper `Data.next` (counts by shifts, the rule by `rule_code`) is `Skin.next`, i.e. `Gump.step` on
 `cfg x ω`. `Data.rowUp`, `rowLo` evaluate (Q v)(x) = Σ_ω weight(ω) v(next x ω)
-in exact integer arithmetic for a vector v given as a binary tree (`Gump.Dice.Tree`), and compare with λ v(x).
+in exact integer arithmetic for a vector v on the states (in the certificates: packed into one natural number,
+`Data.pk`), and compare with λ v(x).
   `qsd_le`        Q v ≤ λ v with v > 0 on the living states: every quasi-stationary law has eigenvalue ≤ λ;
   `surv_le`       and P_x(T > t) ≤ (v(x)/v_min) λ^t from every living state x, for every t;
   `dominant_ge`   Q w ≥ μ w with w ≥ 0, w(x₀) > 0: the dominant law has eigenvalue ≥ μ;
@@ -109,7 +110,9 @@ theorem cfg_eq_ev (x ω : ℕ) (p : Pt) : K.cfg x ω p = ev x ω (K.mt (K.red p)
 natively. -/
 def cnt (z : ℕ) : List ℕ → ℕ
   | [] => 0
-  | j :: l => (z >>> j) % 2 + cnt z l
+  | j :: l => Nat.add (Nat.mod (Nat.shiftRight z j) 2) (cnt z l)
+
+theorem cnt_cons (z j : ℕ) (l : List ℕ) : cnt z (j :: l) = (z >>> j) % 2 + cnt z l := rfl
 
 theorem shift_mod_two (z j : ℕ) : (z >>> j) % 2 = if z.testBit j then 1 else 0 := by
   rw [Nat.shiftRight_eq_div_pow, Nat.testBit_eq_decide_div_mod_eq]
@@ -121,7 +124,7 @@ theorem shift_mod_two (z j : ℕ) : (z >>> j) % 2 = if z.testBit j then 1 else 0
 theorem cnt_eq (z : ℕ) : ∀ l : List ℕ, cnt z l = l.countP z.testBit
   | [] => rfl
   | j :: l => by
-      rw [cnt, cnt_eq z l, List.countP_cons, shift_mod_two]
+      rw [cnt_cons, cnt_eq z l, List.countP_cons, shift_mod_two]
       omega
 
 /-- When every neighbour matches at most one real or coin cell, the live neighbours are the live matched real
@@ -167,7 +170,12 @@ variable (c : Data)
 ω, s = its own bit, B45/S345 by `rule_code`. -/
 def alive (x ω i : ℕ) : Bool :=
   c.C.getD i false &&
-    ((3968 >>> (2 * (cnt x (c.N.getD i ([], [])).1 + cnt ω (c.N.getD i ([], [])).2) + (x >>> i) % 2)) % 2 == 1)
+    (Nat.mod (Nat.shiftRight 3968 (Nat.add (Nat.mul 2 (Nat.add (cnt x (c.N.getD i ([], [])).1)
+      (cnt ω (c.N.getD i ([], [])).2))) (Nat.mod (Nat.shiftRight x i) 2))) 2 == 1)
+
+theorem alive_eq (x ω i : ℕ) : c.alive x ω i = (c.C.getD i false &&
+    ((3968 >>> (2 * (cnt x (c.N.getD i ([], [])).1 + cnt ω (c.N.getD i ([], [])).2) + (x >>> i) % 2)) % 2 == 1)) :=
+  rfl
 
 /-- The next state, by the tables. -/
 def next (A x ω : ℕ) : ℕ := bits (c.alive x ω) A
@@ -207,7 +215,7 @@ theorem next_eq {K : Skin} (h : c.tabOK K = true) (x ω : ℕ) : K.next x ω = c
   have hle : count (K.cfg x ω) (K.cell i) ≤ 12 := by
     unfold count
     exact le_trans List.countP_le_length (by rw [nbrs_length])
-  simp only [alive, hC, step, hself]
+  simp only [alive_eq, hC, step, hself]
   congr 1
   rw [← hcount, shift_mod_two x i]
   exact (rule_code ⟨count (K.cfg x ω) (K.cell i), by omega⟩ (x.testBit i)).symm
@@ -263,33 +271,59 @@ theorem weight_eq (K : Skin) (h0 : 0 < c.D) (hn : c.n ≤ c.D) (ω : ℕ) :
   · rfl
   · rw [Nat.cast_sub hn]; field_simp
 
-/-- The vector of a tree on the states, zero on the dead ones. -/
-def vec (F A : ℕ) (V : Tree) (y : ℕ) : ℕ := if y % 2 ^ F = 0 then 0 else V.get A y
+/-- A vector on the states packed into one natural number, B bits per entry: entry y. -/
+def pk (B V y : ℕ) : ℕ := Nat.mod (Nat.shiftRight V (Nat.mul B y)) (Nat.pow 2 B)
+
+/-- A vector g on the states, set to zero on the dead ones. -/
+def vec (F : ℕ) (g : ℕ → ℕ) (y : ℕ) : ℕ := if y % 2 ^ F = 0 then 0 else g y
 
 /-- D^M · (Q v)(x) as a natural number, by the tables. -/
-def rowSum (F A M : ℕ) (V : Tree) (x : ℕ) : ℕ :=
-  c.sumCoins (fun ω => vec F A V (c.next A x ω)) M 0 1
+def rowSum (F A M : ℕ) (g : ℕ → ℕ) (x : ℕ) : ℕ :=
+  c.sumCoins (fun ω => vec F g (c.next A x ω)) M 0 1
 
 /-- Upper row check at a living state: Mu · D^M · (Q v)(x) ≤ L · D^M · v(x). -/
-def rowUp (F A M L Mu : ℕ) (V : Tree) (x : ℕ) : Bool :=
-  x % 2 ^ F == 0 || decide (Mu * c.rowSum F A M V x ≤ L * c.D ^ M * V.get A x)
+def rowUp (F A M L Mu : ℕ) (g : ℕ → ℕ) (x : ℕ) : Bool :=
+  x % 2 ^ F == 0 || decide (Mu * c.rowSum F A M g x ≤ L * c.D ^ M * g x)
 
 /-- Lower row check at a living state: L · D^M · v(x) ≤ Mu · D^M · (Q v)(x). -/
-def rowLo (F A M L Mu : ℕ) (V : Tree) (x : ℕ) : Bool :=
-  x % 2 ^ F == 0 || decide (L * c.D ^ M * V.get A x ≤ Mu * c.rowSum F A M V x)
+def rowLo (F A M L Mu : ℕ) (g : ℕ → ℕ) (x : ℕ) : Bool :=
+  x % 2 ^ F == 0 || decide (L * c.D ^ M * g x ≤ Mu * c.rowSum F A M g x)
 
 /-- Every living state's entry is at least vmin. -/
-def vecGe (F A : ℕ) (V : Tree) (vmin : ℕ) (x : ℕ) : Bool := x % 2 ^ F == 0 || decide (vmin ≤ V.get A x)
+def vecGe (F : ℕ) (g : ℕ → ℕ) (vmin : ℕ) (x : ℕ) : Bool := x % 2 ^ F == 0 || decide (vmin ≤ g x)
 
 /-- Every living state's entry is at most vmax. -/
-def vecLe (F A : ℕ) (V : Tree) (vmax : ℕ) (x : ℕ) : Bool := x % 2 ^ F == 0 || decide (V.get A x ≤ vmax)
+def vecLe (F : ℕ) (g : ℕ → ℕ) (vmax : ℕ) (x : ℕ) : Bool := x % 2 ^ F == 0 || decide (g x ≤ vmax)
+
+/-- `p x` for the n states from lo on: one chunk of rows, small enough for the kernel's memory. -/
+def rowsFrom (p : ℕ → Bool) (lo : ℕ) : ℕ → Bool
+  | 0 => true
+  | n + 1 => p (lo + n) && rowsFrom p lo n
+
+theorem rowsFrom_spec (p : ℕ → Bool) (lo : ℕ) : ∀ n, rowsFrom p lo n = true → ∀ x, lo ≤ x → x < lo + n → p x = true
+  | 0, _, x, h1, h2 => by omega
+  | n + 1, h, x, h1, h2 => by
+      simp only [rowsFrom, Bool.and_eq_true] at h
+      by_cases hx : x = lo + n
+      · rw [hx]; exact h.1
+      · exact rowsFrom_spec p lo n h.2 x h1 (by omega)
+
+/-- Chunks of rows joined: all states below a, then the n from a on, give all states below b = a + n. -/
+theorem rows_step {p : ℕ → Bool} {a n b : ℕ} (hb : a + n = b) (h : ∀ x < a, p x = true)
+    (hc : rowsFrom p a n = true) : ∀ x < b, p x = true := by
+  intro x hx
+  by_cases hxa : x < a
+  · exact h x hxa
+  · exact rowsFrom_spec p a n hc x (by omega) (by omega)
+
+theorem rows_zero (p : ℕ → Bool) : ∀ x < 0, p x = true := fun x hx => absurd hx (Nat.not_lt_zero x)
 
 end Data
 
 /-! ### Soundness -/
 
 section Sound
-variable {K} (c : Data) (F : ℕ) (V : Tree)
+variable {K} (c : Data) (F : ℕ) (g : ℕ → ℕ)
 
 /-- The bias of the certificate's coins. -/
 def Data.ρ : ℕ → ℚ := fun _ => (c.n : ℚ) / c.D
@@ -307,25 +341,25 @@ def Data.chain (K : Skin) (h : c.tabOK K = true) : KilledChain (K.Living F) :=
   K.killed c.ρ F c.ρ_nonneg (c.ρ_le_one h)
 
 /-- The certificate's vector on the living states. -/
-def Data.v (K : Skin) : K.Living F → ℝ := fun x => (V.get K.A x.1 : ℝ)
+def Data.v (K : Skin) : K.Living F → ℝ := fun x => (g x.1 : ℝ)
 
 /-- (Q v)(x) is the table's row sum over D^M. -/
 theorem Data.mulVec_eq (h : c.tabOK K = true) (x : K.Living F) :
-    ((c.chain F K h).Q *ᵥ Data.v F V K) x = (c.rowSum F K.A K.M V x.1 : ℝ) / (c.D : ℝ) ^ K.M := by
+    ((c.chain F K h).Q *ᵥ Data.v F g K) x = (c.rowSum F K.A K.M g x.1 : ℝ) / (c.D : ℝ) ^ K.M := by
   obtain ⟨h0, hn, -⟩ := c.tabOK_spec h
-  have e1 : ((c.chain F K h).Q *ᵥ Data.v F V K) x =
-      ∑ y : Fin (2 ^ K.A), ((K.P c.ρ x.1 y : ℚ) : ℝ) * ((Data.vec F K.A V y : ℕ) : ℝ) := by
+  have e1 : ((c.chain F K h).Q *ᵥ Data.v F g K) x =
+      ∑ y : Fin (2 ^ K.A), ((K.P c.ρ x.1 y : ℚ) : ℝ) * ((Data.vec F g y : ℕ) : ℝ) := by
     simp only [Matrix.mulVec, dotProduct, Data.chain, killed, Data.v]
     rw [← Finset.sum_subtype (univ.filter fun y : Fin (2 ^ K.A) => (y : ℕ) % 2 ^ F ≠ 0) (by simp)
-      (fun y => ((K.P c.ρ x.1 y : ℚ) : ℝ) * ((V.get K.A y : ℕ) : ℝ)), Finset.sum_filter]
+      (fun y => ((K.P c.ρ x.1 y : ℚ) : ℝ) * ((g y : ℕ) : ℝ)), Finset.sum_filter]
     refine sum_congr rfl fun y _ => ?_
     unfold Data.vec
     by_cases hy : (y : ℕ) % 2 ^ F = 0
     · simp [hy]
     · simp [hy]
-  have e2 : ∑ y : Fin (2 ^ K.A), K.P c.ρ x.1 y * ((Data.vec F K.A V y : ℕ) : ℚ) =
-      (c.rowSum F K.A K.M V x.1 : ℚ) / (c.D : ℚ) ^ K.M := by
-    rw [K.P_mul c.ρ x.1 (fun y => ((Data.vec F K.A V y : ℕ) : ℚ)), Data.rowSum,
+  have e2 : ∑ y : Fin (2 ^ K.A), K.P c.ρ x.1 y * ((Data.vec F g y : ℕ) : ℚ) =
+      (c.rowSum F K.A K.M g x.1 : ℚ) / (c.D : ℚ) ^ K.M := by
+    rw [K.P_mul c.ρ x.1 (fun y => ((Data.vec F g y : ℕ) : ℚ)), Data.rowSum,
       c.sumCoins_eq _ K.M 0 1 (fun j _ => Nat.zero_testBit j)]
     push_cast
     rw [one_mul, sum_div]
@@ -338,52 +372,52 @@ theorem Data.mulVec_eq (h : c.tabOK K = true) (x : K.Living F) :
   exact this
 
 theorem Data.up_sound (h : c.tabOK K = true) (L Mu : ℕ) (hMu : 0 < Mu)
-    (hrows : Dice.Data.allRows (c.rowUp F K.A K.M L Mu V) (2 ^ K.A) = true) (x : K.Living F) :
-    ((c.chain F K h).Q *ᵥ Data.v F V K) x ≤ (L : ℝ) / Mu * Data.v F V K x := by
+    (hrows : ∀ x < 2 ^ K.A, c.rowUp F K.A K.M L Mu g x = true) (x : K.Living F) :
+    ((c.chain F K h).Q *ᵥ Data.v F g K) x ≤ (L : ℝ) / Mu * Data.v F g K x := by
   obtain ⟨h0, -, -⟩ := c.tabOK_spec h
-  have hr := Dice.Data.allRows_spec _ _ hrows x.1 x.1.2
+  have hr := hrows x.1 x.1.2
   simp only [Data.rowUp, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hr
   rcases hr with hr | hr
   · exact absurd hr x.2
-  · rw [c.mulVec_eq F V h x, Data.v]
+  · rw [c.mulVec_eq F g h x, Data.v]
     have hD : (0 : ℝ) < (c.D : ℝ) ^ K.M := by positivity
     have hM : (0 : ℝ) < Mu := by exact_mod_cast hMu
     rw [div_le_iff₀ hD, div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ hM]
-    have : ((Mu * c.rowSum F K.A K.M V x.1 : ℕ) : ℝ) ≤ ((L * c.D ^ K.M * V.get K.A x.1 : ℕ) : ℝ) := by
+    have : ((Mu * c.rowSum F K.A K.M g x.1 : ℕ) : ℝ) ≤ ((L * c.D ^ K.M * g x.1 : ℕ) : ℝ) := by
       exact_mod_cast hr
     push_cast at this
     linarith
 
 theorem Data.lo_sound (h : c.tabOK K = true) (L Mu : ℕ) (hMu : 0 < Mu)
-    (hrows : Dice.Data.allRows (c.rowLo F K.A K.M L Mu V) (2 ^ K.A) = true) (x : K.Living F) :
-    (L : ℝ) / Mu * Data.v F V K x ≤ ((c.chain F K h).Q *ᵥ Data.v F V K) x := by
+    (hrows : ∀ x < 2 ^ K.A, c.rowLo F K.A K.M L Mu g x = true) (x : K.Living F) :
+    (L : ℝ) / Mu * Data.v F g K x ≤ ((c.chain F K h).Q *ᵥ Data.v F g K) x := by
   obtain ⟨h0, -, -⟩ := c.tabOK_spec h
-  have hr := Dice.Data.allRows_spec _ _ hrows x.1 x.1.2
+  have hr := hrows x.1 x.1.2
   simp only [Data.rowLo, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hr
   rcases hr with hr | hr
   · exact absurd hr x.2
-  · rw [c.mulVec_eq F V h x, Data.v]
+  · rw [c.mulVec_eq F g h x, Data.v]
     have hD : (0 : ℝ) < (c.D : ℝ) ^ K.M := by positivity
     have hM : (0 : ℝ) < Mu := by exact_mod_cast hMu
     rw [le_div_iff₀ hD, div_mul_eq_mul_div, div_mul_eq_mul_div, div_le_iff₀ hM]
-    have : ((L * c.D ^ K.M * V.get K.A x.1 : ℕ) : ℝ) ≤ ((Mu * c.rowSum F K.A K.M V x.1 : ℕ) : ℝ) := by
+    have : ((L * c.D ^ K.M * g x.1 : ℕ) : ℝ) ≤ ((Mu * c.rowSum F K.A K.M g x.1 : ℕ) : ℝ) := by
       exact_mod_cast hr
     push_cast at this
     linarith
 
 theorem Data.vecGe_sound (vmin : ℕ)
-    (hv : Dice.Data.allRows (Data.vecGe F K.A V vmin) (2 ^ K.A) = true) (x : K.Living F) :
-    (vmin : ℝ) ≤ Data.v F V K x := by
-  have hr := Dice.Data.allRows_spec _ _ hv x.1 x.1.2
+    (hv : ∀ x < 2 ^ K.A, Data.vecGe F g vmin x = true) (x : K.Living F) :
+    (vmin : ℝ) ≤ Data.v F g K x := by
+  have hr := hv x.1 x.1.2
   simp only [Data.vecGe, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hr
   rcases hr with hr | hr
   · exact absurd hr x.2
   · unfold Data.v; exact_mod_cast hr
 
 theorem Data.vecLe_sound (vmax : ℕ)
-    (hv : Dice.Data.allRows (Data.vecLe F K.A V vmax) (2 ^ K.A) = true) (x : K.Living F) :
-    Data.v F V K x ≤ (vmax : ℝ) := by
-  have hr := Dice.Data.allRows_spec _ _ hv x.1 x.1.2
+    (hv : ∀ x < 2 ^ K.A, Data.vecLe F g vmax x = true) (x : K.Living F) :
+    Data.v F g K x ≤ (vmax : ℝ) := by
+  have hr := hv x.1 x.1.2
   simp only [Data.vecLe, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hr
   rcases hr with hr | hr
   · exact absurd hr x.2
@@ -474,15 +508,15 @@ living state x₀:
 * every quasi-stationary law of the killed chain has λ ≤ Lu/Mu;
 * P_x(T > t) ≤ (Vu(x)/vmin) (Lu/Mu)^t from every living state, every t;
 * every dominant quasi-stationary law has Ll/Ml ≤ λ ≤ Lu/Mu. -/
-theorem Data.rate {K : Skin} (c : Data) (F : ℕ) (Vu Vl : Tree) (Lu Mu Ll Ml vmin wmax : ℕ)
+theorem Data.rate {K : Skin} (c : Data) (F : ℕ) (Vu Vl : ℕ → ℕ) (Lu Mu Ll Ml vmin wmax : ℕ)
     (h : c.tabOK K = true)
-    (hup : Dice.Data.allRows (c.rowUp F K.A K.M Lu Mu Vu) (2 ^ K.A) = true)
-    (hlo : Dice.Data.allRows (c.rowLo F K.A K.M Ll Ml Vl) (2 ^ K.A) = true)
-    (hvu : Dice.Data.allRows (Data.vecGe F K.A Vu vmin) (2 ^ K.A) = true)
-    (hvl : Dice.Data.allRows (Data.vecLe F K.A Vl wmax) (2 ^ K.A) = true)
-    (hMu : 0 < Mu) (hMl : 0 < Ml) (hmin : 0 < vmin) (x0 : K.Living F) (hx0 : 0 < Vl.get K.A x0.1) :
+    (hup : ∀ x < 2 ^ K.A, c.rowUp F K.A K.M Lu Mu Vu x = true)
+    (hlo : ∀ x < 2 ^ K.A, c.rowLo F K.A K.M Ll Ml Vl x = true)
+    (hvu : ∀ x < 2 ^ K.A, Data.vecGe F Vu vmin x = true)
+    (hvl : ∀ x < 2 ^ K.A, Data.vecLe F Vl wmax x = true)
+    (hMu : 0 < Mu) (hMl : 0 < Ml) (hmin : 0 < vmin) (x0 : K.Living F) (hx0 : 0 < Vl x0.1) :
     (∀ μ lam, (c.chain F K h).IsQSD μ lam → lam ≤ (Lu : ℝ) / Mu) ∧
-    (∀ t x, (c.chain F K h).survFrom t x ≤ (Vu.get K.A x.1 : ℝ) / vmin * ((Lu : ℝ) / Mu) ^ t) ∧
+    (∀ t x, (c.chain F K h).survFrom t x ≤ (Vu x.1 : ℝ) / vmin * ((Lu : ℝ) / Mu) ^ t) ∧
     (∀ μ lam, (c.chain F K h).IsDominantQSD μ lam → (Ll : ℝ) / Ml ≤ lam ∧ lam ≤ (Lu : ℝ) / Mu) := by
   have hminR : (0 : ℝ) < vmin := by exact_mod_cast hmin
   have hvpos : ∀ x : K.Living F, 0 < Data.v F Vu K x := fun x =>
