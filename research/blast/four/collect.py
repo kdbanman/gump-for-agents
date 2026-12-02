@@ -2,6 +2,7 @@
 """Table of the rows in data/rows (ec.c's output files TAG_sSEED.txt).
 
     python3 research/blast/four/collect.py [TAGPREFIX ...]
+    python3 research/blast/four/collect.py --pool R TAG TAG ...     (weighted mean of the rows' Delta, chi-square)
 
 ln tau = ln(exposure / deaths of the watched face) +- 1/sqrt(deaths); Delta = against the pooled rows whose tag starts
 with "gump" at the same R (same program, same estimator); rows of one tag (different seeds) are pooled.
@@ -30,6 +31,13 @@ for (R, tag), r in rows.items():
         g['E'] += r['E']; g['D'] += r['D']
         for k in r['N']: g['N'][k] += r['N'][k]; g['Dk'][k] += r['Dk'][k]
 pref = sys.argv[1:]
+if pref and pref[0] == '--pool':       # collect.py --pool R TAG TAG ...: weighted mean of the listed rows' Delta and its chi-square
+    R = int(pref[1]); g = ref[R]; lg = math.log(g['E'] / g['D']); vals = []
+    for tag in pref[2:]:
+        r = rows[(R, tag)]; vals.append((math.log(r['E'] / r['D']) - lg, 1 / r['D']))
+    w = sum(1 / v for _, v in vals); m = sum(d / v for d, v in vals) / w; chi = sum((d - m) ** 2 / v for d, v in vals)
+    print(f'{len(vals)} rows: weighted mean Delta {m:+.4f} +- {math.sqrt(1 / w + 1 / g["D"]):.4f} (reference error included), chi2 {chi:.1f} on {len(vals) - 1}, min {min(d for d, _ in vals):+.4f}, max {max(d for d, _ in vals):+.4f}')
+    sys.exit(0)
 print(f'{"R":>2s} {"tag":14s} {"deaths":>8s} {"ln tau":>8s} {"Delta":>8s} {"+-":>6s} {"dlnDips":>8s} {"dlnDeadl":>8s} {"P1":>6s}  spec')
 for (R, tag), r in sorted(rows.items(), key=lambda x: (x[0][0], x[0][1])):
     if pref and not any(tag.startswith(p) for p in pref): continue

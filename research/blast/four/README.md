@@ -5,8 +5,9 @@ a hull face's ln τ exceeds gump's by +0.56, +0.34, +0.169, +0.004 (45 cells) fo
 layer remove everything, and what do layers 1–3 give a face that coins do not?
 
 Status of every claim: **[proved]**, **[measured]**, **[conjectured]**. All rows are the 45-cell face of the R = 9
-hull unless said otherwise; Δ = ln τ − gump's on the same program (`gump` rows: 9.8173 ± 0.0020, 255,818 deaths;
-density's 9.8177 ± 0.0036, the referee's 9.8190 ± 0.0026).
+hull unless said otherwise; Δ = ln τ − gump's on the same program and estimator (`gump` rows: 9.8173 ± 0.0020, 255,818
+deaths; density's 9.8177 ± 0.0036, the referee's 9.8190 ± 0.0026). Errors are 1/√deaths, the reference's included.
+Every row is one seed unless two are listed; the table is `python3 research/blast/four/collect.py`.
 
 ## Files
 
@@ -15,11 +16,14 @@ density's 9.8177 ± 0.0036, the referee's 9.8190 ± 0.0026).
   stepped and every other reader sees it as it is. The image is a fresh coin, the cell's own state g generations
   ago, a past state at a random time, each cell's own history shifted against the others, or the same cell in
   another hull (header comment = exact statement). Also `NZD_EPOP` (image only while the face's population is in a
-  window) and `NZD_XC` (lagged correlations along links).
+  window), `NZD_XC` (lagged correlations along links) and `NZD_JT` (the joint law of a reader, the rest of its
+  neighbourhood and one neighbour).
 - `validate_base.py` (density's `validate.py` pointed at `ec.c`), `validate_edge.py` (the edge images against a
   Python step written from `reference/oracle.py`'s offsets and rule), outputs in `data/validate_*.txt`.
 - `run.py BATCH` runs the rows of a batch file one after another (live output in scratch, finished rows copied to
-  `data/rows/`); `collect.py` prints the table; `batch*.txt` are the rows as run. `structure.py`: the exact layer facts.
+  `data/rows/`); `collect.py` prints the table; `links.py` the link diagnostics; `batch*.txt` are the rows as run.
+- `structure.py`: the exact layer facts from the oracle's offsets. `Four.lean`: the same facts proved against
+  `Gump.step` (core Lean, kernel-checked).
 - `PREDICTIONS.md`: forecasts, each block committed before its rows were looked at; scores at the end of this file.
 
 ## Validation [measured]
@@ -27,39 +31,110 @@ density's 9.8177 ± 0.0036, the referee's 9.8190 ± 0.0026).
 - `python3 research/blast/four/validate_base.py 1200` → `VALIDATION PASSED` (`data/validate_base_1200.txt`): the
   stepper is `reference/oracle.py` bit for bit at R = 11 and 9 (3 soups × 1,200 generations; a swapped neighbour
   fails at generation 4 and 7), and every check of density's validator holds on `ec.c`.
-- `python3 research/blast/four/validate_edge.py 300` (`data/validate_edge_300.txt`): one step with random states
-  and random images equals the Python reference for nine edge specifications (negative controls: another
-  specification, a swapped neighbour); a 120-generation run on the program's own coin images follows the reference
-  cell for cell; the coin images have the stated bias per depth or per cell, are zero outside the listed cells and
-  are independent between generations and cells; the delayed, shifted, other-lane and random-time images are the
-  states they are said to be; a delay of 0 prints gump's own lines.
-- In law: "every reader sees a coin at depth ≥ d of the core" is density's column A. `A3` = +0.164 ± 0.005 and
-  `A4` = +0.003 ± 0.005 against the published +0.169 ± 0.008 (referee +0.169 ± 0.005) and +0.004 ± 0.007 (+0.007 ±
-  0.004); dips and deadliness agree to the third decimal.
+- `python3 research/blast/four/validate_edge.py 300` → `EDGE VALIDATION PASSED` (`data/validate_edge_300.txt`): one
+  step with random states and random images equals the Python reference for nine edge specifications (negative
+  controls: another specification, a swapped neighbour); a 120-generation run on the program's own coin images
+  follows the reference cell for cell; the coin images have the stated bias per depth or per cell, are zero outside
+  the listed cells and are independent between generations and cells (negative control: bias + 0.01); the delayed,
+  shifted, other-lane, random-time and population-windowed images are the states they are said to be (negative
+  controls); a delay of 0 prints gump's own lines for three specifications, a delay of 1 does not.
+- In law: "every reader sees a coin at depth ≥ d of the core" is density's column A. `A3` = +0.164 ± 0.005 against
+  the published +0.169 ± 0.008 (referee +0.169 ± 0.005); dips and deadliness agree to the third decimal.
+- Binaries: rows of batch 1 ran on the source at commit 6639e84, batch 2 on 815b5c7 and later; later sources only
+  add options and diagnostics, and each new binary was checked to print the same lines on a row without them.
 
-## Results so far (batch 1; `python3 research/blast/four/collect.py`)
+## 1. Structure, exactly [proved]
+
+Depth k of a cell under the face with outward diagonal d: k = (C − d·p)/2. From `reference/oracle.py`'s offsets
+(`python3 research/blast/four/structure.py`) and, against `Gump.step`, in `Four.lean`
+(`cd research/blast/lean && lake env lean ../four/Four.lean`: kernel-checked, no `sorry`; `two_steps_tip` rests on
+Lean's three standard axioms, `far_shares_none` and `far_unique` on none):
+
+- **S1 (T1 with names).** A cell reads 6 cells of its own layer, 2 one layer down, 2 one layer up, 1 two layers
+  down, 1 two layers up. The two one layer down are perpendicular faces that share an edge with it and with each
+  other (a triangle); each has 2 neighbours in common with the cell. The one two layers down (the *far* cell,
+  `far a d`) is the coplanar face that touches it at the corner pointing into the bulk; it is the only neighbour at
+  that depth (`far_unique`) and **it has no neighbour in common with the cell** (`far_shares_none`).
+- **S2 (who reads coins).** With coins from depth d on, a cell of depth d − 1 reads 3 coins (its triangle below and
+  its far cell), a cell of depth d − 2 reads 1 (its far cell), shallower cells none. A face cell reads depths 0, 1,
+  2 only. So the cells the face reads (its *support*, layers 1 and 2) read coins as follows: d = 3: one per layer-1
+  cell and three per layer-2 cell; **d = 4: one per layer-2 cell, through the far link; d ≥ 5: none.** A cell of
+  depth 3 has three links into the support (far to layer 1, the triangle to layer 2), a cell of depth 4 one (far to
+  layer 2), a cell of depth ≥ 5 none.
+- **S3 (the tip of the cone; `two_steps_tip`).** If two configurations agree on every cell less than four layers
+  below a cell p and on the single cell p + 2·far, then p has the same state in both after two generations. So a
+  face cell, for two generations, sees layer 4 through one cell and nothing deeper. In general the g-step
+  dependency set of a face cell meets depth 2g in exactly one cell and depth 2g − 1 in 2g cells (`structure.py`,
+  g ≤ 4; and on random configurations: the face cell's state after two generations changed in 0 of 400 trials when
+  everything at depth ≥ 4 but the tip was redrawn, in 42 of 400 when the tip alone was flipped).
+- Walks from a face cell: 4 two-step walks reach depth 3 (2 through layer 1, 2 through layer 2), 1 reaches depth 4
+  (far, far). Coin reads met within two steps of a face cell: 3 + 18 (d = 1), 1 + 12 (d = 2), 0 + 5 (d = 3),
+  0 + 1 (d = 4), none (d ≥ 5).
+
+Proof of S3 (the Lean proof, in words). One generation at p reads p and its 12 neighbours, two generations the
+cells p + o₁ + o₂. By T1, d·o ≥ −4 for every neighbour offset, so d·(o₁ + o₂) ≤ −8 forces d·o₁ = d·o₂ = −4, and
+the only offset with d·o = −4 is `far`; the far cell has p's orientation (its offset is even), hence the same far
+offset. ∎ What is exact stops here: nothing in the dynamics is literally independent of layer 4 beyond two
+generations, and the measured smallness of layer 4 (section 2) is a statement about sizes, not an identity.
+
+## 2. Which layer, which read [measured]
 
 "Core of layer j" = the cells at depth j under the watched face and ≥ 3 under the other seven: 3, 3, 9, 9, 9, 9
 cells for j = 1 … 6. Coins have gump's mean density of their depth (0.42799, 0.41040, 0.41451, 0.41679, 0.41679,
-0.41451). Every row 2 × 10⁶ generations, one seed, ± 0.005 unless given.
+0.41451); where cells outside the core are imaged, each cell's own density (`NZD_CELLBIAS`, density's layer run).
+A specification "a-b:c-d" reads: every cell of depth a..b sees an image in place of each core neighbour of depth
+c..d. 2 × 10⁶ generations (± 0.005) unless given.
 
-1. **The cliff is a property of layer 3 itself [measured].** Only the core of layer j is coins (everything deeper
-   real): Δ = +0.364, +0.227, **+0.185**, **+0.010**, +0.003, +0.014 for j = 1 … 6 (`only1` … `only6`).
-2. **It is what layers 0–2 see at layer 3 [measured].** Layers 0–2 see coins at the nine core cells of layer 3 while
-   layer 3 itself and everything below stay real and read real cells: +0.199 (`U33`). By read: layer 1's one read of
-   layer 3 alone +0.095 (`E13`), layer 2's two reads alone +0.168 (`E23`), layer 2's one read of layer 4 alone
-   +0.031 ± 0.005 (`E24`).
-3. **Gump's texture is worth nothing; only its being in step with the layers above counts [measured].** Layers 0–2
-   see the core of layers ≥ 3 not as coins but as it really was g generations ago: Δ = +0.285, +0.141, +0.191,
-   +0.183, +0.193, +0.192, +0.195 for g = 1, 2, 4, 8, 16, 64, 128 (`U3del*`); as it was at a random time 64–191
-   generations ago, redrawn every generation: +0.188 (`U3rnd`); each cell's own history, the cells shifted against
-   one another: +0.201 (`U3cell`); the same cells of another hull: +0.193 (`U3twin`); coins: +0.197 (`U3`).
-   Seven images with gump's own space-time law, or parts of it, cost exactly what coins cost (mean +0.192 ± 0.003
-   against +0.197 ± 0.005). What coins lack is not memory and not in-plane structure. A lag of one generation is
-   worse than coins, a lag of two better: the coupling has a period-two signature.
+| row | what sees coins where | Δ |
+|---|---|---:|
+| `only1` … `only6` | everybody, at the core of layer j alone (deeper layers real) | +0.364, +0.227, **+0.185**, **+0.0114 ± 0.0028** (10⁷ gen., two seeds), +0.003, +0.014 |
+| `A3`, `A4` | everybody, at the core from depth 3 (4) down: column A | +0.164, **+0.0046 ± 0.0028** (10⁷ gen., two seeds; dips +0.5%, deadliness −0.9%) |
+| `U33` | layers 0–2, at layer 3 (layer 3 and below stay real and read real cells) | +0.199 |
+| `E13` | layer 1's one read of layer 3 (far link), alone | +0.095 |
+| `E23` | layer 2's two reads of layer 3 (triangle), alone | +0.168 |
+| `E24` | layer 2's one read of layer 4 (far link), alone | +0.0271 ± 0.0028 (10⁷ gen., two seeds) |
+| `E34` | layer 3's two reads of layer 4, alone (layer 2 sees the real layer 4) | +0.0160 ± 0.0030 (8 × 10⁶) |
 
-(Sections on the mechanism, the proof and the scores follow as the rows come in.)
+- **The cliff is a property of layer 3 itself**: nine coin cells there cost +0.185, nine in layer 4 cost +0.011, a
+  factor 16 ± 4, and the whole d = 3 excess is what layers 0–2 see at those nine cells (`U33`).
+- **Layer 4 is small, not nothing**: +0.0114 ± 0.0028 for layer 4 alone (4 σ), +0.027 when only layer 2 reads the
+  coins. The published d = 4 rows (+0.004 ± 0.007, +0.007 ± 0.004) could not resolve it.
+- The costs do not add: the two reads of layer 3 cost 0.095 + 0.168 separately and 0.199 together; at layer 4 a
+  coin read by layer 2 alone (+0.027) or by layer 3 alone (+0.016) costs MORE than the same coin read by both
+  (+0.011): a private coin also breaks what its readers have in common.
 
-## Not checked (so far)
+## 3. Texture is worth nothing; only being in step with the layers above counts [measured]
 
-One seed per row; 63 cells; wrapped faces; the link correlations (`NZD_XC`) are checked by identities only.
+Layers 0–2 see the core of layers ≥ 3 ("0-2:3-99") not as coins but through an image with gump's own law:
+
+| image seen by layers 0–2 | Δ |
+|---|---:|
+| fresh coins (`U3`) | +0.197 |
+| the cells as they really were g generations ago, g = 1, 2, 3, 4, 5, 6 (`U3del*`) | **+0.285**, **+0.141**, +0.202, +0.191, +0.192, +0.189 |
+| … g = 8, 16, 64, 128 | +0.183, +0.193, +0.192, +0.195 |
+| a past state at a random time 64–191 generations ago, redrawn every generation (`U3rnd`: gump's spatial law in every generation, no continuity in time) | +0.188 |
+| each cell's own history, the cells shifted against one another by up to 127 generations (`U3cell`: every cell's memory, no spatial law) | +0.201 |
+| the same cells of another, independent hull (`U3twin`: gump's whole space-time law) | +0.193 |
+
+Eleven images that have gump's own statistics in full or in part and are not in step with the present give the
+same excess as coins: weighted mean +0.1926 ± 0.0025, χ² 12.7 on 10 (g ≥ 3, random time, shifted cells, other hull;
+`collect.py --pool 9 U3del3 U3del4 U3del5 U3del6 U3del8 U3del16 U3del64 U3del128 U3rnd U3cell U3twin`) against
++0.197 ± 0.005. **What coins lack is neither memory nor in-plane structure nor density: it is being in step with layers
+0–2 now.** That link is two generations long: a lag of one generation is worse than coins (+0.285), a lag of two
+keeps 28% of it (+0.141), three or more keep nothing (± 0.007).
+
+## 4. Which side must hear which [measured]
+
+The same nine cells of layer 3, cut the other way: the core of layer 3 reads coins in place of its neighbours above
+while everybody reads layer 3 itself as it is (4 × 10⁶ generations, ± 0.004):
+
+| row | cut | Δ |
+|---|---|---:|
+| `D31` | layer 3 does not hear layer 1 (its far-up cell) | +0.0275 |
+| `D32` | layer 3 does not hear layer 2 (its triangle above) | +0.091 |
+| `UD33` | both: layers 0–2 see coins at layer 3 and layer 3 sees coins at layers 1–2 | +0.224 |
+
+A layer 3 that is real, present and read by everybody still costs the face +0.09 when it cannot hear layer 2: it is
+then out of step with what layer 2 holds. Hearing layer 1 through the far link matters three times less (+0.03),
+although being heard by layer 1 through the same link costs +0.095. Layer 3 reading coins from BELOW (`E34`) costs
++0.016: six times less than reading them from above, on the same kind of link.
