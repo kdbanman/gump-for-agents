@@ -38,15 +38,15 @@ the oracle's half of their tie, and the reviewer's own transliteration of the Le
 
 | item | Lean (`Gump/Basic.lean`) | `docs/AUTOMATON.md`, `reference/oracle.py` | same |
 |---|---|---|---|
-| point, cell | `Pt` = ℤ³ (l.16); `Pt.isCell` (l.33): exactly one odd coordinate | §1 doubled coordinates; `masks` | yes |
+| point, cell | `Pt` = ℤ³ (l.15); `Pt.isCell` (l.33): exactly one odd coordinate | §1 doubled coordinates; `masks` | yes |
 | orientation | `Pt.axis` (l.39): the odd coordinate | the normal axis | yes on cells (on a non-cell the value is arbitrary and unused) |
 | neighbours | `offsets` (l.43): 12 triples per axis; `nbrs p` = `p + offsets p.axis` | `offsets(axis)`: ±2e_b ± 2e_c and ±e_a ± e_b, ±e_a ± e_c | yes: the 36 triples parsed from the file equal `oracle.offsets` as sets, 12 distinct per axis (`rule_tie.py`) |
-| rule | `rule` (l.62): alive → 3 ≤ n ≤ 5, dead → n = 4 or 5 | B45/S345 | yes |
-| generation | `step c p = p.isCell && rule (c p) (count c p)` (l.66), synchronous; `run` | `oracle.step` | yes |
+| rule | `rule` (l.64): alive → 3 ≤ n ≤ 5, dead → n = 4 or 5 | B45/S345 | yes |
+| generation | `step c p = p.isCell && rule (c p) (count c p)` (l.68), synchronous; `run` | `oracle.step` | yes |
 
 Differences that are not errors. A Lean configuration is any function ℤ³ → Bool on the **infinite lattice**; the
 oracle is an H³ array with wrap-around. Points that are not cells may be "alive" in a Lean configuration; `step`
-kills them and no cell ever reads one (`nbrs_isCell`, `Gump/Spec.lean:89`). The oracle's torus is a separate
+kills them and no cell ever reads one (`nbrs_isCell`, `Gump/Spec.lean:88`). The oracle's torus is a separate
 theorem for even H (`Torus.lift_tstep`, `Gump/Torus.lean:45`: `tstep`, a transcription of `oracle.step`, equals
 `step` on the periodic configuration; the transcription is right by reading). The odd-H legacy seam is not modelled.
 `Gump/Spec.lean` restates the definitions in the oracle's terms as four theorems (`mem_offsets_iff` l.29,
@@ -82,7 +82,7 @@ Run here (Python only, one core):
 
 Not run: `gumpcheck` (both modes), `TorusCheck.lean`, the mutant controls, anything that needs Lean.
 
-**The statements on the oracle's rule** (`blastlean/laws_oracle.py`, 12 s; objects rebuilt from the Lean definitions
+**The statements on the oracle's rule** (`blastlean/laws_oracle.py`, under 15 s; objects rebuilt from the Lean definitions
 as read, data lists parsed from the Lean files; infinite wires cut and compared only where the cut cannot have
 reached). All pass:
 
@@ -109,8 +109,11 @@ reached). All pass:
 Signatures were read in the sources; `STATEMENTS.md` (217 rows) was used as an index after
 `python3 statements.py --check` confirmed here that it is what the script copies from the sources at this commit.
 The core package has no `variable` line at all, so every core signature is complete as printed. In the Mathlib
-package section variables carry hypotheses in some files (`ChainKagome`, `ChainTorus`, `LinkUnique`, `LinkNoCert`,
-`LinkWrappedFull`, …); the headline theorems below lie outside those sections and were read whole.
+package section variables carry hypotheses in twelve files (`ChainKagome`, `ChainSharp`, `ChainTorus`, `DiceCert`,
+`DiceHull`, `DiceHullAll`, `DiceSym`, `LinkHull`, `LinkNoCert`, `LinkUnique`, `LinkWrapped`, `LinkWrappedFull`); the
+headline theorems below were each located against the `section` … `end` lines of their file, lie outside those
+sections, and were read whole. A theorem of those files that is *not* in the table should be read with its section's
+`variable` lines before it is quoted.
 
 "Faithful" compares the Lean statement with the README's row (and with the abridged report given to the lead).
 
@@ -210,7 +213,7 @@ Searched: every `.lean` file under `research/blast/lean/` (both packages, `Check
 | `macro`, `elab`, `syntax`, `notation`, `macro_rules` | none | |
 | `set_option` | `linter.unusedSectionVars false` (28), `linter.unusedSimpArgs false` (2), `maxRecDepth 100000` (25), `maxHeartbeats 4000000` / `1000000` (21) | linters and resource limits; nothing that touches the kernel |
 | `decide +kernel` | 27 in core, 194 in the Mathlib package | the kernel evaluates a closed Boolean check (base runs on the bit-parallel steppers, certificates). No axiom is added; the trust is in the kernel and its built-in arithmetic on natural numbers |
-| `Decidable` instances | 12, each `unfold …; infer_instance`, `Finset.decidableNonempty` or `Classical.decPred` | ordinary |
+| `instance` declarations | 13: eleven `Decidable`/`DecidablePred`, each `unfold …; infer_instance` (`CallUnion.lean:27, 34`; seven in `LinkHullGen.lean`), `Finset.decidableNonempty` (`ChainLemma0.lean:76`) or `Classical.decPred` (`ChainInst.lean:128`); `Add Pt` (`Basic.lean:21`); `Fintype Orient` (`ChainKagome.lean:36`) | ordinary |
 | `attribute [instance]` | one (`ChainSSM.lean:45`, three structure fields) | ordinary |
 | lakefile options | none; toolchain pinned `leanprover/lean4:v4.36.0`, Mathlib pinned by revision in the manifest | |
 
@@ -226,8 +229,9 @@ the root, every `Gump/*.lean` module and `gumpcheck`; no "declaration uses 'sorr
 forms (a whitelist: a wrapped line, a warning or an extra axiom fails it) and at least one line is printed; the
 2012 logs of sides 8, 9, 10 equal line for line; three soups, 60 generations each, with the count checked. With
 `--long`: side 11, `difftest.sh --quick`, the census. With `--mathlib`: the same build, grep and whitelist for the
-Mathlib package. Each step's exit status reaches the verdict (the three defects its referee found on 2026-11-24,
-checks behind pipes and a start that failed on a fresh clone, are repaired in this version, by reading).
+Mathlib package. Each step's exit status reaches the verdict (the three defects its referee found on 2026-11-24:
+checks behind pipes, a start that failed on a fresh clone, and `gumpcheck states` passing an empty file, are
+repaired in this version, by reading).
 
 Could it print success without the build having checked everything it names?
 
@@ -318,7 +322,7 @@ on an independent reading of the definitions the catalogue laws hold on the orac
     python3 -B object_tie.py      # the Lean cell lists against the catalogue's JSON
     L=../../scratch/blast-wt3/research/blast/lean; S=../../scratch/audit_lean; mkdir -p $S
     for s in 1 2 3; do python3 -B $L/oracle_states.py $S/soup$s.txt $s 60 $((4+s)) 0.4; done
-    python3 -B laws_oracle.py     # 12 s: the statements at small sizes ("states" needs the three files above)
+    python3 -B laws_oracle.py     # under 15 s: the statements at small sizes ("states" needs the three files above)
     (cd $L && python3 -B statements.py --check)
 
 `run.log` holds the output of the first, second and fourth command as run for this review. The scripts read the
