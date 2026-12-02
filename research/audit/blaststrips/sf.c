@@ -22,7 +22,8 @@
  * One line of output: the counts, then age=LO:D:E (t3 booking by age bins LO*2^j), the delay from the first wall to
  * the death, and the smallest of the face populations at the first wall (fwmin) and in ordinary time (ordmin);
  * for sealed sets found by the periodic search while no wall was present: the delay to the face death if no wall
- * ever came (kdelay_nowall) and to the first wall if one came (k2wall).  Delays are binned by 1 + floor(log2).
+ * ever came (kdelay_nowall) and to the first wall if one came (k2wall), and their sizes in cells (ksize; three
+ * layers of a winding diagonal hold 3n/nlayers cells).  Delays are binned by 1 + floor(log2).
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -209,7 +210,7 @@ int main(int argc, char **argv) {
   u64 D_all = 0, D_t3 = 0, D_same = 0, D_k = 0, D_konly = 0, multi = 0, young = 0, periodic = 0;
   u64 E_all = 0, E_t3 = 0, E_k = 0, NFW = 0, NKP = 0, NKP_not3 = 0, ksum = 0, kcnt = 0;
   static u64 Dbin[NBIN], Ebin[NBIN], hfw[MAXP], hord[MAXP], hdelay[64], hkd[64], hkw[64];
-  u64 tsnap = 0, tsnas = 0;
+  u64 tsnap = 0, tsnas = 0; static u64 hks[4097];
   double delaysum = 0; u64 delayn = 0;
   for (int r = 0; r < NREP; r++) reseed(A, r);
   memcpy(snap, A, sizeof(v8) * (n + 1)); memcpy(snas, A, sizeof(v8) * (n + 1));
@@ -249,7 +250,8 @@ int main(int argc, char **argv) {
         int s = __builtin_ctzll(m), r = w * 64 + s;
         if (gK[r]) continue;
         gK[r] = g;
-        if (g - born[r] >= T0) { NKP++; NKP_not3 += !gT3[r]; }
+        if (g - born[r] >= T0) { NKP++; NKP_not3 += !gT3[r];
+          if (!gT3[r]) { int c = 0; for (int i = 0; i < n; i++) c += bitof(K, i, r); hks[c < 4096 ? c : 4096]++; } }
       }
     }
     { v8 d = (v8){0}, ds = (v8){0};
@@ -300,6 +302,11 @@ int main(int argc, char **argv) {
   for (int j = 0; j < 64; j++) if (hkd[j]) printf("%d:%llu,", j, (unsigned long long)hkd[j]);
   printf(" k2wall_log2=");
   for (int j = 0; j < 64; j++) if (hkw[j]) printf("%d:%llu,", j, (unsigned long long)hkw[j]);
+  { u64 tot = 0, acc = 0; int mn = -1, q10 = -1, q50 = -1;      /* sizes of the sealed sets found with no wall present */
+    for (int c = 0; c <= 4096; c++) tot += hks[c];
+    for (int c = 0; c <= 4096; c++) if (hks[c]) { if (mn < 0) mn = c; acc += hks[c];
+      if (q10 < 0 && 10 * acc >= tot) q10 = c; if (q50 < 0 && 2 * acc >= tot) q50 = c; }
+    printf(" ksize_min=%d ksize_q10=%d ksize_q50=%d", mn, q10, q50); }
   printf(" fwmin_mean=%.1f fwmin_q10=%.0f fwmin_q50=%.0f ordmin_mean=%.1f ordmin_q01=%.0f ordmin_q10=%.0f ordmin_q50=%.0f age=",
          hmean(hfw), quant(hfw, 0.1), quant(hfw, 0.5), hmean(hord), quant(hord, 0.01), quant(hord, 0.1), quant(hord, 0.5));
   for (int j = 0; j < NBIN; j++) if (Ebin[j]) printf("%llu:%llu:%llu,", (unsigned long long)(T0 << j),

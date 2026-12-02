@@ -146,6 +146,9 @@ for v in names:
             print(f'              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall '
                   f'came before it or a sealed set was found 32 or more generations before it: {fm(v32)} ({int(D32)} deaths; {late} deaths moved); cut - wall {v32[0] - w[0]:+.4f}')
     print(f'              wall -> death delays: {sh(hd)};  sealed set (no wall) -> death with no wall ever: {sh(hk)};  sealed set -> first wall: {sh(hw)}')
+    if p['pk'] and 'ksize_min' in d0 and Lr:
+        print(f'              sealed sets found with no wall present, cells: least {d0["ksize_min"]}, q10 {d0["ksize_q10"]}, median {d0["ksize_q50"]} '
+              f'(a straight wall of three layers: {3 * int(d0["n"]) // (2 * Lr)} cells)')
     print(f'              first seed: delay_log2 {d0["delay_log2"]}  fwmin mean {d0["fwmin_mean"]} q10 {d0["fwmin_q10"]} q50 {d0["fwmin_q50"]}; '
           f'ordmin mean {d0["ordmin_mean"]} q01 {d0["ordmin_q01"]} q10 {d0["ordmin_q10"]} q50 {d0["ordmin_q50"]}')
 
