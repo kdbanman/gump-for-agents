@@ -124,6 +124,9 @@ the closed-form chain, repair at L = 4" is incomplete for Theorem 2: see the wal
 
 ## 3. Theorem 1, step by step
 
+Every row is **[proved here]** in the sense that I re-derived the step from the definitions before reading any
+referee; the argument is the text's own unless a detail is given. The numerical support is in §5.
+
 | step (PROOF.md) | verdict |
 |---|---|
 | Lemma 1: n = k + b ≤ 5, so B45/S345 is "s + b ≥ 4" | correct as written [proved here; checked against the oracle, §1] |
