@@ -54,7 +54,7 @@ def rates():
     return a
 
 
-def game(tmax, units=4):
+def game(tmax, units=4, terminal='empty'):
     nb = nblist()
     a = rates()
     af = np.array([[float(v) for v in row] for row in a])
@@ -104,6 +104,8 @@ def game(tmax, units=4):
     P1 = np.prod(np.where(yb[None, None, :, :] == 1, p1[:, :, None, :], 1 - p1[:, :, None, :]), axis=3)
     P2 = np.prod(np.where(yb[None, None, :, :] == 1, p2[:, :, None, :], 1 - p2[:, :, None, :]), axis=3)
     V = np.zeros(N); V[0] = 1.0                            # f = 1[x empty]; state index y = y1 + 64 y2
+    if terminal == 'halfempty':                            # f_0 = 1[some half empty] (b2tube PROOF2.md Lemma M (d))
+        V = (((xs & ((1 << h) - 1)) == 0) | ((xs >> h) == 0)).astype(float)
     xX = sum(1 << idx[(0, u)] for u in range(units))
     out = []
     for t in range(1, tmax + 1):
@@ -118,6 +120,11 @@ def game(tmax, units=4):
             newV[c0:c0 + 256] = E.reshape(E.shape[0], -1).max(1)
         V = newV
         out.append(V[xX])
+        if terminal == 'halfempty':
+            Vm2 = V.reshape(1 << h, 1 << h)                # [y2, y1]
+            m0 = np.maximum(Vm2.max(axis=0), Vm2.max(axis=1))   # half-state hh: max over the other half, both sides
+            print(f'T={t:2d}  nec = min over non-empty half-states of m_0 = {m0[1:].min():.4f}', flush=True)
+            continue
         print(f't={t:2d}  V_t(x_X) = {V[xX]:.7f}   min over non-empty starts {V[1:].min():.6f}', flush=True)
     return out
 
@@ -127,5 +134,7 @@ if __name__ == '__main__':
         nb = nblist()
         for o in range(3):
             print(f'N({NAMES[o]}_u) = ' + ', '.join(f'{NAMES[o2]}_(u{du:+d})' for (o2, du) in nb[o]))
+    elif sys.argv[1] == 'nec':
+        game(int(sys.argv[2]), terminal='halfempty')
     else:
         game(int(sys.argv[2]))

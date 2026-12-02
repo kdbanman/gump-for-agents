@@ -1,0 +1,9 @@
+R = 4 units (12 cells); boundary 5 + 5 cells: left [(0, -2), (0, -1), (1, -2), (1, -1), (2, -1)] right [(0, 4), (0, 5), (1, 4), (2, 4), (2, 5)]
+T= 1  nec = min over non-empty half-states of m_0 = 0.4420
+T= 2  nec = min over non-empty half-states of m_0 = 0.5208
+T= 3  nec = min over non-empty half-states of m_0 = 0.6063
+T= 4  nec = min over non-empty half-states of m_0 = 0.6638
+T= 5  nec = min over non-empty half-states of m_0 = 0.7183
+T= 6  nec = min over non-empty half-states of m_0 = 0.7645
+T= 7  nec = min over non-empty half-states of m_0 = 0.8031
+T= 8  nec = min over non-empty half-states of m_0 = 0.8354
