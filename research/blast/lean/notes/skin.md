@@ -307,7 +307,8 @@ so killing them early changes no eigenvalue.
 **Wrapped faces in general**: λ < 1 is not proved. [measured, `skin_frozen.py torus`, SAT with a positive
 control]: on the tori (1,0),(0,1); (1,0),(0,2); (1,1),(0,2); (2,0),(0,2); (1,0),(0,3); (1,1),(0,3); (2,1),(0,3);
 (3,0),(0,3); (2,0),(0,4); (4,1),(0,4) at d = 4 and 5 there is no state with a live face cell and a live band cell
-that every coin pattern fixes, and no pair x → y → x with every coin pattern. [argument, not in Lean] for fixed
+that every coin pattern fixes, and no pair x → y → x with every coin pattern; at d = 4 on the eight tori with
+H·D ≤ 9, no coin-proof cycle of period 3, 4 or 6 either (the same encoding finds the hull's at period 4). [argument, not in Lean] for fixed
 states on every wrapped face: a live cell of layer d − 1 has three coin neighbours, so all tails and all heads
 give it r and r + 3 live neighbours, not both in {3, 4, 5}: dead; a dead one with r live real neighbours sees r,
 r + 1 (only the coin layer d + 1 heads) and r + 3, none of which may be 4 or 5, and r ≤ 3 (its in-layer

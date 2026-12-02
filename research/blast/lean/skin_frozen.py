@@ -276,8 +276,12 @@ def torus():
             F = 3 * H * D
             band = list(range((d - 3) * F, d * F))
             r = [coin_proof_cycle(real, coin, red, F, band, p) for p in (1, 2)]
+            more = ''
+            if d == 4 and H * D <= 9:
+                r3 = [coin_proof_cycle(real, coin, red, F, band, p) for p in (3, 4, 6)]
+                more = ', coin-proof cycles of period 3, 4, 6: ' + ' '.join('FOUND' if v else 'none' for v in r3)
             print(f'torus ({H},{K}),(0,{D}) d={d}: coin-proof fixed state {"FOUND" if r[0] else "none"}, '
-                  f'coin-proof period-2 pair {"FOUND" if r[1] else "none"}', flush=True)
+                  f'coin-proof period-2 pair {"FOUND" if r[1] else "none"}' + more, flush=True)
 
 
 def surround_skin(R, d, kind='surround'):
