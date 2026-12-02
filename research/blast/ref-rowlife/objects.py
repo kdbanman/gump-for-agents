@@ -107,7 +107,6 @@ def torus_H(per):
 
 
 def images(p, v, H):
-    n = H // (abs(v[0]) + abs(v[1]) + abs(v[2])) * 2  # v has two entries +-per; H/per images
     per = max(abs(c) for c in v)
     return {tuple((p[i] + t * v[i]) % H for i in range(3)) for t in range(H // per)}
 
@@ -452,3 +451,42 @@ def wall(kind, n, steps, rho1, rho2, seed=6):
 
 if __name__ == '__main__' and sys.argv[1] == 'wall':
     wall(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]))
+
+
+def fullcoins(kind, n):
+    """If EVERY cell one and two layers beneath were a coin (not only those beneath the vessel), how many vessel or
+    coin neighbours could an in-layer non-vessel cell have?  (>= 4: it could be born.)"""
+    if kind == 'line':
+        real, v = line_obj(n); red = lambda p: red_line(n, p)
+    else:
+        real, v = row_obj(n); red = lambda p: red_row(n, p)
+    reps = set(red(p) for p in real)
+    s0 = LAYER(real[0])
+    best = 0
+    for p in real:
+        for q in nbrs(p):
+            r = red(q)
+            if r in reps or LAYER(r) != s0:
+                continue
+            c = sum(1 for u in nbrs(r) if red(u) in reps or LAYER(u) in (s0 - 2, s0 - 4))
+            best = max(best, c)
+    print(f"{kind} n={n}: with full coin layers beneath, an in-layer non-vessel neighbour of the vessel has up to "
+          f"{best} live-able neighbours ({'can' if best >= 4 else 'cannot'} be born)")
+
+
+if __name__ == '__main__' and sys.argv[1] == 'fullcoins':
+    fullcoins(sys.argv[2], int(sys.argv[3]))
+
+
+def twoH(kind, n, H2, samples=300, seed=7):
+    """the torus embedding does not depend on H: H = torus_H vs H2 (another multiple of the period)"""
+    V1, V2 = Vessel(kind, n), Vessel(kind, n, H=H2)
+    A, M = len(V1.real), len(V1.coin)
+    rnd = random.Random(seed)
+    mism = sum(V1.oracle_next(x, w)[0] != V2.oracle_next(x, w)[0]
+               for x, w in ((rnd.randrange(2 ** A), rnd.randrange(2 ** M)) for _ in range(samples)))
+    print(f"{kind} n={n}: oracle.step read at the vessel, H={V1.H} vs H={H2}: {mism} / {samples} differ")
+
+
+if __name__ == '__main__' and sys.argv[1] == 'twoH':
+    twoH(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))

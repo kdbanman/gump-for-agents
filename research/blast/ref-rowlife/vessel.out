@@ -22,3 +22,8 @@ row n=6 rho=(0.98,0.98): 2000 steps of the vessel chain (restart from full at de
 row n=6 rho=(0.44,0.42): 2000 steps of the vessel chain (restart from full at death): in-layer non-vessel cells gump makes alive per step 0.469 (per period), steps with at least one 685
 line n=8 rho=(0.9283,0.9283) 1000 steps: live in-layer non-vessel neighbours after one oracle step: mean 0.000 per step (steps with any: 0); live cells above: 0
 row n=4 rho=(0.965,0.965) 1000 steps: live in-layer non-vessel neighbours after one oracle step: mean 1.820 per step (steps with any: 649); live cells above: 0
+line n=6: with full coin layers beneath, an in-layer non-vessel neighbour of the vessel has up to 4 live-able neighbours (can be born)
+row n=3: with full coin layers beneath, an in-layer non-vessel neighbour of the vessel has up to 5 live-able neighbours (can be born)
+line n=3: oracle.step read at the vessel, H=12 vs H=24: 0 / 300 differ
+row n=2: oracle.step read at the vessel, H=12 vs H=24: 0 / 300 differ
+line n=2: oracle.step read at the vessel, H=12 vs H=16: 0 / 300 differ

@@ -16,4 +16,9 @@ python3 objects.py wall row 6 2000 0.98 0.98
 python3 objects.py wall row 6 2000 0.44 0.42
 python3 objects.py free line 8 1000 0.9283 0.9283
 python3 objects.py free row 4 1000 0.965 0.965
+python3 objects.py fullcoins line 6
+python3 objects.py fullcoins row 3
+python3 objects.py twoH line 3 24
+python3 objects.py twoH row 2 24
+python3 objects.py twoH line 2 16
 } > vessel.out 2>&1
