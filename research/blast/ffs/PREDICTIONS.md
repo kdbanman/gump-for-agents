@@ -42,3 +42,17 @@ not yet scored at the planned effort); the s.d. of one replication at 63 cells w
     generations stays the same share of the mean population within 20% (63 cells: median 14 of 31.2 = 0.45), i.e.
     the crash is face-wide at 84 too: **60%**. The median time from the last normal generation (population at or
     above the mean) to the empty face grows by less than 30% (63 cells: 9 generations): **60%**.
+
+## Block 3, 2026-12-02 04:58 UTC (before the first run of `ffr.c`, the resampled lookback)
+
+Seen since block 2: 45 cells d = 3: 9.9765 +- 0.0093 against brute 9.9920 +- 0.0076 of the same runs; the carriers
+of a death at 63 cells cross the first level by a one-generation fall from a slightly over-full skin (face 33.7 ->
+17.8, layers 1-3 down by 12, 9, 5 cells), and fresh coins change the face's population three generations later in
+84% of clones (by 2.5 cells on average; half of them miss the crossing).
+
+15. `ffr` with K = 1 accepts every attempt (the replay is deterministic at d = 4) and agrees with `ffs`: **90%**.
+16. `ffr` with K = 3 or 4 is unbiased at 45 cells (within 3 errors of the brute count of its own basin runs, with at
+    least 20 replications): **80%**.
+17. At 63 cells, G0 = 5,000, M = 30,000 (where `ffs` has a single-replication s.d. of about 0.65), `ffr` with K = 3
+    has an s.d. at most half of that: **35%**; with the best K in 2..5, at most a third: **20%**.
+18. Mean acceptance at K = 3, d = 4, 63 cells lies in [0.3, 0.7]: **70%**.
