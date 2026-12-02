@@ -121,6 +121,8 @@ down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055)
 (17.974, −0.167), true, true; 47 false (22.879), true, true; 48 **true** (23.091, −0.248), true, true; 49 **true**
 (0.2132), false (0.2044); 50 false (17.250, −0.289), true; 51 true (+0.014), false. Block 11: 52 true (22.102 < 22.5405), false (−0.439); 53 **true** (0.2021, −0.0066); 54 **true** (0.0111 > 0), **true**
 (|0.0111 − 0.0079| = 0.0032); 55 true (+0.024 over 6 ≤ p ≤ 10; rows 6, 7 below 2,000 counts, read from rule P's rows); 56 false (rows reach p = 16), **true** (+0.009 at x = 0.15–0.19); 60 **true** (23.214, −0.126), true.
+Block 15: 65 false (Pt84 = 17.056, −0.262), true; the formula's tube discount at 84 cells, Pt84 − Pw84 = −0.194, against
+gump's 17.3175 − 17.5387 = −0.221 (not forecast). 66, 67 pending.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
 
