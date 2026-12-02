@@ -122,3 +122,9 @@ Transplant of the dying state's face and layer 1, split by the rim: the outer ba
 37. With the coins within two layers of the face (d = 1 or 2), the death-conditioned coins are NOT ordinary: some
     depth-and-lag excess beyond 4 s.e. and D_prod above 0.05 nats, at both d = 1 and d = 2: **70%**.
 38. At d = 3, D_prod over 24 lags is below 0.02 nats: **55%**.
+
+## Block 11, 2026-12-02 06:55 UTC (before the brute-force counts at 84 cells: `dr84` (d = 4, trig) and `b84_d6_*` (d = 6, nzd))
+
+39. The brute-force count of the d = 4 chain at 84 cells (`dr84`, about 400 deaths) lies above gump's 18.141 by more
+    than 0.03: **50%**.
+40. skin(6) - skin(4) at 84 cells (brute counts) is below -0.03: **35%**; within +-0.05: **55%**.
