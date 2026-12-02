@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+"""SG36 re-derived with the audit's own stepper (tube.py): the guns at C <= 39 that the echo E leaves standing.
+
+    python3 sg36.py stream               the stream S (the (5f) train with the kind H put on every rake at generation
+                                         1): period, rigidity, and what it differs from the train by
+    python3 sg36.py survive [G]          each of the review's 34 guns, each of E, N1, EE (and U): watched to
+                                         generation G (default 1000) on a train long enough to be exact for the
+                                         semi-infinite one; and the exact-orbit test of the changed gun on S
+    python3 sg36.py list LIST.json       own dedup key on a list of gun caps (the output of the review's enum7.py)
+    python3 sg36.py all LIST.json [G] [SIGNALS]
+                                         every distinct gun of the list, each signal (default E,N1,EE,U), classified
+                                         at generations G-12..G (default G = 600); writes all_G.json to the scratch
+    python3 sg36.py late LIST.json G2    the guns that `all` left unsettled under E, run to generation G2
+    python3 sg36.py clock [N ...]        the line gun 723 + N units + end 70 with E alone: least period of the whole
+                                         array and its onset (states compared); default: every even N from 80 to 120
+    python3 sg36.py clockguns            N = 80: each of the 34 guns with end 70; gun 723 with the 125 caps
+
+A gun is given as its cells of units >= 6 at generation 0 with the (5f) train on units < 6.  Signals are put on at
+generation 1 at unit -18 (24 units down the stream), as the push and the review did.  The train is cut at unit ulo and
+the array ends there, so a unit u is exact for the semi-infinite train at generation t when u >= ulo + t + 3 (one unit
+per generation); every comparison is made on exact units only.
+"""
+import sys, os, json, time
+from collections import Counter
+import numpy as np
+import tube as T, objs
+
+KS = objs.KS
+SCR = os.path.join(T.ROOT, 'research', 'scratch', 'audit_sigc')
+os.makedirs(SCR, exist_ok=True)
+SIG_UNIT = KS - 24
+UB = 24                                   # the array's top unit (asserted dead: nothing reaches it, T2 on x+-y-z <= 39)
+
+
+def ring_patterns(cells1, flips=()):
+    """A 2-unit-periodic state given at generation 1 on a ring of 96 units -> P[t % 4][parity] = cells of one unit
+    relative to that unit, after checking period 4 in time, period 2 in space, and the rigid motion."""
+    R = T.Tube(0, 96, ring=True)
+    s = R.arr(cells1); R.flip(s, flips)
+    seq = {1: s}
+    for g in range(2, 10):
+        seq[g] = R.step(seq[g - 1])
+    assert np.array_equal(seq[5], seq[1]) and np.array_equal(seq[9], seq[5]), 'not of period 4'
+    least = min(p for p in (1, 2, 4) if np.array_equal(seq[1 + p], seq[1]))
+    P = {}
+    for g in range(1, 5):
+        U = R.units(seq[g])
+        assert all(np.array_equal(U[k], U[k % 2]) for k in range(96)), 'not of period 2 units'
+        assert np.array_equal(np.roll(U, -1, axis=0), R.units(seq[g + 2])), 'two generations are not one unit down'
+        P[g % 4] = [frozenset(R.base[i] for i in np.nonzero(U[par])[0]) for par in (0, 1)]
+    return P, least
+
+
+_pat = {}
+
+
+def patterns():
+    """Train and S, as [units parity] cell sets per generation mod 4."""
+    if not _pat:
+        R = T.Tube(0, 96, ring=True)
+        tr1 = R.cells(R.step(R.arr(objs.train0('5f', 0, 96))))
+        H = objs.kinds5f()['H']
+        _pat['train'], _pat['train_period'] = ring_patterns(tr1)
+        _pat['S'], _pat['S_period'] = ring_patterns(tr1, [T.tr(c, 2 * k) for k in range(48) for c in H])
+    return _pat
+
+
+def pat_arr(tb, name, t, ua, ub):
+    """[ub - ua, nc] array of the pattern on units ua..ub-1 at generation t."""
+    P = patterns()[name][t % 4]
+    rows = []
+    for par in (0, 1):
+        r = np.zeros(tb.nc, np.uint8)
+        for c in P[par]:
+            r[tb.bi[c]] = 1
+        rows.append(r)
+    return np.array([rows[u % 2] for u in range(ua, ub)])
+
+
+def stream():
+    p = patterns()
+    print(f'train: least period {p["train_period"]}; S: least period {p["S_period"]}; both of period 2 units and rigid (two generations = one unit down), ring of 96 units')
+    for t in (1, 2, 3, 0):
+        tr_, S_ = p['train'][t], p['S'][t]
+        print(f'   generation {t} mod 4: train {len(tr_[0])}+{len(tr_[1])} cells per two units, S {len(S_[0])}+{len(S_[1])}; '
+              f'S minus train: even unit {sorted(S_[0] - tr_[0])}, odd unit {sorted(S_[1] - tr_[1])}; train minus S: even {sorted(tr_[0] - S_[0])}, odd {sorted(tr_[1] - S_[1])}')
+    # one H on one rake of the plain train: what it is, locally, where it has got to
+    R = T.Tube(0, 96, ring=True); H = objs.kinds5f()['H']
+    a = R.step(R.arr(objs.train0('5f', 0, 96))); b = a.copy(); R.flip(b, [T.tr(c, 40) for c in H])
+    for g in range(2, 42):
+        a = R.step(a); b = R.step(b)
+    d = np.nonzero((R.units(a) != R.units(b)).any(1))[0]
+    print(f'   a single H put on at unit 40 at generation 1: at generation 41 the run differs from the train on units {list(map(int, d))} '
+          f'({int((R.units(a) != R.units(b)).sum())} cell(s)): one hole, moving with the train')
+
+
+def setup(G, margin=44):
+    ulo = -(G + margin); ulo -= ulo % 2
+    tb = T.Tube(ulo, UB)
+    base = tb.arr(objs.train0('5f', ulo, KS))
+    return tb, base, ulo
+
+
+def run_gun(tb, base, cap, sig, G, keep_from):
+    """The gun on the cut train, the signal's cells flipped at generation 1; returns {t: units array} for
+    t >= keep_from, and the undisturbed generation-0 state."""
+    s0 = base.copy()
+    for c in cap:
+        s0[tb.idx(tuple(c))] = 1
+    s = tb.step(s0)
+    if sig is not None:
+        tb.flip(s, [T.tr(c, SIG_UNIT) for c in objs.kinds5f()[sig]])
+    seq = {}
+    t = 1
+    while True:
+        if t >= keep_from:
+            seq[t] = tb.units(s).copy()
+        if t == G:
+            break
+        s = tb.step(s); t += 1
+    assert not tb.units(s)[-2:].any(), 'something reached the top of the array'
+    return seq, s0
+
+
+def survive(G):
+    guns = objs.guns34(); tb, base, ulo = setup(G); o = -tb.ua; t0_ = time.time(); ok = True
+    kept = 60
+    states = Counter(); onsets = []; lens = []
+    for i, cap in guns:
+        res = {}
+        und, _ = run_gun(tb, base, cap, None, 8, 1)
+        for sig in ('E', 'N1', 'EE', 'U'):
+            seq, _ = run_gun(tb, base, cap, sig, G, kept)
+            # (1) first generation t1 from which, at every generation up to G: units >= 0 repeat after 4 generations and
+            #     the 40 units below are S, cell for cell
+            good = {}
+            for t in range(kept + 4, G + 1):
+                per = np.array_equal(seq[t][o:], seq[t - 4][o:])
+                isS = np.array_equal(seq[t][o - 40:o], pat_arr(tb, 'S', t, -40, 0))
+                good[t] = per and isS
+            bad = [t for t in good if not good[t]]
+            t1 = (max(bad) + 1) if bad else kept + 4
+            alive = t1 <= G - 200
+            # (2) at generation G: how far down S reaches, and what is below it down to the exact horizon
+            ex = ulo + G + 3
+            U = seq[G]; S = pat_arr(tb, 'S', G, ex, 0); TR = pat_arr(tb, 'train', G, ex, 0)
+            eqS = (U[ex + o:o] == S).all(1); eqT = (U[ex + o:o] == TR).all(1)
+            k = len(eqS)
+            while k > 0 and eqS[k - 1]:
+                k -= 1
+            sbot = ex + k                                    # S on units sbot..-1
+            below_train = bool(eqT[:max(k - 4, 0)].all())    # the plain train, in step, from the horizon to 4 units below S
+            gunG = tb_cells(tb, seq[G - G % 4][o:], 0)
+            # changed: the gun region differs from the undisturbed gun at every phase
+            changed = all(not np.array_equal(seq[G][o + 2:], und[1 + j][o + 2:]) for j in range(4))
+            res[sig] = dict(alive=alive, t1=t1, sbot=sbot, below=below_train, gun=gunG, changed=changed)
+            # (3) exact orbit: the changed gun (units >= 0 at t*) on S cut at unit -60: after 4 generations units >= -24 are equal
+            if alive:
+                ts = G - G % 4
+                R = T.Tube(-64, UB)
+                a = R.zeros(); R.units(a)[4:64] = pat_arr(R, 'S', ts, -60, 0); R.units(a)[64:] = seq[ts][o:]
+                b = R.step(a, 4)
+                res[sig]['orbit'] = bool(np.array_equal(R.units(a)[40:], R.units(b)[40:])) and not R.units(b)[-2:].any()
+        three = [res[s] for s in ('E', 'N1', 'EE')]
+        same = len({r['gun'] for r in three}) == 1
+        good = all(r['alive'] and r.get('orbit') and r['changed'] and r['below'] for r in three) and same
+        ok &= good
+        states[(len(cap), len(three[0]['gun']))] += 1; onsets += [r['t1'] for r in three]; lens += [-r['sbot'] for r in three]
+        print(('PASS' if good else 'FAIL') + f' gun {i} ({len(cap)} cells): ' + '; '.join(
+            f'{s}: gun of period 4 with S on the 40 units below at every generation {res[s]["t1"]}..{G}, S on units {res[s]["sbot"]}..-1 at {G} with the plain train below it: {res[s]["below"]}, '
+            f'exact orbit {res[s].get("orbit")}, changed {res[s]["changed"]}' for s in ('E', 'N1', 'EE'))
+            + f'; the same changed gun for the three: {same} ({len(three[0]["gun"])} cells on units >= 0 at generation {G - G % 4})'
+            + f'; U: {"standing, firing S" if res["U"]["alive"] else "not"}', flush=True)
+    print(('ALL PASS' if ok else 'SOME FAIL') + f': {len(guns)} guns x (E, N1, EE) watched to generation {G} (train cut at unit {ulo}); onset of "gun of period 4, S below" '
+          f'{min(onsets)}..{max(onsets)}; S is {min(lens)}..{max(lens)} units long at generation {G} (= {min(lens) // 2}..{max(lens) // 2} rakes, each with its hole); '
+          f'(cells of the gun, cells of the changed gun): {dict(states)}; {time.time() - t0_:.0f} s')
+
+
+def tb_cells(tb, U, ua):
+    return frozenset(T.tr(tb.base[i], int(k) + ua) for k, i in zip(*np.nonzero(U)))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def canon(tb, base, cap, tp):
+    """Own key: the gun's orbit over the four generations, moved so that the lowest unit that ever differs from the
+    plain train is unit 0 (a move by u units goes with a shift of 2u generations)."""
+    s = base.copy()
+    for c in cap:
+        s[tb.idx(tuple(c))] = 1
+    S = []
+    for t in range(4):
+        S.append(tb.units(s).copy()); s = tb.step(s)
+    o = -tb.ua; lo = -30
+    u0 = min(int(np.nonzero((S[t][lo + o:o + KS + 2] != tp[t][lo + o:o + KS + 2]).any(1))[0][0]) for t in range(4)) + lo
+    return tuple(frozenset(T.tr(tb.base[i], int(k) + lo - u0) for k, i in zip(*np.nonzero(S[(t + 2 * u0) % 4][lo + o:])) if k + lo >= u0)
+                 for t in range(4))
+
+
+def distinct(listfile, verbose=True):
+    d = json.load(open(listfile)); assert d['complete'] and d['frame'] == '5f'
+    tb = T.Tube(-60, UB); base = tb.arr(objs.train0('5f', -60, KS))
+    tp = [pat_arr(tb, 'train', t, tb.ua, tb.ub) for t in range(4)]
+    seen = {}; out = []
+    for cap in d['list']:
+        k = canon(tb, base, cap, tp)
+        if k not in seen:
+            seen[k] = len(out); out.append([tuple(c) for c in cap])
+    mine = {canon(tb, base, cap, tp): i for i, cap in objs.guns34()}
+    ids34 = {seen[k]: i for k, i in mine.items() if k in seen}
+    if verbose:
+        print(f'{len(d["list"])} list entries at C <= {d["C"]}, {len(out)} distinct guns by the own key; the review\'s 34 guns are {len(ids34)} distinct guns of the list '
+              f'(positions {min(ids34)}..{max(ids34)} in order of first appearance)')
+    return out, ids34
+
+
+def below(seq, o, G, tb, a=-36, b=0):
+    """What is on units a..b-1 over generations G-12..G."""
+    F = [seq[t][o + a:o + b] for t in range(G - 12, G + 1)]
+    if not any(f.any() for f in F):
+        return 'nothing'
+    for name in ('train', 'S'):
+        for dt in range(4):
+            if all(np.array_equal(F[j], pat_arr(tb, name, G - 12 + j + dt, a, b)) for j in range(13)):
+                return ('the plain train' if name == 'train' else 'the stream S') + ('' if dt == 0 else f', {dt} generations out of step')
+    p = next((p for p in (1, 2, 4, 8, 12) if all(np.array_equal(F[j], F[j + p]) for j in range(13 - p))), None)
+    if p is None:
+        return 'not periodic'
+    uni = all(np.array_equal(F[0][k], F[0][k % 2]) for k in range(b - a))
+    moving = p > 2 and any(np.array_equal(np.roll(F[0], dd, axis=0)[2:-2], F[2][2:-2]) for dd in (1, -1)) and not np.array_equal(F[0], F[2])
+    if moving:
+        return f'ANOTHER MOVING STREAM (period {p})'
+    return f'standing, period {p}, ' + ('uniform (period 2 units)' if uni else 'not uniform')
+
+
+def gun_region(seq, o, G):
+    F = [seq[t][o:] for t in range(G - 12, G + 1)]
+    if not any(f.any() for f in F):
+        return 'empty'
+    p = next((p for p in (1, 2, 4, 8, 12) if all(np.array_equal(F[j], F[j + p]) for j in range(13 - p))), None)
+    return 'not periodic' if p is None else f'period {p}'
+
+
+def classify_all(listfile, G, sigs, only=None, tag=None):
+    guns, ids34 = distinct(listfile)
+    tb, base, ulo = setup(G); o = -tb.ua; t0_ = time.time()
+    rows = []
+    for n, cap in enumerate(guns):
+        if only is not None and n not in only:
+            continue
+        und, _ = run_gun(tb, base, cap, None, G, G - 12)
+        r = dict(n=n, review_id=ids34.get(n), cells=len(cap), out={})
+        for sig in sigs:
+            seq, _ = run_gun(tb, base, cap, sig, G, G - 12)
+            restored = all(np.array_equal(seq[t][o - 40:], und[t][o - 40:]) for t in range(G - 12, G + 1))
+            r['out'][sig] = dict(restored=restored, gun=gun_region(seq, o, G), below=below(seq, o, G, tb),
+                                 far=below(seq, o, G, tb, a=-40 - 36, b=-40), cells_gun=int(seq[G][o:].sum()))
+        rows.append(r)
+        if len(rows) % 100 == 0:
+            print(f'   {len(rows)} guns, {time.time() - t0_:.0f} s', flush=True)
+    out = os.path.join(SCR, tag or f'all_{G}.json')
+    json.dump(dict(list=listfile, G=G, ulo=ulo, rows=rows), open(out, 'w'))
+    print(f'{len(rows)} guns x {sigs} at generations {G - 12}..{G} (train cut at unit {ulo}; units >= -76 exact); {time.time() - t0_:.0f} s; {out}')
+    report(rows, sigs)
+    return rows
+
+
+def report(rows, sigs):
+    for sig in sigs:
+        ct = Counter(); ex = {}
+        for r in rows:
+            x = r['out'][sig]
+            k = 'RESTORED (the plain train, the gun as before)' if x['restored'] else f'gun region {x["gun"]}; below it: {x["below"]}'
+            ct[k] += 1; ex.setdefault(k, []).append(r['n'])
+        print(f' {sig}:')
+        for k, v in sorted(ct.items(), key=lambda kv: -kv[1]):
+            print(f'   {v:5d}  {k}   (e.g. gun {ex[k][0]})')
+        surv = [r for r in rows if r['out'][sig]['below'] == 'the stream S' and r['out'][sig]['gun'] == 'period 4']
+        ids = sorted(r['review_id'] for r in surv if r['review_id'] is not None)
+        notin = [r['n'] for r in surv if r['review_id'] is None]
+        missing = sorted(set(i for r in rows for i in [r['review_id']] if i is not None) - set(ids))
+        print(f'   standing (period 4) with S below: {len(surv)} guns; of the review\'s 34: {len(ids)}; survivors not in the review\'s list: {notin}; of the review\'s list not survivors here: {missing}')
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def run_line(cells, flips, N, G=None, ua=-8, top=20):
+    """Least period P of the whole array at the end of the run (states compared) and the first generation g0 with
+    state(t + P) = state(t) for every t from g0 to G - P.  (None, None) if no period up to 6N + 40."""
+    G = G or 16 * N + 400; W = 6 * N + 40
+    tb = T.Tube(ua, N + top); s = tb.arr(cells); hist = []
+    for t in range(G + 1):
+        if t in flips:
+            tb.flip(s, flips[t])
+        hist.append(s)
+        assert tb.ends_dead(s), 'the line reached the end of the array'
+        if t < G:
+            s = tb.step(s)
+    P = next((p for p in range(1, W) if np.array_equal(hist[G], hist[G - p])), None)
+    if P is None:
+        return None, None, None, tb, hist
+    g0 = G - P
+    while g0 > 0 and np.array_equal(hist[g0 - 1], hist[g0 - 1 + P]):
+        g0 -= 1
+    pops = [int(h.sum()) for h in hist[G - P + 1:G + 1]]
+    return g0, P, (min(pops), max(pops)), tb, hist
+
+
+def clock(Ns):
+    i, cap = objs.guns34()[0]; E = objs.kinds5f()['E']; t0 = time.time(); ok = True
+    for N in Ns:
+        y0 = objs.line(cap, N)
+        a0, Pa, pa, _, _ = run_line(y0, {}, N, G=6 * N + 100)
+        g0, P, pops, tb, hist = run_line(y0, {1: [T.tr(c, 32) for c in E]}, N)
+        good = (a0, Pa) == (0, 4) and P == 4 * N - 12; ok &= good
+        print(('PASS' if good else 'FAIL') + f' gun {i}, end 70, N = {N}: alone: period {Pa} from generation {a0}, {pa[1]} cells; E alone at unit 32: least period {P} '
+              f'(4N - 12 = {4 * N - 12}) from generation {g0} (4N - 72 = {4 * N - 72}), {pops[0]}..{pops[1]} cells', flush=True)
+    print(('ALL PASS' if ok else 'SOME FAIL') + f': {len(Ns)} lengths; {time.time() - t0:.0f} s')
+
+
+def main():
+    mode = sys.argv[1]
+    if mode == 'stream':
+        stream()
+    elif mode == 'survive':
+        survive(int(sys.argv[2]) if len(sys.argv) > 2 else 1000)
+    elif mode == 'list':
+        distinct(sys.argv[2])
+    elif mode == 'all':
+        G = int(sys.argv[3]) if len(sys.argv) > 3 else 600
+        sigs = sys.argv[4].split(',') if len(sys.argv) > 4 else ['E', 'N1', 'EE', 'U']
+        classify_all(sys.argv[2], G, sigs)
+    elif mode == 'clock':
+        clock([int(x) for x in sys.argv[2:]] or list(range(80, 122, 2)))
+
+
+if __name__ == '__main__':
+    main()
