@@ -147,7 +147,7 @@ theorem root2_le {ε : ℝ} (hε : 0 ≤ ε) (P : σ → σ → ℝ) (hP0 : ∀ 
             rw [show ((L - i - 7 : ℕ) : ZMod L) = (L : ZMod L) - (i + 7 : ℕ) by
               rw [← Nat.cast_sub (by omega)]; congr 1 <;> omega]
             rw [this, hiℓ]; push_cast; ring] at this
-        rw [hlast, pow_add, pow_add, pow_add, show ε ^ 3 * (ε ^ cnt live y (a + ↑ℓ + ((3 : ℕ) : ZMod L)) (L - i - 7) *
+        rw [hlast, pow_add, pow_add, show ε ^ 3 * (ε ^ cnt live y (a + ↑ℓ + ((3 : ℕ) : ZMod L)) (L - i - 7) *
           ε ^ 3) = ε ^ 6 * ε ^ cnt live y (a + ↑ℓ + ((3 : ℕ) : ZMod L)) (L - i - 7) by ring]
         refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hε _)
         rw [show a + ((i + 4 : ℕ) : ZMod L) = a + ↑ℓ + ((3 : ℕ) : ZMod L) by rw [hiℓ]; push_cast; ring]
