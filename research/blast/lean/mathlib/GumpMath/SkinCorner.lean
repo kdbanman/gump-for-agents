@@ -45,7 +45,7 @@ def vcube (R : ℕ) : Config := fun p => lcfg cube0 (p + ⟨0, 0, 1 - (R : ℤ)�
 theorem vcube_shift (R : ℕ) (q : Pt) : vcube R (q + vtx R) = lcfg cube0 q := by
   unfold vcube
   congr 1
-  apply Pt.ext' <;> simp [vtx]
+  apply Pt.ext' <;> simp [vtx] <;> ring
 
 theorem vcube_iff (R : ℕ) (p : Pt) : vcube R p = true ↔
     p = ⟨1, 0, (R : ℤ) - 1⟩ ∨ p = ⟨-1, 0, (R : ℤ) - 1⟩ ∨ p = ⟨0, 1, (R : ℤ) - 1⟩ ∨ p = ⟨0, -1, (R : ℤ) - 1⟩ ∨
@@ -132,8 +132,8 @@ theorem coin_frame (R : ℕ) (hR : R % 2 = 1) (u : Pt) (hz : 1 - (R : ℤ) ≤ u
 theorem real_frame (R : ℕ) (hR : R % 2 = 1) (u : Pt) (hz : 1 - (R : ℤ) ≤ u.z) :
     u + vtx R ∈ (ofHull R 4).real ↔ mreal u = true := by
   rw [mem_real4]
-  simp only [mem_hLayer, frame_cell R hR, frame_oct R u hz, mreal, Bool.and_eq_true, decide_eq_true_eq, vtx,
-    Pt.add_x, Pt.add_y, Pt.add_z, add_zero]
+  simp only [mem_hLayer, frame_cell R hR, frame_oct R u hz]
+  simp only [mreal, Bool.and_eq_true, decide_eq_true_eq, vtx, Pt.add_x, Pt.add_y, Pt.add_z, add_zero]
   constructor
   · rintro ⟨j, hj, ⟨h1, h2⟩, h3⟩
     refine ⟨⟨h1, h2⟩, ?_⟩
@@ -154,8 +154,8 @@ def localOK (u : Pt) : Bool :=
     rule (lcfg cube0 u) (count (lcfg cube0) u + h) == rule (lcfg cube0 u) (count (lcfg cube0) u)
 
 /-- **By the kernel**, on the box |u.x|, |u.y|, |u.z| ≤ 3 around the cube. -/
-theorem local_check : ∀ a < 7, ∀ b < 7, ∀ c < 7,
-    localOK ⟨(a : ℤ) - 3, (b : ℤ) - 3, (c : ℤ) - 3⟩ = true := by
+theorem local_check : ((List.range 7).all fun a => (List.range 7).all fun b => (List.range 7).all fun c =>
+    localOK ⟨(a : ℤ) - 3, (b : ℤ) - 3, (c : ℤ) - 3⟩) = true := by
   decide +kernel
 
 theorem offsets_le_two (a : Axis) : ∀ o ∈ offsets a, o.x.natAbs ≤ 2 ∧ o.y.natAbs ≤ 2 ∧ o.z.natAbs ≤ 2 := by
@@ -172,15 +172,16 @@ theorem countP_or {l : List Pt} {f g : Pt → Bool} (h : ∀ q ∈ l, ¬ (f q = 
 
 /-! ### Every coin pattern fixes the vertex cube -/
 
-theorem vcube_real (R : ℕ) (h3 : 3 ≤ R) {q : Pt} (hq : vcube R q = true) : q ∈ (ofHull R 4).real := by
+theorem vcube_real (R : ℕ) (hR : R % 2 = 1) (h3 : 3 ≤ R) {q : Pt} (hq : vcube R q = true) :
+    q ∈ (ofHull R 4).real := by
   rw [mem_real4]
   rcases (vcube_iff R q).mp hq with rfl | rfl | rfl | rfl | rfl | rfl
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp; omega⟩
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp; omega⟩
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp; omega⟩
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp; omega⟩
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp; omega⟩
-  · exact ⟨1, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp; omega⟩
+  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
+  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
+  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
+  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
+  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
+  · exact ⟨1, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
 
 theorem vcube_dot (R : ℕ) {q : Pt} (hq : vcube R q = true) : d111.dot q = R ∨ d111.dot q = (R : ℤ) - 2 := by
   rw [d111_dot]
@@ -210,7 +211,7 @@ theorem vcube_keeps (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) {p : Pt} (hp : p �
     interval_cases h <;> rfl
   · -- p is the cube or next to it: its frame point lies in the box
     set u : Pt := p + ⟨0, 0, 1 - (R : ℤ)⟩ with hu
-    have hpu : p = u + vtx R := by apply Pt.ext' <;> simp [hu, vtx]
+    have hpu : p = u + vtx R := by apply Pt.ext' <;> simp [hu, vtx] <;> ring
     have hbox : u.x.natAbs ≤ 3 ∧ u.y.natAbs ≤ 3 ∧ u.z.natAbs ≤ 3 := by
       by_cases hv : vcube R p = true
       · rcases (vcube_iff R p).mp hv with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [hu] <;> omega
@@ -231,7 +232,9 @@ theorem vcube_keeps (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) {p : Pt} (hp : p �
     have huc : u.isCell = true := by rw [← frame_cell R hR u, ← hpu]; exact hpc
     have hreal : mreal u = true := (real_frame R hR u hz).mp (hpu ▸ hp)
     have hloc : localOK u = true := by
-      have := local_check (u.x + 3).toNat (by omega) (u.y + 3).toNat (by omega) (u.z + 3).toNat (by omega)
+      have hlc := local_check
+      simp only [List.all_eq_true, List.mem_range] at hlc
+      have := hlc (u.x + 3).toNat (by omega) (u.y + 3).toNat (by omega) (u.z + 3).toNat (by omega)
       have e : (⟨((u.x + 3).toNat : ℤ) - 3, ((u.y + 3).toNat : ℤ) - 3, ((u.z + 3).toNat : ℤ) - 3⟩ : Pt) = u := by
         apply Pt.ext' <;> simp <;> omega
       rwa [e] at this
@@ -278,7 +281,7 @@ theorem vcube_fixed (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) (ω : ℕ) :
     rw [e1, on_bits, show (ofHull R 4).red q = q from rfl]
     cases hv : vcube R q
     · simp
-    · simp [vcube_real R (by omega) hv]
+    · simp [vcube_real R hR (by omega) hv]
   have hdisj : ∀ q, ¬ (vcube R q = true ∧ on (ofHull R 4).coin ω q = true) := by
     rintro q ⟨h1, h2⟩
     have hc := (isCoin_iff _ q).mp ((ofHull R 4).isCoin_of_on h2)
