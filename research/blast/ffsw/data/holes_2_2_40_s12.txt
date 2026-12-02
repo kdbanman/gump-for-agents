@@ -1,0 +1,37 @@
+DENS 2 2 40 seed 12 gens 5000000
+BASIN mode 0 A 240 L 8 exposure 2.560000e+09 deaths 0 (layer0 0 layer7 0) pop_mean 123.7022 pop_sd 9.8252
+GUARD frozen lanes restarted (state repeats after 840 generations) 0
+LAYERS 0.51542 0.43406 0.40541 0.41530 0.41530 0.40541 0.43407 0.51543
+BANDS v -2 -2 loop2 12 nbins 80 cells_per_bin 2 4 2 4 2 4 lane_generations 2.559999e+09 (x2 faces x nbins positions)
+BAND w 1 empty 64436859088 newly_empty 43482473736
+BAND w 2 empty 10900628623 newly_empty 8051316029
+BAND w 3 empty 3788767446 newly_empty 2348037359
+BAND w 4 empty 1698592942 newly_empty 939829971
+BAND w 5 empty 886241395 newly_empty 479139226
+BAND w 6 empty 441563842 newly_empty 246300948
+BAND w 7 empty 225195790 newly_empty 127144965
+BAND w 8 empty 106584662 newly_empty 61453753
+BAND w 9 empty 54101506 newly_empty 31335142
+BAND w 10 empty 25865954 newly_empty 15142975
+BAND w 11 empty 13384350 newly_empty 7838328
+BAND w 12 empty 6562327 newly_empty 3868141
+BAND w 13 empty 3463139 newly_empty 2041582
+BAND w 14 empty 1731166 newly_empty 1026685
+BAND w 15 empty 924988 newly_empty 548852
+BAND w 16 empty 467577 newly_empty 279062
+BAND w 17 empty 251590 newly_empty 150145
+BAND w 18 empty 127960 newly_empty 76891
+BAND w 19 empty 69141 newly_empty 41622
+BAND w 20 empty 35280 newly_empty 21312
+BAND w 21 empty 19169 newly_empty 11529
+BAND w 22 empty 9825 newly_empty 5901
+BAND w 23 empty 5336 newly_empty 3191
+BAND w 24 empty 2724 newly_empty 1635
+BAND w 25 empty 1461 newly_empty 877
+BAND w 26 empty 745 newly_empty 464
+BAND w 27 empty 383 newly_empty 245
+BAND w 28 empty 180 newly_empty 121
+BAND w 29 empty 85 newly_empty 57
+BAND w 30 empty 34 newly_empty 22
+BAND w 31 empty 11 newly_empty 9
+BAND w 32 empty 3 newly_empty 3
