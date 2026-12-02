@@ -21,9 +21,10 @@ meet.
 
   which for independent increments is ln E exp(−κ·increment). Λ(0) = 0, Λ′(0) = −v, Λ is convex, and Λ = +∞ beyond
   the exponential rate θ of the tail of the retreats (P(retreat ≥ g) ≈ e^{−θg}).
-- **The exponent.** κ* = sup{κ > 0 : Λ(κ) ≤ 0}: the positive root of Λ when it has one below θ ("sweep-limited":
-  the front is pushed back by many small retreats), and θ itself otherwise ("flash-limited": one die-back of the
-  whole length is the cheapest way).
+- **The exponent.** κ* = sup{κ > 0 : Λ(κ) ≤ 0}: the positive root of Λ. When the die-backs have an exponential tail
+  of rate θ the root exists and lies below θ (the Cramér case; κ* is the *adjustment coefficient*): θ is the price
+  of one die-back, κ* the price at which die-backs accumulate faster than the front recovers. A front is
+  "sweep-limited" when κ* is far below θ (many small retreats) and "flash-limited" when it sits just under θ.
 
 ## 2. The claim [conjectured]
 
@@ -43,9 +44,9 @@ and the stationary frequency of an empty band of width w in a longer living tube
    per unit, the front retreats by g with probability ≥ e^{−cg − O(1)}, so Λ(κ) = ∞ for κ > c.
 3. *It is the certificate PROOF.md leaves.* exp(−κ·(length of the living phase)) is a supermartingale at a front
    exactly when Λ(κ) ≤ 0. A proof would need this for the worst state of a front, not the typical one (§6).
-4. *The static price of a band is the same exponent* (Kingman's bound for a reflected walk: the stationary tail of
-   the width has the exponent of the excursions). So a static measurement of bands and a dynamic measurement of the
-   front estimate one number; they differ in what limits them (§5).
+4. *The static price of a band.* The stationary tail of the band's width has the exponent κ* too (Kingman's bound
+   for a reflected walk), but only at widths that single die-backs do not reach; at smaller widths a band is one
+   die-back and its marginal price is θ (§5, "three numbers, two exponents").
 
 ## 3. How κ* is measured
 
@@ -117,6 +118,15 @@ front's visible exponent is −0.4, as far from zero as it gets. The front advan
 (3.1 cells) a generation with a long-lag variance of 0.21 per generation (0.58 at lag 1: the leading edge flickers);
 small retreats cannot push it back at any price below 0.27 per cell: the root, if there is one, is made by die-backs
 the cloning does not sample (Result 3).
+
+Why the cloning sees no root on gump [the first two measured, the third from ffsw's README]:
+(i) *die-backs*: the front is pushed back by rare die-backs of a whole stretch (Result 2), which 6·10⁴
+front-generations per tilt do not sample, as on the surrogate's tube (3,0); (ii) *correlated increments*: the
+variance per generation is 0.58 at lag 1 and 0.21 at lag 20, so the lag-1 sample root (1.19–1.26 per unit, which
+happens to fall on the price) is not evidence, and the roots of the lag-6 and lag-10 moments are 1.4–2.0 and above
+2.2; (iii) *the noise is five layers down*: a clone equals its parent on the face for two generations and a bust is
+decided several generations before the coins can change it (ffsw, Result 1), so resampling on the front's position
+cannot find die-backs. Not tested: whether a band is the cheapest nucleus.
 
 **Result 2: the die-back tail of one front** [measured, plain running, 3 × 178,500 front-generations]:
 P(retreat ≥ g units in one generation) = 0.0556, 0.0092, 0.00147, 0.00042, 0.00010, about 0.00003 for g = 1 … 6
