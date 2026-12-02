@@ -52,3 +52,15 @@ understood"). Row `only6_s41033`, 3 × 10⁶ generations.
 |---|---|---:|
 | 21 | my `only6` > 0 by ≥ 2 σ | 0.4 |
 | 22 | my `only6` agrees with their +0.014 ± 0.005 | 0.7 |
+
+Block 5, 2026-12-02 06:40 UTC (seen so far: only3, only4, E24, A4, only4c at 45 cells; the U3 rows not looked at). Exact
+counts (`fit.py`): at R = 11 (63 cells) the 18 core cells of layer 3 have four two-step walks each to the face, and 9
+of the 18 core cells of layer 4 are tips (one walk), the other 9 are three links away; face-side walk counts 72 : 9.
+
+| # | row | forecast | P |
+|---|---|---|---:|
+| 23 | `dmg11`: the face's answer at t = 2, mean over the core of layer 3 divided by the mean over the core of layer 4 (R = 11) | in [6.5, 9.5] (walk count: 72 / 9 = 8; at R = 9 the same ratio is 11.7) | 0.7 |
+| 24 | `dmg11`: per tip cell of layer 4 / per layer-3 cell, at t = 2 | in [0.2, 0.32] (one walk against four) | 0.65 |
+| 25 | `A4R11`: the d = 4 chain at 63 cells, against gump's 13.633 | Δ in [+0.003, +0.025] | 0.7 |
+| 26 | `A4R11` | Δ > 0 by ≥ 2 σ | 0.45 |
+| 27 | second seeds `only4c`, `only4r` pooled with the first: central three cost more than the other six | | 0.55 |
