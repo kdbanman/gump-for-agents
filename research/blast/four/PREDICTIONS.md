@@ -1,0 +1,22 @@
+# research/blast/four: forecasts, committed before the rows they concern are looked at
+
+Δ = ln τ of the watched 45-cell face (R = 9) minus gump's, same program and estimator. "Core of layer j" = cells at
+depth j under the watched face and ≥ 3 under the other seven (3, 3, 9, 9, 9, 9 cells for j = 1 … 6). Known before:
+coins at depth ≥ d in the core (column A of density's skin table) give +0.564, +0.342, +0.169, +0.004 for d = 1 … 4.
+
+## Block 1 (written 04:27 UTC 2026-12-02, before any row of `ec.c` beyond two 100,000-generation timing runs: gump,
+and "0-99:3-99" with a delay of one generation, which read +0.32 ± 0.03)
+
+1. **Only the core of layer j is coins** (every reader sees a fresh coin there; deeper layers real):
+   Δ(1) > Δ(2) > Δ(3) > +0.03 and |Δ(j)| < 0.02 for j = 4, 5, 6: **70%**. Guess: +0.30, +0.20, +0.15, 0.00.
+2. **Only layers 0–2 see coins at layer 3** ("0-2:3-3"; layer 3 itself and everything deeper real and reading real
+   cells): Δ ≥ +0.10: **65%**.
+3. Edge split of the d = 3 chain: layer 2's two reads of layer 3 alone ("2-2:3-3") give a larger Δ than layer 1's
+   one read of layer 3 alone ("1-1:3-3"): **55%**. Layer 2's read of layer 4 alone ("2-2:4-4"): |Δ| < 0.02: **80%**.
+4. **Delay without loss of structure**: layers 0–2 see the core of layers ≥ 3 as it really was g generations ago
+   ("0-2:3-99", source 1). Δ(g = 64) ≥ the same edges' Δ with coins (response to the present matters, texture does
+   not rescue): **65%**. Δ(g = 64) < +0.05 (texture is what coins lack): **20%**. Δ rises monotonically in g and is
+   past half its g = 64 value at g = 2: **60%**.
+5. At a long delay, the image with gump's spatial law but no continuity in time (source 2), the image with each
+   cell's own history but the cells shifted against one another (source 3), the image from another hull (source 4)
+   and coins all give Δ within 0.05 of one another: **50%**.
