@@ -2535,6 +2535,24 @@ theorem ofHull_firewall_iff (hR : R % 2 = 1) (h9 : 9 ≤ R) (hd : 1 ≤ d) : (�
 - **Meant to be:** The same for hull faces.
 - **Difference:** Every odd R ≥ 9.
 
+### `ofHull_firewall_iff5` (`mathlib/GumpMath/SkinDepthSmall.lean`)
+
+```lean
+theorem ofHull_firewall_iff5 {R d : ℕ} (hR : R % 2 = 1) (h5 : 5 ≤ R) (hd : 1 ≤ d) : (∃ S : ℤ → Prop, (∃ s, S s) ∧ (∀ s, S s → ∃ j : ℕ, 1 ≤ j ∧ j < d ∧ s = (R : ℤ) - 2 * (j : ℤ)) ∧ (ofHull R d).LayersClosed S) ↔ 4 ≤ d
+```
+
+- **Meant to be:** The same iff for the hull faces of radius 5 and 7.
+- **Difference:** Every odd R ≥ 5 (`ofHull_firewall_iff` covers R ≥ 9; R = 5, 7 by the kernel at witness cells found by a script, through `ofHull_no_firewall_of`). False at R = 3: with d = 3, 'layers 1 and 2 dead' is closed there, the hull cutting the coin layers (measured, not stated in Lean).
+
+### `ofHull_no_firewall_of` (`mathlib/GumpMath/SkinDepthSmall.lean`)
+
+```lean
+theorem ofHull_no_firewall_of {R d : ℕ} (hd2 : 2 ≤ d) (hd3 : d ≤ 3) (w1 : ∃ i < (ofHull R d).A, d111.dot ((ofHull R d).cell i) = (R : ℤ) - 2 * ((d - 1 : ℕ) : ℤ) ∧ ((ofHull R d).next (layerState (ofHull R d) (fun s => decide (s - R = 0))) (allHeads (ofHull R d))).testBit i = true) (w2 : d = 3 → ∃ i < (ofHull R d).A, d111.dot ((ofHull R d).cell i) = (R : ℤ) - 2 ∧ ((ofHull R d).next (layerState (ofHull R d) (fun s => decide (s - R = 0 ∨ s - R = -4))) (allHeads (ofHull R d))).testBit i = true) (S : ℤ → Prop) (hS : ∀ s, S s → ∃ j : ℕ, 1 ≤ j ∧ j < d ∧ s = (R : ℤ) - 2 * (j : ℤ)) (hne : ∃ s, S s) : ∃ x < 2 ^ (ofHull R d).A, (ofHull R d).LayersDead S x ∧ ∃ ω, ¬ (ofHull R d).LayersDead S ((ofHull R d).next x ω)
+```
+
+- **Meant to be:** The d ≤ 3 argument with its two witnesses as hypotheses.
+- **Difference:** W1 (face alive, the rest dead, all heads: a birth in the bottom real layer) and, for d = 3, W2 (face and layer 2 alive, layer 1 dead, all heads: a birth in layer 1) imply the conclusion of `ofHull_no_firewall` for that R.
+
 ## The firewall chain: certified rate on the thin wrapped face at d = 4, and λ = 1 on hull faces (2026-12-02, successor; SkinKillCert.lean, SkinTorus1014Fw.lean, SkinHullFrozen.lean)
 
 ### `Data.rateK` (`mathlib/GumpMath/SkinKillCert.lean`)

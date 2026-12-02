@@ -14,6 +14,7 @@ import GumpMath.SkinUniqueSmall
 import GumpMath.SkinTorus1014FwUnique
 import GumpMath.SkinDice
 import GumpMath.SkinDeaf
+import GumpMath.SkinDepthSmall
 open Gump Gump.Skin
 #print axioms Skin.weight_cylinder
 #print axioms Skin.P_eq_filter
@@ -107,3 +108,6 @@ open Gump Gump.Skin
 #print axioms Skin.deafKill_closed
 #print axioms Skin.fw_le_deaf
 #print axioms Skin.vcube_deaf
+#print axioms Skin.ofHull_no_firewall_of
+#print axioms Skin.ofHull_band_levels
+#print axioms Skin.ofHull_firewall_iff5

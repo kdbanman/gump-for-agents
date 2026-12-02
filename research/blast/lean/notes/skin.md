@@ -258,7 +258,7 @@ For every wrapped face (H, D ≥ 1, any K) and every hull face (odd R ≥ 9 wher
 | ≥ 4 | the band (layers d − 3 … d − 1) lies strictly below the face; once dead it stays dead whatever the coins and the face do, and every coin pattern gives the same next state, i.e. the whole skin, face included, evolves by a rule that reads no coin | `ofTorus_firewall`, `ofHull_firewall` (every R) |
 | ≥ 1 | "face dead or band dead" is closed | `ofTorus_fw_closed`, `ofHull_fw_closed` (every R) |
 | 2, 3 | for EVERY nonempty set S of real layers strictly below the face, a state with S dead goes, under all coins heads, to a state with a live cell in S | `ofTorus_no_firewall`, `ofHull_no_firewall` (R ≥ 9) |
-| ≥ 1 | a nonempty set of real layers strictly below the face whose death is closed exists **iff d ≥ 4** | `ofTorus_firewall_iff`, `ofHull_firewall_iff` (R ≥ 9) |
+| ≥ 1 | a nonempty set of real layers strictly below the face whose death is closed exists **iff d ≥ 4** | `ofTorus_firewall_iff`, `ofHull_firewall_iff` (R ≥ 9), `ofHull_firewall_iff5` (every odd R ≥ 5) |
 
 The witnesses for d ≤ 3, all coins heads (counts by T1, `countP_offsets_dot`): at d = 3, "the face alive, every
 other real cell dead": a cell of layer 2 sees its one face neighbour two layers up and its three coins, 4, and is
@@ -266,7 +266,10 @@ born (the brief's state); at d = 2 the same state gives a layer-1 cell 2 + 3 = 5
 "face and layer 2 alive, layer 1 dead" gives a layer-1 cell 2 + 2 + 1 = 5. On wrapped faces the states are
 uniform in each layer (the reduction modulo the period lattice puts every cell of a layer at the same count,
 `ofTorus_cfg_layer`, via the dice arm's `red_mem`); on hull faces the witness cell (R − 4 − 2j, 2, 2) is away from
-the hull's other faces (R ≥ 9 for d = 3; R = 5, 7 are not covered by the theorem).
+the hull's other faces (R ≥ 9 for d = 3); R = 5 and 7 are checked by the kernel at witness cells
+(`SkinDepthSmall.lean`), so the iff holds for every odd R ≥ 5. At R = 3 it fails [argument, not in Lean]: with d = 3 the state
+"layers 1 and 2 dead" is closed there, because the hull cuts the coin layers (a layer-2 cell sees at most one face
+cell and two coins).
 
 **What this says about the measurements, and what it does not.** Proved: with three real layers there is no
 closed set of dead layers between the face and the coins (the coins can reach every real layer from states
@@ -404,7 +407,7 @@ its layer; not checked against `Face.nb`).
   cells only in the prism under the face triangle.
 - Whether the rates of the face chain and of the firewall chain coincide beyond the thin face (they do there to
   15 digits, numpy).
-- `ofHull_no_firewall` for R = 5, 7 (the witness cell needs R ≥ 9); `Pd` = `Face.P` beyond the hull of radius 1.
+- `Pd` = `Face.P` beyond the hull of radius 1.
 - The firewall certificate's λ has 12 digits (float eigenvector; exact refinement not done); its survival constant
   (1.5·10²³) is useless as a number.
 - Kernel cost, as facts (load 12 to 16 on 4 cores): `SkinTorus1014Fw` 10.2 min CPU, 37 min wall (3,577 states ×
