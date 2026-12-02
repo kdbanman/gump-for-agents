@@ -42,9 +42,9 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
 5. **[proved] Therefore importance sampling that tilts the coins cannot work.** For any product law Q of the coins
    over a window (a bias per coin and generation, chosen without looking at the state), the gain over brute force is
    at most exp(D_prod) (proof below): at most 1.01 at 45 cells for a death, 1.05 at 63 cells (1,874 deaths), 1.001
-   for a 63-cell fall; and any open-loop coin law, correlated or not, at most about 1.08 for a fall and 1.4 for a
-   death (the dying coins of the last 4-24 generations, imposed on independent states, kill them 1.14 +- 0.12 times as
-   often as fresh coins). **[measured]** A direct check (`isd.c`, 45 cells, four tilts of the depth-4/5 biases by
+   for a 63-cell fall; and any open-loop coin law, correlated or not, at most about 1.08 for a fall and 1.3 for a
+   death (the dying coins of the last 8-24 generations, imposed on independent states, kill them 1.10 +- 0.09 times as
+   often as fresh coins; 3,000 deaths, two seeds). **[measured]** A direct check (`isd.c`, 45 cells, four tilts of the depth-4/5 biases by
    +-0.05 and -0.1 over 10 generations): unbiased within 2 errors, gain 0.08-0.28, and the tilts do not even change
    how often the face dies. Items 3 and 4
    of the brief fail at their premise: the price of a death is not the relative entropy of a coin fluctuation
@@ -507,9 +507,11 @@ the chi-square instead (next paragraph): E_{C|D}[phi(C)] / P(D) = 1 + chi^2(P_D^
 60000 0 24`, `data/trig/ca45.txt`): the dying lane's coins of its last k generations imposed on its ~470 eligible
 independent living lanes kill them at exactly step k 21, 46, 44, 40, 44 times (k = 4, 8, 12, 16, 24; about 705,000
 trials each) against 20, 38, 48, 37, 30 with fresh coins on the same lanes (and 38.6 expected from P(D) = 5.46e-5;
-step 4 is too early for a typical state): ratios 1.05, 1.21, 0.92, 1.08, 1.47, pooled over k >= 8 1.14 +- 0.12. So the
-coins of a death's last 8-24 generations carry a chi-square of 0.14 +- 0.12 about it (below 0.38 at 2 errors): no
-open-loop coin law gains more than about 1.4 for a death either [measured input; the bound itself is proved].
+step 4 is too early for a typical state): ratios 1.05, 1.21, 0.92, 1.08, 1.47, pooled over k >= 8 1.14 +- 0.12.
+Re-measured with another seed (`ca45b.txt`, seed 7572) and pooled (3,000 deaths, `data/trig/ca45_pooled.txt`): ratios
+0.95, 1.14, 1.03, 0.91, 1.36 (k = 4, 8, 12, 16, 24), pooled over k >= 8 **1.096 +- 0.090**. So the coins of a death's
+last 8-24 generations carry a chi-square of 0.10 +- 0.09 about it (below 0.28 at 2 errors): no open-loop coin law
+gains more than about 1.3 for a death either [measured input; the bound itself is proved].
 
 *Check by simulation* (`isd.c`; `runG.sh`: `isd 9 4 3 $B45 SEED 10 4000 8 12 10 DELTA4 DELTA5`, 10 replications of
 4,000 trials each, deaths at exactly step 12 of a trial started from the basin; `python3 research/blast/ffs/isan.py
