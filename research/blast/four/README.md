@@ -158,3 +158,73 @@ in the tenth of the time when the face is low**, and there it acts on how deadly
 it acts mostly on how often a dip starts. (Shares of the time: 0.0918 at ≤ 15 cells, 0.0129 at ≤ 10, from the `BYPOP face` line of density's gump layer run,
 `research/blast/density/data/layers/lay3_gump_R9_s9901.txt`.)
 
+
+## 6. What "in step" is: the dependence a reader loses when it is handed a coin [measured]
+
+In gump, and without any coin, let c read q, let S be the number of live cells among c's other neighbours, and
+
+    δ(c ← q) = Σ_{x,S} P(x_c = x, S) · [ρ_q − P(x_q = 1 | x, S)] · [f(x, S + 1) − f(x, S)],        f = the rule,
+
+the change in c's chance to be alive next generation if q were replaced by an independent coin of its own density
+(`NZD_JT`; `jtgump`, 400,000 generations; `python3 research/blast/four/links.py data/rows/jtgump_s4301.txt`). Checked
+by identities, not recounted: with coins in place of the cells δ = 0.0000 ± 0.0001 on every link (`jtnull`), frozen
+cells have autocorrelation 1.0000 at every lag (`xcfrozen`).
+
+- **δ > 0 on every link, and nearly the same in every layer**: 0.0100–0.0115 through an edge-sharing link (0.0142
+  for the face's read of layer 1), 0.0072–0.0075 through a far link (0.0088 for the face's read of layer 2). A real
+  neighbour is rarer than its mean when the rest of its reader's neighbourhood is thin and commoner when it is
+  crowded; a coin is neither, so a coin props a thin spot up and relieves a crowded one. The three parts (a birth
+  it grants at S = 3, a survival at S = 2, a crowding it spares at S = 5) are all positive.
+- Equal-time correlation of a cell with a neighbour: +0.018 to +0.035 across an edge-sharing link, −0.020 to −0.030
+  across a far link; one generation apart −0.08 to −0.11 on every link, in both directions.
+- **A stale read keeps the share r_g = δ_g / δ_0** (δ_g: the same sum with q as it was g generations ago):
+
+  | link | r₁ | r₂ | r₃ | r₄ |
+  |---|---:|---:|---:|---:|
+  | far (1←3; 2←4 the same within 0.05) | −0.03 | +0.51 | +0.21 | +0.11 |
+  | edge-sharing (2←3) | −0.58 | +0.21 | +0.04 | 0.00 |
+
+  A far cell one generation late carries nothing: exactly so for its direct action, since none of the eleven other
+  cells its reader counts is its neighbour (**[proved]**, `far_late_invisible` in `Four.lean`: if two configurations
+  differ at most at p + far, every other neighbour of p has the same state in both one generation later). An
+  edge-sharing cell one generation late is worse than a coin: two of the eleven read it, and they answer it
+  negatively.
+- **Stale reads, predicted from gump alone** (`python3 research/blast/four/theory.py`): Δ(g) = Δ(coins) × (1 − r_g),
+  the three links weighted by their coin rows `E13`, `E23`, `E24`:
+
+  | layers 0–2 read layers ≥ 3 g generations late | g = 1 | 2 | 3 | 4 |
+  |---|---:|---:|---:|---:|
+  | predicted | +0.265 | +0.132 | +0.175 | +0.188 |
+  | measured (± 0.005) | +0.285 | +0.141 | +0.202 | +0.191 |
+
+  The order and the sizes come out; the prediction is low by 0.003 to 0.027 at every lag.
+- **A real layer that cannot hear** (`jtD32`: the chain of `D32`, where the core of layer 3 does not hear layer 2):
+  δ(2←3) falls to 0.50 of gump's and δ(1←3) to 0.73, every other link stays within 3%. Charging the lost shares at
+  the coin rows' prices gives 0.168 × 0.50 + 0.095 × 0.27 = +0.109 (+0.082 with the 0.757 by which the two coin rows
+  together fall short of their sum); the row `D32` is +0.091 ± 0.004.
+- Per read and per unit of δ a coin costs (`theory.py`, part 2): 1.80 (1←2), 1.41 (1←3), 0.93 (2←3), 0.41 (2←4),
+  0.09 (3←4): it falls with the depth of the READER by 1.5 from layer 1 to layer 2 and by 5 from layer 2 to layer 3,
+  and with the depth of the cell read as well (2.3 from layer 3 to layer 4 for the same reader).
+
+## 7. Why the reader's depth decides: the importance of a cell's state [derived from gump's measured law; tests in 8]
+
+The rule's exact mean answer of a cell c to one more live neighbour is A = P(c dead, S = 3) + P(c alive, S = 2) −
+P(S = 5). In gump (`python3 research/blast/four/answer.py`) A = −0.075 to −0.085 on every link of every layer from 1
+down (one more neighbour mostly crowds), and for the face −0.053 (layer 1) and −0.085 (layer 2) over all time but
+**+0.124 and +0.082 while the face has ≤ 15 cells**: a low face is the only place where a live cell underneath
+helps. Summing the answers over all walks from a cell to the face (I = a + B I: a_k = (face cells reading a layer-k
+cell) × A, B_kj = (layer-j cells reading it) × A plus the cell's own persistence P(n = 3) = 0.124), the importance
+of the STATE of a layer-k cell for the face is, relative to layer 2:
+
+| layer | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| all-time coefficients | +1.37 | 1 | −0.211 | −0.041 | +0.017 | +0.001 |
+| coefficients of the low face | +4.91 | 1 | −0.225 | −0.033 | +0.017 | 0.000 |
+| measured: cost of one coin layer, per cell (section 2) | 1.60 | 1 | 0.272 | 0.0168 ± 0.004 | 0.004 ± 0.007 | 0.02 ± 0.007 |
+| measured: cost of a coin read per unit δ, by the reader's layer (section 6) | 1.5 | 1 | 0.21 | | | |
+
+Two layers are read by the face; every further layer is one more link away, and a link passes on |A| × (number of
+links) ≈ a fifth, with the sign reversed. No parameter is fitted. The sum gives the 1.4–1.6 : 1 : 0.2–0.3 of the
+first three layers; from layer 3 to layer 4 it gives a factor 5 where the coin rows show 16 ± 4, so the linear sum
+explains a cliff but not all of this one (not explained: the rest of that factor, and why coins in layers 4, 5 and
+6 together, +0.0046, cost less than coins in layer 4 alone, +0.0114).
