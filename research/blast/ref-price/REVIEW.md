@@ -30,7 +30,7 @@ FAILS at generation 0. `data/validate.txt`; command: `python3 research/blast/ref
 | A4 rimmed vs wrapped (evaluation) | Pw84 17.250, Pw108 22.102, V 0.2075/0.2070 | 17.2497, 22.1022, 0.2072/0.2070 on their rows | ≤ 0.0003 | evaluation reproduces; measurement not checked; the laws/drift split depends on the map |
 | B floor leverage, 45 cells (ffs2's N) | dead 9.698, full 9.806, 0.2: 9.768 (± 0.013) | dead 9.711, full 9.818, 0.2: 9.775, 0.4157: 9.838, 0.6: 9.836, 0.8: 9.843 (± 0.010); gump 9.817 ± 0.004 | +0.013, +0.012, +0.007 (≤ 0.8 σ) | **reproduces, for ffs2's N** |
 | B the dead floor's chain settles? | not guarded | ffs2's N: 2 of 105,767 lives settle (45 cells), 0 of 10,643 with a tight guard; ln τ unchanged | — | chaotic, does not settle, hazard flat in age; lives e^−0.11 (45) and e^−0.31 (63 cells: 13.337 ± 0.017 against 13.650) as long as gump |
-| B what "the floor" is | "everything under four real layers" | ffs2's N = depth ≥ 4 under face 0 AND ≥ 3 under each other face: 27 of 510 cells at 45 (5%), 96/876, 234/1386, 465/2064 | 312 cells lie under four layers at 45 | **the wording is wrong**; with the literal floor (all 312 cells) the leverage is 2–4 nats and the dead-floor chain settles |
+| B what "the floor" is | "everything under four real layers" | ffs2's N = depth ≥ 4 under face 0 AND ≥ 3 under each other face: 27 of 510 cells at 45 (5%), 96/876, 234/1386, 465/2064 | 312 cells lie under four layers at 45 | **the wording is wrong**; with the literal floor (all 312 cells) the leverage is 0.8–4.6 nats and the dead-floor chain settles within ~10² generations |
 
 ## Claim A1: "a face's ln τ is −ln of the death rate of its population chain's QSD; exact at its own size"
 
@@ -268,12 +268,13 @@ settled lanes, ln τ with the cycling exposure removed 3.8–5.6 (`HP_CHK=128 HP
 gump at 63 cells.
 
 So the four layers alone over a dead floor are not a long-lived chaotic system: they settle into a cycle long before
-a face would die in gump; what keeps them alive is coins at gump's density (−0.026 ± 0.016 against gump; the known d = 4 result). The
-floor's leverage, read literally, is 2–4 nats at 45 cells.
+a face would die in gump; coins at gump's density keep them alive (−0.026 ± 0.016 against gump at 45 cells, +0.13 ±
+0.05 at 63). The floor's leverage, read literally, is 0.8 (coins 0.8) to 3–4.6 (dead) nats at 45 cells.
 
-**Verdict.** The numbers of A7 reproduce for ffs2's N (≤ 0.8 σ), and its dead floor does not settle at 45 cells. The
+**Verdict.** The numbers of A7 reproduce for ffs2's N (≤ 0.8 σ at 45 cells, ≤ 1.3 σ at 63), and its dead floor does not
+settle at 45 or 63 cells. The
 reading does not: "making everything under four real layers dead … moves ln τ by at most 0.13" is false for the cells
-the words name (2–4 nats at 45 cells, 8–10 for the dead floor at 63, and the dead case settles; gump-density coins
+the words name (0.8–4.6 nats at 45 cells, 8–10 for the dead floor at 63, and the dead case settles; gump-density coins
 there give +0.13 ± 0.05 at 63 cells); it is true for a core of 5–23% of the hull that leaves every
 other face's three outer layers real. Nothing in A7 contradicts last week's rows: coins at depth ≥ 4 (same N) change
 nothing because N is small, coins from depth 1 replace most of the hull, and a hull on coins below one real layer is
@@ -285,7 +286,8 @@ link, not tested].
 ## Defects, ranked
 
 1. **B, reading**: "the floor" is ffs2's N, a core of 27 of 510 cells at 45 cells, not everything under four real
-   layers; the literal reading gives 2–4 nats of leverage and a settling dead chain.
+   layers; the literal reading gives 0.8–4.6 nats of leverage at 45 cells and a dead chain that settles in ~10²
+   generations.
    `./hp 9 cells | awk '$4==1' | wc -l`; `HP_DO=0 HP_WATCH0=1 ./hp 9 run 4700 200000 dead w45_dead`.
 2. **A3, reading**: "no lifetime in it" — the bases' thin rows carry the smaller faces' lifetimes (87% of the 84 → 108
    slope), and the 84-cell target's rows cost about ten target deaths.
