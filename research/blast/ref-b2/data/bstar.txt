@@ -1,0 +1,23 @@
+phi^-5 = 0.09017
+eps = 0.0350: x = 17.562987226481294
+eps = 0.0500: x = 10.601487216213213
+eps = 0.0833: x = 4.000000000000002
+eps = 0.0900: x = 2.7777777777777817
+eps = 0.0440: x = 12.796745209659928
+eps = 0.0901: x = 2.7186840183030165
+(C*) threshold by bisection: eps = 0.11111111 (1/9 = 0.11111111), maximiser x = 2.25000
+(C*) at (1/9, 9/4) exactly: 3/8 vs 2 a sqrt(a x) = 3/8
+   eps = 0.0350: largest x with (C*) = 18.468
+   eps = 0.0500: largest x with (C*) = 11.532
+   eps = 0.0833: largest x with (C*) = 5.246
+   eps = 0.0900: largest x with (C*) = 4.532
+   eps = 0.1000: largest x with (C*) = 3.585
+B* n=3 t=2: minimal-history counts {3: 1, 4: 3}; RHS coefficients {3: 1, 4: 3}; k with count > RHS: []; at (1/9, 9/4): sum = 1.8290e-03 <= eps^n + n x^-n = 2.6475e-01: True
+B* n=3 t=3: minimal-history counts {3: 1, 4: 3, 5: 6}; RHS coefficients {3: 1, 4: 3, 5: 9}; k with count > RHS: []; at (1/9, 9/4): sum = 1.9306e-03 <= eps^n + n x^-n = 2.6475e-01: True
+B* n=4 t=2: minimal-history counts {4: 1, 5: 8}; RHS coefficients {4: 1, 5: 8}; k with count > RHS: []; at (1/9, 9/4): sum = 2.8790e-04 <= eps^n + n x^-n = 1.5623e-01: True
+B* n=4 t=3: minimal-history counts {4: 1, 5: 8, 6: 32}; RHS coefficients {4: 1, 5: 8, 6: 36}; k with count > RHS: []; at (1/9, 9/4): sum = 3.4811e-04 <= eps^n + n x^-n = 1.5623e-01: True
+B* n=5 t=2: minimal-history counts {5: 1, 6: 15}; RHS coefficients {5: 1, 6: 15}; k with count > RHS: []; at (1/9, 9/4): sum = 4.5160e-05 <= eps^n + n x^-n = 8.6725e-02: True
+B* n=5 t=3: minimal-history counts {5: 1, 6: 15, 7: 90}; RHS coefficients {5: 1, 6: 15, 7: 95}; k with count > RHS: []; at (1/9, 9/4): sum = 6.3977e-05 <= eps^n + n x^-n = 8.6725e-02: True
+B* n=6 t=2: minimal-history counts {6: 1, 7: 24, 8: 3}; RHS coefficients {6: 1, 7: 24, 8: 3}; k with count > RHS: []; at (1/9, 9/4): sum = 6.9692e-06 <= eps^n + n x^-n = 4.6246e-02: True
+B* n=4 t=4: minimal-history counts {4: 1, 5: 8, 6: 32, 7: 120}; RHS coefficients {4: 1, 5: 8, 6: 36, 7: 172}; k with count > RHS: []; at (1/9, 9/4): sum = 3.7320e-04 <= eps^n + n x^-n = 1.5623e-01: True
+PASS

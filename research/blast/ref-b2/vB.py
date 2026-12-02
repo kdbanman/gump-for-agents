@@ -170,3 +170,133 @@ if __name__ == '__main__':
         print(f'phi^-5 = {phi ** -5:.5f}')
         for e in (0.035, 0.05, 1 / 12, 0.09, 0.044, 0.0901):
             print(f'eps = {e:.4f}: x = {xof(e)}')
+
+
+# ---------------- Theorem B* (b2tube PROOF2.md section 3) ----------------
+def cstar(eps, x):
+    a = eps * x
+    if a >= 1:
+        return -1
+    return x * (1 - a) - (1 + a + a * a) - 2 * a * math.sqrt(a * x)
+
+
+def bstar_threshold():
+    """largest eps with some x > 1 satisfying (C*), by bisection over eps and a fine grid in x"""
+    import numpy as np
+    def ok(e):
+        xs = np.linspace(1.0000001, min(60, 1 / e - 1e-9), 200001)
+        a = e * xs
+        v = xs * (1 - a) - (1 + a + a * a) - 2 * a * np.sqrt(a * xs)
+        return v.max() >= 0, xs[v.argmax()]
+    lo, hi = 0.05, 0.2
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if ok(mid)[0] else (lo, mid)
+    print(f'(C*) threshold by bisection: eps = {lo:.8f} (1/9 = {1 / 9:.8f}), maximiser x = {ok(lo)[1]:.5f}')
+    print(f'(C*) at (1/9, 9/4) exactly: {Fr(9, 4) * (1 - Fr(1, 4)) - (1 + Fr(1, 4) + Fr(1, 16))} vs 2 a sqrt(a x) = 3/8')
+    for e in (0.035, 0.05, 1 / 12, 0.09, 0.1):
+        xs = np.linspace(1.0000001, min(60, 1 / e - 1e-9), 200001)
+        a = e * xs
+        v = xs * (1 - a) - (1 + a + a * a) - 2 * a * np.sqrt(a * xs)
+        print(f'   eps = {e:.4f}: largest x with (C*) = {xs[v >= 0].max():.3f}')
+
+
+def gprime(n, t):
+    """G'^{(s)}_l for s = t-1 as polynomials (coefficient lists) in eps, l = 1..n (subsets of a line of l+1 sites
+    whose runs are pairwise >= 2 apart)"""
+    def padd(p, q):
+        r = [0] * max(len(p), len(q))
+        for i, v in enumerate(p): r[i] += v
+        for i, v in enumerate(q): r[i] += v
+        return r
+
+    def pmul(p, q):
+        if not p or not q: return []
+        r = [0] * (len(p) + len(q) - 1)
+        for i, a in enumerate(p):
+            if a:
+                for j, b in enumerate(q):
+                    r[i + j] += a * b
+        return r
+    G = {l: [] for l in range(1, n + 2)}       # G^(0) = 0
+    for s in range(t - 1):
+        G2 = {}
+        for l in range(1, n + 2):
+            m = l + 1
+            acc = []
+            for D in range(1 << m):
+                rs = []
+                cur = 0
+                for i in range(m):
+                    if (D >> i) & 1:
+                        cur += 1
+                    else:
+                        if cur: rs.append((i - cur, cur))
+                        cur = 0
+                if cur: rs.append((m - cur, cur))
+                if any(rs[k + 1][0] - (rs[k][0] + rs[k][1]) < 2 for k in range(len(rs) - 1)):
+                    continue
+                term = [0] * (m - bin(D).count('1')) + [1]
+                for (_, L) in rs:
+                    term = pmul(term, G.get(L, []))
+                    if not term: break
+                if term:
+                    acc = padd(acc, term)
+            G2[l] = acc
+        G = G2
+    return G, padd, pmul
+
+
+def bstar_enum(n, t):
+    """coefficientwise: sum over minimal histories eps^|M|  <=  sum_{D eroded} eps^{n-|D|} prod G'^{(t-1)}"""
+    full = (1 << n) - 1
+    rows = range(1 << n)
+    hist = list(itertools.product(rows, repeat=t))
+    inM = {M: Dseq(M, n)[t] == full for M in hist}
+    cnt = {}
+    for M in hist:
+        if not inM[M] or Dseq(M, n)[t - 1] == full:
+            continue
+        if any(inM[tuple(M[:s] + (M[s] & ~(1 << j),) + M[s + 1:])] for s in range(t) for j in range(n) if (M[s] >> j) & 1):
+            continue
+        k = sum(bin(m).count('1') for m in M)
+        cnt[k] = cnt.get(k, 0) + 1
+    G, padd, pmul = gprime(n, t)
+    rhs = []
+    for D in range(1 << n):
+        if D == full:
+            continue
+        rs = runs(D, n)
+        if any(l > n - 2 for (_, l) in rs) and D != 0:
+            continue
+        # cyclic separation >= 2
+        if len(rs) > 1:
+            ends = sorted(rs)
+            bad = False
+            for k in range(len(ends)):
+                a1, l1 = ends[k]; a2, _ = ends[(k + 1) % len(ends)]
+                if (a2 - (a1 + l1)) % n < 2:
+                    bad = True
+            if bad:
+                continue
+        term = [0] * (n - bin(D).count('1')) + [1]
+        for (_, l) in rs:
+            term = pmul(term, G.get(l, []))
+            if not term: break
+        if term or D == 0:
+            rhs = padd(rhs, term if D else [0] * n + [1])
+    over = [k for k in cnt if cnt[k] > (rhs[k] if k < len(rhs) else 0)]
+    e, x = Fr(1, 9), Fr(9, 4)
+    tot = sum(v * e ** k for k, v in cnt.items())
+    print(f'B* n={n} t={t}: minimal-history counts {dict(sorted(cnt.items()))}; RHS coefficients '
+          f'{ {k: rhs[k] for k in sorted(cnt)} }; k with count > RHS: {over}; at (1/9, 9/4): sum = {float(tot):.4e} '
+          f'<= eps^n + n x^-n = {float(e ** n + n * x ** -n):.4e}: {tot <= e ** n + n * x ** -n}')
+    return len(over) + (0 if tot <= e ** n + n * x ** -n else 1)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'bstar':
+    bstar_threshold()
+    bad = 0
+    for (n, t) in ((3, 2), (3, 3), (4, 2), (4, 3), (5, 2), (5, 3), (6, 2), (4, 4)):
+        bad += bstar_enum(n, t)
+    print('PASS' if bad == 0 else 'FAIL')

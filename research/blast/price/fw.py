@@ -187,7 +187,7 @@ def cmd_tab(Rs):
                     print(f'   {k:3d} {-math.log(nk[k] / D["E"]):9.4f} {nk[0] / nk[k]:10.4e} {-math.log(nk[0] / nk[k]) if nk[0] else float("nan"):8.4f} {-math.log(pi[k]) if pi[k] > 0 else float("nan"):9.4f} {p0:8.4f} {e1:8.3f}')
             # tail price: slope of -ln nu(k) between k = 3 and k = round(0.2 A)
             k1, k2 = 3, max(5, int(round(0.2 * A)))
-            lam = (math.log(nk[k2]) - math.log(nk[k1])) / (k2 - k1); rho = mean / A; s2 = var / A
+            lam = (math.log(max(nk[k2], 0.5)) - math.log(max(nk[k1], 0.5))) / (k2 - k1); rho = mean / A; s2 = var / A
             print(f'   tail price lambda (slope of ln nu between {k1} and {k2}) {lam:.4f};  tangent c = lambda rho - lambda^2 s2 / 2 = {lam * rho - lam * lam * s2 / 2:.4f};  ln tau / A = {lt / A:.4f}')
         m = mv(H2)
         print('   x=p/A   m(x)=E[p\']/A   v(x)=Var[p\']/A   rows')
@@ -321,7 +321,7 @@ def cmd_theta(Rs):
         m = mv(D['H2'], 2000); md = {int(round(r[0] * A)): r for r in m}
         SG = sum(2 * (md[p][1] * A - p) / (md[p][2] * A) for p in pos[:, 0].astype(int) if p in md)
         plat = np.mean([r[1] for r in t if 0.10 <= r[0] / A <= 0.25])
-        print(f'== {PRE}R {R} A {A}: sum of theta over p = 1..{pstar}: {S0:.4f} = {S0 / A:.4f} A (Gaussian form sum 2(m-p)/v: {SG:.4f} = {SG / A:.4f} A); ln tau chain {lt:.4f}, protocol {math.log(D["E"] / D["deaths"]):.4f}; '
+        print(f'== {PRE}R {R} A {A}: sum of theta over p = 1..{pstar}: {S0:.4f} = {S0 / A:.4f} A (Gaussian form sum 2(m-p)/v: {SG:.4f} = {SG / A:.4f} A); ln tau chain {lt:.4f}, protocol {math.log(D["E"] / max(D["deaths"], 0.5)):.4f}; '
               f'prefactor ln tau - sum = {lt - S0:.4f}; plateau (0.10 <= x <= 0.25) {plat:.4f}; x* = {pstar / A:.3f}; rows missing {missing}')
         res[R] = (A, t)
     print('theta by density x = p/A (interpolated):')
