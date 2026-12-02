@@ -1,0 +1,1 @@
+R 9 mode 0 seed 12 gens 800000 hulls 512 counted 371747315 deaths 22429 lives 209090 lntau 9.7156 +- 0.0067

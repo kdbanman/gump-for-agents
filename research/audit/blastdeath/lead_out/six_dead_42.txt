@@ -1,0 +1,11 @@
+R 9 DO 4 cells of N 6 mode 0 seed 42 gens 1600000 hulls 512 counted 751224398 deaths 40450 lives 375770 lntau 9.8294 +- 0.0050
+hulls older than 30000 generations at the end: 0 []
+coins before death: events 40450
+  depth 4 cells 3 bias 0.00000: lag1 +0.0 (+0.0) c=0; lag2 +0.0 (+0.0) c=0; lag3 +0.0 (+0.0) c=0; lag4 +0.0 (+0.0) c=0; lag5 +0.0 (+0.0) c=0; lag6 +0.0 (+0.0) c=0
+  depth 5 cells 3 bias 0.00000: lag1 +0.0 (+0.0) c=0; lag2 +0.0 (+0.0) c=0; lag3 +0.0 (+0.0) c=0; lag4 +0.0 (+0.0) c=0; lag5 +0.0 (+0.0) c=0; lag6 +0.0 (+0.0) c=0
+coins before fallB: events 3491497
+  depth 4 cells 3 bias 0.00000: lag1 +0.0 (+0.0) c=0; lag2 +0.0 (+0.0) c=0; lag3 +0.0 (+0.0) c=0; lag4 +0.0 (+0.0) c=0; lag5 +0.0 (+0.0) c=0; lag6 +0.0 (+0.0) c=0
+  depth 5 cells 3 bias 0.00000: lag1 +0.0 (+0.0) c=0; lag2 +0.0 (+0.0) c=0; lag3 +0.0 (+0.0) c=0; lag4 +0.0 (+0.0) c=0; lag5 +0.0 (+0.0) c=0; lag6 +0.0 (+0.0) c=0
+coins before control: events 11702334
+  depth 4 cells 3 bias 0.00000: lag1 +0.0 (+0.0) c=0; lag2 +0.0 (+0.0) c=0; lag3 +0.0 (+0.0) c=0; lag4 +0.0 (+0.0) c=0; lag5 +0.0 (+0.0) c=0; lag6 +0.0 (+0.0) c=0
+  depth 5 cells 3 bias 0.00000: lag1 +0.0 (+0.0) c=0; lag2 +0.0 (+0.0) c=0; lag3 +0.0 (+0.0) c=0; lag4 +0.0 (+0.0) c=0; lag5 +0.0 (+0.0) c=0; lag6 +0.0 (+0.0) c=0

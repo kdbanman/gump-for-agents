@@ -172,3 +172,14 @@ for kind in ("death", "fallB", "control"):
             z = dev / math.sqrt(max(p * (1 - p), 1e-12) / (nc * m))
             row.append(f"lag{k} {1e4 * dev:+.1f} ({z:+.1f}) c={c}")
         print(f"  depth {d} cells {nc} bias {p:.5f}: " + "; ".join(row))
+        l1 = np.array([sum(abs(v) for v in cells[i]) for i in N])
+        for r in sorted(set(l1[sel])):  # the same, split by the cell's distance |x|+|y|+|z| from the hull's centre
+            sub = sel & (l1 == r)
+            if sub.sum() == sel.sum():
+                continue
+            row = []
+            for k in range(1, LAGS + 1):
+                c = int(acc[kind][k][sub].sum())
+                dev = c / (int(sub.sum()) * m) - p
+                row.append(f"lag{k} {1e4 * dev:+.1f} ({dev / math.sqrt(max(p * (1 - p), 1e-12) / (int(sub.sum()) * m)):+.1f})")
+            print(f"    of them the {int(sub.sum())} at |p| = {r}: " + "; ".join(row))
