@@ -689,7 +689,7 @@ F13, F16a, F16b = face("eqtorus_1_3_32"), face("eqtorus_4_0_8"), face("eqtorus_1
 assert F13[1:3] == xv("l13")[2:4] and F16a[1:3] == xv("l16rows")[0:2] and F16b[1:3] == xv("l16rows")[2:4]
 # (2026-12-02: "tube120" and "high", the drop at 120 cells and "every forecast high", are no longer written: withdrawn, NB 2026-11-20;
 #  they are still checked above as quotes. t12[3] is the 120-cell file's eight seeds, not drawn; the final rows are wrap.w2)
-out["wrap"]["w18"] = {"t12": T12, "chords": ch, "line": [cq[8], cq[9]], "l12": l12, "l13": xv("l13"), "f13": F13,
+out["wrap"]["w18"] = {"t12": T12, "chords": ch[:2], "line": [cq[8], cq[9]], "l12": l12, "l13": xv("l13"), "f13": F13,
                       "l16": xv("l16"), "f16": [F16a, F16b], "cpu": xv("cpu"), "bends": xv("bends")[0], "loop21": xv("loop21"), "eq108": xv("eq108"),
                       "pair": xv("pair"), "W": [xv("W14"), xv("W15"), xv("W16")]}
 fr18 = xv("frozen")
