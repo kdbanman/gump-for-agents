@@ -199,12 +199,36 @@ files not refereed):
 | **The quasi-stationary law is unique** and positive, for the line and for the row (Lemma 5 (a), (b) and `one_class`), 0 < ρ1, ρ2 < 1 | `full_to_all`, `line_qsd_unique`; the same for the row: `fullR_to_all`, `row_qsd_unique` | `GumpMath/RowLifeUnique.lean`, `RowLifeKagomeUnique.lean` | no |
 | **Theorem 2: the kagome row over gump's real shared coins** (pairs of cells of one cube share a coin): the row as a skin and Lemma 1 against `Gump.step`; independence of the pairs; identity (0); if ε̃ = (1 − 2ρ1²ρ2 + ρ1³ρ2²)^{1/2} ≤ 1/5, P(alive at t, dead at t + 1) ≤ (2ε̃)^L(1 + L/4) at every t; and **Theorem 2 as stated**: for every even L ≥ 4 and every quasi-stationary law, L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ ≤ L·ln(1/β) | `Row.row`, `row_step_Y`, `row_step_X`, `coinR_inj`, `blocks`, `block_E`, `rowR_dead_le`, `prod_Ek_le`, `row_hyps`, `row_peierls2`, `reach_fullR`, `lntau_row`; Lemma 1, (D), (O) through `Skin.next`: `rowR_next`, `rowR_dry`, `rowR_open`; Theorem 1′ (i)–(iii) for the row: `dead_leR`, `lam_pow_geR`, `hazard_geR`, `lntau_of_deadR` | `GumpMath/RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`, `RowLifeKagomeQSD.lean` | no |
 
-### What is not proved (as of 2026-11-24)
+### What is not proved (as of 2026-12-02; the list of 2026-11-24, with that day's and this day's changes marked)
 
 - **The price per cell.** The limit of ln τ/A is proved to exist only under hypotheses (gluing inequalities with
   defects, `price_exists_of_sub`; or pointwise convergence of the per-cell tilted energy, `price_of_pointwise`); no
-  gluing inequality is known for the surrogate. **No lower bound** ln τ ≥ c·A (B2 of `THEOREMS.md`) for any infinite
-  family; the upper bounds above are all there is, and they sit well above the truth.
+  gluing inequality is known for the surrogate. ~~**No lower bound** ln τ ≥ c·A (B2 of `THEOREMS.md`) for any infinite
+  family~~ **(2026-12-02) The first lower bounds are proved, for one-row faces only**: the line and the kagome row of
+  gump's own rule over coins, ln τ ≥ c·L − O(ln L) for every L, at coin densities with ρ1²ρ2 ≥ 4/5 (≥ 0.793 with
+  `lntau_wide`) on the line and ε̃ ≤ 1/5 (ρ ≥ 0.9647 at equal densities) on the row (`lntau_paper`, `lntau_row`,
+  `lntau_rate`; table above). For every face with more than two in-layer neighbours per cell there is still no lower
+  bound, and the upper bounds above are all there is, well above the truth.
+- **(2026-12-02) Any face with six in-layer neighbours per cell**, in Lean or on paper: no ln τ ≥ c·A and no
+  ln τ ≥ c·L for any family of hull faces, wrapped faces or tubes, of gump or of the surrogate. The obstacles are
+  facts, refereed on paper (`research/blast/ref-b2/REVIEW.md`) and not in Lean: every one-step comparison that
+  certifies its own dead neighbours is subcritical on such a face at every coin density (`b2free` Proposition 6); return
+  sets with bounded look-ahead, frequency sets and product test functions cannot give an area law (`b2drift` N1–N3);
+  the tube's bound reduces to a finite game statement S (`b2tube` Theorem R, threshold 1/9 by Theorem B*, 0.135 by the
+  unrefereed computer certificate B**), and no exactly solvable block (12, 18, 24 cells) satisfies S at any coin
+  density scanned (`b2tube/PROOF2.md`, unrefereed beyond Lemma M and B*).
+- **(2026-12-02) Gump's densities.** The row theorems need coin densities near 0.93 or above; at gump's 0.42–0.44 the
+  line and the row die in O(1) generations (ln τ = 0.423 and 0.495 for L = 8 … 12, `b2free` claim 6 [measured]).
+- **(2026-12-02) Corollary 7 of `b2free/PROOF.md` for arbitrary processes.** Formalised: its comparison process for
+  any row law (`osp_peierls`) and its residue-class step and threshold (`I_of_classes`, `osp_cor7`). Missing: the
+  domination of an arbitrary process by that comparison process (a coupling on path space) and the mean
+  (5/2)^N/(8(1 + N/4)). The RowLife theorems are on the one-period quotient, not on the oracle's array torus
+  (where L = 4 is not even realised, `ref-b2` F1).
+- **(2026-12-02) The skin chain as measured, and its rate beyond the certified cases.** `ofHull R d` is not the hull chain behind the skin-depth
+  measurements (its rim is coins and it has no other face; `ref-skin` D1); the measured chains A and B are not defined
+  in Lean. λ < 1 for the chain killed at "face dead or deaf" is not proved on any hull skin (`ofHull 5 4` has 78 real
+  cells, beyond enumeration), nor for the firewall chain on any wrapped face but the thinnest; on hull skins the
+  firewall chain has λ = 1 for every odd R ≥ 5 at d = 4 (`ofHull4_fw_lambda_one`).
 - ~~Uniqueness on hull faces beyond R = 13~~ **proved after the integration**: `HullGen.hull_lemma0` gives `Lemma0F (hull R)`
   for every R with A > 0 by a general argument, so `hull_full_every` has no hypothesis, and `rot_aut`, `refl_aut` give the
   triangle's symmetries for every R (table "Added after the integration" above; refereed, `ref-chain` fifth review).
@@ -222,7 +246,10 @@ files not refereed):
 - **That the surrogate is gump.** `Face.P` gives each cell private coins; gump over coins on its own cells beneath
   shares each coin between face cells. From the full R = 3 hull face the one-step laws differ by total variation
   0.33 (`ref-dice`, defect 5, measured exactly), and 12 of the 15 cells beneath that face lie on the hull's other
-  faces. Every lifetime theorem here is about the surrogate.
+  faces. Every Dice and Link theorem is about the surrogate. ~~Every lifetime theorem here is about the surrogate.~~
+  Since 2026-12-02 the Skin and RowLife theorems are about gump's own rule over coins, and `pd_eq_faceP2`
+  (`SkinMarg2.lean`) proves that the dice arm's certified 9-cell chains are the product of the one-cell marginals of
+  gump's one-layer skin; the skin's own joint law differs (`hull1_ne`, `torus1_ne`).
 - (SSM), the hypothesis of Theorem 3, is not proved (the chain agent's judgment, with reasons, is that it is false as
   stated: `notes/chain.md`). From 2026-11-18 and still open: T5 on tori; that 36 is the least two-layer sealed set;
   `gumpcheck`'s file parsing and printing.
