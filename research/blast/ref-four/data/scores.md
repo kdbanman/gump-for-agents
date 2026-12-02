@@ -31,6 +31,8 @@
 | 28 | `U3 − U3del64` > 0 by ≥ 2 σ, three seeds (0.5) | yes (4.9 σ) |
 | 29 | `U3hi` within 2 σ of `U3del64` (0.5) | no (2.9 σ above) |
 | 30 | `U3hi` below `U3` by ≥ 2 σ (0.4) | no (0.8 σ) |
-| 31 | `E24r` > `E24c` (0.6) | yes (+0.0147 against +0.0018, 2.5 σ) |
-| 32 | `E24c` < +0.010 (0.6) | yes (+0.0018 ± 0.0042) |
+| 31 | `E24r` > `E24c` (0.6) | yes (one seed each: +0.0147 against +0.0018, 2.5 σ) |
+| 32 | `E24c` < +0.010 (0.6) | yes (one seed: +0.0018 ± 0.0042) |
 | 33 | `only6` > 0 by ≥ 2 σ (0.5) | yes, barely (2.05 σ) |
+| 34 | two seeds: E24r − E24c > 0 by ≥ 2 σ (0.6) | yes (3.4 σ) |
+| 35 | two seeds: E24c within 2 σ of 0 (0.75) | yes, barely (1.97 σ) |
