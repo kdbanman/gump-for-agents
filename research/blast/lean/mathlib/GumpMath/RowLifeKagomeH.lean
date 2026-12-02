@@ -279,13 +279,13 @@ theorem rowR_dead_le {N : ℕ} (hN : 0 < N) {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1
       ∏ k ∈ range N, Gk S k (fun r => ω.testBit (5 * k + r)) := by
     intro ω
     have hprod : ∏ k ∈ range N, Gk S k (fun r => ω.testBit (5 * k + r)) = ∏ m ∈ S, (1 - headsR ω m) := by
-      rw [← prod_subset hS (fun m _ hm => by simp [hm]) (f := fun m => if m ∈ S then 1 - headsR ω m else 1)]
-      · rw [prod_range_two]
-        refine prod_congr rfl fun k _ => ?_
-        unfold Gk headsR
-        simp only [show 2 * k % 2 = 0 by omega, show 2 * k / 2 = k by omega, show (2 * k + 1) % 2 = 1 by omega,
-          show (2 * k + 1) / 2 = k by omega, ite_true, one_ne_zero, ite_false, add_zero]
-      · exact prod_congr rfl fun m hm => by simp [hm]
+      have e1 : ∏ m ∈ S, (1 - headsR ω m) = ∏ m ∈ range (2 * N), (if m ∈ S then 1 - headsR ω m else 1) := by
+        rw [prod_ite_mem, inter_eq_right.mpr hS]
+      rw [e1, prod_range_two]
+      refine prod_congr rfl fun k _ => ?_
+      unfold Gk headsR
+      simp only [show 2 * k % 2 = 0 by omega, show 2 * k / 2 = k by omega, show (2 * k + 1) % 2 = 1 by omega,
+        show (2 * k + 1) / 2 = k by omega, ite_true, one_ne_zero, ite_false, add_zero]
     rw [hprod]
     split_ifs with hd
     · refine (prod_eq_one fun m hm => ?_).symm.le
@@ -349,7 +349,7 @@ theorem prod_Ek_le {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 �
       inter_eq_right.mpr hS]
   rw [hcard, ← prod_pow_eq_pow_sum]
   push_cast
-  refine prod_le_prod (fun k _ => ?_) (fun k _ => ?_)
+  refine prod_le_prod₀ (fun k _ => ?_) (fun k _ => ?_)
   · unfold Ek; split_ifs <;> push_cast <;> linarith [hx, hq1]
   · unfold Ek
     by_cases ha : 2 * k ∈ S <;> by_cases hc : 2 * k + 1 ∈ S <;> simp only [ha, hc, ite_true, ite_false]
