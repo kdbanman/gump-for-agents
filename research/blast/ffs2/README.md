@@ -196,6 +196,9 @@ PID 24250, `/bin/sh research/scratch/blast/ffs2/tune13b.sh` (child `rs3 13 pilot
 `tune13b_K8_i4_D6{_pilot,}.txt`, `tune13b_K12_i4_D6{_pilot,}.txt`, summary lines in `tune13b.log`, `tune13b.done` at
 the end. Each is 84 cells, d = 4, T = 30,…,0, pilot 7 × 8,000, then 8 × 10,000 generations, seed 1312, with
 `RS_LOOK=8 RS_LMIN=4 RS_LDEP=6` and `RS_LOOK=12 RS_LMIN=4 RS_LDEP=6`. Compare its "sd of one replication" with 0.146.
+Interim look at 05:37 UTC (4 of 8 replications of the first row, no ln τ read): the scatter of the crossing counts
+at the three deepest levels is 0.19, 0.29, 0.20 against 0.13 for k = 4, so the minimum over forecasts 4..8 does not
+look better [measured on 4 replications; not a result].
 
 ## Forecasts scored (`PREDICTIONS.md`, commit ce2905b)
 
