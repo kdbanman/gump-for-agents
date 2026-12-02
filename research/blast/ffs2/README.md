@@ -239,6 +239,10 @@ Brute-force lifetimes of the d = 4 chain with EVERY coin at the same bias b (ins
   At 63 cells the extreme floors cost 0.23–0.28 nats (dead 13.382, full 13.377): the floor's leverage grows with the
   face, but slowly (slope from 45 to 63 cells 0.205 per cell for the dead floor, 0.204 for b = 0.02, against 0.2125
   for gump's biases: the floor carries about 4% of the price per cell).
+- RESTART with weak noise works: 63 cells, every coin at 0.02, forecast k = 6, 16 × 20,000 generations
+  (`RS_BIAS='*:0.02' RS_LOOK=6 sh research/blast/ffs2/row.sh r63_d4_b002 11 4 21,18,15,12,9,6,3,0 6302 20000 16 8000
+  8`): **13.334 ± 0.021** (sd of one replication 0.084) against brute 13.408 ± 0.047 and its own main lanes 13.356 ±
+  0.063 (1.3σ from their combination). The 84-cell row of the same chain is PENDING_B002_84.
 - With the skin thinner or thicker (dead floor, 45 cells; `rs 9 run 4703 200000 1 3 "*:0" -`, likewise 4704 with
   d = 6): d = 3: 9.588 ± 0.013 (−0.40 from gump's 9.82; with coins at gump's density d = 3 is +0.16), d = 4: 9.698,
   d = 6: 9.813 ± 0.014 (−0.01). The floor's influence falls by a factor 3–4 per layer: three layers are not a
