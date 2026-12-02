@@ -1,0 +1,12 @@
+n=3 tmax=2: 20 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 5.00
+PASS
+n=3 tmax=4: 620 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 5.00
+PASS
+n=4 tmax=2: 72 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 6.00
+PASS
+n=4 tmax=3: 643 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 6.00
+PASS
+n=5 tmax=2: 428 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 4.67
+PASS
+n=6 tmax=2: 1424 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 5.33
+PASS
