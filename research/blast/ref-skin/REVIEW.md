@@ -108,7 +108,10 @@ touched; `slab_rows.sh`, outputs `slab_diag_*.txt`) counts lanes whose layers 0�
 | 45 cells, L = 5 | 9.3366 | 49 | 4.8% | 9.2877 |
 | 63 cells: gump s7001, L = 4, L = 5 | 13.1599, 13.1872, 13.1608 | 0, 0, 0 | 0 | unchanged |
 
-In a skin row a frozen lane never ends, so the reported τ grows with the run's length; in a gump row it ends only
+At L = 4 all 22 settled lanes have layers 1–3 dead (the firewall: from then on the face runs alone and never
+dies); in the gump row s7002 only 5 of the 75 do, the others are standing ash in layers 0–3 above deeper layers
+(rerun with the band test, same numbers). In a skin row a frozen lane never ends, so the reported τ grows with the
+run's length; in a gump row it ends only
 when the other face dies. Without the settled exposure the 45-cell Δ ln τ (skin − gump, both corrected) are L = 3:
 +0.235, L = 4: **+0.065**, L = 5: +0.020, against the reported +0.150, +0.003, −0.016; correcting only the skin rows
 gives L = 4: −0.020. So "four real layers match gump to ±0.03 on the wrapped face" holds at 63 cells (clean rows) but
