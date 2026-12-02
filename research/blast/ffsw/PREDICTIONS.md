@@ -170,3 +170,11 @@ against the 12.64 seen.
     is below 0.5: **60%**. The information in the coin densities (sum over j = 0 … 8 of mean z² / 2, both coin layers)
     is below 0.5 nats, i.e. a uniform tilt of the coins could raise the death rate by less than a factor 1.6: **70%**.
 | 29. 90 cells below the 81-cell value / within 0.15 of it | 70% / 70% | **true / true**: 12.5941 ± 0.0035, −0.068 ± 0.006 |
+
+## Block 11 (06:43 UTC; before any run of the 16-clone bust ladder, `ffslook … 16 19` on the 84-cell tube)
+
+31. The predecessor's proposed ladder (coordinate = 16 − number of 16 clones whose face falls to ≤ 19 cells within 6
+    generations; levels 15, 12, 9, 6, 3, 0, death) on (1,12),(0,28), chain L = 5: its estimate within 2 errors of gump's
+    17.3175: **85%**. Its variance gain per basin generation below the cap of Result 6 at its first level (131–139):
+    **97%**; above 10: 40%. Its gain per step computed (each basin and trial generation costs 97 steps) below 1.4 (the
+    cap): **95%**; below 0.5: **65%**.
