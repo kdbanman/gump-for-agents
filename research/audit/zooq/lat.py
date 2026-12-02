@@ -84,7 +84,7 @@ class Space:
         r = [p[0] + p[1] + p[2], p[0], p[1]]
         for i, (col, b) in enumerate(self.basis):
             d = b[col]
-            q = (r[col] + d // 2) // d if i == 0 else r[col] // d     # first pivot centred, the others in [0, d)
+            q = (r[col] + d // 2) // d     # centred: points near the origin are their own representatives in free space
             if q:
                 r = [r[j] - q * b[j] for j in range(3)]
         s, X, Y = r
