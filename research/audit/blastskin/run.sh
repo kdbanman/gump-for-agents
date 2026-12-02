@@ -4,7 +4,8 @@
 #   sh research/audit/blastskin/run.sh dens R SEED GENS            gump on hull R: the control row and dens/dens_R<R>.txt
 #   sh research/audit/blastskin/run.sh row TAG R DW DO SEED GENS [plan options of skgeom.py: --key orbit, --shift X, --fair, --p P]
 #       coins at depth >= DW under the watched face and >= DO under the other seven (DW = 0: gump), a fresh coin every
-#       generation at gump's own density (dens/dens_R<R>.txt) unless the options say otherwise; SK_M=<darts> for darts.
+#       generation at gump's own density (dens/dens_R<R>.txt, or the file in DENS) unless the options say otherwise;
+#       SK_M=<darts> for darts.
 #   Each run appends ONE line to rows.txt: tag, the plan (region, groups key:cells:bias), the last RES line, the AGE bins.
 #   The full output stays in research/scratch/audit_skin/out/<TAG>_s<SEED>.txt (a RES line every REPORT generations).
 #   sh research/audit/blastskin/run.sh table                       collect.py: every number of the review
@@ -36,7 +37,7 @@ dens)
 row)
   TAG=$2; R=$3; DW=$4; DO=$5; SEED=$6; GENS=$7; shift 7; O=$S/out/${TAG}_s$SEED.txt
   [ -f $S/hull_$R.bin ] || python3 $A/skgeom.py vessel $R > /dev/null
-  python3 $A/skgeom.py plan $R $DW $DO $S/out/${TAG}_s$SEED.plan --dens $A/dens/dens_R$R.txt "$@" > $O
+  python3 $A/skgeom.py plan $R $DW $DO $S/out/${TAG}_s$SEED.plan --dens ${DENS:-$A/dens/dens_R$R.txt} "$@" > $O
   $S/sk $S/hull_$R.bin $S/out/${TAG}_s$SEED.plan run $SEED $GENS 200 ${REPORT:-2000000} >> $O
   line $TAG $SEED $O ;;
 table) python3 $A/collect.py ;;
@@ -72,12 +73,15 @@ all)   # every row of rows.txt, as it was run (about 9 core-hours; each line is 
   SK_NF=2 sh $A/run.sh dens s1-4-15 4501 12000000; SK_NF=2 sh $A/run.sh dens s1-4-21 6301 32000000
   w T45_L3 s1-4-15 3 0 4503 6000000; w T45_L4 s1-4-15 4 0 4524 12000000; w T45_L5 s1-4-15 5 0 4525 12000000
   w T45_L6 s1-4-15 6 0 4526 12000000; w T45_L7 s1-4-15 7 0 4527 12000000
-  w T63_L4 s1-4-21 4 0 6304 32000000; w T63_L5 s1-4-21 5 0 6305 32000000
+  w T63_L4 s1-4-21 4 0 6304 32000000; w T63_L5 s1-4-21 5 0 6305 32000000; w T63_L7 s1-4-21 7 0 6307 32000000
   # the same without the guard against settled and frozen hulls (what research/blast/density/slab.c does):
   SK_NF=2 SK_NOGUARD=1 sh $A/run.sh row gump45w_noguard s1-4-15 0 0 4551 1000000
   SK_NF=2 SK_NOGUARD=1 sh $A/run.sh row gump45w_noguard s1-4-15 0 0 4552 1000000
   SK_NOGUARD=1 SK_ONLY0=1 SK_RELEVANT=1 sh $A/run.sh row T45_L4_kept s1-4-15 4 0 4504 12000000
   SK_NOGUARD=1 SK_ONLY0=1 SK_RELEVANT=1 sh $A/run.sh row T45_L5_kept s1-4-15 5 0 4505 12000000
+  # their wrapped 45-cell rows as they were made: no guard, 1,000,000 generations, coins at the densities of the unguarded gump run
+  # (dens/dens_Rs1-4-15_noguard.txt: SK_NF=2 SK_NOGUARD=1 SK_DENS=4, seed 4551, 1,000,000 generations)
+  for L in 3 4 5; do DENS=$A/dens/dens_Rs1-4-15_noguard.txt SK_NOGUARD=1 SK_ONLY0=1 SK_RELEVANT=1 sh $A/run.sh row T45_L${L}_theirs s1-4-15 $L 0 456$L 1000000; done
   #   (the two _kept rows of rows.txt were made by an earlier build that counted the frozen hulls without replacing them;
   #    with SK_NOGUARD=1 the lifetimes are the same and the frozen column reads 0)
   # the density control: darts at eps = 1/4 (M = 256 on B = 1,024) from depth 1, 63 cells
