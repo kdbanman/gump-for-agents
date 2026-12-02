@@ -25,3 +25,11 @@ eps 0.1475: no certificate
 eps 0.1500: no certificate
 eps 0.1525: no certificate
 eps 0.1550: no certificate
+eps 0.1575: no certificate
+eps 0.1600: no certificate
+eps 0.1625: no certificate
+eps 0.1650: no certificate
+eps 0.1675: no certificate
+eps 0.1700: no certificate
+eps 0.1725: no certificate
+eps 0.1750: no certificate
