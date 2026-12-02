@@ -135,6 +135,73 @@ theorem blocks (W : ℕ → Bool → ℚ) (G : ℕ → (ℕ → Bool) → ℚ)
       rw [h1, h2, h3, h4]
       ring
 
+/-! ### One pair's five coins -/
+
+/-- The weight factor of coin j: ρ_j if heads, 1 − ρ_j if tails. -/
+def Wb (ρ1 ρ2 : ℚ) (j : ℕ) (b : Bool) : ℚ := if b then biasR ρ1 ρ2 j else 1 - biasR ρ1 ρ2 j
+
+theorem Wb_block (ρ1 ρ2 : ℚ) (k r : ℕ) (hr : r < 5) : Wb ρ1 ρ2 (5 * k + r) = Wb ρ1 ρ2 r := by
+  funext b; simp only [Wb, biasR, show (5 * k + r) % 5 = r % 5 by omega]
+
+/-- E[Π_{r ∈ T} (coin r heads)] over the five coins of a pair = Π_{r ∈ T} ρ_r. -/
+theorem block_prod (ρ1 ρ2 : ℚ) (T : Finset ℕ) :
+    ∑ v ∈ range (2 ^ 5), (∏ r ∈ range 5, Wb ρ1 ρ2 r (v.testBit r)) *
+        ∏ r ∈ range 5, (if r ∈ T then (if v.testBit r then (1 : ℚ) else 0) else 1) =
+      ∏ r ∈ range 5, (if r ∈ T then biasR ρ1 ρ2 r else 1) := by
+  have := sum_prod_bits (fun r b => Wb ρ1 ρ2 r b * (if r ∈ T then (if b then (1 : ℚ) else 0) else 1)) 5
+  simp only [← prod_mul_distrib]
+  rw [this]
+  refine prod_congr rfl fun r _ => ?_
+  by_cases h : r ∈ T <;> simp [h, Wb]
+
+theorem hY_eq (f : ℕ → Bool) : (if f 1 && f 0 && f 2 then (1 : ℚ) else 0) =
+    ∏ r ∈ range 5, (if r ∈ ({0, 1, 2} : Finset ℕ) then (if f r then (1 : ℚ) else 0) else 1) := by
+  simp only [prod_range_succ, prod_range_zero]
+  cases f 0 <;> cases f 1 <;> cases f 2 <;> simp
+
+theorem hX_eq (f : ℕ → Bool) : (if f 3 && f 0 && f 4 then (1 : ℚ) else 0) =
+    ∏ r ∈ range 5, (if r ∈ ({0, 3, 4} : Finset ℕ) then (if f r then (1 : ℚ) else 0) else 1) := by
+  simp only [prod_range_succ, prod_range_zero]
+  cases f 0 <;> cases f 3 <;> cases f 4 <;> simp
+
+theorem hYX_eq (f : ℕ → Bool) : (if f 1 && f 0 && f 2 then (1 : ℚ) else 0) * (if f 3 && f 0 && f 4 then 1 else 0) =
+    ∏ r ∈ range 5, (if r ∈ ({0, 1, 2, 3, 4} : Finset ℕ) then (if f r then (1 : ℚ) else 0) else 1) := by
+  simp only [prod_range_succ, prod_range_zero]
+  cases f 0 <;> cases f 1 <;> cases f 2 <;> cases f 3 <;> cases f 4 <;> simp
+
+/-- The block function of pair k for the set S: the factors (1 − heads) of its cells that lie in S. -/
+def Gk (S : Finset ℕ) (k : ℕ) (f : ℕ → Bool) : ℚ :=
+  (if 2 * k ∈ S then 1 - (if f 1 && f 0 && f 2 then 1 else 0) else 1) *
+    (if 2 * k + 1 ∈ S then 1 - (if f 3 && f 0 && f 4 then 1 else 0) else 1)
+
+/-- The expectation of the block function: 1, ε = 1 − ρ1²ρ2 (one cell of the pair in S) or
+ε̃² = 1 − 2ρ1²ρ2 + ρ1³ρ2² (both). -/
+def Ek (ρ1 ρ2 : ℚ) (S : Finset ℕ) (k : ℕ) : ℚ :=
+  if 2 * k ∈ S then (if 2 * k + 1 ∈ S then 1 - 2 * (ρ1 ^ 2 * ρ2) + ρ1 ^ 3 * ρ2 ^ 2 else 1 - ρ1 ^ 2 * ρ2)
+  else (if 2 * k + 1 ∈ S then 1 - ρ1 ^ 2 * ρ2 else 1)
+
+theorem block_E (ρ1 ρ2 : ℚ) (S : Finset ℕ) (k : ℕ) :
+    ∑ v ∈ range (2 ^ 5), (∏ r ∈ range 5, Wb ρ1 ρ2 r (v.testBit r)) * Gk S k (fun r => v.testBit r) =
+      Ek ρ1 ρ2 S k := by
+  have h0 := block_prod ρ1 ρ2 ∅
+  have hY := block_prod ρ1 ρ2 {0, 1, 2}
+  have hX := block_prod ρ1 ρ2 {0, 3, 4}
+  have hYX := block_prod ρ1 ρ2 {0, 1, 2, 3, 4}
+  simp only [Finset.notMem_empty, ite_false, prod_const_one, mul_one] at h0
+  simp only [prod_range_succ, prod_range_zero, Finset.mem_insert, Finset.mem_singleton, biasR] at hY hX hYX h0
+  norm_num at hY hX hYX h0
+  simp only [← hY_eq, ← hX_eq, ← hYX_eq] at hY hX hYX
+  unfold Gk Ek
+  by_cases ha : 2 * k ∈ S <;> by_cases hc : 2 * k + 1 ∈ S <;> simp only [ha, hc, ite_true, ite_false, mul_one, one_mul]
+  · simp only [mul_sub, sub_mul, mul_one, one_mul, sum_sub_distrib, sum_add_distrib]
+    rw [show ∀ v : ℕ, (∏ r ∈ range 5, Wb ρ1 ρ2 r (v.testBit r)) *
+        ((if v.testBit 1 && v.testBit 0 && v.testBit 2 then (1 : ℚ) else 0) *
+          (if v.testBit 3 && v.testBit 0 && v.testBit 4 then 1 else 0)) = _ from fun v => rfl]
+    sorry
+  · sorry
+  · sorry
+  · sorry
+
 end Row
 end RowLife
 end Gump
