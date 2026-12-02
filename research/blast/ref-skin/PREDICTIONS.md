@@ -73,3 +73,9 @@ chain of `density/README.md`'s wrapped-face row "45 cells, L = 4: +0.003 +- 0.00
   **F8 (>= 1 settled in the 45-cell gump row, 55%): true. F9 (corrected Delta(L = 4) within +-0.03 of +0.003, 50%):
   false (+0.065 with both corrected; −0.020 with only the skin row corrected). F10 (63-cell L = 4, 5 settled, 70%):
   false.**
+
+## 8. 2026-12-02 08:31 UTC, before `tlife.py run 1 4 15 3 120000 33 0.3781 0.3779`
+
+L = 3 cannot freeze (the slab row has no settled lane), so this is a clean test that the Lean wrapped skin is the
+measured chain: the row `slab_skin45_L3_s7403` gives 9.5026 +- 0.0052.
+- F11: ln tau(`ofTorus 1 4 15 3`) within +-0.025 of 9.5026: **85%**.
