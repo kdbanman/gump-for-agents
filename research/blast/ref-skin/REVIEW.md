@@ -78,8 +78,10 @@ face, three in the layer under it) is fixed by **every** coin pattern in `ofHull
 
 Consequences. `notes/skin.md` §8 step 1 (line 200) proposes killing at "the face is dead **or** the three real layers
 above the coins are all dead" and says "λ < 1 is then the right conjecture". **False on hull faces**: the vertex cube
-has the layer under the face alive, so that rule does not kill it, and P(x, x) = 1 there; the repaired chain still has
-λ = 1 (R = 5, d = 4 in the kernel; R ≤ 11, d = 4, 5 by the exhaustive check). It is gump's own ash: the legacy side-11
+has the layer under the face alive, so that rule does not kill it at d = 4, and P(x, x) = 1 there; the repaired chain
+still has λ = 1 at d = 4 (R = 5 in the kernel here; R = 5 … 17 by the exhaustive check; every odd R in the successor's
+`SkinCorner`). At d = 5 the cube sits above a dead band (layers 2–4) and the repair does kill it; there the successor's
+hexagon (`hull75_fw_lambda_one`) plays the same part. It is gump's own ash: the legacy side-11
 cube ends as six cubes at the octahedron's vertices (NOTEBOOK, "Legacy ash"). A wrapped face has no vertex, and there a
 coin-proof FIXED state must have depths 1-3 dead [proved by hand: a dead cell at depth 3 with a live depth-1 neighbour
 above has 3 coins + 1 = 4 with all heads; a live depth-2 cell has two depth-3 cells under it with 3 coins each; a
