@@ -21,7 +21,7 @@ running; the numbers below are replaced when they finish). Labels: [proved], [me
    measured value is +0.0087 (+21% over the product; layer 3 is +39%), and "12 where the products give 3.3" is 3.8.
 4. **The coin cost of layer 4 does not go through that tip** [measured, first seeds]: coins at the 3 tip cells cost
    +0.002 ± 0.004, at the 6 others +0.011 ± 0.004; coins in layer 6 alone, which is layer 3 of the OPPOSITE face, cost
-   +0.009 ± 0.004 (theirs +0.014 ± 0.005). At R = 9, 33 of the 42 core cells are in layer 3 of some other face
+   +0.009 ± 0.004 (theirs +0.014 ± 0.005). At R = 9, 36 of the 42 core cells are in layer 3 of some other face
    [exact]. The +0.01 of layer 4 at 45 cells is of the size of a coin layer under another face; it does not
    isolate the watched face's reading of layer 4, and the README's mechanism for it (one far link into the support,
    the tip of the cone) is contradicted on the first seeds.

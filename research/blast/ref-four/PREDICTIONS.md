@@ -86,3 +86,5 @@ no cell of the watched face reads them.
 | 31 | `E24c` (layer 2 reads coins at the 3 central core cells of layer 4) against `E24r` (at the other 6) | E24r > E24c | 0.6 |
 | 32 | `E24c` | Δ < +0.010 | 0.6 |
 | 33 | `only6` (coins in layer 3 of the opposite face only) | > 0 by ≥ 2 σ (raised from 0.4 in block 4 after only4r) | 0.5 |
+
+Correction, 07:27 UTC: block 7's "33 of the 42 core cells" is 36 of 42 (3 + 3 + 9 + 6 + 6 + 9); the forecasts are unchanged.
