@@ -7,8 +7,8 @@ Per tag (seeds pooled: exposures and deaths summed):
   ln tau_w  = ln(exposure / d0) +- 1/sqrt(d0)            the watched face (lives ended with it empty, alone or tied)
   ln tau_8  = ln(8 exposure / sum d_f) +- 1/sqrt(sum)    all eight faces; the same quantity only where the eight
                                                          faces are equivalent (gump; DW = DO with key orbit), marked *
-  Delta     = ln tau - gump's of the same hull, same estimator (tau_8 for the * rows, tau_w otherwise); errors in
-              quadrature; "chi2 seeds" = the scatter of the seeds' own ln tau about the pooled value (dof = seeds - 1)
+  Delta     = ln tau - gump's ln tau_8 of the same hull (in gump the eight faces are equivalent, so tau_8 is tau_w
+              with eight times the deaths); errors in quadrature; "chi2 seeds" = the scatter of the seeds' own ln tau about the pooled value (dof = seeds - 1)
   dips      = descents of the watched face from >= H to < H per unit exposure; deadl = d0 / dips;
   P1        = d0 / hit1 (descents to <= 1 cell that end in the face's death; the claim's convention, cut ones kept);
   P1c       = d0 / (hit1 - chit1) (descents cut short by another face's death left out);  pop = mean watched population
@@ -84,7 +84,7 @@ for t in tags:
         v, e, dd = lt(p, all8)
         gp = gump.get(p['R'])
         if gp and gp is not p:
-            gv, ge, _ = lt(gp, all8)
+            gv, ge, _ = lt(gp, True)            # gump's eight faces are equivalent: tau_8 is its tau_w, eight times the deaths
             dl = f'{v - gv:+.4f} +- {math.hypot(e, ge):.4f}'
             gd = gp['dips'] / gp['E']; gk = gp['d'][0] / gp['dips']
             dd1 = f'{math.log(p["dips"] / p["E"] / gd):+.4f}'; dd2 = f'{math.log(p["d"][0] / p["dips"] / gk):+.4f}' if p['d'][0] else 'nan'
