@@ -176,14 +176,24 @@ statements with `Hyps` and `DRS`. What the pieces are:
   `G y = Σ_{n≤y} Λ(n)·max(y/n − 1, 0) − y(log y − 1 − γ)` for the trivial character and
   `gChi χ y = Σ_{n≤y} Λ(n)χ(n)·max(y/n − 1, 0) + y·L′/L(1, χ)` otherwise. In words: **an upper bound y^θ for the
   weighted real part, on windows [Y, Y^(1+δ)] arbitrarily far out, forces every L(s, χ_i) to be zero-free in
-  Re s > θ.** A Landau-type oscillation theorem with the hypothesis only on windows; 32 files in that directory
-  (`lemmaL.lean`, `LandauKernelMax.lean`, `landauWindow.lean`, …). This is the lemma to read first on paper.
+  Re s > θ.** A Landau-type oscillation theorem with the hypothesis only on windows; 32 files in that directory.
+  Its proof (`lemmaL.lean`, 26 lines) reads: `poleData F` gives a function Φ attached to the Mellin transform of
+  `Gm` whose poles are the zeros (`PoleData (gm F) Φ (zeroSet F)`); `landau_window` (`landauWindow.lean:83`, with
+  `landau_dichotomy`, `landau_kernel_max`, `landau_growth_contra`) excludes zeros with θ < Re s < 1 from the window
+  hypothesis; Re s ≥ 1 is the classical non-vanishing. This is the lemma to read first on paper.
 - **The inequality.** `level_gm_le_on_family_scales` (`D/AA/PrimitiveCosets/LevelGmLeOnFamilyScales.lean:28`) and
   `core_gm` (`…/CoreGm.lean:12`): if a family of data is "tied" at scale x (`ChainTied`,
   `F/SharpRestriction/GlobalSchurBounds/TieGlobal.lean:97`: an existential over a base datum, a chain `Dd` of lifts
   with size data `LChain.SizeData₂`, error windows, `CostWindows`, an identity `Ident` between an arithmetic
   functional `ell` on additive characters and the chain), then
-  `Λ.Gm x ≤ x ^ (1/2 + (eD + eL + 7)·eps)`. `Level` is a finite set of primitive characters closed under inverse
+  `Λ.Gm x ≤ x ^ (1/2 + (eD + eL + 7)·eps)`. Under `core_gm` is `Deduction.ch_core`
+  (`D/AA/DedekindLFunctions/LandauTheorems/ChCore.lean:343`, a 100-line proof): for a finite abelian group `H` with
+  arithmetic data, a chain of `m` steps with `m ≤ x^(1/2 + ε/2)` and `x·m ≤ k`, size, thin-scale and cost
+  conditions, and the hypothesis that for every `u` in a subgroup `A0`
+  `gapA D N ell TT a w u ≤ x^(C·ε) · errorBracketSizeWindows x ε …`, the conclusion is
+  `GmA D ell Kp c x ≤ x^(1/2 + (C+3)·ε) + SigA D ell A0 Kp x`. So the inequality comes from a bound on a "gap"
+  for each element of a subgroup, with a chain whose length is pinned to √x from both sides (`RestSize` gives
+  `x^(1/2 − ε) ≤ m`). Everything arithmetic in the archive serves to produce data satisfying `gapA ≤ …`. `Level` is a finite set of primitive characters closed under inverse
   with weight 1 on at most one real odd character and 1/(3o+1) on the others
   (`…/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean:8–38`).
 - `TopG` (`ZeroFreeAllOfTopG.lean:12`) says such tied families exist for every requirement `G`; it is what
@@ -261,7 +271,7 @@ statement files. "Names only" means I did not read the statement. Dates are the 
 | 5 | switch to Σ_{n≤X} Λ(n)(X/n − 1)₊ − X log X + (1+γ)X | `F/StatementOC.lean:11–13` (`Sz`, `Gz`), `F/Statement.lean:21` (`G`); at the top `Formalism.HC.An.G` | the function itself, verbatim; it is the object of the final inequality |
 | 6 | W(1_(0,1] + X^η 1_(0,1/X]) ≥ 0 gives > 1 − η | `F/Statement.lean:32` `LandauStep`, `F/StatementOC.lean:39` `OCAvg`, `F/StatementU.lean:14` `ZetaLandau`; proved form `Deduction.zeroFree_of_rpow_window` (section 1) | "a one-sided bound x^θ gives zero-freeness right of θ". The root files bound G from below, the final theorem bounds `Gm` from above; I did not reconcile the conventions |
 | 7 | determinants containing GGP periods, interlacing weights | `F/PeriodIntegrals/BesselPeriodGGP.lean` (`InterlacingCondition` :27), `F/FormalDegreeBessel/StatementDS.lean` (`GapAtLeast` :16, `FdegWeyl` :59), `D/AVT/Proofs/TwistedOperators/ExistsGanGrossPrasad{Row,Column}WeightsStatement.lean:7`; 860 names contain "interlac" | names only |
-| 8 | iterated theta lifts U(X₀) → … → U(X_m) between definite unitary groups, m like √X | `F/ThetaLiftIndependence/Statement.lean` (`chainOp`, `downChain`), `F/SizeWindowBrackets/` (namespace `LFunctionChainParameters.LChain…`, `SChain.lean:60` `ChainCore`), `ChainTied` (section 1), existence of lifts `TLiftK` | `ChainTied` [read]. The length is there: `RestSize` (`F/SizeWindowBrackets/SChain.lean:53–58`), a conjunct of `ChainTied`, contains `x ^ (1/2 − ε) ≤ m` for the number m of steps of the chain, and `k ≤ n² · x^(1/2 − ε)` |
+| 8 | iterated theta lifts U(X₀) → … → U(X_m) between definite unitary groups, m like √X | `F/ThetaLiftIndependence/Statement.lean` (`chainOp`, `downChain`), `F/SizeWindowBrackets/` (namespace `LFunctionChainParameters.LChain…`, `SChain.lean:60` `ChainCore`), `ChainTied` (section 1), existence of lifts `TLiftK` | `ChainTied` [read]. The length is there: `RestSize` (`F/SizeWindowBrackets/SChain.lean:53–58`), a conjunct of `ChainTied`, contains `x ^ (1/2 − ε) ≤ m` for the number m of steps of the chain, and `ch_core` (`…/LandauTheorems/ChCore.lean:347`) assumes `m ≤ x ^ (1/2 + ε/2)`: the note's "m like √X" |
 | 9 | norms of the lifts: Chowla–Selberg, Weyl, Siegel mass | `GroundTheory/HeightsAndTheta/Heights/ChowlaSelberg/` (58 modules), `ChowlaSelbergFamily` (`F/SharpRestriction/Divisibility/WeightFamilies.lean:493`), `FdegWeyl`, `SiegelMassRatioThm` (`F/GL3MeanSquares/MassLowerBoundClosed.lean:10`), `unitary_class_mass` (`F/PeriodIntegrals/UnitaryGroupMassFormula/UnitaryClassMass/UnitaryClassMass.lean:18`) | the three named inputs are all present; fields `hn4`, `hU`, `hG` of `HypsAlt` consume them |
 | 10 | lower bound on divisibility of the m-fold lift | `F/SharpRestriction/Divisibility/` (274 modules), `F/LocalToGlobal/Divisibility/` (96), `LChain6.divisibility_of_inner_divisibility` (`F/SizeWindowBrackets/ChainSlopeWindows/AnalyticFirstToLatticeDiscriminant.lean:42`), `DIVinN` (`F/SharpRestriction/GlobalTheoremInputs.lean`) | names only |
 | 11 | Iwasawa tower, by analogy with pigeonhole on F_{q^n}/F_q | `F/TameInertiaTowers/StatementField.lean:32` `LayerExists`, `StatementGroup.lean:51` `TwoAdicOrder` (namespace `TwoAdicCyclotomicDecomposition`); `IsChiField` requires 2^(e+2) ∣ N | layers of the 2-adic cyclotomic tower. (8,141 module paths contain "Iwasawa", but that is a directory called `IwasawaDecomposition`.) |
