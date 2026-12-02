@@ -111,6 +111,18 @@ tree per outcome on path space and takes a union bound over encodings. Here no p
 about an empty set; it assumes 0 ≤ ρ1, ρ2 < 1 (β > 0, hence λ < 1 and τ finite) and 4/5 ≤ ρ1²ρ2.
 
 
+
+### Theorem 1′: sharper rates by certificates (`RowLifeCert.lean`)
+
+`line_peierls_cert`, `lntau_cert`: for any certificate (z, f) at ε₀ (`cert_mono`: then at every ε ≤ ε₀),
+P(alive at t, dead at t + 1) ≤ z^{−L}(u₀^L + L·Q·M₀) and ln τ ≥ L·ln z − ln(u₀^L + L·Q·M₀) − ln(4 ln 2 + 2L² ln(1/q))
+when that δ is ≤ 1/4 (u₀ = ε₀z, Q = f/z², M₀ = max(u₀³, u₀⁶(1 + f))). **Instance** `lntau_tenth`: (z, f) = (79/10, 9)
+at ε₀ = 1/10, so for ρ1²ρ2 ≥ 9/10 and every L ≥ 1, ln τ ≥ L·ln 7.9 − ln(0.79^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q))
+**[proved]**: the paper's rate 2.067 at ε = 1/10. **[measured]** (a grid search over this file's certificate
+condition, z on a geometric grid of ratio 1.002, f on a grid of 0.01; the script is in this note's history, not
+committed): the best rates ln z are 0.915, 1.507, 2.072, 2.889, 3.870, 4.575 at ε = 1/5, 3/20, 1/10, 1/20, 1/50,
+1/100, against the paper's 0.916, 1.504, 2.067, 2.888, 3.870, 4.585: the same condition up to the grids.
+
 ## 4. Theorem 2: the kagome row over gump's real shared coins (`RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`)
 
 **The object.** `Row.row N`: the 2N cells r_m = (m, 1 − m, 0) of the layer x + y + z = 1 (normal y for m even, x for

@@ -111,3 +111,5 @@ open Gump Gump.Skin
 #print axioms Skin.ofHull_no_firewall_of
 #print axioms Skin.ofHull_band_levels
 #print axioms Skin.ofHull_firewall_iff5
+#print axioms Skin.torus1_dice
+#print axioms Skin.torus1_ne

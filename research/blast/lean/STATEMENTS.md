@@ -1900,6 +1900,42 @@ theorem lntau_paper {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤
 - **Meant to be:** PROOF.md Theorem 1: if ρ1²ρ2 ≥ 4/5 then for every L ≥ 3, L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(Λ_L) ≤ L·ln(1/β).
 - **Difference:** **Same statement**, for every quasi-stationary law of the line killed at its death, with ρ1, ρ2 < 1 (β > 0; the paper takes 0 < ρ < 1), plus existence of a dominant law. τ = E_μ T. The realisation is the one-period quotient (see `line_step`).
 
+### `cert_mono` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem cert_mono {ε ε₀ z f : ℝ} (hε : 0 ≤ ε) (hεε : ε ≤ ε₀) (hz : 0 < z) (hf : 0 ≤ f) (hden : 0 < 1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε₀ * z + (ε₀ * z) ^ 2) ≤ (1 + f) * (1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3)) : 0 < 1 - ε * z - f / z ^ 2 * (ε * z) ^ 3 ∧ 1 + f / z ^ 2 * (1 + ε * z + (ε * z) ^ 2) ≤ (1 + f) * (1 - ε * z - f / z ^ 2 * (ε * z) ^ 3)
+```
+
+- **Meant to be:** (implicit in PROOF.md Theorem 1′: a certificate for ε works for smaller ε.)
+- **Difference:** A certificate (z, f) at ε₀ is one at every ε ∈ [0, ε₀].
+
+### `line_peierls_cert` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem line_peierls_cert {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) {ε₀ z f : ℝ} (hz : 0 < z) (hf : 0 ≤ f) (hu₀ : ε₀ * z ≤ 1) (hden : 0 < 1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε₀ * z + (ε₀ * z) ^ 2) ≤ (1 + f) * (1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3)) (hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ ε₀) (t : ℕ) : ∑ y, (PL (L := L) ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ ((ε₀ * z) ^ L + L * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f)))) / z ^ L
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ / Proposition 2 with a certificate (z, f) of Lemma 4: P(T = t) ≤ δ₁ = ε^L + L z^{−L} κf/(1 − κf).
+- **Difference:** With this file's certificate condition (algebraically the paper's Ψ(f) ≤ f): P(alive at t, dead at t + 1) ≤ z^{−L}(u₀^L + L·(f/z²)·max(u₀³, u₀⁶(1 + f))), u₀ = ε₀z, for every ε ≤ ε₀ and L ≥ 1.
+
+### `lntau_cert` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_cert {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 0 < ρ1 ^ 2 * ρ2) {ε₀ z f : ℝ} (hz : 0 < z) (hf : 0 ≤ f) (hu₀ : ε₀ * z ≤ 1) (hden : 0 < 1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε₀ * z + (ε₀ * z) ^ 2) ≤ (1 + f) * (1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3)) (hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ ε₀) (hδ : ((ε₀ * z) ^ L + L * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f)))) / z ^ L ≤ 1 / 4) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log z - Real.log ((ε₀ * z) ^ L + L * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (ii): ln τ ≥ L ln z − ln(L κf/(1−κf) + u^L) − ln(4 ln 2 + 2L² ln(1/q)).
+- **Difference:** Same form with this file's δ: L·ln z − ln(u₀^L + L·Q·M₀) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ, if δ ≤ 1/4, every quasi-stationary law.
+
+### `lntau_tenth` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_tenth {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 9 / 10 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log (79 / 10) - Real.log ((79 / 100 : ℝ) ^ L + L * (900 / 6241 * max ((79 / 100) ^ 3) ((79 / 100) ^ 6 * 10))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′: certificates checked in exact arithmetic give the rate ln z = 2.067 at ε = 1/10.
+- **Difference:** The instance (z, f) = (79/10, 9) at ε₀ = 1/10: for ρ1²ρ2 ≥ 9/10 and every L ≥ 1, ln τ ≥ L·ln(7.9) − ln((0.79)^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)). ln 7.9 = 2.0669. The other rates of the paper (1.504, 2.888, 3.870, 4.585) are not instantiated; `python3` search over this condition reproduces them to the third digit (notes/rowlife.md).
+
 ## The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)
 
 ### `row_step_Y` (`mathlib/GumpMath/RowLifeKagome.lean`)

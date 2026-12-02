@@ -100,5 +100,25 @@ theorem hull1_ne : (ofHull 1 1).P ρ42 ⟨7, by rw [hA11]; norm_num⟩ ⟨0, by 
       594823321 / 15625000000 := by
   decide +kernel
 
+theorem hAt : (ofTorus 1 0 1 1).A = 3 := by decide +kernel
+theorem hAt1 : (Dice.torus 1 0 1).A = 3 := by decide +kernel
+
+/-- **The same on the thinnest wrapped face** (1,0),(0,1) at d = 1 (three face cells, each its own in-layer
+neighbour twice and each of the others twice; three distinct coins per cell): `Pd` is the dice arm's
+`Face.P (torus 1 0 1)` with ρ₁ = ρ₂ = 21/50, entry for entry (by the kernel). -/
+theorem torus1_dice : ∀ x y : Fin 8,
+    (ofTorus 1 0 1 1).Pd ρ42 ⟨x.1, by rw [hAt]; exact x.2⟩ ⟨y.1, by rw [hAt]; exact y.2⟩ =
+      (Dice.torus 1 0 1).P (21 / 50) (21 / 50) ⟨x.1, by rw [hAt1]; exact x.2⟩ ⟨y.1, by rw [hAt1]; exact y.2⟩ := by
+  decide +kernel
+
+/-- **The joint laws differ there too**: from the state with one live cell (state 1), the probability that the
+face is empty one generation later is 2198936629/15625000000 ≈ 0.1407 in the skin and
+9125184567461/122070312500000 ≈ 0.0748 in the dice surrogate. -/
+theorem torus1_ne :
+    (ofTorus 1 0 1 1).P ρ42 ⟨1, by rw [hAt]; norm_num⟩ ⟨0, by rw [hAt]; norm_num⟩ = 2198936629 / 15625000000 ∧
+    (Dice.torus 1 0 1).P (21 / 50) (21 / 50) ⟨1, by rw [hAt1]; norm_num⟩ ⟨0, by rw [hAt1]; norm_num⟩ =
+      9125184567461 / 122070312500000 := by
+  decide +kernel
+
 end Skin
 end Gump

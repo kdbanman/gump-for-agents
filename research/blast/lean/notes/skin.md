@@ -391,11 +391,14 @@ by two face cells), bias 21/50: `Pd` is the dice arm's `Face.P (hull 1)` with ρ
 (`hull1_dice`, kernel), so the skin and the dice surrogate have equal one-cell marginals; and the joint laws
 differ: from the full face the face is empty one generation later with probability (29/50)³ = 24389/125000 in
 the skin (every coin tails: each face cell keeps only its two live neighbours) and 594823321/15625000000 ≈ 0.038
-in the dice surrogate (`hull1_ne`). [measured] the largest total variation between a row of the two kernels on
-that face is 0.2458 (§6). Not proved: `Pd` = `Face.P` on any other face. In general it needs a binomial lemma for
+in the dice surrogate (`hull1_ne`). The same on the thinnest wrapped face (1,0),(0,1) at d = 1 (`torus1_dice`:
+`Pd` = `Face.P (torus 1 0 1)`; `torus1_ne`: from the state with one live cell, the face is empty next with
+probability 2198936629/15625000000 ≈ 0.1407 in the skin against 9125184567461/122070312500000 ≈ 0.0748 in the dice
+surrogate). [measured] the largest total variation between a row of the two kernels is 0.2458 on the hull face
+and 0.1735 on the torus (§6). Not proved: `Pd` = `Face.P` on any other face. In general it needs a binomial lemma for
 the heads among distinct coins and Vandermonde for the two depths at one bias, and the two definitions' in-layer
-counts to agree where a cell is its own neighbour (on the thinnest wrapped face each cell sees itself twice in
-its layer; not checked against `Face.nb`).
+counts to agree (on the thinnest wrapped face each cell is its own neighbour twice; there the kernel check shows
+they do).
 
 ### 9.6 Not done, not checked; next steps
 
