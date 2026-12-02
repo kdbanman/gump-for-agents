@@ -36,3 +36,11 @@ under face 0 (198 cells); a life ends only when face 0 is empty.
 10. W with a dead floor: ln τ below 9.0: **75%**; below 8.0: **50%**.
 11. W with coins at 0.4157: within 0.15 of 9.819: **45%**; below 9.819: **70%**.
 12. W with a full floor: below 9.0: **60%**.
+
+## Block 3 (11:50 UTC): two more seeds of my 84-cell law (`g84b` seed 8402, `g84c` seed 8403), before they finish
+
+Seen: `g84a` (seed 8401, 319 deaths): V = 0.2119 (84→108), own run ln τ 18.160 ± 0.056; their three seeds 0.2125,
+0.2109, 0.2100 (pooled 0.2110).
+13. V of my three seeds pooled (rows ≤ 5 from my 63-cell law), 84→108, within 0.002 of 0.2110: **65%**; above 0.2110: **60%**.
+14. The seed scatter (sd of my three single-seed V) below 0.002: **60%**.
+15. My pooled 84-cell ln τ (8 faces, three seeds) within 0.05 of 18.141: **80%**.
