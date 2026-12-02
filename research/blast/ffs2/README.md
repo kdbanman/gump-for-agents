@@ -42,7 +42,8 @@ about 95% of the face's price per cell is a property of the four-layer shell's o
 `python3 research/blast/ffs2/validate.py BIN 1000` with `BIN` built from the source of commit 16573a2 (stepper,
 coins and chain unchanged since; only the modes `falls` and `is` were added after): gump identical to the oracle
 for 3 soups × 2 seeds × 1,000 generations at R = 9, 11, 13, 15, 17; skin chain d = 3, 4, 6 identical over 300
-generations; all negative controls fail at generation 1. `data/validate_final_1000.txt`. The `falls` mode adds
+generations; all negative controls fail at generation 1. `data/validate_final_1000.txt`. Rerun at 09:09 UTC on the source with
+every Part A mode (blob a805ff9 of `rs.c`, unchanged since): passed again, `data/validate_final_source_a805ff9.txt`. The `falls` mode adds
 its own exactness check: replaying a fall lane's recorded coins from its recorded state X(t−6) reproduces F(t−5..t)
 exactly in all 64 copies (`SELF`, 20 of 20 falls in every run).
 
