@@ -58,6 +58,16 @@ class Region:
             elif pol == 'coin':
                 x[:, :lo] = rng.random((len(x), lo)) < 0.5
                 x[:, hi:3 * Lr] = rng.random((len(x), 3 * Lr - hi)) < 0.5
+            elif pol.startswith('tr18:'):                    # 18-cell one-sided players of train18.py (successor)
+                if not hasattr(self, 'trained18'):
+                    import os
+                    self.trained18 = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                                                          'scratch', 'blast', 'b2tube', 'policies18.npz'))
+                    self.wts18 = (1 << np.arange(18)).astype(np.int64)
+                cl = x[:, lo:lo + 18].astype(np.int64) @ self.wts18
+                cr = x[:, hi - 18:hi].astype(np.int64) @ self.wts18
+                x[:, :lo] = self.trained18[pol[5:] + '-L'][cl]
+                x[:, hi:hi + 6] = self.trained18[pol[5:] + '-R'][cr]
             elif pol.startswith('tr:'):
                 if not hasattr(self, 'trained'):
                     self.trained = np.load(__file__.replace('blockmc2.py', 'policies.npz'))
