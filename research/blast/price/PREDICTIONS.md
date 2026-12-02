@@ -165,3 +165,13 @@ cheaper one on the wrapped 63-cell face" **true** by 0.07 only, and reversed at 
     [0.585, 0.615]: **55%**.
 42. Thin part Σ_{x < 0.25} θ/A at 84 cells (rows below p_c from 63 cells at equal population) in [0.122, 0.128]:
     **55%** (0.085, 0.112, 0.119 at 30, 45, 63).
+
+## Block 9 (06:36 UTC by the clock): rim cells and inner cells of thin hull faces (`pkr.c`), before its rows
+
+Seen: one smoke test of 4,000 generations at 45 cells (27 rim cells, 18 inner; fit over 4 ≤ p ≤ 14): next-generation
+cells per rim parent 1.02, per inner parent 1.29; live cells of thin faces are 52–59% on the rim.
+
+43. With the fit over 5 ≤ p ≤ 12: per inner parent minus per rim parent > 0.15 at 30, 45 and 63 cells: **75%**.
+44. The two numbers are the same at 45 and 63 cells within 0.03 each: **45%** (then the drift of g with the face is
+    the falling share of rim cells, 0.60 → 0.52, and nothing else).
+45. The rim share of the live cells of a thin face (p = 8) falls from 45 to 63 cells by at least 0.04: **70%**.
