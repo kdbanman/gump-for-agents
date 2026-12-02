@@ -695,6 +695,13 @@ _Last updated 2026-11-14 by the lead._
   (`gh api "repos/kdbanman/gump-for-agents/pulls?state=open"`) to merge as it stands. The Lean build still needs the
   owner's say.
 
+  **17:13 UTC 2026-12-02: pull request 45 merged on the local check alone.** GitHub started no CI run for any push
+  after 16:22 UTC (six pushes; the run list simply ends there; 825 runs today, most from the two sessions' snapshot
+  pushes), and the workflow's manual trigger is refused to this session (403), which the lead did not try to get
+  round. `research/check.sh` passed 20/20 here on the merged commit, which is the rule in `CLAUDE.md`. To look at
+  when the lead is next awake: whether CI ran on main's new head, and if runs are still not starting, tell the owner.
+  Snapshot pushes should be rarer from now on (each one starts a three-minute CI run).
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
