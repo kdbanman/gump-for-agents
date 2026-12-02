@@ -142,6 +142,8 @@ down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055)
 Block 12: 57 false (θ of the tube above the wide face's, +0.04 to +0.05 at 0.12 ≤ x ≤ 0.24), 58 false, 59 false
 (0.2121), false. Block 15: 65 false (Pt84 = 17.056, −0.262), true; the formula's tube discount at 84 cells, Pt84 − Pw84 = −0.194, against
 gump's 17.3175 − 17.5387 = −0.221 (not forecast). 66, 67 pending.
+Block 14: 62 **true** (V = 0.2109 for seed 13003, 0.2125 for 13002), **true** (+0.011 against +0.014); 63, 64 pending.
+Block 13: 61 is a forecast for a future 135-cell measurement (none here).
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
 
