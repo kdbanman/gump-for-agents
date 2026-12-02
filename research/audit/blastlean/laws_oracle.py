@@ -82,7 +82,7 @@ def unzip():
             a, b = lo + 2 * n, hi - 2 * n
             eq[n] = L.window(c, a, b) == L.tape(L.pulses(k, 2 - n), a, b)
             assert a <= 2 - n and 2 - n + 2 * k <= b
-        first = min(n for n in eq if all(eq[m] for m in eq if m >= n))
+        first = min([n for n in eq if all(eq[m] for m in eq if m >= n)], default=None)
         res.append((k, first, stands))
     good = all(first == k + 3 and stands for k, first, stands in res)
     report('unzip_law_sharp', good, 'k = 1..8: run (countRead k) (2n) = tape (pulses k (2 - n)) for every n from the first '
@@ -161,7 +161,8 @@ def call():
                 assert e1 not in V
                 V = V | {e1}
             wX, wV = L.window(X, a, b), L.window(V, a, b)
-            bad_a += wX != (wV | Lf)                    # the line is finite: nothing of Lf is cut
+            assert L.window(Lf, a, b) == Lf             # the line is finite and stays inside the window
+            bad_a += wX != (wV | Lf)
             bad_dis += bool(wV & Lf)
             if t % 2 == 0:
                 n = t // 2
