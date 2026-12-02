@@ -66,6 +66,10 @@ def lf(tend=200):
     return _LF
 
 
+THEIR_PATH = ('3 3 2 1 1 0 0 0 0 1 1 2 2 3 2 1 0 -1 -2 -3 -4 -5 -6 -7 -8 -9 -10 -11 -11 -12 -12 -13 -13 -14 -14 -15 -15 -16 -16 '
+              '-17 -17 -18 -18 -19 -19 -20 -20 -21 -21 -22 -22 -23 -23 -24 -24 -25 -25 -26 -26 -27 -27 -28 -28 -29 -29 -30 -30 '
+              '-31 -31 -32 -32 -33 -33 -34 -34 -35 -35 -36 -36 -37 -37 -38 -38 -39 -39 -40 -40 -41 -41 -42 -42 -43 -43 -43')
+
 _V = {}
 
 
@@ -233,6 +237,16 @@ def part_E():
     print('      path conditions rechecked: %s; agreement sets hold %d..%d of %d units' % (
         chk, min(map(len, agree.values())), max(map(len, agree.values())), last - 4 - (first + 5)))
     T.ok &= chk
+    # the path printed by the review's own proof9.py (part E, re-run 2026-12-02), tested with my agreement sets
+    theirs = dict(zip(range(31, TEND + 1), (W + int(v) for v in THEIR_PATH.split())))
+    tb = is_seam(out, first, last, theirs)
+    tc = (len(theirs) == TEND - 30 and all(abs(theirs[t + 1] - theirs[t]) <= 1 for t in range(31, TEND))
+          and all(theirs[t] <= theirs[t - 2] + 1 for t in range(33, TEND + 1)) and W + 3 <= theirs[31] <= W + K0 - 5
+          and theirs[44] >= W + 3 and theirs[TEND] == lead(TEND) + 3
+          and all(lead(t) + 2 <= theirs[t] <= lead(t) + 2 * K0 - 2 for t in range(2 * K0 + 36, TEND + 1, 2)))
+    T.say(not tb and tc, f'E  the path printed by proof9.py (m - w = 3 3 2 1 1 0 0 0 0 1 1 2 2 3 2 1 0 -1 ...) is a seam of V_{K0} by my '
+          f'agreement sets and has every condition of H({K0}); it stays in w - 1 .. w + 3 for t <= 48: '
+          f'{all(W - 1 <= theirs[t] <= W + 3 for t in range(31, 49))}; failures {tb[:3]}')
     # smallest K0
     res = {}
     for k0 in range(6, K0 + 1):
