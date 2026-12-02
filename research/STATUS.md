@@ -728,7 +728,7 @@ _Last updated 2026-11-14 by the lead._
   writes `research/audit/REVIEW-blast-sweep.md` and `research/audit/blastsweep/`). After it: `price`, then whether
   the REPORT entry quotes its sources correctly. The other session's branch has not moved since 12:29 UTC.
   22:00 UTC: pull request 46 merged after CI (main 1ab1fd4); pull request 47 is open for what follows.
-  **23:05 UTC 2026-12-02: the outside review of the other session's front-sweep exponent is recorded, and the
+  **23:03 UTC 2026-12-02: the outside review of the other session's front-sweep exponent is recorded, and the
   overview is at Version 23.** Report `research/audit/REVIEW-blast-sweep.md`; notebook entry of 2026-12-02 (the
   front-sweep exponent refereed from outside); CLAIMS FS1 to FS4 (ledger 238: A 121, B 103, C 13, D 1);
   OPEN-PROBLEMS 9 (q) (a candidate floor near 0.19 a cell for the long 12-tubes' price, with a forecast that can
