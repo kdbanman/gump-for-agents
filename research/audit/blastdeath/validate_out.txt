@@ -1,1 +1,14 @@
 R 9 n 510 DW 0 DO 0 |N| 0 key depth: MATCH over 1200 generations; coins written in the 4 hulls: 0 (0 changed a cell)
+R 11 n 876 DW 0 DO 0 |N| 0 key depth: MATCH over 1200 generations; coins written in the 4 hulls: 0 (0 changed a cell)
+R 11 n 876 DW 0 DO 0 |N| 0 key depth; NEGATIVE CONTROL (neighbour entry): MISMATCH at generation 5; coins written in the 4 hulls: 0 (0 changed a cell)
+R 9 n 510 DW 4 DO 3 |N| 27 key depth: MATCH over 300 generations; coins written in the 4 hulls: 32400 (16131 changed a cell)
+R 11 n 876 DW 4 DO 3 |N| 96 key depth: MATCH over 300 generations; coins written in the 4 hulls: 115200 (60913 changed a cell)
+R 11 n 876 DW 4 DO 4 |N| 36 key orbit: MATCH over 300 generations; coins written in the 4 hulls: 43200 (21729 changed a cell)
+R 11 n 876 DW 4 DO 3 |N| 96 key depth; NEGATIVE CONTROL (thresholds + 64): MISMATCH at generation 2; coins written in the 4 hulls: 768 (403 changed a cell)
+R 11 n 876 DW 4 DO 3 |N| 96 key depth; NEGATIVE CONTROL (coins before the step): MISMATCH at generation 1; coins written in the 4 hulls: 0 (0 changed a cell)
+R 11 n 876 DW 4 DO 3 |N| 96 key depth; NEGATIVE CONTROL (two cells of N swapped): MISMATCH at generation 1; coins written in the 4 hulls: 384 (197 changed a cell)
+R 9 n 510 DW 4 DO 0 |N| 312 (watched face only; coins on the 105 with a real neighbour, 303 cells compared) key orbit: MATCH over 300 generations; coins written in the 4 hulls: 126000 (63233 changed a cell)
+R 11 n 876 DW 4 DO 3 |N| 96 (watched face only; coins on the 93 with a real neighbour, 873 cells compared) key depth: MATCH over 200 generations; coins written in the 4 hulls: 74400 (39371 changed a cell)
+constant coins T = 0: N cells always 0 and the real cells equal the oracle with N held, 4 hulls, 200 generations: MATCH
+constant coins T = 65536: N cells always 1 and the real cells equal the oracle with N held, 4 hulls, 200 generations: MATCH
+VALIDATION PASSED
