@@ -34,26 +34,30 @@ getcontext().prec = 60
 
 
 def lean_tables(real, coin, red):
-    """C, S, T of `Skin.Data`: `Skin.mt` of each real cell's representative and of its neighbours'."""
+    """C, N of `Skin.Data`: is each real cell a cell; the real and the coin indices of its neighbours (`Skin.mt`
+    of the neighbours' representatives, flattened in the order of `Gump.nbrs`)."""
     def mt(q):
         return ([i for i, p in enumerate(real) if p == q], [j for j, p in enumerate(coin) if p == q])
     C = [sl.is_cell(p) for p in real]
-    S = [mt(red(p)) for p in real]
-    T = [[mt(red(q)) for q in sl.nbrs(p)] for p in real]
-    return C, S, T
+    N = []
+    for i, p in enumerate(real):
+        assert mt(red(p)) == ([i], [])
+        es = [mt(red(q)) for q in sl.nbrs(p)]
+        assert all(len(e[0]) + len(e[1]) <= 1 for e in es)
+        N.append(([k for e in es for k in e[0]], [k for e in es for k in e[1]]))
+    return C, N
 
 
-def next_table(C, S, T, A, M):
+def next_table(C, N, A, M):
     """the table stepper, as Lean's `Data.next`: nxt[x][w]."""
-    def ev(x, w, e):
-        return any((x >> i) & 1 for i in e[0]) or any((w >> j) & 1 for j in e[1])
     nxt = np.zeros((1 << A, 1 << M), dtype=np.int64)
     for x in range(1 << A):
+        base = [sum((x >> k) & 1 for k in N[i][0]) for i in range(A)]
         for w in range(1 << M):
             y = 0
             for i in range(A):
-                n = sum(1 for e in T[i] if ev(x, w, e))
-                if C[i] and sl.rule(ev(x, w, S[i]), n):
+                n = base[i] + sum((w >> k) & 1 for k in N[i][1])
+                if C[i] and (3968 >> (2 * n + ((x >> i) & 1))) & 1:
                     y |= 1 << i
             nxt[x, w] = y
     return nxt
@@ -266,8 +270,8 @@ def main():
     low = name[0].lower() + name[1:]
     A, M = len(real), len(coin)
     print(f'{skin}: A = {A} real cells, M = {M} coin cells, face F = {F}')
-    C, S, T = lean_tables(real, coin, red)
-    nxt = next_table(C, S, T, A, M)
+    C, N = lean_tables(real, coin, red)
+    nxt = next_table(C, N, A, M)
     # the table stepper against the library's (two transcriptions of the same definition)
     nbR, nbC = sl.tables(real, coin, red)
     assert (nxt == sl.next_states(nbR, nbC, M)).all()
@@ -306,14 +310,11 @@ open Gump.Dice
 /-- is real cell i a cell of the lattice -/
 def C : List Bool := [{', '.join('true' if b else 'false' for b in C)}]
 
-/-- the real and coin indices matched by each real cell's own representative -/
-def S : List (List ℕ × List ℕ) := [{', '.join(lean_mt(e) for e in S)}]
-
-/-- the real and coin indices matched by the representatives of each real cell's twelve neighbours -/
-def T : List (List (List ℕ × List ℕ)) := [{', '.join('[' + ', '.join(lean_mt(e) for e in t) + ']' for t in T)}]
+/-- the real cells and the coin cells that are neighbours of each real cell (with multiplicity) -/
+def N : List (List ℕ × List ℕ) := [{', '.join(lean_mt(e) for e in N)}]
 
 /-- the tables, with coins of bias {NUM}/{DEN} -/
-def data : Gump.Skin.Data := ⟨{NUM}, {DEN}, C, S, T⟩
+def data : Gump.Skin.Data := ⟨{NUM}, {DEN}, C, N⟩
 
 /-- the upper vector (positive on every state with a live face cell) -/
 def Vup : Tree := {tree(c['Vup'], A)}

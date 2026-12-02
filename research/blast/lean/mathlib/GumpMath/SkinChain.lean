@@ -7,10 +7,11 @@ of the face (the top layer) the killing time T is the generation at which the fa
 `Layered.face_closed` the face is then empty for ever; with F = `K.A` it is killed at the empty skin.
 `exists_dominant` is `exists_qsd` for it: every skin has a dominant quasi-stationary law.
 
-Certificates, for coins of one rational bias n/D. `Data` holds tables: for each real cell, which real and coin
-indices its own representative and its twelve neighbours' representatives match. `Data.tabOK` compares them
-with the definition (decided by the kernel); `next_eq` then says that the table stepper `Data.next` is
-`Skin.next`, i.e. `Gump.step` on `cfg x ω`. `Data.rowUp`, `rowLo` evaluate (Q v)(x) = Σ_ω weight(ω) v(next x ω)
+Certificates, for coins of one rational bias n/D. `Data` holds tables: for each real cell, the indices of the
+real cells and of the coin cells that are its neighbours. `Data.tabOK` compares them with the definition
+(decided by the kernel) and checks that no representative is two cells at once; `next_eq` then says that the
+table stepper `Data.next` (counts by shifts, the rule by `rule_code`) is `Skin.next`, i.e. `Gump.step` on
+`cfg x ω`. `Data.rowUp`, `rowLo` evaluate (Q v)(x) = Σ_ω weight(ω) v(next x ω)
 in exact integer arithmetic for a vector v given as a binary tree (`Gump.Dice.Tree`), and compare with λ v(x).
   `qsd_le`        Q v ≤ λ v with v > 0 on the living states: every quasi-stationary law has eigenvalue ≤ λ;
   `surv_le`       and P_x(T > t) ≤ (v(x)/v_min) λ^t from every living state x, for every t;
@@ -104,50 +105,112 @@ def ev (x ω : ℕ) (e : List ℕ × List ℕ) : Bool := e.1.any x.testBit || e.
 theorem cfg_eq_ev (x ω : ℕ) (p : Pt) : K.cfg x ω p = ev x ω (K.mt (K.red p)) := by
   simp only [cfg, ev, mt, on, List.any_filter, A, M, cell, coinCell]
 
-/-- Tables for the kernel: coins of bias n/D; `C[i]` whether real cell i is a cell of the lattice, `S[i]` the
-matches of its own representative, `T[i]` the matches of its twelve neighbours' representatives. -/
+/-- The number of set bits of z among the listed places (with multiplicity), by arithmetic the kernel does
+natively. -/
+def cnt (z : ℕ) : List ℕ → ℕ
+  | [] => 0
+  | j :: l => (z >>> j) % 2 + cnt z l
+
+theorem shift_mod_two (z j : ℕ) : (z >>> j) % 2 = if z.testBit j then 1 else 0 := by
+  rw [Nat.shiftRight_eq_div_pow, Nat.testBit_eq_decide_div_mod_eq]
+  have := Nat.mod_two_eq_zero_or_one (z / 2 ^ j)
+  by_cases h : z / 2 ^ j % 2 = 1
+  · simp [h]
+  · simp [h]; omega
+
+theorem cnt_eq (z : ℕ) : ∀ l : List ℕ, cnt z l = l.countP z.testBit
+  | [] => rfl
+  | j :: l => by
+      rw [cnt, cnt_eq z l, List.countP_cons, shift_mod_two]
+      omega
+
+/-- When every neighbour matches at most one real or coin cell, the live neighbours are the live matched real
+cells plus the matched coins showing heads. -/
+theorem countP_ev (x ω : ℕ) : ∀ L : List (List ℕ × List ℕ), (∀ e ∈ L, e.1.length + e.2.length ≤ 1) →
+    L.countP (ev x ω) = (L.flatMap (·.1)).countP x.testBit + (L.flatMap (·.2)).countP ω.testBit
+  | [], _ => by simp
+  | e :: L, h => by
+      have ih := countP_ev x ω L (fun e he => h e (List.mem_cons_of_mem _ he))
+      have he := h e List.mem_cons_self
+      obtain ⟨a, b⟩ := e
+      rw [List.countP_cons, ih, List.flatMap_cons, List.flatMap_cons, List.countP_append, List.countP_append]
+      match a, b, he with
+      | [], [], _ => simp [ev]
+      | [i], [], _ =>
+        simp only [ev, List.any_cons, List.any_nil, Bool.or_false, List.countP_cons, List.countP_nil]
+        omega
+      | [], [k], _ =>
+        simp only [ev, List.any_cons, List.any_nil, Bool.or_false, Bool.false_or, List.countP_cons,
+          List.countP_nil]
+        omega
+      | _ :: _ :: _, _, he => simp at he; omega
+      | _ :: _, _ :: _, he => simp at he; omega
+      | [], _ :: _ :: _, he => simp at he
+
+/-- B45/S345 as one shift: bit 2n + s of 3968 = 2^7 + 2^8 + 2^9 + 2^10 + 2^11 says whether a cell in state s
+with n live neighbours is alive next. -/
+theorem rule_code : ∀ n : Fin 13, ∀ s : Bool,
+    ((3968 >>> (2 * (n : ℕ) + (if s then 1 else 0))) % 2 == 1) = rule s n := by decide
+
+/-- Tables for the kernel: coins of bias n/D; `C[i]` whether real cell i is a cell of the lattice; `N[i]` the
+real cells and the coin cells that are neighbours of real cell i (indices, with multiplicity). -/
 structure Data where
   n : ℕ
   D : ℕ
   C : List Bool
-  S : List (List ℕ × List ℕ)
-  T : List (List (List ℕ × List ℕ))
+  N : List (List ℕ × List ℕ)
 
 namespace Data
 variable (c : Data)
 
-/-- Real cell i alive next, by the tables. -/
+/-- Real cell i alive next, by the tables: n = live real neighbours in x + heads among its coin neighbours in
+ω, s = its own bit, B45/S345 by `rule_code`. -/
 def alive (x ω i : ℕ) : Bool :=
-  c.C.getD i false && rule (ev x ω (c.S.getD i ([], []))) ((c.T.getD i []).countP (ev x ω))
+  c.C.getD i false &&
+    ((3968 >>> (2 * (cnt x (c.N.getD i ([], [])).1 + cnt ω (c.N.getD i ([], [])).2) + (x >>> i) % 2)) % 2 == 1)
 
 /-- The next state, by the tables. -/
 def next (A x ω : ℕ) : ℕ := bits (c.alive x ω) A
 
-/-- The tables are those of the skin. -/
+/-- The tables are those of the skin: each real cell's representative is that real cell and no other real or
+coin cell; each neighbour's representative is at most one real or coin cell; `N[i]` lists them. -/
 def tabOK (K : Skin) : Bool :=
   decide (0 < c.D) && decide (c.n ≤ c.D) &&
   (List.range K.A).all fun i =>
-    c.C.getD i false == (K.cell i).isCell && c.S.getD i ([], []) == K.mt (K.red (K.cell i)) &&
-    c.T.getD i [] == (nbrs (K.cell i)).map (fun q => K.mt (K.red q))
+    c.C.getD i false == (K.cell i).isCell && K.mt (K.red (K.cell i)) == ([i], []) &&
+    ((nbrs (K.cell i)).map (fun q => K.mt (K.red q))).all (fun e => decide (e.1.length + e.2.length ≤ 1)) &&
+    c.N.getD i ([], []) == (((nbrs (K.cell i)).map (fun q => K.mt (K.red q))).flatMap (·.1),
+      ((nbrs (K.cell i)).map (fun q => K.mt (K.red q))).flatMap (·.2))
 
 theorem tabOK_spec {K : Skin} (h : c.tabOK K = true) :
     0 < c.D ∧ c.n ≤ c.D ∧ ∀ i < K.A, c.C.getD i false = (K.cell i).isCell ∧
-      c.S.getD i ([], []) = K.mt (K.red (K.cell i)) ∧
-      c.T.getD i [] = (nbrs (K.cell i)).map (fun q => K.mt (K.red q)) := by
+      K.mt (K.red (K.cell i)) = ([i], []) ∧
+      (∀ e ∈ (nbrs (K.cell i)).map (fun q => K.mt (K.red q)), e.1.length + e.2.length ≤ 1) ∧
+      c.N.getD i ([], []) = (((nbrs (K.cell i)).map (fun q => K.mt (K.red q))).flatMap (·.1),
+        ((nbrs (K.cell i)).map (fun q => K.mt (K.red q))).flatMap (·.2)) := by
   simp only [tabOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range,
     beq_iff_eq] at h
   obtain ⟨⟨h1, h2⟩, h3⟩ := h
-  exact ⟨h1, h2, fun i hi => ⟨(h3 i hi).1.1, (h3 i hi).1.2, (h3 i hi).2⟩⟩
+  exact ⟨h1, h2, fun i hi => ⟨(h3 i hi).1.1.1, (h3 i hi).1.1.2, (h3 i hi).1.2, (h3 i hi).2⟩⟩
 
 /-- **The table stepper is the skin's**: `Gump.step` on the configuration of the real cells and the coins. -/
 theorem next_eq {K : Skin} (h : c.tabOK K = true) (x ω : ℕ) : K.next x ω = c.next K.A x ω := by
   obtain ⟨-, -, h⟩ := c.tabOK_spec h
   refine bits_congr _ fun i hi => ?_
-  obtain ⟨hC, hS, hT⟩ := h i hi
-  simp only [alive, hC, hS, hT, step, count, List.countP_map]
-  congr 2
-  · exact K.cfg_eq_ev x ω _
-  · exact List.countP_congr fun q _ => by simp [Function.comp, K.cfg_eq_ev x ω q]
+  obtain ⟨hC, hS, hL, hN⟩ := h i hi
+  have hself : K.cfg x ω (K.cell i) = x.testBit i := by
+    rw [K.cfg_eq_ev, hS]; simp [ev]
+  have hcount : count (K.cfg x ω) (K.cell i) =
+      cnt x (c.N.getD i ([], [])).1 + cnt ω (c.N.getD i ([], [])).2 := by
+    rw [hN, cnt_eq, cnt_eq, ← countP_ev x ω _ hL, count, List.countP_map]
+    exact List.countP_congr fun q _ => by simp [Function.comp, K.cfg_eq_ev x ω q]
+  have hle : count (K.cfg x ω) (K.cell i) ≤ 12 := by
+    unfold count
+    exact le_trans List.countP_le_length (by rw [nbrs_length])
+  simp only [alive, hC, step, hself]
+  congr 1
+  rw [← hcount, shift_mod_two x i]
+  exact (rule_code ⟨count (K.cfg x ω) (K.cell i), by omega⟩ (x.testBit i)).symm
 
 /-- Σ over the patterns of the m low coins of (integer weight) · f(pattern), the higher bits ω and their
 weight wt carried along: tails multiply the weight by D - n, heads by n. -/
