@@ -1,6 +1,6 @@
 # research/blast/price: where the hull face's constant comes from (agent `price` 05:48–06:37 UTC; successor 06:38–11:05 UTC, 2026-12-02)
 
-Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (26 blocks, each committed before
+Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (27 blocks, each committed before
 its numbers) and their scores: `PREDICTIONS.md`, scores also below. Bulk output: `research/scratch/blast/price/`; what
 the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`, `pkr_*.txt`), so
 `fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
@@ -215,7 +215,8 @@ the wide face's barely moves (its thin rows rise, its ramp weakens), the tube's 
   anywhere: an entropy the population chain carried at equal density does not hold), not in the roots of one law.
   Rule P on the tube (block 15): Pt84 = 17.056 (−0.262), Pt108 = 21.622 ((1,16),(0,36), 1,500,000 generations of
   living rows; gump 22.1557: −0.534), slope 0.1903 against 0.2016 (forecasts 66, 67 false; below the wide faces'
-  0.2022, true). The tube's ramp falls with length: Σ_{x≥0.25} θ/A = 0.1076 (84) and 0.0995 (108), θ lower by 0.02–0.03
+  0.2022, true); with the three-seed 84-cell tube law and two seeds of 108-cell rows, 21.475 (−0.68; block 27): rule P
+  fails on the tube, and more so with better ingredients, because the tube's law loses worth with length. The tube's ramp falls with length: Σ_{x≥0.25} θ/A = 0.1076 (84) and 0.0995 (108), θ lower by 0.02–0.03
   at x = 0.27–0.5 (`fx.py eqd t108 u84 0.18 0.56`; `fx.py ramp u84 t108 x84 g84 w108 f13 b15`); the wide wrapped ramp falls more slowly (0.1146,
   0.1095), the hull's not at all (0.0914, 0.0912). **[measured]** So the three vessels order by how fast the living
   state's restoring pull weakens with size: tube > wide wrapped > hull ≈ 0, the order of their slopes reversed
@@ -242,7 +243,7 @@ ramp's restoring pull also keeps weakening with size (item 5). The handed-over s
 follows them" holds only if "a deep fall" means a first passage to ≤ 5 cells, i.e. includes the failed regrowth
 (and q(5) itself drifts a little: 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84).
 
-## Scores of blocks 8–26 (successor)
+## Scores of blocks 8–27 (successor)
 
 The predecessor froze blocks 8–9; the successor's blocks 10–20 are in commits 3518698, 3bd7945, dcf843c, 5785532,
 0fb805e, b4de351, 7fb3b6e, 4284b6e, 6901e10, a3b78c1, b9b3f25 (the clock times in their headers run 2–5 minutes
@@ -273,8 +274,9 @@ ahead of the commits; the commits count). Clauses in order; **bold** = the main 
 - Block 24: 82 true (0.2100), true (0.2110 − 0.2079 = 0.0031).
 - Block 25: 83 true (0.2072), true (0.2070 against 0.2079).
 - Block 26: 84 true (0.2070), true (0.2110 − 0.2075 = 0.0035).
+- Block 27: 85 true (21.475), true (0.68 below).
 
-Tally of the successor's decided clauses (blocks 10–26): 45 true, 20 false. The forecasts that carry the account
+Tally of the successor's decided clauses (blocks 10–27): 47 true, 20 false. The forecasts that carry the account
 (49, 54, 60, 71) held; those on tubes all failed.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)

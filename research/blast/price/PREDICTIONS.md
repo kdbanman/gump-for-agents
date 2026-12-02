@@ -337,8 +337,8 @@ pooled wrapped 0.2079.
 
 ## Scores of blocks 8–26
 
-Item by item in `README.md`, section "Scores of blocks 8–26 (successor)". The successor's
-decided clauses (blocks 10–26): 45 true, 20 false; 61 (a 135-cell measurement) unscored.
+Item by item in `README.md`, section "Scores of blocks 8–27 (successor)" (blocks 26 and 27 below this line are scored
+there too). The successor's decided clauses (blocks 10–27): 47 true, 20 false; 61 (a 135-cell measurement) unscored.
 
 ## Block 26 (successor, 10:30 UTC): a third seed of the wrapped 84-cell law (`run_q16.sh`), before it runs
 
