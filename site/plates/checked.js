@@ -6,6 +6,7 @@
   ['A', 'B', 'C', 'D'].forEach((k, i) => E('span', { class: 'g' + (i + 1), style: 'flex:' + G[k] + ' 1 0' }, sg, G[k] > 3 ? k + ' ' + G[k] : ''));
   ['A', 'B', 'C', 'D'].forEach((k, i) => { const kk = E('span', { class: 'key' }, $('#k-grades')); const sw = E('span', { class: 'sw' }, kk); sw.style.background = getComputedStyle(sg.children[i]).backgroundColor; kk.appendChild(document.createTextNode(k + (k === 'D' ? ' (' + G.D + ')' : '') + ': ' + mean[k])); });
   $('#n-claims').textContent = G.total; $('#n-audits').textContent = P.audits.length;
+  $('#n-lean-tie').textContent = fmtInt(P.lean.tie[0]);   // NB 2026-12-02 (the Lean proofs, read): the states of a cell and its neighbours
   document.querySelectorAll('.n-corr').forEach(e => { e.textContent = D.corrections.length; });
   const by = new Map(); D.corrections.forEach(c => by.set(c.who, (by.get(c.who) || 0) + 1));
   const rows = [...by.entries()].sort((a, b) => b[1] - a[1]), mx = rows[0][1];
