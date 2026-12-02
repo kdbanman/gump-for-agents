@@ -43,3 +43,4 @@ eps 0.1925: no certificate
 eps 0.1950: no certificate
 eps 0.1975: no certificate
 largest certified eps on the grid: 27/200
+# python3 verifyB2.py check

@@ -90,7 +90,47 @@ def certify(eps, x, s0, verbose=False, lb=None):
     return gp, float(K)
 
 
+def full_tables(eps, s0, Lm):
+    """G'^(s)_l for s <= s0, l <= Lm (lengths above Lm + 1 truncated to 0, exact for l <= Lm + 1 - s)"""
+    G = np.zeros(Lm + 2); out = [G.copy()]
+    for s in range(s0):
+        M = Lm + 1
+        st = np.zeros(M + 1); g1 = np.zeros(M + 1); g2 = np.zeros(M + 1); rn = np.zeros(M + 1)
+        st[0] = 1.0
+        for m in range(1, M + 1):
+            g2[m] = eps * (st[m - 1] + g2[m - 1] + g1[m - 1])
+            g1[m] = eps * rn[m - 1]
+            j = np.arange(1, m + 1)
+            rn[m] = np.dot(G[j], st[m - j] + g2[m - j])
+        new = np.zeros(Lm + 2)
+        new[1:Lm + 1] = (g1 + g2 + rn)[2:Lm + 2]
+        G = new; out.append(G.copy())
+    return out
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == 'check':
+        # (i) the DP against verifyBstar's brute-force subset sums; (ii) G' non-decreasing in s; (iii) the identity (*)
+        import verifyBstar as vbs, verifyB as vb
+        e = 0.12
+        Gp = vbs.Gp_tables(4, 12)
+        T = full_tables(e, 4, 40)
+        worst = 0.0
+        for s in range(5):
+            for l in range(1, 8 - s):
+                worst = max(worst, abs(float(vb.ev(Gp[s][l], Fr(e))) - T[s][l]))
+        print('(i) DP against brute-force subset sums (eps = 0.12, s <= 4, l <= 7 - s): largest difference %.1e' % worst)
+        T = full_tables(e, 60, 400)
+        mono = all((T[s + 1][1:300 - s] >= T[s][1:300 - s] - 1e-300).all() for s in range(59))
+        print('(ii) G\'^(s)_l non-decreasing in s for s < 60, l < 300 - s:', mono)
+        for y in (1.5, 2.5):
+            a = e * y; c2 = a * a / (1 - a); ch2 = 1 / (1 - a) ** 2
+            for s in (5, 20, 59):
+                gs = sum(T[s][l] * y ** l for l in range(1, 300 - s))
+                gs1 = sum(T[s + 1][l] * y ** l for l in range(1, 299 - s))
+                lhs = y * gs1; rhs = c2 + ch2 * gs / (1 - c2 * gs) - y * T[s][1]
+                print('(iii) eps 0.12, y %.1f, s %2d: y g_(s+1) = %.12f, Psi(g_s) - eps y - y G_1 = %.12f' % (y, s, lhs, rhs))
+        sys.exit()
     if sys.argv[1] == 'scan':
         s0 = int(sys.argv[2])
         best = None
