@@ -260,7 +260,7 @@ compound model) agree with the slope of ln τ within their errors, with nothing 
 Loop² 12 tube (2,2),(0,160), skin chain L = 5, coins 1660/4096, 1778/4096; each run 20000 free fronts × 140
 recorded generations, 1.62·10⁶ starts (`run_plain.sh A`, `run_plain2.sh`, `run_plain3.sh`; files
 `…/s2/plain12_SEED.txt`; all numbers: `python3 compound.py 3 3 ../../scratch/blast/b2drift/s2/plain12_*.txt`, windows
-with `X1=… X2=…`; pooled lines in `data_plain12.txt`). Errors: jackknife over ten groups of replicas (a group holds
+with `X1=… X2=…`; run outputs without the group lines in `data_plain.txt`). Errors: jackknife over ten groups of replicas (a group holds
 every tenth replica of every run). No censoring occurred (every start was decided within 60 generations).
 
 14 runs, 22680000 starts (one front), 10530000 (bands).
