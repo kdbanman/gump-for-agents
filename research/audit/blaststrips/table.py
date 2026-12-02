@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Review of research/blast/strips: the tables.   python3 research/audit/blaststrips/table.py
+Reads runs.txt (one line a run of sf.c) beside this file; pools runs of a vessel by summing deaths and exposure.
+THEIRS is copied from research/blast/strips/data/table_out.txt (commit 2acf2af): ln tau_face by all first deaths and
+with no firewall before, each with its error, and the firewall share in per cent."""
+import math, os, sys
+from collections import defaultdict
+HERE = os.path.dirname(os.path.abspath(__file__))
+THEIRS = {
+    'prism_5_3': (6.6463, 0.0032, 6.6459, 0.0032, 0.3), 'prism_5_4': (8.5488, 0.0032, 8.6088, 0.0033, 6.1),
+    'prism_5_5': (9.8501, 0.0032, 10.4316, 0.0042, 44.3), 'prism_5_6': (10.2111, 0.0032, 12.1464, 0.0084, 85.6),
+    'prism_5_7': (10.1553, 0.0032, 13.8044, 0.0198, 97.4), 'prism_5_8': (10.0451, 0.0032, 15.3496, 0.0455, 99.5),
+    'prism_7_3': (8.1451, 0.0013, 8.1451, 0.0013, 0.0), 'prism_7_4': (11.0852, 0.0035, 11.0853, 0.0035, 0.0),
+    'prism_7_5': (13.8443, 0.0050, 13.8464, 0.0050, 0.2), 'prism_7_6': (16.4680, 0.0091, 16.4981, 0.0093, 3.0),
+    'prism_7_7': (18.7164, 0.0196, 19.1106, 0.0239, 32.6),
+    'prism_9_3': (9.6765, 0.0013, 9.6765, 0.0013, 0.0), 'prism_9_4': (13.4191, 0.0058, 13.4191, 0.0058, 0.0),
+    'prism_9_5': (16.9241, 0.0096, 16.9241, 0.0096, 0.0), 'prism_9_6': (20.3003, 0.0216, 20.3003, 0.0216, 0.0),
+    'prism_11_3': (11.2205, 0.0041, 11.2205, 0.0041, 0.0), 'prism_11_4': (15.7560, 0.0129, 15.7560, 0.0129, 0.0),
+    'prism_11_5': (19.9156, 0.0328, 19.9156, 0.0328, 0.0),
+    'slab_4_0_3': (7.3920, 0.0022, 7.3959, 0.0022, 0.5), 'slab_4_0_4': (9.9219, 0.0041, 9.9235, 0.0041, 0.2),
+    'slab_5_0_3': (9.2467, 0.0032, 9.2672, 0.0032, 2.2), 'slab_7_0_3': (12.1799, 0.0050, 12.8519, 0.0071, 49.6),
+    'hull_9': (9.8219, 0.0018, 9.8219, 0.0018, 0.0),
+}
+# closed tubes, no firewall before (the lead's research/constant/out/points.txt as quoted in their table.py), girth x length
+LEAD = {(3, 6): (11.0824, 0.0004), (3, 8): (14.6209, 0.0029), (4, 4): (9.9324, 0.0020), (4, 5): (12.4865, 0.0009),
+        (4, 6): (14.9710, 0.0016), (4, 7): (17.4645, 0.0047), (5, 5): (15.6614, 0.0026), (5, 6): (18.7862, 0.0112),
+        (5, 7): (21.8897, 0.0402), (6, 6): (22.5684, 0.0411), (6, 7): (26.4045, 0.1043)}
+
+runs = []
+for line in open(os.path.join(HERE, 'runs.txt')):
+    if not line.startswith('RUN '):
+        continue
+    d = dict(kv.split('=', 1) for kv in line.split()[1:] if '=' in kv)
+    d['vessel'] = d['vessel'].replace('.bin', '')
+    runs.append(d)
+INT = ['D_all', 'E_all', 'D_t3', 'E_t3', 'D_k', 'E_k', 'same', 'walls', 'sealed_before_death_no_wall', 'sealed_periodic',
+       'sealed_periodic_no_wall', 'multi', 'young', 'periodic', 'delay_n', 'gens']
+pool = defaultdict(lambda: defaultdict(float))
+seeds = defaultdict(list)
+for d in runs:
+    p = pool[d['vessel']]
+    for k in INT:
+        p[k] += int(d[k])
+    p['delay_sum'] += float(d['delay_mean']) * int(d['delay_n'])
+    p['secs'] += float(d['secs']); p['nf'] = int(d['nf']); p['A'] = int(d['A']); p['pk'] = int(d['pk'])
+    seeds[d['vessel']].append(d)
+
+
+def lt(p, b):
+    D, E = p['D_' + b], p['E_' + b]
+    return (math.log(p['nf'] * E / D), 1 / math.sqrt(D)) if D else None
+
+
+def fm(v, nd=4):
+    return '      --       ' if v is None else f'{v[0]:.{nd}f} ± {v[1]:.{nd}f}'
+
+
+def comb(terms, scale=1.0):
+    if any(v is None for _, v in terms):
+        return None
+    return (sum(c * v[0] for c, v in terms) / scale, math.sqrt(sum((c * v[1]) ** 2 for c, v in terms)) / scale)
+
+
+def wmean(a, b):
+    if a is None: return b
+    if b is None: return a
+    wa, wb = 1 / a[1] ** 2, 1 / b[1] ** 2
+    return ((wa * a[0] + wb * b[0]) / (wa + wb), 1 / math.sqrt(wa + wb))
+
+
+def order(v):
+    t = v.split('_'); return (t[0], [int(x) for x in t[1:]])
+
+
+names = sorted(pool, key=order)
+print('== A. every vessel, mine (soup 0.4, T0 1000, walls looked for every generation) against theirs (soup 0.5)')
+print('   booking "all": every first face death.  "wall": life censored at the first T3 wall, deaths with no wall before.')
+print(f'{"vessel":11s} {"cells":>5s} {"mine all":>16s} {"deaths":>7s} {"theirs all":>16s} {"diff":>8s} {"sig":>5s} | '
+      f'{"mine wall":>16s} {"deaths":>7s} {"theirs nofw":>16s} {"diff":>8s} {"sig":>5s} | walls% mine theirs')
+chi = {'all': [0, 0], 'wall': [0, 0]}
+for v in names:
+    p = pool[v]; a, w = lt(p, 'all'), lt(p, 't3'); th = THEIRS.get(v)
+    share = 100 * p['walls'] / (p['walls'] + p['D_t3']) if p['D_t3'] else float('nan')
+    s = f'{v:11s} {int(p["A"]):5d} {fm(a):>16s} {int(p["D_all"]):7d} '
+    if th:
+        da, dw = a[0] - th[0], w[0] - th[2]; ea, ew = math.hypot(a[1], th[1]), math.hypot(w[1], th[3])
+        chi['all'][0] += (da / ea) ** 2; chi['all'][1] += 1
+        if v.startswith('prism') or v.startswith('slab'):
+            chi['wall'][0] += (dw / ew) ** 2; chi['wall'][1] += 1
+        s += (f'{th[0]:8.4f} ± {th[1]:.4f} {da:+8.4f} {da / ea:+5.1f} | {fm(w):>16s} {int(p["D_t3"]):7d} '
+              f'{th[2]:8.4f} ± {th[3]:.4f} {dw:+8.4f} {dw / ew:+5.1f} | {share:6.1f} {th[4]:6.1f}')
+    else:
+        s += f'{"--":>16s} {"":>8s} {"":>5s} | {fm(w):>16s} {int(p["D_t3"]):7d} {"--":>16s} {"":>8s} {"":>5s} | {share:6.1f}'
+    print(s)
+for b in chi:
+    print(f'   chi2 mine against theirs, booking {b}: {chi[b][0]:.1f} on {chi[b][1]} rows')
+print('   (the two bookings of a row share most of their deaths: the two chi2 are not independent)')
+
+print('\n== B. seeds against each other (booking "wall")')
+c2 = n2 = 0
+for v in names:
+    ss = seeds[v]
+    if len(ss) < 2:
+        continue
+    vals = [(math.log(int(d['nf']) * int(d['E_t3']) / int(d['D_t3'])), 1 / math.sqrt(int(d['D_t3']))) for d in ss]
+    m = sum(x / e ** 2 for x, e in vals) / sum(1 / e ** 2 for x, e in vals)
+    c = sum(((x - m) / e) ** 2 for x, e in vals); c2 += c; n2 += len(vals) - 1
+    print(f'  {v:11s} ' + '  '.join(f'seed {d["seed"]}: {x:.4f} ± {e:.4f}' for d, (x, e) in zip(ss, vals)) + f'   chi2 {c:.2f} on {len(vals) - 1}')
+print(f'   total chi2 {c2:.1f} on {n2}')
+
+print('\n== C. the firewall exit, rows where walls occur (age >= T0 throughout)')
+print('   walls: lives whose first T3 wall came before any face death; same: face deaths whose first wall is in the generation of')
+print('   the death; sealed/no wall: face deaths with a dead sealed set (T6) in the generation before and no T3 wall before;')
+print('   delay: generations from the first wall to the face death; fwmin, ordmin: the smallest face population (cells) at the')
+print('   first wall and in ordinary time; "k": the booking with any dead sealed set in place of the wall (searched every pk).')
+for v in names:
+    p = pool[v]
+    if p['walls'] + p['sealed_before_death_no_wall'] + p['sealed_periodic_no_wall'] == 0:
+        continue
+    a, w, k = lt(p, 'all'), lt(p, 't3'), lt(p, 'k')
+    dl = p['delay_sum'] / p['delay_n'] if p['delay_n'] else float('nan')
+    d0 = seeds[v][0]
+    print(f'  {v:11s} A {int(p["A"]):3d}: all {fm(a)}  wall {fm(w)}  k {fm(k) if p["pk"] else "(pk 0) " + fm(k)}  '
+          f'k - wall {k[0] - w[0]:+.4f} (D_k {int(p["D_k"])}, D_wall {int(p["D_t3"])})')
+    print(f'              walls {int(p["walls"])}  clean deaths {int(p["D_t3"])}  share {100 * p["walls"] / (p["walls"] + p["D_t3"]):.1f}%  '
+          f'same {int(p["same"])}  sealed/no wall before a death {int(p["sealed_before_death_no_wall"])}  '
+          f'sealed found in the periodic search {int(p["sealed_periodic"])} (no wall yet: {int(p["sealed_periodic_no_wall"])})  '
+          f'delay mean {dl:.0f} (n {int(p["delay_n"])})  periodic {int(p["periodic"])}')
+    print(f'              first seed: delay_log2 {d0["delay_log2"]}  fwmin mean {d0["fwmin_mean"]} q10 {d0["fwmin_q10"]} q50 {d0["fwmin_q50"]}; '
+          f'ordmin mean {d0["ordmin_mean"]} q01 {d0["ordmin_q01"]} q10 {d0["ordmin_q10"]} q50 {d0["ordmin_q50"]}')
+
+print('\n== D. hazard by age, booking "wall": ln tau_face in the age bins from T0 * 2^j (pooled over seeds)')
+for v in names:
+    bins = defaultdict(lambda: [0, 0])
+    for d in seeds[v]:
+        for t in d['age'].strip(',').split(','):
+            lo, D, E = map(int, t.split(':')); bins[lo][0] += D; bins[lo][1] += E
+    nf = pool[v]['nf']
+    print(f'  {v:11s} ' + '  '.join(f'{lo}: {math.log(nf * E / D):.3f}±{1 / math.sqrt(D):.3f}' for lo, (D, E) in sorted(bins.items()) if D >= 20))
+
+
+def S(w, L, which):
+    """ln tau of strip (w rows, L): which = 'mine' | 'theirs' | 'pooled'; booking wall / no firewall before."""
+    v = f'prism_{2 * w - 1}_{L}'
+    m = lt(pool[v], 't3') if v in pool else None
+    t = (THEIRS[v][2], THEIRS[v][3]) if v in THEIRS else None
+    return {'mine': m, 'theirs': t, 'pooled': wmean(m, t)}[which]
+
+
+print('\n== E. prices per cell, no wall before (mine | theirs | the two pooled)')
+for name, f in [('width price w -> w+1 at L: [ln tau(w+1,L) - ln tau(w,L)] / 3L', lambda w, L, x: comb([(1, S(w + 1, L, x)), (-1, S(w, L, x))], 3 * L)),
+                ('mixed difference (w -> w+1, L -> L+1) / 3', lambda w, L, x: comb([(1, S(w + 1, L + 1, x)), (-1, S(w + 1, L, x)), (-1, S(w, L + 1, x)), (1, S(w, L, x))], 3)),
+                ('length price L -> L+1: [ln tau(w,L+1) - ln tau(w,L)] / 3w', lambda w, L, x: comb([(1, S(w, L + 1, x)), (-1, S(w, L, x))], 3 * w))]:
+    print('  ' + name)
+    for w in range(3, 7):
+        for L in range(3, 8):
+            vals = [f(w, L, x) for x in ('mine', 'theirs', 'pooled')]
+            if vals[0] is None and vals[1] is None:
+                continue
+            print(f'    w = {w}, L = {L}: ' + ' | '.join(fm(x) for x in vals))
+print('  depth test: width price (w+1 -> w+2) minus (w -> w+1) at the same L')
+for w, L in [(4, 3), (5, 3), (4, 4), (4, 5)]:
+    for x in ('mine', 'theirs', 'pooled'):
+        t = comb([(1, S(w + 2, L, x)), (-2, S(w + 1, L, x)), (1, S(w, L, x))], 3 * L)
+        if t:
+            print(f'    w = {w}->{w + 1}->{w + 2}, L = {L}, {x:6s}: {t[0]:+.4f} ± {t[1]:.4f}  ({t[0] / t[1]:+.1f} sigma)')
+
+
+def fit(pts, f):
+    """weighted least squares p = pinf - b f(L); returns pinf, error, b, chi2"""
+    Sw = sum(1 / e ** 2 for L, p, e in pts); Sx = sum(f(L) / e ** 2 for L, p, e in pts); Sy = sum(p / e ** 2 for L, p, e in pts)
+    Sxx = sum(f(L) ** 2 / e ** 2 for L, p, e in pts); Sxy = sum(f(L) * p / e ** 2 for L, p, e in pts)
+    det = Sw * Sxx - Sx ** 2
+    a = (Sxx * Sy - Sx * Sxy) / det; s = (Sw * Sxy - Sx * Sy) / det
+    return a, math.sqrt(Sxx / det), -s, sum(((p - a - s * f(L)) / e) ** 2 for L, p, e in pts)
+
+
+print('\n== F. where does the width price go?  p(L) = p_inf - b f(L), weighted least squares (2 parameters)')
+for x in ('theirs', 'pooled'):
+    for w, Ls in [(4, (3, 4, 5, 6)), (4, (4, 5, 6)), (5, (3, 4, 5))]:
+        pts = []
+        for L in Ls:
+            t = comb([(1, S(w + 1, L, x)), (-1, S(w, L, x))], 3 * L)
+            if t: pts.append((L, t[0], t[1]))
+        if len(pts) < 3: continue
+        for nm, f in [('1/L', lambda L: 1 / L), ('1/L^2', lambda L: 1 / L ** 2), ('1/L^3', lambda L: 1 / L ** 3), ('exp(-L)', lambda L: math.exp(-L)), ('exp(-L/2)', lambda L: math.exp(-L / 2))]:
+            a, ea, b, c = fit(pts, f)
+            print(f'  {x:6s} rows {w}->{w + 1}, L = {Ls}: f = {nm:9s} p_inf = {a:.4f} ± {ea:.4f}  b = {b:.3f}  chi2 = {c:.1f} on {len(pts) - 2}')
+print('  closed tubes of the same girth, row price (lead\'s table): '
+      + '; '.join(f'girth {g}, {a}->{a + 1}: {(LEAD[tuple(sorted((g, a + 1)))][0] - LEAD[tuple(sorted((g, a)))][0]) / (3 * g):.4f} ± '
+                  f'{math.hypot(LEAD[tuple(sorted((g, a + 1)))][1], LEAD[tuple(sorted((g, a)))][1]) / (3 * g):.4f}'
+                  for g, a in [(4, 4), (4, 5), (4, 6), (5, 5), (5, 6), (6, 6)]))

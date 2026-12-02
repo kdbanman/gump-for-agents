@@ -35,6 +35,10 @@
  *         had reached <= 1, cut short by another face's death (the watched face not empty);
  *         popsum: the watched face's population summed over the exposure.
  *       AGE lower_edge exposure d0 d0+...+d7        the same by the age of the hull
+ *     env SK_ONLY0=1: only the watched face is looked at (a life ends when it is empty); cells of the other faces
+ *         may then be in N.  Used for "the face and d - 1 layers over a bath": N = every cell at depth >= d.
+ *     env SK_RELEVANT=1: coins are drawn only for the cells of N that have a real neighbour (the others are never
+ *         read by a real cell, so the law of the real cells is the same; they are left as they are).
  *     env SK_DENS=k SK_DENSOUT=file: every k-th generation add each cell's live hulls among the counted ones;
  *         at the end write "DEN denominator" and "CELL i count" lines.
  *     env SK_DUMP=file: per generation, per hull, two bytes before any replacement: the watched population and
@@ -168,21 +172,32 @@ int main(int argc, char **argv) {
   if (RD() != n) { fprintf(stderr, "plan and vessel differ in n\n"); return 1; }
   Nc = malloc(sizeof(int) * n); Nt = malloc(sizeof(int) * n); real = malloc(sizeof(int) * n);
   M = getenv("SK_M") ? atoi(getenv("SK_M")) : 0;
+  int only0 = getenv("SK_ONLY0") ? atoi(getenv("SK_ONLY0")) : 0, relevant = getenv("SK_RELEVANT") ? atoi(getenv("SK_RELEVANT")) : 0;
+  int nfw = only0 ? 1 : 8, nNall = 0;
+  int *pt = malloc(sizeof(int) * (n + 1));
+  for (int i = 0; i < n; i++) pt[i] = RD();
+  pt[n] = 0;                                              /* the outside: not a real cell */
+  fclose(fp);
+  if (relevant && M) { fprintf(stderr, "SK_RELEVANT is for full replacement only\n"); return 1; }
   for (int i = 0; i < n; i++) {
-    int t = RD();
-    if (t >= 0) { Nc[nN] = i; Nt[nN++] = t; }
+    int t = pt[i];
+    if (t >= 0) {
+      int rel = !relevant;
+      for (int j = 0; j < 12 && !rel; j++) rel = pt[nb[12 * i + j]] < 0;
+      nNall++;
+      if (rel) { Nc[nN] = i; Nt[nN++] = t; }
+    }
     if (t < 0 || M) real[nreal++] = i;
   }
-  fclose(fp);
   for (int f = 0; f < 8; f++) {
     fc[f] = malloc(sizeof(int) * n); int k = 0;
     for (int i = 0; i < n; i++) if (dep[8 * i + f] == 0) fc[f][k++] = i;
     if (f == 0) A = k; else if (k != A) { fprintf(stderr, "faces differ in size\n"); return 1; }
   }
-  for (int k = 0; k < nN; k++) for (int f = 0; f < 8; f++) if (dep[8 * Nc[k] + f] == 0) { fprintf(stderr, "a face cell in N\n"); return 1; }
+  for (int i = 0; i < n; i++) for (int f = 0; f < nfw; f++) if (pt[i] >= 0 && dep[8 * i + f] == 0) { fprintf(stderr, "a cell of a watched face in N\n"); return 1; }
   for (B = 1; B < 4 * nN; B <<= 1);
   if (M) setup_binom();
-  if (!strcmp(argv[3], "info")) { printf("n %d A %d nN %d nreal %d M %d B %d\n", n, A, nN, nreal, M, B); return 0; }
+  if (!strcmp(argv[3], "info")) { printf("n %d A %d nN %d nreal %d M %d B %d nNall %d only0 %d\n", n, A, nN, nreal, M, B, nNall, only0); return 0; }
   if (!strcmp(argv[3], "cdf")) { for (int k = 0; k <= M; k++) printf("%llu\n", (unsigned long long)bcdf[k]); return 0; }
   v8 *a = aligned_alloc(64, sizeof(v8) * (n + 1)), *b = aligned_alloc(64, sizeof(v8) * (n + 1));
   memset(a, 0, sizeof(v8) * (n + 1)); memset(b, 0, sizeof(v8) * (n + 1));
@@ -243,7 +258,7 @@ int main(int argc, char **argv) {
     v8 dead = (v8){0}, fdv[8];
     for (int f = 0; f < 8; f++) {
       v8 any = (v8){0};
-      for (int k = 0; k < A; k++) any |= a[fc[f][k]];
+      if (f < nfw) for (int k = 0; k < A; k++) any |= a[fc[f][k]]; else any = ~any;
       fdv[f] = ~any; dead |= ~any;
     }
     v8 c[8]; for (int j = 0; j < 8; j++) c[j] = (v8){0};
@@ -305,13 +320,14 @@ int main(int argc, char **argv) {
       memcpy(snap, a, sizeof(v8) * (n + 1));
     }
     if (g % report == 0 || g == gens) {
-      printf("RES n %d A %d nN %d M %d seed %llu gens %llu exposure %llu d", n, A, nN, M, (unsigned long long)seed,
+      printf("RES n %d A %d nN %d M %d seed %llu gens %llu exposure %llu d", n, A, nNall, M, (unsigned long long)seed,
              (unsigned long long)g, (unsigned long long)exposure);
       for (int f = 0; f < 8; f++) printf(" %llu", (unsigned long long)d[f]);
       printf(" ties %llu young %llu settled %llu frozen %llu dips %llu cdip %llu hit1 %llu chit1 %llu popsum %llu H %d\n",
              (unsigned long long)ties, (unsigned long long)young, (unsigned long long)settled, (unsigned long long)frozen,
              (unsigned long long)dips, (unsigned long long)cdip, (unsigned long long)nhit1, (unsigned long long)chit1,
              (unsigned long long)popsum, H);
+      if (only0 || relevant) printf("OPT only0 %d relevant %d coins_drawn %d\n", only0, relevant, nN);
       u64 tE[NAB]; memcpy(tE, aE, sizeof(tE));
       for (int r = 0; r < NREP; r++) age_exposure(tE, g - born[r], burn);
       for (int k = 0; k < NAB; k++) if (tE[k]) printf("AGE %llu %llu %llu %llu\n", (unsigned long long)aedge[k],
