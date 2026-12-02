@@ -1,0 +1,13 @@
+research/scratch/audit_death/C45_s4531.rep: PD = 5.4268e-05 (ln tau = 9.822)
+
+DEATHS: a typical state (every counted hull at t - k), fresh coins: deaths per hull at step j, in units of PD (must be 1)
+  k = 8: 1:0.99 2:1.00 3:0.99 4:0.98 5:0.98 6:1.00 7:1.00 8:1.00   (each +- 0.01); all steps pooled 0.994 +- 0.004
+  k = 16: 1:0.99 2:0.99 3:1.00 4:1.02 5:0.98 6:1.01 7:1.01 8:1.00 9:0.98 10:0.98 11:1.02 12:1.00 13:1.00 14:1.00 15:0.98 16:0.98   (each +- 0.01); all steps pooled 0.996 +- 0.003
+  k = 24: 1:1.00 2:0.98 3:1.00 4:1.00 5:0.98 6:1.01 7:1.02 8:0.98 9:1.00 10:1.01 11:0.99 12:0.97 13:0.98 14:1.00 15:1.01 16:1.00 17:0.98 18:0.99 19:0.99 20:0.99 21:1.01 22:0.99 23:0.99 24:0.99   (each +- 0.01); all steps pooled 0.995 +- 0.002
+
+DEATHS: the dying hull's coins C(t-k..t-1) on the other hulls' states (C) against fresh coins on the same states (c)
+   k | deaths at exactly step k: C   c   expected nelig*PD | C/expected (bootstrap over deaths) | C/c | any step <= k: C  c
+   8 | 9067  9175  9214.5 | 0.984 +- 0.010 | 0.988 +- 0.015 | 72892  73256
+  16 | 9260  9018  9214.6 | 1.005 +- 0.011 | 1.027 +- 0.015 | 147067  146806
+  24 | 9260  9144  9214.5 | 1.005 +- 0.011 | 1.013 +- 0.015 | 220268  220047
+  pooled k >= 8: C/expected = 0.998 +- 0.006 (Poisson), C/c = 1.009 +- 0.009, c/expected = 0.989

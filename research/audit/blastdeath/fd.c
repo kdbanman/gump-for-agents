@@ -39,7 +39,7 @@
  *        face 0 copied into it; fresh coins; k steps; counted over the hulls that were counted at t - k (nelig).
  *     C  k in FD_CKS: every hull's own state at t - k driven for k steps by the dying hull's coins C(t-k..t-1).
  *     c  the same states with fresh coins (the paired control; also the unconditional law of a death at step j).
- *   and for one fall of each kind every FD_FEVERY generations (first FD_FRP of each): variants F, C, c at k in FD_FKS,
+ *   and for every fall of each kind at the generations divisible by FD_FEVERY (first FD_FRP of each): variants F, C, c at k in FD_FKS,
  *     k steps; ev A: j:count = first generation with population <= LF (no other face empty) is step j;
  *     ev B: j:count = hulls with F(j-1) >= HI and F(j) <= LO (not first passage), any face empty removes the hull.
  */
@@ -411,8 +411,12 @@ int main(int argc, char **argv) {
       F2 = prevhi & lt_mask(c, LO + 1) & cm & CM[(g - 1) % (u64)RK]; prevhi = ~lt_mask(c, HI);
       accumulate(2, F1, g, KF); accumulate(3, F2, g, KF);
       if (frp && g % fevery == 0) {
-        int l = pick_lane(F1); if (l >= 0 && nfr[0] < frp) { replay_event(evid++, 'A', 1, l, g, 0); nfr[0]++; }
-        l = pick_lane(F2); if (l >= 0 && nfr[1] < frp) { replay_event(evid++, 'B', 2, l, g, 0); nfr[1]++; }
+        /* every fall of the sampled generation (one fall drawn per generation would leave the other hulls of that
+           generation with fewer falls than typical, and the replays of their states from t - k inherit that) */
+        for (int r = 0; r < NREP; r++) {
+          if (lanebit(F1, r) && nfr[0] < frp) { replay_event(evid++, 'A', 1, r, g, 0); nfr[0]++; }
+          if (lanebit(F2, r) && nfr[1] < frp) { replay_event(evid++, 'B', 2, r, g, 0); nfr[1]++; }
+        }
       }
     }
     if (anyv(D) && (ndumped < ndump || nreplayed < nrp)) {
