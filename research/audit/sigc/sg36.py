@@ -388,12 +388,14 @@ def mirrored_end(cap, how='train4'):
     tb = T.Tube(-70, 40)
     s = tb.arr(objs.train0('fb', -60, KS) | frozenset(tuple(c) for c in cap)); found = []
     for t in range(4):
-        m = frozenset(M(c) for c in tb.ucells(s, -40, 40))          # the cut tail at -60 cannot reach -40 in 3 steps
-        lo = min(T.unit(c) for c in m)
-        for a in range(lo + 1, lo + 14):                            # first unit of the train: units a..a+9 are train0
-            if frozenset(c for c in m if a <= T.unit(c) < a + 10) == objs.train0('5f', a, a + 10) \
-                    and frozenset(c for c in m if T.unit(c) == a - 1) != objs.train0('5f', a - 1, a):
-                found.append((a, lo, frozenset(c for c in m if T.unit(c) < a))); break
+        m0 = frozenset(M(c) for c in tb.ucells(s, -40, 40))         # the cut tail at -60 cannot reach -40 in 3 steps
+        for sh in (0, 1):                                           # the mirror image as it is, and moved one unit
+            m = frozenset(T.tr(c, sh) for c in m0)
+            lo = min(T.unit(c) for c in m)
+            for a in range(lo + 1, lo + 14):                        # first unit of the train: units a..a+9 are train0
+                if frozenset(c for c in m if a <= T.unit(c) < a + 10) == objs.train0('5f', a, a + 10) \
+                        and frozenset(c for c in m if T.unit(c) == a - 1) != objs.train0('5f', a - 1, a):
+                    found.append((a, lo, frozenset(c for c in m if T.unit(c) < a))); break
         s = tb.step(s)
     assert len(found) == 2 and found[0][0] % 2 != found[1][0] % 2, 'alignment'
     if how == 'train4':
