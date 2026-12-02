@@ -24,6 +24,30 @@ import collect as C  # noqa: E402
 tags, pool = C.load()
 
 
+def merge(name, parts):
+    """A pooled pseudo-row: the exposures and deaths of several tags summed (for {..:name} tokens)."""
+    ps = [pool[t] for t in parts if t in pool]
+    if len(ps) != len(parts):
+        return
+    p = dict(ps[0])
+    for k in ('E', 'ties', 'young', 'settled', 'frozen', 'dips', 'cdip', 'hit1', 'chit1', 'popsum', 'gens', 'n'):
+        p[k] = sum(q[k] for q in ps)
+    p['d'] = [sum(q['d'][f] for q in ps) for f in range(8)]
+    p['rs'] = [r for q in ps for r in q['rs']]
+    ages = {}
+    for q in ps:
+        for a, x in q['age'].items():
+            y = ages.setdefault(a, [0, 0, 0])
+            for i in range(3):
+                y[i] += x[i]
+    p['age'] = ages
+    pool[name] = p
+
+
+merge('B13_d56', ['B13_d5', 'B13_d6'])      # 84 cells: five and six real layers under every face, pooled
+merge('B13_d456', ['B13_d4', 'B13_d5', 'B13_d6'])
+
+
 def pm(v, e, sign=False):
     nd = 4 if e < 0.00995 else 3
     return f'{v:{"+" if sign else ""}.{nd}f} ± {e:.{nd}f}'
