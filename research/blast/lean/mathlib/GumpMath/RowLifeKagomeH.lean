@@ -195,15 +195,21 @@ theorem block_lin (ρ1 ρ2 α β γ δ : ℚ) :
   have eY : ∑ v ∈ range (2 ^ 5), w v * hYv v = ρ1 ^ 2 * ρ2 := by
     have := block_prod ρ1 ρ2 {0, 1, 2}
     rw [← sum_congr rfl (fun v _ => by rw [← hY_eq (fun r => v.testBit r)])] at this
-    rw [this]; simp [prod_range_succ, biasR]; ring
+    have h' : ∑ v ∈ range (2 ^ 5), w v * hYv v = ∏ r ∈ range 5, (if r ∈ ({0, 1, 2} : Finset ℕ) then biasR ρ1 ρ2 r else 1) :=
+      this
+    rw [h']; simp [prod_range_succ, biasR]; ring
   have eX : ∑ v ∈ range (2 ^ 5), w v * hXv v = ρ1 ^ 2 * ρ2 := by
     have := block_prod ρ1 ρ2 {0, 3, 4}
     rw [← sum_congr rfl (fun v _ => by rw [← hX_eq (fun r => v.testBit r)])] at this
-    rw [this]; simp [prod_range_succ, biasR]; ring
+    have h' : ∑ v ∈ range (2 ^ 5), w v * hXv v = ∏ r ∈ range 5, (if r ∈ ({0, 3, 4} : Finset ℕ) then biasR ρ1 ρ2 r else 1) :=
+      this
+    rw [h']; simp [prod_range_succ, biasR]; ring
   have eYX : ∑ v ∈ range (2 ^ 5), w v * (hYv v * hXv v) = ρ1 ^ 3 * ρ2 ^ 2 := by
     have := block_prod ρ1 ρ2 {0, 1, 2, 3, 4}
     rw [← sum_congr rfl (fun v _ => by rw [← hYX_eq (fun r => v.testBit r)])] at this
-    rw [this]; simp [prod_range_succ, biasR]; ring
+    have h' : ∑ v ∈ range (2 ^ 5), w v * (hYv v * hXv v) = ∏ r ∈ range 5, (if r ∈ ({0, 1, 2, 3, 4} : Finset ℕ) then biasR ρ1 ρ2 r else 1) :=
+      this
+    rw [h']; simp [prod_range_succ, biasR]; ring
   have hsplit : ∀ v, w v * (α + β * hYv v + γ * hXv v + δ * (hYv v * hXv v)) =
       α * w v + β * (w v * hYv v) + γ * (w v * hXv v) + δ * (w v * (hYv v * hXv v)) := fun v => by ring
   rw [sum_congr rfl (fun v _ => hsplit v), sum_add_distrib, sum_add_distrib, sum_add_distrib, ← mul_sum,

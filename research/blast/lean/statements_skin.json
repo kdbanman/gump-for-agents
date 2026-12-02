@@ -376,6 +376,26 @@
     "torus1014FwU_unique",
     "Uniqueness for the firewall chain of item 1 on the thin wrapped face, d = 4.",
     "The chain killed by `fwKill` (stated with it; the kernel checks use the cheap test, equal by `kl_eq`): every quasi-stationary law with λ > 0 is the dominant one; `torus1014FwU_unique_lambda`: its λ lies in the interval of `torus1014Fw_rate`."
+   ],
+   [
+    "Pd_marg",
+    "The skin at d = 1 and the dice surrogate have equal one-cell marginals (first half).",
+    "For every skin and every bias: the product `Pd` of the skin's one-cell marginals (each real cell alive next independently with its own marginal) has the skin's one-cell marginals. `Pd_rows`: its rows sum to 1. That `Pd` is the dice arm's surrogate is `hull1_dice`, for one face only."
+   ],
+   [
+    "hull1_dice",
+    "The dice surrogate is the product of the skin's one-cell marginals.",
+    "Only for the hull face of radius 1 at d = 1, bias 21/50 at both depths: `Pd` = `Face.P (hull 1)` entry for entry (kernel). Not proved for any other face."
+   ],
+   [
+    "hull1_ne",
+    "Different joint laws.",
+    "On the same face, from the full face: P(face empty next) = 24389/125000 = (29/50)³ in the skin and 594823321/15625000000 = (29/50)⁶ in the dice surrogate (kernel, exact rationals)."
+   ],
+   [
+    "deaf_closed",
+    "What the next closed set must be (the brief: 'say what the next closed set must be').",
+    "`Deaf x`: along the all-tails orbit of x every coin pattern gives the all-tails step (the skin's whole future is the same for every coin sequence). Closed under every coin pattern; contains every state that every coin pattern fixes (`deaf_of_fixed`) and every state with a dead band (`Layered.deaf_of_band`); `deafKill F` = face dead or deaf is closed when a dead face stays dead (`deafKill_closed`) and contains `fwKill` (`fw_le_deaf`); the vertex cube is deaf (`vcube_deaf`). Whether λ < 1 for the chain killed at `deafKill` is not proved for any hull skin; `deafKill` is defined with classical decidability (it is not a kernel-checkable test)."
    ]
   ]
  }

@@ -12,6 +12,8 @@ import GumpMath.SkinCorner
 import GumpMath.SkinUnique
 import GumpMath.SkinUniqueSmall
 import GumpMath.SkinTorus1014FwUnique
+import GumpMath.SkinDice
+import GumpMath.SkinDeaf
 open Gump Gump.Skin
 #print axioms Skin.weight_cylinder
 #print axioms Skin.P_eq_filter
@@ -95,3 +97,13 @@ open Gump Gump.Skin
 #print axioms Skin.hull11U_unique_lambda
 #print axioms Skin.torus1014FwU_unique
 #print axioms Skin.torus1014FwU_unique_lambda
+#print axioms Skin.Pd_marg
+#print axioms Skin.Pd_rows
+#print axioms Skin.hull1_dice
+#print axioms Skin.hull1_ne
+#print axioms Skin.deaf_closed
+#print axioms Skin.deaf_of_fixed
+#print axioms Skin.Layered.deaf_of_band
+#print axioms Skin.deafKill_closed
+#print axioms Skin.fw_le_deaf
+#print axioms Skin.vcube_deaf
