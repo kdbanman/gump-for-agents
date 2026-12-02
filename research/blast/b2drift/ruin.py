@@ -30,21 +30,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 
-def splitting(stp, front, x0, Klev, a, M, rng, x1, x2, label, per, tmax=600):
-    """x0: (m, w) uint8 states (copied into the stepping layout by stp's caller via `load`)."""
+def splitting(stp, front, x0, Klev, a, M, rng, x1, x2, label, per, tmax=600, ax=0):
+    """x0: uint8 states with the replicas along axis `ax` (0: replica-major, 1: cell-major)."""
     r0 = front(x0)
     S, R0, ROOT = x0, r0, np.arange(len(r0))
     lnpsi = [0.0]; probs = []; roots = [len(r0)]; gens = 0
     for k in range(Klev):
         idx = rng.integers(0, len(R0), size=M)
-        x = S[idx].copy(); r0k = R0[idx]; rt = ROOT[idx]
+        x = S.take(idx, axis=ax); r0k = R0[idx]; rt = ROOT[idx]
         keepS, keepR, keepT = [], [], []
         r = front(x)
         done = r <= r0k - (k + 1)
         if done.any():
-            keepS.append(x[done]); keepR.append(r0k[done]); keepT.append(rt[done])
+            keepS.append(x.compress(done, axis=ax)); keepR.append(r0k[done]); keepT.append(rt[done])
         act = ~done
-        x, r0k, rt = x[act], r0k[act], rt[act]
+        x, r0k, rt = x.compress(act, axis=ax), r0k[act], rt[act]
         t = 0
         while len(r0k) and t < tmax:
             x = stp(x); t += 1; gens += len(r0k)
@@ -52,16 +52,16 @@ def splitting(stp, front, x0, Klev, a, M, rng, x1, x2, label, per, tmax=600):
             succ = r <= r0k - (k + 1)
             fail = r >= r0k + a
             if succ.any():
-                keepS.append(x[succ]); keepR.append(r0k[succ]); keepT.append(rt[succ])
+                keepS.append(x.compress(succ, axis=ax)); keepR.append(r0k[succ]); keepT.append(rt[succ])
             go = ~(succ | fail)
-            x, r0k, rt = x[go], r0k[go], rt[go]
+            x, r0k, rt = x.compress(go, axis=ax), r0k[go], rt[go]
         ns = sum(len(v) for v in keepR)
         p = ns / M
         probs.append(p)
         if ns == 0:
             print('  level %d: no success; stop' % (k + 1), flush=True)
             break
-        S = np.concatenate(keepS); R0 = np.concatenate(keepR); ROOT = np.concatenate(keepT)
+        S = np.concatenate(keepS, axis=ax); R0 = np.concatenate(keepR); ROOT = np.concatenate(keepT)
         lnpsi.append(lnpsi[-1] + np.log(p)); roots.append(len(np.unique(ROOT)))
         print('  level %2d (%3d cells): P = %.4f  ln psi = %8.4f  distinct roots %5d  unfinished %d  replica-generations %d'
               % (k + 1, (k + 1) * per, p, lnpsi[-1], roots[-1], len(r0k), gens), flush=True)
@@ -212,6 +212,114 @@ def validate(H, K, D, gens):
     print('VALIDATION', 'PASSED' if ok else 'FAILED', flush=True)
 
 
+class FastSkin:
+    """The skin chain in cell-major layout (rows = cells of the real layers, columns = replicas): the same chain as
+    skin.coins + skin.step_real (the coins are drawn differently: 16-bit words of the generator's raw output masked to
+    12 bits, uniform on 0..4095, so a coin is alive with probability thr/4096 exactly). Validated against the oracle by
+    `ruin.py validate` (each step lifted into reference/oracle.py with its coins)."""
+
+    def __init__(self, H, K, D, L, thr, rng):
+        import slabgeom
+        A, n, nbr = slabgeom.build(H, K, D)
+        self.A, self.n, self.L, self.W, self.thr, self.rng = A, n, L, L * A, thr, rng
+        Z = (L + 2) * A                                   # one zero row stands for layers >= L+2 and the outside
+        self.Z = Z
+        self.nbr = np.ascontiguousarray(np.where(nbr[:L * A] >= Z, Z, nbr[:L * A]).T)   # (12, W)
+
+    def coins(self, M):
+        A = self.A
+        raw = self.rng.bit_generator.random_raw(size=(2 * A * M + 3) // 4)
+        u = (raw.view(np.uint16)[:2 * A * M] & 4095).reshape(2, A, M)
+        return (u[0] < self.thr[0]).astype(np.uint8), (u[1] < self.thr[1]).astype(np.uint8)
+
+    def step(self, X, c=None, nbr=None):
+        W, A, Z = self.W, self.A, self.Z
+        M = X.shape[1]
+        c0, c1 = self.coins(M) if c is None else c
+        Y = np.empty((Z + 1, M), np.uint8)
+        Y[:W] = X; Y[W:W + A] = c0; Y[W + A:Z] = c1; Y[Z] = 0
+        nb = self.nbr if nbr is None else nbr
+        k = Y[nb[0]]
+        for t in range(1, 12):
+            k += Y[nb[t]]
+        return ((k == 4) | (k == 5) | ((k == 3) & (X == 1))).astype(np.uint8)
+
+
+def run_fast(H, K, D, L, M, Klev, a, seed, thr, x1, x2, band0=45):
+    rng = np.random.default_rng(seed)
+    fs = FastSkin(H, K, D, L, thr, rng)
+    A, W = fs.A, fs.W
+    ids = np.arange(A); ii, jj = (ids // 3) // D, (ids // 3) % D
+    g0 = gcd(H, K) if K else H
+    NB = H * D // g0
+    s = ((H * jj - K * ii) // g0) % NB
+    order = np.argsort(s, kind='stable'); per = A // NB
+    assert (np.bincount(s, minlength=NB) == per).all()
+    wall = np.flatnonzero(s < 3); band = np.flatnonzero(s >= band0)
+
+    def stp(X):
+        Xn = fs.step(X); Xn[wall] = 0
+        return Xn
+
+    def front(X):
+        occ = X[:A][order].reshape(NB, per, X.shape[1]).any(1)
+        return np.where(occ.any(0), NB - 1 - np.argmax(occ[::-1], axis=0), -10 ** 6).astype(float)
+
+    X = (rng.random((W, M)) < 0.35).astype(np.uint8)
+    for _ in range(70):
+        X = stp(X)
+    X[band] = 0
+    for _ in range(30):
+        X = stp(X)
+    r0 = front(X)
+    print('ruin (fast stepper): gump skin chain L=%d on (%d,%d),(0,%d) (%d values of s, %d cells a unit), coins %d/4096 %d/4096, M = %d, a = %d, seed %d; start fronts %.1f +- %.1f (min %.0f max %.0f)'
+          % (L, H, K, D, NB, per, thr[0], thr[1], M, a, seed, r0.mean(), r0.std(), r0.min(), r0.max()), flush=True)
+    assert r0.min() - Klev > 6 and r0.max() + a < NB - 3, 'vessel too short'
+    return splitting(stp, front, X, Klev, a, M, rng, x1, x2, 'gump (%d,%d)' % (H, K), per, ax=1)
+
+
+def validate_fast(H, K, D, gens, L=5, thr=(1660, 1778)):
+    """FastSkin against reference/oracle.py: every step, 3 lanes, the full state with the coins drawn lifted into the
+    oracle; the oracle's layers 0..L-1 must equal the fast step. Negative control: one neighbour of a layer-(L-1) cell."""
+    import slabgeom, skin
+    sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'reference'))
+    import oracle
+    G, m, idx = skin.lift_map(H, K, D, oracle); sel = idx >= 0
+    ok = True
+    for swap in (False, True):
+        rng = np.random.default_rng(17)
+        fs = FastSkin(H, K, D, L, thr, rng)
+        A, n, W = fs.A, fs.n, fs.W
+        nb = fs.nbr.copy()
+        if swap:
+            c = (L - 1) * A + 7; nb[3, c] = (int(nb[3, c]) + 3) % W
+        X = (rng.random((W, 3)) < 0.35).astype(np.uint8)
+        bad = None; share = [0, 0]
+        for g in range(1, gens + 1):
+            c0, c1 = fs.coins(3); share[0] += c0.sum(); share[1] += c1.sum()
+            Xn = fs.step(X, (c0, c1), nb)
+            for lane in range(3):
+                full = np.zeros(n, np.uint8)
+                full[:W] = X[:, lane]; full[W:W + A] = c0[:, lane]; full[W + A:W + 2 * A] = c1[:, lane]
+                h = np.zeros((G, G, G), np.int8); h[sel] = full[idx[sel]]
+                h = oracle.step(h, m)
+                lifted = np.zeros(n, np.uint8); lifted[idx[sel]] = h[sel]
+                if not (lifted[:W] == Xn[:, lane]).all():
+                    bad = g; break
+            if bad:
+                break
+            X = Xn
+        if not swap:
+            f = [v / (3 * A * gens) for v in share]
+            print('fast skin chain L = %d on (%d,%d),(0,%d): %d generations x 3 lanes, each step lifted into the oracle with its coins: %s; coin shares %.4f %.4f (biases %.4f %.4f); face density at the end %.3f'
+                  % (L, H, K, D, gens, 'ALL EQUAL' if bad is None else 'DIFFERS at generation %d' % bad, f[0], f[1], thr[0] / 4096, thr[1] / 4096, X[:A].mean()), flush=True)
+            ok &= bad is None and abs(f[0] - thr[0] / 4096) < 0.01 and abs(f[1] - thr[1] / 4096) < 0.01
+        else:
+            print('   negative control (one neighbour of a cell of layer %d replaced): %s' % (L - 1, 'NOT DETECTED (bad)' if bad is None else 'fails at generation %d, as it must' % bad), flush=True)
+            ok &= bad is not None
+    print('FAST VALIDATION', 'PASSED' if ok else 'FAILED', flush=True)
+
+
 if __name__ == '__main__':
     t0 = time.time()
     if sys.argv[1] == 'validate':
@@ -220,6 +328,12 @@ if __name__ == '__main__':
         H, K, D, L, M, Klev, a, seed, t1, t2 = [int(v) for v in sys.argv[2:12]]
         x1, x2 = (int(sys.argv[12]), int(sys.argv[13])) if len(sys.argv) > 13 else (10, 20)
         run_gump(H, K, D, L, M, Klev, a, seed, (t1, t2), x1, x2)
+    elif sys.argv[1] == 'fastvalidate':
+        H, K, D = map(int, sys.argv[2:5]); validate_fast(H, K, D, int(sys.argv[5]) if len(sys.argv) > 5 else 1000)
+    elif sys.argv[1] == 'fast':
+        H, K, D, L, M, Klev, a, seed, t1, t2 = [int(v) for v in sys.argv[2:12]]
+        x1, x2 = (int(sys.argv[12]), int(sys.argv[13])) if len(sys.argv) > 13 else (10, 20)
+        run_fast(H, K, D, L, M, Klev, a, seed, (t1, t2), x1, x2)
     elif sys.argv[1] == 'dice':
         H, K, D, M, Klev, a, seed = [int(v) for v in sys.argv[2:9]]
         x1, x2 = (int(sys.argv[9]), int(sys.argv[10])) if len(sys.argv) > 10 else (8, 20)
