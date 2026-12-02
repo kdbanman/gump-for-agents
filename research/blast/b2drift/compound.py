@@ -14,7 +14,7 @@ import sys, os
 import numpy as np
 
 G0 = int(sys.argv[1]); a = int(sys.argv[2]); files = sys.argv[3:]
-rows, psi, psig, psi2, psi2g, fr = [], [], [], [], [], []
+rows, psi, psig, psi2, psi2g, fr, frg = [], [], [], [], [], [], []
 for fn in files:
     for line in open(fn):
         if line.startswith('COUNTS1'):
@@ -28,6 +28,8 @@ for fn in files:
             psig.append(np.array([int(x) for x in line.split(':')[1].split()]))
         elif line.startswith('PSI2 '):
             psi2.append(np.array([int(x) for x in line.split(':')[1].split()]))
+        elif line.startswith('FRESHG'):
+            frg.append(np.array([int(x) for x in line.split(':')[1].split()]))
         elif line.startswith('FRESH '):
             fr.append(np.array([int(x) for x in line.split(':')[1].split()]))
         elif line.startswith('PSI2G'):
@@ -112,11 +114,11 @@ def window(P, G, x1, x2, label):
 
 
 W1, W2 = (int(os.environ.get('X1', 3)), int(os.environ.get('X2', 8)))
-for label, P, G, fronts in (('one front', psi, psig, 1), ('two fronts (band)', psi2, psi2g, 2)):
+for label, P, G, fronts in (('one front', psi, psig, 1), ('two fronts (band)', psi2, psi2g, 2), ('fresh edge', fr, frg, 1)):
     if P:
         window(P, G, W1, W2, label)
         for u in range(1, 9):
-            if sum(P)[2 + u + 1] >= 3:
+            if 2 + u + 1 < len(sum(P)) and sum(P)[2 + u + 1] >= 3:
                 window(P, G, u, u + 2, label)
 for label, P, G, fronts in (('one front', psi, psig, 1), ('two fronts (band)', psi2, psi2g, 2)):
     if not P:

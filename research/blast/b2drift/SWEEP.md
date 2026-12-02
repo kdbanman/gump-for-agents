@@ -313,8 +313,9 @@ Readings:
   of the whole face (median peak 62 of 84 cells, then empty within about 6 generations): a flash, not a sweep.
 - [conjectured, argued not proved] **The front's exponent bounds the long-tube price from above**: a long tube can
   die by a band nucleated anywhere (a fixed cost) whose two fronts then retreat; that route has rate
-  ≳ ℓ·e^{−κ*ℓ − C}, so lim (ln τ)/A ≤ κ*/u. With κ* ≈ 0.19–0.195 per cell, the loop² 12 tubes' slope must keep
-  falling below 0.2016 at some length. Hypotheses used and not checked: the two fronts of a band in a ring behave
+  ≳ ℓ·e^{−κ*ℓ − C}, so lim (ln τ)/A ≤ κ*/u. If the front's curve keeps the slope it has at 18–54 cells (it is
+  measured no deeper), κ*/u ≈ 0.195 and the loop² 12 tubes' slope must fall below 0.2016 at some length; if the
+  curve steepened beyond 54 cells the bound would say less. Hypotheses used and not checked: the two fronts of a band in a ring behave
   as the free fronts measured here (independent; a living region behind each that is long compared with the
   retreats that matter; the endgame of a short living droplet costs O(1)).
 - The card's chord 108→120 cells, 0.1957 ± 0.0016 per cell, equals κ_R; its CPU code's 0.2029 ± 0.0035 does not.
@@ -360,6 +361,39 @@ Readings:
   120-cell value alone.
 - On the surrogate the crossover is early (κ* = 0.665 against a die-back tail rate θ ≈ 0.80–0.82 per unit; the
   slopes of ln τ reach κ* by D ≈ 14), on gump it is late (κ_R ≈ 0.195 against a flash at 0.206–0.214, a gap of 5%).
+
+### 7.7 Other girths and a wide front [measured; readings labelled]
+
+Same chain, coins and estimator; windows in cells as close as the units allow. Commands:
+`X1=2 X2=5 python3 compound.py 2 3 ../../scratch/blast/b2drift/s2/plain16_20*.txt` (loop² 16, `run_plain2.sh`,
+`run_plain3.sh`), `X1=1 X2=3 python3 compound.py 1 3 …/plain36_*.txt` (girth 6), `python3 lundberg.py 2 …/plain16_20*.txt`.
+The fast stepper passed the oracle on (4,0),(0,6) and (6,0),(0,4) (`data_ruin_validate.txt`).
+
+| tube | cells a unit | runs | front: slope of −ln ψ per cell (window) | local slopes per cell | band (two fronts) | fresh/free at 1, 2 units | compound κ* | lifetime price |
+|---|---|---|---|---|---|---|---|---|
+| (2,2) loop² 12 | 6 | 14 | **0.1956 ± 0.0014** (18–48 cells) | 0.267, 0.236, 0.196, 0.196, 0.195 (6–18 … 30–42) | 0.205 ± 0.003 | 0.49, 0.58 | 0.2028 ± 0.0006 | 0.2016–0.2020 (84–108), 0.2044 (54–84) |
+| (4,0) loop² 16 | 12 | 4 | **0.2064 ± 0.0030** (24–60 cells) | 0.248 (12–36), 0.206 (24–48), 0.197 ± 0.010 (36–60) | 0.213 ± 0.002 | 0.14, 0.28 | 0.1987 ± 0.0015 | 0.2072 (54–84 cells) |
+| (6,0) girth 6, loop² 36 | 18 | 1 | 0.1846 ± 0.0010 (18–54 cells) | 0.187 (18–36), 0.161 (36–54) | 0.152–0.160 | 0.007 (6 events), — | 0.198 (G0 = 1; flicker) | wide line 0.2087 (63–126 cells) |
+| (1,3) loop² 13 | 3 | under way at this commit (`run_plain4.sh`; its validation on (1,3),(0,10) is queued) | | | | | 0.2060 (57–75 cells) |
+
+Readings:
+- The loop² 16 front's exponent equals the loop² 16 tubes' price (0.2064 ± 0.0030 against 0.2072, measured on
+  tubes of 54–84 cells); the loop² 12 front's is 0.006 below its tubes' price; the front is cheaper for the tighter
+  girth by 0.011 ± 0.003 per cell at 24–48 cells, the direction of the lifetimes (0.0028 at 54–84 cells, 0.0054
+  against the long loop² 12 tubes). So the conjecture holds at loop² 16 within 0.001 and fails at loop² 12 by 0.006
+  (4σ), on tubes of the sizes measured.
+- The wider the front, the more its free state differs from a fresh cut: a fresh edge is pushed back one unit half
+  as often (loop² 12), a seventh as often (loop² 16), 1/150 as often (girth 6). The leading unit of the free front
+  is ragged (face density 0.28, 0.25, 0.18 in it for the three girths, against 0.52 in bulk): on a wide front the
+  shallow part of the ruin curve measures fingers of the leading edge dying, not the bulk retreating, and the girth-6
+  numbers (18–54 cells, one run) say nothing yet about the wide price 0.2087 [reading conjectured]. A second run
+  (`plain36_301.txt`) is under way at this commit.
+- [conjectured] What the front says for a wide face: a band across the shortest loop is still available on a
+  wrapped face, with a front as long as the girth; its price would be κ*(girth), which these data do not reach for
+  girth 6. Where no single front spans the face (rimmed faces, or a hole inside a large face), the hole's boundary is
+  a closed front; its cost per area tends to the straight front's κ* per cell as the hole grows, plus a boundary
+  term, and the hole must also be nucleated in bulk, whose fresh edges are far more robust than free fronts. Nothing
+  here measures that.
 
 ## 8. Not checked (successor)
 

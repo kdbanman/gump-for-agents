@@ -197,3 +197,8 @@ the compound κ* of the same runs, 0.2028 ± 0.0006, not above it). R11 MISS, na
 R1–R4, R6: not scorable as posed (the splitting read-out does not exist; SWEEP.md §7.2). For the record only, not a
 score: the model-free slope 0.1956 ± 0.0014 lies within 0.01 of 0.2018 (R1's interval), not above 0.2118 (R2), not
 within 0.005 of 0.2130 (R3), below 0.2008 (R4's direction).
+Scored 09:23 UTC (`X1=2 X2=5 python3 compound.py 2 3 …/plain16_20*.txt`, four runs; `X1=1 X2=3 python3 compound.py 1 3
+…/plain36_303.txt`, one run, the stepper validated on (6,0),(0,4) at 09:22): R8 MISS (loop² 16 front 0.2064 ± 0.0030
+per cell over 24–60 cells, below the interval [0.211, 0.231]; it equals the loop² 16 lifetime price 0.2072 instead).
+R9 HIT (0.2064 ± 0.0030 > 0.1956 ± 0.0014). R14 MISS (girth-6 front 0.1846 ± 0.0010 per cell over 18–54 cells, below
+[0.197, 0.221]). R15 MISS (0.1846 < 0.1956). R17 MISS (the order is 36 < 12 < 16 at these depths).
