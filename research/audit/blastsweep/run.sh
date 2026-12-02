@@ -34,5 +34,13 @@ f12|fg12) T="5 1660 1778"; [ "$1" = fg12 ] && T="8 0 0"; mkdir -p results/hist
   for s in $(seq ${3:-8001} ${4:-8012}); do
     echo "[ -e results/hist/$1_$s.fresh3 ] || { $B/sw front 2 2 120 $T 3 45 90 60 6000 $s 1 1 $S/$1_$s.bin 2>/dev/null && $B/an front 3 60 0 0 5 $S/$1_$s.bin > results/hist/$1_$s.fresh3.tmp && $B/an front 0 60 0 0 5 $S/$1_$s.bin > results/hist/$1_$s.fresh0 && mv results/hist/$1_$s.fresh3.tmp results/hist/$1_$s.fresh3; rm -f $S/$1_$s.bin; }"
   done | xargs -P $P -I{} sh -c "nice -n 5 {}" ;;
+# the nucleus: a band of 3 units cut into a living ring of 60 units, both edges fresh, layers beneath shared
+n12) CMD="$B/sw band 2 2 60 5 1660 1778 30 3 70 60 10000 SEED OUT"; job n12 $(seq 4501 4504) ;;
+ng12) CMD="$B/sw band 2 2 60 8 0 0 30 3 70 60 10000 SEED OUT"; job ng12 $(seq 4601 4602) ;;
+# two independent fresh edges for comparison with n12: pairs of lanes of fresh cuts, counted and deleted
+fp12) mkdir -p results/hist
+  for s in $(seq ${3:-8201} ${4:-8204}); do
+    echo "[ -e results/hist/fp12_$s.freshpair3 ] || { $B/sw front 2 2 120 5 1660 1778 3 45 70 60 6000 $s 1 1 $S/fp12_$s.bin 2>/dev/null && $B/an pair 3 60 0 0 5 $S/fp12_$s.bin > results/hist/fp12_$s.freshpair3.tmp && mv results/hist/fp12_$s.freshpair3.tmp results/hist/fp12_$s.freshpair3; rm -f $S/fp12_$s.bin; }"
+  done | xargs -P $P -I{} sh -c "nice -n 5 {}" ;;
 *) echo "unknown set"; exit 1 ;;
 esac

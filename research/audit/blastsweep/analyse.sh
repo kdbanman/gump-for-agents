@@ -74,6 +74,11 @@ c12L|g12L)  # the long runs counted by pipe.sh
   cat results/hist/${set}_*.pair3 | python3 fit.py 6 8 12 "$set PAIR a=3" | tail -2
   cat results/hist/${set}_*.done | sort | uniq -c
   } > results/$set.txt ;;
+n12|ng12)   # the nucleus: a fresh band of 3 units; depth = widening before the band has closed
+  {
+  h nuc3 band 3 60 0 0 5 | python3 fit.py 6 2 6 "$set NUCLEUS: a fresh band of 3 units in a ring, widening before it closes"
+  cat results/hist/fp12_*.freshpair3 results/hist/c12.freshpair3 2>/dev/null | python3 fit.py 6 2 6 "two independent fresh edges (pairs of lanes of fresh cuts), same criterion"
+  } > results/$set.txt ;;
 f12|fg12)
   {
   cat results/hist/${set}_*.fresh3 | python3 fit.py 6 3 8 "$set the fresh cut into a 90-generation-old tube, a=3, horizon 60"
