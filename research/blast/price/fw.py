@@ -468,3 +468,34 @@ def cmd_routes(Rs):
 
 if __name__ == '__main__' and sys.argv[1] == 'boom': cmd_boom([tok(x) for x in sys.argv[2:]])
 if __name__ == '__main__' and sys.argv[1] == 'routes': cmd_routes([tok(x) for x in sys.argv[2:]])
+
+
+def hybrid_kernel(Rb, Rt):
+    """Rule H5's kernel for the target face: its own measured rows for p >= p_c (rows with >= 2,000 counts in its
+    living-state run), the base face's measured rows at equal population for p <= 5, the base kernel scaled at equal
+    density for 6 <= p < p_c."""
+    Db = load(Rb); Dt = load(Rt); A2 = Dt['A']; Ab = Db['A']; Kb = kernel1(Db['H2']); Kt = kernel1(Dt['H2'])
+    T = mv(Dt['H2'], 2000); pc = int(os.environ.get('PC', int(round(T[0, 0] * A2)))); K5 = scale1(Kb, A2)
+    for p in range(1, A2 + 1):
+        if p >= pc: K5[p] = Kt[p]
+        elif p <= 5: K5[p] = 0; K5[p, :min(Ab, A2) + 1] = Kb[p, :min(Ab, A2) + 1]; K5[p] /= K5[p].sum()
+    return K5, Dt, pc
+
+
+def cmd_hroutes(Rb, Rts):
+    """Routes (as cmd_routes) on the hybrid kernel of each target; the start cost uses the target's own living law."""
+    for Rt in Rts:
+        K, D, pc = hybrid_kernel(Rb, Rt); A = D['A']; lamA = D['lamA']; pi5, d = qsd1(K)
+        pil = D['H2'].sum(1); pil = pil / pil.sum()
+        pi = np.where(np.arange(A + 1) >= pc, pil, pi5 * (pil[pc] / max(pi5[pc], 1e-300)))
+        c, path, st = minpath(K, pi, lamA, True, (lamA, int(0.6 * A) - 1))
+        s = f'== {Rt} A {A} (thin rows below p_c = {pc} from {Rb}): H5 ln tau {-math.log(d):.3f} ({-math.log(d) / A:.4f} A); FADE {c:.3f} ({c / A:.4f} A) [{"-".join(str(x) for x in path)}]'
+        for f in (0.65, 0.70, 0.75):
+            c0 = int(math.ceil(f * A)); c, path, st = minpath(K, pi, lamA, True, (c0, A))
+            s += f';  BOOM >= {f:.2f} A: {c:.3f} ({c / A:.4f} A) = start {st[0]:.2f} + bust {st[1]:.2f} + rest {c - st[0] - st[1]:.2f} [{"-".join(str(x) for x in path[:3])}..]'
+        t = mv(D['H2'], 2000); mm, vv = mvfun(t)
+        s += f';  bust map m(0.65), m(0.70), m(0.75), m(0.80): ' + ', '.join(f'{float(mm(x)):.4f}' for x in (0.65, 0.70, 0.75, 0.80)) + f' (rows up to x = {t[-1, 0]:.3f})'
+        print(s, flush=True)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'hroutes': cmd_hroutes(tok(sys.argv[2]), [tok(x) for x in sys.argv[3:]])
