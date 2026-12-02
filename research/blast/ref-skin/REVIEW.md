@@ -44,13 +44,15 @@ error from 8 lane groups; forecasts in `PREDICTIONS.md`, each committed before i
 | 2 | 10.0262 ± 0.0105 (10,755) | **+0.208** | +0.342 ± 0.008 | +0.884 ± 0.010 | `run 9 2 120000 13`, `clife_R9d2.out` |
 | 3 | 10.5875 ± 0.0094; 10.5816 ± 0.0137 (two seeds) | **+0.767** | +0.169 ± 0.008 | = A | `run 9 3 120000 12` and `14` |
 | 4 | 9.7971 ± 0.0100 (13,494) | **−0.021 ± 0.011** | +0.004 ± 0.007 | −0.006 ± 0.007 | `run 9 4 120000 11`, `clife_R9d4.out` |
+| 4, 63 cells (R = 11) | 13.674 ± 0.050 (400 deaths, two seeds pooled) | **+0.041 ± 0.050** (gump 13.633 ± 0.001) | +0.016 ± 0.012 | — | `run 11 4 85000 21` and `22` |
 
-So at d = 4 the Lean object is, to 0.02 at 45 cells, a face of gump, and the claim survives there; at d = 1, 2, 3
+So at d = 4 the Lean object is a face of gump to 0.02 at 45 cells and to 0.05 (the error) at 63 cells, and the
+claim survives there; at d = 1, 2, 3
 it is a different chain from every measured one, off by −1.35, −0.13, +0.60 from column A and not even monotone in
 d. Any future Lean rate for `ofHull R d` with d ≤ 3 must not be compared with BRIEF item 1's numbers. (Caveat: gump's
 and A's numbers come from the 8-face vessel, where another face's death ends a life; chain C has no other face. The
 differences at d ≤ 3 are far beyond what that could explain; at d = 4 it is not excluded. One lane of the d = 4 run
-was frozen, alive and unchanged at the end, see D2.) 63 cells and other sizes: not measured.
+was frozen, alive and unchanged at the end, see D2.) At 63 cells only d = 4 was run; other sizes not measured.
 `ofTorus` has no rim and is the slab chain of `density/slab.c` (layers ≥ L coins, the top layer the face), up to the
 per-depth biases [checked by reading `slab.c`'s header only]. Fix: call `ofHull` a third chain in the notes and rows
 ("C: the watched face's d layers real, everything under them coins, no other face"), or define A and B in Lean.
@@ -164,7 +166,7 @@ SUCCESSOR_REVIEW
 
 ## Not checked
 
-- D1 at 63 cells and other sizes; any Lean definition of the measured chains A and B.
+- D1 at 63 cells for d ≤ 3, and at other sizes; any Lean definition of the measured chains A and B.
 - Coin-proof oscillators on hull or wrapped faces; a Lean proof of D2 beyond R = 5, d = 4.
 - `ofTorus` periodicity on lattices other than the eight tried (five with Lean's `red`, three more in
   `wrapped_still.py`); no proof that `red` is the quotient in general.
