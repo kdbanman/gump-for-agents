@@ -14,7 +14,7 @@ import sys, os
 import numpy as np
 
 G0 = int(sys.argv[1]); a = int(sys.argv[2]); files = sys.argv[3:]
-rows, psi, psig, psi2, psi2g = [], [], [], [], []
+rows, psi, psig, psi2, psi2g, fr = [], [], [], [], [], []
 for fn in files:
     for line in open(fn):
         if line.startswith('COUNTS1'):
@@ -28,6 +28,8 @@ for fn in files:
             psig.append(np.array([int(x) for x in line.split(':')[1].split()]))
         elif line.startswith('PSI2 '):
             psi2.append(np.array([int(x) for x in line.split(':')[1].split()]))
+        elif line.startswith('FRESH '):
+            fr.append(np.array([int(x) for x in line.split(':')[1].split()]))
         elif line.startswith('PSI2G'):
             psi2g.append(np.array([int(x) for x in line.split(':')[1].split()]))
 per = rows[0][0]
@@ -132,3 +134,22 @@ for label, P, G, fronts in (('one front', psi, psig, 1), ('two fronts (band)', p
         print('  x = %2d (%3d cells): measured %8.3f +- %.3f (%7d events)   model %8.3f%s' % (x, x * per, lp[x - 1], err[x - 1], cnt[x - 1], mod[x], sl))
     print('  model beyond: ' + ' '.join('%d:%.2f' % (x, mod[x]) for x in range(len(lp) + 1, XMAX + 1, 1)))
     print('  model local slopes per cell (x..x+2): ' + ' '.join('%d:%.4f' % (x, (mod[x] - mod[x + 2]) / 2 / per) for x in range(1, XMAX - 1)))
+if fr:
+    F = sum(fr); P = sum(psi)
+    print('fresh edge (FRESH lines, %d files, %d starts) against the free front (PSI): ln psi_fresh(x), ln psi(x), ratio' % (len(fr), F[0]))
+    for x in range(1, len(F) - 1):
+        if F[x + 1] == 0:
+            break
+        print('  x = %2d: fresh %8.3f (%5d events)   free %8.3f   ratio %.2f +- %.2f' % (x, np.log(F[x + 1] / F[0]), F[x + 1], np.log(P[x + 1] / P[0]),
+              (F[x + 1] / F[0]) / (P[x + 1] / P[0]), (F[x + 1] / F[0]) / (P[x + 1] / P[0]) / np.sqrt(F[x + 1])))
+prof = {}
+for fn in files:
+    for line in open(fn):
+        if line.startswith('PROFILE layer'):
+            lay = int(line.split()[2].rstrip(','))
+            prof.setdefault(lay, []).append(np.array([float(x) for x in line.split(':')[1].split()]))
+if prof:
+    print('density of each real layer at d units behind the front (mean of %d files; bulk = mean over d = 30..59):' % len(prof[0]))
+    for lay in sorted(prof):
+        pr = np.mean(prof[lay], axis=0)
+        print('  layer %d: d = 0..8: %s   bulk %.4f' % (lay, ' '.join('%.4f' % v_ for v_ in pr[:9]), pr[30:].mean()))
