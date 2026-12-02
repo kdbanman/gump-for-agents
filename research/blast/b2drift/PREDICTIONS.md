@@ -153,3 +153,12 @@ R8. Loop² 16 tube (4,0),(0,120): pooled plain-counting slope of −ln ψ over x
 R9. That slope exceeds the loop² 12 pooled slope over x = 3 … 8 units (18–48 cells). Probability 0.60.
 R10. Loop² 12, ten runs pooled: the slope of −ln ψ over x = 3 … 8 units exceeds the compound model's κ* (pre-registered
     G0 = 3, same pooled runs) by more than 0.004 per cell. Probability 0.65.
+
+## 2026-12-02 07:15 UTC (two loop² 12 plain runs seen, seeds 101–102; no FRESH line exists yet)
+
+R11. Loop² 12, all plain runs pooled (at least ten): weighted slope of −ln ψ over x = 6 … 9 units (36–54 cells) is
+     below 0.195 per cell. Probability 0.60.
+R12. The fresh edge of a 90-generation-old living tube (FRESH lines) is harder to push back than the free front:
+     ψ_fresh(2) < ψ(2) (pooled). Probability 0.75.
+R13. Surrogate (1,1), all splitting replications pooled: the mean slope over x = 8 … 20 lies within 0.03 of the
+     lifetime slope 0.674 (D = 14→16). Probability 0.60.
