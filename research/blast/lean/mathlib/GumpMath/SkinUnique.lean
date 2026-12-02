@@ -297,48 +297,49 @@ def treeOK (kl : ℕ → Bool) (A M u : ℕ) (cl : ℕ → Bool) (dt df pr nt nf
 end Data
 
 section Cert
-variable {K : Skin} (c : Data) (kl : ℕ → Bool)
+variable {K : Skin} (c : Data) (kl : ℕ → Bool) {q : Fin (2 ^ K.A) → Prop} [DecidablePred q]
+  (C : KilledChain {x // q x}) (hQ : ∀ x y, C.Q x y = ((K.P bias x.1 y.1 : ℚ) : ℝ))
+  (hkl : ∀ x : Fin (2 ^ K.A), q x ↔ kl x = false)
+include hQ
 
-theorem chainK_pos (h : c.tabOK K = true) (hρ : c.ρ = bias) {x y : K.LivingBy kl} {ω : ℕ} (hω : ω < 2 ^ K.M)
-    (hn : K.next x.1 ω = (y.1 : ℕ)) : 0 < (K.killedBy bias kl bias_nonneg bias_le_one).Q x y := by
-  show 0 < ((K.P bias x.1 y.1 : ℚ) : ℝ)
+theorem chainQ_pos {x y : {x // q x}} {ω : ℕ} (hω : ω < 2 ^ K.M) (hn : K.next x.1 ω = (y.1 : ℕ)) :
+    0 < C.Q x y := by
+  rw [hQ]
   exact_mod_cast K.P_pos_of_next bias_pos bias_lt_one hω hn
 
-theorem chainK_pos_next (h : c.tabOK K = true) {x y : K.LivingBy kl}
-    (hQ : 0 < (K.killedBy bias kl bias_nonneg bias_le_one).Q x y) : ∃ ω < 2 ^ K.M, K.next x.1 ω = (y.1 : ℕ) := by
+theorem chainQ_next {x y : {x // q x}} (hQp : 0 < C.Q x y) : ∃ ω < 2 ^ K.M, K.next x.1 ω = (y.1 : ℕ) := by
   have hP : K.P bias x.1 y.1 ≠ 0 := by
     intro e
-    have : (K.killedBy bias kl bias_nonneg bias_le_one).Q x y = 0 := by
-      show ((K.P bias x.1 y.1 : ℚ) : ℝ) = 0
-      rw [e]; simp
-    linarith
+    rw [hQ, e] at hQp
+    simp at hQp
   rw [P] at hP
   obtain ⟨ω, hω, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hP
   refine ⟨ω, mem_range.mp hω, ?_⟩
   by_contra hc
   exact hne (if_neg hc)
 
-/-- **From the kernel checks to `OneClass`** for the skin chain killed on entering `kl`, coins of bias 21/50. -/
-theorem Data.oneClass_of (h : c.tabOK K = true) (hρ : c.ρ = bias) (cl dn : ℕ → Bool) (r dt df pr nt nf : ℕ → ℕ)
-    (u : K.LivingBy kl) (hu : cl u.1 = true)
+include hkl in
+/-- **From the kernel checks to `OneClass`** for a skin chain whose living states are those with `kl x = false`
+and whose transition matrix is `P` (coins of bias 21/50) on them: the chain killed at the face's death
+(`killed`, `faceChain`) and the chains of `killedBy` alike. -/
+theorem Data.oneClass_of (h : c.tabOK K = true) (cl dn : ℕ → Bool) (r dt df pr nt nf : ℕ → ℕ)
+    (u : {x // q x}) (hu : cl u.1 = true)
     (hpair : ∀ x < 2 ^ K.A, c.pairOK kl K.A K.M cl dn r x = true)
     (htree : ∀ x < 2 ^ K.A, c.treeOK kl K.A K.M u.1 cl dt df pr nt nf x = true) :
-    (K.killedBy bias kl bias_nonneg bias_le_one).OneClass (fun x => cl x.1) (fun x => dn x.1) (fun x => r x.1) := by
-  set C := K.killedBy bias kl bias_nonneg bias_le_one
+    C.OneClass (fun x => cl x.1) (fun x => dn x.1) (fun x => r x.1) := by
   have hnext : ∀ x ω, K.next x ω = c.next K.A x ω := c.next_eq h
-  have hpair' : ∀ (x y : K.LivingBy kl), 0 < C.Q x y →
-      (!cl x.1 || cl y.1 || dn y.1) && (!dn x.1 || cl x.1 || (!cl y.1 && dn y.1)) &&
-        (cl x.1 || cl y.1 || Nat.blt (r y.1) (r x.1)) = true := by
-    intro x y hQ
-    obtain ⟨ω, hω, hn⟩ := chainK_pos_next c kl h hQ
+  have hpair' : ∀ (x y : {x // q x}), 0 < C.Q x y →
+      ((!cl x.1 || cl y.1 || dn y.1) && (!dn x.1 || cl x.1 || (!cl y.1 && dn y.1)) &&
+        (cl x.1 || cl y.1 || Nat.blt (r y.1) (r x.1))) = true := by
+    intro x y hQp
+    obtain ⟨ω, hω, hn⟩ := chainQ_next C hQ hQp
     have hp := hpair x.1 x.1.2
-    simp only [Data.pairOK, x.2, Bool.false_or, Data.allW, List.all_eq_true, List.mem_range] at hp
+    simp only [Data.pairOK, (hkl x.1).mp x.2, Bool.false_or, Data.allW, List.all_eq_true, List.mem_range] at hp
     have := hp ω hω
-    rw [← hnext, hn, y.2, Bool.false_or] at this
+    rw [← hnext, hn, (hkl y.1).mp y.2, Bool.false_or] at this
     exact this
   refine ⟨?_, ?_, ?_, ?_⟩
-  · -- irreducible, from the two trees
-    set p : K.LivingBy kl → Prop := fun x => cl x.1 = true
+  · set p : {x // q x} → Prop := fun x => cl x.1 = true
     have ht : ∀ x < 2 ^ K.A, cl x = true → kl x = false ∧ (x = u.1 ∨
         (nt x < 2 ^ K.M ∧ cl (c.next K.A x (nt x)) = true ∧ dt (c.next K.A x (nt x)) < dt x ∧
          nf x < 2 ^ K.M ∧ pr x < 2 ^ K.A ∧ cl (pr x) = true ∧ c.next K.A (pr x) (nf x) = x ∧
@@ -362,9 +363,8 @@ theorem Data.oneClass_of (h : c.tabOK K = true) (hρ : c.ρ = bias) (cl dn : ℕ
         · set y := c.next K.A a.1.1 (nt a.1.1)
           have hyA : y < 2 ^ K.A := c.next_lt _ _ _
           have hyl : kl y = false := (ht y hyA h2).1
-          set b : {x // p x} := ⟨⟨⟨y, hyA⟩, hyl⟩, h2⟩
-          have hab : 0 < C.block p a b :=
-            chainK_pos c kl h hρ (x := a.1) (y := b.1) h1 ((hnext _ _).trans rfl)
+          set b : {x // p x} := ⟨⟨⟨y, hyA⟩, (hkl _).mpr hyl⟩, h2⟩
+          have hab : 0 < C.block p a b := chainQ_pos C hQ (x := a.1) (y := b.1) h1 ((hnext _ _).trans rfl)
           obtain ⟨k, hk⟩ := ih _ (ha ▸ h3) b rfl
           exact ⟨k + 1, pow_pos_step_left C p hab hk⟩
     have hfrom : ∀ n, ∀ b : {x // p x}, df b.1.1 = n → ∃ k, 0 < (C.block p ^ k) U b := by
@@ -378,22 +378,21 @@ theorem Data.oneClass_of (h : c.tabOK K = true) (hρ : c.ρ = bias) (cl dn : ℕ
           have : b = U := Subtype.ext (Subtype.ext (Fin.ext e))
           rw [this, pow_zero, Matrix.one_apply_eq]; exact one_pos
         · have hpl : kl (pr b.1.1) = false := (ht _ h5 h6).1
-          set a : {x // p x} := ⟨⟨⟨pr b.1.1, h5⟩, hpl⟩, h6⟩
-          have hab : 0 < C.block p a b :=
-            chainK_pos c kl h hρ (x := a.1) (y := b.1) h4 ((hnext _ _).trans h7)
+          set a : {x // p x} := ⟨⟨⟨pr b.1.1, h5⟩, (hkl _).mpr hpl⟩, h6⟩
+          have hab : 0 < C.block p a b := chainQ_pos C hQ (x := a.1) (y := b.1) h4 ((hnext _ _).trans h7)
           obtain ⟨k, hk⟩ := ih _ (hb ▸ h8) a rfl
           exact ⟨k + 1, pow_pos_step_right C p hk hab⟩
     exact irreducible_of_root C p U (fun a => hto _ a rfl) (fun b => hfrom _ b rfl)
-  · intro x y hx hy hQ
-    have := hpair' x y hQ
+  · intro x y hx hy hQp
+    have := hpair' x y hQp
     simp only [hx, hy, Bool.not_true, Bool.false_or, Bool.and_eq_true] at this
     exact this.1.1
-  · intro x y hdx hcx hQ
-    have := hpair' x y hQ
+  · intro x y hdx hcx hQp
+    have := hpair' x y hQp
     simp only [hdx, hcx, Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.not_eq_true'] at this
     exact this.1.2
-  · intro x y hx hy hQ
-    have := hpair' x y hQ
+  · intro x y hx hy hQp
+    have := hpair' x y hQp
     simp only [hx, hy, Bool.false_or, Bool.and_eq_true, Nat.blt_eq] at this
     exact this.2
 
