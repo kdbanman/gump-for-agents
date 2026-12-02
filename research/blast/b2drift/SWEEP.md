@@ -396,7 +396,7 @@ Readings:
   against the long loop² 12 tubes). So the conjecture holds at loop² 16 within 0.002 (1σ) and fails at loop² 12 by 0.006
   (4σ), on tubes of the sizes measured.
 - The wider the front, the more its free state differs from a fresh cut: a fresh edge is pushed back one unit half
-  as often (loop² 12), a seventh as often (loop² 16), 1/150 as often (girth 6). The leading unit of the free front
+  as often (loop² 12), a seventh as often (loop² 16), 1/100 as often (girth 6). The leading unit of the free front
   is ragged (face density 0.28, 0.25, 0.18 in it for the three girths, against 0.52 in bulk): on a wide front the
   shallow part of the ruin curve measures fingers of the leading edge dying, not the bulk retreating, and the girth-6
   numbers (18–72 cells, two runs) say nothing yet about the wide price 0.2087 [reading conjectured]. On the surrogate
@@ -412,9 +412,11 @@ Readings:
 
 ## 8. Not checked (successor)
 
-- `FastSkin` is bit-exact against the oracle on (2,2),(0,10), (4,0),(0,6) (and (6,0),(0,4) if `validate_fast_60.txt`
-  says PASSED), 1000 generations × 3 lanes; not on the long tubes (D = 84–160) themselves.
-- Plain counting: one barrier a = 3 and one horizon (60 generations; no start was censored); starts are drawn 20–100
+- `FastSkin` is bit-exact against the oracle on (2,2),(0,10), (4,0),(0,6), (6,0),(0,4) and (1,3),(0,10), 1000
+  generations × 3 lanes; not on the long tubes (D = 84–320) themselves. The wall (face held dead on s < WALL) must be
+  wider than an in-layer neighbour's jump in s: 3 units sufficed for (2,2), (4,0), (6,0) (no run tripped the check
+  "front reached the end"); (1,3) needed 12.
+- Plain counting: one barrier a = 3 (a = 6 units = 18 cells on loop² 13) and one horizon (60 generations; no start was censored); starts are drawn 20–100
   generations after the band was cut (the FRESH lines are the only other start law tried); beyond x ≈ 9 units the
   counts are a few clustered deep events.
 - Two fronts are two independent replicas: in a real band they share the hidden layers under the empty face, which
@@ -424,7 +426,9 @@ Readings:
 - `tubemodel.py`: TWO is one bending form among many; the 54-cell tube (second loop² 21) is left out; the pooled
   lifetimes' errors are taken as given; the 120-cell card/CPU discrepancy is not resolved.
 - Splitting on gump was tried only with unit levels and M = 5000; larger first stages or coarser levels were not.
-- Surrogate ruin curves: one tube length (D = 110), M = 5000, a = 3; the cloned roots are the predecessor's.
+- Surrogate ruin curves: one tube length (D = 110), M = 5000, a = 3; the cloned roots are the predecessor's; on the
+  girth-3 tube the splitting's ancestors collapse to 2–3, so its 3.94 rests on few histories.
+- Loop² 13 and girth 6 have two runs each, loop² 16 six; loop² 13's window (18–42 cells) is shorter than the others.
 - The cloned Λ on gump (§5) and the compound model are not re-run by the successor beyond `lundberg.py` on the
   predecessor's files and the COUNTS1 lines of the new runs.
 - Nothing here is proved, and nothing is in Lean.
