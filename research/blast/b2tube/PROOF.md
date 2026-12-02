@@ -365,7 +365,9 @@ on a 12-cell segment [computed, `game.py 4 30`, float64; the "opt" column is als
 at 0.013 (P(empty at T = 10) from the best start: 0.684 against 0.287 and 0.047). On a 15-cell segment
 (`game.py 5 10 opt,dead,myopic`) the three rates are 0.084, 0.023, 0.006: one more unit halves the optimal
 adversary's rate (a factor e^{−0.68}, the tube's own price per unit of length), and extrapolating these two sizes
-[conjectured] puts a failure of 0.09 within T = 90 near 13 units per half, where the Monte Carlo crosses. On a 96-cell region the
+[conjectured] gives 90·0.165·e^{−0.68(u−4)} for the chance that a half of u units is emptied within T = 90: 0.09 at
+u = 11.5, 0.064 at 12, 0.017 at 14, 0.004 at 16, the order of the Monte Carlo's worst failures (which also count
+halves that are alive but below θ). On a 96-cell region the
 adversary reaches only the edges, and the trained players raise the mean failure from 0.010 (dead outside) to
 0.015–0.019, not more; but this is the measured effect of *these* players.
 
