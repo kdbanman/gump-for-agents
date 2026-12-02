@@ -86,6 +86,38 @@ above has 3 coins + 1 = 4 with all heads; a live depth-2 cell has two depth-3 ce
 depth-3 cell's count ranges over 4 consecutive values as its coins vary, so it can neither stay alive nor stay dead for
 all patterns unless its real count is ≥ 6 or 0]; coin-proof oscillators were not searched for.
 
+**D6 (major for BRIEF item 1's "wrapped faces agree"; a defect of the measuring code, not of Lean). The 45-cell
+wrapped-face rows count exposure of frozen lanes.** `ofTorus H K D d` is exactly the slab chain of
+`density/slab.c`: `slab_iso.py` maps the slab torus (1,4),(0,15) (and (1,4),(0,21)) onto `ofTorus 1 4 15 4`
+(`1 4 21 4`) by p ↦ σ(−p) + (2,0,0) (σ the cyclic permutation of the axes) and finds every neighbour list of the 180
+(252) real cells equal [measured]. Yet `ofTorus 1 4 15 4` with the row's biases (0.3779, 0.3728) run by `tlife.py`
+(2,048 lanes, checked against `oracle.step`, mutant fails) gives ln τ = 9.3229 ± 0.0077 and 9.3218 (two seeds;
+`tlife_1415_4*.out`) against the row's 9.3554 ± 0.0048 (`density/data/slab/slab_skin45_L4_s7404.txt`); `slab.c`
+itself, rebuilt from the repository, reproduces the row bit for bit and gives 9.3225 ± 0.0105 over 200,000
+generations with another seed. The cause [measured]: `slab.c` has no guard against a lane that never dies (`nzd.c`
+has one), and on the 45-cell face at d ≥ 4 a dead band under a one-layer still life is absorbing
+(`still_of_firewall`). An instrumented copy (`slab_diag.py` writes it under `research/scratch`; the original is not
+touched; `slab_rows.sh`, outputs `slab_diag_*.txt`) counts lanes whose layers 0–3 stood still for ≥ 4,096 generations:
+
+| row (`density/data/slab/`) | reported ln τ (watched) | lanes settled at the end (of 512) | exposure counted while settled | ln τ without it |
+|---|---|---|---|---|
+| 45 cells, gump, s7002 | 9.3508 | 75 | 7.5% | 9.2724 |
+| 45 cells, gump, s7003 | 9.3448 | 84 | 7.9% | 9.2626 |
+| 45 cells, L = 3 | 9.5026 | 0 | 0 | 9.5026 |
+| 45 cells, L = 4 | 9.3554 | 22 | 2.3% | 9.3322 |
+| 45 cells, L = 5 | 9.3366 | 49 | 4.8% | 9.2877 |
+| 63 cells: gump s7001, L = 4, L = 5 | 13.1599, 13.1872, 13.1608 | 0, 0, 0 | 0 | unchanged |
+
+In a skin row a frozen lane never ends, so the reported τ grows with the run's length; in a gump row it ends only
+when the other face dies. Without the settled exposure the 45-cell Δ ln τ (skin − gump, both corrected) are L = 3:
++0.235, L = 4: **+0.065**, L = 5: +0.020, against the reported +0.150, +0.003, −0.016; correcting only the skin rows
+gives L = 4: −0.020. So "four real layers match gump to ±0.03 on the wrapped face" holds at 63 cells (clean rows) but
+at 45 cells it depends on how frozen exposure is treated, by up to 0.07; the README's "not understood" higher face
+population at L = 4 (22.7 against 21.4) is the same contamination's sign. The successor's §9.3 sentence "All 117 rows
+... print `settled 0` ... no simulated life got stuck" covers the `nzd.c`/`rd.c` rows only: the slab rows have no
+such field. (The settled criterion is a proxy: four population counts unchanged for 4,096 generations; it is what
+`nzd.c`'s guard uses on the whole vessel. Forecasts F7–F10 in `PREDICTIONS.md`.)
+
 **D3 (minor). The ring theorem is about one state.** `ofHull_ring_fixed` (SkinGeom.lean:326) fixes `ringState R d`
 (every other real cell dead) under every ω and says nothing about the ring with cells alive below it. Under the oracle,
 ring + random cells (density 0.42) at depths 1–3 under coins 0.42: after 300 generations the ring is intact in 0/40,

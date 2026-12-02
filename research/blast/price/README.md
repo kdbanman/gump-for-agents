@@ -40,8 +40,8 @@ follows ("The predecessor's account"), its numbers unchanged.
    calibration P63 = 13.507 (from 45 cells, p_c = 11; seen before block 10) and P45 = 9.637 (from 30) the rule's
    slopes are 0.2150, 0.2138, 0.2174 against gump's 0.2119, 0.2147, 0.2166 (45→63, 63→84, 84→108): within 0.003
    everywhere, the first step (from the all-rim 30-cell face) the worst.
-4. **The drift [measured]: only the thin rows still move.** At equal density θ(x) has converged by 63 cells for
-   x ≥ 0.2 (63 → 84 → 108 within ± 0.005). Thin rows rise by +0.03 per row (45 → 63) and **+0.014 (63 → 84, x = 0.07–0.12;
+4. **The drift [measured]: mostly the thin rows still move.** At equal density θ(x) for x ≥ 0.2 moves by +0.004
+   (63 → 84) and +0.002 (84 → 108) on average (`fx.py eqd f13 11 0.2 0.5`, `eqd b15 f13 0.2 0.5`). Thin rows rise by +0.03 per row (45 → 63) and **+0.014 (63 → 84, x = 0.07–0.12;
    forecast 51 true)**; the small rows too (q(5) = 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84). The thin part of Σθ/A:
    0.085, 0.112, 0.119, 0.1244 at 30, 45, 63, 84. The drift's value at a fixed target shrinks by a factor 0.45–0.47
    per size step of the law (L_108 of the laws of 45, 63, 84 cells: 22.482, 22.954, 23.167; L_135: 28.007, 28.614,

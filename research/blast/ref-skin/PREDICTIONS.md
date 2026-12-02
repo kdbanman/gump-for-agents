@@ -67,3 +67,9 @@ chain of `density/README.md`'s wrapped-face row "45 cells, L = 4: +0.003 +- 0.00
 - F9: with settled exposure removed from both, the 45-cell L = 4 row's Delta ln tau stays within +-0.03 of the
   reported +0.003: **50%**.
 - F10: the 63-cell L = 4 and L = 5 rows have settled lanes at their end: **70%**.
+- Scores (08:22 UTC; `slab_rows.sh 45`, `63a`, `63b`, `63c`; `slab_diag_*.txt`; every row reproduced bit for bit):
+  45 cells: gump s7002 75 lanes settled, exposure 7.5% settled, 9.3508 -> 9.2724; gump s7003 84, 9.3448 -> 9.2626;
+  L = 3: 0 settled; L = 4: 22, 9.3554 -> 9.3322; L = 5: 49, 9.3366 -> 9.2877. 63 cells: gump s7001, L = 4, L = 5: 0.
+  **F8 (>= 1 settled in the 45-cell gump row, 55%): true. F9 (corrected Delta(L = 4) within +-0.03 of +0.003, 50%):
+  false (+0.065 with both corrected; −0.020 with only the skin row corrected). F10 (63-cell L = 4, 5 settled, 70%):
+  false.**
