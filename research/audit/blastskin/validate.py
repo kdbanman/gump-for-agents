@@ -12,6 +12,9 @@
     before the step; two cells of N swapped; must fail.
  4. the coins' law: per-cell frequency against T / 65536, successive draws and neighbouring hulls uncorrelated;
     negative control: the frequencies tested against bias + 0.01 must fail.
+ 6. (validate.py darts) SK_M > 0: sk's states = oracle.step followed by the same darts (binomial number by the
+    same thresholds, checked here against the binomial law; uniform cells by multiply-and-reject; the hit cell
+    takes its coin); negative control: darts before the step.
  5. the bookkeeping: exposure, deaths by face, ties, young lives, dips, descents to one cell, censored ones and
     the population sum of a run are recounted here from a dump of every hull's watched population and empty-face
     mask, and must equal sk's RES line number for number (gump and a skin, R = 9); the bit-sliced population
@@ -148,6 +151,89 @@ def trace_check(R, DW, DO, gens, seed, key='depth', neg=None):
     return bad is None
 
 
+def darts_check(R, DW, DO, Md, gens, seed, neg=None):
+    """SK_M > 0: step every cell, then darts.  Reference: oracle.step, then the same darts from the same streams."""
+    cells, nb, dep = skgeom.hull(R)
+    n = len(cells)
+    path = skgeom.write_vessel(R)[0]
+    _, _, inN, T, rows = skgeom.plan(R, DW, DO, fake_dens(dep), 'depth')
+    ppath = os.path.join(SCR, f'v_plan_{os.getpid()}.bin')
+    skgeom.write_plan(ppath, T)
+    N = [int(i) for i in np.nonzero(inN)[0]]; nN = len(N); Tn = [int(T[i]) for i in N]
+    B = 1
+    while B < 4 * nN:
+        B *= 2
+    env = dict(os.environ, SK_M=str(Md))
+    cdf = [int(x) for x in subprocess.check_output([SK, path, ppath, 'cdf'], env=env).split()]
+    pr = nN / B; acc = 0.0
+    for k in range(Md + 1):
+        acc += math.comb(Md, k) * pr ** k * (1 - pr) ** (Md - k)
+        assert abs(cdf[k] / 2.0 ** 64 - acc) < 1e-12, (k, cdf[k] / 2.0 ** 64, acc)
+    H = 2 * (R + 6); H += H % 4
+    flat = np.array([np.ravel_multi_index(tuple(c + H // 2 for c in p), (H, H, H)) for p in cells])
+    m = oracle.masks(H)
+    rng = np.random.default_rng(5000 * R + Md + seed)
+    live = rng.random((4, n)) < 0.35
+    ini = os.path.join(SCR, f'v_ini_{os.getpid()}.txt'); tr = os.path.join(SCR, f'v_tr_{os.getpid()}.bin')
+    with open(ini, 'w') as f:
+        for q in range(4):
+            for c in np.nonzero(live[q])[0]:
+                f.write(f'{TR[q]} {c}\n')
+    subprocess.check_call([SK, path, ppath, 'trace', ini, str(gens), tr, str(seed)], env=env)
+    ct = np.unpackbits(np.fromfile(tr, np.uint8).reshape(gens + 1, 4, -1), axis=2, bitorder='little')[:, :, :n]
+    os.remove(ini); os.remove(tr); os.remove(ppath)
+    grids = []
+    for q in range(4):
+        g = np.zeros(H ** 3, np.int8); g[flat[live[q]]] = 1; grids.append(g.reshape(H, H, H))
+    gen = Coins(seed)
+    sm = [mix64((seed + G1) & M64)]
+
+    def rnd():
+        sm[0] = (sm[0] + G1) & M64
+        return mix64(sm[0])
+    tmod = ((1 << 32) - nN) % nN
+    bad = None; nd = 0; nchg = 0; ksum = 0
+    for g in range(gens + 1):
+        if g:
+            hits = {r: set() for r in TR}
+            for r in range(512):
+                u = rnd()
+                K = next(k for k in range(Md + 1) if u < cdf[k] or k == Md)
+                ksum += K
+                for j in range(K):
+                    x = rnd() & 0xffffffff
+                    pp = x * nN
+                    if (pp & 0xffffffff) < nN:
+                        while (pp & 0xffffffff) < tmod:
+                            x = rnd() & 0xffffffff; pp = x * nN
+                    if r in hits:
+                        hits[r].add(pp >> 32)
+            coins = [gen.U() for _ in N]
+            for q, r in enumerate(TR):
+                if neg == 'before':
+                    for k in hits[r]:
+                        grids[q].reshape(-1)[flat[N[k]]] = int(coins[k][q] < Tn[k])
+                grids[q] = oracle.step(grids[q], m)
+                if neg != 'before':
+                    fl = grids[q].reshape(-1)
+                    for k in hits[r]:
+                        v = int(coins[k][q] < Tn[k])
+                        nd += 1; nchg += int(fl[flat[N[k]]] != v)
+                        fl[flat[N[k]]] = v
+        for q in range(4):
+            og = grids[q].reshape(-1)
+            if int(og.sum()) != int(og[flat].sum()) or not (ct[g, q] == og[flat]).all():
+                bad = g; break
+        if bad is not None:
+            break
+    res = 'MATCH over %d generations' % gens if bad is None else 'MISMATCH at generation %d' % bad
+    q1 = 1 - (1 - 1 / B) ** Md
+    print(f'darts R {R} DW {DW} DO {DO} |N| {nN} B {B} M {Md}{"; NEGATIVE CONTROL (darts before the step)" if neg else ""}: {res}; '
+          f'cells hit in the 4 hulls: {nd} ({nchg} changed a cell); mean darts on N per hull {ksum / max(1, 512 * (g if bad else gens)):.3f} '
+          f'(law {Md * nN / B:.3f}); hit share {nd / max(1, 4 * nN * (g if bad else gens)):.4f} (law {q1:.4f})', flush=True)
+    return bad is None
+
+
 def cstat(R, DW, DO, ng, seed):
     cells, nb, dep = skgeom.hull(R)
     path = skgeom.write_vessel(R)[0]
@@ -228,6 +314,11 @@ def recount(R, DW, DO, gens, seed, burn=200):
 
 if __name__ == '__main__':
     ok = True
+    if 'darts' in sys.argv[1:]:        # the darts mode only (used for the density control)
+        ok = darts_check(9, 1, 3, 64, 150, 21) and darts_check(11, 1, 3, 256, 60, 22) and darts_check(11, 6, 3, 16, 100, 23)
+        ok &= not darts_check(9, 1, 3, 64, 60, 21, neg='before')
+        print('DARTS VALIDATION PASSED' if ok else 'DARTS VALIDATION FAILED')
+        sys.exit(0 if ok else 1)
     quoted = {9: ([45, 45, 54, 54, 57, 57], 42, 27, 9), 11: ([63, 63, 75, 75, 81, 81], 132, 96, 57), 13: ([84, 84, 99, 99, 108, 108], None, None, 168)}
     for R, (full, n1, n4, n6) in quoted.items():
         cells, nb, dep = skgeom.hull(R)
