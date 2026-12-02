@@ -1,0 +1,7 @@
+# 09:20 UTC: which part of gump's law makes an out-of-step image cheaper than coins (forecasts block 9); then the
+# d = 4 chain at 63 cells (A4R11_s42005 was stopped after 1.5 x 10^6 generations to run these first; its partial
+# output is research/scratch/blast/ref-four/rows/A4R11_s42005_stopped.txt, not used). A4R11_s43005 is stopped by the
+# clock at 10:45 UTC and its last checkpoint is the result.
+U3rnd_s43001 9 43001 3000000 RF_IMG=0-2:3-99 RF_SRC=rnd:64:64
+U3cell_s43002 9 43002 3000000 RF_IMG=0-2:3-99 RF_SRC=cell:64:64
+A4R11_s43005 11 43005 32000000 RF_FULL=4-99 RF_BIAS=1:0.43013,2:0.40937,3:0.41490,4:0.41655,5:0.41565,6:0.41564,7:0.41655,8:0.41490

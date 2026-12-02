@@ -96,3 +96,15 @@ seeds; only1 on two seeds). Second seeds `E24c_s42023`, `E24r_s42024`, 3 × 10�
 |---|---|---:|
 | 34 | pooled over two seeds, E24r − E24c > 0 by ≥ 2 σ | 0.6 |
 | 35 | pooled E24c within 2 σ of 0 | 0.75 |
+
+Block 9, 2026-12-02 09:20 UTC (seen: U3 and U3del64 on three seeds, U3hi; nothing of the rows below). `U3rnd`: layers
+0–2 read the core of layers ≥ 3 as it was g generations ago, g = 64 + U[0, 64) drawn each generation, the same for all
+cells (spatial law, no continuity); `U3cell`: each image cell its own fixed delay 64 + (37 i mod 64) (memory, no
+common time, so no spatial law between cells). 3 × 10⁶ generations each. `A4R11_s43005`: stopped by the clock at
+10:45 UTC, last checkpoint = result.
+
+| # | forecast | P |
+|---|---|---:|
+| 36 | `U3rnd` below my pooled `U3` by ≥ 2 σ | 0.6 |
+| 37 | `U3cell` within 2 σ of my pooled `U3` | 0.55 |
+| 38 | `U3rnd` < `U3cell` | 0.65 |

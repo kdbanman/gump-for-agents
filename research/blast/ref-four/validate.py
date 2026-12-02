@@ -217,6 +217,39 @@ def main():
         ("FULL 4-99", {"RF_FULL": "4-99", "RF_BIAS": BIAS}, None, (4, 99), None),
         ("FULL 1-1", {"RF_FULL": "1-1", "RF_BIAS": BIAS}, None, (1, 1), None),
     ]
+    if len(sys.argv) > 3 and sys.argv[3] == "texture":   # RF_SRC=rnd:G:SPAN and cell:G:SPAN (added later)
+        for src in ("rnd:64:64", "cell:64:64"):
+            env = {"RF_IMG": "0-2:3-99", "RF_SRC": src}
+            cells, st, im, iw = run(binary, 7, gens, env)
+            dep, core, nb = geometry(cells)
+            n = len(cells)
+            imgcells = [q for q in range(n) if core[q] and 3 <= dep[q] <= 99 and any(0 <= dep[r] <= 2 for r in range(n) if q in nb[r])]
+            out = subprocess.run([binary, str(R), "validate", "7", str(gens)], capture_output=True, text=True,
+                                 env={**{k: v for k, v in os.environ.items() if not k.startswith("RF_")}, **env}).stdout.split("\n")
+            gd = {int(l.split()[1]): int(l.split()[2]) for l in out if l.startswith("D ")}
+            def delays(g, shift):
+                return [(gd[g] if src.startswith("rnd") else 64 + (37 * i) % 64) + shift for i in range(len(imgcells))]
+            def ok_delay(shift):
+                good, checked = True, 0
+                for lane in range(3):
+                    for g in range(1, gens + 1):
+                        ds = delays(g, shift)
+                        if g - 1 - max(ds) < 0:
+                            continue
+                        checked += 1
+                        exp = np.array([st[(g - 1 - d, lane)][q] for d, q in zip(ds, imgcells)])
+                        if not (im[(g, lane)] == exp).all():
+                            good = False
+                return good and checked > 0
+            step_ok = check_mode(binary, 7, gens, env, (0, 2, 3, 99), None, None)["step"]
+            report(f"IMG 0-2:3-99 {src}: Python step with the stated replacement gives rf's next state", step_ok)
+            report(f"IMG 0-2:3-99 {src}: images are the real states at the stated delays", ok_delay(0))
+            report(f"IMG 0-2:3-99 {src}: negative control, every delay + 1 must fail", not ok_delay(1))
+            if src.startswith("rnd"):
+                vals = sorted(set(gd.values()))
+                report(f"IMG 0-2:3-99 {src}: drawn delays span {vals[0]}..{vals[-1]} ({len(vals)} values)", vals[0] >= 64 and vals[-1] <= 127 and len(vals) > 50)
+        print("VALIDATION PASSED" if allok else "VALIDATION FAILED")
+        sys.exit(0 if allok else 1)
     if len(sys.argv) > 3 and sys.argv[3] == "core":   # the RF_CORE option (added later): the 3 central and the 6 other core cells of layer 4
         cases = [("FULL 4-4 RF_CORE=4-99", {"RF_FULL": "4-4", "RF_BIAS": BIAS, "RF_CORE": "4-99"}, None, (4, 4), None, (4, 10 ** 6), (3, 3)),
                  ("FULL 4-4 RF_CORE=3-3", {"RF_FULL": "4-4", "RF_BIAS": BIAS, "RF_CORE": "3-3"}, None, (4, 4), None, (3, 3), (4, 10 ** 6))]

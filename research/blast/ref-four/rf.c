@@ -31,6 +31,10 @@
  *                                 gump). Lanes re-seeded less than G generations ago read the ring (their earlier
  *                                 life); this touches only the first G <= 128 generations of a life, never exposure.
  *                                 In "coin" mode the first step reads real states (as the full replacement does).
+ *   RF_SRC="rnd:G:SPAN"           the image is the real state g generations back, g = G + U[0, SPAN) drawn afresh each
+ *                                 generation, the same g for every cell and lane (gump's spatial law, no continuity).
+ *   RF_SRC="cell:G:SPAN"          image cell number i (index order) is its own real state G + (37 i mod SPAN) back
+ *                                 (each cell's own history, the cells shifted against one another; no spatial law).
  *   RF_JT=1                       joint law diagnostic on links (reader c at depth a <= 5, neighbour q in CORE): over
  *                                 exposure lane-generations, counts of (x_c, S, x_q), S = live count among the other
  *                                 11 neighbours of c as c reads them. Printed per link instance.
@@ -182,7 +186,8 @@ static int core[40][MAXC], ncore[40], incore[MAXC];
 static int NFULL, fullc[MAXC];
 static int NSH, shc[MAXSH], shidx[MAXC];       /* image cells (ascending cell index) and their slot */
 static u64 thr[MAXC];
-static int srcmode = -1, DEL = 0;               /* 0 coin, 1 delay */
+static int srcmode = -1, DEL = 0, SPAN = 1;     /* 0 coin, 1 delay (also 2 rnd, 3 cell: srcdel) */
+static int srckind = 0;                         /* 0 fixed delay, 2 one random delay per generation, 3 per-cell delay */
 static u64 ring[MAXG][MAXSH][W];
 
 static void coins_into(int c, u64 *dst, const u64 *keep, const u64 *real) {
@@ -232,6 +237,9 @@ int main(int argc, char **argv) {
         const char *src = getenv("RF_SRC"); if (!src) { fprintf(stderr, "RF_IMG needs RF_SRC\n"); return 1; }
         if (!strcmp(src, "coin")) srcmode = 0;
         else if (!strncmp(src, "del:", 4)) { srcmode = 1; DEL = atoi(src + 4); if (DEL < 0 || DEL >= MAXG - 1) { fprintf(stderr, "bad delay\n"); return 1; } }
+        else if (!strncmp(src, "rnd:", 4) || !strncmp(src, "cell:", 5)) {
+            srcmode = 1; srckind = src[0] == 'r' ? 2 : 3;
+            if (sscanf(strchr(src, ':') + 1, "%d:%d", &DEL, &SPAN) != 2 || DEL < 0 || SPAN < 1 || DEL + SPAN > MAXG - 1) { fprintf(stderr, "bad rnd/cell delay\n"); return 1; } }
         else { fprintf(stderr, "bad RF_SRC\n"); return 1; }
         for (int c = 0; c < NC; c++) if (incore[c] && dep[0][c] >= cc && dep[0][c] <= d) {
             /* q = c is an image cell iff some reader at depth a..b reads it */
@@ -308,12 +316,16 @@ int main(int argc, char **argv) {
             memcpy(S, dsave, nb_);
         }
         /* fill the images the step will read */
+        int gdraw = 0;   /* RF_SRC=rnd:G:SPAN: one delay G + U[0, SPAN) per generation, the same for every cell and lane */
+        if (NSH && srckind == 2) gdraw = DEL + (int)(((rnd() >> 32) * (u64)SPAN) >> 32);
         if (NSH) {
             for (int i = 0; i < NSH; i++) {
                 int c = shc[i]; u64 *dst = S + W * (NC + 1 + i);
                 if (srcmode == 0) { if (g == 1) memcpy(dst, S + W * c, sizeof(u64) * W); else coins_into(c, dst, keep, S + W * c); }
-                else { long t0 = (g - 1) - DEL; const u64 *src = t0 >= 0 ? ring[t0 % MAXG][i] : S + W * c; memcpy(dst, src, sizeof(u64) * W); }
+                else { long t0 = (g - 1) - (srckind == 2 ? gdraw : srckind == 3 ? DEL + (int)(((long)i * 37) % SPAN) : DEL);
+                       const u64 *src = t0 >= 0 ? ring[t0 % MAXG][i] : S + W * c; memcpy(dst, src, sizeof(u64) * W); }
             }
+            if (validate && srckind) printf("D %ld %d\n", g, gdraw);
             if (validate) for (int l = 0; l < 3; l++) { printf("I %ld %d ", g, l); for (int i = 0; i < NSH; i++) putchar('0' + ((S[W * (NC + 1 + i) + (l >> 6)] >> (l & 63)) & 1)); putchar('\n'); }
             if (validate && getenv("RF_IWORDS")) for (int i = 0; i < NSH; i++) { printf("IW %ld %d", g, i); for (int w = 0; w < W; w++) printf(" %016llx", (unsigned long long)S[W * (NC + 1 + i) + w]); putchar('\n'); }
         }
