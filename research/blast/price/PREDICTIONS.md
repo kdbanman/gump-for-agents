@@ -267,3 +267,14 @@ Seen: a 20,000-generation smoke test at 30 cells only (p = 6: E[p'] from 8.08 at
     (p, r) with ≥ 20,000 counts in both: **35%**; and between 63 and 84 cells: **45%**.
 69. Reweighting the 63-cell (p, r) means by the 84-cell distribution of r given p reproduces the 84-cell g(p) for
     p = 6..10 within 0.008 on average (i.e. the drift of g is the rim share): **50%**.
+
+## Block 17 (successor, 07:52 UTC): the 108-cell law from a long run (`run_q7.sh`, `pk 15 15003 12000000`, prefix d),
+## before it runs
+
+e15 := `pool.py eR15 bR15 dR15` (15,000,000 generations pooled). L108own := `fx.py pred b13 e15` (rule P's builder:
+own rows ≥ the lowest with ≥ 2,000 counts, rows below from the 84-cell long run at equal density, rows ≤ 5 from 63).
+
+70. e15's rows with ≥ 2,000 counts reach p ≤ 12: **55%**.
+71. L108own within 0.10 of 23.339: **55%**; above P108c = 23.214: **75%**.
+72. V of the 108-cell law (`fx.py vee e15:11` is not used; the law = L108own's rows, carried to 135 by `fixed_chain`),
+    slope 108 → 135, above the 84-cell law's 0.2129: **70%**; within 0.002 of 0.2145: **40%**.
