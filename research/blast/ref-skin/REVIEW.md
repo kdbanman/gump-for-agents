@@ -104,6 +104,10 @@ dead real layers are a firewall" is the proof, not a hypothesis on other states.
 mtime 05:34, olean ≈ 05:25; sources equal to the committed ones). The committed source re-checks from scratch:
 `cert/RefT1011_ok.lean` (data + theorem in one file) passes (24 s).
 
+## Part 2: the successor's additions (§9 of the notes; modules `SkinKill`, `SkinKillCert`, `SkinDepth`, `SkinTorus1014Fw`, `SkinHullFrozen`, `SkinCorner`, …)
+
+SUCCESSOR_REVIEW
+
 ## Checks that passed (all [measured] unless marked)
 
 1. **Cell sets.** `python3 research/blast/ref-skin/gen_eval.py`, then Lean `#eval`s the definitions (`SkinEval.lean` →

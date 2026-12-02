@@ -672,8 +672,48 @@ def dice(lists):
         print(f"{sp}: skin ln tau {out[0]}, dice ln tau {out[1]}, largest row total variation {float(tv):.4f}")
 
 
+def class_structure(rows, M, living_test, label):
+    """The successor's OneClass rows: size of the dominant class C, states upstream (reach C, not in C) and downstream
+    (reached from C, not in C), others; whether every state outside C is on no cycle."""
+    P, den = kernel_int(rows, M)
+    living = [x for x in range(len(rows)) if living_test(x)]
+    L = set(living)
+    succ = {x: [y for y in P[x] if y in L] for x in living}
+    comps = sccs(living, succ)
+    cyc = [c for c in comps if len(c) > 1 or c[0] in succ[c[0]]]
+    C = set(max(cyc, key=len))
+    pred = {x: [] for x in living}
+    for x in living:
+        for y in succ[x]:
+            pred[y].append(x)
+    def closure(start, nb):
+        seen, st = set(start), list(start)
+        while st:
+            v = st.pop()
+            for w in nb[v]:
+                if w not in seen:
+                    seen.add(w); st.append(w)
+        return seen
+    down = closure(C, succ) - C
+    up = closure(C, pred) - C
+    other = L - C - down - up
+    print(f"{label}: living {len(L)}, C {len(C)}, downstream {len(down)}, upstream {len(up)}, neither {len(other)}, "
+          f"cyclic classes {len(cyc)}, both up and down {len(closure(C, succ) & closure(C, pred) - C)}")
+
+
+def classes(lists):
+    full = oracle_tables(lists, ["torus 1 0 1 1", "torus 1 0 1 2", "torus 1 0 1 3", "hull 1 1"])
+    for tag in ["torus 1 0 1 1", "torus 1 0 1 2", "torus 1 0 1 3", "hull 1 1"]:
+        class_structure(full[tag], len(lists[tag][1]), lambda x: x % 8 != 0, tag + " face chain")
+    rows = table1014(lists)
+    class_structure(rows, 6, lambda x: (x & 7) != 0 and (x >> 3) != 0, "torus 1 0 1 4 firewall chain")
+
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what == "classes":
+        lists, *_ = parse_eval()
+        classes(lists); return
     if what == "dice":
         lists, *_ = parse_eval()
         dice(lists); return

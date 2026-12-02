@@ -43,8 +43,8 @@ def two(p, AA):
 
 
 best = None
-aSg = np.linspace(-15, 15, 241)[:, None, None]; aFg = np.linspace(-6, 6, 241)[None, :, None]
-for thF in np.linspace(KAP + 0.0005, 0.25, 400):
+aSg = np.linspace(-15, 15, 121)[:, None, None]; aFg = np.linspace(-6, 6, 121)[None, :, None]
+for thF in np.linspace(KAP + 0.0005, 0.25, 150):
     pred = -np.logaddexp(-aFg - thF * A[None, None, :], np.log(A / 6)[None, None, :] - aSg - KAP * A[None, None, :])
     cs = ((pred - y) ** 2 * w).sum(2)
     i, j = np.unravel_index(np.argmin(cs), cs.shape)

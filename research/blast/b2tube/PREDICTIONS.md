@@ -65,7 +65,7 @@ PROOF.md §6; worst re-measured with 2000 fresh replicas).
 - G9 (p = 0.15): some (1,0) block of <= 24 cells satisfies S with eps <= 0.135 in floats, at some density.
 
 ### Scores of G7-G8 so far (07:20 UTC) and forecast G10
-- G7 right: eps*(3, T) at (0.6, 0.7) on (1,0) is 0.739, 0.594, 0.525, 0.492, 0.497, 0.507, 0.521 at T = 6 ... 32
-  (all > 0.5 except T = 14, 18: 0.492, 0.497 — so strictly G7 is WRONG at T = 14 and 18).
+- G7 wrong (narrowly): eps*(3, T) at (0.6, 0.7) on (1,0) is 0.739, 0.594, 0.525, 0.492, 0.497, 0.507, 0.521 at
+  T = 6, 8, 11, 14, 18, 24, 32: below 0.5 at T = 14 and 18.
 - G10 (p = 0.85), frozen 07:20 UTC: on (1,0) at 24 cells, (0.6, 0.7), T = 14, the deletion of Lemma M at
   eps = 0.135 empties H (no good set: S fails at 24 cells for Theorem B**).
