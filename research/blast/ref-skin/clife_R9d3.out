@@ -1,3 +1,4 @@
   gen 5000: deaths 216, exposure 9787390, 15s
   gen 10000: deaths 482, exposure 19974289, 30s
   gen 15000: deaths 738, exposure 30162352, 48s
+  gen 20000: deaths 975, exposure 40354713, 64s
