@@ -1,0 +1,36 @@
+coin layer 5: share 0.40601 against 0.40527 (+1.04 sigma, 480480 coins)
+coin layer 6: share 0.43384 against 0.43408 (-0.34 sigma, 480480 coins)
+slab (2,2),(0,20) L=5 SGN=1 torus N=20: 4000 steps compared over 4 lanes, 4004 fronts; face density at the end 0.383; mismatches 0; first None
+VALIDATION PASSED
+coin layer 5: share 0.40468 against 0.40527 (-0.84 sigma, 480480 coins)
+coin layer 6: share 0.43584 against 0.43408 (+2.46 sigma, 480480 coins)
+slab (2,2),(0,20) L=5 SGN=-1 torus N=20: 4000 steps compared over 4 lanes, 4004 fronts; face density at the end 0.477; mismatches 0; first None
+VALIDATION PASSED
+coin layer 5: share 0.40465 against 0.40527 (-0.97 sigma, 576576 coins)
+coin layer 6: share 0.43267 against 0.43408 (-2.16 sigma, 576576 coins)
+slab (4,0),(0,12) L=5 SGN=1 torus N=12: 4000 steps compared over 4 lanes, 4004 fronts; face density at the end 0.431; mismatches 0; first None
+VALIDATION PASSED
+coin layer 5: share 0.40599 against 0.40527 (+1.11 sigma, 576576 coins)
+coin layer 6: share 0.43468 against 0.43408 (+0.92 sigma, 576576 coins)
+slab (4,0),(0,12) L=5 SGN=-1 torus N=12: 4000 steps compared over 4 lanes, 4004 fronts; face density at the end 0.347; mismatches 0; first None
+VALIDATION PASSED
+coin layer 5: share 0.40564 against 0.40527 (+0.37 sigma, 240240 coins)
+coin layer 6: share 0.43271 against 0.43408 (-1.35 sigma, 240240 coins)
+slab (1,3),(0,20) L=5 SGN=1 torus N=20: 4000 steps compared over 4 lanes, 4004 fronts; face density at the end 0.062; mismatches 0; first None
+VALIDATION PASSED
+slab (2,2),(0,20) L=8 SGN=1 torus N=20: 4000 steps compared over 4 lanes, 4004 fronts; face density at the end 0.458; mismatches 0; first None
+VALIDATION PASSED
+slab (2,2),(0,20) L=8 SGN=1 torus N=20: 4000 steps compared over 4 lanes, 4004 fronts; face density at the end 0.535; mismatches 0; first None
+VALIDATION PASSED
+slab (4,0),(0,12) L=8 SGN=1 torus N=12: 4000 steps compared over 4 lanes, 4004 fronts; face density at the end 0.380; mismatches 0; first None
+VALIDATION PASSED
+coin layer 5: share 0.41025 against 0.40527 (+1.73 sigma, 29280 coins)
+coin layer 6: share 0.43572 against 0.43408 (+0.57 sigma, 29280 coins)
+slab (2,2),(0,20) L=5 SGN=1 torus N=20: 240 steps compared over 4 lanes, 244 fronts; face density at the end 0.421; mismatches 39; first ('step', 3, 0, 1)
+NEGATIVE CONTROL VALIDATION FAILED
+slab (2,2),(0,20) L=8 SGN=1 torus N=20: 240 steps compared over 4 lanes, 244 fronts; face density at the end 0.417; mismatches 48; first ('step', 12, 0, 1)
+NEGATIVE CONTROL VALIDATION FAILED
+coin layer 5: share 0.40130 against 0.40527 (-1.52 sigma, 35136 coins)
+coin layer 6: share 0.43428 against 0.43408 (+0.08 sigma, 35136 coins)
+slab (4,0),(0,12) L=5 SGN=1 torus N=12: 240 steps compared over 4 lanes, 244 fronts; face density at the end 0.391; mismatches 39; first ('step', 15, 0, 1)
+NEGATIVE CONTROL VALIDATION FAILED

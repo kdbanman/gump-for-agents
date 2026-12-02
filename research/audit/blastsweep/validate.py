@@ -2,6 +2,7 @@
 """validate.py: sw.c against reference/oracle.py, cell for cell.
 
   python3 validate.py SW H K D L T1 T2 WALL CUT BURN REC SEED SGN [break]
+  python3 validate.py SW H K D L T1 T2 C    W   BURN REC SEED 1 band      (the band protocol of `sw band`)
 
 Runs `SW trace ...` (with SW_BREAK=1 if `break` is given: the negative control, which must FAIL), and for every
 generation g and each of the 4 traced lanes: lifts the program's whole state (real layers and the coins it drew)
@@ -18,11 +19,17 @@ import oracle
 sw = sys.argv[1]
 H, K, D, L, T1, T2, WALL, CUT, BURN, REC, SEED, SGN = map(int, sys.argv[2:14])
 brk = len(sys.argv) > 14 and sys.argv[14] == "break"
+band = len(sys.argv) > 14 and sys.argv[14] == "band"     # then WALL is the band's centre C, CUT its width W, SGN 1
 env = dict(os.environ)
 if brk:
     env["SW_BREAK"] = "1"
-out = subprocess.run([sw, "trace"] + [str(v) for v in (H, K, D, L, T1, T2, WALL, CUT, BURN, REC, SEED, SGN)],
-                     capture_output=True, text=True, env=env, check=True).stdout.splitlines()
+if band:
+    BC, BW = WALL, CUT; WALL = 0; SGN = 1
+    out = subprocess.run([sw, "btrace"] + [str(v) for v in (H, K, D, L, T1, T2, BC, BW, BURN, REC, SEED)],
+                         capture_output=True, text=True, env=env, check=True).stdout.splitlines()
+else:
+    out = subprocess.run([sw, "trace"] + [str(v) for v in (H, K, D, L, T1, T2, WALL, CUT, BURN, REC, SEED, SGN)],
+                         capture_output=True, text=True, env=env, check=True).stdout.splitlines()
 
 g = math.gcd(H, K); NS = D * H // g; HD = H * D; per = 3 * HD
 # covering torus: N with (N,0) and (0,N) in the lattice spanned by (H,K),(0,D), N >= 11 (three dead layers), N even
@@ -70,6 +77,10 @@ for ln in out:
         _, gg, lane, r, bits = ln.split()
         states[(int(gg), int(lane))] = np.frombuffer(bits.encode(), np.uint8).astype(np.int8) - 48
         fronts[(int(gg), int(lane))] = int(r)
+    if ln.startswith("B "):
+        _, gg, lane, ra, rb, bits = ln.split()
+        states[(int(gg), int(lane))] = np.frombuffer(bits.encode(), np.uint8).astype(np.int8) - 48
+        fronts[(int(gg), int(lane))] = (int(ra), int(rb))
 lanes = sorted({k[1] for k in states}); G = max(k[0] for k in states)
 assert G == BURN + REC and len(lanes) == 4
 bad = 0; first = None; ncoin = [0, 0]; scoin = [0, 0]; ncmp = 0; nfront = 0
@@ -85,15 +96,21 @@ for lane in lanes:
         # the front
         occ = np.zeros(NS, bool); np.logical_or.at(occ, sof[face], x[face] > 0)
         occ[:WALL] = False
-        rr = (np.nonzero(occ)[0].max() if occ.any() else (WALL - 1) & 255)
+        if band:
+            lo = np.nonzero(occ[:BC])[0]; hi = np.nonzero(occ[BC:])[0]
+            rr = (int(lo.max()) if len(lo) else 255, int(hi.min()) + BC if len(hi) else 255)
+        else:
+            rr = (np.nonzero(occ)[0].max() if occ.any() else (WALL - 1) & 255)
         nfront += 1
-        if rr != fronts[(gg, lane)]: bad += 1; first = first or ("front", gg, lane, int(rr), fronts[(gg, lane)])
+        if rr != fronts[(gg, lane)]: bad += 1; first = first or ("front", gg, lane, rr, fronts[(gg, lane)])
         # wall respected
         if x[face & (sof < WALL)].sum(): bad += 1; first = first or ("wall", gg, lane)
         if gg == G: continue
         y = project(oracle.step(lift(x), m))
         y[face & (sof < WALL)] = 0
-        if gg + 1 == BURN: y[face & (sof >= CUT)] = 0
+        if gg + 1 == BURN:
+            if band: y[face & (sof >= BC - BW // 2) & (sof < BC - BW // 2 + BW)] = 0
+            else: y[face & (sof >= CUT)] = 0
         z = states[(gg + 1, lane)]
         ncmp += 1
         if not (y[layer < L] == z[layer < L]).all():

@@ -34,6 +34,7 @@
  *        from C-1; 255 if none down to 0), B_t = the smallest s >= C with one (255 if none up to NS-1).
  *        OUT: header as above with WALL := C, CUT := W, magic 0x53570002; NCYC blocks of (REC+1)*2*512 bytes,
  *        [t][A or B][lane].
+ *  sw btrace H K D L T1 T2 C W BURN REC SEED       text; the band protocol traced: lines "B g lane A B bits".
  *  env SW_BREAK=1 (negative control): one neighbour of one cell of layer L-1 (and one of layer 0) is replaced.
  */
 #include <stdio.h>
@@ -285,6 +286,26 @@ int main(int argc, char **argv) {
       fwrite(rec, (size_t)(REC + 1) * 2 * NLANE, 1, f);
     }
     fclose(f);
+    return 0;
+  }
+  if (!strcmp(mode, "btrace") && argc == 13) {  /* sw btrace H K D L T1 T2 C W BURN REC SEED: the band protocol, traced */
+    H = atoi(argv[2]); K = atoi(argv[3]); D = atoi(argv[4]); L = atoi(argv[5]); T1 = atoi(argv[6]); T2 = atoi(argv[7]);
+    int C = atoi(argv[8]), W = atoi(argv[9]), BURN = atoi(argv[10]), REC = atoi(argv[11]); u64 seed = strtoull(argv[12], 0, 10);
+    WALL = 0; CUT = 0;
+    geometry(); seed_all(seed);
+    static const int TR[4] = {0, 77, 300, 511};
+    uint8_t ra[NLANE], rb[NLANE];
+    char *buf = malloc(ncell + 1); buf[ncell] = 0;
+    soup();
+    for (int gen = 0; gen <= BURN + REC; gen++) {
+      if (gen > 0) step();
+      if (gen == BURN) for (int s = C - W / 2; s < C - W / 2 + W; s++) for (int c = 0; c < CPU; c++) cur[unit[s][c]] = (v8){0};
+      scan_down(cur, C - 1, 0, ra); scan_up(cur, C, NS - 1, rb);
+      for (int q = 0; q < 4; q++) {
+        for (int i = 0; i < ncell; i++) buf[i] = '0' + bitof(cur, i, TR[q]);
+        printf("B %d %d %d %d %s\n", gen, TR[q], ra[TR[q]], rb[TR[q]], buf);
+      }
+    }
     return 0;
   }
   if (!strcmp(mode, "speed") && argc == 9) {    /* sw speed H K D L T1 T2 GENS : timing only */
