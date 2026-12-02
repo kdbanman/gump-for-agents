@@ -4352,3 +4352,50 @@ the rows (the runs' json files are not in git).
   it); "if W14 fails, it fails low" **missed**. One of four: the forecasts leaned on a low draw.
 - **Not checked:** any number here from the rows; no second code at 126 or 132 cells; the two runs that were
   stopped (seven more 126-cell seeds; the second code at 120 cells) are described in the card's `AGENT.md`.
+
+
+## 2026-12-02: the other session's Lean proofs, read from outside and not built: the object is gump's rule, the statements say what its README says with a handful of corrections, and every proof rests on its own build
+
+**What was reviewed.** `research/blast/lean/` on pull request 39 at 2acf2af: a core package (Lean 4, no Mathlib)
+about gump itself, and a Mathlib package about a one-layer "dice" surrogate. The other session reports that its
+`check.sh --mathlib --long` passes with no axioms beyond the standard three.
+
+**How.** A reading audit by an independent agent: `research/audit/REVIEW-blast-lean.md` (330 lines, 76 file-and-line
+references), scripts in `research/audit/blastlean/`. **Nothing was compiled**: there is no Lean in the lead's
+container, and a brief that had the agent install the toolchain was declined by the permission system, so the
+build was not attempted. The lead re-ran `rule_tie.py`, `object_tie.py`, `laws_oracle.py` and `refs_check.py`
+(all pass).
+
+- **[measured, by test] The object is gump's rule.** `Gump/Basic.lean`: cells with exactly one odd coordinate on
+  the infinite lattice, the 12 neighbours, birth on 4 or 5, survival on 3, 4 or 5, synchronous. The 36 offsets
+  parsed from the file equal the oracle's; a hand transliteration agrees with `reference/oracle.py` on all
+  3 × 2¹³ = 24,576 states of a cell and its neighbours and on 490 soup generations
+  (`cd research/audit/blastlean && python3 -B rule_tie.py`). The other session's own tie is likewise a test, not a
+  proof: one Lean theorem (the executable stepper equals `step`), then the compiled stepper against the oracle.
+  Tori are covered for even H only.
+- **[read] The statements match the prose; none is vacuous.** No hypothesis that cannot be met, no definition that
+  makes a theorem trivial. Corrections to the short description: T5 is in the Mathlib package, for a finite vessel
+  in the infinite lattice only, so "T1 to T6 in core" is wrong for T5; T3 for tori is not a theorem; the clock's
+  exact period 4N + 2 is proved for every N ≥ 1 through two theorems; the divider is N ≥ 8; of the four meetings
+  one is general and three are each at one placement; tape, unzip, call and readers are on infinite wires at even
+  generations, and the finite memory cell is not covered.
+- **[read] The unzip and call laws are the ledger's.** `unzip_law_sharp` is SG34's sentence made exact (holds
+  from generation 2k + 6, false at 2k + 4, k ≥ 1). `call_law` has exactly SG38's scope (the catalogue's line and
+  seed place, an infinite store wire, every k ≥ 1). On the oracle's rule at small sizes every catalogue law holds
+  with its stated boundary (`laws_oracle.py`). If the build is confirmed, it is the first check of the call law's
+  proof by anything other than its author.
+- **[read] The Mathlib package is about a surrogate and says so.** `Face.P` is not gump. Its bounds (ln τ <
+  2.2165·A on hull faces, < 1.9228·A on wrapped faces) hold at one pair of densities; "unique quasi-stationary law"
+  is unique among laws with positive rate; the "sum of per-cell prices" is exact but by linearity, with no
+  locality; one theorem is conditional on hypotheses not proved; no lower bound c·A is proved, as its author says.
+- **[read] What the checking rests on.** No `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`,
+  `extern`, `opaque`, `partial`, `csimp` or custom syntax in either package; 221 uses of `decide +kernel` (kernel
+  evaluation, no axiom). No independent checker was run by anyone. `check.sh` prints the same success line with or
+  without its `--mathlib` and `--long` parts. "1,307 catalogue objects certified" means: for each catalogue row,
+  a generated theorem that the cell list, alone on the infinite lattice, returns after exactly P generations and
+  no fewer, checked by the kernel, tallied by a Python script; nothing about identity, distinctness or
+  completeness.
+- **Rests on the other session's build alone:** every theorem of both packages, the axioms listing, the census, and
+  the Lean half of every comparison with the oracle. Recorded as "read, not built here".
+- **Not checked:** any proof; whether any file compiles; Mathlib statements outside the review's table; the
+  surrogate against its Python model; T1 to T6 numerically.
