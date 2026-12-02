@@ -380,7 +380,7 @@ theorem weight_heads (L : ℕ) (ρ1 ρ2 : ℚ) (A : Finset ℕ) (hA : A ⊆ rang
   have h3 : (3 * i + 2) / 3 = i := by omega
   obtain ⟨a, b, c⟩ := bias_three ρ1 ρ2 i
   by_cases hi : i ∈ A
-  · simp only [g, h1, h2, h3, hi, ite_true, a, b, c]; simp; ring
+  · simp only [g, h1, h2, h3, hi, ite_true, a, b, c, Bool.false_eq_true, ite_false]; ring
   · simp [g, h1, h2, h3, hi]
 
 end RowLife
