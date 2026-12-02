@@ -46,3 +46,10 @@ Scan: `python3 game2.py scan 4 1 Tmax rho1,... rho2,...` (12-cell game, u = 2, f
 - G2 wrong (implied by G1: no H can work where nec > eps).
 - G3 not scored (no density qualified).
 - G4 right for T <= 8 (the range scanned at (0.44, 0.42)): nec = 0.442, 0.521, 0.606, ..., 0.835 at T = 1..8.
+
+## Forecasts frozen 2026-12-02 06:37 UTC, before the Monte Carlo at u = 10 and u = 8 under the new threshold 0.135
+
+`python3 blockmc2.py u T theta 1.5 120 150 seed core dead,greedy,tr:kill-dead,tr:pop-copy` (score-based H as in
+PROOF.md §6; worst re-measured with 2000 fresh replicas).
+- G5 (p = 0.55): at u = 10, T = 50, theta = 5 the worst re-measured failure is below 0.135.
+- G6 (p = 0.75): at u = 8, T = 40, theta = 4 the worst re-measured failure is above 0.135.
