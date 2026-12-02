@@ -40,6 +40,11 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    at the 10⁻⁶ level, not a proof). Had it stopped at a non-empty H, that pass would have proved S(4, 14, H, 0.135)
    and an exponential lifetime on (1,0),(0,8n). The same machinery certifies S(3, 14, H, 1/2) at 18 cells
    (`data/cert18_K0.txt`, a test: 1/2 is above every threshold).
+8c. **[computed] The route-2 additivity test the predecessor proposed:** on 18 cells of (1,1) at gump's densities,
+   −ln V_10 (the optimal adversary's kill probability) is additive over two clumps separated by two empty units to
+   within a factor ~1.5 for most pairs (median ratio 0.93, 10–90% range 0.60–1.13, extremes 0.36 and 2.51; adjacent
+   clumps: median 0.72). `python3 additive.py 10 0.44 0.42` (`data/additive.txt`). Girth-one ε* at 12 cells: 0.75
+   (T = 8), so on that tube ε* = 0.75, 0.49, > 0.135 at 12, 18, 24 cells.
 9. **[proved] Lemma M:** good sets are closed under union; the largest one is found by deletion; nec ≤ ε*. So
    "a wider good set" cannot help, and the negative answers above hold for every H.
 10. **[proved; checked exactly on small rings] Theorem B*:** Theorem B with the eroded-set constraint kept in the
@@ -61,7 +66,8 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    41 core dead,greedy,tr:kill-dead,tr:pop-copy`; `… 8 40 4 1.5 120 150 42 …` (`data/mc_u10_trained.txt`,
    `data/mc_u8_trained.txt`). With the 18-cell one-sided optimal players added (`python3 train18.py`; policies
    `tr18:kill-dead`, `tr18:pop-dead` in `blockmc2.py`), u = 12 rises to **0.1225 ± 0.0073** (`data/mc_u12_tr18.txt`):
-   below 0.135 by 1.7σ only. Lower bounds on the game value only.
+   below 0.135 by 1.7σ only; u = 11 with the same six outsides: 0.131 ± 0.0075 (`data/mc_u11_tr18.txt`). Lower
+   bounds on the game value only.
 
 ## Results (first part, `PROOF.md`)
 

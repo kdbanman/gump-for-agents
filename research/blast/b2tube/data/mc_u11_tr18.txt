@@ -1,0 +1,28 @@
+# python3 blockmc2.py 11 55 5.5 1.5 120 150 51 core dead,greedy,tr:kill-dead,tr:pop-copy,tr18:kill-dead,tr18:pop-dead
+mode core; u 11 T 55 theta 5.50: 120 starts with score in [theta, theta+1.50) (from 20000 candidates)
+right empty outside dead        : mean failure 0.0616, largest over starts 0.1333 (start 46, live 13)
+right empty outside greedy      : mean failure 0.0702, largest over starts 0.1600 (start 119, live 7)
+right empty outside tr:kill-dead: mean failure 0.0778, largest over starts 0.1800 (start 119, live 7)
+right empty outside tr:pop-copy : mean failure 0.0815, largest over starts 0.1600 (start 102, live 7)
+right empty outside tr18:kill-dead: mean failure 0.0883, largest over starts 0.2200 (start 69, live 7)
+right empty outside tr18:pop-dead: mean failure 0.0879, largest over starts 0.2000 (start 66, live 6)
+right full  outside dead        : mean failure 0.0510, largest over starts 0.1000 (start 56, live 25)
+right full  outside greedy      : mean failure 0.0616, largest over starts 0.1200 (start 43, live 28)
+right full  outside tr:kill-dead: mean failure 0.0755, largest over starts 0.1600 (start 0, live 29)
+right full  outside tr:pop-copy : mean failure 0.0791, largest over starts 0.1600 (start 59, live 29)
+right full  outside tr18:kill-dead: mean failure 0.0847, largest over starts 0.1933 (start 97, live 28)
+right full  outside tr18:pop-dead: mean failure 0.0808, largest over starts 0.2133 (start 8, live 27)
+right coin  outside dead        : mean failure 0.0420, largest over starts 0.0933 (start 14, live 26)
+right coin  outside greedy      : mean failure 0.0498, largest over starts 0.0933 (start 72, live 8)
+right coin  outside tr:kill-dead: mean failure 0.0589, largest over starts 0.1067 (start 85, live 6)
+right coin  outside tr:pop-copy : mean failure 0.0606, largest over starts 0.1067 (start 58, live 26)
+right coin  outside tr18:kill-dead: mean failure 0.0697, largest over starts 0.1400 (start 97, live 28)
+right coin  outside tr18:pop-dead: mean failure 0.0685, largest over starts 0.1267 (start 31, live 6)
+pooled law of the score at time T: P(e < q) for q = [0.5, 2, 4, 5, 6, 8, 10, 12, 14] : 0.0100 0.0126 0.0210 0.0313 0.0496 0.1330 0.3314 0.6738 0.9549
+WORST failure frequency 0.2200 (reps 150 per start, so its own noise is about 0.034) at ('empty', 'tr18:kill-dead', '001001001001001001000001000000000')
+MEAN failure over starts and policies 0.0694
+RERUN start  69 right empty outside tr18:kill-dead: first pass 0.2200, fresh 2000 replicas 0.1255 +- 0.0074   left half 001001001001001001000001000000000
+RERUN start   8 right full  outside tr18:pop-dead: first pass 0.2133, fresh 2000 replicas 0.1305 +- 0.0075   left half 010111111101101110111111110111111
+RERUN start  66 right empty outside tr18:pop-dead: first pass 0.2000, fresh 2000 replicas 0.1225 +- 0.0073   left half 000010000010010000010010010000000
+RERUN start  97 right full  outside tr18:kill-dead: first pass 0.1933, fresh 2000 replicas 0.1245 +- 0.0074   left half 111111011110101111011111111011111
+RERUN start 119 right empty outside tr:kill-dead: first pass 0.1800, fresh 2000 replicas 0.1310 +- 0.0075   left half 000010010000010010000010010000010
