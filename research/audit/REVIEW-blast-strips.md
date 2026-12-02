@@ -252,7 +252,7 @@ theirs pooled; `table.py` sections E, F):
 **What else would explain the same rows.**
 1. [conjectured] *A rimmed row costs p(L) = 0.225 − 0.50/L² whether it is two or three rows deep.* Fits all four points
    of the 4 → 5 pair and the first two of the 5 → 6 pair; needs (6, 5) to be 20.005 (it is 19.9422 ± 0.0200: −2.9σ; on
-   my rows alone −1.8σ). Then rimmed rows do end dearer than wrapped ones, by 0.016, and the hull's 0.231 is that price
+   my rows alone −1.8σ). Then rimmed rows do end dearer than wrapped ones, by 0.017, and the hull's 0.231 is that price
    approached from above.
 2. [conjectured] *Rows cost less the deeper they lie once the loop is long (and more when it is short).* Then there is
    no single price of a rimmed row to compare with 0.2087 or 0.231, and the 4 → 5 pair is not "inflated", only
@@ -375,7 +375,8 @@ the lead enters from it. Lifetimes are ln τ_face with no firewall before, `stri
 
 ## 7. Commands
 
-From the repository root; one core; times as measured here.
+From the repository root; one core; times as measured here. The two queues append to `runs.txt`: move it aside
+before running them again, or `table.py` will pool the old runs with the new.
 
     sh research/audit/blaststrips/validate_final.sh                                              # 1 min: 12 vessels against the oracle, 12 × PASS
     sh research/audit/blaststrips/validate.sh > research/audit/blaststrips/validate_log.txt      # 4 min: 24 runs on 14 vessels
