@@ -291,3 +291,35 @@ if __name__ == "__main__":
     elif a[0] == "full": sys.exit(1 if cmd_full(int(a[1]) if len(a) > 1 else 10) else 0)
     elif a[0] == "prec": cmd_prec()
     elif a[0] == "rational": sys.exit(1 if cmd_rational() else 0)
+
+
+def cmd_scan(n=3000, seed=7):
+    """Random (rho1, rho2) with rho1^2 rho2 >= 4/5 (and the edge = 4/5 exactly for half of them), L = 3..8:
+    smallest slack of each inequality of Theorem 1."""
+    rng = np.random.default_rng(seed)
+    best_lo = (1e9,); best_up = (1e9,); viol = 0; rows = 0
+    for i in range(n):
+        if i % 2 == 0:                                                 # on the edge q = 4/5
+            r1 = rng.uniform(math.sqrt(0.8) + 1e-6, 1 - 1e-6); r2 = 0.8 / (r1 * r1)
+        else:                                                          # inside
+            while True:
+                r1, r2 = rng.uniform(0.8, 1 - 1e-7, 2)
+                if r1 * r1 * r2 >= 0.8: break
+        q = r1 * r1 * r2; eps = 1 - q; beta = (1 - r1) ** 2 * (1 - r2)
+        for L in range(3, 9):
+            M = kernel_product(L, alive_by_s_line(r1, r2))
+            mu, oml, it = qsd(M)
+            lt = -math.log(oml)
+            lo, up = thm1_bounds(L, eps, q, beta)
+            rows += 1
+            if not (lo <= lt <= up): viol += 1; print("VIOLATED", L, r1, r2, lo, lt, up)
+            best_lo = min(best_lo, (lt - lo, L, r1, r2, lo, lt, up))
+            best_up = min(best_up, ((up - lt) / up, L, r1, r2, lo, lt, up))
+    print(f"# scan: {rows} (rho1, rho2, L) points inside or on the edge of the hypothesis, L = 3..8; violations: {viol}")
+    print("# smallest ln tau - lower: %.3f at L=%d rho=(%.6f, %.6f): %.3f <= %.3f <= %.3f" % best_lo)
+    print("# smallest (upper - ln tau)/upper: %.4f at L=%d rho=(%.6f, %.6f): %.3f <= %.3f <= %.3f" % best_up)
+    return viol
+
+
+if __name__ == "__main__" and sys.argv[1] == "scan":
+    sys.exit(1 if cmd_scan() else 0)
