@@ -420,12 +420,11 @@ theorem lntau_of_deadR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 
   have hnδ : n * δ ≤ 1 / 2 := by
     calc n * δ ≤ 1 / (2 * δ) * δ := by gcongr
       _ = 1 / 2 := by field_simp
-  set s0 := N
   have hpow := lam_pow_geR h1 h1'.le h2 h2'.le hμ n
-  set c : ℝ := ((((ρ1 ^ 3 * ρ2 ^ 2) ^ N : ℚ)) : ℝ) ^ s0
-  have hc : c = q ^ (N * s0) := by simp only [c, q]; push_cast; ring
+  set c : ℝ := ((((ρ1 ^ 3 * ρ2 ^ 2) ^ N : ℚ)) : ℝ) ^ N
+  have hc : c = q ^ (N * N) := by simp only [c, q]; push_cast; ring
   have hc0 : 0 < c := by rw [hc]; positivity
-  have hlam : c / 2 ≤ lam ^ (s0 + n) := by
+  have hlam : c / 2 ≤ lam ^ (N + n) := by
     refine le_trans ?_ hpow
     have : deadPR (N := N) ρ1 ρ2 n ≤ 1 / 2 := (hdead n).trans hnδ
     nlinarith
@@ -444,12 +443,12 @@ theorem lntau_of_deadR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 
       positivity
     exact_mod_cast this
   have hlam1 : lam < 1 := by have := hμ.lam_eq; linarith
-  set C : ℝ := Real.log 2 + s0 * N * Real.log (1 / q)
+  set C : ℝ := Real.log 2 + N * N * Real.log (1 / q)
   have hlogq : 0 ≤ Real.log (1 / q) := Real.log_nonneg (by rw [le_div_iff₀ hq0]; linarith)
   have hC : 0 < C := by
     have : 0 < Real.log 2 := Real.log_pos (by norm_num)
     positivity
-  have hlog : (s0 + n) * (-Real.log lam) ≤ C := by
+  have hlog : (N + n) * (-Real.log lam) ≤ C := by
     have := Real.log_le_log (by positivity) hlam
     rw [Real.log_pow, Real.log_div hc0.ne' (by norm_num), hc, Real.log_pow] at this
     simp only [C, one_div, Real.log_inv]
@@ -462,8 +461,8 @@ theorem lntau_of_deadR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 
   have h1l : 1 - lam ≤ 4 * δ * C := by
     have h' : (n : ℝ) * (1 - lam) ≤ C := by
       calc (n : ℝ) * (1 - lam) ≤ n * (-Real.log lam) := by gcongr
-        _ ≤ (s0 + n) * (-Real.log lam) := by
-            gcongr; have : (0 : ℝ) ≤ s0 := Nat.cast_nonneg _; linarith
+        _ ≤ (N + n) * (-Real.log lam) := by
+            gcongr; have : (0 : ℝ) ≤ N := Nat.cast_nonneg _; linarith
         _ ≤ C := hlog
     have hn0 : (0 : ℝ) < n := by linarith
     have : 1 - lam ≤ C / n := by rw [le_div_iff₀ hn0]; linarith
@@ -479,7 +478,7 @@ theorem lntau_of_deadR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 
   have hτge : 1 / (4 * δ * C) ≤ K.lifetime μ := by
     rw [hτ]; exact one_div_le_one_div_of_le (by linarith) h1l
   have hfin := Real.log_le_log (by positivity) hτge
-  have h4C : 4 * Real.log 2 + 4 * (N : ℝ) * N * Real.log (1 / q) = 4 * C := by simp only [C, s0]
+  have h4C : 4 * Real.log 2 + 4 * (N : ℝ) * N * Real.log (1 / q) = 4 * C := by simp only [C]
   have hlast : Real.log (1 / (4 * δ * C)) = -(Real.log δ + Real.log (4 * C)) := by
     rw [one_div, Real.log_inv, show 4 * δ * C = δ * (4 * C) by ring, Real.log_mul hδ0.ne' (by positivity)]
   rw [h4C]
