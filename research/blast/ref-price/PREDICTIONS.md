@@ -44,3 +44,9 @@ Seen: `g84a` (seed 8401, 319 deaths): V = 0.2119 (84→108), own run ln τ 18.16
 13. V of my three seeds pooled (rows ≤ 5 from my 63-cell law), 84→108, within 0.002 of 0.2110: **65%**; above 0.2110: **60%**.
 14. The seed scatter (sd of my three single-seed V) below 0.002: **60%**.
 15. My pooled 84-cell ln τ (8 faces, three seeds) within 0.05 of 18.141: **80%**.
+
+## Block 4 (12:06 UTC): the literal floor at 63 cells (every cell under four layers of face 0), before it runs
+
+Seen: the literal floor at 45 cells (coins 0.4157: 9.793 ± 0.013 against 9.817; dead: chaos ends in ~10² generations).
+16. 63 cells, literal floor, coins 0.4157: ln τ of face 0 within 0.05 of my gump 13.650: **55%**; below it: **65%**.
+17. 63 cells, literal floor, dead: mean life under 1,000 generations and most exposure in settled lanes: **80%**.
