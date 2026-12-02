@@ -1,2 +1,7 @@
 PASS  1  the 12 offsets of each axis equal oracle.offsets
 PASS  2  torus soups: 18 runs x 60 generations, cp (torus mode) = oracle.step at every generation; final populations 614..2243 (so the runs were not empty: 18 of 18 alive); bad: []
+PASS  3  confined soups: 9 runs x 80 generations, cp (infinite lattice) = oracle.step with nothing wrapping; final populations [3176, 3388, 2887, 3945, 4043, 3838, 4352, 4611, 3930]; bad: []
+PASS  4  wrong rules are noticed (generation of first difference): {'B45/S34': 1, 'B4/S345': 1, '11 neighbours on axis 1': 1}
+PASS  5  X_3 (capped wire 7^30 ddd f 7^8, line, CALL; 413 cells) on the oracle, array (128, 94, 128): cp = oracle.step at every generation 0..110; bad: []
+12 s
+ALL PASS

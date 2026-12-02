@@ -1,0 +1,6 @@
+PASS  k = 1: with the wire one generation on, X(t) = [the standing store] + Lf(t) at every generation 0..200: the pair passes, E1 is never born, nothing is released
+PASS  k = 2: with the wire one generation on, X(t) = [the standing store] + Lf(t) at every generation 0..200: the pair passes, E1 is never born, nothing is released
+PASS  k = 3: with the wire one generation on, X(t) = [the standing store] + Lf(t) at every generation 0..200: the pair passes, E1 is never born, nothing is released; oracle.step = cp at every generation 0..120: True
+PASS  k = 5: with the wire one generation on, X(t) = [the standing store] + Lf(t) at every generation 0..200: the pair passes, E1 is never born, nothing is released
+PASS  k = 8: with the wire one generation on, X(t) = [the standing store] + Lf(t) at every generation 0..200: the pair passes, E1 is never born, nothing is released
+ALL PASS
