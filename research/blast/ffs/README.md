@@ -522,10 +522,10 @@ Block 5: 26 **false** as stated (every |z| < 3.5 held, but D_prod = 0.004 +- 0.0
 28 **false** (0.13 at 84 cells, 0.088 at 108); its second part true (0.26, 0.18, 0.13, 0.088).
 Block 7: 30 **false**, 31 **false** (the interior carries more, also per cell).
 Block 9: 34 true (largest deviation 2.0 combined errors), 35 true (gain 0.08-0.28). Block 10: 37 **false** (d = 1
-shows |z| up to 6.7 but D_prod = 0.033 < 0.05; d = 2's D_prod is 0.0035), 38 true (0.0044). 36 (block 8's addendum)
-**false as stated**: against P(D) the ratio at k = 4 is 0.54 (a typical state cannot die in 4 steps; fresh coins on
-the same lanes give 0.52), within [0.7, 1.4] at k = 8-24 except 1.47... no: 1.15 at k = 24 against P(D); all ratios
-against fresh coins on the same lanes lie in 0.9-1.5.
+shows |z| up to 6.7 but D_prod = 0.033 < 0.05; d = 2's D_prod is 0.0035), 38 true (0.0044). 36 **false as stated**: against P(D) the
+enrichments are 0.54, 1.19, 1.14, 1.04, 1.15 (k = 4, 8, 12, 16, 24), so k = 4 falls outside [0.7, 1.4] (a typical
+state rarely dies within 4 steps: fresh coins on the same lanes give 0.52 too); against fresh coins on the same lanes
+the ratios are 1.05, 1.21, 0.92, 1.08, 1.47.
 Block 6: 29 true in all three parts (face + layer 1: 0.63-0.66 of L; depths 0-3: 0.83-0.87; depths >= 2: ~0).
 
 ## State and next steps (successor; written at 06:05 UTC)
