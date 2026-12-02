@@ -173,3 +173,6 @@ R14. Girth-6 tube (6,0),(0,110) (loop² 36, 18 cells a unit; as wide as the 108-
 R15. That slope exceeds the loop² 12 slope over 18–48 cells. Probability 0.70.
 Scored now: R12 HIT on the first run with FRESH lines (seed 104): ψ_fresh(2) = 176/20000 = 0.0088 against the free
 front's ψ(2) = 0.0160 (`grep -E "^FRESH |^PSI " …/plain12_104.txt`); to be re-read pooled.
+Scored 07:37 UTC (`python3 ruinsum.py 3 8 20 …/ruin_d11_*.txt`, `python3 ruinsum.py 6 6 16 …/ruin_d20_*.txt`):
+R5 HIT: surrogate (1,1), 11 replications, slope over x = 8…20 = 0.665 ± 0.022 per unit (within 0.05 of 0.70).
+R7 HIT: surrogate (2,0), 8 replications, slope over x = 6…16 = 1.564 ± 0.046 per unit (within 0.15 of 1.55).

@@ -249,7 +249,7 @@ log of the replications' mean ψ̂ (unbiased average taken before the log; boots
 | tube | replications | slope of −ln ψ per unit (window) | ln-mean | cloned κ* (§4) | slope of ln τ, largest sizes |
 |---|---|---|---|---|---|
 | (1,1) | 11 | **0.665 ± 0.022** (x = 8…20); 0.668 ± 0.013 (4…25) | 0.630 ± 0.029 | 0.72 ± 0.03 | 0.694, 0.679, 0.674 (D = 12→16) |
-| (2,0) | RUN20 | RES20 | LM20 | 1.6 ± 0.1 | 1.60, 1.67, 1.58, 1.51 ± 0.03 (D = 3→7) |
+| (2,0) | 8 | **1.564 ± 0.046** (x = 6…16) | 1.470 ± 0.080 | 1.6 ± 0.1 (1.552 ± 0.042 first run) | 1.60, 1.67, 1.58, 1.51 ± 0.03 (D = 3→7) |
 
 On the surrogate, where every cell draws its own coins and clones diverge at once, splitting works (distinct
 ancestors at level 5: about 220 of 5000) and the three estimates of the front's exponent (ruin curve, cloning,
