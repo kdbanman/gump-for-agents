@@ -1,0 +1,3 @@
+R=13 d=4: real 366, coins 216; cube at (0,0,12) fixed by every coin pattern: True
+R=15 d=4: real 468, coins 276; cube at (0,0,14) fixed by every coin pattern: True
+R=17 d=4: real 582, coins 342; cube at (0,0,16) fixed by every coin pattern: True
