@@ -62,7 +62,9 @@ the 3 central and the 6 other core cells of layer 4, as coins or as images) equa
 negative controls that fail (`data/validate_300.txt`, `data/validate_core_300.txt`). Two routes to one chain agree
 bit for bit: rd.c's full replacement of core ≥ 4 (`full9_A_d4_s9604`), rf's, and rf's "every reader reads a coin
 image" (`data/rows/x*`); a delay-0 image is gump bit for bit. `RF_DMG` leaves the run bit-identical and gives exact
-zeros inside the light cone.
+zeros inside the light cone. The rows ran on successive binaries, each adding an option; the final one (identical to a
+fresh compile of the committed `rf.c`) passes all three validators and reproduces rows of the first binary bit for bit
+at 500,000 generations (`only4_s41004`, `U3_s41007`, `U3del64_s41010`: `data/rerun_final_binary.txt`).
 
 ```sh
 S=research/scratch/blast/ref-four; gcc -O3 -march=native -o $S/rf research/blast/ref-four/rf.c -lm
