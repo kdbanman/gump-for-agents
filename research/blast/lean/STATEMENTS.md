@@ -1954,6 +1954,24 @@ theorem lntau_rate {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ 
 - **Meant to be:** PROOF.md Theorem 1: 0 < ln(1/(2ε)) ≤ liminf ln τ/L: the lifetime is exponential in the size of the face.
 - **Difference:** As an explicit limit statement: for every η > 0 there is L₀ with ln τ ≥ (ln(1/(2ε)) − η)·L for all L ≥ L₀ and all quasi-stationary laws (L₀ > 144/η² + 4/η + 3). The limsup ≤ ln(1/β) half is `lntau_simple`'s upper bound.
 
+### `full_to_all` (`mathlib/GumpMath/RowLifeUnique.lean`)
+
+```lean
+theorem full_to_all {ρ1 ρ2 : ℚ} (h1 : 0 < ρ1) (h1' : ρ1 < 1) (h2 : 0 < ρ2) (h2' : ρ2 < 1) (y : St L) : 0 < (line L).P (bias ρ1 ρ2) (full L) y
+```
+
+- **Meant to be:** PROOF.md Lemma 5 (a): from the full line every state has positive one-step probability.
+- **Difference:** Same, for 0 < ρ1, ρ2 < 1 (coin 3i heads iff the target cell i is alive, all other coins tails).
+
+### `line_qsd_unique` (`mathlib/GumpMath/RowLifeUnique.lean`)
+
+```lean
+theorem line_qsd_unique {ρ1 ρ2 : ℚ} (h1 : 0 < ρ1) (h1' : ρ1 < 1) (h2 : 0 < ρ2) (h2' : ρ2 < 1) : ∃ μ lam, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1.le h2.le) (bias_le_one h1'.le h2'.le)).IsQSD μ lam ∧ 0 < lam ∧ (∀ x, 0 < μ x) ∧ ∀ ν lam', ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1.le h2.le) (bias_le_one h1'.le h2'.le)).IsQSD ν lam' → ν = μ ∧ lam' = lam
+```
+
+- **Meant to be:** PROOF.md §4: the killed kernel is irreducible and aperiodic, so there is exactly one quasi-stationary law μ, and it charges every non-empty state (Darroch and Seneta; in this repository `KilledChain.one_class`).
+- **Difference:** Same, for 0 < ρ1, ρ2 < 1: exactly one quasi-stationary law (the λ > 0 of `one_class` is shown for every law: all coins heads keeps a live cell), positive on every living state. The bounds of `lntau_paper` do not need it.
+
 ## The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)
 
 ### `row_step_Y` (`mathlib/GumpMath/RowLifeKagome.lean`)

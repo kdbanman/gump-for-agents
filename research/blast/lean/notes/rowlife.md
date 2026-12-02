@@ -26,7 +26,7 @@ space: an induction over time on families of gaps, §2) and on the way proves th
 (ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4)).
 
 Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
-`[propext, Classical.choice, Quot.sound]` for 56 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
+`[propext, Classical.choice, Quot.sound]` for 58 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
 Labels: **[proved]** = kernel-checked Lean theorem. Not refereed.
 
 ## 1. The object (`RowLifeDef.lean`)
@@ -141,6 +141,14 @@ the paper's §0 sentence) **[proved]**. `lntau_rate`: for every η > 0 there is 
 ln τ ≥ (ln(1/(2ε)) − η)·L for all L ≥ L₀ and every quasi-stationary law: liminf ln τ/L ≥ ln(1/(2ε)) > 0
 **[proved]**.
 
+
+### Uniqueness of the quasi-stationary law (`RowLifeUnique.lean`)
+
+`full_to_all` (Lemma 5 (a)) and `line_qsd_unique`: for 0 < ρ1, ρ2 < 1 the line killed at its death has exactly one
+quasi-stationary law, positive on every living state **[proved]** (through `KilledChain.one_class`, with `reach_full`
+for Lemma 5 (b); λ > 0 for every law because all coins heads keeps a live cell). So τ in `lntau_paper` is a single
+number. For the row, uniqueness is not written (the same three lemmas would do).
+
 ## 4. Theorem 2: the kagome row over gump's real shared coins (`RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`)
 
 **The object.** `Row.row N`: the 2N cells r_m = (m, 1 − m, 0) of the layer x + y + z = 1 (normal y for m even, x for
@@ -169,7 +177,6 @@ weights).
 
 - Theorem 1′ with other certificates as named numbers (the general
   certificate lemma `Wseq_gf` is there, the numbers 1.504 … 4.585 are not instantiated), Corollary 7, Proposition 6.
-- Uniqueness of the quasi-stationary law (the paper quotes it; the bounds do not need it).
 - No referee has read these files. Definitions to read first: `RowLife.red`, `lcell`, `under`, `coinPt`, `line`,
   `bias`, `PL`, `liveL`, `full`, `Peierls.inE`, `maxgap`, `shapesF`, `Tf`, `Wseq`.
 

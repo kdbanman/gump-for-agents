@@ -242,7 +242,7 @@ dominant one has λ > 0 and is positive on the class of the top eigenvalue. -/
 theorem torus1014FwU_unique :
     ∃ μ lam, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).IsDominantQSD μ lam ∧ 0 < lam ∧
       ∀ ν l, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).IsQSD ν l → 0 < l → ν = μ ∧ l = lam := by
-  have hkl : ∀ x : Fin (2 ^ (ofTorus 1 0 1 4).A), ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) x = false ↔ (fun x => x % 2 ^ 3 == 0 || decide (x % 2 ^ 12 < 2 ^ 3)) x = false := fun x => by
+  have hkl : ∀ x : Fin (2 ^ (ofTorus 1 0 1 4).A), ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) x = false ↔ (fun x => x % 2 ^ 3 == 0 || decide (x % 2 ^ 12 < 2 ^ 3)) (x : ℕ) = false := fun x => by
     rw [Torus1014FwData.kl_eq]
   set u : {x : Fin (2 ^ (ofTorus 1 0 1 4).A) // ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) x = false} :=
     ⟨⟨10, by rw [hA]; norm_num⟩, by rw [Torus1014FwData.kl_eq]; decide⟩

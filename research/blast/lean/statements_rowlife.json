@@ -171,6 +171,16 @@
     "lntau_rate",
     "PROOF.md Theorem 1: 0 < ln(1/(2ε)) ≤ liminf ln τ/L: the lifetime is exponential in the size of the face.",
     "As an explicit limit statement: for every η > 0 there is L₀ with ln τ ≥ (ln(1/(2ε)) − η)·L for all L ≥ L₀ and all quasi-stationary laws (L₀ > 144/η² + 4/η + 3). The limsup ≤ ln(1/β) half is `lntau_simple`'s upper bound."
+   ],
+   [
+    "full_to_all",
+    "PROOF.md Lemma 5 (a): from the full line every state has positive one-step probability.",
+    "Same, for 0 < ρ1, ρ2 < 1 (coin 3i heads iff the target cell i is alive, all other coins tails)."
+   ],
+   [
+    "line_qsd_unique",
+    "PROOF.md §4: the killed kernel is irreducible and aperiodic, so there is exactly one quasi-stationary law μ, and it charges every non-empty state (Darroch and Seneta; in this repository `KilledChain.one_class`).",
+    "Same, for 0 < ρ1, ρ2 < 1: exactly one quasi-stationary law (the λ > 0 of `one_class` is shown for every law: all coins heads keeps a live cell), positive on every living state. The bounds of `lntau_paper` do not need it."
    ]
   ]
  },

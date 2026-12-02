@@ -251,7 +251,7 @@ def main():
         kl = '(fun x => x % 2 ^ 3 == 0 || decide (x % 2 ^ 12 < 2 ^ 3))'
         fw = f'({skin}).fwKill 3 d111 (1 - 2 * 4)'
         chain = f'({skin}).killedBy bias ({fw}) bias_nonneg bias_le_one'
-        q = (f'have hkl : ∀ x : Fin (2 ^ ({skin}).A), ({fw}) x = false ↔ {kl} x = false := fun x => by\n'
+        q = (f'have hkl : ∀ x : Fin (2 ^ ({skin}).A), ({fw}) x = false ↔ {kl} (x : ℕ) = false := fun x => by\n'
              f'    rw [Torus1014FwData.kl_eq]\n'
              f'  set u : {{x : Fin (2 ^ ({skin}).A) // ({fw}) x = false}} :=\n'
              f'    ⟨⟨{a["u"]}, by rw [hA]; norm_num⟩, by rw [Torus1014FwData.kl_eq]; decide⟩')
