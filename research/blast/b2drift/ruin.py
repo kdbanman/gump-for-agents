@@ -245,7 +245,7 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
         occ = X[:A][order].reshape(NB, per, X.shape[1]).any(1)
         return np.where(occ.any(0), NB - 1 - np.argmax(occ[::-1], axis=0), -10 ** 4)
 
-    Rs = []; Rbs = []
+    Rs = []; Rbs = []; Dns = []
     prof = np.zeros((L, 60)); profn = np.zeros((L, 60))
     for c0 in range(0, M, chunk):
         m = min(chunk, M - c0)
@@ -258,8 +258,15 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
             X = stp(X); rb.append(front(X))
         Rbs.append(np.array(rb))
         R = np.empty((T + 1, m), np.int32); R[0] = front(X)
+        Dn = np.empty((T + 1, m), np.float32)          # face density of the 4 units r-4 .. r-1 behind the front
+        idxm = np.arange(m)
+
+        def near(X, r):
+            occ = X[:A][order].reshape(NB, per, X.shape[1]).mean(1)
+            return np.mean([occ[np.clip(r - d, 0, NB - 1), idxm] for d in range(1, 5)], axis=0)
+        Dn[0] = near(X, R[0])
         for t in range(1, T + 1):
-            X = stp(X); R[t] = front(X)
+            X = stp(X); R[t] = front(X); Dn[t] = near(X, R[t])
             if t in (T // 2, T):                       # density of each real layer at distance d behind the front
                 r = R[t]
                 for lay in range(L):
@@ -268,7 +275,7 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
                         sd = r - d
                         ok = sd >= 3
                         prof[lay, d] += occ[np.clip(sd, 0, NB - 1), np.arange(m)][ok].sum(); profn[lay, d] += ok.sum()
-        Rs.append(R)
+        Rs.append(R); Dns.append(Dn)
     R = np.concatenate(Rs, axis=1).astype(np.int64)
     assert R.max() < NB - 4 and R.min() > 3, 'front reached the end or the wall: enlarge D'
     d1 = (R[1:] - R[:-1]).ravel()
@@ -320,6 +327,16 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
     for g in range(ngroups):
         sel_ = grp == g
         print('FRESHG %d: %d %d ' % (g, sel_.sum(), int((~stp_[sel_]).sum())) + ' '.join(str(int((dpt[sel_] >= x).sum())) for x in range(1, Xmax + 1)))
+    # the wake before a die-back: mean face density of the 4 units behind the front k generations before a
+    # one-generation retreat of >= 3 units, against all generations
+    Dn = np.concatenate(Dns, axis=1).astype(np.float64)
+    big = np.zeros(R.shape, bool); big[1:] = (R[1:] - R[:-1]) <= -3
+    out = []
+    for k in range(1, 11):
+        ev = big[k:]
+        out.append('%d: %.4f (%d)' % (k, Dn[:-k][ev].mean() if ev.any() else float('nan'), int(ev.sum())))
+    print('WAKE mean face density of the 4 units behind the front: all generations %.4f (sd %.4f); k generations before a retreat >= 3 units: %s'
+          % (Dn.mean(), Dn.std(), '  '.join(out)), flush=True)
     pr = prof / np.maximum(profn, 1)
     for lay in range(L):
         print('PROFILE layer %d, density at d = 0..59 units behind the front (times T/2 and T): ' % lay + ' '.join('%.4f' % v_ for v_ in pr[lay]))
