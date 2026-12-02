@@ -102,11 +102,11 @@ def check(n, tmax, gen=None):
                 if lA > 10 * kA + 6 * d0 - 2 * AD + 2:
                     viol['l_A <= 10k+6d0-2|AD|+2'] = viol.get('l_A <= 10k+6d0-2|AD|+2', 0) + 1
                 reaches0 = any(r == 0 for (j, r) in A)
-                if case == 'E' or not reaches0:
+                if case == 'E' or not reaches0 or tmax == 8 * n:
                     if lA > 14 * kA:
                         viol['l_A <= 14k (E or N not reaching 0)'] = viol.get('l_A <= 14k (E or N not reaching 0)', 0) + 1
                     maxratio = max(maxratio, lA / kA if kA else float('inf'))
-                if kA < 1 and (case == 'E' or not reaches0):
+                if kA < 1 and (case == 'E' or not reaches0 or tmax == 8 * n):
                     viol['k_A >= 1'] = viol.get('k_A >= 1', 0) + 1
                 # K' n A determined by A
                 det = {(j, r) for (j, r) in A if (r == 0 and wet(j, 0)) or
@@ -130,7 +130,7 @@ def check(n, tmax, gen=None):
                     viol['no holes'] = viol.get('no holes', 0) + 1
                 sumk += kA
             anyreach0 = any(any(r == 0 for (j, r) in A) for A in As)
-            if (case == 'E' or not anyreach0) and sumk < min(len(D), n / 2):
+            if (case == 'E' or not anyreach0 or tmax == 8 * n) and sumk < min(len(D), n / 2):
                 viol['sum k_A >= min(|D|, n/2)'] = viol.get('sum k_A >= min(|D|, n/2)', 0) + 1
     print(f'n={n} tmax={tmax}: {nbad} bad (W_0, closure) instances checked; violations {viol or "none"}; '
           f'largest l_A/k_A (cases where 14 k_A is claimed) = {maxratio:.2f}')

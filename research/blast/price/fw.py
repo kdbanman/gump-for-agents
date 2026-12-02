@@ -364,6 +364,13 @@ def cmd_hybrid(Rb, Rts):
         K3 = K.copy()
         for p in range(1, min(pc, Ab)): K3[p] = 0; K3[p, :Ab + 1] = Kb[p]; K3[p] /= K3[p].sum()
         _, d = qsd1(K3); out.append(f'H3 (measured rows below p_c): {-math.log(d):.4f}')
+        # rule H4 (PREDICTIONS.md block 5): rows p <= 5 at equal population, rows 6 <= p < p_c at equal density, rows >= p_c the target's own
+        K4 = np.zeros((A2 + 1, A2 + 1)); K4[0, 0] = 1
+        for p in range(1, A2 + 1):
+            if p >= pc: K4[p] = gfill(A2 * float(mt(p / A2)), A2 * float(vt(p / A2)), A2)
+            elif p <= 5: K4[p] = gfill(Ab * float(mb(p / Ab)), Ab * float(vb(p / Ab)), A2)
+            else: K4[p] = gfill(A2 * float(mb(p / A2)), A2 * float(vb(p / A2)), A2)
+        _, d = qsd1(K4); out.append(f'H4: {-math.log(d):.4f} - offset = {-math.log(d) - off:.4f}')
         print(f'   target R {Rt} A {A2}: x_c = {xc:.4f} (p = {xc * A2:.0f}); ratios at x_c: drift {rm:.4f}, variance {rv:.4f};  ' + ';  '.join(out), flush=True)
 
 
