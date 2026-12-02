@@ -263,7 +263,7 @@ theorem ofTorus_no_firewall (hH : 0 < H) (hD : 0 < D) (hd2 : 2 ≤ d) (hd3 : d �
   have hS1 : ¬ S 1 := fun h => by obtain ⟨j, hj, -, e⟩ := hS 1 h; omega
   by_cases hb : S (3 - 2 * (d : ℤ))
   · -- the face alive, everything else dead; a birth in the bottom layer
-    refine ⟨layerState (ofTorus H K D d) (fun s => decide (s = 1)), bits_lt _ _, ?_, allHeads _, ?_⟩
+    refine ⟨layerState (ofTorus H K D d) (fun s => decide (s = 1)), bits_lt _ _, ?_, allHeads (ofTorus H K D d), ?_⟩
     · intro i hi hbit
       rw [layerState_testBit _ _ hi] at hbit
       simp only [decide_eq_true_eq] at hbit
@@ -290,7 +290,8 @@ theorem ofTorus_no_firewall (hH : 0 < H) (hD : 0 < D) (hd2 : 2 ≤ d) (hd3 : d �
       have : j = 2 := by omega
       subst this; exact hb (by norm_num at hs ⊢; exact hs)
     subst hj
-    refine ⟨layerState (ofTorus H K D 3) (fun s => decide (s = 1 ∨ s = -3)), bits_lt _ _, ?_, allHeads _, ?_⟩
+    refine ⟨layerState (ofTorus H K D 3) (fun s => decide (s = 1 ∨ s = -3)), bits_lt _ _, ?_,
+      allHeads (ofTorus H K D 3), ?_⟩
     · intro i hi hbit
       rw [layerState_testBit _ _ hi] at hbit
       simp only [decide_eq_true_eq] at hbit
@@ -490,7 +491,7 @@ theorem ofHull_no_firewall (hR : R % 2 = 1) (h9 : 9 ≤ R) (hd2 : 2 ≤ d) (hd3 
       ¬ (ofHull R d).LayersDead S ((ofHull R d).next x ω) := by
   have hS1 : ¬ S R := fun h => by obtain ⟨j, hj, -, e⟩ := hS R h; omega
   by_cases hb : S ((R : ℤ) - 2 * ((d - 1 : ℕ) : ℤ))
-  · refine ⟨layerState (ofHull R d) (fun s => decide (s = R)), bits_lt _ _, ?_, allHeads _, ?_⟩
+  · refine ⟨layerState (ofHull R d) (fun s => decide (s = R)), bits_lt _ _, ?_, allHeads (ofHull R d), ?_⟩
     · intro i hi hbit
       rw [layerState_testBit _ _ hi] at hbit
       simp only [decide_eq_true_eq] at hbit
@@ -518,7 +519,8 @@ theorem ofHull_no_firewall (hR : R % 2 = 1) (h9 : 9 ≤ R) (hd2 : 2 ≤ d) (hd3 
       have : j = 2 := by omega
       subst this; exact hb (by norm_num at hs ⊢; exact hs)
     subst hj
-    refine ⟨layerState (ofHull R 3) (fun s => decide (s = R ∨ s = (R : ℤ) - 4)), bits_lt _ _, ?_, allHeads _, ?_⟩
+    refine ⟨layerState (ofHull R 3) (fun s => decide (s = R ∨ s = (R : ℤ) - 4)), bits_lt _ _, ?_,
+      allHeads (ofHull R 3), ?_⟩
     · intro i hi hbit
       rw [layerState_testBit _ _ hi] at hbit
       simp only [decide_eq_true_eq] at hbit
