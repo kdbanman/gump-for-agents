@@ -569,7 +569,7 @@ state rarely dies within 4 steps: fresh coins on the same lanes give 0.52 too); 
 the ratios are 1.05, 1.21, 0.92, 1.08, 1.47.
 Block 6: 29 true in all three parts (face + layer 1: 0.63-0.66 of L; depths 0-3: 0.83-0.87; depths >= 2: ~0).
 
-## State and next steps (successor; written at 06:05 UTC)
+## State and next steps (successor; written at 09:10 UTC)
 
 **Stopped at 06:00 at the PI's instruction (two processes at most):** the predecessor's `ffr` queue (`chain5.sh`) after
 its 63-cell check row (`rows/pp63r_d4_s42001.txt`, done); its next row `rows/pp84r_d4_s43001.part` (2 of 30 replications,
@@ -605,25 +605,32 @@ at 63 cells (13.6505 +- 0.0112), 2.1 errors high at 45 cells; K = 3 not cleared 
 are not reproduced). (5) Do not rewrite a shell script that is running; do not delete a `.part` file of a live job.
 (6) Path mode (`FFS_PATHS`) costs about 1.5 times a plain row.
 
-**Next steps, in order.** (a) Learn the committor: the configuration carries the warning (populations explain at most
-a fifth). `trig` makes labelled pairs cheaply (a state 4-10 generations before a fall or a death, and its replayed
-probability); fit P on local features of the face and layers 1-2 (counts of cells by state and live-neighbour number,
-by row from the rim), then use the fit as the progress coordinate of `ffs`/`ffr` or as a Doob-type feedback tilt of
-the coins. That is the only route to 108-135 cells left open by the obstruction above. (b) The death horizon at 63
-cells (`dr63`, running) and 84 cells: does it grow with the face? (c) Pool the 84-cell `ffs` rows to +- 0.03.
+**Next steps, in order.** (a) The obstruction closes coin tilts, and the pilot and the flips say a cheap learnt
+coordinate will not do either: the committor is rough in the configuration (one cell moves it by ~50%). What is left
+for 108-135 cells is a coordinate computed by simulation (a short-rollout estimate of the death probability, used
+only at the levels of `ffr`, or a lookahead population), or brute force on more cores: at 84 cells the `trig` basin
+gives about 500 deaths per cpu-hour (0.047 ms per 512-lane generation; 464 deaths in 55 cpu-minutes), so 108 cells
+(ln tau 23.3) costs about 2 cpu-hours a death. (b) The skin chain at 84 cells agrees with gump by brute force (d = 4
+and 6); the `ffs` value there is 1.6 errors high: re-examine the splitting estimator's heavy tail before trusting any
+splitting row beyond 63 cells (another agent found the same for a 96-cell splitting excess, per its commit title).
+(c) Theory: the conjectured chaotic-saddle picture ("What this means") predicts that the price per cell is a property
+of the top layers' dynamics; the transplants give a handle (the face carries 78-86% of the warning at 84 cells).
 (d) `research/blast/ffs2/` was not read by either agent of `ffs`.
 
 ## Not checked
 
 - `ffr` with K >= 2 at 63 cells to better than ± 0.03; the helper-lane logic was read, not tested separately.
-- 84 cells at d = 5, 6, 8; 108, 135, 165 cells; second differences; the law. Nothing beyond 84 cells was measured.
+- 84 cells at d = 5, 8 (d = 6 only by brute force, about 330-500 deaths); 108, 135, 165 cells; second differences; the
+  law. Nothing beyond 84 cells was measured except falls (to 0.27 A) at 108 cells.
 - For `ffs` with K = 2 (d = 6) another face's emptying within the replayed generations is not a function of the
   stored state; the resulting error is below 7 K / tau_other-face (10^-5 at 63 cells).
 - The ratio N0/E is consistent, not exactly unbiased; the ageing-in of 200 generations is `nzd.c`'s convention.
 - Death paths: one ensemble at 63 cells from a 5,000-generation basin (116 effective families); errors of its
   statistics not computed; paths of gump itself not compared here (see `research/dying/`).
 - `research/blast/ffs2/` was not read.
-- Trigger anatomy: only d = 4, only 45 and 63 cells; falls at one level each (0.27 A); coins of the last 6 (falls) or 24
+- The splitting value at 84 cells (18.2217 +- 0.0330) against the brute count (18.1332 +- 0.0464): 1.6 errors; which
+  is off was not established (the brute count has no estimator to be biased; the splitting one is heavy-tailed).
+- Trigger anatomy: d = 4 (and d = 1-3 at 45 cells for deaths only); deaths at 45, 63, 84 cells, falls at 45-108; falls at one level each (0.27 A); coins of the last 6 (falls) or 24
   (deaths) generations only; the push feature is the coin's effect given the other coins of its generation (not a
   predictable feature, so the beta = 0 statement is a first-order measurement, not a bound); D_prod's errors are the
   null (chi-square) errors, not bootstrapped. The obstruction is proved for state-independent tilts only.
