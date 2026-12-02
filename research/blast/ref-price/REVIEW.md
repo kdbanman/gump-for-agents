@@ -32,6 +32,24 @@ FAILS at generation 0. `data/validate.txt`; command: `python3 research/blast/ref
 | B the dead floor's chain settles? | not guarded | ffs2's N: 2 of 105,767 lives settle (45 cells), 0 of 10,643 with a tight guard; ln τ unchanged | — | chaotic, does not settle, hazard flat in age; lives e^−0.11 (45) and e^−0.31 (63 cells: 13.337 ± 0.017 against 13.650) as long as gump |
 | B what "the floor" is | "everything under four real layers" | ffs2's N = depth ≥ 4 under face 0 AND ≥ 3 under each other face: 27 of 510 cells at 45 (5%), 96/876, 234/1386, 465/2064 | 312 cells lie under four layers at 45 | **the wording is wrong**; with the literal floor (all 312 cells) the leverage is 0.8–4.6 nats and the dead-floor chain settles within ~10² generations |
 
+## The `price` README's headline, sentence by sentence
+
+| sentence (headline and "In brief") | kind | status here |
+|---|---|---|
+| "ln τ(A) = L_A(K_A), exact at the face's own size [identity proved]" | near-identity of the estimator | the exact relation has a boundary term: −0.160, −0.020, −0.001, 0.000 at 30, 45, 63, 84 cells [proved; measured] |
+| "V := the slope in B of L_B(K↑B)" | definition (depends on the map K↑B) | V moves 0.2110–0.2125 (hull) and 0.2058–0.2103 (wrapped) with the map's floor 4–8 [measured] |
+| "V = ramp 0.0914 + thin 0.1362 − finite steps 0.0167" | identity: thin and finite are defined by subtraction | ramp reproduces (0.0914 mine); V see below |
+| "V(84) = 0.2110 ± 0.0007" | measurement | evaluation exact; my three seeds 0.2130 ± 0.0005 (+2.4 σ) PENDING_FIVE |
+| "slope 0.2166 = V + drift 0.0056" (and wrapped 0.2075 + 0.0009, tube 0.2070 − 0.0054) | identity (drift := slope − V) | drift 0.0036 with my V; map-dependent |
+| "the ramp has converged: 0.089, 0.0914, 0.0913, 0.091" | measurement | reproduces (0.0893, 0.0914, 0.0915 at 63, 84, 108) |
+| "the laws of 45, 63, 84 cells are worth 0.2046, 0.2100, 0.2120 (108 → 135)" | measurement | 63: 0.2103 mine; 84: 0.2134 mine (+0.0014) |
+| "own law: 18.08 at 84, 23.26 at 108" | near-identity + borrowed rows | 18.119 (my three seeds, rows ≤ 5 from 63) |
+| "rule P, frozen before its values, no lifetime in it: P84 17.974, P108 23.091, slope 0.2132" | measurement (a frozen forecast) | reproduces exactly; freeze real; "no lifetime" unfair (A3) |
+| "slopes 0.2150, 0.2147, 0.2156 against 0.2119, 0.2147, 0.2166: within 0.003 everywhere" | measurement with post-freeze ingredient and p_c choices | 45 → 63 uses the 63-cell face's own death rows (strictly free: +0.013); p_c moves 84 → 108 by 0.004; previous-step slope does as well |
+| "about 45% of the rimmed–wrapped gap is in the laws; the drifts order all three" | measurement under one map | 13%–104% under other maps; 70% with my hull V [measured] |
+| "price of an infinite hull face's law 0.215–0.217"; "rule PG" | extrapolation / post-hoc fit | not checked |
+| "the hull's thin drift is the rim leaving the thin face" | measurement | not checked |
+
 ## Claim A1: "a face's ln τ is −ln of the death rate of its population chain's QSD; exact at its own size"
 
 **Theirs** (`price/README.md` item 1, "The chain, exactly"; `fw.py` header): in a quasi-stationary run the law π of p
