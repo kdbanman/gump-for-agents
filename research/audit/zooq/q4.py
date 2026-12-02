@@ -53,7 +53,8 @@ def seeds():
         box[c - 6:c + 6, c - 6:c + 6, c - 6:c + 6] = True
         h[valid & box & (rng.random((H, H, H)) < 0.4)] = 1
         out.append((f'soup 6^3 cubes d=0.4 #{k}', h))
-    out.append(('one cube (6 faces)', oracle.fill_box(H, c, c + 2, m)))
+    out.append(('one cube (6 faces)', oracle.fill_box(H, c + 1, c + 3, m)))
+    out.append(('12 faces at one vertex', oracle.fill_box(H, c, c + 2, m)))
     out.append(('closed cube side 3', oracle.fill_box(H, c - 1, c + 5, m)))
     return out, m
 

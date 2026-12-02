@@ -1,0 +1,14 @@
+T2 counting step: a dead cell 2 (4) layers outside a (111) half-space has at most 3 (1) live neighbours inside it, so the half-space is invariant iff min B > 3
+  B45/S345 (gump): witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: False; max s after one step None
+  B3/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B34/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B35/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B345/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B36/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B37/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B3456/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+B45/S345 (gump)
+   soup 6^3 cubes d=0.4 #0    pop 251 -> 552 (gen cap 60); max hull excess (doubled) by gen {5: -2, 10: -2, 15: -2, 20: -2, 30: -2, 40: -2, 60: -2}; max over run 0
+   soup 6^3 cubes d=0.4 #1    pop 257 -> 635 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   soup 6^3 cubes d=0.4 #2    pop 242 -> 571 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   soup 6^3 cubes d=0.4 #3    pop 263 -> 472 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
