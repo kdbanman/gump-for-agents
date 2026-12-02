@@ -29,7 +29,8 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    in exact Fractions (`python3 certify.py --brute 4 1 1 11/25 21/50 30`).
 8a. **[computed, float64] The girth-one tube (1,0) fails too, less badly:** nec ≥ 0.419 at 12 cells (all densities
    of the grid), ≥ 0.184 at 18 cells (121 densities; min at (0.6, 0.7), T = 8); ε*(3, T) at (0.6, 0.7) = 0.739,
-   0.594, 0.525, 0.492, 0.497, 0.507, 0.521 at T = 6, 8, 11, 14, 18, 24, 32. `python3 game18.py scan 6 0 16 …`
+   0.594, 0.525, 0.492, 0.497, 0.507, 0.521 at T = 6, 8, 11, 14, 18, 24, 32; 0.479 at (0.7, 0.6), T = 14; > 0.9 at
+   gump's densities (`data/star18_K0_more.txt`). `python3 game18.py scan 6 0 16 …`
    (`data/scan18_K0.txt`), `python3 game18.py star 6 0 14 0.1 0.9 7 0.6 0.7` (`data/star18_K0.txt`). What binds
    (`data/diag18_K0.txt`): a lone live cell at the outer end of a half whose partner is empty (failure 0.49):
    deleting such states from H makes the deletion empty H, so every good set must contain states that die.
@@ -66,8 +67,8 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    41 core dead,greedy,tr:kill-dead,tr:pop-copy`; `… 8 40 4 1.5 120 150 42 …` (`data/mc_u10_trained.txt`,
    `data/mc_u8_trained.txt`). With the 18-cell one-sided optimal players added (`python3 train18.py`; policies
    `tr18:kill-dead`, `tr18:pop-dead` in `blockmc2.py`), u = 12 rises to **0.1225 ± 0.0073** (`data/mc_u12_tr18.txt`):
-   below 0.135 by 1.7σ only; u = 11 with the same six outsides: 0.131 ± 0.0075 (`data/mc_u11_tr18.txt`). Lower
-   bounds on the game value only.
+   below 0.135 by 1.7σ only (second seed: 0.111 ± 0.007, `data/mc_u12_tr18_seed61.txt`); u = 11 with the same six
+   outsides: 0.131 ± 0.0075 (`data/mc_u11_tr18.txt`). Lower bounds on the game value only.
 
 ## Results (first part, `PROOF.md`)
 

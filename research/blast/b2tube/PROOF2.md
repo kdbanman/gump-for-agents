@@ -1,4 +1,4 @@
-# blast/b2tube, second part: the exact block games at every coin density, and a sharper percolation lemma
+# blast/b2tube, second part: exact block games at every coin density and on two tubes, and a sharper percolation lemma
 
 Agent: successor of `b2tube`, 2026-12-02 (from 05:43 UTC). Builds on `PROOF.md` (whose sections are not changed
 here; the referee `ref-b2/REVIEW.md` found Lemma A, Claims 1–2, Theorem B, Theorem R, Lemma P and the Corollary
@@ -29,7 +29,8 @@ cells on the girth-one tube (1,0), the last at one density and one T).** What th
    count (Theorem B**, §3a) reaches **ε ≤ 27/200 = 0.135**, the end of this union bound (the count itself diverges
    at 0.1375). Consequence for the Monte Carlo evidence: the predecessor's worst measured failure at u = 12
    (72 cells), 0.103 ± 0.007, which the referee (T-R1) noted refutes S at u = 12 under φ⁻⁵, is below 0.135; u = 12
-   is no longer excluded by the measurement [measured lower bound only].
+   is no longer excluded by the measurement, and stays below 0.135 against the 18-cell optimal players (0.1225 ±
+   0.0073; u = 11: 0.131 ± 0.0075) [measured lower bounds only; u = 10 is refuted at 0.185].
 4. **[proved, given a literature value] The ceiling of the method.** Any lemma that turns Claim 1's product bounds
    into an exponential lifetime needs ε < ε_c ≈ 0.2945 (independent closures satisfy the hypothesis and are
    subcritical above it); 12-cell blocks (nec ≥ 0.328 on the whole grid) and the 18-cell pairs tried (ε* > 0.7) are
@@ -57,6 +58,9 @@ adversary empties a half for certain).
   `game18.step_onesided` (one side fixed, the other maximising, argmax kept) equals `game2.py`'s table to 3·10⁻¹⁶.
   (A trap for whoever extends `gamec.c`: an internal call to a function named `step` binds to glibc's legacy
   regexp `step()`; internal calls go to `step_impl`.)
+- `game18.py Hup w K T ε ρ1 ρ2 file`: the deletion of Lemma M (c) on the integer engine. Values are upper bounds,
+  so if it stops at a non-empty H its last pass *is* a proof of S for that H (tested: `data/cert18_K0.txt`).
+  `train18.py`: one-sided optimal players of the 18-cell game, used as outsides `tr18:…` in `blockmc2.py`.
 - `certify.py`: the integer upper-bound recursion of `gameup.py`, generalised (any densities as Fractions, any
   tube, any H; every rounding upward); it would turn a float result into a proof. Not needed: nothing qualified.
 - `verifyBstar.py`: exact checks of Theorem B* (§3).
@@ -126,7 +130,9 @@ coefficientwise (s ≤ 4); on every ring of `verifyB.py` ((n, t) up to (7, 2), (
 re-asserted on every minimal history) Σ_M ε^{|M|} ≤ Σ_D ε^{n−|D|} Π G′ coefficientwise as polynomials in ε, and
 both ≤ εⁿ + n x⁻ⁿ exactly at (1/9, 9/4) and at (1/12, 5.246); the truncated g_s(x) stays below g* for s ≤ 6 at
 three points; the threshold 1/9 by bisection over x ∈ (1, 21). (At (1/9, 9/4) the truncated g_s are ≤ 0.076
-against g* = 4/3: the fixed-point bound is loose, so the union bound itself may reach beyond 1/9 [conjectured].)
+against g* = 4/3: the fixed-point bound is loose; §3a uses this.) **Refereed:** `ref-b2/REVIEW.md` re-derived
+Theorem B*, R* and Lemma M and found them correct as stated (independent G′ recursion, all minimal histories of
+eight rings; equality with the minimal-history count at the two lowest orders).
 
 ### 3a. Theorem B**: the same union bound pushed to ε = 27/200 (computer-assisted) [proved, with a certificate]
 
@@ -199,10 +205,10 @@ good set exists for ε = 0.8; at (0.6, 0.5), T = 2 and at (0.44, 0.42), T = 1 no
 Lemma M (c) empties H_0 completely: every candidate set contains half-states from which some outside makes a half
 leave the set with probability > 0.9 within T. So ε*(2, T) > 0.8 where nec is smallest; nec is a weak bound.
 
-**Girth one, tube (1,0) (range 1, a Z cell is its own neighbour twice; `python3 game2.py scan 4 0 16 …`,
-`data/scan12_K0.txt`, ρ1 ∈ {1, 0.95, 0.9, 0.85, 0.8, 0.7} and four points at 0.6, stopped at the PI's request):**
-min nec 0.420 at (0.7, 0.6), T = 4 (0.796, 0.551, 0.467 at T = 1, 2, 3). Only five cells are exposed, but a half is
-refilled slowly (range 1: the far unit of the other half is two generations away).
+**Girth one, tube (1,0) (range 1, a Z cell is its own neighbour twice; `python3 game2.py scan 4 0 16 …` for
+ρ1 ≥ 0.7, completed with the C engine `python3 game18.py scan 4 0 16 …` for ρ1 ≤ 0.6; `data/scan12_K0.txt`, the
+whole grid):** min nec 0.419 at (0.6, 0.7), T = 5 (0.420 at (0.7, 0.6), T = 4). Only five cells are exposed, but a
+half is refilled slowly (range 1: the far unit of the other half is two generations away).
 
 **12 cells, girth-one tube**: ε*(2, T) at (0.6, 0.7) = 0.795 (T = 5), 0.747 (T = 8) (`python3 game18.py star 4 0 T
 0.2 0.99 7 0.6 0.7`; `data/star18_K0.txt`). So on this tube ε* goes 0.75 → 0.49 → (> 0.135) at 12 → 18 → 24 cells.
@@ -218,7 +224,9 @@ good set (`python3 game18.py star 6 0 T lo hi 7 0.6 0.7`, `data/star18_K0.txt`) 
 |---|---|---|---|---|---|---|---|
 | ε*(3, T) | 0.739 | 0.594 | 0.525 | **0.492** | 0.497 | 0.507 | 0.521 |
 
-with H* of 481–493 of the 511 non-empty half-states. What binds (`data/diag18_K0.txt`, T = 14, ε = 0.4925):
+with H* of 481–493 of the 511 non-empty half-states; at (0.7, 0.6), T = 14: ε* = 0.479; at gump's (0.44, 0.42),
+T = 14: no good set even at ε = 0.9 (`data/star18_K0_more.txt`: on this tube life spreads too slowly at gump's
+densities, as the predecessor measured). What binds (`data/diag18_K0.txt`, T = 14, ε = 0.4925):
 H* excludes 30 crowded halves only, and its worst members are **a lone live cell at the outer end of a half whose
 partner half is empty** (failure 0.492, of which 0.403 is "some half empty at T") and crowded halves next to a
 full partner (0.477). Deleting the lone cells makes "some half is a lone cell at T" a failure for everything else,
@@ -269,7 +277,8 @@ u ≤ 10 and not excluded at u = 12; the target block size for any certificate i
 Against stronger players — the one-sided optimal adversaries of the 18-cell game (`train18.py`, through
 `game18.step_onesided`; from the best 18-cell start they empty the segment within 12 generations with probability
 0.065) — the worst re-measured failure at u = 12 rises to **0.1225 ± 0.0073** (`data/mc_u12_tr18.txt`): below 0.135
-by 1.7σ. At u = 11 (66 cells, T = 55, θ = 5.5, same six outsides, seed 51): **0.131 ± 0.0075**
+by 1.7σ (a second seed, 61: 0.111 ± 0.007, `data/mc_u12_tr18_seed61.txt`). At u = 11 (66 cells, T = 55,
+θ = 5.5, same six outsides, seed 51): **0.131 ± 0.0075**
 (`data/mc_u11_tr18.txt`). The margin at u = 11–12 is thin and shrinks as the adversary gets stronger; the true
 optimal adversary of the 66–72-cell game is stronger still.
 
@@ -291,7 +300,8 @@ over 2⁹, 2¹², 2¹⁵ states, "all X" is reached from every state with a livi
   with failure allowed 1/125 instead of 1/9. Stronger hypothesis, smaller threshold; not tried.
 - **A wider good set:** none can beat f_0 (Lemma M (d)); the computed nec is over all good sets at once.
 - **T larger:** nec grows with T beyond T = 1–2 (12 cells) and T = 4 (18 cells) at every density scanned.
-- **Another small girth:** §4 (the girth-one tube is worse; (2,−1) is (1,1)).
+- **Another small girth:** §4: the girth-one tube does better than (1,1) (ε* = 0.49 against > 0.7 at 18 cells) but
+  fails at 12, 18 and 24 cells; (2,−1) is (1,1); wider tubes expose more cells per block.
 - **Separate failure probabilities** (persistence δ and spreading σ, closures of one child or both): the
   comparison process then dies only through one-sided closures at the edges of the occupied set, whose cost is σ
   per step as in Theorem B; the threshold is governed by σ ≈ the spreading failure, which at 18 cells is ≥ nec.
@@ -299,7 +309,7 @@ over 2⁹, 2¹², 2¹⁵ states, "all X" is reached from every state with a livi
 
 ## 6. Route 2 (a potential certificate) at gump's densities: where it stands
 
-Not attempted as a computation; two structural facts decide its shape:
+The certificate itself was not attempted; two structural facts decide its shape, and one experiment (below) probes it:
 - **A global additive potential cannot give an exponential bound** (b2free reached the same conclusion): for
   Φ = Σ_b φ(window_b) and the Hölder split into non-overlapping window classes, "E[e^{−θΦ(X′)} | x] ≤ e^{−θΦ(x)}
   + κe^{−θcL} for all x" reduces to "no cyclic configuration has both Σψ_b > 0 and Σχ_b > 0" for two local weights,
@@ -312,7 +322,7 @@ Not attempted as a computation; two structural facts decide its shape:
   half of 18 cells from the best start with probability 0.115 in four generations, so Φ must vanish on everything
   within a few units of the block's ends, and H (which must contain the block's halves after T) has to be defined
   by a core several units from each end. That pushes the block size up to where the Monte Carlo already puts it
-  (u ≈ 12–16), and the certificate becomes a joint-spectral-radius computation on windows of 6–8 units with an
+  (u ≈ 11–12 under 0.135, §4), and the certificate becomes a joint-spectral-radius computation on windows of 6–8 units with an
   adversary at both ends. This is the remaining route; I did not start it.
 
 **The predecessor's first route-2 experiment [computed]** (`python3 additive.py 10 0.44 0.42`, `data/additive.txt`):
@@ -329,19 +339,23 @@ out, nor made easy.
 The best 12- and 18-cell values sit at ρ ≈ (0.5–0.6, 0.5–0.7), 0.1–0.2 above gump's (0.44, 0.42), and are only
 5–30% better there than at gump's densities: no density is special for small blocks. What makes small blocks fail
 is geometric (5 of the 6 cells of a 2-unit half, 5 of the 9 of a 3-unit half, are next to the outside) and holds at
-every density.
+every density. The girth-one tube, where only five cells touch the outside, does better (ε* = 0.49 at 18 cells)
+but needs blocks beyond 24 cells too.
 
 ## 8. Not checked
 
 - The scans are on grids (step 0.1, with gump's values added), not on all densities; nec could dip between grid
-  points, by an amount bounded by the Lipschitz constant of a T-step polynomial, which I did not compute. The
-  girth-one scan covers ρ1 ≥ 0.7 only.
-- ε* only at three (density, T) pairs at 12 cells and two at 18 cells; floats throughout (the decisive margins,
-  0.33–0.9 against 0.11, are far larger than the rounding).
+  points, by an amount bounded by the Lipschitz constant of a T-step polynomial, which I did not compute.
+- ε* only at a few (density, T) pairs: (1,1): three at 12 cells, two at 18; (1,0): two T at 12 cells and seven at
+  18 cells at (0.6, 0.7) (plus the runs in `data/star18_K0_more.txt`), one (density, T) at 24 cells. Floats
+  throughout, and the 24-cell deletion ran on upper bounds, so its "no good set" is not a proof (margins: every
+  remaining state above 0.135, the largest 0.648; the smallest was not printed).
+- The Monte Carlo numbers (u = 8–12) are lower bounds on the game value against particular outsides, one seed
+  each (u = 12 has two).
 - p_c^{site} ≈ 0.7055 is a numerical literature value, not a rigorous bound; the ceiling statement depends on it.
 - Theorem B*'s checks are on the same small rings as `verifyB.py` (n ≤ 7); Steps 4′–5′ are algebra, checked at
   three points on series truncated at ℓ ≤ 14. Theorem B** rests on `verifyB2.py` (one program; its float part is
-  bounded by an error estimate, not by interval arithmetic). No referee has read §§3–3a.
+  bounded by an error estimate, not by interval arithmetic). The referee read §3 (B*), not §3a (B**).
 - Route 2's first bullet is a sketch, not a written proof.
 - No stepper here was compared with `reference/oracle.py`: the object is the dice surrogate; its kernel comes from
   `rigour/geom.py` (the referee rebuilt the tube's neighbour lists from `oracle.offsets` and found them identical).
