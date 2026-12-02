@@ -295,6 +295,44 @@ tables `data/qbound_*.txt`, bootstrap errors over deaths):
   reach the 120-cell question** (which needs a gain of about 10³, see "State and next steps"). The exact committor
   would allow tens to a hundred, not 10³, and computing it costs clones by the thousand where it matters (q ≈ e^−6).
 
+## Result 7. What could work instead, and what perturbing real cells costs [measured where stated]
+
+The brief's alternatives, against the findings above:
+- **Perturbing real cells at the branch point** (so that clones diverge at once instead of after two generations)
+  changes the chain, and the hidden layers are exactly where the rarity sits. Measured on the 300 death paths of the
+  63-cell face (`python3 research/blast/ffsw/qperturb.py 1 4 21 TXT STATES 0.40564,0.43454 0.4157 2048`,
+  `data/qperturb_1_4_21.txt`; 2,048 clones per state and perturbation, window k + 20 as in qpath), the death chance of
+  the clones when, at the moment of cloning, layer 4 is replaced by coins of its density ("redraw") or one random cell
+  of layer 4 is flipped ("flip one"), against the unperturbed q:
+
+  | j (generations before the boom) | 0 | 1 | 2 (fixes the boom) | 3 | 4 |
+  |---|---|---|---|---|---|
+  | mean q, unperturbed | 0.401 | 0.244 | 0.0744 | 0.00728 | 0.00026 (floor) |
+  | redraw layer 4: ratio of means | 0.66 | 0.62 | **0.12** | **0.048** | 0.18 (floor) |
+  | flip one cell of layer 4: ratio | 0.99 | 0.97 | 0.92 | **0.82** | 0.78 (floor) |
+
+  [measured; errors about 2% on the flip ratios and 8% on the redraw ratio at j = 3 (counting)] The deepest real
+  layer carries a factor 8 of the death chance at the state that fixes the boom and a factor 21 one generation
+  earlier; a single flipped cell of it costs 8–18% per branching there. A splitting that perturbed one cell per
+  branching at j = 3, 2, 1, 0 (and 4) would multiply the rate by 0.82 · 0.92 · 0.97 · 0.99 = 0.72 (0.56 with j = 4),
+  +0.33 to +0.57 in ln τ [conjectured from the per-branching ratios at 63 cells], four to seven times the 0.085 at
+  stake at 120 cells.
+- **A shallower skin (L = 4)** lets coins reach the face one generation sooner, but it is not gump (Result 2: +0.067
+  at 63 cells, +0.077 at 84). **A deeper skin (L = 6)** has the same two coin-free generations as L = 5 (the face at
+  t+3 reads layers 0–6 of t, and layer 6 is a coin layer for both) and hides more. Neither changes the obstruction,
+  which is not the delay but the spread C of q among the states a coordinate cannot tell apart.
+- **Splitting on what precedes the boom** needs a coordinate that reads the breath in layers 2–4 two to three
+  generations before the over-full face. Its ceiling is the exact committor's row of Result 6 (≤ 127 at 63 cells and
+  ≤ 61 at 84 for θ = e^−8, with C = 7–13 there because q rises by e^2–e^4 in single generations): tens, not the 10³
+  that the 120-cell question needs; and the populations, cluster scores and look-ahead faces leave 2.8 e-folds of
+  scatter in exactly that range (Result 5).
+- **[conjectured, not tried] What remains open:** importance sampling of the coins (tilt the coin bias of layers 5–6
+  towards dense during a breath, carry the likelihood ratio). It is exact; the weight's second moment per tilted
+  generation is (1 + δ²/(p(1−p)))^(2A), e.g. 5.6 for δ = 0.05 at 84 cells, so it can pay only if a tilt of a few
+  generations raises the breath's frequency by more than that; nobody has measured how dense the coins under a breath
+  are. And path-space samplers of the dice (`research/blast/noisy/`, `split-hull/`), which reached ± 0.010 on the
+  84-cell hull face with about a thousand replications, limited by a heavy-tailed law of single replications.
+
 ## State and next steps (successor, kept current; last update in the commit message)
 
 **Running** (one process each; outputs under `research/scratch/blast/ffsw/out/` and `out2/`, nothing tracked until a
