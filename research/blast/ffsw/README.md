@@ -9,8 +9,8 @@ rate, and does not do what the brief hoped: on a wrapped face it gains a factor 
 variance over plain running. **The decisive diagnostic (Results 5–7) says why, and that no coordinate of the kinds
 tried can do much better:** along real death paths the committor q (the chance that a clone of the state, on fresh
 coins, dies too) is exactly 1 for the last two generations, passes through middle values for about three generations
-(median, at 63, 84 and 96 cells), and climbs from the floor (an ordinary state) to e^−3.8, e^−4.7, e^−5.8 in the two
-generations before the over-full face is fixed, while every population the state determines looks ordinary and the
+(median, at 63, 84 and 96 cells), and climbs from the floor (an ordinary state) to e^−3.8, e^−4.7 to −5.3, e^−5.8 to
+−7.5 (two seeds) in the one or two generations before the over-full face is fixed, while every population the state determines looks ordinary and the
 coins look ordinary too: the rarity is paid in the arrangement of the hidden layers 2–4 (redrawing layer 4 alone at the
 moment the boom is fixed divides the death chance by 8, 20, 41 at 63, 84, 96 cells). The variance gain of any
 estimator that counts crossings of a level and estimates their death chance is at most 1/E[q at the crossing over death
@@ -292,13 +292,15 @@ k = 6 in the median), j = generations before the boom:
 | 63 cells: median ln q | −9.30 | −6.64 | −3.84 | −1.98 | −1.08 | −0.46 | −0.19 |
 | 84-cell tube: median ln q | ≤ −11 | −9.01 | −4.70 | −2.76 | −1.35 | −0.94 | −0.41 |
 | 96-cell tube: median ln q | ≤ −11 | ≤ −11 | −5.82 | −3.22 | −2.02 | −1.27 | −0.70 |
+| second seeds, 84 / 96 cells | ≤ −11 / ≤ −11 | −9.01 / ≤ −11 | −5.26 / −7.51 | −3.01 / −4.01 | −1.68 / −2.12 | | |
 
 Per death (quantiles in `qpathtab_*`): the last k with q ≥ 1/2 has median 5, 5, 4 (63, 84, 96 cells); the number of
 generations with 0.1 < q < 0.9 has median 3 at all three (mean 3.41, 3.74, 3.48); the largest one-generation rise of
 ln q has median 4.14, 4.74, 5.07, about 0.45 of the whole rise, two generations before the boom (median). The 96-cell
 tube (1,17),(0,32): `ffsw 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 20 32768 40 …` (100 deaths;
 `data/qpath_1_17_32_L5.txt`, `data/qpathtab_1_17_32.txt`). [measured] The steepest step grows with the face, by about
-0.045 per cell; the state that fixes the boom sits at ln q = −3.84, −4.70, −5.82.
+0.045 per cell; the state that fixes the boom sits at ln q = −3.84, −4.70 (second seed −5.26), −5.82 (−7.51): the
+median of a hundred-odd paths moves by half an e-fold or more between seeds.
 - **[measured] A second, independent run agrees**: the predecessor's aggregate commitment table (`ffsw 1 4 21 commit 81
   20000000 5 0.40576,0.43457 4000 64`, mode `commit`, 4,000 deaths, 64 clones a state; `data/commit_1_4_21_L5.txt`)
   has mean p = 0.709, 0.462, 0.277, 0.166, 0.108, 0.073 at k = 4 … 9 against 0.722, 0.472, 0.258, 0.164, 0.114, 0.077
