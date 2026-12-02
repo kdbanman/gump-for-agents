@@ -292,7 +292,31 @@ published rows there are +0.016 ± 0.012 and +0.013 ± 0.018].
 
 ## 9. Tests of the reading on numbers it had not seen [measured; forecasts in `PREDICTIONS.md`]
 
-TESTS_PLACEHOLDER
+**(a) The 2D relative** (B34/S234 on the range-2 cross, `research/toy2d`; here `toy4.c`, a strip 20 wide and 16
+rows deep, the watched edge row 0; `validate_toy.py 300` → `TOY VALIDATION PASSED`: the stepper against a numpy
+step written from the rule, a swapped neighbour, the coins, the chain). Its importance sum was computed from its own
+joint law WITHOUT coins and committed (block 8b) before any coin row ran:
+
+| rows 1 … 5, relative to row 2 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| importance sum (`toyanswer.py`) | +0.73 | 1 | −0.129 | −0.075 | +0.016 |
+| measured: Δ with that row alone coins (`row1` … `row5`, 10⁶ generations, ± 0.005 to 0.007) | +0.9355 | +0.7016 | +0.1102 | +0.0749 | +0.0129 |
+| the same relative to row 2 | 1.33 | 1 | 0.157 | 0.107 | 0.018 |
+
+Chain: rows ≥ 3 coins +0.1002 ± 0.005, rows ≥ 4 coins +0.0665 ± 0.005 (reference 9.1649 ± 0.0018, both edges of the
+strip without coins; `python3 research/blast/four/toycollect.py`). **In the relative the cliff is one row deeper,
+where its own importance sum put it**: row 3 : row 4 = 1.47 ± 0.12 (sum: 1.7; gump's layers 3 : 4 = 16), row 4 :
+row 5 = 5.8 (sum: 4.7), and four real rows over coins keep 66% of the three-row excess (gump: 3%). "Three layers
+below the face" is a fact about gump's neighbourhood and rule, not about faces. The sum fails on the order of the two
+rows the edge reads itself (row 1 costs 1.33 of row 2; the sum says 0.73). As in gump, coins in all deeper rows cost
+less than coins in the first of them alone (+0.100 against +0.110; +0.0665 against +0.0749).
+
+**(b) Gump's link costs from δ** (forecasts 16, 17 and section 6): `E12` predicted +0.096, measured +0.122 ± 0.004;
+δ(2←3) in the chain where layer 3 cannot hear layer 2: 0.50 of gump's (forecast: between 0.3 and 0.75).
+
+**(c) The face's answer to one cell** (`NZD_DAMAGE`; forecasts 33, 34): DMG_PLACEHOLDER
+
+**(d) Forcing a layer's cells** (`NZD_PROP`; forecasts 27–30): PROP_PLACEHOLDER
 
 ## What `Four.lean` asserts, in words [proved; kernel-checked, no `sorry`]
 
