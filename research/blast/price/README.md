@@ -1,6 +1,6 @@
 # research/blast/price: where the hull face's constant comes from (agent `price` 05:48–06:37 UTC; successor 06:38–11:05 UTC, 2026-12-02)
 
-Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (20 blocks, each committed before
+Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (24 blocks, each committed before
 its numbers) and their scores: `PREDICTIONS.md`, scores also below. Bulk output: `research/scratch/blast/price/`; what
 the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`, `pkr_*.txt`), so
 `fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
@@ -16,7 +16,9 @@ living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2147/0.2156 an
 drift (0.14). The drift on the hull is the rim leaving the thin face (all of it from 45 to 63 cells; from 63 to 84 it predicts +0.023 for +0.018 measured). Rimmed against wrapped: the
 order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is in the laws at equal size, whose
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
-(its crash: boom and bust); the rest is in opposite drifts. Why the laws differ is not explained.
+(its crash: boom and bust); the rest is in opposite drifts. Over 84 → 108 the three vessels split exactly into fixed
+law + drift as hull 0.2115 + 0.0050, wide wrapped 0.2079 + 0.0005, tube 0.2074 − 0.0058: the laws at equal size set
+the hull apart, the drifts order all three. Why the laws and drifts differ is not explained beyond the hull's rim.
 
 ## In brief (successor; state at 10:15 UTC; a third 84-cell hull seed pending)
 
@@ -29,7 +31,7 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    how much the law of the larger face is worth more). In Cramér–Lundberg form (1/A)Σ_p θ(p) = ramp (x = p/A ≥ 0.25)
    + thin (x < 0.25), θ(p) the root of E[e^(−θ(p'−p)) | p] = 1; V is the slope of that sum in A (the "ladder price")
    less a finite-step loss (a fall is one large step, not a ladder of small ones).
-2. **Where the hull face's constant comes from, in numbers [measured; two seeds at 84 cells, one elsewhere].** The law
+2. **Where the hull face's constant comes from, in numbers [measured; two seeds at 63, 84, 108 cells].** The law
    of the 84-cell face (two long runs, 313 deaths, pooled ln τ 18.18 ± 0.06) is worth **V = 0.2116 ± 0.0008** per cell
    (fixed-law slope 84 → 108; seeds 0.2125, 0.2109; 0.2124 at 108 → 135). In slope terms (`fx.py account f13:11`):
    **V = ladder 0.2283 − finite steps 0.0167**, the ladder price being ∫Θ(x)dx, the sum of the Cramér roots over the
