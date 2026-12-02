@@ -23,7 +23,7 @@ P6 MISS: among the outsides tried the empty one (and the full one, which is empt
 hostile (0.0012 and 0.0009 at L = 4 against 0.0003–0.0007 for product measures and the XY pattern).
 Record: 4 hits, 1 miss, 1 undecided.
 
-## 2026-12-02 05:20 UTC (before any run of `sweep.py`)
+## 2026-12-02 05:13 UTC (before any run of `sweep.py`; commit 4b43fb0)
 
 Idea under test (README, "the sweep price"): the certificate that N1–N3 leave open is w = 1 − exp(−κ·area of the
 living phase); exp(−κ·area) is a supermartingale at a straight boundary iff κ is below the root κ* of the boundary's
@@ -35,3 +35,23 @@ P7. Tube (1,1),(0,D) of the surrogate: 2v/D of its front, per unit cell of lengt
 P8. The root of the measured exponential moment (not the Gaussian value) lies within 15% of 0.585. Probability 0.30.
 P9. Wide front (16 unit cells long, untwisted torus): 2v/(3D) per cell lies in [0.15, 0.35]. Probability 0.50.
     It lies below the wide-torus slope 0.2524 per cell measured at 27–48 cells. Probability 0.50.
+
+Scored 05:25 UTC (`python3 sweep.py tube 1 1 420 300 3000 2`; `python3 sweep.py front 230 Nb 250 3000 Nb`):
+P7 MISS: 2v/D = 1.78 per unit of length on the tube (1,1) (v = 0.354, D = 0.396): three times the measured price.
+The front's increments are far from Gaussian: one-generation die-backs of g units have probability about
+0.0032·0.45^(g−3) (g = 3…12).
+P8 HIT, weakly: the root of E exp(−κ·increment) = 1 is 0.624 (lag 1), 0.642 (lag 2), 0.664 (lag 5; thin sample), i.e.
+7–14% above 0.585; the tube's own slope of ln τ is 0.694, 0.680, 0.674 at D = 12–16 and falling.
+P9: pending (wide fronts): Gaussian 2v/(3D) = 0.62, 0.86, 0.92 per cell at 2, 3, 4 unit cells of front: outside [0.15, 0.35].
+
+## 2026-12-02 05:26 UTC (before any run of `sweep.py clone`)
+
+The lag-1 roots assume independent increments. The cloning estimate of Λ(κ) = lim (1/t) ln E exp(−κ(r_t − r_0)) does
+not. Claim under test: the price per unit of length of a long tube is the root κ* of Λ (Cramér–Lundberg), and κ* is
+at most every other price (a front can retreat by any local route). Rigour's slopes of ln τ per unit of length at
+the largest sizes: (1,0): 0.17 and falling; (1,1): 0.674 and falling; (2,0): 1.51 ± 0.03 then 1.21 ± 0.13;
+(3,0): 2.22 ± 0.02, 2.34 ± 0.07.
+P10. Cloned κ* of the tube (1,1) lies in [0.58, 0.68]. Probability 0.60.
+P11. Cloned κ* of (2,0) lies in [1.40, 1.65]. Probability 0.60.
+P12. Cloned κ* of (3,0) lies in [2.0, 2.5], below its lag-1 root 3.0. Probability 0.50.
+P13. Cloned κ* of the girth-one tube (1,0) lies in [0.10, 0.17]. Probability 0.60.
