@@ -136,16 +136,11 @@ theorem wLayer_mem_real {j : ℕ} (hj : j < d) {p : Pt} (hp : p ∈ wLayer H D j
   · exact Or.inl hp
   · exact Or.inr ⟨j, by omega, hp⟩
 
-theorem ofTorus_real_dot {p : Pt} (hp : p ∈ (ofTorus H K D d).real) :
+theorem ofTorus_real_dot (hd : 1 ≤ d) {p : Pt} (hp : p ∈ (ofTorus H K D d).real) :
     ∃ j : ℕ, j < d ∧ d111.dot p = 1 - 2 * (j : ℤ) := by
   simp only [ofTorus, List.mem_append, List.mem_flatMap, List.mem_range] at hp
   rcases hp with hp | ⟨j, hj, hp⟩
-  · refine ⟨0, ?_, by rw [wLayer_dot hp]; simp⟩
-    by_contra h0
-    have : d = 0 := by omega
-    subst this
-    simp at *
-    exact absurd hp (by simp [wLayer]; omega) |>.elim
+  · exact ⟨0, by omega, by rw [wLayer_dot hp]; simp⟩
   · exact ⟨j + 1, by omega, by rw [wLayer_dot hp]⟩
 
 theorem ofTorus_coin_dot {p : Pt} (hp : p ∈ (ofTorus H K D d).coin) :
@@ -176,7 +171,7 @@ theorem ofTorus_cfg_layer (hH : 0 < H) (hD : 0 < D) (hd : 1 ≤ d) (hR : ℤ →
       (3 - 2 * (d : ℤ) ≤ d111.dot q ∧ d111.dot q ≤ 1) := by
     constructor
     · intro hm
-      obtain ⟨j, hj, e⟩ := ofTorus_real_dot hm
+      obtain ⟨j, hj, e⟩ := ofTorus_real_dot hd hm
       rw [ofTorus_red_dot] at e
       omega
     · rintro ⟨h1, h2⟩
@@ -335,7 +330,7 @@ theorem ofTorus_firewall_iff (hH : 0 < H) (hD : 0 < D) (hd : 1 ≤ d) :
       constructor
       · intro h i hi hb
         have hm := (ofTorus H K D d).cell_mem hi
-        obtain ⟨j, hj, e⟩ := ofTorus_real_dot hm
+        obtain ⟨j, hj, e⟩ := ofTorus_real_dot hd hm
         by_contra hle
         exact h i hi hb ⟨j, by omega, hj, e⟩
       · intro h i hi hb ⟨j, h1, h2, e⟩
@@ -360,12 +355,12 @@ theorem hLayer_mem_real {j : ℕ} (hj : j < d) {p : Pt} (hp : p ∈ hLayer R j) 
   · exact Or.inl hp
   · exact Or.inr ⟨j, by omega, hp⟩
 
-theorem ofHull_real_dot {p : Pt} (hp : p ∈ (ofHull R d).real) :
-    ∃ j : ℕ, (j < d ∨ j = 0) ∧ d111.dot p = (R : ℤ) - 2 * (j : ℤ) := by
+theorem ofHull_real_dot (hd : 1 ≤ d) {p : Pt} (hp : p ∈ (ofHull R d).real) :
+    ∃ j : ℕ, j < d ∧ d111.dot p = (R : ℤ) - 2 * (j : ℤ) := by
   simp only [ofHull, List.mem_append, List.mem_flatMap, List.mem_range] at hp
   rcases hp with hp | ⟨j, hj, hp⟩
-  · exact ⟨0, Or.inr rfl, by rw [hLayer_dot hp]; simp⟩
-  · exact ⟨j + 1, Or.inl (by omega), by rw [hLayer_dot hp]⟩
+  · exact ⟨0, by omega, by rw [hLayer_dot hp]; simp⟩
+  · exact ⟨j + 1, by omega, by rw [hLayer_dot hp]⟩
 
 theorem ofHull_coin_dot {p : Pt} (hp : p ∈ (ofHull R d).coin) :
     d111.dot p = (R : ℤ) - 2 * (d : ℤ) ∨ d111.dot p = (R : ℤ) - 2 * (d : ℤ) - 2 := by
@@ -395,7 +390,7 @@ theorem ofHull_cfg_layer (hR : R % 2 = 1) (hd : 1 ≤ d) (t : ℤ → Bool) {q :
   have hreal : q ∈ (ofHull R d).real ↔ ((R : ℤ) - 2 * ((d : ℤ) - 1) ≤ d111.dot q ∧ d111.dot q ≤ R) := by
     constructor
     · intro hm
-      obtain ⟨j, hj, e⟩ := ofHull_real_dot hm
+      obtain ⟨j, hj, e⟩ := ofHull_real_dot hd hm
       omega
     · rintro ⟨h1, h2⟩
       obtain ⟨j, hj⟩ : ∃ j : ℕ, d111.dot q = (R : ℤ) - 2 * (j : ℤ) := ⟨(((R : ℤ) - d111.dot q) / 2).toNat, by omega⟩
@@ -560,7 +555,7 @@ theorem ofHull_firewall_iff (hR : R % 2 = 1) (h9 : 9 ≤ R) (hd : 1 ≤ d) :
       constructor
       · intro h i hi hb
         have hm := (ofHull R d).cell_mem hi
-        obtain ⟨j, hj, e⟩ := ofHull_real_dot hm
+        obtain ⟨j, hj, e⟩ := ofHull_real_dot hd hm
         by_contra hle
         exact h i hi hb ⟨j, by omega, by omega, e⟩
       · intro h i hi hb ⟨j, h1, h2, e⟩
