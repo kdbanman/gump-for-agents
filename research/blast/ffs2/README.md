@@ -120,11 +120,12 @@ ratio to the unconditional fall rate (falls per exposure lane-generation: 4.69e-
 - The death's fall (largest one-generation drop in the last 25 generations): 26.2 → 13.8 (45 cells, 2,475 deaths),
   35.9 → 19.0 (63, 308), a median 6–7 generations before death. Only 44% ± 1% (45) and 39% ± 3% (63) of deaths
   have a fall by my definition in their last 25 generations; mean F before death: 21.5 at lag 25 (P̄ 21.6), 20.3 at
-  lag 14, 17.4 at 9, 11.4 at 5 (45 cells). At 45 cells the death's fall is as predictable as any fall: from 4
-  generations before, 0.29 of redraws land at or below it among those that are falls by definition (996 deaths)
-  against 0.19 for all falls; the layers swing the same way (layer 1: 17.8 at s−2, 22.4 at s−1, 11.5 at s).
-- With my fall: ln(rate) changes by −1.12 from 45 to 63 cells while ln τ changes by +3.81, so P(death | fall)
-  carries about 2.7 of the 3.8 nats (counting the fraction of deaths with a fall, 0.44 and 0.39).
+  lag 14, 17.4 at 9, 11.4 at 5 (45 cells). At 45 cells the death's fall is no less predictable than any fall: when
+  it is a fall by definition (996 of 2,475 deaths) redraws from 4 generations before reproduce it 0.29 ± 0.01 of the
+  time, against 0.19 for all falls; the layers swing the same way (layer 1: 17.8 at s−2, 22.4 at s−1, 11.5 at s).
+  `falls/f45_d4b.sum`.
+- With my fall: ln(rate) changes by −1.12 from 45 to 63 cells while ln τ changes by +3.81; with the fraction of
+  deaths that have a fall (0.44, 0.39), P(death within 25 generations | fall) carries 2.8 of the 3.8 nats.
 
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
@@ -282,30 +283,14 @@ death per 10 s.
 5. Replications inside one process re-soup the main lanes: 200 of each GENS generations are ageing, not exposure.
 6. Jobs must write under `research/scratch/blast/ffs2/` (the PI's rule); `row.sh` does and copies at the end.
 
-### With three more hours, in order
+### Part B's open items, as resolved by Part A
 
-1. Validate the final source for 1,000 generations (not done: only 60 at R = 9).
-2. Read the running job's two rows (below): does the minimum of the forecasts 4..8 or 4..12 beat k = 4 (0.146)?
-3. 84 cells, d = 4 at ± 0.02 with the best importance, against a brute-force row of the same chain (≈ 1 hour of one
-   core for ± 0.05) and against gump's 18.141; then d = 6 (needs its own k) and d = 5.
-4. Measure how the scatter of one replication grows from 84 to 108 cells before spending on 108; quote 108 only if
-   it stays under 0.3.
-5. For 135 cells a better importance function is needed. The one I would build: record, for the states that cross
-   the level where diversity is lost, the share of their copies that reach the next levels, and regress it on the
-   populations of depths 0–3 and on forecasts at 2, 4, 6 generations (a fitted committor); splitting on that.
-   Averaging the forecast over several reference fields is the cheap first variant.
-6. Only then read `research/blast/ffs/README.md` and compare row by row.
-
-### Running when I stopped
-
-PID 24250, `/bin/sh research/scratch/blast/ffs2/tune13b.sh` (child `rs3 13 pilot/run …`, niced, one core), started
-05:27 UTC, expected to finish by about 05:55 UTC. It writes only under `research/scratch/blast/ffs2/`:
-`tune13b_K8_i4_D6{_pilot,}.txt`, `tune13b_K12_i4_D6{_pilot,}.txt`, summary lines in `tune13b.log`, `tune13b.done` at
-the end. Each is 84 cells, d = 4, T = 30,…,0, pilot 7 × 8,000, then 8 × 10,000 generations, seed 1312, with
-`RS_LOOK=8 RS_LMIN=4 RS_LDEP=6` and `RS_LOOK=12 RS_LMIN=4 RS_LDEP=6`. Compare its "sd of one replication" with 0.146.
-Interim look at 05:37 UTC (4 of 8 replications of the first row, no ln τ read): the scatter of the crossing counts
-at the three deepest levels is 0.19, 0.29, 0.20 against 0.13 for k = 4, so the minimum over forecasts 4..8 does not
-look better [measured on 4 replications; not a result].
+1. The 1,000-generation validation of the final source: done, passed (A1).
+2. The job running at 05:45 (84 cells, d = 4, `RS_LOOK=8 RS_LMIN=4 RS_LDEP=6`, pilot seed 1311, run seed 1312,
+   8 × 10,000 generations): ln τ 18.105 ± 0.077, sd of one replication 0.217 against 0.146 for k = 4: the minimum of
+   the forecasts does not help. The second configuration (k = 12) was not run (its script was stopped).
+   `collect.py research/scratch/blast/ffs2/tune13b_K8_i4_D6.txt` (scratch; the summary is quoted only here).
+3. The rest of that list (84-cell rows at d = 4, 5, 6 to ± 0.02, 108, 135, a fitted committor): see Part A's status.
 
 ## Forecasts scored (`PREDICTIONS.md`, commit ce2905b)
 

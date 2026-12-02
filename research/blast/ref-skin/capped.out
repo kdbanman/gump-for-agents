@@ -1,3 +1,8 @@
 hull 5 4: real 78, coins 36, coin neighbours per real cell [0, 1, 2, 3]
   life 268: alive at 2000, layer populations {5: 3, 3: 3, 1: 0, -1: 0}; fixed by every coin pattern: True
      live cells: [(3, 0, 0), (4, -1, 0), (4, 0, -1), (4, 0, 1), (4, 1, 0), (5, 0, 0)]
+400 lives: {'death': 398, 'firewall': 1, 'capped': 1}
+
+real	0m34.746s
+user	0m15.283s
+sys	0m0.057s

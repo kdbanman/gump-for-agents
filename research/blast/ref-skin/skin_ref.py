@@ -475,8 +475,45 @@ def thin4(lists):
     chain_rate(rows, M, A, f"{tag} killed at the empty skin (F = A = {A})")
 
 
+def check_reads(lists):
+    """What each real cell reads: real, coin, outside the hull / above the face (dead in gump by T2), or a cell of
+    the vessel that is neither real nor coin (would be a cell silently held dead)."""
+    for tag, (real, coin) in lists.items():
+        s = skin_of(tag)
+        cnt = {"real": 0, "coin": 0, "dead (outside hull / above face)": 0, "SILENT": 0}
+        deep = {"coin": 0, "dead (outside hull / above face)": 0, "other": 0}
+        if s[0] == "hull":
+            R, d = s[1], s[2]
+            rs, cs = set(real), set(coin)
+            for p in real:
+                for o in oracle.offsets(orient(p)):
+                    q = tuple(p[i] + o[i] for i in range(3))
+                    k = ("real" if q in rs else "coin" if q in cs else
+                         "dead (outside hull / above face)" if abs(q[0]) + abs(q[1]) + abs(q[2]) > R else "SILENT")
+                    cnt[k] += 1
+                    if sum(p) == R - 2 * (d - 1) and sum(q) < sum(p):
+                        deep[k if k != "real" and k != "SILENT" else "other"] += 1
+        else:
+            H, K, D, d = s[1:]
+            rc = {tclass(p, H, K, D) for p in real}
+            cc = {tclass(p, H, K, D) for p in coin}
+            for p in real:
+                for o in oracle.offsets(orient(p)):
+                    q = tuple(p[i] + o[i] for i in range(3))
+                    cl = tclass(q, H, K, D)
+                    k = ("real" if cl in rc else "coin" if cl in cc else
+                         "dead (outside hull / above face)" if sum(q) > 1 else "SILENT")
+                    cnt[k] += 1
+                    if sum(p) == 1 - 2 * (d - 1) and sum(q) < sum(p):
+                        deep[k if k != "real" and k != "SILENT" else "other"] += 1
+        print(f"{tag}: neighbour reads of real cells {cnt}; deepest layer's reads below it {deep}")
+
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what == "reads":
+        lists, *_ = parse_eval()
+        check_reads(lists); return
     if what == "surv":
         lists, *_ = parse_eval()
         surv_check(lists); return
