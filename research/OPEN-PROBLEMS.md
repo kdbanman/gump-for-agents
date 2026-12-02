@@ -142,7 +142,14 @@ how sure we are, and what would settle it. Remove an item when it is settled (an
    code, which sits on the straight line and inside that fit's forecasts; and seeds at 120 and 126 cells scatter
    more than counting allows, which is not understood: notebook 2026-11-20; final rows, notebook 2026-12-02: a
    gentle fall of the tube's price, 0.1978 ± 0.0025 from 108 to 132 cells, and the scatter between runs confirmed
-   on both codes at p about 10⁻⁴, still unexplained); (r) why fresh coins under a hull face lengthen its life: directly under it they nearly
+   on both codes at p about 10⁻⁴, still unexplained). **A candidate floor and mechanism for that fall (notebook
+   2026-12-02, the front-sweep exponent refereed; CLAIMS FS1 to FS4):** the free front of an empty band on a
+   12-tube is pushed back at 0.192 ± 0.001 a cell (30 to 60 cells; 0.188 ± 0.003 at 48 to 84), below every tube
+   price measured, in the chain and in gump alike. Open: whether die-backs of every length cost that (nothing is
+   known beyond 84 cells; it is the hypothesis the other session's upper bound rests on); whether tubes of 150
+   to 200 cells price at 0.19 to 0.195 and die with a band visible beforehand (a forecast that can fail; no such
+   lifetime is within reach of brute force); how often a band nucleates by itself in a living tube; whether the
+   two inequivalent fronts of the (4,0) and (1,3) tubes have different slopes (2.2 errors now); (r) why fresh coins under a hull face lengthen its life: directly under it they nearly
    double it, the first two layers carry five sixths of the effect, six layers down nothing is left (CLAIMS X4, X5,
    X7; notebook 2026-11-18 and 2026-11-19, noisy hull). The control is run (2026-11-24, the other
    session; rebuilt 2026-12-02, three programs; CLAIMS X11): with the coins at the density of the layer they

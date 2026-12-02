@@ -4937,3 +4937,90 @@ section 10 (8 core-hours); the lead's: `python3 research/audit/blastdeath/lead_c
 21, 22; 45 min each), `… 9 shift:0.10 23 4000000`, `… 9 shift:-0.10 24 4000000`, `… 9 0 31 1600000` (and 32),
 `LEAD_DO=4 … 9 1 41 1600000`, `LEAD_DO=4 … 9 0 42 1600000`; outputs kept in `research/audit/blastdeath/lead_out/`;
 `python3 research/audit/blastdeath/lead_pool.py` prints the comparison (`lead_pool_out.txt`).
+
+## 2026-12-02: the other session's front-sweep exponent refereed from outside: the front of an empty band on a 12-tube is pushed back at 0.192 a cell, below every tube price measured; the bound it would give is still a conjecture; the agreement at loop² 16 was a window
+
+The third outside review of that session's results of 2026-12-02 (`research/blast/b2drift/SWEEP.md`). Reviewer: a
+subagent of the lead with its own stepper `sw.c` (bit-sliced C from `docs/AUTOMATON.md`; every generation lifted
+with its coins onto a covering cubic torus and compared with `reference/oracle.py` cell for cell: 12 cases equal,
+3 negative controls fail); none of the session's programs was run. Report:
+`research/audit/REVIEW-blast-sweep.md`; code, seeds and kept counts: `research/audit/blastsweep/`.
+
+**The object.** Gump's tube with one short loop (loop² 12: the slab (2,2),(0,D), eight {111} layers, 6 face cells
+to a unit of the axial coordinate), as the skin chain with five real layers over coins or as gump itself. The face
+is emptied on a band; the front is the last unit that carries a live face cell. It advances at half a unit a
+generation and is thrown back in die-backs. ψ(x) is the share of starts from which the front is pushed back x units
+or more before it has advanced 3. The session's claim: −ln ψ falls at 0.1956 ± 0.0014 a cell over 18 to 48 cells,
+below the tubes' lifetime slope (0.2016 to 0.2020 at 84 to 108 cells; CLAIMS WL7), so a long tube would die more
+cheaply by a band sweeping round than by the flash that kills the tubes measured so far.
+
+| the session's claim | verdict | theirs | the reviewer's |
+|---|---|---|---|
+| the ruin curve's slope, loop² 12, 18 to 48 cells | stands, reworded | 0.1956 ± 0.0014 (2.3·10⁷ starts) | 0.1936 ± 0.0002 by their estimator (2.0·10⁹ starts); 0.1935 ± 0.0003 in gump itself |
+| it is below the tubes' price by 0.0062, 4.5 errors | stands as a difference of two numbers | 0.0062 ± 0.0014 | 0.0081 ± 0.0006 against 84 to 108 cells; 0.0043 ± 0.0025 against the tubes' chord at 108 to 132 |
+| at loop² 16 the front (0.2053 ± 0.0022, 24 to 60 cells) agrees with the tubes' 0.2072 | the number stands, the agreement does not | 0.2053 ± 0.0022 | 0.2065 ± 0.0004 over that window, which has a bend in it; 0.1929 ± 0.0013 over 36 to 72 cells |
+| the front's exponent bounds the long-tube price from above | not decided: a conjecture, as they label it | argued | two of its hypotheses tested and passed; the one that carries it untested |
+| the front's profile; a die-back is a thinning with no boom | stands | | reproduced to three digits |
+
+**What the front's number is** [measured; two independent programs for the reviewed window, the reviewer's for the
+rest; the lead's re-run and refit below]. The session's 0.1956 was a draw 1.4 of its own errors high. Its fit is
+weighted by the counts, so it reads the curve at 18 to 30 cells, and there the slope still depends on how a start
+is chosen: 0.199 from ladder starts, 0.198 the generation after an advance, 0.183 after a standstill, 0.182 after a
+retreat. From 30 cells on it does not: 0.192 ± 0.001 over 30 to 60 cells whatever the barrier (1 to 8 units or
+none), the start law, the age of the front (20 to 280 generations after the cut, or a tube tens of thousands of
+generations old), chain or gump, a wall or a second real front, and for the mirror front. Deeper, on 1.7·10¹⁰
+starts, there is no steepening: 0.1900 ± 0.0010, 0.1878 ± 0.0019, 0.184 ± 0.003 over 48 to 72, 54 to 78 and 60 to 84
+cells (chain and gump pooled; the chain alone falls, gump alone does not, and the errors there are probably 1.2 to
+1.5 times too small). So the front is pushed back at about 0.19 a cell and perhaps less with depth; the tubes die
+at 0.2044 (54 to 84 cells), 0.2016 (84 to 108), 0.1974 ± 0.0012 (108 to 120). Both are local slopes that fall with
+size, read at different sizes, and they are approaching each other.
+
+**Other girths.** On the loop² 16 tube (4,0) the session's window of 24 to 60 cells straddles a bend (0.2095 from
+24 to 36 cells, 0.193 beyond); over 36 to 72 cells the front reads 0.1929 ± 0.0013 in the chain and 0.1946 ± 0.0016
+in gump, 0.014 below those tubes' 0.2072, a larger gap than at loop² 12 and not an agreement. On (1,3), loop² 13:
+0.1965 ± 0.0005 over 18 to 42 cells (theirs 0.1935 ± 0.0039) and 0.1932 ± 0.0019 over 30 to 60. From 30 to 36 cells
+on, the three girths' fronts read 0.192, 0.193 and 0.1935: no ordering by girth. Not in the session's write-up:
+the (4,0) and (1,3) tubes each have two inequivalent fronts [proved by the reviewer from the symmetry: no
+layer-preserving symmetry reverses their axis, while on (2,2) the exchange of i and j does]; on (4,0) the other
+front is pushed back 0.74 times as often and is 1.5% faster. Whether their slopes differ is not settled
+(0.1966 ± 0.0010 against 0.1935 ± 0.0010, 2.2 errors).
+
+**The bound** [conjectured by the session; the hypotheses listed and some tested by the reviewer]. "A long tube can
+die by a band whose two fronts retreat, so its price per cell is at most the front's exponent." What it needs: a
+band between two real fronts reaches every width at the front's marginal price (a large-deviation statement, and
+the same thing as the curve keeping its slope at every depth); two fronts sharing the layers under the band behave
+as two independent ones; nucleating the band and killing the last living stretch cost a constant. Tested and
+passed: a real band of two fronts in one ring against pairs of independent fronts, 0.2038 ± 0.0002 against
+0.2043 ± 0.0001 over 18 to 48 cells in the chain and 0.2041 against 0.2041 in gump, and where independence errs
+(30 to 60 cells: 0.1926 ± 0.0007 against 0.1944 ± 0.0002) it errs towards the bound; a fresh band of 3 units widens
+2 to 4% less often than two independent fresh edges; an isolated stretch of 4 to 9 units dies at 0.1960 ± 0.0010 a
+cell; the chain's front is gump's (ψ about 1% lower at 1 to 6 units, the same slopes). Untested: die-backs of every
+length at the price seen at 24 to 84 cells. Without it the data say only that −ln ψ(x)/x is 0.214 (chain) and 0.217
+(gump) at 84 cells, above every tube price. The session's prediction that the 12-tubes' price must fall below
+0.2016 was already met by the rows at 108 to 132 cells and does not discriminate. The data support "a different
+number, and a lower one", not yet "a bound".
+
+**What this does to the lead's table of tubes** [reading; nothing re-measured]. The gentle fall of a long 12-tube's
+price (WL7, WL11: 0.2044, 0.2016, 0.197 a cell from 54 to 132 cells) now has a candidate floor, about 0.19, and a
+candidate mechanism for the fall: the share of deaths by a sweeping band growing with length. The session's own
+estimate puts that share at about 6% at 120 cells. It is a forecast that can fail: if the front's curve keeps its
+slope, tubes of 150 to 200 cells should price at 0.19 to 0.195 a cell and die with a band visible beforehand.
+
+**The lead's check** [measured]. `sh research/audit/blastsweep/validate.sh` re-run: 12 passed, 3 negative controls
+failed, output identical. Fresh seeds with the reviewer's program (990001 to 990004 chain, 990101 to 990104 gump;
+3.3·10⁸ starts each), fitted with the lead's own few lines (`research/audit/blastsweep/lead_fit.py`): 0.1930 ± 0.0004
+(chain) and 0.1935 ± 0.0004 (gump) over 18 to 48 cells; 0.1897 ± 0.0013 and 0.1921 ± 0.0012 over 30 to 60. The same
+fit on the reviewer's kept counts returns its figures for every window quoted above (`lead_fit_out.txt`), with
+errors up to 1.3 times its own at depth. The lead did not write a stepper of its own for the tube: the two
+independent programs here are the session's and the reviewer's.
+
+**Not checked.** The session's compound model, cloning, splitting, the surrogate and its girth-6 row; any tube
+lifetime (the slopes are the ledger's as they stand); anything beyond 84 cells of die-back; a band with one front
+of each kind on (4,0) or (1,3); a band emptied through all eight layers in gump; other coin densities.
+
+Reproduce: `sh research/audit/blastsweep/validate.sh` (3 min); `cd research/audit/blastsweep && ./run.sh c12 4 &&
+./analyse.sh c12` (35 core-minutes, 5 GB of scratch; the other sets as in the README); any window from the kept
+counts: `python3 research/audit/blastsweep/lead_fit.py 6 5 10 research/audit/blastsweep/results/hist/c12.a3
+research/audit/blastsweep/results/hist/c12L_all.a3`; the lead's fresh seeds:
+`research/scratch/audit_sweep/bin/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 990001 1 1 OUT` (gump: `… 200 8 0 0
+3 45 …`), `…/an front 3 60 20 100 0 OUT`, kept as `results/hist/lead_c12.a3` and `lead_g12.a3`.

@@ -1,0 +1,37 @@
+# the lead's check of the front-sweep review, 2026-12-02: fresh seeds 990001-990004 (chain) and 990101-990104 (gump) run with the reviewer's sw, counted with its an (front 3 60 20 100 0), fitted with lead_fit.py; then the reviewer's kept counts fitted with lead_fit.py
+## fresh seeds
+3.318e+08 starts, 64 blocks, window 18-48 cells: weighted slope 0.1930 +- 0.0004, chord 0.1907 +- 0.0009 per cell; ln psi at x=3..8: -5.663 -6.829 -7.985 -9.130 -10.276 -11.385; events at x=8: 3769
+3.318e+08 starts, 64 blocks, window 30-60 cells: weighted slope 0.1897 +- 0.0013, chord 0.1873 +- 0.0030 per cell; ln psi at x=5..10: -7.985 -9.130 -10.276 -11.385 -12.509 -13.604; events at x=10: 410
+3.318e+08 starts, 64 blocks, window 18-48 cells: weighted slope 0.1935 +- 0.0004, chord 0.1930 +- 0.0009 per cell; ln psi at x=3..8: -5.679 -6.845 -8.006 -9.152 -10.306 -11.468; events at x=8: 3469
+3.318e+08 starts, 64 blocks, window 30-60 cells: weighted slope 0.1921 +- 0.0012, chord 0.1935 +- 0.0037 per cell; ln psi at x=5..10: -8.006 -9.152 -10.306 -11.468 -12.656 -13.812; events at x=10: 333
+## kept counts, loop2 12, chain / gump / both, short and long runs pooled
+1.096e+10 starts, 1280 blocks, window 18-48 cells: weighted slope 0.1937 +- 0.0001, chord 0.1930 +- 0.0002 per cell; ln psi at x=3..8: -5.665 -6.831 -7.994 -9.141 -10.301 -11.456; events at x=8: 116082
+5.800e+09 starts, 672 blocks, window 18-48 cells: weighted slope 0.1933 +- 0.0001, chord 0.1925 +- 0.0002 per cell; ln psi at x=3..8: -5.677 -6.842 -8.002 -9.146 -10.298 -11.452; events at x=8: 61622
+1.676e+10 starts, 1952 blocks, window 18-48 cells: weighted slope 0.1935 +- 0.0001, chord 0.1928 +- 0.0001 per cell; ln psi at x=3..8: -5.669 -6.835 -7.997 -9.142 -10.300 -11.455; events at x=8: 177704
+1.096e+10 starts, 1280 blocks, window 30-60 cells: weighted slope 0.1919 +- 0.0002, chord 0.1915 +- 0.0005 per cell; ln psi at x=5..10: -7.994 -9.141 -10.301 -11.456 -12.605 -13.740; events at x=10: 11826
+5.800e+09 starts, 672 blocks, window 30-60 cells: weighted slope 0.1913 +- 0.0003, chord 0.1913 +- 0.0008 per cell; ln psi at x=5..10: -8.002 -9.146 -10.298 -11.452 -12.594 -13.740; events at x=10: 6254
+1.676e+10 starts, 1952 blocks, window 30-60 cells: weighted slope 0.1917 +- 0.0002, chord 0.1914 +- 0.0004 per cell; ln psi at x=5..10: -7.997 -9.142 -10.300 -11.455 -12.601 -13.740; events at x=10: 18080
+1.096e+10 starts, 1280 blocks, window 48-72 cells: weighted slope 0.1894 +- 0.0012, chord 0.1863 +- 0.0022 per cell; ln psi at x=8..12: -11.456 -12.605 -13.740 -14.850 -15.928; events at x=12: 1326
+5.800e+09 starts, 672 blocks, window 48-72 cells: weighted slope 0.1912 +- 0.0017, chord 0.1926 +- 0.0031 per cell; ln psi at x=8..12: -11.452 -12.594 -13.740 -14.908 -16.074; events at x=12: 606
+1.676e+10 starts, 1952 blocks, window 48-72 cells: weighted slope 0.1900 +- 0.0010, chord 0.1884 +- 0.0018 per cell; ln psi at x=8..12: -11.455 -12.601 -13.740 -14.870 -15.976; events at x=12: 1932
+1.096e+10 starts, 1280 blocks, window 54-78 cells: weighted slope 0.1855 +- 0.0023, chord 0.1808 +- 0.0036 per cell; ln psi at x=9..13: -12.605 -13.740 -14.850 -15.928 -16.944; events at x=13: 480
+5.800e+09 starts, 672 blocks, window 54-78 cells: weighted slope 0.1922 +- 0.0031, chord 0.1904 +- 0.0054 per cell; ln psi at x=9..13: -12.594 -13.740 -14.908 -16.074 -17.163; events at x=13: 204
+1.676e+10 starts, 1952 blocks, window 54-78 cells: weighted slope 0.1878 +- 0.0018, chord 0.1839 +- 0.0030 per cell; ln psi at x=9..13: -12.601 -13.740 -14.870 -15.976 -17.014; events at x=13: 684
+1.096e+10 starts, 1280 blocks, window 60-84 cells: weighted slope 0.1804 +- 0.0040, chord 0.1770 +- 0.0060 per cell; ln psi at x=10..14: -13.740 -14.850 -15.928 -16.944 -17.988; events at x=14: 169
+5.800e+09 starts, 672 blocks, window 60-84 cells: weighted slope 0.1917 +- 0.0056, chord 0.1860 +- 0.0088 per cell; ln psi at x=10..14: -13.740 -14.908 -16.074 -17.163 -18.204; events at x=14: 72
+1.676e+10 starts, 1952 blocks, window 60-84 cells: weighted slope 0.1841 +- 0.0033, chord 0.1799 +- 0.0049 per cell; ln psi at x=10..14: -13.740 -14.870 -15.976 -17.014 -18.058; events at x=14: 241
+## kept counts, (4,0): chain, gump, the other front
+6.221e+08 starts, 160 blocks, window 24-60 cells: weighted slope 0.2065 +- 0.0004, chord 0.1987 +- 0.0013 per cell; ln psi at x=2..5: -5.962 -8.475 -10.787 -13.114; events at x=5: 1255
+6.221e+08 starts, 160 blocks, window 36-72 cells: weighted slope 0.1929 +- 0.0012, chord 0.1943 +- 0.0039 per cell; ln psi at x=3..6: -8.475 -10.787 -13.114 -15.469; events at x=6: 119
+3.732e+08 starts, 96 blocks, window 24-60 cells: weighted slope 0.2074 +- 0.0005, chord 0.1989 +- 0.0017 per cell; ln psi at x=2..5: -5.975 -8.496 -10.844 -13.135; events at x=5: 737
+3.732e+08 starts, 96 blocks, window 36-72 cells: weighted slope 0.1946 +- 0.0016, chord 0.1902 +- 0.0051 per cell; ln psi at x=3..6: -8.496 -10.844 -13.135 -15.343; events at x=6: 81
+6.221e+08 starts, 160 blocks, window 24-60 cells: weighted slope 0.2067 +- 0.0005, chord 0.2020 +- 0.0016 per cell; ln psi at x=2..5: -6.262 -8.764 -11.135 -13.536; events at x=5: 823
+6.221e+08 starts, 160 blocks, window 36-72 cells: weighted slope 0.1975 +- 0.0014, chord 0.1925 +- 0.0050 per cell; ln psi at x=3..6: -8.764 -11.135 -13.536 -15.695; events at x=6: 95
+## kept counts, (1,3)
+3.748e+08 starts, 96 blocks, window 18-42 cells: weighted slope 0.1965 +- 0.0005, chord 0.1958 +- 0.0009 per cell; ln psi at x=6..14: -6.100 -6.675 -7.260 -7.883 -8.470 -9.044 -9.622 -10.217 -10.798; events at x=14: 7658
+3.748e+08 starts, 96 blocks, window 30-60 cells: weighted slope 0.1932 +- 0.0016, chord 0.1900 +- 0.0031 per cell; ln psi at x=10..20: -8.470 -9.044 -9.622 -10.217 -10.798 -11.382 -11.957 -12.538 -13.064 -13.611 -14.170; events at x=20: 263
+## kept counts, a real band of two fronts: chain, gump
+7.496e+08 starts, 192 blocks, window 18-48 cells: weighted slope 0.2038 +- 0.0002, chord 0.1977 +- 0.0005 per cell; ln psi at x=3..8: -5.535 -6.795 -7.999 -9.160 -10.318 -11.467; events at x=8: 7848
+7.496e+08 starts, 192 blocks, window 30-60 cells: weighted slope 0.1926 +- 0.0007, chord 0.1897 +- 0.0014 per cell; ln psi at x=5..10: -7.999 -9.160 -10.318 -11.467 -12.593 -13.691; events at x=10: 849
+4.997e+08 starts, 128 blocks, window 18-48 cells: weighted slope 0.2041 +- 0.0003, chord 0.1975 +- 0.0006 per cell; ln psi at x=3..8: -5.550 -6.812 -8.015 -9.181 -10.341 -11.476; events at x=8: 5187
+4.997e+08 starts, 128 blocks, window 30-60 cells: weighted slope 0.1933 +- 0.0009, chord 0.1930 +- 0.0022 per cell; ln psi at x=5..10: -8.015 -9.181 -10.341 -11.476 -12.655 -13.805; events at x=10: 505
