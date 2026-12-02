@@ -3,3 +3,4 @@
   gen 30000: deaths 5395, 141s
   gen 40000: deaths 7146, 183s
   gen 50000: deaths 8949, 229s
+  gen 60000: deaths 10696, 272s
