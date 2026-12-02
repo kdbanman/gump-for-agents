@@ -254,3 +254,51 @@ log of the replications' mean ψ̂ (unbiased average taken before the log; boots
 On the surrogate, where every cell draws its own coins and clones diverge at once, splitting works (distinct
 ancestors at level 5: about 220 of 5000) and the three estimates of the front's exponent (ruin curve, cloning,
 compound model) agree with the slope of ln τ within their errors, with nothing fitted.
+
+### 7.4 Gump: the front's ruin curve by plain counting [measured]
+
+Loop² 12 tube (2,2),(0,160), skin chain L = 5, coins 1660/4096, 1778/4096; each run 20000 free fronts × 140
+recorded generations, 1.62·10⁶ starts (`run_plain.sh A`, `run_plain2.sh`, `run_plain3.sh`; files
+`…/s2/plain12_SEED.txt`; all numbers: `python3 compound.py 3 3 ../../scratch/blast/b2drift/s2/plain12_*.txt`, windows
+with `X1=… X2=…`; pooled lines in `data_plain12.txt`). Errors: jackknife over ten groups of replicas (a group holds
+every tenth replica of every run). No censoring occurred (every start was decided within 60 generations).
+
+PLAIN12TABLE
+
+Readings:
+- The local slope falls from 0.267 (6–18 cells) to 0.196 (18–30 cells) and then stays at 0.19–0.195 to 54 cells.
+  Over 18–48 cells, **κ_R = SLOPE38 per unit of s = SLOPE38C per cell**; over 24–54 cells SLOPE49C.
+- It is BELOW the lifetime slope of the loop² 12 tubes (0.2016–0.2020 at 84–108 cells) by DIFF per cell, and
+  below the compound model's κ* (0.2008 ± 0.005; its own ruin curve has slope 0.201–0.203 from 18 cells on): the
+  compound model overestimates the front's resistance; the free front's ruin needs no tail continued, and its curve
+  is steeper than the model's only at x ≤ 2 (the flicker of the leading edge, which the model's Gaussian part
+  ignores).
+- A band whose ends are two independent fronts (PSI2): BAND38 per cell over 18–48 cells, local 0.209 → 0.190:
+  the same exponent approached from above.
+- Rare deep events: single die-backs reaching 10–13 units (60–78 cells) occurred (one in run 104 reached 13 units);
+  they make the curve beyond x ≈ 9 a few clustered events, not a slope.
+- **The fresh edge.** At the moment a band is cut into a 90-generation-old living tube, its edge is pushed back
+  1 and 2 units half as often as the free front (ratios FRESH1, FRESH2), 3–5 units about 0.7 as often
+  (FRESH lines). The free front is weaker than old bulk by a factor of about 2, not by an exponent.
+- **The front's profile** (pooled PROFILE lines): the face density is 0.280 in the leading unit, 0.479, then
+  **0.5615 and 0.5373 two and three units behind the front** against the bulk 0.5154 (layer 1: 0.516 under the
+  leading unit, 0.431 at two units against 0.434): the regrowing front overshoots, as a booming face does before
+  its bust (ffsw, Result 5). WAKELINE
+
+### 7.5 Verdict on the conjecture for gump [measured, with the reading labelled]
+
+- Per unit of s (6 cells): κ_R = SLOPE38 against the lifetime slope 1.210 (0.2016–0.2020 per cell). Per cell:
+  SLOPE38C against 0.2018. The test of the brief ("within 0.01 per cell of 0.2018") passes numerically, but the
+  difference, DIFF per cell, is ZSCORE standard errors: the free front of gump is cheaper to sweep back than the
+  measured tubes are to kill.
+- On the surrogate the same comparison agrees with nothing fitted (§7.3). The assumption that fails on gump is
+  that tubes of 84–108 cells die by sweeping: ffsw's committor study shows the 84-cell tube dies by a boom and bust
+  of the whole face (median peak 62 of 84 cells, then empty within about 6 generations): a flash, not a sweep.
+- [conjectured, argued not proved] **The front's exponent bounds the long-tube price from above**: a long tube can
+  die by a band nucleated anywhere (a fixed cost) whose two fronts then retreat; that route has rate
+  ≳ ℓ·e^{−κ*ℓ − C}, so lim (ln τ)/A ≤ κ*/u. With κ* ≈ 0.19–0.195 per cell, the loop² 12 tubes' slope must keep
+  falling below 0.2016 at some length. Hypotheses used and not checked: the two fronts of a band in a ring behave
+  as the free fronts measured here (independent; a living region behind each that is long compared with the
+  retreats that matter; the endgame of a short living droplet costs O(1)).
+- The card's chord 108→120 cells, 0.1957 ± 0.0016 per cell, already lies there; its CPU code's 0.2029 ± 0.0035
+  does not. Lifetimes alone do not measure the sweep price (`tubemodel.py`, §7.6).
