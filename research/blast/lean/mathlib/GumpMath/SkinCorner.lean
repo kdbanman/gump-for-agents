@@ -176,12 +176,12 @@ theorem vcube_real (R : ℕ) (hR : R % 2 = 1) (h3 : 3 ≤ R) {q : Pt} (hq : vcub
     q ∈ (ofHull R 4).real := by
   rw [mem_real4]
   rcases (vcube_iff R q).mp hq with rfl | rfl | rfl | rfl | rfl | rfl
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
-  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
-  · exact ⟨1, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp only; omega⟩
+  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
+  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
+  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
+  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
+  · exact ⟨0, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
+  · exact ⟨1, by norm_num, by rw [mem_hLayer, isCell_iff_sum]; simp <;> omega⟩
 
 theorem vcube_dot (R : ℕ) {q : Pt} (hq : vcube R q = true) : d111.dot q = R ∨ d111.dot q = (R : ℤ) - 2 := by
   rw [d111_dot]
