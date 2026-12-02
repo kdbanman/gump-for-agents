@@ -179,7 +179,7 @@ units: vacuous below 128 units (384 cells) (command in the list at the end).
 | check | command | result |
 |---|---|---|
 | Lemma P deterministic part, exhaustive: minimal K′, (c1), no holes, K′ ∩ A determined by A, ℓ_A ≤ 10k_A + 6d_0 − 2\|A∩D\| + 2, ℓ_A ≤ 14k_A, Σk_A ≥ min(\|D\|, n/2) | `python3 lemmaP.py n t`, (n, t) = (3, 2), (3, 4), (3, 6), (4, 2), (4, 3), (4, 4), (5, 2), (5, 3), (6, 2) | 37,573 bad instances in all, 0 violations; largest ℓ_A/k_A = 6.0 (`data/lemmaP.txt`) |
-| the same at the lemma's s_1 = 8n (all three cases), random closures at wet sites | `python3 lemmaP.py rand n N seed`, n = 4, 5, 6, 8, 10 | `data/lemmaP_rand.txt` |
+| the same at the lemma's s_1 = 8n (all three cases, ℓ_A ≤ 14k_A claimed for every A) | `python3 lemmaP.py rand n N seed` (closures i.i.d. at wet sites; almost all case E), n = 4, 6, 8, 10; `python3 lemmaP.py wall n N seed` (a block of columns closed at every wet site: case N, with components reaching level 0), n = 6, 8, 10, 12 | `data/lemmaP_rand.txt` |
 
 Not checked: (PF) itself (quoted from Kesten); the circuit count 2·3^ℓ (the standard non-reversing-walk bound is
 4·3^{ℓ−1}, smaller); N1 numerically beyond the author's own direction checks; `peel.py`'s table; §5 and §7
