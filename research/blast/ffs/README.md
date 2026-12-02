@@ -3,7 +3,7 @@
 Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk output: `research/scratch/blast/ffs/`
 (`rows/`, `out/`, `lay/`, `trig/`); small copies of every row or table quoted here are in `data/`.
 
-## In brief (successor; state at 06:20 UTC)
+## In brief (successor; state at 06:30 UTC)
 
 1. **[measured] The coins that enter the skin before a fall or a death are ordinary coins.** 53,985 falls at 63 cells
    (first entries to <= 17 of 63 since the face was last at its mean), 145,629 at 45 cells (<= 12), 5,082 deaths at 45
@@ -39,7 +39,13 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    of the brief fail at their premise: the price of a death is not the relative entropy of a coin fluctuation
    (D_prod / A <= 0.0003 nats per face cell against 0.217); all of it lies in correlations between coins and the state.
    Forecasts 22, 23 (the triggering class) and 25 failed; 21, 24 held.
-6. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
+6. **[measured] The warning is carried from the top.** Transplanting parts of a dying state (k = 4-10 generations
+   before death) into independent living lanes: the face's own configuration keeps 37-57% (45 cells) and 64-73% (63
+   cells) of the state's information, the four real layers under the face 83-93%, the deep layers with a typical face
+   and layer 1 nothing; and the 3.9 nats by which the 63-cell face outlives the 45-cell one are carried by the face
+   configuration itself (face-only information +3.2 to +4.1 nats). Simple statistics of the face (populations, holes,
+   clusters, local neighbour counts) capture at most 30-40% of the spread, cross-validated.
+7. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
    (`ffs` and `density` rows); at 45 cells it read 2.1 errors high (9.8352 +- 0.0070 against 9.8195 +- 0.0027): kept
    as "probably unbiased", not used for headline numbers. 84 cells, d = 4, `ffs`, 60 replications:
    **18.1538 +- 0.0584**; skin(4) - gump = **+0.013 +- 0.058**. More rows of the same setting are running (below).
@@ -338,6 +344,40 @@ cross-validated, ln P on: populations; + next-generation face and layer 1; + fac
 clusters, number of live clusters, outer-row population): 45 cells k = 8: 0.17/0.17, 0.27/0.24, 0.30/0.28; k = 10:
 0.18/0.18, 0.27/0.26, 0.31/0.30; 63 cells k = 10: 0.34/0.32, 0.49/0.44, 0.51/0.42; k = 3-4 (45 cells): <= 0.035/0.010.
 
+**Which layers carry the warning: transplants** (`TRIG_MIX`; `runD.sh`: `TRIG_NRP=600 TRIG_KS=4,6,8,10
+TRIG_MIX=1,3,7,15,31,30,28,24 TRIG_OWNX=4 TRIG_FULLV=0 TRIG_CTRL=0 trig 9 4 3 $B45 7551 30000 0 24` and `... 300 ... 11 4 3
+$B63 7651 500000 0 24`; `python3 research/blast/ffs/tx.py tx45.txt`; `data/trig/tx45.txt`, `tx63.txt`). The dying
+lane's real cells of some depths are copied into about 450 independent living lanes, which keep their own cells
+elsewhere; fresh coins; L'(k) = ln(mean P(death at exactly step k) / P(D)), bootstrap errors over deaths; share = L'/L.
+
+| 45 cells (600 deaths) | k = 4 | 6 | 8 | 10 |
+|---|---|---|---|---|
+| whole state (L) | 9.02 +- 0.03 | 6.83 +- 0.05 | 4.99 +- 0.05 | 3.77 +- 0.09 |
+| face only | 5.16 (0.57) | 3.77 (0.55) | 2.41 (0.48) | 1.39 (0.37) |
+| face + layer 1 | 5.71 (0.63) | 4.43 (0.65) | 3.30 (0.66) | 2.44 (0.65) |
+| depths 0-2 | 6.69 (0.74) | 4.97 (0.73) | 3.70 (0.74) | 2.75 (0.73) |
+| depths 0-3 (all real layers under the face) | 7.74 (0.86) | 5.66 (0.83) | 4.33 (0.87) | 3.24 (0.86) |
+| all but the face | 2.10 (0.23) | 1.70 (0.25) | 1.10 (0.22) | 0.58 (0.15) |
+| depths >= 2 (face and layer 1 from the other lane) | -0.31 +- 0.24 | 0.18 +- 0.13 | 0.04 +- 0.14 | 0.03 +- 0.13 |
+
+| 63 cells (288 deaths) | k = 4 | 6 | 8 | 10 |
+|---|---|---|---|---|
+| whole state (L) | 12.62 +- 0.05 | 10.43 +- 0.09 | 8.81 +- 0.11 | 7.23 +- 0.14 |
+| face only | 9.22 (0.73) | 7.65 (0.73) | 6.09 (0.69) | 4.60 (0.64) |
+| face + layer 1 | 9.59 (0.76) | 8.24 (0.79) | 6.76 (0.77) | 5.63 (0.78) |
+| depths 0-2 | 10.49 (0.83) | 8.81 (0.84) | 7.47 (0.85) | 6.00 (0.83) |
+| depths 0-3 | 11.42 (0.90) | 9.43 (0.90) | 8.13 (0.92) | 6.72 (0.93) |
+| all but the face | 3.30 +- 0.46 | 2.98 +- 0.39 | 2.71 +- 0.41 | no success |
+| depths >= 2 | 0.41 +- 0.45 | no success | 1.80 +- 0.53 | no success (resolution about 0.5) |
+
+**[measured]** The warning is carried from the top: the face's own configuration holds half (45 cells) to two thirds
+(63 cells) of it, the four real layers under the face 83-93%, the deep layers with a typical face and layer 1 nothing.
+The parts are not additive (face alone + all but the face < whole): the face and what lies beneath act together. The
+size dependence sits in the face itself: the face-only L' grows by 4.06, 3.88, 3.68, 3.21 nats from 45 to 63 cells
+(k = 4, 6, 8, 10) against 3.91 for ln tau. The whole-state check (all real cells transplanted) reproduces L exactly.
+Local face statistics (counts of face cells by state and number of live in-face neighbours, holes, clusters) do not
+capture it: `feat.py` cross-validated R^2 <= 0.30 (45 cells) and <= 0.41 (63 cells) at k = 8-10, nothing at k = 4-6.
+
 **The crash inside a death** (brute deaths; `d63p_D.txt`, `dr63.txt`, `d45p.txt`; largest one-generation drop of the
 face in the last 24 generations): 63 cells, median 17 (quartiles 13-21; 352 deaths) and 16 (396), about 8-9
 generations before death, from a face of 37 (above the mean, 31); control windows: 11 (9-13) from 38. 45 cells: 12
@@ -363,6 +403,14 @@ non-negative covariances. ∎ The bound is attained only by a law whose coins ar
 *Inputs [measured].* For deaths at exactly step T with a window of the last 24 generations: D_prod = 0.0013 +- 0.0035
 (45 cells; < 0.012 at 2.5 errors, gain <= 1.012), 0.02 +- 0.10 (63 cells; gain <= 1.3). For falls (6 lags):
 0.0000 +- 0.0003 at both sizes. A cross-entropy search in this family converges to q = p' = p: no tilt.
+
+*Any open-loop law.* The same argument with Q any law of the window's coins chosen without looking at the state
+(correlated coins allowed) gives E_P[W | D] >= exp(-D(P_D^C || P)), P_D^C = the law of the window's coins given D:
+the gain is at most exp(D(P_D^C||P)), the information the coins alone carry about D. For falls it is measured by the
+`oth_own` replays: D(P(C|F)||P(C)) = -ln P(F) + E_{C|F} ln phi(C) = 0.03, 0.03, 0.08 nats (63 cells, k = 3, 4, 5) and
+0.00, -0.01, -0.03 (45 cells), phi from about 400 lanes each (Poisson-noisy, 1.4 and 4.4 expected successes): no
+open-loop coin law over the last five generations gains more than about 8% for a fall. For deaths over 24 generations
+this information was not measured (P(D) is too small for `oth_own`).
 
 *Beyond product laws.* A tilt may depend on the state (a feedback law q_is = q(X_s); its likelihood ratio is just as
 exact). The natural feature, the coin's push on its readers, carries nothing: E[H | death] is zero at every lag (above),
@@ -393,6 +441,7 @@ Successor's block 4: 19 true (13.6505 +- 0.0112). 20 open (60 replications: +0.0
 Block 5: 26 **false** as stated (every |z| < 3.5 held, but D_prod = 0.004 +- 0.002 and 0.018 +- 0.020 are not below
 0.002; both are consistent with zero: the threshold was tighter than the samples could resolve). 27 true (0.8-1.1).
 28 **false** (0.13 at 84 cells, 0.088 at 108); its second part true (0.26, 0.18, 0.13, 0.088).
+Block 6: 29 true in all three parts (face + layer 1: 0.63-0.66 of L; depths 0-3: 0.83-0.87; depths >= 2: ~0).
 
 ## State and next steps (successor; written at 06:05 UTC)
 
