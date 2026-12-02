@@ -18,6 +18,7 @@
  *   hashed, so neighbouring seeds do not share a stream.
  *
  *   sk VESSEL PLAN info
+ *   sk VESSEL PLAN cdf                           (SK_M > 0) the thresholds of the darts' binomial, one a line
  *   sk VESSEL PLAN trace INIT GENS OUT SEED      INIT: lines "hull cell"; OUT: generations 0..GENS, the n bits of
  *                                                hulls 0, 77, 300, 511 (hulls not in INIT start empty)
  *   sk VESSEL PLAN cstat NGEN SEED               ones per cell of N over NGEN draws of all coins (512 hulls each)
@@ -182,6 +183,7 @@ int main(int argc, char **argv) {
   for (B = 1; B < 4 * nN; B <<= 1);
   if (M) setup_binom();
   if (!strcmp(argv[3], "info")) { printf("n %d A %d nN %d nreal %d M %d B %d\n", n, A, nN, nreal, M, B); return 0; }
+  if (!strcmp(argv[3], "cdf")) { for (int k = 0; k <= M; k++) printf("%llu\n", (unsigned long long)bcdf[k]); return 0; }
   v8 *a = aligned_alloc(64, sizeof(v8) * (n + 1)), *b = aligned_alloc(64, sizeof(v8) * (n + 1));
   memset(a, 0, sizeof(v8) * (n + 1)); memset(b, 0, sizeof(v8) * (n + 1));
 
