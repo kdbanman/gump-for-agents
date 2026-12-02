@@ -14,7 +14,7 @@ computed exactly by a finite recursion. Certificate for (eps, x), y = x:
   2. upper bounds h_s >= g_s: h_0 = 0, h_{s+1} = (Psi(h_s) - eps y - y lb_s)(1 + 1e-12) / y (by (*) and monotonicity of
      Psi; requires c2 h_s < 1);
   3. a point g' >= h_{s0} with Psi(g') - eps y - y lb_{s0} <= y g' and c2 g' < 1.
-Then g_s <= h_s <= h_{s0} <= g' for s <= s0, and for s >= s0, by (*) with G'^(s)_1 >= lb_{s0}:
+Then g_s <= g_{s0} <= h_{s0} <= g' for s <= s0 (g_s <= h_s by (*), and g_s is non-decreasing in s), and for s >= s0, by (*) with G'^(s)_1 >= lb_{s0}:
 y g_{s+1} <= Psi(g') - eps y - y lb_{s0} <= y g' whenever g_s <= g'. So g_s <= g' for all s, and Steps 5' of PROOF2.md
 give P(D_t = Z_n, D_{t-1} != Z_n) <= eps^n + n x^-n K, K = c2 g'/(1 - c2 g').
 

@@ -130,7 +130,8 @@ which Ψ counts and no G′^{(s+1)}_ℓ contains. So, exactly (while c₂g_s < 1
 G′^{(s)} is non-decreasing in s (G′^{(0)} = 0 ≤ G′^{(1)} and the recursion is monotone), and G′^{(s)}_1 is a finite
 computation (it depends on lengths ≤ s + 1 only; truncating longer lengths can only lower it). **Certificate for
 (ε, x)**, y = x: (1) lower bounds lb_s ≤ G′^{(s)}_1, s ≤ s₀; (2) h_0 = 0, h_{s+1} = (Ψ(h_s) − εx − x·lb_s)/x rounded
-up, so g_s ≤ h_s ≤ h_{s₀} for s ≤ s₀ (by (∗), monotonicity of Ψ, and g_s non-decreasing); (3) a point
+up, so g_s ≤ h_s for s ≤ s₀ (by (∗) and monotonicity of Ψ), hence g_s ≤ g_{s₀} ≤ h_{s₀} for s ≤ s₀ (g_s is
+non-decreasing in s); (3) a point
 g′ ≥ h_{s₀} with Ψ(g′) − εx − x·lb_{s₀} ≤ x·g′ and c₂g′ < 1. Then for s ≥ s₀, g_s ≤ g′ ⟹ x·g_{s+1} ≤
 Ψ(g′) − εx − x·lb_{s₀} ≤ x·g′ (as G′^{(s)}_1 ≥ G′^{(s₀)}_1 ≥ lb_{s₀}), so g_s ≤ g′ for all s, and Step 5′ gives
 
