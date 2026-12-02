@@ -4,7 +4,8 @@
 `python3 game18.py check`).
 
     python3 game18.py check                               gamec against game2 on 12-cell segments, 3 densities, 6 steps
-    python3 game18.py nec w K Tmax rho1 rho2              f0 = 1[some half empty]: lo, nec, hi for T = 1..Tmax
+    python3 game18.py nec w K Tmax rho1 rho2 [H]          f0 = 1[some half empty]: lo, nec, hi for T = 1..Tmax
+                                                          on the tube (H,K) (H = 1 by default)
     python3 game18.py H w K T eps rho1 rho2               the largest H by deletion (game2.largest_H with this engine)
     python3 game18.py star w K T lo hi iters rho1 rho2    eps*(T) = the least eps for which some H gives S(w/2, T, H, eps),
                                                           by bisection on eps (the largest H for eps is a subset of the
@@ -72,10 +73,11 @@ if __name__ == '__main__':
               % worst)
     elif cmd == 'nec':
         w, K, Tmax, r1, r2 = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6])
-        C = CGame(w, K, game2.alive_table(r1, r2))
+        Hh = int(sys.argv[7]) if len(sys.argv) > 7 else 1
+        C = CGame(w, K, game2.alive_table(r1, r2), H=Hh)
         hb = game2.half_bits(C.G)
         V = (((C.xs & ((1 << hb) - 1)) == 0) | ((C.xs >> hb) == 0)).astype(np.float64)
-        print('tube (1,%d), %d cells, rho = (%g, %g): f0 = 1[some half empty]' % (K, C.n, r1, r2), flush=True)
+        print('tube (%d,%d), %d cells, rho = (%g, %g): f0 = 1[some half empty]' % (Hh, K, C.n, r1, r2), flush=True)
         for T in range(1, Tmax + 1):
             t0 = time.time()
             V = C.step(V)

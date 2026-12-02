@@ -1,0 +1,8 @@
+tube (2,-1), 12 cells, rho = (0.6, 0.5): f0 = 1[some half empty]
+T  1  lo 0.00151  nec 0.47246  hi 1.00000   (0 s)
+T  2  lo 0.08718  nec 0.51671  hi 1.00000   (0 s)
+T  3  lo 0.21546  nec 0.52102  hi 1.00000   (0 s)
+T  4  lo 0.43202  nec 0.57900  hi 1.00000   (0 s)
+T  5  lo 0.50517  nec 0.63410  hi 1.00000   (0 s)
+T  6  lo 0.56680  nec 0.67722  hi 1.00000   (0 s)
+tube (1,1), 12 cells, rho = (0.6, 0.5): f0 = 1[some half empty]
