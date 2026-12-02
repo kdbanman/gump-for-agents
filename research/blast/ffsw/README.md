@@ -508,10 +508,10 @@ predecessor's queue has finished and is folded in.
 
 **Done since the stop of 06:00 UTC:** the 96-cell q-paths ran from 07:00 to 07:55 (Results 5, 6).
 
-**To fold in the queue's outputs when they exist:** copy each finished file into `data/`; `python3
-research/blast/ffsw/summary.py` prints the commitment tables and the splitting rows with their variance gains (compare
-with Result 6's bounds); ln τ_face of each loop² 9 tube is on its `BASIN` line (`lntau_face`); `python3
-research/blast/ffsw/dying.py research/scratch/blast/ffsw/movie_84tube.bin 7`; score forecasts 16–19 in `PREDICTIONS.md`.
+**To fold in what is running:** copy each finished output into `data/`; q-paths: `qpath.py`, `qfeat.py`, `qbound.py`,
+`qlook.py` as in "Reproduce" (second seeds: compare row by row with the first, then pool the deaths); the 96-cell
+splitting rerun: `summary.py`, and pool its eight replications with the first four by the ln of the mean rate (not
+the mean of ln τ̂, Result 1); `qperturb.py`'s table against the 63-cell one (Result 7); score forecasts 32, 33, 36.
 
 **What is validated.** Stepper and chain: bit-exact against the oracle with negative controls, on the first source
 (`data/validate_1000.txt`) and on the final one (`data/validate_final_1000.txt`; the modes added since, `qpath`, `cpath`
@@ -520,13 +520,14 @@ versions, Result 1) and against gump at 84 cells (the tube, 17.352 ± 0.043 agai
 −0.003 ± 0.037). The bound of Result 6 against the measured gains (Result 6, first bullet). Not validated: 45 cells, any
 face above 84 cells, L = 4 or 6 inside the estimator.
 
-**Next steps, in order.** (1) The 96-cell q-paths (command above): do the caps of Result 6 stay flat at 96 cells, and
-does the exact committor's ceiling keep falling? This is the measured basis for "splitting cannot reach 120 cells".
-(2) The uniform coin tilt is closed (Result 7: the coins under deaths are ordinary). A tilt that depends on the
-real layers' arrangement would need the committor again; not pursued. (3) For
-the 120-cell question: the section above (exposure on an independent code; the cheap lattice-specific checks first).
-(4) The predecessor's other open items (band holes on other girths) are in its list of commands below; the loop² 9
-tubes need a firewall test in `dens` first (Result 8).
+**Next steps, in order.** (1) A splitting gain worth having needs a coordinate that reads the arrangement of the
+hidden layers 2–4 two to three generations before the boom (Results 5–7); none of populations, clusters, deterministic
+look-ahead or coin densities does, and clones do at a cost that eats the gain. Learning such a score from thousands of
+q-paths (spatial features of layers 2–4) is untried and is the only route left on this chain. (2) Any splitting row:
+size each replication's basin to tens of deaths' worth and report the ln of the mean rate over many replications.
+(3) The 120-cell question: exposure on an independent code, after the cheap lattice-specific checks (section above).
+(4) The loop² 9 tubes need a firewall test in `dens` (Result 8). (5) The predecessor's other open items (band holes on
+other girths) are in its list of commands below.
 
 **Commands for the splitting rows** (the predecessor's; build `gcc -O3 -march=native -o research/scratch/blast/ffsw/ffsw
 research/blast/ffsw/ffsw.c -lm`; `run.sh` measures gump's layer densities for the lattice first and uses layers 5, 6):
