@@ -297,3 +297,9 @@ Seen: ramp parts Σ_{x≥0.25} θ/A of wrapped faces 0.1373 (48, (4,0),(0,4)), 0
     **80%**; within 0.002 of the (6,0),(0,6) face's 0.1095 (shape does not matter at equal area): **50%**.
 76. Rule P for it, `BASE5=w63 fx.py pred g84 v108`, within 0.10 of Pw108 = 22.168 (same base, the (6,0),(0,6) target):
     **55%**.
+
+## Block 20 (successor, 09:40 UTC): a second pkr2 run at 84 cells (`run_q10.sh`), before it runs
+
+77. With the two 84-cell pkr2 runs pooled, the 63-cell (p, r) rows reweighted by the 84-cell r-distribution reproduce
+    the 84-cell 2(g − 1)/w row by row within 0.012 on average (mean absolute, p = 6..10): **50%**; the measured mean rise
+    of 2(g − 1)/w from 63 to 84 cells over p = 6..10 lies within 0.008 of the predicted +0.024: **60%**.
