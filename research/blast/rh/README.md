@@ -40,7 +40,8 @@ expression over the source text, with its command (section 7); not by Lean's par
 5. `UpperTheory.Top.plugAll`, the reduction named in my brief, is imported by `Main` but **is not the theorem the
    final proof term goes through**: the term uses its renamed twin `UpperTheory.Top.every_character_of_green_v_win`
    (`HypsAlt`, `DefiniteSideCondition` in place of `Hyps`, `DRS`). "Every file is reachable from `Main`" is a
-   statement about imports, not about use (section 6).
+   statement about imports, not about use (section 6). A name-level use graph shows at least 1,505 files that no
+   chain of mentions from `Main` reaches; the true number cannot be had without elaborating.
 
 ## 1. The top of the proof
 
@@ -254,27 +255,27 @@ statement files. "Names only" means I did not read the statement. Dates are the 
 | # | step (note) | where it seems to live | statement that looks like its conclusion |
 |---|---|---|---|
 | 1 | Stepanov determinant | **not found**: no name contains "stepanov". Determinant-flavoured candidates: `F/SmithDeterminants/`, `DetChain` (`F/ThetaLiftIndependence/Statement.lean:266`) | none identified |
-| 2 | D^p ≡ 0 on a CM curve, p inert; divisibility of D^a θ(0)/Ω^a | `F/GaussJetBounds/Statement{A,B,E}.lean` (namespace `DworkPowerSeriesWeights`), `F/ArtinHasse/`, `F/FormalGroupLog/`, `F/TorsionNormIteration/` (Lubin–Tate), `F/FrobeniusBaseCase/`; CM curves in `GroundTheory/GlobalFields/ComplexMultiplication/` | names only: `FrobCong` (B:21), `ThmAJet` (E:16), `DworkLemma` (`F/ArtinHasse/Statement.lean:46`) |
+| 2 | D^p ≡ 0 on a CM curve, p inert; divisibility of D^a θ(0)/Ω^a | `F/GaussJetBounds/Statement{A,B,E}.lean` (namespace `DworkPowerSeriesWeights`), `F/ArtinHasse/`, `F/FormalGroupLog/`, `F/TorsionNormIteration/` (Lubin–Tate), `F/FrobeniusBaseCase/`; CM curves in `GroundTheory/GlobalFields/ComplexMultiplication/` | [read] `FrobCong` (B:21): Σ_a u_a^(l^(j+β)) w_a^(l^β) ≡ (Σ_a u_a^(l^j) w_a)^(l^β) mod l in any commutative ring. `ThmAJet` (E:16): an l-adic bound for jets of integral power series over an ultrametric field with a primitive (l^d − 1)-th root of unity, d even (the unramified, "inert" situation). `D^p ≡ 0` and the exponent a/p + a/p² + … **not located** as such |
 | 3 | qN = M^k + R, the path quadric x₁x₂+…+x_{k−1}x_k, sixfold cover of GL₅ | `F/LocalToGlobal/GlobalTheory/GL5/` (15 modules), `GL5LogLValueBoundByZeta` (`F/SharpRestriction/CuspSpanNormBounds/AuxiliaryNormPrimes.lean:46`); quadric point counts by Gauss sums in `CompanionTheory/SpectralGeometry/…/FiniteFieldQuadraticFormPointCount.lean` | **not found** as such: nothing named sixfold or metaplectic cover of GL₅ |
 | 4 | W(1_S) ≥ 0 via a determinant | **not found** under any Weil-positivity name | |
 | 5 | switch to Σ_{n≤X} Λ(n)(X/n − 1)₊ − X log X + (1+γ)X | `F/StatementOC.lean:11–13` (`Sz`, `Gz`), `F/Statement.lean:21` (`G`); at the top `Formalism.HC.An.G` | the function itself, verbatim; it is the object of the final inequality |
 | 6 | W(1_(0,1] + X^η 1_(0,1/X]) ≥ 0 gives > 1 − η | `F/Statement.lean:32` `LandauStep`, `F/StatementOC.lean:39` `OCAvg`, `F/StatementU.lean:14` `ZetaLandau`; proved form `Deduction.zeroFree_of_rpow_window` (section 1) | "a one-sided bound x^θ gives zero-freeness right of θ". The root files bound G from below, the final theorem bounds `Gm` from above; I did not reconcile the conventions |
 | 7 | determinants containing GGP periods, interlacing weights | `F/PeriodIntegrals/BesselPeriodGGP.lean` (`InterlacingCondition` :27), `F/FormalDegreeBessel/StatementDS.lean` (`GapAtLeast` :16, `FdegWeyl` :59), `D/AVT/Proofs/TwistedOperators/ExistsGanGrossPrasad{Row,Column}WeightsStatement.lean:7`; 860 names contain "interlac" | names only |
-| 8 | iterated theta lifts U(X₀) → … → U(X_m) between definite unitary groups, m like √X | `F/ThetaLiftIndependence/Statement.lean` (`chainOp`, `downChain`), `F/SizeWindowBrackets/` (namespace `LFunctionChainParameters.LChain…`, `SChain.lean:60` `ChainCore`), `ChainTied` (section 1), existence of lifts `TLiftK` | `ChainTied`; the choice m ≈ √X **not located** |
+| 8 | iterated theta lifts U(X₀) → … → U(X_m) between definite unitary groups, m like √X | `F/ThetaLiftIndependence/Statement.lean` (`chainOp`, `downChain`), `F/SizeWindowBrackets/` (namespace `LFunctionChainParameters.LChain…`, `SChain.lean:60` `ChainCore`), `ChainTied` (section 1), existence of lifts `TLiftK` | `ChainTied` [read]. The length is there: `RestSize` (`F/SizeWindowBrackets/SChain.lean:53–58`), a conjunct of `ChainTied`, contains `x ^ (1/2 − ε) ≤ m` for the number m of steps of the chain, and `k ≤ n² · x^(1/2 − ε)` |
 | 9 | norms of the lifts: Chowla–Selberg, Weyl, Siegel mass | `GroundTheory/HeightsAndTheta/Heights/ChowlaSelberg/` (58 modules), `ChowlaSelbergFamily` (`F/SharpRestriction/Divisibility/WeightFamilies.lean:493`), `FdegWeyl`, `SiegelMassRatioThm` (`F/GL3MeanSquares/MassLowerBoundClosed.lean:10`), `unitary_class_mass` (`F/PeriodIntegrals/UnitaryGroupMassFormula/UnitaryClassMass/UnitaryClassMass.lean:18`) | the three named inputs are all present; fields `hn4`, `hU`, `hG` of `HypsAlt` consume them |
 | 10 | lower bound on divisibility of the m-fold lift | `F/SharpRestriction/Divisibility/` (274 modules), `F/LocalToGlobal/Divisibility/` (96), `LChain6.divisibility_of_inner_divisibility` (`F/SizeWindowBrackets/ChainSlopeWindows/AnalyticFirstToLatticeDiscriminant.lean:42`), `DIVinN` (`F/SharpRestriction/GlobalTheoremInputs.lean`) | names only |
 | 11 | Iwasawa tower, by analogy with pigeonhole on F_{q^n}/F_q | `F/TameInertiaTowers/StatementField.lean:32` `LayerExists`, `StatementGroup.lean:51` `TwoAdicOrder` (namespace `TwoAdicCyclotomicDecomposition`); `IsChiField` requires 2^(e+2) ∣ N | layers of the 2-adic cyclotomic tower. (8,141 module paths contain "Iwasawa", but that is a directory called `IwasawaDecomposition`.) |
 | 12 | seesaw: the period of the iterated lift is a Bessel period independent of the Hecke characters; Rallis | `F/ThetaLiftIndependence/Statement.lean`: `ThetaLiftIndep` :167, `LatSeeSaw` :186, `RallisHyp` :232; `GlobalTheory.SeeSaw` (441 declarations) | `ThetaLiftIndep` [read]: for a Hermitian lattice and an isometry-invariant function f on lattices, the theta lift does not depend on the choice of class representatives |
 | 13 | Bost's slope inequality | `F/HarderNarasimhan/Statement.lean:91` `SlopeIneq`, proved as `Formalism.HN.slope_inequality_general` (`…/HarderNarasimhanProofs/SlopeIneq.lean:507`); `F/LatticeSlopes/Statement.lean:75`; `F/MeanHeightDescent/StatementA.lean:35` `CovolumeFromSlope` | `SlopeIneq` [read]: for lattices L, M and φ : L → M of operator norm ≤ C, `muMin L − log C ≤ muMin (range φ)`, `muMin L ≤ muMax M + log C`, and for injective φ `muMax L ≤ muMax M + log C`. "Bost" occurs in no name |
-| 14 | the cost of each lift; stopping at 2/3 a priori | `CostWindows` (`F/SizeWindowBrackets/SChain.lean:50`), `StatCostKills` (`F/WachLatticeTwists/LagrangeExtensionCocycles/Statement.lean:113`), `BoundAtTwoThreeFamilyFonAlt` (`…/ThirdPlaceSeries/BoundAtTwoThreeFamilyFon.lean:25`), used on the top path | names only; "TwoThree" may be the exponent 2/3 or a pair of indices (elsewhere `lemma_two_three` is a Lemma 2.3): **not determined** |
-| 15 | glue an integral structure across Hecke characters for a "gcd", extra averaging | `F/WideWeightTheorem/Statement.lean:57,66` (`ChebyshevWeightedAverageOverJacobiFamily`, `WeightedSieveImpliesRHThreeParameter`), `F/ThickAverageLoss/Statement.lean:129`, `F/TwistFamilyExistence/Statement.lean:26`; the weights of `Level`; 4,220 names contain "Glue" | names only |
+| 14 | the cost of each lift; stopping at 2/3 a priori | `CostWindows` (`F/SizeWindowBrackets/SChain.lean:50`), `StatCostKills` (`F/WachLatticeTwists/LagrangeExtensionCocycles/Statement.lean:113`), `BoundAtTwoThreeFamilyFonAlt` (`…/ThirdPlaceSeries/BoundAtTwoThreeFamilyFon.lean:25`), used on the top path | [read] `CostWindows x f b η θ := 2f(x+1)θ ≤ 1/x ∧ 6f(x+1)(η+1) ≤ b/x`. The exponent 2/3 is **not found**: `BoundAtTwoThree` (`D/AVT/Definitions/NonGaloisDescent/BoundAtTwoThreeFamily.lean:52`) is a bound at the primes l = 2 and l = 3, not at the exponent 2/3 |
+| 15 | glue an integral structure across Hecke characters for a "gcd", extra averaging | `F/WideWeightTheorem/Statement.lean:57,66` (`ChebyshevWeightedAverageOverJacobiFamily`, `WeightedSieveImpliesRHThreeParameter`), `F/ThickAverageLoss/Statement.lean:129`, `F/TwistFamilyExistence/Statement.lean:26`; the weights of `Level`; 4,220 names contain "Glue" | [read] `ChebyshevWeightedAverageOverJacobiFamily`: for a family of Jacobi-symbol characters χ_d, d in a set `DD` with an exceptional subset of density κ, if the weighted average of `Gz − GJ d χ_d` is ≤ E + B·\|ell χ_d\| off the exceptional set, then the weighted average of `Gz` is ≤ E + C log x + C·B·log²D + C·κ·x·log²D. The averaging over twists; the "gcd" **not located** |
 | 16 | relative trace formula; Cauchy–Schwarz to the norm of a projected Poincaré series; approximate orthogonality of the columns | `PoincareSeriesHypotheses` (`F/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/KerJoinS.lean:50`), `F/PeriodIntegrals/OrbitalBoundsConclusion/` (380 small modules), `F/LocalToGlobal/Columns/` (376) | names only; "relative trace" as a name occurs once, in an unrelated algebraic lemma |
 | 17 | classes in H¹(o_E[1/ℓ], Q_ℓ/Z_ℓ(−e)) not killed by twisting: a weakening of Vandiver | `VVle`, `VWin` (`D/AA/CharacterBoxes/ExistsPageN.lean:12,49`), `F/GaloisCohomology/Statement.lean`, `LinkN`; proof in `UpperTheory.V` | `VWin` (section 1). "Vandiver" occurs in no name |
 | 18 | covolumes, the theta series' index, congruences between lifts and forms | `GroundTheory/HeightsAndTheta/Heights/` (245 modules with "Covol"), `D/AVT/Proofs/CovolumeBounds/`, `GlobalTheory.CovTop.CovolumeBoundOfX` (an input of level 4) | covolume bound found; congruences **not located** |
 | 19 | the precise Iwasawa tower, using Behrend | `F/BehrendSets/Statement.lean` | [read] `BehrendBound` (:54): there is C > 0 such that for all K, N ≥ 1 some T ⊆ range N has no nontrivial solution of αx₁ + βx₂ + γx₃ = 0 with α+β+γ = 0, 0 < \|α\|,\|β\|,\|γ\| ≤ K, and \|T\| ≥ N·exp(−C√(log N · log(K+1))). `ThickSet` (:58) transports it to orders of Frobenius in (Z/2^(s+2))ˣ/±1 |
 | 20 | GRH | `Main.lean` | section 1 |
 
-Thirteen of twenty steps have an identifiable home, most of them a `Formalism` package whose `Statement` file reads
+Fourteen of twenty steps have an identifiable home, most of them a `Formalism` package whose `Statement` file reads
 like the step. Steps 1, 3 and 4 (Stepanov's determinant, the quadric and the cover of GL₅, positivity of Weil's
 functional by a determinant) I could not find: either they are the heuristics that led to the argument and are not
 in its final form, or they sit under names I did not guess.
@@ -417,9 +418,15 @@ generated `STATEMENTS.md`. Three practices from the archive that would change ho
 - Which files the final proof term uses. Reachability from `Main` is by `import`. `plugAll` and `plugWin`
   (`D/AA/CharacterBoxes/EveryCharacter.lean`) are imported, but `plugAll` is referenced in exactly one place
   (`D/AA/ThetaCorrespondence/FockModels/EveryCharacterE.lean:70`, theorem `everyE₂`, an earlier conditional form
-  taking `Published.LocalLanglandsGL` as a hypothesis), and the final term goes through the twins. How much of the
-  175,187 files is such sediment I cannot say without elaborating; the 1,831 twin pairs are a lower bound on
-  duplicated declarations.
+  taking `Published.LocalLanglandsGL` as a hypothesis), and the final term goes through the twins. A name-level
+  use graph (`uses.py`: A may use B if A's text contains the last component of a name declared in B and B is lower
+  in the import order; every file declaring an instance, attribute, notation or macro counted as used) leaves
+  **1,505 files (0.9%; 62,075 lines) unreached from `Main`** [measured], among them `EveryCharacterE.lean` and 577
+  `…Statement` wrappers nobody cites. That is a lower bound on sediment and a weak one, because homonyms all count
+  as uses. Keeping only names declared in at most three files leaves 29,918 files (17.1%) unreached, but that
+  variant drops real uses of common names (it loses 4,480 files of `GroundTheory/HeightsAndTheta`, whose theorems
+  are all called `full`), so it is an indication and not an estimate. The 1,831 twin pairs are a lower bound on
+  duplicated declarations. How much of the archive the final term really needs is open.
 - Whether the `Published.*` propositions (about 190 are used at the top) and `Row0b`, `RecTExists` state the literature's theorems faithfully.
   They are intermediate: since the final statements are Mathlib's and four plain definitions, an unfaithful
   intermediate cannot make the final theorem false, but it does mean the names are not evidence that, say,
@@ -471,6 +478,7 @@ python3 -I where.py IDX 'behrend'  # where names matching a regex live
 python3 -I show.py SRC IDX Top.VWin HC.ZeroFreeAll -n 20     # print declarations by name suffix
 python3 -I scan.py SRC IDX/scan.json   # 225 s: tactic and identifier counts, comment lines, declaration lengths
 python3 -I scan2.py SRC            # 72 s: Prop-as-interface counts, wrapper proofs
+python3 -I uses.py SRC IDX         # 85 s: name-level use graph from Main (needs shape.py's depth.tsv)
 ```
 Not checked by a second code: every number here comes from these scripts alone. `fullnames.py` tracks `namespace`
 and `end` but not `open … in` or `_root_` inside sections, so a few thousand qualified names are wrong; the

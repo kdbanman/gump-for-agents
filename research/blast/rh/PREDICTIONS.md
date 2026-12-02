@@ -7,3 +7,7 @@
 - P(the "distinctive names only" variant leaves at least 25% unreached) = 0.35.
 - P(the file holding `plugAll`, `Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean`, is
   reached, because `EveryCharacter` the definition is in the same file) = 0.97.
+
+Outcome (`uses.py`, 04:40 UTC): conservative variant 1,505 of 175,187 files unreached (0.9%), so the first two
+forecasts resolve NO (I gave 0.45 and 0.07: the first was badly overconfident; homonyms make the name graph nearly
+complete). Distinctive variant 17.1%: NO at 0.35. `EveryCharacter.lean` reached: YES at 0.97.
