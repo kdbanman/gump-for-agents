@@ -209,9 +209,12 @@ real ones. `PairEx` (:28) asserts that such pairs exist for all large Y with X =
 ⟦I⟧ This is the note's "kill via twisting": every character other than the powers of ψ is pushed, by twisting with
 Jacobi symbols of primes q, d that are enormous compared with the scale (log q is a power of Y), into a range where
 its sum over n ≤ Y^A involves only n far below the conductor, and one asks for a twist for which all those sums
-are small throughout a window. ⟦I⟧ An existence statement of this shape is the kind one proves by averaging over
-the twists; I did not read the proof of `PairEx`, and a reader should, because it is the one place at this level
-where a square-root bound for L-functions is an *input*. It is also the origin of the windows.
+are small throughout a window. `PairEx` is proved as `pairEx` (`D/AA/MeanSquareBounds/pairEx.lean:112`) from `pair_exists` and `kappa4`, in a
+directory of 35 files with names such as `MeanSqAbs`, `meanSqK`, `CountBad`, `BadShare`, `SmallZeros`,
+`GaussSumFunctionEq`. ⟦I⟧ So it is proved by a mean-square estimate over the twists and a count of the bad ones,
+as one would expect for an existence statement of this shape. I read only the first lines of that proof; a reader
+should read all of it, because it is the one place at this level where a square-root bound for L-functions is an
+*input*. ⟦I⟧ It is also the origin of the windows.
 
 A second, multiplicative formulation of the same package sits in
 `D/AA/DedekindLFunctions/RunBaseDimensionLeRankAddGenusTerm.lean` (`BFrame` :33, `Rows` :183) with explicit
@@ -399,7 +402,8 @@ What I cannot give is the definition of the lattices N, M, CC themselves: they l
   series (item 16); "stop at 2/3 a priori" (item 14). The archive has Poincaré-series and GL₅ modules (README §3)
   but I could not place them in the chain above.
 - Why the weights of the kept characters must be 1/(3o+1), and what `o` (the index of A0 in A) measures.
-- How `PairEx` is proved, and therefore what the "bootstrap" of the note's item 4 refers to, if anything.
+- What the "bootstrap" of the note's item 4 refers to; the mean-square proof of `PairEx` (2.3) is my only
+  candidate and I did not read it.
 
 ## 5. Ten statements to read first
 
@@ -433,6 +437,6 @@ What I cannot give is the definition of the lattices N, M, CC themselves: they l
 Read in full: the proofs of `lemmaL`, `landau_window`, `landau_window_key` (about 200 lines), and every statement
 and definition cited with a line number. Not read: `poleData`, `landau_tails`, `ch_core`'s proof (I read its
 statement and first lines), `ch_top`'s proof, `core_gm` beyond its statement and the lines calling `ch_core`,
-`PairEx`, `hostOfField`, anything below `of_four_alt`, the definitions of `D7` and of the lattices. Every sentence
+`pairEx` beyond its first twenty lines, `hostOfField`, anything below `of_four_alt`, the definitions of `D7` and of the lattices. Every sentence
 marked ⟦I⟧ could be wrong without any statement in the archive being wrong. Lookups were made with `show.py` and
 the index of `README.md` §7.
