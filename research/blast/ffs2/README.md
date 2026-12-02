@@ -306,7 +306,7 @@ Item by item; "agree" means within 2 combined standard errors where both have er
 | the death's largest one-generation drop, 63 cells | median 17 (13–21) from 37, 8–9 generations before death | mean 16.9 from 35.9 to 19.0, 9.9–10.1 before death (601 deaths, two runs) | agree |
 | what precedes a fall | a slide over 3–4 generations ending in a drop of 5–6 cells (falls = first entries to ≤ 17) | a swing: layers 1–3 low at t−2, all high at t−1, collapse at t (falls = one-generation drops from ≥ P̄ to ≤ 0.65 P̄) | different events, both right |
 | IS by tilting the coins | proved: gain ≤ exp(D_prod) for any state-independent product tilt; D_prod ≈ 0 | measured: Q-copies die exactly as often as P-copies (A6); lifetime barely moves under any coin law (A7) | agree; A7 says why |
-| 84 cells, d = 4 | 18.1538 ± 0.0584 (`ffs`, 60 replications), 18.142 ± 0.061 (three settings) | 18.1797 ± 0.0197 (RESTART, 60 replications, A9); Part B's tuning value 18.172 ± 0.052 | agree (0.4 combined se) |
+| 84 cells, d = 4 | 18.1538 ± 0.0584 (`ffs`, 60 replications), 18.142 ± 0.061 (three settings) | 18.170 ± 0.014 (RESTART, two seeds × 60 replications, A9); Part B's tuning value 18.172 ± 0.052 | agree (0.3 combined se) |
 | q(L) depends on the face? | "nearly the same at 45, 63, 84 cells" | the same for L ≤ 5; drifts beyond (ln q(45) − ln q(63) = 0.12 … 0.52 at L = 6 … 12, 4–20 se) | mine is sharper: size-independent only for L ≤ 5 |
 | where the size dependence is paid | 10–25 generations before death, carried by the face's configuration (transplants) | not measured that way; d = 5, 6 move the decision lag at equal lifetime (A3) | complementary |
 
@@ -552,6 +552,11 @@ that splitting on F would fail; I would have given it 20%.
 4.1 hit (63 cells, every coin 0.02: 13.408, 0.23 below). 4.2 hit (0.98: 13.356). 4.3 **miss** (every coin dead at
 45 cells: 9.698, lives end as often as with coins). 4.4 hit (0.001: 9.724 against 9.799). 4.5 hit, barely (+18% ± 6%).
 4.6 hit (+0.039 ± 0.020). 4.7 hit (+0.005 ± 0.026). 4.8 hit (9.8162 ± 0.0092). 4.9 hit (largest window |z| 1.8 at 63 cells, 1.0 at 45).
+
+## Forecasts scored, block 5 (`PREDICTIONS.md`, commit f077ce1)
+
+5.1 **miss**, by a hair (108 cells: +0.123 ± 0.061 against [0, +0.12]). 5.2 hit (0.38). 5.3 hit (18.1614 ± 0.0192
+against 18.1797 ± 0.0197).
 
 ## Not checked (Part A)
 
