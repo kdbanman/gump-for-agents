@@ -81,7 +81,8 @@ class Game:
         for posn, i in enumerate(ordr):
             newcode |= bit[i] << posn
         self.inv = np.empty(N, dtype=np.int64); self.inv[newcode] = xs
-        self.set_table(table)
+        if table is not None:
+            self.set_table(table)
 
     def _actions(self, outs, cells):
         acts = {}

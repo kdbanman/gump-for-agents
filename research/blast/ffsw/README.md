@@ -256,6 +256,12 @@ with 0.1 < q < 0.9 has median 3 (mean 3.41 at 63 cells, 3.74 at 84); the largest
   (63 cells) and more than 6 (84) in the two generations j = +4 → +2, i.e. while the coins fill the hidden layers 2–4
   (the report's breath), with the face still ordinary. The middle values come afterwards, during the bust (j ≤ +1),
   where only the last 3–4 e-folds remain.
+- **[measured] The face and everything determined by the state look ordinary during that climb**
+  (`python3 research/blast/ffsw/qhidden.py …/qfeat_1_4_21.npz …/qfeat_1_12_28.npz`, `data/qhidden.txt`; mean z-scores
+  of populations against the states k ≥ 20 of the same paths): at j = +3, where ln q is already −6.6 (63 cells) and
+  −9.0 (84), the populations of layers 0–4 now, of layers 0–2 one generation ahead and of the face two ahead are all
+  within 0.6 standard deviations of the living mean (layers 1–4 +0.23 to +0.55, the faint trace of the breath); at
+  j = +2 the face two generations ahead (the boom) stands at +2.8 and +3.2 standard deviations.
 - **[measured] Deterministic features do not see the climb.** Least squares of ln q on the populations of layers 0–4
   now, layers 0–2 one generation ahead, the face two ahead and the cluster scores of the next two faces
   (`python3 research/blast/ffsw/qfeat.py 1 4 21 TXT STATES`, `data/qfeat_*.txt`): R² = 0.85 (63) and 0.92 (84) overall,

@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""The game of PROOF.md section 2 for segments of up to ~21 cells, through the C engine gamec.c (float64)
+[computed, float64; not a proof].  Same geometry and conventions as game2.py (which it is checked against:
+`python3 game18.py check`).
+
+    python3 game18.py check                               gamec against game2 on 12-cell segments, 3 densities, 6 steps
+    python3 game18.py nec w K Tmax rho1 rho2              f0 = 1[some half empty]: lo, nec, hi for T = 1..Tmax
+    python3 game18.py H w K T eps rho1 rho2               the largest H by deletion (game2.largest_H with this engine)
+"""
+import os, sys, ctypes, subprocess, time
+import numpy as np
+import game2
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SO = os.path.join(HERE, '__pycache__', 'gamec.so')
+if not os.path.exists(SO) or os.path.getmtime(SO) < os.path.getmtime(os.path.join(HERE, 'gamec.c')):
+    os.makedirs(os.path.dirname(SO), exist_ok=True)
+    subprocess.check_call(['cc', '-O3', '-march=native', '-shared', '-fPIC', '-o', SO, os.path.join(HERE, 'gamec.c')])
+lib = ctypes.CDLL(SO)
+I = np.ctypeslib.ndpointer(dtype=np.int32, flags='C_CONTIGUOUS')
+D = np.ctypeslib.ndpointer(dtype=np.float64, flags='C_CONTIGUOUS')
+lib.step.argtypes = [ctypes.c_int] * 4 + [I, I, I, I, ctypes.c_int, I, ctypes.c_int, I, D, D, D]
+lib.step.restype = ctypes.c_int
+
+
+class CGame:
+    def __init__(self, w, K, table, H=1):
+        self.G = G = game2.Game(w, K, None, H=H)
+        self.w, self.c, self.n, self.N, self.xs = w, G.c, G.n, G.N, G.xs
+        self.Lc = np.array(G.Lcells, dtype=np.int32); self.Rc = np.array(G.Rcells, dtype=np.int32)
+        self.Ic = np.array(G.interior, dtype=np.int32)
+        inn = -np.ones((G.n, 6), dtype=np.int32)
+        for i, l in enumerate(G.inn):
+            inn[i, :len(l)] = l
+        self.inn = inn.ravel().copy()
+        self.incL = np.array(G.incL, dtype=np.int32).ravel().copy()
+        self.incR = np.array(G.incR, dtype=np.int32).ravel().copy()
+        for i in range(G.n):                      # k + increment <= 6 always (six neighbour slots)
+            assert len(G.inn[i]) + len(G.outn[i]) == 6
+        self.set_table(table)
+
+    def set_table(self, table):
+        self.tab = np.array([float(v) for row in table for v in row], dtype=np.float64)
+        assert len(self.tab) == 14
+
+    def step(self, V):
+        out = np.empty(self.N)
+        r = lib.step(self.n, len(self.Lc), len(self.Rc), len(self.Ic), self.Lc, self.Rc, self.Ic, self.inn,
+                     len(self.G.incL), self.incL, len(self.G.incR), self.incR, self.tab,
+                     np.ascontiguousarray(V, dtype=np.float64), out)
+        assert r == 0
+        return out
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1]
+    if cmd == 'check':
+        worst = 0
+        for (K, r1, r2) in [(1, 0.44, 0.42), (1, 0.8, 0.3), (0, 0.7, 0.6)]:
+            tab = game2.alive_table(r1, r2)
+            A = game2.Game(4, K, tab); B = CGame(4, K, tab)
+            hb = game2.half_bits(A)
+            V = (((A.xs & ((1 << hb) - 1)) == 0) | ((A.xs >> hb) == 0)).astype(np.float64)
+            W = V.copy()
+            for T in range(6):
+                V = A.step(V); W = B.step(W)
+                worst = max(worst, np.abs(V - W).max())
+        print('gamec against game2 (12 cells, tubes (1,1) and (1,0), three densities, 6 steps): largest difference %.2e'
+              % worst)
+    elif cmd == 'nec':
+        w, K, Tmax, r1, r2 = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6])
+        C = CGame(w, K, game2.alive_table(r1, r2))
+        hb = game2.half_bits(C.G)
+        V = (((C.xs & ((1 << hb) - 1)) == 0) | ((C.xs >> hb) == 0)).astype(np.float64)
+        print('tube (1,%d), %d cells, rho = (%g, %g): f0 = 1[some half empty]' % (K, C.n, r1, r2), flush=True)
+        for T in range(1, Tmax + 1):
+            t0 = time.time()
+            V = C.step(V)
+            m = game2.worst_given_half(C.G, V)
+            print('T %2d  lo %.5f  nec %.5f  hi %.5f   (%.0f s)' % (T, V[1:].min(), m[1:].min(), V[1:].max(), time.time() - t0),
+                  flush=True)
+    elif cmd == 'H':
+        w, K, T, eps, r1, r2 = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7])
+        C = CGame(w, K, game2.alive_table(r1, r2))
+        C.G.step = C.step
+        Hm, V, it = game2.largest_H(C.G, T, eps, verbose=True)
+        m = game2.worst_given_half(C.G, V)
+        print('largest H: %d half-states; max over H of the failure %.6f' % (Hm.sum(), m[Hm].max() if Hm.any() else float('nan')))
