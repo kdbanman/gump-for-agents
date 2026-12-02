@@ -2,8 +2,9 @@
 
 2026-12-02. Refereed: `research/audit/REVIEW-signals-9.md` section 3 ("A proof of the call law for every k") and
 its base facts `research/audit/signals9/proof9.py`; ledger row SG38. Code and commands of this report:
-`research/audit/callproof/` (run from there; one process; times on the shared 4-core machine). Nothing of
-`research/audit/signals9/` or `research/signals/` is imported by that code.
+`research/audit/callproof/` (run from there; one process; times on the shared 4-core machine; outputs in `out/`):
+`cp.py` (stepper, objects), `check_stepper.py`, `base.py`, `direct.py`, `lean_front.py`, `front.py`, `phase.py`.
+Nothing of `research/audit/signals9/` or `research/signals/` is imported by that code.
 
 Tags: **[cp]** = `cp.py`, a sparse stepper on the infinite lattice written for this report from
 `reference/oracle.py`'s semantics and compared with `oracle.step` (section 3); **[oracle]** = `oracle.step` itself on
@@ -145,7 +146,7 @@ initial cells in `call9.json` (capL, capR, stators, sites, run 0 `extra` and `op
 the conventions of its note (unit = x >> 1, one unit = (+2, 0, −2), a letter = stators + sites by bit, capL four
 units before the first letter, capR after the last). Nothing else.
 
-`python3 check_stepper.py` (14 s, ALL PASS):
+`python3 check_stepper.py` (19 s, ALL PASS):
 
 - the 12 offsets per axis equal `oracle.offsets`;
 - 18 soups filling the oracle's torus (H = 16, 20, 24; densities 0.2, 0.35, 0.5), 60 generations each: equal to
@@ -153,7 +154,9 @@ units before the first letter, capR after the last). Nothing else.
 - 9 soups in a cube inside a torus of side 72, 80 generations, the oracle's four outer planes asserted dead: the
   infinite-lattice mode equals the oracle at every generation (final populations 2,887 .. 4,611);
 - three wrong rules (B45/S34, B4/S345, one neighbour missing) are noticed at the first generation;
-- X_3 (wire, line, CALL; 413 cells) on the oracle, array (128, 94, 128): equal at every generation 0 .. 110.
+- X_3 (wire, line, CALL; 413 cells) on the oracle, array (128, 94, 128): equal at every generation 0 .. 110;
+- V_12 and V_13 (the orbits the seam is searched in and glued to; e1 made live at 29) on the oracle: equal at every
+  generation 0 .. 124.
 
 Beyond that, cp equals `oracle.step` at every generation of the 19 whole-call runs of section 4.
 
@@ -374,7 +377,8 @@ one pulse behind for every unit it passes.
   closed form and the window facts it rests on were re-derived with cp for k ≤ 40.
 - The completeness of the 49 runs of five for k > 40 is the argument of section 5, not a machine check.
 - The base facts were re-derived with cp, not with `oracle.step`; cp's equality with the oracle rests on
-  `check_stepper.py` and on the 19 whole-call runs. (`proof9.py` itself, on the oracle, was re-run.)
+  `check_stepper.py` (soups, X_3, V_12, V_13) and on the 19 whole-call runs. (`proof9.py` itself, on the oracle, was
+  re-run.)
 - The other relative phase beyond k = 1, 2, 3, 5, 8 and 200 generations; why it fails was not looked into.
 - T2 and the tape theorem's wider statements were taken as in `docs/AUTOMATON.md` (T2's proof read; it is local and
   holds for infinite configurations).
