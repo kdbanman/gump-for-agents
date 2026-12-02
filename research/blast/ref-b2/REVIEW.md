@@ -50,7 +50,7 @@ gump's densities, which the author states.
   **ε ≤ u(1 − u)/(1 + u²)** with u = εz. The maximum over u is at u = √2 − 1 and equals **(√2 − 1)/2 = 0.207107**;
   the best rate at given ε is ln z* with z* = u*/ε, u* = (1 + √(1 − 4ε(1+ε)))/(2(1+ε)) (at ε = 1/5: z* = 5/2, the
   author's; at ε = 1/10: ln z* = 2.0728 against the author's 2.0669). Numerical check: bisection over a grid of
-  (z, f) gives the last certified ε = 0.2071063 (`data/cert.txt` and the one-liner in this report's history);
+  (z, f) gives the last certified ε = 0.2071063 (grid 3000 × 1500 in (z, f), floats);
   exact rationals: ε = 41/200 has the certificate (z, f) = (903/500, 23/5) (`python3 cert.py`). So Theorem 1′ holds
   for ε < 0.20711 (q > 0.79289), slightly beyond the stated 1/5; the author's "no certificate for ε ≥ 0.21" is right.
 - **R2. Corollary 7's hypothesis.** It is met by a real event only trivially: on Λ_N with blocks = cells,
@@ -87,5 +87,5 @@ Corollary 3's algebra and the threshold remark (15ε² + 2ε − 1 = (5ε − 1)
 E T ≥ 3n/4 ≥ 1/(8δ₁)), (ii) (Lemma 5 (b), the Markov property at s₀, ln(1/λ) ≤ (ln 2 + s₀L ln(1/q))/n), (iii);
 (0) and P(S closed) ≤ ε̃^{|S|} (needs ε ≤ ε̃, true since q² ≤ ρ1³ρ2²) and P(S open) ≥ q^{|S|} for the row;
 Corollary 7's residue-class bound; Proposition 6 (a), (b) including the dependence between consecutive path sites
-(the certified-dead neighbour at time s − 1 cannot be j_{s−1}, whose U ≤ α₋ < α₊, so the factor is at most
-α₋(1 − α₊⁵) ≤ α₋(1 − α₊⁶)... wait: see below).
+(factorising by time rows: the certified-dead neighbour at time s − 1 cannot be j_{s−1}, whose U ≤ α₋ < α₊, so each
+row costs at most α₋(1 − α₊⁵) ≤ α₋(1 − α₊⁶); the stated bound even drops one factor α₋).
