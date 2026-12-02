@@ -28,10 +28,10 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 | d = 2 | +0.342 ± 0.008 / +0.694 ± 0.029 | {D:A9_d2} / {D:A11_d2} | **stands** |
 | d = 3 | +0.169 ± 0.008 / +0.295 ± 0.023 | A: {D:A9_d3} / {D:A11_d3}; 8: {D8:S9_d3} / {D8:S11_d3} / {D8:S13_d3} | **stands**; 84 cells is new |
 | d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: {D:A9_d4} / {D:A11_d4} / {D:A13_d4}; 8: {D8:B9_d4} / {D8:B11_d4} / {D8:B13_d4} | **stands with a correction**: their rows are reproduced; the excess is not zero (0.3% at 45 cells, 2% at 63, their +0.016 was it) and grows with the face |
-| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | 63 cells: {D:A11_d5} (A), {D8:B11_d5} (8) | **stands** at 63 cells (zero to ± 0.005) |
+| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | 63 cells: {D:A11_d5} (A), {D8:B11_d5} (8) | **stands** at 63 cells (zero within one error; ± 0.004 with eight faces) |
 | 84 cells (not measured by them) | | A, d = 4: {D:A13_d4}. 8: d = 4 {D8:B13_d4}, d = 5 {D8:B13_d5}, d = 6 {D8:B13_d6} | **new**: in the eight-face chain four layers are not enough ({Z8:B13_d4} errors), and five and six still leave 3 to 4% ({Z8:B13_d5} and {Z8:B13_d6} errors; {Z8:B13_d56} pooled); column A does not decide |
 | bias ± 0.01 at d = 4 changes nothing | 45: +0.003, +0.001 ± 0.004; 63 (+0.01): +0.019 ± 0.021 | 45: {D:A9_d4m}, {D:A9_d4p}; 63: not run | **stands** (45 cells); ± 0.05 moves ln τ by under 0.01 (section 4) |
-| death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | {P1:A9_d4} / {P1:A11_d4} against {P1:gump_R9} / {P1:gump_R11} | **stands** at 45 cells; at 63 cells 0.006 lower, 1.5 errors |
+| death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | {P1:A9_d4} / {P1:A11_d4} against {P1:gump_R9} / {P1:gump_R11} | **stands** at 45 cells; at 63 cells 0.006 lower, two errors |
 | the wrapped face agrees | +0.003 ± 0.005 / +0.029 ± 0.023 | {D:T45_L4} / {D:T63_L4} | **does not stand**: their 45-cell reference holds settled hulls that never die |
 | reading: "a finite Markov chain per face" (the face and three layers over a bath) | conjectured | with the rim in the bath too: {D:F9_d4} / {D:F11_d4} (45 / 63 cells) | **does not stand** as worded; what d = 4 keeps is the whole surface of the hull, four layers deep |
 | density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | {D:D11_fair} / {D:D11_mean} | **stands** |
@@ -142,7 +142,7 @@ against the independent control is given beside it. Seeds at the smaller sizes: 
 - **At d = 4 the excess is not zero** [measured]. With eight faces counted, the 45-cell hull reads {D8:B9_d4}
   (the watched face alone in the same rows: {D:B9_d4}) and the 63-cell hull {D8:B11_d4}. In column A, 63 cells:
   {D:A11_d4}. Their own three values at 63 cells (+0.016 ± 0.012, +0.013 ± 0.018, +0.016 ± 0.020) were this excess,
-  unresolved; "+0.003 ± 0.004 over eight rows" pooled it with the 45-cell rows, where it is six times smaller. At 45
+  unresolved; "+0.003 ± 0.004 over eight rows" pooled it with the 45-cell rows, where it is about seven times smaller. At 45
   cells column A reads {D:A9_d4}: consistent with the eight-face value and with zero. Against the project's 63-cell
   control (13.633 ± 0.001) instead of this directory's, the two 63-cell rows read {DQ8:B11_d4} and {DQ:A11_d4}.
 - At 45 cells the eight-face row replaces only the **six cells at the centre of the hull**, and still lengthens every
@@ -209,8 +209,9 @@ Seeds: B13_d4 χ² {CHI8:B13_d4}, B13_d5 {CHI8:B13_d5}, B13_d6 {CHI8:B13_d6}, A1
   face**: at 63 cells the fifth layer takes the excess to {D8:B11_d5}; at 84 cells the fifth leaves {D8:B13_d5} and
   the sixth {D8:B13_d6}.
 - Per replaced cell the eight-face excess is {PC8:B9_d4|}, {PC8:B11_d4|}, {PC8:B13_d4|} × 10⁻⁴ at four layers (6, 36,
-  114 cells), {PC8:B11_d5|} and {PC8:B13_d5|} × 10⁻⁴ at five (6, 36 cells), {PC8:B13_d6|} × 10⁻⁴ at six (6 cells): no
-  single number per cell fits [measured].
+  114 cells), {PC8:B11_d5|} and {PC8:B13_d5|} × 10⁻⁴ at five (6, 36 cells), {PC8:B13_d6|} × 10⁻⁴ at six (6 cells):
+  about 5 × 10⁻⁴ a cell everywhere except the six central cells of the 84-cell hull, which read ten times that
+  (2.4 errors away) [measured; no law is claimed].
 
 ## 4. The coins' bias at d = 4 [measured]
 
@@ -245,12 +246,12 @@ reproduces their 0.7717; with those left out gump reads {P1C:gump_R9} at 45 cell
 
 At 45 cells death from one cell is gump's to 0.001: that part of the claim stands. The referee's finding (dips 0.46%
 more frequent at 45 cells, each less deadly) is reproduced ({DIPS:A9_d4}, {DEADL:A9_d4}). At 63 cells P₁ is lower
-than gump's by 0.006 (A) and 0.009 (8), with errors of 0.004 and 0.005: not resolved. The 63-cell excess of section
-2 sits in the deadliness of a dip (2% less deadly, as frequent), as the d = 3 excess does. At 84 cells the dips are
+than gump's by 0.006 ± 0.003 (A) and 0.004 ± 0.003 (8): two errors and one, not resolved. The 63-cell excess of
+section 2 sits in the deadliness of a dip (2 to 3% less deadly, as frequent), as the d = 3 excess does. At 84 cells the dips are
 as frequent as gump's to 0.2% in every coin row and the mean population of the face is the same to 0.01 cell
 ({POP:B13_d4}, {POP:B13_d5}, {POP:B13_d6} against {POP:gump_R13}): whatever lengthens the life there does not show in
-the face's ordinary statistics. The deadliness column of the 84-cell row rests on {N:gump_R13} gump deaths of face 0
-and says little.
+the face's ordinary statistics. The deadliness column of the 84-cell row ({DEADL:B13_d4} ± 0.04, on {N:gump_R13} gump deaths of
+face 0) is the Δ itself seen through one face, and no more precise.
 
 ## 6. Attacks on the agreement at d = 4
 
@@ -422,7 +423,10 @@ For the lead to use or change; every number is this review's (rows named in the 
 ## Not checked
 
 - Faces above 84 cells. Column A at d = 5 on the 84-cell hull (the eight-face rows were run instead: eight times
-  the deaths). The F rows at 84 cells. The bias shifts at 63 and 84 cells.
+  the deaths; column A to ± 0.03 there needs about 3 × 10⁸ generations, 90 core-minutes). The F rows at 84 cells.
+  The bias shifts at 63 and 84 cells. The far-face floor of the 63-cell slab (L = 7).
+- Seed against seed: only the rows with two or more seeds (gump at each size, A9_d4, B9_d4, A11_d4, B11_d4, and
+  the 84-cell rows except S13_d3) have that check; every other row is one seed.
 - **Why the 84-cell coin rows at five and six layers still sit above gump, if they do.** Not looked at: what the
   centre of the gump hull does before a death; a single coin cell; coins with memory; a second binary for the coin rows at this size (the
   coin chain is validated bit for bit on these very regions for 200 to 300 generations of four hulls, and the life
