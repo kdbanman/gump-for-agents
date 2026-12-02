@@ -18,3 +18,18 @@ image is gump bit for bit. `RF_DMG` leaves the run bit-identical and gives exact
 S=research/scratch/blast/ref-four; gcc -O3 -march=native -o $S/rf research/blast/ref-four/rf.c -lm
 python3 research/blast/ref-four/validate.py $S/rf 300; python3 research/blast/ref-four/validate.py $S/rf 300 core
 ```
+
+## Lean (`Four.lean`, item 6) [proved; checked here, nothing built]
+
+`cd research/blast/lean && export PATH=$HOME/.elan/bin:$PATH && lake env lean /home/user/gump-for-agents/research/blast/four/Four.lean`
+(the agent's own route: core package `Gump`, its `.olean`s of 18 Nov; `Four.lean` identical to 416014e): exit 0, no
+error, no `sorry`; `#print axioms`: `two_steps_tip` and `far_late_invisible` use `propext, Classical.choice,
+Quot.sound`; `far_shares_none` and `far_unique` use none (`data/lean_four.txt`).
+The four statements say what the README says: `far_unique` (with `far_mem`, `far_dot`: exactly one of the 12 offsets
+has d·o = −4); `far_shares_none` (no s with s = p + o₁ = p + far + o₂, the far cell having p's orientation);
+`two_steps_tip` (agreement on every q with d·q > d·p − 8 and on p + 2·far gives equal states after two steps);
+`far_late_invisible` (a change at p + far alone leaves every other neighbour of p unchanged one step later).
+What they do not carry: the README's "The cause is reading [proved]" (In brief) labels a causal reading as proved;
+the theorems prove the reading facts, not that they cause the cliff. And they are statements on the infinite
+lattice: in the 45-cell hull the tip p + 2·far of most face cells is not a coin (next section), which the README's
+use of `two_steps_tip` does not mention.
