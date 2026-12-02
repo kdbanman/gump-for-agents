@@ -3,8 +3,8 @@
 Referee `ref-rowlife`, 2026-12-02. Objects: `research/blast/lean/notes/rowlife.md`, the 18 modules,
 `mathlib/AxiomsRowLife.lean`, `statements_rowlife.json`; the paper `research/blast/b2free/PROOF.md` (Theorems 1, 1′, 2).
 Every script here is written from `reference/oracle.py` and the definitions; no code of `b2free`, `ref-b2` or
-`leanrow` was imported or run. The RowLife files and every module of their import closure are unchanged between
-200fc4c and the reviewed tree (`git diff --stat 200fc4c HEAD -- …` empty). Commands from this directory unless
+`leanrow` was imported or run. The RowLife files and all 32 modules of their import closure are unchanged between
+200fc4c and the reviewed tree, and nothing in it is uncommitted (`python3 closure.py` → `closure.out`). Commands from this directory unless
 stated; Lean files with `cd research/blast/lean/mathlib && lake env lean /home/user/gump-for-agents/research/blast/ref-rowlife/<file>`.
 
 ## Verdict per group
@@ -16,14 +16,14 @@ stated; Lean files with `cd research/blast/lean/mathlib && lake env lean /home/u
 | 3. Lifetime: `lntau_paper`, `lntau_simple`, `lntau_rate`, `lntau_cert` and the six instances, `lntau_wide`, `lntau_row` | **the same as Theorem 1 / Theorem 2 with the paper's constants, for rational densities; less than the paper for irrational ones** (D1). τ = `lifetime μ` = Σ_t P_μ(T > t) = E_μ T, T = first generation with every ring cell dead (`killed … L` / `killed … (2N)`: F = A); for every quasi-stationary law (∀ μ lam, IsQSD μ lam → …), with existence of a dominant one. `lntau_rate`'s L₀ depends on η only (`exists_nat_gt (144/η² + 4/η + 3)`, RowLifeCor.lean). Junk values excluded: ρ < 1 gives β > 0, so λ < 1 and the tsum converges; every log argument is positive. Hypotheses satisfiable at the thresholds (kernel-checked instances, `RefRowInstances.lean`: q = 4/5 exactly with (9/10, 80/81); q = 793/1000 with (9/10, 793/810); the row at 193/200). Numbers: no violation at L ≤ 12. | holds; D1, D3 |
 | 4. Uniqueness: `line_qsd_unique`, `row_qsd_unique` | **absolute** uniqueness (∀ ν lam', IsQSD ν lam' → ν = μ ∧ lam' = lam), μ > 0 on every living state, λ > 0, for 0 < ρ1, ρ2 < 1. The same as the paper's §4. | holds |
 | 5. `osp_peierls`, `I_of_classes`, `osp_cor7` | **the same as their rows, less than Corollary 7** (as the rows say: the comparison chain only; no domination of an arbitrary process, no mean). The row law `w` is not required to sum to 1; (I) at S = ∅ makes it a sub-probability, so nothing is lost. | holds |
-| 6. Hygiene | 879 constants of the 18 RowLife modules (718 theorems, 161 definitions): axioms ⊆ {propext, Classical.choice, Quot.sound}; no declared axiom, opaque, `implemented_by`, `extern`; no `sorry`, `native_decide`, `admit`, `set_option` other than one linter. The four `_unsafe_rec` are compiler auxiliaries of structural recursion. The same sweep over the closure (SkinDef, SkinChain, Chain*, DiceDef, DiceCert, Gump.Basic/Layers/Sealed): no nonstandard axiom. `AxiomsRowLife.lean`: 77 names, 74 × the three axioms, 1 × [propext, Quot.sound], 2 × [propext], as the notes say; the 77 names and the 77 json rows are the same set and each resolves to one constant. The only Skin modules RowLife imports are `SkinDef` (last change 4ede87a) and `SkinChain` (332df83), both ancestors of, and identical to, the version `ref-skin` reviewed (d353469); nothing uncommitted in the closure; 990df65 touched `SkinTorus1014FwUnique.lean`, which RowLife does not import. | holds |
+| 6. Hygiene | 879 constants of the 18 RowLife modules (718 theorems, 161 definitions): axioms ⊆ {propext, Classical.choice, Quot.sound}; no declared axiom, opaque, `implemented_by`, `extern`; no `sorry`, `native_decide`, `admit`, `set_option` other than one linter. The four `_unsafe_rec` are compiler auxiliaries of structural recursion. The same sweep over the closure (SkinDef, SkinChain, Chain*, DiceDef, DiceCert, Gump.Basic/Layers/Sealed): no nonstandard axiom. `AxiomsRowLife.lean`: 77 names, 74 × the three axioms, 1 × [propext, Quot.sound], 2 × [propext], as the notes say; the 77 names and the 77 json rows are the same set and each resolves to one constant. The only Skin modules in RowLife's import closure are `SkinDef` (last changed in 4ede87a) and `SkinChain` (332df83); both commits are ancestors of d353469, the version `ref-skin` reviewed, and the files are identical there and at HEAD; nothing uncommitted in the closure; 990df65 touched `SkinTorus1014FwUnique.lean`, which RowLife does not import. | holds |
 
 ## Defects, ranked
 
 **D2 (interpretation of Theorem 2: the row is gump's rule on a vessel with a dead wall that gump's rule would
 break).** [proved by enumeration over one period; frequencies measured] Every cube of the row contributes a third
 face in the layer, the Z face (2k, −2k, 1), whose neighbours include r_{2k}, r_{2k+1} and the two private one-layer-in
-coins 5k + 1, 5k + 3 (`python3 objects.py potential row N`, N = 1…6: one cell per pair with 4 vessel neighbours;
+coins 5k + 1, 5k + 3 (`python3 objects.py potential row N`, N = 1–4, 6: one cell per pair with 4 vessel neighbours;
 listed by `python3 objects.py bearable row 3`). `Row.row` (RowLifeKagome.lean:47-50, through `Skin.cfg`) holds it dead, as the paper's
 "two in-layer neighbours in the vessel" does. Gump's own step from the vessel's configuration makes it alive whenever
 all four are alive: along the vessel chain at ρ = 0.965 (Theorem 2's range), 5.58 of the 6 such cells per generation
