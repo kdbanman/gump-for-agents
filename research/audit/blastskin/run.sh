@@ -66,6 +66,18 @@ all)   # every row of rows.txt, as it was run (about 9 core-hours; each line is 
   r W9_d4_do2 9 4 2 9702 6000000 --key orbit; r W9_d4_do1 9 4 1 9701 6000000 --key orbit; r W9_d5_do1 9 5 1 9711 6000000 --key orbit
   f F9_d3 9 3 0 9603 6000000; f F9_d4 9 4 0 9604 6000000; f F9_d5 9 5 0 9605 6000000
   f F11_d4 11 4 0 11604 32000000; f F11_d5 11 5 0 11605 32000000; f F13_d4 13 4 0 13604 100000000; f F13_d5 13 5 0 13605 100000000
+  # wrapped faces (slab tori of 8 layers, s<h>-<k>-<d>): gump with both faces looked at (SK_NF=2), then the face and
+  # L - 1 layers over coins at gump's density of each layer, only the face looked at
+  w() { SK_ONLY0=1 SK_RELEVANT=1 sh $A/run.sh row "$@"; }
+  SK_NF=2 sh $A/run.sh dens s1-4-15 4501 12000000; SK_NF=2 sh $A/run.sh dens s1-4-21 6301 32000000
+  w T45_L3 s1-4-15 3 0 4503 6000000; w T45_L4 s1-4-15 4 0 4524 12000000; w T45_L5 s1-4-15 5 0 4525 12000000
+  w T45_L6 s1-4-15 6 0 4526 12000000; w T45_L7 s1-4-15 7 0 4527 12000000
+  w T63_L4 s1-4-21 4 0 6304 32000000; w T63_L5 s1-4-21 5 0 6305 32000000
+  # the same without the guard against settled and frozen hulls (what research/blast/density/slab.c does):
+  SK_NF=2 SK_NOGUARD=1 r gump45w_noguard s1-4-15 0 0 4551 1000000; SK_NF=2 SK_NOGUARD=1 r gump45w_noguard s1-4-15 0 0 4552 1000000
+  SK_NOGUARD=1 w T45_L4_kept s1-4-15 4 0 4504 12000000; SK_NOGUARD=1 w T45_L5_kept s1-4-15 5 0 4505 12000000
+  #   (the two _kept rows of rows.txt were made by an earlier build that counted the frozen hulls without replacing them;
+  #    with SK_NOGUARD=1 the lifetimes are the same and the frozen column reads 0)
   # the density control: darts at eps = 1/4 (M = 256 on B = 1,024) from depth 1, 63 cells
   SK_M=256 r D11_fair 11 1 3 11501 12000000 --fair; SK_M=256 r D11_mean 11 1 3 11502 12000000
   ;;
