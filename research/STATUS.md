@@ -713,6 +713,21 @@ _Last updated 2026-11-14 by the lead._
   tubes: a front sweeping at 0.1956 ± 0.0014 a cell against the tubes' 0.2016 to 0.2020), then `price`, then whether
   the REPORT entry quotes its sources correctly. Snapshots are now ten minutes apart.
 
+  **21:54 UTC 2026-12-02: the outside review of "How a face dies" is recorded.** Report
+  `research/audit/REVIEW-blast-facedeath.md`; notebook entry of 2026-12-02 ("How a face dies" refereed from outside);
+  CLAIMS FD1 to FD5 (ledger 234: A 118, B 102, C 13, D 1); essay ("How a face dies", last paragraph), journal (the
+  isolation), OPEN-PROBLEMS 9. All five of the other session's claims stand, four reworded; new: the coins before a
+  death are not exactly ordinary, and their summed deviation equals the coin law's leverage (proved by the reviewer).
+  The lead's own third program (`research/audit/blastdeath/lead_chain.py`, `lead_pool.py`) confirms the lifetimes,
+  the dead and six-cell cores, the fall's coin pattern and the death's at lags 3 and 4; **not** the sign at lag 2
+  before a death (3.1 errors): two more runs (seeds 25, 26, 4·10⁶ generations) are going under the wait task; when
+  they end, copy `research/scratch/lead_death/coins_gump_2[56].txt` into `research/audit/blastdeath/lead_out/`, run
+  `lead_pool.py`, and add a dated line to the notebook entry, FD1 and OPEN-PROBLEMS 9 (i). Comment 7359936334 on the
+  other session's pull request 39 carries the findings. **The site has not been updated for this** (no tile yet):
+  do it once, together with the next review. **Running: an outside review of `research/blast/b2drift/SWEEP.md`**
+  (the front's exponent 0.1956 ± 0.0014 a cell against the tubes' 0.2016 to 0.2020; one Fable agent, due 23:45 UTC,
+  writes `research/audit/REVIEW-blast-sweep.md` and `research/audit/blastsweep/`). After it: `price`, then whether
+  the REPORT entry quotes its sources correctly. The other session's branch has not moved since 12:29 UTC.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
