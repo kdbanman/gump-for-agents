@@ -339,3 +339,8 @@ pooled wrapped 0.2079.
 
 Item by item in `README.md`, section "Scores of blocks 8–25 (successor)". The successor's
 decided clauses (blocks 10–25): 43 true, 20 false; 61 (a 135-cell measurement) unscored.
+
+## Block 26 (successor, 10:30 UTC): a third seed of the wrapped 84-cell law (`run_q16.sh`), before it runs
+
+84. V of the third wrapped seed's law (`fx.py vee s84:w63`, 84 → 108) within 0.002 of the two-seed 0.2079: **60%**;
+    the three-seed hull-minus-wrapped difference (hull 0.2110) between 0.002 and 0.005: **70%**.
