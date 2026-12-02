@@ -250,10 +250,16 @@ log of the replications' mean ψ̂ (unbiased average taken before the log; boots
 |---|---|---|---|---|---|
 | (1,1) | 11 | **0.665 ± 0.022** (x = 8…20); 0.668 ± 0.013 (4…25) | 0.630 ± 0.029 | 0.72 ± 0.03 | 0.694, 0.679, 0.674 (D = 12→16) |
 | (2,0) | 8 | **1.564 ± 0.046** (x = 6…16) | 1.470 ± 0.080 | 1.6 ± 0.1 (1.552 ± 0.042 first run) | 1.60, 1.67, 1.58, 1.51 ± 0.03 (D = 3→7) |
+| (3,0) | 2 (third under way) | **3.98 ± 0.12** (x = 3…10) | 4.04 ± 0.09 | none below 2.9 | 2.22 ± 0.02, 2.34 ± 0.07 (D = 3→5) |
 
 On the surrogate, where every cell draws its own coins and clones diverge at once, splitting works (distinct
 ancestors at level 5: about 220 of 5000) and the three estimates of the front's exponent (ruin curve, cloning,
-compound model) agree with the slope of ln τ within their errors, with nothing fitted.
+compound model) agree with the slope of ln τ within their errors, with nothing fitted, on the two thin tubes.
+On the girth-3 tube the front costs far more than the tube's death (about 4.0 against 2.2–2.3 per unit): that tube
+dies by a flash of the whole ring, as the predecessor read from the cloning, and the front is irrelevant to it; there
+the splitting's ancestors collapse to 2–3 by level 6, so the number is a rough one (`python3 ruinsum.py 9 3 10
+…/ruin_d30_*.txt`). A stretch with living bulk on one side is refilled from that side; a ring is not: so "the front
+can always retreat by the ring's route" (§2, reason 2) is false, and κ* need not be below the ring's price.
 
 ### 7.4 Gump: the front's ruin curve by plain counting [measured]
 

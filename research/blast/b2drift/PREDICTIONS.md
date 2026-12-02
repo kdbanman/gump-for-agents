@@ -202,3 +202,6 @@ Scored 09:23 UTC (`X1=2 X2=5 python3 compound.py 2 3 …/plain16_20*.txt`, four 
 per cell over 24–60 cells, below the interval [0.211, 0.231]; it equals the loop² 16 lifetime price 0.2072 instead).
 R9 HIT (0.2064 ± 0.0030 > 0.1956 ± 0.0014). R14 MISS (girth-6 front 0.1846 ± 0.0010 per cell over 18–54 cells, below
 [0.197, 0.221]). R15 MISS (0.1846 < 0.1956). R17 MISS (the order is 36 < 12 < 16 at these depths).
+Scored 09:38 UTC on two of three replications (`python3 ruinsum.py 9 3 10 …/ruin_d30_*.txt`): R18 MISS (surrogate
+(3,0) front 3.98 ± 0.12 per unit, far above the interval [1.97, 2.59]: the front of a girth-3 tube is much dearer than
+the tube's death, which is a flash).
