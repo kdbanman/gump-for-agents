@@ -29,6 +29,7 @@ import numpy as np
 
 S = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scratch', 'blast', 'price')
 PRE = os.environ.get('PREFIX', '')
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 DELTA, KAPPA = 0.5, 5.0
 AOF = {5: 18, 7: 30, 9: 45, 11: 63, 13: 84, 15: 108, 17: 135}
 
@@ -36,7 +37,9 @@ AOF = {5: 18, 7: 30, 9: 45, 11: 63, 13: 84, 15: 108, 17: 135}
 def load(R):
     pre = PRE
     if isinstance(R, str) and not R.isdigit(): pre, R = R[0], R[1:]          # "w63": wrapped face of 63 cells
-    txt = open(os.path.join(S, f'pk_{pre}R{R}.txt')).read().split('\n')
+    ft = os.path.join(S, f'pk_{pre}R{R}.txt')
+    if not os.path.exists(ft): ft = os.path.join(DATA, f'pk_{pre}R{R}.txt')
+    txt = open(ft).read().split('\n')
     t = txt[0].split(); kv = {t[i]: t[i + 1] for i in range(1, len(t) - 1, 2) if t[i + 1] != '+-'}
     A = int(kv['A']); A1 = A + 1
     nk = {}
@@ -46,10 +49,11 @@ def load(R):
     f4 = os.path.join(S, f'h4_{pre}R{R}.bin'); f3 = os.path.join(S, f'h3_{pre}R{R}.bin')
     H4 = None
     if os.path.exists(f4):
-        H4 = np.fromfile(f4, np.uint32).reshape(A1, A1, A1, A1); H3 = H4.sum(0, dtype=np.float64)
-    else:
-        H3 = np.fromfile(f3, np.uint32).reshape(A1, A1, A1).astype(np.float64)
-    H2 = H3.sum(0)
+        H4 = np.fromfile(f4, np.uint32).reshape(A1, A1, A1, A1); H3 = H4.sum(0, dtype=np.float64); H2 = H3.sum(0)
+    elif os.path.exists(f3):
+        H3 = np.fromfile(f3, np.uint32).reshape(A1, A1, A1).astype(np.float64); H2 = H3.sum(0)
+    else:                                   # only the pair histogram kept in the repository (data/H2_*.txt)
+        H3 = None; H2 = np.loadtxt(os.path.join(DATA, f'H2_{pre}R{R}.txt'))
     return dict(R=R, A=A, kv=kv, nk=nk, H4=H4, H3=H3, H2=H2, E=float(kv['exposure_facegens']), deaths=float(kv['deaths']), lamA=int(kv['lamA']))
 
 
@@ -353,6 +357,17 @@ def cmd_hybrid(Rb, Rts):
         print(f'   target R {Rt} A {A2}: x_c = {xc:.4f} (p = {xc * A2:.0f}); ratios at x_c: drift {rm:.4f}, variance {rv:.4f};  ' + ';  '.join(out), flush=True)
 
 
+def cmd_save(Rs):
+    """Copy what the repository keeps: the text output of pk and the pair histogram H2 (integers)."""
+    os.makedirs(DATA, exist_ok=True)
+    for R in Rs:
+        D = load(R); name = f'R{R}' if isinstance(R, int) else f'{R[0]}R{R[1:]}'
+        np.savetxt(os.path.join(DATA, f'H2_{name}.txt'), D['H2'], fmt='%d')
+        src = os.path.join(S, f'pk_{name}.txt')
+        if os.path.exists(src): open(os.path.join(DATA, f'pk_{name}.txt'), 'w').write(open(src).read())
+        print('saved', name)
+
+
 def tok(x): return int(x) if x.isdigit() else x
 
 
@@ -365,5 +380,6 @@ if __name__ == '__main__':
     elif mode == 'gauss': cmd_gauss(tok(sys.argv[2]), [int(x) for x in sys.argv[3:]])
     elif mode == 'theta': cmd_theta([tok(x) for x in sys.argv[2:]])
     elif mode == 'hybrid': cmd_hybrid(tok(sys.argv[2]), [tok(x) for x in sys.argv[3:]])
+    elif mode == 'save': cmd_save([tok(x) for x in sys.argv[2:]])
     elif mode == 'quasi': cmd_quasi([tok(x) for x in sys.argv[2:]])
     elif mode == 'mv': cmd_mv([tok(x) for x in sys.argv[2:]])

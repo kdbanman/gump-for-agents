@@ -68,7 +68,7 @@ depths): lag 1 reproduces with probability 1 for d ≥ 3, lags 1–2 for d ≥ 5
 | 3.15 | it gains ≥ 10 in variance per CPU second over brute force at 63 cells | 35% |
 | 3.16 | the fraction of watched deaths (63 cells, d = 4) with a fall (definition above) in the 25 generations before death is ≥ 0.8 | 55% |
 
-## Block 4 (2026-12-02 06:11 UTC; before the runs below have been looked at; a 20,000-generation look at 45 cells,
+## Block 4 (2026-12-02, committed 06:09 UTC at eb6b005; before the runs below have been looked at; a 20,000-generation look at 45 cells,
 d = 4, every coin at 0.02 / 0.30 / 0.98 gave ln τ 9.64 / 9.78 / 9.78 ± 0.045, so no forecast is made on those)
 
 | # | statement | probability |
