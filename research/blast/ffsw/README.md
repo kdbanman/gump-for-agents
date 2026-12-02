@@ -530,6 +530,10 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 paths, the perturbation tables at 84 and 96 cells, the few-deaths bias test, 28 replications of the 96-cell splitting
 row, three more batches of the 84-cell L-test (48 replications each in all). All folded in; forecasts 20–43 scored.
 
+**To fold in further runs:** copy each finished output into `data/`; q-paths: `qpath.py`, `qfeat.py`, `qbound.py`,
+`qlook.py` as in "Reproduce" (a new seed: compare row by row, then pool the deaths); splitting rows: `summary.py`, and
+pool replications by the ln of the mean rate (not the mean of ln τ̂, Result 1).
+
 **What is validated.** Stepper and chain: bit-exact against the oracle with negative controls, on the first source
 (`data/validate_1000.txt`) and on the final one (`data/validate_final_1000.txt`; the modes added since, `qpath`, `cpath`
 and the clone-share option of `ffslook`, lie outside the validated `-DLIB` part, which differs from the validated source only in three comment lines (checked
