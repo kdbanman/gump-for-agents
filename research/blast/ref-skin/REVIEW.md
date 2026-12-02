@@ -173,12 +173,13 @@ First read at commit 2ceef39 (07:29 UTC), then at db46bdc (09:46 UTC), when all 
 | `SkinUniqueSmall`, `SkinTorus1014FwUnique`: `<name>U_unique`, `_unique_lambda` | **the same**: every QSD with λ > 0 is the dominant one, for the four face chains and the d = 4 firewall chain. | the class structure their `OneClass` marks encode: one cyclic class, every other state on no cycle (`classes.out`) |
 | `SkinMarg`: `sum_heads`, `marg_binom` | **the same**: the number of heads among distinct coins of one bias is binomial; a real cell with m distinct coins has the one-cell law of a dice cell with m private coins (Vandermonde to the dice arm's two depths is not written; the docstring says so). | read only |
 | `SkinDeaf`: `Deaf`, `deaf_closed`, `deaf_of_fixed`, `deaf_of_band`, `deafKill_closed`, `fw_le_deaf`, `vcube_deaf` | **the same**: "deaf" (every coin pattern gives the all-tails step along the all-tails orbit) is closed and contains the fixed and band-dead states; the vertex cube is deaf (R ≥ 7). Whether the chain killed at `deafKill` has λ < 1 is stated as open. | read only |
-| added after db46bdc: `SkinDiceAll` (`pd_eq_faceP` on the 9-cell faces), `SkinMarg2` (`pd_eq_faceP2`: the dice surrogate at ρ₁ = 11/25, ρ₂ = 21/50 is the product of the one-layer skin's one-cell marginals), `SkinMarg2More` (R = 5, 7 and torus (2,0),(0,2)), `SkinDeafB` (`Deaf` decidable) | statements read; not in the axiom sweep above unless listed there. The link it makes is checkable: if `Pd` = the dice arm's `Face.P` on the hull face R = 3, the lifetime of `Pd` must be the dice arm's certified one. | from `oracle.step` (marginals of each face cell under every pattern of its own coins, `marg2_check.py`, `.out`): ln τ of the product kernel = 2.483715746333, inside `hull3_tau`'s (2.4837157463, 2.4837157464) [measured] |
-Axioms [proved]: the final sweep (`SkinAxiomSweep3.lean`, `SkinAxiomSweep3.out`, names in `skin_names3.txt`) over
-all 27 Skin modules at db46bdc, 1,665 constants: axioms ⊆ {propext, Classical.choice, Quot.sound}, no declared axiom,
-opaque, `implemented_by`, `extern` (the same four `_unsafe_rec` compiler auxiliaries); `grep` finds no `sorry` or
-`native_decide` in `GumpMath/Skin*.lean`; `AxiomsSkin.lean` now prints 99 theorems, all within the three
-(`AxiomsSkin_final.out`); the 78 rows of `statements_skin.json` all resolve and all appear in `AxiomsSkin.lean`.
+| added after db46bdc: `SkinDiceAll` (`pd_eq_faceP` on the 9-cell faces), `SkinMarg2` (`pd_eq_faceP2`: the dice surrogate at ρ₁ = 11/25, ρ₂ = 21/50 is the product of the one-layer skin's one-cell marginals), `SkinMarg2More` (R = 5, 7 and torus (2,0),(0,2)), `SkinDeafB` (`Deaf` decidable) | statements read; in the final axiom sweep below. The link it makes is checkable: if `Pd` = the dice arm's `Face.P` on the hull face R = 3, the lifetime of `Pd` must be the dice arm's certified one. | from `oracle.step` (marginals of each face cell under every pattern of its own coins, `marg2_check.py`, `.out`): ln τ of the product kernel = 2.483715746333, inside `hull3_tau`'s (2.4837157463, 2.4837157464) [measured] |
+Axioms [proved]: the final sweep (`SkinAxiomSweep4.lean`, `SkinAxiomSweep4.out`, names in `skin_names4.txt`) over
+all 31 Skin modules at 15bd178 (10:42 UTC; the four modules added after db46bdc included), 1,805 constants: axioms ⊆
+{propext, Classical.choice, Quot.sound}, no declared axiom, opaque, `implemented_by`, `extern` (five `_unsafe_rec`
+compiler auxiliaries of structural recursions); `grep` finds no `sorry` or `native_decide` in `GumpMath/Skin*.lean`.
+At db46bdc `AxiomsSkin.lean` printed 99 theorems, all within the three (`AxiomsSkin_final.out`), and the 78 rows of
+`statements_skin.json` all resolved and all appeared in it (`SkinAxiomSweep3.out` for the 27 modules then).
 Rows to correct: 34 ("So E T = ∞": Lean's `lifetime` is 0 there, D4) and 62/66 ("upstream" for states that need not
 lead into C).
 
