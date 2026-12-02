@@ -1413,5 +1413,6 @@ and 124 Mathlib modules; 214 headline theorems printed by `#print axioms` in the
 package (120 from `AxiomsSkin.lean`, 77 from `AxiomsRowLife.lean`), none beyond `propext`, `Classical.choice`,
 `Quot.sound`; `STATEMENTS.md` current (381 rows); the 2012 logs of sides 8 to 11 identical; three soups equal to the
 oracle; the differential test passed with every mutant caught; 1,307 of 1,307 catalogue objects certified. A
-referee's one-file `lake env lean` probe overlapped the start of the `--long` run (it builds nothing). Not a fresh
-clone.
+referee's one-file `lake env lean` probe overlapped the start of that `--long` run, so both were run again with no
+other Lean process alive: `--mathlib` 44 s from 11:27:24 UTC, `--long` 380 s from 11:28:08 UTC, the same final line
+and counts. Not a fresh clone.
