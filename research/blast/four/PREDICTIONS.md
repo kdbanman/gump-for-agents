@@ -131,3 +131,13 @@ Derived numbers, not yet measured (Δ(coins) × (1 − share)):
 
 Addendum to item 16 (05:13 UTC, the row "1-1:2-2" not yet read): with the test run's δ(1←2) = 0.01131 and
 δ(1←3) = 0.00743, the number is 0.095 × 6 × 0.01131 / (9 × 0.00743) = **+0.096**; the window ± 35% is [+0.063, +0.130].
+
+## Block 10 (written 05:17 UTC, before any `NZD_PROP` row): how much the face cares about the STATE of a cell
+
+Each core cell of layer j is, with probability 0.02 per generation, set alive (rows `propA`j) or set dead (`propD`j);
+no coin is read by anybody. Cores: 3, 3, 9, 9, 9 cells for j = 1 … 5.
+
+27. Set alive lengthens the watched face's life and set dead shortens it, at layer 1 and at layer 2 (four signs):
+    **60%**.
+28. The mean of |Δ| over the two modes, per cell: layer 3 below 40% of layer 2: **65%**; layer 4 below 40% of layer
+    3: **55%**; layer 5 not distinguishable from zero (|Δ| < 0.012 in both modes): **70%**.

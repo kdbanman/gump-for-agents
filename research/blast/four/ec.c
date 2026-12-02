@@ -124,6 +124,15 @@ void edge_finish(void) {     /* thresholds of the coin images; history */
     ccthr[k] = cellbias ? (u64)floor(cellbias[c] * 65536.0 + 0.5) : (ckind[d] == 1 ? cthr[d] : 32768); }
   if (esrc) { ehist = aligned_alloc(64, (size_t)HG * (ncc + 1) * W * 8); memset(ehist, 0, (size_t)HG * (ncc + 1) * W * 8); }
 }
+/* NZD_PROP="j:eps:mode": after every step each core cell of depth j (>= DO under the other faces) is, in every lane
+   independently with probability eps, set alive (mode 1) or dead (mode 0); nothing else is touched. A direct measure
+   of how much the watched face's life depends on the STATE of a cell of layer j. */
+static int prop_j = -1, prop_mode = 1; static u64 prop_thr = 0;
+static void prop_apply(void) {
+  if (prop_j < 0) return;
+  for (int i = 0; i < n; i++) if (dep0[i] == prop_j && dmo[i] >= DO) { u64 *x = a + (size_t)i * W;
+    for (int w = 0; w < W; w++) { u64 m = bword(prop_thr); if (prop_mode) x[w] |= m; else x[w] &= ~m; } }
+}
 static void epop_mix(void) {
   if (!epop_on) return;
   u64 m[W]; for (int w = 0; w < W; w++) m[w] = 0;
@@ -627,6 +636,8 @@ void v_dmo(int *out) { memcpy(out, dmo, sizeof(int) * n); }
 void v_get_img(int lane, uint8_t *cells) { for (int i = 0; i < n; i++) cells[i] = (cimg[(size_t)i * W + (lane >> 6)] >> (lane & 63)) & 1; }
 void v_set_img(int lane, const uint8_t *cells) { for (int i = 0; i < n; i++) { u64 *p = cimg + (size_t)i * W + (lane >> 6); *p = (*p & ~(1ULL << (lane & 63))) | ((u64)(cells[i] & 1) << (lane & 63)); } }
 void v_step_only(void) { step(); }
+void v_prop(int j, double eps, int mode) { prop_j = j; prop_thr = (u64)floor(eps * 65536.0 + 0.5); prop_mode = mode; }
+void v_prop_apply(void) { prop_apply(); }
 void v_epop(int on, int lo, int hi) { epop_on = on; epop_lo = lo; epop_hi = hi; }
 void v_set_pop(int lane, int p) { pop[lane] = p; }
 void v_set_cellbias(const double *p) { if (!p) { cellbias = 0; return; } cellbias = malloc(sizeof(double) * n); memcpy(cellbias, p, sizeof(double) * n); }
@@ -674,6 +685,7 @@ int main(int argc, char **argv) {
   if (getenv("NZD_DELAY")) edelay = atoi(getenv("NZD_DELAY"));
   if (getenv("NZD_SPAN")) espan = atoi(getenv("NZD_SPAN"));
   if (getenv("NZD_STRIDE")) estride = atoi(getenv("NZD_STRIDE"));
+  if (getenv("NZD_PROP")) { double e_ = 0; if (sscanf(getenv("NZD_PROP"), "%d:%lf:%d", &prop_j, &e_, &prop_mode) != 3 || prop_j < 1) { fprintf(stderr, "NZD_PROP=j:eps:mode, j >= 1\n"); return 2; } prop_thr = (u64)floor(e_ * 65536.0 + 0.5); }
   if (getenv("NZD_EPOP")) { if (sscanf(getenv("NZD_EPOP"), "%d-%d", &epop_lo, &epop_hi) != 2 || ehold != 1) { fprintf(stderr, "NZD_EPOP=lo-hi (not with NZD_HOLD)\n"); return 2; } epop_on = 1; }
   if (edelay + espan >= HG) { fprintf(stderr, "delay + span must be < %d\n", HG); return 2; }
   if (getenv("NZD_EDGE")) { char buf[1024]; strncpy(buf, getenv("NZD_EDGE"), 1023); buf[1023] = 0;
@@ -697,7 +709,7 @@ int main(int argc, char **argv) {
   for (int l = 0; l < NL; l++) { lane_soup(l); age[l] = 0; arm[l] = pend[l] = 0; }
   FILE *dump = getenv("NZD_DUMP") ? fopen(getenv("NZD_DUMP"), "wb") : 0;   /* validation: per generation 512 pops, 512 bytes odl */
   for (long g = 0; g < gens + T0; g++) {
-    edge_image(); step(); if (fullrep) noise_full(); else if (M && !frozen) noise_random(M); observe();
+    edge_image(); step(); if (fullrep) noise_full(); else if (M && !frozen) noise_random(M); prop_apply(); observe();
     if (layers) { for (int q = 0; q < ng; q++) count_group(q); face_births();
       u64 cm[W]; for (int w = 0; w < W; w++) cm[w] = 0; for (int l = 0; l < NL; l++) if (g >= T0 && age[l] + 1 > T0) cm[l >> 6] |= 1ULL << (l & 63);
       cond_measure(cm); cell_measure(cm); }
@@ -735,7 +747,7 @@ int main(int argc, char **argv) {
     if (ckind[d] == 2) printf(" %d(%d):s", d, any); else if (ckind[d] == 4) printf(" %d(%d):c%.4f/%.4f/%.4f", d, any, ccb[d][0], ccb[d][1], ccb[d][2]); else printf(" %d(%d):%.5f", d, any, cbias[d]); }
   printf("\n");
   { int ne = 0; for (int i = 0; i < 12 * n; i++) ne += esel[i];
-    printf("EDGE spec %s src %d hold %d delay %d span %d stride %d cellbias %d epop %d-%d : %d reads of %d image cells;", getenv("NZD_EDGE") ? getenv("NZD_EDGE") : "-", esrc, ehold, edelay, espan, estride, cellbias ? 1 : 0, epop_on ? epop_lo : -1, epop_on ? epop_hi : -1, ne, ncc);
+    printf("EDGE spec %s src %d hold %d delay %d span %d stride %d cellbias %d epop %d-%d prop %d:%.5f:%d : %d reads of %d image cells;", getenv("NZD_EDGE") ? getenv("NZD_EDGE") : "-", esrc, ehold, edelay, espan, estride, cellbias ? 1 : 0, epop_on ? epop_lo : -1, epop_on ? epop_hi : -1, prop_j, prop_thr / 65536.0, prop_mode, ne, ncc);
     int cnt[MAXD] = {0}; double sb[MAXD] = {0}; for (int k = 0; k < ncc; k++) { cnt[dep0[cclist[k]]]++; sb[dep0[cclist[k]]] += ccthr[k] / 65536.0; }
     for (int d = 0; d < MAXD; d++) if (cnt[d]) printf(" %d(%d):%.5f", d, cnt[d], sb[d] / cnt[d]); printf("\n"); }
   printf("REC H %d :", H); for (int k = 0; k < KR; k++) printf(" %d:%ld/%ld/%ld", k, NK[k], DK[k], CK[k]); printf("\n");

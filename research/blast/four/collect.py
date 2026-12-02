@@ -20,7 +20,7 @@ for f in sorted(glob.glob(os.path.join(HERE, 'data', 'rows', '*.txt'))):
     r = rows[(R, tag)]; r['E'] += float(b[b.index('exposure') + 1]); r['D'] += int(b[b.index('watched') + 1]); r['seeds'].append(seed)
     e = [l for l in txt if l.startswith('EDGE')]
     if e: r['spec'] = ' '.join(e[0].split(':')[0].split()[2:]) if ' spec - ' not in e[0] else '(' + [l for l in txt if l.startswith('BIAS')][0].split(' : ')[0].split('seed')[0] + ')'
-    if e: r['spec'] = e[0].split(' : ')[0].replace('EDGE spec ', '').replace(' hold 1', '').replace(' cellbias 0', '').replace(' epop -1--1', '').replace(' span 1 stride 1', '').replace(' delay 0', '') if ' spec - ' not in e[0] else 'no edges; full ' + b[b.index('DW') + 1] + '/' + b[b.index('DO') + 1]
+    if e: r['spec'] = e[0].split(' : ')[0].replace('EDGE spec ', '').replace(' hold 1', '').replace(' cellbias 0', '').replace(' epop -1--1', '').replace(' prop -1:0.00000:1', '').replace(' span 1 stride 1', '').replace(' delay 0', '') if ' spec - ' not in e[0] else 'no edges; full ' + b[b.index('DW') + 1] + '/' + b[b.index('DO') + 1]
     rec = [l for l in txt if l.startswith('REC')][0].split(); r['H'] = int(rec[2])
     for tok in rec[4:]:
         k, v = tok.split(':'); n_, d_, c_ = map(int, v.split('/')); r['N'][int(k)] += n_; r['Dk'][int(k)] += d_

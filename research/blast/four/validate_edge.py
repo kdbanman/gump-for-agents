@@ -17,6 +17,8 @@ reader i (depth a..b under the watched face, >= jr under the others) counts, for
    Negative control: a delay of 5 checked as 6. NZD_EPOP: the delayed state in the lanes whose population is in the
    window, the current state elsewhere (negative control: the complement).
 4. Source 1 with delay 0 prints gump's own BRUTE and REC lines (same seed) for three specs; delay 1 does not.
+5. NZD_PROP: the core cells of the chosen depth are set alive (dead) with the stated probability, nothing else
+   changes (negative control: another probability).
 """
 import ctypes, os, subprocess, sys
 import numpy as np
@@ -234,6 +236,23 @@ def epop_check(R, spec, delay, lo, hi, gens, wrong=False):
     return None if min(seen) > 20 else 'too few cases'
 
 
+def prop_check(R, j, eps, mode, read_eps=None, trials=30):
+    """NZD_PROP: from all-dead (mode 1) or all-alive (mode 0) the core cells of depth j change with probability eps, nothing else changes"""
+    h = Hull(R); lib = h.lib; lib.v_prop.argtypes = [ctypes.c_int, ctypes.c_double, ctypes.c_int]; lib.v_seed(321); lib.v_prop(j, eps, mode)
+    core = (h.dep == j) & (h.dmo >= h.DO); buf = np.zeros(h.n, np.uint8); hits = 0; nl = 0
+    for t in range(trials):
+        st = np.full(h.n, 1 - mode, np.uint8)
+        for lane in range(0, 512, 3): lib.v_set(lane, u8(st))
+        lib.v_prop_apply()
+        for lane in range(0, 512, 3):
+            lib.v_get(lane, buf.ctypes.data_as(VP))
+            if (buf[~core] != 1 - mode).any(): lib.v_prop(-1, 0.0, 1); return 'a cell outside the core of the layer changed'
+            hits += int((buf[core] == mode).sum()); nl += int(core.sum())
+    lib.v_prop(-1, 0.0, 1)
+    q = round((read_eps or eps) * 65536) / 65536; f = hits / nl; sd = np.sqrt(q * (1 - q) / nl)
+    return None if abs(f - q) < 5 * sd else f'share changed {f:.5f}, expected {q:.5f} +- {sd:.5f}'
+
+
 def brute(env, args):
     e = dict(os.environ); e.update(env)
     return [l for l in subprocess.check_output([exe] + [str(a) for a in args], env=e).decode().splitlines() if not l.startswith('EDGE')]
@@ -262,6 +281,9 @@ report('3. source 1, delay 5 checked as delay 6', delay_check(9, '0-2:3-99', 1, 
 report('3. NZD_EPOP 0-15 on source 1, delay 3', epop_check(9, '0-2:3-99', 3, 0, 15, 80))
 report('3. NZD_EPOP 16-99 on source 1, delay 3', epop_check(9, '0-2:3-99', 3, 16, 99, 80))
 report('3. NZD_EPOP 0-15 checked as its complement', epop_check(9, '0-2:3-99', 3, 0, 15, 80, wrong=True), neg=True)
+report('5. NZD_PROP 3:0.02:1 (set alive)', prop_check(9, 3, 0.02, 1))
+report('5. NZD_PROP 1:0.05:0 (set dead)', prop_check(9, 1, 0.05, 0))
+report('5. NZD_PROP 0.02 checked as 0.03', prop_check(9, 3, 0.02, 1, read_eps=0.03), neg=True)
 g0 = brute({}, [9, 'brute', 777, 20000, 0, 4, 3])
 for spec in ('0-99:3-99', '0-2:3-3', '3-99:0-2:0'):
     report(f'4. source 1, delay 0, spec {spec}: gump\'s own lines', None if brute({'NZD_EDGE': spec, 'NZD_ESRC': '1', 'NZD_DELAY': '0'}, [9, 'brute', 777, 20000, 0, 4, 3]) == g0 else 'lines differ')
