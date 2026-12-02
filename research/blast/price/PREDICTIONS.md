@@ -329,3 +329,8 @@ pooled wrapped 0.2079.
 
 82. V of the third seed's law (`fx.py vee n13:11`, 84 → 108) within 0.002 of the two-seed 0.2116: **65%**; the
     three-seed hull V minus the two-seed wrapped V (0.2079) between 0.002 and 0.005: **65%**.
+
+## Block 25 (successor, 10:25 UTC): a third seed of the 84-cell tube (`run_q15.sh`), before it runs
+
+83. V of the third tube seed's law (`fx.py vee q84:w63`, 84 → 108) within 0.003 of the two-seed 0.2074: **55%**; the
+    three-seed tube V within 0.002 of the wide wrapped 0.2079: **65%**.
