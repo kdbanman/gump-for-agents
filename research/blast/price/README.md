@@ -1,12 +1,22 @@
 # research/blast/price: where the hull face's constant comes from (agent `price` 05:48–06:37 UTC; successor 06:38–11:05 UTC, 2026-12-02)
 
-Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (16 blocks, each committed before
+Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (18 blocks, each committed before
 its numbers) and their scores: `PREDICTIONS.md`, scores also below. Bulk output: `research/scratch/blast/price/`; what
 the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`, `pkr_*.txt`), so
 `fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
 follows ("The predecessor's account"), its numbers unchanged.
 
-## In brief (successor; state at 07:40 UTC; rows of `uR84`, second seeds, `pkr2` pending)
+## Headline (successor)
+
+The hull face's price per cell is the price of its one-generation population law, V = ramp + thin − finite steps,
+plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.1244 − 0.004 = 0.2116 ± 0.0008, drift
+0.005, total 0.2166 = gump's slope. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
+living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2138/0.2160 and is low in level by one size step's
+drift (0.14). The drift on the hull is the rim leaving the thin face (shown 45 → 63). Rimmed against wrapped: the
+order comes out (frozen forecast), about half of the gap is in the laws at equal size (a cancellation of a costlier
+thin face against a cheaper ramp), the rest in opposite drifts; why the laws differ is not explained.
+
+## In brief (successor; state at 08:35 UTC; `dR15` and `pkr2` at 84 cells pending)
 
 1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
    ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
@@ -84,10 +94,14 @@ follows ("The predecessor's account"), its numbers unchanged.
    the wrapped ramp keeps falling (0.1373, 0.1229, 0.1146, 0.1095 at 48, 63, 84, 108; at equal density the 108-cell
    ramp is 0.01–0.026 below the 84-cell one for x ≥ 0.3) while its thin part rises (0.077, 0.0945, ≈ 0.102 at 48, 63,
    84). The wrapped line stays straight because its two drifts cancel; the hull's slope climbs because only one is
-   left. That is why rule P (which drops the drift) is low by 0.0034 on the hull and 0.0066 on the wrapped faces.
+   left. That is why rule P (which drops the drift) is right on the hull's slope and low by 0.006 on the wrapped one.
    **Not explained: why a thin hull face is quieter, why a wrapped face's ramp is steeper and falls with size, and
    whether the two laws meet at infinite size** (the ramps extrapolate to 0.091 and ≈ 0.10; conjectured).
-6. **The tangent estimate and the sweep price are two cases of the formula** (section "Relations").
+6. **The tangent estimate is the formula with a plateau and a tangent** (agreement 0.001 at 84 cells, by cancellation);
+   **the sweep price is not in the roots of a tube's law** (the tube's law at fixed size is worth more than the wide
+   face's), it shows as the living state's pull weakening with the tube's length (section "Relations").
+7. **The fall's own exponent is a third to a half of the price and the same on hull and wrapped faces** (section
+   "The brief's framing").
 
 ## Relations: the tangent estimate and the sweep price (successor)
 
