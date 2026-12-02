@@ -19,8 +19,8 @@ face's death** (A7): with the floor beneath four layers dead (a deterministic ch
 ln τ moves by ≤ 0.13 at 45 cells, ≈ 0.3 at 63 and ≈ 0.5 at 84 (the floor is worth ≈ 0.010 of the ≈ 0.21 per
 cell); so importance sampling over the coins cannot gain (validated unbiased at 45 and 63 cells, gain ≤ 1), and
 about 95% of the face's price per cell is a property of the four-layer shell's own deterministic chaos. RESTART at
-84 cells: d = 4 18.171 ± 0.014 (two seeds), d = 6 18.146 ± 0.026 (gump 18.141); 108 cells, d = 4: 23.441 ± 0.041
-(gump 23.339: four layers may stop being enough there; A9). A state-dependent sampler (selection among
+84 cells: d = 4 18.171 ± 0.014 (two seeds), d = 6 18.146 ± 0.026 (gump 18.141); 108 cells: d = 4 23.441 ± 0.041,
+d = 6 23.454 ± 0.062 (gump 23.339; the common excess is probably the estimator's tail, A9). A state-dependent sampler (selection among
 coin fields by a forecast) is unbiased and 50–80 times worse than brute force (A9). The other code (`ffs`) agrees
 with every number that both measured, item by item, including its own definition of a fall run on this code (A8).
 
@@ -358,6 +358,7 @@ attempted here.
 | 108 cells, d = 4, seed 10811 with the first row's factors, 40 × 10,000 | **23.420 ± 0.057** | +0.081 ± 0.058 | 0.36 | 784 s | `data/rows/r108_d4_s2.{txt,sum}` |
 | 108 cells, d = 4, both (80 replications pooled, `collect.py` on both files) | **23.441 ± 0.041** | +0.102 ± 0.042 | 0.37 | | `data/rows/r108_d4_both.sum` |
 | 108 cells, d = 6, k = 5, seed 10861, d = 4's pilot factors, 20 × 10,000 (`RS_LOOK=5 rs 15 run 10861 10000 20 6 $(cat …bias_R15.txt) 42,…,0 <r of r108_d4_pilot.txt>`) | 23.396 ± 0.110 | +0.06 ± 0.11 | 0.49 (barely believable) | 394 s | `data/rows/r108_d6_short.{txt,sum}` |
+| 108 cells, d = 6, 20 more (seed 10862); both pooled (40 replications) | **23.454 ± 0.062** | +0.115 ± 0.063 | 0.39 | | `data/rows/r108_d6_short2.txt`, `r108_d6_both.sum` |
 
 Brute anchors on this code at 63 cells (2,400,000 generations each; `rs 11 run 6899 2400000 1 99 - -`, likewise
 seeds 6805, 6806 with d = 5, 6 and `$(cat …bias_R11.txt)`; `data/is/anchors63.sum`): gump **13.646 ± 0.026** (1,453
@@ -369,9 +370,10 @@ d = 6 = +0.034 ± 0.033. Both rows: crossings by level flat within 15%, all scor
 rows are the first skin values at that size here; their single replications scatter by 0.36–0.38 (heavy-tailed: the
 first row's running mean read 23.60 after 4 replications and 23.39 after 27, the second's 23.24 after 16), so their
 error is the least trustworthy of the table. Offsets of d = 4 from gump: −0.001 ± 0.006, +0.026 ± 0.020, +0.030 ±
-0.015, +0.102 ± 0.042 at 45, 63, 84, 108 cells [measured]. [conjectured] Four real layers stop being enough near
-108 cells (the offset grows faster than linearly), unless the 108-cell rows still under-sample the tail. The short
-d = 6 row (d = 4 − d = 6 = +0.05 ± 0.12) cannot decide it; a d = 6 row of 80 replications would (about 30 CPU-min).
+0.015, +0.102 ± 0.042 at 45, 63, 84, 108 cells [measured]. But d = 6 at 108 cells reads the same, 23.454 ± 0.062
+(d = 4 − d = 6 = −0.01 ± 0.07), so the 108-cell excess is not about the skin's depth. [conjectured] Both 108-cell
+RESTART estimates are high by an under-sampled tail (single replications scatter by 0.37–0.39); more replications,
+or a better importance function, would show it. Four layers are enough to the errors through 84 cells.
 
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
@@ -540,8 +542,8 @@ death per 10 s.
 
 ## Next steps (successor's view, in order)
 
-1. A d = 6 row at 108 cells with 80 replications (≈ 30 CPU-min; `RS_LOOK=5 sh research/blast/ffs2/row.sh r108_d6 15 6
-   42,39,…,3,0 SEED 10000 40 8000 10`, twice): is the +0.10 ± 0.04 of d = 4 at 108 cells real?
+1. The 108-cell excess (+0.10 for d = 4 and d = 6 alike): more replications (≈ 13 CPU-min per 40) or a better
+   importance function, to see whether it is the estimator's tail.
 2. The floor's share at 108 cells (every coin 0.02, RESTART as A7): does it stay at ≈ 0.010 per cell?
 3. A committor learnt from configurations (the other code's labelled pairs), used as RESTART's importance or as the
    potential of the selection sampler (A9); no state-independent coin law can help (A6, A7).
@@ -586,7 +588,7 @@ against 18.1797 ± 0.0197).
   cells, 0.4 se at 63).
 - The literature on supertransients was cited from memory, not read today.
 - The 108-cell rows' tails: two seeds of 40 replications agree (23.462, 23.420), but single replications scatter by
-  0.37 and a heavy tail can bias such means upward; d = 6 at 108 cells only from 20 replications.
+  0.37 and a heavy tail can bias such means upward; d = 6 at 108 cells from 40 replications with d = 4's factors.
 - The floor's leverage at 108 cells; the coin-law scan at 84 cells beyond b = 0.02.
 
 ## Not checked (Part B)
