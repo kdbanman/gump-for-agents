@@ -328,5 +328,55 @@
     "In `ofHull 7 5`: a hexagon ring in the hull's adjacent face −x + y + z = 7 crossing layers 0, 1, 2 (the band at d = 5 is layers 2 to 4). Only R = 7, d = 5 is kernel-checked; SAT finds such states at d = 6 (R = 9) and d = 7 (R = 11) as well (not checked in Lean)."
    ]
   ]
+ },
+ {
+  "section": "Item 4 of the brief and the vertex cube for every R (2026-12-02, successor; SkinCorner.lean, SkinUnique.lean, SkinUniqueSmall.lean, SkinTorus1014FwUnique.lean)",
+  "rows": [
+   [
+    "ofHull4_fw_lambda_one",
+    "If a still life survives even in the firewall chain, exhibit it (for every hull face, not one).",
+    "For every odd R ≥ 5: in `ofHull R 4` the six faces of the cube centred at (0, 0, R − 1), at the hull's vertex (`vcube_fixed`: every coin pattern fixes it, R ≥ 7 by a proof in the frame of the vertex plus a kernel check on a 7 × 7 × 7 box, `local_check`; R = 5 by `hull54_fw_lambda_one`) is a living state of the firewall chain (`vcube_living`: alive in the face and in layer 1, which is in the band), so every dominant quasi-stationary law has λ = 1. d = 4 only: for d ≥ 5 the cube lies above the band, and other states do the same job (SAT, d = 5, 6, 7; `hull75_fw_lambda_one` in Lean)."
+   ],
+   [
+    "vcube_fixed",
+    "The vertex cube is untouched by every coin pattern.",
+    "`(ofHull R 4).next (vcubeState R) ω = vcubeState R` for every ω and every odd R ≥ 7."
+   ],
+   [
+    "OneClass.qsd_unique",
+    "Uniqueness of the quasi-stationary law on the chaotic class (KilledChain.one_class, generalised).",
+    "For any finite killed chain with one irreducible class C, transitions out of C going to 'downstream' states that never return to C, and a rank that drops along every transition outside C: any two quasi-stationary laws with λ > 0 are equal (and have equal λ). States outside C that lead into C ('upstream') are allowed; `qsd_exists_unique` needed every state outside C to die in one step. `OneClass.dominant`: with a state of C that returns to itself in one step, the dominant law has λ > 0, is the only one with λ > 0, and is positive on C."
+   ],
+   [
+    "Data.oneClass_of",
+    "The skin-chain certificate for `OneClass`.",
+    "For a skin chain whose living states are given by a test (face chains and `killedBy` chains alike) and whose matrix is P with coins of bias 21/50: the kernel checks `pairOK` (every pair (living x, coin pattern ω) with y = next x ω living satisfies the conditions on the class marks, downstream marks and ranks) and `treeOK` (two spanning trees of C at a root) give `OneClass`. The marks are data; the checks are against `Gump.step` through `tabOK`."
+   ],
+   [
+    "torus1011U_unique",
+    "Uniqueness for the thin wrapped face, d = 1 (face chain).",
+    "Every quasi-stationary law with λ > 0 is the dominant one; the dominant one has λ > 0. `torus1011U_unique_lambda`: every such law has λ in the interval of `torus1011_rate`."
+   ],
+   [
+    "torus1012U_unique",
+    "The same, d = 2.",
+    "Same clauses; C has 39 of the 56 living states."
+   ],
+   [
+    "torus1013U_unique",
+    "The same, d = 3.",
+    "Same clauses; C has 192 of the 448 living states, 232 downstream, 24 upstream (ranks up to 2)."
+   ],
+   [
+    "hull11U_unique",
+    "The same for the hull face of radius 1, d = 1.",
+    "Same clauses; C has 4 of the 7 living states."
+   ],
+   [
+    "torus1014FwU_unique",
+    "Uniqueness for the firewall chain of item 1 on the thin wrapped face, d = 4.",
+    "The chain killed by `fwKill` (stated with it; the kernel checks use the cheap test, equal by `kl_eq`): every quasi-stationary law with λ > 0 is the dominant one; `torus1014FwU_unique_lambda`: its λ lies in the interval of `torus1014Fw_rate`."
+   ]
+  ]
  }
 ]
