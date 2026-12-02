@@ -115,7 +115,7 @@ triangles. The same reading gives (I₁ + I₂)² : I₂², about 4 : 1 if the t
 23. The chain: Δ(rows ≥ 4 coins) ≥ 8% of Δ(rows ≥ 3 coins) (gump: 2.8%, +0.0046 of +0.164): **60%**.
 24. Row 5 alone costs less than a quarter of row 4 alone: **60%**.
 
-## Block 9 (written 05:14 UTC; seen: a 30,000-generation test of the diagnostics `NZD_JT`, `NZD_XC` on gump, and the
+## Block 9 (written 05:12 UTC; seen: a 30,000-generation test of the diagnostics `NZD_JT`, `NZD_XC` on gump, and the
 row with coins at layer 3 seen only while the face has ≤ 15 cells: +0.1245 ± 0.004)
 
 The test run's δ: positive on every link, 0.0101 (2←3), 0.0074 (1←3, 2←4); with the read cell as it was g generations
@@ -128,3 +128,6 @@ Derived numbers, not yet measured (Δ(coins) × (1 − share)):
     within ± 0.02: **60%**. Two generations late: +0.048; within ± 0.02: **50%**.
 26. Layer 2 reads layer 3 one generation late ("2-2:3-3", delay 1): Δ = +0.263 (coins +0.168); within ± 0.04:
     **50%**; at least 0.05 above its coin value: **75%**. Two generations late: +0.133; within ± 0.025: **50%**.
+
+Addendum to item 16 (05:13 UTC, the row "1-1:2-2" not yet read): with the test run's δ(1←2) = 0.01131 and
+δ(1←3) = 0.00743, the number is 0.095 × 6 × 0.01131 / (9 × 0.00743) = **+0.096**; the window ± 35% is [+0.063, +0.130].
