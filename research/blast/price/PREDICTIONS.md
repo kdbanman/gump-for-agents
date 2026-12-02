@@ -319,3 +319,8 @@ pooled wrapped 0.2079.
 
 80. V of the pooled tube law (`fx.py vee k84:w63`, 84 → 108) above the pooled wide wrapped law's 0.2079: **70%**; the
     second tube seed's V alone within 0.002 of 0.2111: **55%**.
+
+## Block 23 (successor, 10:01 UTC): a second seed of the wrapped 63-cell law (`run_q13.sh`), before it runs
+
+81. V of the second wrapped 63-cell seed's law (`fx.py vee m63`, 84 → 108) within 0.002 of 0.2059: **60%**; with both
+    seeds, V(hull 63) − V(wrapped 63) at 84 → 108 (pooled hull 0.2084) between 0.001 and 0.004: **60%**.
