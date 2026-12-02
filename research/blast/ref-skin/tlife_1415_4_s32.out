@@ -5,3 +5,4 @@
   gen 50000: deaths 8983, 216s
   gen 60000: deaths 10731, 259s
   gen 70000: deaths 12559, 304s
+  gen 80000: deaths 14399, 353s
