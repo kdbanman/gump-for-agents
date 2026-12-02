@@ -180,3 +180,12 @@ against the 12.64 seen.
     cap): **95%**; below 0.5: **65%**.
 | 17. splitting gain above 8 at 96 cells | 45% (with 108) | **false** at 96: 4.1 nominal, from four replications of an estimate 0.43 ± 0.13 above gump |
 | 4. (block 1) the 96-cell tube anchor within 0.03 | 55% | **false**: +0.433 ± 0.131 |
+
+## Block 12 (07:08 UTC; before the reruns that follow the queue)
+
+32. The 96-cell tube by `ffsphi` again, seed 51, twelve replications, same settings: mean ln τ within 2 of its own
+    errors of gump's 19.7405: **70%**; above 19.90: 25%. Pooled with the first four, the excess over gump below 0.15:
+    65%.
+33. `qperturb` on the 84-cell tube's death paths (layer-4 bias 0.4153): the redraw ratio at j = 3 below its 63-cell
+    value 0.048 (the hidden layers carry more at the larger face): **60%**; the flip-one ratio at j = 3 below 0.82:
+    55%.
