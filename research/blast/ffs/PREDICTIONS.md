@@ -107,3 +107,9 @@ Transplant of the dying state's face and layer 1, split by the rim: the outer ba
 32. 84 cells, deaths replayed from their own states: the endgame L(2) - L(10) lies within 0.5 nats of 6.2 (45 cells:
     6.10 +- 0.05; 63 cells: 6.33 +- 0.12): **55%**.
 33. 84 cells: the face-only transplant keeps between 0.65 and 0.85 of L(6): **50%**.
+
+## Block 9, 2026-12-02 06:16 UTC (before the first run of `isd.c`, tilted coins at 45 cells, `runG.sh`)
+
+34. The five settings (no tilt; depths 4 and 5 both -0.05; both +0.05; depth 4 -0.1; depth 5 -0.1, in the last 10 of
+    12 steps) estimate the same P(death at exactly step 12) within 2.5 combined replication errors: **85%**.
+35. Every tilted setting has a larger per-sample relative variance than the untilted one (gain < 1): **85%**.
