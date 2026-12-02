@@ -745,7 +745,7 @@ _Last updated 2026-11-14 by the lead._
   only if something of substance is wrong, a comment on pull request 39. After it, one at a time: `price` (already
   refereed inside that session by `ref-price`), then the 108-cell RESTART rows. The other session's branch has not
   moved since 12:29 UTC. The owner's say is still owed on building the Lean proofs.
-  **23:16 UTC 2026-12-02: the audit of the other session's report entry is in and recorded.** 403 statements of
+  **23:15 UTC 2026-12-02: the audit of the other session's report entry is in and recorded.** 403 statements of
   its entry of 2026-12-02 checked against the cited sources: 372 match, 4 rounded, 8 differ (five stale against its
   own referees' final versions), 2 not in the cited file; nothing of substance wrong
   (`research/audit/REVIEW-blast-report-quotes.md`; notebook entry of 2026-12-02; comment 7361751103 on pull request
