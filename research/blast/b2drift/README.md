@@ -5,7 +5,27 @@ local statistics" (a set G of states with P(X′ ∉ G | x) ≤ e^(−cA) on G).
 route is proved impossible, in three forms; the area law is reduced to one finite statement S, which is measured
 but far from certifiable.** Everything is in `PROOF.md`; this file lists results, commands and what was not checked.
 
-## Results
+## Second task: the sweep price on gump (successor, from 06:38 UTC; current state)
+
+The PI's test: is a tube's price per unit length the Cramér–Lundberg root κ* of its front? Full account in
+`SWEEP.md` (definitions, every test, labels). State at this commit:
+1. **Cloning finds no root on gump** (predecessor; SWEEP.md §5 Result 1): Λ ≈ −0.4 from 0.15 to 0.27 per cell.
+2. **Compound model** (smooth advance + independent die-backs, geometric tail read at 18–60 cells; `lundberg.py`;
+   pre-registered thresholds): loop² 12: κ* = 0.2008 per cell (0.1961 … 0.2055; six runs one at a time 0.2014 ±
+   0.0037) against the lifetime slope 0.2016–0.2020 [measured inputs, modelled tail]; loop² 16 (`data_tail16.txt`,
+   `python3 lundberg.py 2 ../../scratch/blast/b2drift/tail16_*.txt`): 0.2030 (0.1983 … 0.2079; one at a time 0.2027 ±
+   0.0053) against the loop² 16 price 0.2072 (54–84 cells). More than a third (loop² 16) to a half (loop² 12) of the
+   die-back term at the root is the geometric law continued beyond the largest die-back seen.
+3. **New: the ruin curve** ψ(x) = P(front retreats x units before advancing a = 3), by fixed-effort splitting
+   (`ruin.py`; no tilt, no tail model; its slope tends to κ*). Forecasts R1–R6 frozen first (PREDICTIONS.md, commit
+   3cd12b4). Stepper: `ruin.py fast` (cell-major numpy, 30× faster), validated against `reference/oracle.py`, every
+   step lifted with its coins, 1000 generations × 3 lanes on (2,2),(0,10) and (4,0),(0,6), negative controls fail
+   (`data_ruin_validate.txt`; the predecessor's `skin.py validate` re-run too). Runs in progress (`run_ruin.sh A`:
+   gump loop² 12, eight replications of M = 5000; `run_ruin.sh B`: surrogate (1,1)).
+   First surrogate replication (`python3 ruin.py dice 1 1 110 5000 25 3 1`): slope 0.57 per unit over x = 8 … 20,
+   local slopes 0.24 to 0.92 over 5-unit windows: one replication is noisy (ancestors collapse to ~10 by level 20).
+
+## Results (first task)
 
 1. **[proved] N1, the path obstruction** (`PROOF.md` §2). For every set G of non-empty states of the face
    (H,K),(0,D) and every T ≥ 1: max_{x∈G} P_x(X_T ∉ G) ≥ d*^(3D(2T+1)+3)/(HD), d* = 2541/31250. A return set G with
