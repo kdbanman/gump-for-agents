@@ -5,3 +5,4 @@
   gen 25000: deaths 1286, exposure 50532608, 74s
   gen 30000: deaths 1575, exposure 60714701, 89s
   gen 35000: deaths 1833, exposure 70902750, 105s
+  gen 40000: deaths 2092, exposure 81090074, 120s

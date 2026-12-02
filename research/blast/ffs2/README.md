@@ -80,7 +80,7 @@ at 63 cells (`falls/f63_d4b.sum`, seed 11042, current source) gives 0.878, 0.433
   4.73. Deepening the skin by one layer delays the decision by 0.6–0.9 generation; the light cone alone would say
   0 or 1 (d = 4 → 5: 1; 5 → 6: 0), "one depth per generation" would say 1 and 1.
 - The memory shortens with the face (lag 3: 0.58, 0.45, 0.34 at 45, 63, 84 cells, d = 4) but the ratio to the
-  unconditional rate at lags 5–6 is the same at all three sizes (≈ 9 and ≈ 2.4).
+  unconditional rate at lags 5–6 is nearly the same at all three sizes (9–11 and 2.2–2.5).
 - Before a fall the real layers swing (d = 4; mean live cells of layers 0–3 at t−6 … t; se ≤ 0.14 cells):
 
 | cells | layer | t−6 | t−5 | t−4 | t−3 | t−2 | t−1 | t | mean |
@@ -159,8 +159,10 @@ at 63 cells (`falls/f63_d4b.sum`, seed 11042, current source) gives 0.878, 0.433
   deaths that have a fall (0.44, 0.39), P(death within 25 generations | fall) carries 2.8 of the 3.8 nats. With the
   other code's level (first entry to ≤ 0.27 A: ≤ 12 of 45, ≤ 17 of 63; `falls/e45_d4.sum`, `e63_d4.sum`) the entry
   rate changes by −1.08 (1.028e-2 → 3.49e-3). So passages to a fixed FRACTION of the face carry under a third of the
-  size dependence, passages to a fixed small NUMBER of cells (≤ 5) carry all of it: the size dependence is paid on
-  the way down from about a third of the face to a handful of cells.
+  size dependence, passages to a fixed small NUMBER of cells (≤ 5) carry all of it: counted in population levels,
+  the size dependence is paid on the way down from about a third of the face to a handful of cells. (Counted in
+  time, the other code finds it acquired 10–25 generations before death, while the mean face is still near its
+  mean: which states will make that descent is set early, in their configuration.)
 
 ### A6. Importance sampling over the window's coins: unbiased, validated, and useless here [proved; measured]
 
