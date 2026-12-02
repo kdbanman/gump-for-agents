@@ -303,3 +303,11 @@ Seen: ramp parts Σ_{x≥0.25} θ/A of wrapped faces 0.1373 (48, (4,0),(0,4)), 0
 77. With the two 84-cell pkr2 runs pooled, the 63-cell (p, r) rows reweighted by the 84-cell r-distribution reproduce
     the 84-cell 2(g − 1)/w row by row within 0.012 on average (mean absolute, p = 6..10): **50%**; the measured mean rise
     of 2(g − 1)/w from 63 to 84 cells over p = 6..10 lies within 0.008 of the predicted +0.024: **60%**.
+
+## Block 21 (successor, 09:52 UTC): a second seed of the 63-cell law (`run_q11.sh`), before it runs
+
+i11 := the two 63-cell runs pooled (R11's order-4 histogram summed to order 3, plus `hR11`). P84'' := `fx.py pred i11
+f13 11` (rule P, base the pooled 63-cell law, the 84-cell long runs' rows ≥ 11).
+
+78. P84'' within 0.03 of P84' = 18.006: **70%**; the slope (23.189 − P84'')/24 within 0.002 of 0.2160: **70%**.
+79. V of the second 63-cell seed's law alone (`fx.py vee h11`, slope 84 → 108) within 0.002 of 0.2082: **60%**.
