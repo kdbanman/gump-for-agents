@@ -22,3 +22,16 @@ predicts 3 events, linear in L² 0.7); the cross event gives −3.09, −6.75, �
 P6 MISS: among the outsides tried the empty one (and the full one, which is empty a step later) is the most
 hostile (0.0012 and 0.0009 at L = 4 against 0.0003–0.0007 for product measures and the XY pattern).
 Record: 4 hits, 1 miss, 1 undecided.
+
+## 2026-12-02 05:20 UTC (before any run of `sweep.py`)
+
+Idea under test (README, "the sweep price"): the certificate that N1–N3 leave open is w = 1 − exp(−κ·area of the
+living phase); exp(−κ·area) is a supermartingale at a straight boundary iff κ is below the root κ* of the boundary's
+exponential martingale, E exp(−κ·Δ(position)) = 1 per unit length; Gaussian value κ* = 2v/D (v speed, D variance
+of the position per generation). Forecast: the price per unit length of a tube's "starve" branch is that root.
+
+P7. Tube (1,1),(0,D) of the surrogate: 2v/D of its front, per unit cell of length, lies in [0.44, 0.73], i.e. within
+    25% of rigour's and the referee's measured starve price 0.585 per unit of length. Probability 0.40.
+P8. The root of the measured exponential moment (not the Gaussian value) lies within 15% of 0.585. Probability 0.30.
+P9. Wide front (16 unit cells long, untwisted torus): 2v/(3D) per cell lies in [0.15, 0.35]. Probability 0.50.
+    It lies below the wide-torus slope 0.2524 per cell measured at 27–48 cells. Probability 0.50.
