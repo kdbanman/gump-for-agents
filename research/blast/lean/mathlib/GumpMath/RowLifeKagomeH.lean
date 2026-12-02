@@ -118,7 +118,8 @@ theorem blocks (W : ℕ → Bool → ℚ) (G : ℕ → (ℕ → Bool) → ℚ)
       have hu' : u < 2 ^ (5 * n) := mem_range.mp hu
       have hbit : ∀ j, (2 ^ (5 * n) * v + u).testBit j = if j < 5 * n then u.testBit j else v.testBit (j - 5 * n) :=
         fun j => Nat.testBit_two_pow_mul_add v hu' j
-      rw [show 5 * (n + 1) = 5 * n + 5 by ring, prod_range_add, prod_range_succ]
+      rw [show 5 * (n + 1) = 5 * n + 5 by ring, prod_range_add,
+        Finset.prod_range_succ (fun k => G k fun r => (2 ^ (5 * n) * v + u).testBit (5 * k + r)) n]
       have h1 : ∏ j ∈ range (5 * n), W j ((2 ^ (5 * n) * v + u).testBit j) =
           ∏ j ∈ range (5 * n), W j (u.testBit j) :=
         prod_congr rfl fun j hj => by rw [hbit, if_pos (mem_range.mp hj)]
