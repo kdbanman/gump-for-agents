@@ -228,3 +228,25 @@ links) ≈ a fifth, with the sign reversed. No parameter is fitted. The sum give
 first three layers; from layer 3 to layer 4 it gives a factor 5 where the coin rows show 16 ± 4, so the linear sum
 explains a cliff but not all of this one (not explained: the rest of that factor, and why coins in layers 4, 5 and
 6 together, +0.0046, cost less than coins in layer 4 alone, +0.0114).
+
+## 8. Layer 4: seen a little, and nearly cancelled in the chain [measured]
+
+| row | Δ (10⁷ or 8 × 10⁶ generations) |
+|---|---:|
+| `E24`: layer 2 alone reads coins at layer 4 (its far link) | +0.0271 ± 0.0028 |
+| `E34`: layer 3 alone reads coins at layer 4 | +0.0160 ± 0.0030 |
+| `only4`: everybody reads coins at layer 4 | +0.0114 ± 0.0028 |
+| `A4`: everybody reads coins at layers 4, 5, 6 (the d = 4 chain) | +0.0046 ± 0.0028 |
+
+Layer 4 is not invisible to the face: the nine far links through which layer 2 reads it are worth +0.027. In the
+d = 4 chain that is given back. There (`jtA4`, the same diagnostic run on the chain) layer 3's core is denser than
+gump's (0.436 against 0.4145: the coins under it prop it up, as coins do) and tighter in step with the support:
+δ(1←3) × 1.13, δ(2←3) × 1.06, δ(1←2) × 1.03, δ(0←2) × 1.06, δ(0←1) × 0.99. Charged at the coin rows' prices,
+−0.095 × 0.129 − 0.168 × 0.058 − 0.122 × 0.029 = −0.026 against the +0.027 (the face's own two links not charged:
+their coin rows are `E01`, `E02`, section 9). When the coin is private to layer 2 (`jtE24`) the opposite happens: δ(2←3) falls to
+0.93 of gump's, because layer 3 then follows a layer 4 that layer 2 does not see; a coin that both read keeps them
+in step with each other. That difference alone, 0.124 of `E23`'s price, is 0.021 of the 0.0225 ± 0.004 between
+`E24` and `A4`. **"Four layers reproduce gump" is a near-cancellation at ± 0.003, not an identity**: the published +0.004 ± 0.007 and +0.007 ± 0.004 agree with +0.0046 ± 0.0028. Both terms are sums over
+the cells under the face, so the excess of the four-layer chain should grow with the face, by about +0.0005 per core
+cell of layer 4 (0.3% of the price per cell) [conjectured; at 63 cells, 18 such cells, that is +0.009, and the
+published rows there are +0.016 ± 0.012 and +0.013 ± 0.018].
