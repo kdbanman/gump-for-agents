@@ -43,12 +43,15 @@ follows ("The predecessor's account"), its numbers unchanged.
 4. **The drift [measured]: only the thin rows still move.** At equal density θ(x) has converged by 63 cells for
    x ≥ 0.2 (63 → 84 → 108 within ± 0.005). Thin rows rise by +0.03 per row (45 → 63) and **+0.014 (63 → 84, x = 0.07–0.12;
    forecast 51 true)**; the small rows too (q(5) = 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84). The thin part of Σθ/A:
-   0.085, 0.112, 0.119, 0.1244 at 30, 45, 63, 84. The drift's value at a fixed target shrinks by a factor 0.39–0.53
-   per size step (L_108 of the laws of 45, 63, 84 cells: 22.482, 22.954, 23.186); continued geometrically (post hoc,
-   "rule PG") it gives 18.12 at 84, 23.30 at 108 (slope 0.2173) and **29.19 at 135 (forecast 61: 29.20 ± 0.08)**; the
-   price of an infinite hull face's law ≈ 0.219 **[conjectured: three laws]**. On the hull the drift is the rim leaving
-   the thin face (`pkr.c`): next-generation cells per live rim cell 1.007, 1.015, 1.022, per live inner cell 1.327,
-   1.326, 1.346 at 30, 45, 63 cells (forecasts 43, 44 true), the rim's share of a thin face's live cells (p = 8) 0.613,
+   0.085, 0.112, 0.119, 0.1244 at 30, 45, 63, 84. The drift's value at a fixed target shrinks by a factor 0.45–0.47
+   per size step of the law (L_108 of the laws of 45, 63, 84 cells: 22.482, 22.954, 23.167; L_135: 28.007, 28.614,
+   28.902); continued geometrically (post hoc, "rule PG") it gives 23.26 at 108 cells (−0.08) and 29.10 + (the small
+   rows' drift, 0–0.1) at 135 (forecast 61, frozen before the second seed: 29.20 ± 0.08). The price of an infinite
+   hull face's law, from V = 0.2046, 0.2096, 0.2124 (laws of 45, 63, 84; slopes 108 → 135): 0.216 if the increments
+   fall geometrically, 0.220 if like 1/k² **[conjectured: three laws]**; gump's own slopes (0.2119, 0.2147, 0.2166)
+   extrapolate to 0.2206 geometrically. On the hull the thin face's growth rate follows the rim's share of its live
+   cells (`pkr.c`): next-generation cells per live rim cell 1.007, 1.015, 1.022, per live inner cell 1.327, 1.326,
+   1.346 at 30, 45, 63 cells (forecasts 43, 44 true), the rim's share of a thin face's live cells (p = 8) 0.613,
    0.527, 0.483 (forecast 45 true); the mixture gives g(8) = 1.218 at 84 cells, measured 1.2155 (forecast 41 true).
    But a wrapped face's thin rows drift as much (48 → 63: +0.03–0.046; 63 → 84: +0.016–0.024, forecast 55 true), so
    the rim is not the only cause.
