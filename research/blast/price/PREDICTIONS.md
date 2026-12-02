@@ -196,3 +196,21 @@ pred w63 w84` (wrapped (1,4),(0,28) from wrapped (1,4),(0,21)).
 50. Pw84 within 0.25 of 17.5387: **30%**; below it: **85%**.
 51. At 84 cells (long run), θ(p) at equal density x = p/84 in [0.07, 0.13] exceeds θ of the 63-cell face at the same x
     by more than 0.01 on average: **55%**; by more than 0.02: **30%**.
+
+## Block 11 (successor, 07:00 UTC): before the queued rows of `run_q2.sh` (wrapped 84, long) and `run_q3.sh` (wrapped
+## 108 living rows, hull 108 long) are read
+
+Seen: block 10's values (P84 17.974, P108a 22.879, P108b 23.091, Pw84 17.250, slope (P108b − P84)/24 = 0.2132), the
+84-cell long run's rows. Not seen: any row of `xR84` ((1,4),(0,28), 6,000,000 generations), `wR108` ((6,0),(0,6),
+3,000,000), `bR15` (hull 108, 3,000,000).
+
+Pw108 := `BASE5=w63 fx.py pred x84 w108` (rule P, unchanged). Wrapped anchors: 17.5387 (84), 22.5405 (108).
+
+52. Pw108 below 22.5405: **85%**; within 0.30: **45%**.
+53. Wrapped slope by the formula, (Pw108 − Pw84)/24, within 0.01 of the wrapped 0.2087: **50%**.
+54. The formula's hull slope minus its wrapped slope, (P108b − P84 − Pw108 + Pw84)/24, is positive: **65%**; within 0.005
+    of gump's difference 0.2166 − 0.2087 = 0.0079: **30%**.
+55. Wrapped 84 thin rows: θ(p) for 6 ≤ p ≤ 10 exceeds the wrapped 63-cell θ at equal density by > 0.01 on average
+    (the hull's 63 → 84 excess was +0.014): **50%**.
+56. Hull 108 long run: rows with ≥ 2,000 counts reach p ≤ 14: **60%**; θ at equal density x ∈ [0.13, 0.19] exceeds the
+    84-cell long run's by more than 0.005 on average: **45%**.
