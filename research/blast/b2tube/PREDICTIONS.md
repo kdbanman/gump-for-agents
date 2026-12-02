@@ -39,3 +39,10 @@ Scan: `python3 game2.py scan 4 1 Tmax rho1,... rho2,...` (12-cell game, u = 2, f
 - G3 (p = 0.75): wherever nec < 0.09017, at least one of rho1, rho2 is within 0.15 of 0 or 1 (not near gump's
   (0.44, 0.42)).
 - G4 (p = 0.85): at gump's densities nec > 0.3 for every T ≤ 30.
+
+### Scores of G1-G4 (06:10 UTC; `data/scan12_K1.txt`, `data/scan12_K0.txt`)
+- G1 wrong: nec >= 0.328 at every density scanned on (1,1) (smallest 0.328 at (0.1, 0.6), T = 1) and >= 0.420 on
+  (1,0) (at (0.7, 0.6), T = 4); never near 0.09.
+- G2 wrong (implied by G1: no H can work where nec > eps).
+- G3 not scored (no density qualified).
+- G4 right for T <= 8 (the range scanned at (0.44, 0.42)): nec = 0.442, 0.521, 0.606, ..., 0.835 at T = 1..8.
