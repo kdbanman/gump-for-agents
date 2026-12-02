@@ -247,6 +247,12 @@ k = 6 in the median), j = generations before the boom:
 Per death (quantiles in `qpathtab_*`): the last k with q ≥ 1/2 has median 5 at both sizes; the number of generations
 with 0.1 < q < 0.9 has median 3 (mean 3.41 at 63 cells, 3.74 at 84); the largest one-generation rise of ln q has median
 4.14 (63) and 4.74 (84), 0.44 and 0.43 of the whole rise, two generations before the boom (median).
+- **[measured] A second, independent run agrees**: the predecessor's aggregate commitment table (`ffsw 1 4 21 commit 81
+  20000000 5 0.40576,0.43457 4000 64`, mode `commit`, 4,000 deaths, 64 clones a state; `data/commit_1_4_21_L5.txt`)
+  has mean p = 0.709, 0.462, 0.277, 0.166, 0.108, 0.073 at k = 4 … 9 against 0.722, 0.472, 0.258, 0.164, 0.114, 0.077
+  here (differences within one error of the 300-death means, ± 0.017); on the 84-cell tube (`ffsw 1 12 28 commit 82
+  6000000 5 0.40533,0.43402 400 64`: 99 deaths in its 6 × 10⁶ generations; `data/commit_1_12_28_L5.txt`) 0.661, 0.454,
+  0.281, 0.153, 0.106, 0.077 against 0.706, 0.482, 0.295, 0.208, 0.130, 0.092 (largest difference 1.4 errors).
 - **[proved, and seen]** q = 1 for k = 1, 2 (600 of 600 and 300 of 300 states): with five real layers the face two
   generations ahead is a function of the state.
 - **[measured] The fate is not sealed long before the coins can act:** q leaves 1 at k = 3, the first generation coins
@@ -375,8 +381,7 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 
 **Running** (on the PI's order of 06:00 UTC only one process from this directory until 07:45 UTC): the predecessor's
 queue (PID 27891, `research/scratch/blast/ffsw/queue_final.sh`, one job at a time, outputs in
-`research/scratch/blast/ffsw/out/`): the commitment tables (`commit_1_4_21_L5.txt`, `commit_1_12_28_L5.txt`; aggregate
-versions of Result 5's q-paths), then gump on the loop² 9 tubes (`gumpbrute_3_0_{7,8,9,10}_s10{1,2,3,4}.txt`, forecast
+`research/scratch/blast/ffsw/out/`; the commitment tables are done and folded into Result 5): gump on the loop² 9 tubes (`gumpbrute_3_0_{7,8,9,10}_s10{1,2,3,4}.txt`, forecast
 19), the 84-cell tube's death movies (`brute_1_12_28_L5_s91.txt`, `../movie_84tube.bin`), and the splitting rows of the
 96- and 108-cell tubes (`ffsphi_1_17_32_L5_s41_phi9.txt`, `ffsphi_1_16_36_L5_s42_phi10.txt`, forecast 17).
 
