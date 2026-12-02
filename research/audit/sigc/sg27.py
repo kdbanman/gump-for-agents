@@ -9,6 +9,10 @@
                                                 line N = 12 (own sampler, own seed), each sent a hole on each of up to
                                                 `rakes` consecutive rakes
 
+    python3 sg27.py replay --K 150 --seed 3 [--zone 4,7]
+                                                the PRODUCER's sample again, placement for placement (the random
+                                                stream of gapstream.py reproduced), with my stepper
+
 Read from committed files, cells only: research/signals/objects/line-C.json (capA, unit, gun, hole_start),
 research/signals/objects/divider-C8.json (capA, unit, gun, osc), research/clockwork/objects/C*.cells.
 Reused as definitions (research/signals/gapstream.py, divgap.py): the line as capA + N units + gun; a placement = a
@@ -217,6 +221,119 @@ def sample(a):
           f'{runs} gap runs: {dict(tot)}; {time.time() - t0:.0f}s')
 
 
+def replay(a):
+    """The producer's own sample, placement for placement: gapstream.py's random stream (random.Random(seed * 1000 +
+    part), the same draws in the same order, the same acceptance test) and its two gaps per placement, with my
+    stepper and my code for everything else.  Totals are then comparable number for number with the README's."""
+    import random
+    pi, pn = map(int, a.part.split('/')); N = 12
+    ln = json.load(open(os.path.join(SIG, 'line-C.json'))); hs0 = tuple(ln['hole_start'])
+    x = S.step(line_cycle(ln, N, 0), 2 * N + 8)
+    TG = [x]
+    for _ in range(3):
+        TG.append(S.step(TG[-1]))
+    assert S.same(S.step(TG[3]), TG[0]) and not S.same(TG[2], TG[0])
+    allT = np.unique(np.concatenate(TG))
+    za, zb_ = map(int, a.zone.split(','))
+    u = ux(allT); zmask = ((u >= za) & (u <= zb_)) | ((u < 0) if za == 0 else False)
+    zone, rest = allT[zmask], allT[~zmask]
+    Hz, Hr = halo(zone), halo(rest)
+    hzc = np.array(list(S.dec(Hz))); zb = [(int(hzc[:, i].min()), int(hzc[:, i].max())) for i in range(3)]
+    hole = {uu: S.enc([T.tr(hs0, uu)]) for uu in (10, 11)}
+    gunc = lambda s: s[ux(s) >= N]
+    files = sorted(glob.glob(os.path.join(T.ROOT, 'research', 'clockwork', 'objects', 'C*.cells')))[pi::pn]
+    rng = random.Random(a.seed * 1000 + pi); t0 = time.time(); tot = Counter(); nplace = 0
+    out = open(a.out, 'w') if a.out else None
+    for fn in files:
+        O = read_cells(fn); name = os.path.basename(fn)[:-6]
+        K0 = S.enc(O); y = K0; P = 0
+        for k in range(1, 400):
+            y = S.step(y)
+            if S.same(y, K0):
+                P = k; break
+        if not P:
+            continue
+        gis = list(range(48)); cache = {}
+
+        def image(gi, r):
+            if (gi, r) not in cache:
+                if r == 0:
+                    p, s = PERMS[gi]; o = S.enc([tuple(s[k] * q[p[k]] for k in range(3)) for q in O])
+                else:
+                    o = S.step(image(gi, r - 1)[0])
+                oc = np.array(list(S.dec(o)))
+                cache[(gi, r)] = (o, [(int(oc[:, i].min()), int(oc[:, i].max())) for i in range(3)])
+            return cache[(gi, r)]
+        pick = []; seen = set(); tries = 0
+        while len(pick) < a.K and tries < 400 * a.K:
+            tries += 1
+            gi = rng.choice(gis)
+            o, ob = image(gi, rng.randrange(P))
+            d = [2 * rng.randrange((zb[i][0] - ob[i][1] - 2) // 2, (zb[i][1] - ob[i][0] + 2) // 2 + 1) for i in range(3)]
+            Sk = o + shift(d); key = Sk.tobytes()
+            if key in seen:
+                continue
+            hS = halo(Sk)
+            if meets(Sk, allT) or not meets(hS, Hz) or meets(hS, Hr):
+                continue
+            seen.add(key); pick.append(Sk)
+        res = Counter(); nplace += len(pick)
+        for Sk in pick:
+            orb = [Sk]
+            for _ in range(P - 1):
+                orb.append(S.step(orb[-1]))
+            sup = np.unique(np.concatenate(orb)); supx = S.minus(sup, allT)
+            orbx = [o_[~np.isin(o_, allT, assume_unique=True)] for o_ in orb]
+            phase = lambda s: next((k for k in range(P) if np.array_equal(s[np.isin(s, supx, assume_unique=True)], orbx[k])), None)
+            tw = 2 * P + 8
+            y = S.step(S.union(Sk, TG[0]), tw)
+            if phase(y) != tw % P:
+                res['plain lost early'] += 1; continue
+            for k in range(2):
+                plain = S.step(y); tt = tw + 1; cnt = 0; us = []
+                while tt < tw + 60:
+                    us = [uu for uu in (10, 11) if S.has(plain, hole[uu])]
+                    if us:
+                        if cnt == k:
+                            break
+                        cnt += 1
+                    plain = S.step(plain, 2); tt += 2
+                if tt >= tw + 60:
+                    res['plain: no rake upstream (gun disturbed)'] += 1; continue
+                p_, g_ = plain, S.minus(plain, hole[us[0]]); healed = None
+                for s in range(1, 201):
+                    p_ = S.step(p_); g_ = S.step(g_)
+                    if np.array_equal(p_, g_):
+                        healed = s; break
+                if healed is not None:
+                    res['healed'] += 1; continue
+                p_ = S.step(p_, 1200); g_ = S.step(g_, 1200)
+                L = 2 * (4 * P // math.gcd(4, P))
+                pp, gp, pg, gg, pr, gr = [], [], [], [], False, False
+                for s in range(L):
+                    pp.append(phase(p_)); gp.append(phase(g_)); pg.append(gunc(p_)); gg.append(gunc(g_))
+                    pr |= S.has(p_, hole[10]) or S.has(p_, hole[11]); gr |= S.has(g_, hole[10]) or S.has(g_, hole[11])
+                    p_ = S.step(p_); g_ = S.step(g_)
+                plive = all(v is not None for v in pp); glive = all(v is not None for v in gp)
+                pgun = all(np.array_equal(pg[i], pg[i % 4]) for i in range(L)) and not np.array_equal(pg[2], pg[0])
+                ggun = all(np.array_equal(gg[i], gg[i % 4]) for i in range(L)) and not np.array_equal(gg[2], gg[0])
+                # the README's tally (gapstream.py --summary): the gapped run's gun is tested before the plain run's
+                v = 'plain lost later' if not plive else ('gap destroys the oscillator' if not glive else ('oscillator kept, gun dead in the gapped run' if not ggun else
+                    ('plain: gun dead later' if not pgun else 'LISTENER? (by gapstream.py\'s test)')))
+                res[v] += 1
+                if v.startswith('LISTENER') and pr and gr:
+                    res['   of these with rakes still reaching unit 10/11 in both runs'] += 1
+                if v.startswith('oscillator kept') and not pgun:
+                    res['   of these with the gun dead in the plain run too'] += 1
+                if out:
+                    out.write(json.dumps(dict(osc=name, P=P, cells=sorted(S.dec(Sk)), gap_k=k, tg=tt, verdict=v, plain_gun=pgun, gap_gun=ggun, rakes=(pr, gr), pop=(len(p_), len(g_)))) + '\n'); out.flush()
+        tot.update(res)
+        print(f'{name}: P={P}, {len(pick)} placements: {dict(res)} [{time.time() - t0:.0f}s]', flush=True)
+    runs = sum(v for k, v in tot.items() if k != 'plain lost early' and not k.startswith('   '))
+    print(f'REPLAY of gapstream.py --K {a.K} --seed {a.seed} --zone {a.zone} --part {a.part}: {len(files)} oscillators, {nplace} placements, {tot["plain lost early"]} lost early, '
+          f'{runs} gap runs: {dict(tot)}; {time.time() - t0:.0f}s')
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'divider':
         divider(int(sys.argv[2]) if len(sys.argv) > 2 else 16)
@@ -224,4 +341,5 @@ if __name__ == '__main__':
         ap = argparse.ArgumentParser(); ap.add_argument('mode')
         ap.add_argument('--K', type=int, default=16); ap.add_argument('--seed', type=int, default=11); ap.add_argument('--zone', default='4,7')
         ap.add_argument('--rakes', type=int, default=4); ap.add_argument('--part', default='0/1'); ap.add_argument('--out')
-        sample(ap.parse_args())
+        a = ap.parse_args()
+        (replay if a.mode == 'replay' else sample)(a)
