@@ -48,7 +48,7 @@ def coinPt (L m : ℕ) : Pt := red L (under (m / 3 : ℕ) (m % 3))
 /-- **The line of L cells as a skin**: real cells p_0, …, p_{L-1}; coins the 3L cells beneath; read modulo the
 period (0, 2L, -2L). -/
 def line (L : ℕ) : Skin where
-  real := (List.range L).map fun j => lcell j
+  real := (List.range L).map fun j : ℕ => lcell (j : ℤ)
   coin := (List.range (3 * L)).map (coinPt L)
   red := red L
 
@@ -108,8 +108,8 @@ theorem red_lcell (L : ℕ) (hL : 0 < L) (j : ℤ) : red L (lcell j) = lcell (j 
 
 theorem emod_inj {a b m : ℤ} (hm : 0 < m) (h : a % m = b % m) (hab : |a - b| < m) : a = b := by
   have hd : m ∣ a - b := by
-    rw [Int.dvd_iff_emod_eq_zero, ← Int.emod_emod_of_dvd, Int.sub_emod, h, sub_self, Int.zero_emod]
-    exact dvd_refl m
+    have : (a - b) % m = 0 := by rw [Int.sub_emod, h, sub_self, Int.zero_emod]
+    exact Int.dvd_of_emod_eq_zero this
   have := Int.eq_zero_of_abs_lt_dvd hd hab
   linarith
 
@@ -156,7 +156,7 @@ theorem coinPt_inj (L : ℕ) (hL : 0 < L) {m m' : ℕ} (hm : m < 3 * L) (hm' : m
 
 theorem rule_le_five (a : Bool) {n : ℕ} (h : n ≤ 5) :
     rule a n = decide (4 ≤ (if a then 1 else 0) + n) := by
-  cases a <;> simp [rule] <;> omega
+  interval_cases n <;> cases a <;> decide
 
 theorem lcell_isCell (j : ℤ) : (lcell j).isCell = true := by
   simp [lcell, Pt.isCell, Int.mul_emod_right, Int.neg_emod_two]
@@ -205,7 +205,7 @@ theorem cfg_under (i : ℕ) (hi : i < L) (k : ℕ) (hk : k < 3) :
   simp only [Skin.cfg, line]
   rw [on_map_eq (k := 3 * i + k) (by omega) hpt
     (fun m hm3 h => coinPt_inj L hL hm3 (by omega) (h.trans hpt.symm))]
-  have : on ((List.range L).map fun j => lcell j) x (red L (under i k)) = false := by
+  have : on ((List.range L).map fun j : ℕ => lcell (j : ℤ)) x (red L (under i k)) = false := by
     refine on_map_false fun j _ he => ?_
     have h1 := congrArg Pt.x he
     have h2 := congrArg lay he
