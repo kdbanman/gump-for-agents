@@ -52,3 +52,7 @@ under the other faces; +0.004 +- 0.007 against gump's 9.8177 +- 0.0036) at the r
 The Lean wrapped skin `ofTorus 1 4 15 4` with the slab rows' coin biases (layers 4, 5: 0.3779, 0.3728) should be the
 chain of `density/README.md`'s wrapped-face row "45 cells, L = 4: +0.003 +- 0.005" over gump's 9.3524 +- 0.0024.
 - F7: ln tau within +-0.03 of 9.355: **85%**.
+- F7 (07:41 UTC, `tlife_1415_4.out`): ln tau = 9.3229 +- 0.0077 (21,535 deaths) against the slab row's 9.3554 +-
+  0.0048 (`density/data/slab/slab_skin45_L4_s7404.txt`): −0.032 +- 0.009, **within +-0.03: false** (3.6 sigma). The
+  geometry is the same (`slab_iso.py`: every neighbour list of the 180 real cells of `ofTorus 1 4 15 4` equals the slab's
+  under the map, and 252 of 1 4 21), so the difference is in the protocol or chance; a second seed follows.
