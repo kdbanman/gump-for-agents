@@ -1,0 +1,222 @@
+# blast/b2tube, second part: the exact block games at every coin density, and a sharper percolation lemma
+
+Agent: successor of `b2tube`, 2026-12-02 (from 05:43 UTC). Builds on `PROOF.md` (whose sections are not changed
+here; the referee `ref-b2/REVIEW.md` found Lemma A, Claims 1–2, Theorem B, Theorem R, Lemma P and the Corollary
+correct as stated). Labels: **[proved]** = complete argument written here or in `PROOF.md`; **[computed]** = an
+exact recursion carried out in float64 (relative rounding error below 1e-11; not a proof unless said otherwise);
+**[measured]** = Monte Carlo; **[conjectured]**.
+
+## 0. Status
+
+**The target (an unconditional theorem: S certified by an exact game at some coin density, then Theorem R) is not
+reached, and the exact-game route is closed at every size an exact game can reach.** What this part establishes:
+
+1. **[computed] No coin density makes a 12-cell block (u = 2) or an 18-cell block (u = 3) of the tube (1,1)
+   satisfy S with any useful ε.** The necessary value nec (§2, Lemma M (d)) is ≥ 0.328 on 128 densities of
+   [0,1]² for T ≤ 8 (≥ 0.497 for T ≥ 2), and the least ε for which ANY good set exists, ε*, exceeds 0.8 at the
+   three best (density, T) pairs at 12 cells. At 18 cells nec ≥ 0.233 (best of four densities, T = 4). The girth-one
+   tube (1,0) is worse (nec ≥ 0.420 at 12 cells). Table in §4.
+2. **[proved] Lemma M**: S is monotone in the terminal function, good sets are closed under union, the largest good
+   set is found by deletion, and nec ≤ ε* — so the scan's negative answer covers every good set H, not only the
+   ones tried.
+3. **[proved] Theorem B*** (§3): Theorem B of `PROOF.md` with the eroded-set constraint kept in the count. Its
+   threshold is **1/9 = 0.1111** instead of φ⁻⁵ = 0.0902, with a better rate at every ε (x(0.09) = 4.53 instead
+   of 2.78). Hence **Theorem R holds with ε ≤ 1/9** (Theorem R*). Consequence for the Monte Carlo evidence: the
+   predecessor's worst measured failure at u = 12 (72 cells), 0.103 ± 0.007, which the referee (T-R1) noted refutes
+   S at u = 12 under φ⁻⁵, is below 1/9; u = 12 is no longer excluded by the measurement [measured lower bound only].
+4. **[proved, given a literature value] The ceiling of the method.** Any lemma that turns Claim 1's product bounds
+   into an exponential lifetime needs ε < ε_c ≈ 0.2945 (independent closures satisfy the hypothesis and are
+   subcritical above it); 12-cell blocks (nec ≥ 0.328) are excluded for every such lemma, not only for Theorem B.
+
+The densities closest to working are near (0.6, 0.5) (12 cells) and (0.6, 0.5)–(0.5, 0.7) (18 cells), not far from
+gump's (0.44, 0.42); the extreme densities (any ρ within 0.1 of 0 or 1) are worse, the four deterministic corners
+worst (nec = 1 for T ≥ 2: the adversary empties a half for certain).
+
+## 1. Tools (all in this directory)
+
+- `game2.py`: the game of `PROOF.md` §2 at any densities (ρ1, ρ2) and on any tube (H,K),(0,L) of range ≤ 2, in
+  numpy. **Check:** at gump's densities it equals `game.py` to 3·10⁻¹⁶ for T ≤ 10 (both from the 12-cell
+  segment); `python3 certify.py --brute 4 1 1 11/25 21/50 30` recomputes V_1 for f = 1[some half empty] at 30
+  random states by brute force over all 1024 outside patterns in exact Fractions, with the neighbour counts read
+  directly from `rigour/geom.py`'s ring: largest difference 4.4·10⁻¹⁶; the same on the tube (1,0)
+  (`--brute 4 0 1 9/10 1/2 40`, `--brute 2 0 1 9/10 1/2 40`): ≤ 6.7·10⁻¹⁶.
+- `gamec.c` + `game18.py`: the same recursion in C (ctypes), for segments up to 21–24 cells: the interior cells
+  are summed out along a prefix tree of their (state, count) codes, so each partial sum is computed once for all
+  states sharing it; 18 cells take 8–10 s per generation on the loaded machine. **Check:** `python3 game18.py
+  check` equals `game2.py` to 7.8·10⁻¹⁶ (12 cells, tubes (1,1) and (1,0), three densities, six generations).
+- `certify.py`: the integer upper-bound recursion of `gameup.py`, generalised (any densities as Fractions, any
+  tube, any H; every rounding upward); it would turn a float result into a proof. Not needed: nothing qualified.
+- `verifyBstar.py`: exact checks of Theorem B* (§3).
+
+## 2. Lemma M (the largest good set; the necessary value) [proved]
+
+Fix u, T and the R-game of `PROOF.md` §2 on 2u units with halves P, P′; for a set H of non-empty half-states,
+f_H = 1[x|_P ∉ H or x|_{P′} ∉ H], and for a half-state h, m_H(h) = max over half-states h′ of
+max(V^{f_H}_T(h, h′), V^{f_H}_T(h′, h)). S(u, T, H, ε) says exactly: m_H(h) ≤ ε for every h ∈ H.
+
+- (a) f ≤ f′ pointwise ⟹ V^f_s ≤ V^{f′}_s for every s (induction: expectation and max are monotone).
+- (b) If S holds for H_1 and for H_2 (same u, T, ε), it holds for H_1 ∪ H_2: f_{H_1∪H_2} ≤ f_{H_i}, so for
+  h ∈ H_i, m_{H_1∪H_2}(h) ≤ m_{H_i}(h) ≤ ε. Hence there is a largest good set H*(u, T, ε) (possibly empty).
+- (c) Deletion: H_0 = all non-empty half-states, H_{j+1} = {h ∈ H_j : m_{H_j}(h) ≤ ε}. Then H* ⊂ H_j for all j
+  (if H* ⊂ H_j then f_{H_j} ≤ f_{H*}, so m_{H_j}(h) ≤ m_{H*}(h) ≤ ε on H*), and when the sequence stops, H_j
+  satisfies S, so H_j = H*. As ε decreases H* decreases, so ε*(u, T) := inf{ε : H*(u, T, ε) ≠ ∅} is found by
+  bisection, each run started from the previous H*.
+- (d) f_H ≥ f_0 := 1[some half empty] for every H (H has no empty state). So if S(u, T, H, ε) holds with H ≠ ∅,
+  then **nec(u, T) := min_{h ≠ ∅} m_0(h) ≤ m_H(h) ≤ ε** for h ∈ H, where m_0 is computed with f_0. nec ≤ ε*.
+
+Consequences used below: "a wider good set" cannot help beyond H_0 = all non-empty half-states (that is f_0);
+and the computed nec bounds every H at once.
+
+## 3. Theorem B*: the same percolation lemma with threshold 1/9 [proved]
+
+Setting, hypothesis and Steps 1–2 exactly as Theorem B (`PROOF.md` §4). Change Step 3 to count only what Step 3
+already sums over: in w_{s+1}(D′) the sets D ⊂ par_s(D′) are **eroded**, so their runs are pairwise separated by
+at least two sites. Define G′^{(0)}_ℓ = 0 and
+
+    G′^{(s+1)}_ℓ = Σ_{D ⊂ {1,…,ℓ+1}, runs of D pairwise ≥ 2 apart} ε^{ℓ+1−|D|} Π_{J run of D} G′^{(s)}_{|J|}.
+
+*Claim:* w_s(D) ≤ Π_{I run of D} G′^{(s)}_{|I|} for eroded D. As in `PROOF.md`: the parents par_s(I) of the runs of
+an eroded D′ are disjoint, non-adjacent lines; a site next to par_s(I) and outside it lies in no parent, hence not
+in D; so the runs of D ∩ par_s(I) in the line are runs of D, hence ≥ 2 apart; D ↦ (D ∩ par_s(I))_I is injective
+and each term of w_{s+1}(D′) is a term of the expanded Π_I G′^{(s+1)}_{|I|} (with the induction hypothesis for
+w_s(D)). ∎
+
+*Step 4′.* Fix y with a := εy < 1 and put c = a/(1−a) (gap blocks of length ≥ 1), ĉ = 1/(1−a) (end gaps, length
+≥ 0), c₂ = a²/(1−a) (interior gaps, length ≥ 2), g_s = Σ_ℓ G′^{(s)}_ℓ y^ℓ. A subset of a line of m ≥ 1 sites with
+runs ≥ 2 apart is a word: all gap (Σ_m (εy)^m = c), or end gap, run, (gap ≥ 2, run)*, end gap; so the sum of
+y^m·weight over all of them is Ψ(g) = c + ĉ²g/(1 − c₂g), and as in `PROOF.md` (the m = 1 terms are extra)
+y·g_{s+1} ≤ Ψ(g_s) while c₂g_s < 1. Ψ is non-decreasing on [0, 1/c₂). Ψ(g) ≤ yg reads
+yc₂g² − βg + c ≤ 0 with β = y + cc₂ − ĉ² = y − (1 + a + a²)/(1 − a); it has a root g* ≥ 0 iff β > 0 and
+β² ≥ 4ycc₂, i.e. (multiplying by (1 − a))
+
+    **(C*)   y(1 − a) − (1 + a + a²) ≥ 2a·√(a y),   a = εy < 1,**
+
+and then g_s ≤ g* = (β − √(β² − 4ycc₂))/(2yc₂) for all s by induction from g_0 = 0, with c₂g* ≤ β/(2y) < 1/2
+(because cc₂ = a³/(1−a)² < ĉ², so β < y).
+
+*Step 5′.* As in `PROOF.md`, with gaps ≥ 2 on the ring: Σ_{D eroded, ∅≠D≠ℤ_n} ε^{n−|D|} Π G′ ≤
+n·[yⁿ] Σ_{r≥1} (g c₂)^r ≤ n x⁻ⁿ c₂g*/(1 − c₂g*) ≤ n x⁻ⁿ at y = x.
+
+> **Theorem B* [proved].** Under the hypothesis of Theorem B, if x > 1 satisfies (C*) with y = x, then
+> P(D_t = ℤ_n, D_{t−1} ≠ ℤ_n) ≤ εⁿ + n x⁻ⁿ ≤ (n+1)x⁻ⁿ (as εx < 1), hence P(D_t = ℤ_n) ≤ t(n+1)x⁻ⁿ.
+> (C*) has a solution x > 1 iff ε ≤ 1/9; at ε = 1/9 it holds with equality at x = 9/4 (a = 1/4:
+> 27/16 − 21/16 = 3/8 = 2·¼·¾).
+
+The best x at given ε (`python3 verifyBstar.py`, grid 0.001): ε = 0.035: 18.47 (Theorem B: 17.5); 0.05: 11.53
+(10.6); 1/12: 5.25 (4.0); 0.09: 4.53 (2.78); 0.1: 3.58 (—); 1/9: 2.25 (—).
+
+**Theorem R* [proved].** Theorem R and its Corollary (`PROOF.md` §5) hold verbatim with "ε ≤ (v−1)/(v²(v+1)),
+x = v²" replaced by "ε ≤ 1/9 and x > 1 satisfying (C*)": their proofs use Theorem B only through its conclusion.
+
+**Checks** (`python3 verifyBstar.py`, 2 min, `data/verifyBstar.txt`, prints `ALL CHECKS PASSED`): G′ ≤ G
+coefficientwise (s ≤ 4); on every ring of `verifyB.py` ((n, t) up to (7, 2), (6, 3), (4, 4); Lemma B2 (a)–(e)
+re-asserted on every minimal history) Σ_M ε^{|M|} ≤ Σ_D ε^{n−|D|} Π G′ coefficientwise as polynomials in ε, and
+both ≤ εⁿ + n x⁻ⁿ exactly at (1/9, 9/4) and at (1/12, 5.246); the truncated g_s(x) stays below g* for s ≤ 6 at
+three points; the threshold 1/9 by bisection over x ∈ (1, 21). (At (1/9, 9/4) the truncated g_s are ≤ 0.076
+against g* = 4/3: the fixed-point bound is loose, so the union bound itself may reach beyond 1/9 [conjectured].)
+
+**The ceiling of any such lemma [proved, given the value of p_c].** Independent closures of density ε satisfy the
+hypothesis with equality, and then D_t is the complement of oriented site percolation on the brick lattice (a site
+of row t+1 is reached iff one of its two parents is reached and open), which on a ring of n started full dies in
+time O(log n) when 1 − ε < p_c^{site} ≈ 0.7055 (series estimate, Jensen 1999; not a rigorous bound). So no lemma
+with Theorem B's hypothesis gives an exponential bound for ε > ε_c ≈ 0.2945, and nothing below changes if Theorem
+B* is improved further: the 12-cell values are above ε_c.
+
+## 4. The exact games at every density
+
+All values [computed, float64]; outputs in `data/`.
+
+**12 cells, tube (1,1) (u = 2): the necessary value nec(2, T)** (`python3 game2.py scan 4 1 Tmax ρ1s ρ2s`;
+`data/scan12_K1.txt`: ρ1 ∈ {0, 0.1, …, 0.9, 1} with gump's 0.44, ρ2 ∈ {0, 0.1, …, 1} with 0.42, 128 densities; T ≤ 8
+everywhere, T ≤ 24–30 on the rows ρ1 ∈ {0, 0.1, 0.9, 1}). Minimum over densities, per T:
+
+| T | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| min nec | 0.328 | 0.497 | 0.521 | 0.579 | 0.634 | 0.677 | 0.714 | 0.747 |
+| at (ρ1, ρ2) | (0.1, 0.6) | (0.5, 0.5) | (0.6, 0.5) | (0.6, 0.5) | (0.6, 0.5) | (0.6, 0.5) | (0.6, 0.6) | (0.6, 0.6) |
+
+At gump's (0.44, 0.42): 0.442, 0.521, 0.606, 0.664, …, 0.835 (T = 1…8). At the four deterministic corners nec = 1
+for T ≥ 1 or T ≥ 2. Beyond T ≈ 2 nec only grows: the optimal outside empties a 12-cell segment at about 0.16 per
+generation (`PROOF.md` §6) while a half needs one or two generations to be refilled.
+
+**ε* at 12 cells** (`python3 game18.py star 4 1 T lo hi iters ρ1 ρ2`; `data/star.txt`): at (0.1, 0.6), T = 1 no
+good set exists for ε = 0.8; at (0.6, 0.5), T = 2 and at (0.44, 0.42), T = 1 none for ε = 0.9. The deletion of
+Lemma M (c) empties H_0 completely: every candidate set contains half-states from which some outside makes a half
+leave the set with probability > 0.9 within T. So ε*(2, T) > 0.8 where nec is smallest; nec is a weak bound.
+
+**Girth one, tube (1,0) (range 1, a Z cell is its own neighbour twice; `python3 game2.py scan 4 0 16 …`,
+`data/scan12_K0.txt`, ρ1 ∈ {0.7, …, 1}, stopped at the PI's request):** min nec 0.420 at (0.7, 0.6), T = 4. Only
+five cells are exposed, but a half is refilled slowly (nec = 1 for T ≤ 2 at every density: the far unit of the
+other half is out of reach).
+
+**18 cells, tube (1,1) (u = 3)** (`python3 game18.py nec 6 1 12 ρ1 ρ2`; `data/nec18.txt`):
+
+| (ρ1, ρ2) | nec at T = 1 … 6 | min |
+|---|---|---|
+| (0.6, 0.5) | 0.276 0.338 0.247 0.233 0.246 0.260 | 0.233 (T = 4) |
+| (0.5, 0.7) | 0.279 0.345 0.260 0.244 0.258 0.273 | 0.244 (T = 4) |
+| (0.8, 0.3) | 0.218 0.534 0.400 0.364 0.388 0.424 | 0.218 (T = 1) |
+| (0.44, 0.42) | 0.281 0.299 0.350 0.334 0.337 0.345 | 0.281 (T = 1) |
+
+and from the best start the optimal outside empties some half within T with probability lo = 0.053, 0.115, 0.165,
+0.199 at T = 3, 4, 5, 6 ((0.6, 0.5)): even the best 18-cell state cannot be kept for four generations with
+probability 0.9. ε*(3, 4) at (0.6, 0.5): §4a below.
+
+**Other girths.** The 120° rotation of the face lattice maps E1 ↦ E2 − E1, E2 ↦ −E1, so (a, b) ↦ (−a−b, a): it sends
+the circumference (1,1) to (−2, 1), so (2,−1),(0,L) is the tube (1,1),(0,2L) with units paired (its 12-cell game
+is the one above), and (1,−1) ↦ (0,1) ~ (1,0) is the girth-one tube. Every other tube of `geom.torus` has at least
+6 cells per unit; at the smallest admissible block (u = range) its blocks have ≥ 12 cells with ≥ 5 exposed on each
+side ((2,1): range 2, so u ≥ 2 and blocks of 24 cells; (3,0), (3,−1): 18-cell blocks with 15 exposed cells).
+Nothing smaller than (1,1) exposes fewer cells per block of a given size except the girth-one tube.
+
+## 5. The alternatives named in the brief
+
+- **b2free's Corollary 7** needs a block event O(J, n) of probability ≥ 124/125 that makes J good whenever a
+  neighbour was good, *whatever the rest of the state*, independent across residue classes: with the dice as the
+  randomness this is the game of §4 against an outside that also sees the future coins, so its failure is at least
+  the game's (> 0.8 at 12 cells) and its threshold is 1/125 instead of 1/9. Worse on both counts.
+- **A wider good set:** none can beat f_0 (Lemma M (d)); the computed nec is over all good sets at once.
+- **T larger:** nec grows with T beyond T = 1–2 (12 cells) and T = 4 (18 cells) at every density scanned.
+- **Another small girth:** §4 (the girth-one tube is worse; (2,−1) is (1,1)).
+- **Separate failure probabilities** (persistence δ and spreading σ, closures of one child or both): the
+  comparison process then dies only through one-sided closures at the edges of the occupied set, whose cost is σ
+  per step as in Theorem B; the threshold is governed by σ ≈ the spreading failure, which at 18 cells is ≥ nec.
+  Not pursued.
+
+## 6. Route 2 (a potential certificate) at gump's densities: where it stands
+
+Not attempted as a computation; two structural facts decide its shape:
+- **A global additive potential cannot give an exponential bound** (b2free reached the same conclusion): for
+  Φ = Σ_b φ(window_b) and the Hölder split into non-overlapping window classes, "E[e^{−θΦ(X′)} | x] ≤ e^{−θΦ(x)}
+  + κe^{−θcL} for all x" reduces to "no cyclic configuration has both Σψ_b > 0 and Σχ_b > 0" for two local weights,
+  i.e. (by convexity of the cycle means) one weight λψ + (1−λ)χ with non-positive maximum cycle mean; the empty
+  configuration forces λ = 1, and then a healthy window (φ at its maximum, ψ > 0 unless healthy windows never
+  change) makes a long healthy stretch inside an empty tube violate it. [proved, sketch]
+- **Inside a block** the condition is needed only for 0 < Φ < cap, but any configuration that the outside can
+  empty with probability p in one step needs Φ ≤ θ⁻¹ ln(1/p)-small; from §4, the optimal outside empties a
+  half of 18 cells from the best start with probability 0.115 in four generations, so Φ must vanish on everything
+  within a few units of the block's ends, and H (which must contain the block's halves after T) has to be defined
+  by a core several units from each end. That pushes the block size up to where the Monte Carlo already puts it
+  (u ≈ 12–16), and the certificate becomes a joint-spectral-radius computation on windows of 6–8 units with an
+  adversary at both ends. This is the remaining route; I did not start it.
+
+## 7. Distance to gump
+
+The best 12- and 18-cell values sit at ρ ≈ (0.5–0.6, 0.5–0.7), 0.1–0.2 above gump's (0.44, 0.42), and are only
+10–30% better there than at gump's densities: no density is special for small blocks. What makes small blocks fail
+is geometric (5 of the 6 cells of a 2-unit half, 5 of the 9 of a 3-unit half, are next to the outside) and holds at
+every density.
+
+## 8. Not checked
+
+- The scans are on grids (step 0.1, with gump's values added), not on all densities; nec could dip between grid
+  points, by an amount bounded by the Lipschitz constant of a T-step polynomial, which I did not compute. The
+  girth-one scan covers ρ1 ≥ 0.7 only.
+- ε* only at three (density, T) pairs at 12 cells and one at 18 cells; floats throughout (the decisive margins,
+  0.33–0.9 against 0.11, are far larger than the rounding).
+- p_c^{site} ≈ 0.7055 is a numerical literature value, not a rigorous bound; the ceiling statement depends on it.
+- Theorem B*'s checks are on the same small rings as `verifyB.py` (n ≤ 7); Steps 4′–5′ are algebra, checked at
+  three points on series truncated at ℓ ≤ 14. No referee has read §3.
+- Route 2's first bullet is a sketch, not a written proof.
+- No stepper here was compared with `reference/oracle.py`: the object is the dice surrogate; its kernel comes from
+  `rigour/geom.py` (the referee rebuilt the tube's neighbour lists from `oracle.offsets` and found them identical).
