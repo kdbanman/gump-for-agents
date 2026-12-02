@@ -7,6 +7,7 @@
                                          generation G (default 1000) on a train long enough to be exact for the
                                          semi-infinite one; and the exact-orbit test of the changed gun on S
     python3 sg36.py orbit                the exact-orbit test of the 34 changed guns on reference/oracle.py itself
+    python3 sg36.py places               the 34 guns with E put on at other units and generations
     python3 sg36.py list LIST.json       own dedup key on a list of gun caps (the output of the review's enum7.py)
     python3 sg36.py all LIST.json [G] [SIGNALS]
                                          every distinct gun of the list, each signal (default E,N1,EE,U), classified
@@ -105,18 +106,18 @@ def setup(G, margin=44):
     return tb, base, ulo
 
 
-def run_gun(tb, base, cap, sig, G, keep_from):
-    """The gun on the cut train, the signal's cells flipped at generation 1; returns {t: units array} for
-    t >= keep_from, and the undisturbed generation-0 state."""
+def run_gun(tb, base, cap, sig, G, keep_from, unit=SIG_UNIT, tgen=1):
+    """The gun on the cut train, the signal's cells flipped at generation tgen (1 mod 4) at an even unit; returns
+    {t: units array} for t >= keep_from, and the undisturbed generation-0 state."""
     s0 = base.copy()
     for c in cap:
         s0[tb.idx(tuple(c))] = 1
     s = tb.step(s0)
-    if sig is not None:
-        tb.flip(s, [T.tr(c, SIG_UNIT) for c in objs.kinds5f()[sig]])
     seq = {}
     t = 1
     while True:
+        if sig is not None and t == tgen:
+            tb.flip(s, [T.tr(c, unit) for c in objs.kinds5f()[sig]])
         if t >= keep_from:
             seq[t] = tb.units(s).copy()
         if t == G:
@@ -124,6 +125,18 @@ def run_gun(tb, base, cap, sig, G, keep_from):
         s = tb.step(s); t += 1
     assert not tb.units(s)[-2:].any(), 'something reached the top of the array'
     return seq, s0
+
+
+def places(G=460):
+    """The 34 guns, E put on at other places and times than unit -18, generation 1."""
+    guns = objs.guns34(); tb, base, ulo = setup(G, 84); o = -tb.ua; t0 = time.time()
+    for unit, tgen in ((-10, 1), (-30, 1), (-44, 1), (-60, 1), (-18, 5), (-18, 9), (-18, 13), (-18, 41)):
+        n = 0
+        for i, cap in guns:
+            seq, _ = run_gun(tb, base, cap, 'E', G, G - 12, unit, tgen)
+            n += gun_region(seq, o, G) == 'period 4' and below(seq, o, G, tb) == 'the stream S'
+        print(f'E at unit {unit} at generation {tgen}: standing with period 4 and S on the 36 units below at generations {G - 12}..{G}: {n} of {len(guns)}', flush=True)
+    print(f'{time.time() - t0:.0f} s')
 
 
 def survive(G):
@@ -569,6 +582,8 @@ def main():
         clock([int(x) for x in sys.argv[2:]] or list(range(80, 122, 2)))
     elif mode == 'clockguns':
         clockguns()
+    elif mode == 'places':
+        places()
     elif mode == 'cross':
         cross(sys.argv[2])
     elif mode == 'orbit':

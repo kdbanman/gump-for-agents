@@ -58,7 +58,7 @@ of each experiment (where a signal is put, what "healed" and "read" mean), rewri
 ### 1.1 The 34
 
 `python3 sg36.py stream` (< 1 s). The stream S is built here as the (5f) train at generation 1 with the kind H
-(one cell, (1,2,2) of the rake unit) removed from every rake, on a ring of 96 units: least period 4, period 2 units,
+(one cell, (1,2,2) of the odd unit) removed from every rake, on a ring of 96 units: least period 4, period 2 units,
 two generations = one unit down, 10 cells per two units at every generation (the train: 11, 10, 11, 10). A single H
 is one missing cell that travels with its rake. So "S below the gun" is "a hole with every rake" literally.
 
