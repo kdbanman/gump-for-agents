@@ -198,3 +198,4 @@ against the 12.64 seen.
 (Item 32 is run with eight replications instead of twelve, for time.)
 | 17. gain above 8 at 96 and above 15 at 108 / below 100 at 108 | 45% / 85% | **false** (4.1 at 96; 10.9 nominal at 108) / **true** (10.9, four replications, untrustworthy) |
 | 4. (block 1) the 108-cell tube anchor within 0.03 | 55% | **false**: +0.299 ± 0.178 |
+| 30. coin layers: largest \|mean z\| below 0.5 / information below 0.5 nats | 60% / 70% | **true / true**: 0.099 (error 0.032); 0.018 nats (noise 0.009) |

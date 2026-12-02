@@ -391,9 +391,15 @@ The brief's alternatives, against the findings above:
   towards dense during a breath, carry the likelihood ratio). It is exact; the weight's second moment per tilted
   generation is (1 + δ²/(p(1−p)))^(2A), e.g. 5.6 for δ = 0.05 at 84 cells, so it can pay only if a tilt of a few
   generations raises the breath's frequency by more than that; nobody has measured how dense the coins under a breath
-  are. One hint against a uniform tilt: at j = +3, where q is already e^3 above the floor, the populations of layers
-  1–4 stand only +0.2 to +0.55 standard deviations above the mean (Result 5, `data/qhidden.txt`), so the breath is
-  an arrangement more than an excess of live cells [conjectured]. And path-space samplers of the dice (`research/blast/noisy/`, `split-hull/`), which reached ± 0.010 on the
+  are. **Measured since: the coins under a death are ordinary** (`ffsw 1 4 21 cpath 221 4000000 5 0.40564,0.43454
+  1000 STATES` keeps the real layers and the coins drawn with them for the 31 states before each of 1,000 deaths;
+  `python3 research/blast/ffsw/cpath.py STATES 0.40564,0.43454`; `data/cpath_1_4_21.txt`): at every j = 0 … 8
+  generations before the boom the densities of both coin layers are within 0.10 standard deviations of ordinary (error
+  0.032), and the information they carry about the death is 0.018 nats, against 0.009 for pure noise. [measured] So a
+  uniform tilt of the coins cannot raise the death rate by more than a few percent [the e^(information) heuristic];
+  the breath is made by the real layers out of ordinary coins. The same table shows the run-up as an alternation in
+  the real layers 1–4: −0.15, +0.30, −0.05, −0.45 standard deviations at j = +4, +3, +2, +1, then +2.8 to +0.7 at the
+  boom — a period-two swing that grows into the over-full face. And path-space samplers of the dice (`research/blast/noisy/`, `split-hull/`), which reached ± 0.010 on the
   84-cell hull face with about a thousand replications, limited by a heavy-tailed law of single replications.
 
 ## Result 8. The loop² 9 tubes by `dens` measure firewalls, not face deaths [measured; the reading conjectured, then forecast]
