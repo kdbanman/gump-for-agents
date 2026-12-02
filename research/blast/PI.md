@@ -264,6 +264,16 @@ to a finite game statement S, ε ≤ 0.09017), S measured only (0.035–0.044 at
 unconditional). Usage 05:42: Fable 0.67, all-model 0.35. Still on Fable to 06:15–06:20: `b2drift`, `four`. After
 them about 15 Fable points remain for one or two Fable agents to 08:00 (candidates: the price of the trigger as a
 relative entropy; why four = the firewall) and my own turns.
+05:50–06:00: `b2drift` (b195537): NOT proved; no-go theorems N1–N3 (return sets, local-frequency sets and product
+test functions cannot give an area law), reduction R with an absurd threshold, and **the sweep price: a tube's
+price per unit length = the Cramér–Lundberg root of its front, 0.699 ± 0.026 against 0.674–0.694 and 1.552 ± 0.042
+against 1.51–1.60 on two girths of the dice surrogate, nothing fitted**. Resumed on Fable to 07:40 to test it on
+gump's loop² 12 tubes (0.2016–0.2020 per cell) through the five-layer wrapped skin chain (`SWEEP.md`). `four`
+(416014e): the cliff is layer 3's own (one coin layer alone: +0.364, +0.227, +0.185, +0.0114, +0.003 for layers
+1–5 at 45 cells); texture out of step is worth nothing; four layers suffice by a near-cancellation (+0.0046 at 45);
+`Four.lean`; reading conjectured, a factor 12–16 unexplained; 25 of 50 forecast clauses true. Not the firewall.
+ref-four (Opus, to 09:15) started. Across four codes the d = 4 hull excess at 63 cells is about +0.02 ± 0.007:
+small, real, and not zero; use five or six layers where precision matters.
 
 Second-phase Lean agents (Opus): lean-thickness a4e16ed4e4f3a8c9b · lean-link a27ca9c827a98f418.
 
