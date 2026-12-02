@@ -36,7 +36,7 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
 5. **[proved] Therefore importance sampling that tilts the coins cannot work.** For any product law Q of the coins
    over a window (a bias per coin and generation, chosen without looking at the state), the gain over brute force is
    at most exp(D_prod) (proof below): at most 1.01 at 45 cells for a death, 1.3 at 63 cells (352 deaths only), 1.001
-   for a 63-cell fall; and any open-loop coin law, correlated or not, at most about 1.08 for a fall and 1.3 for a
+   for a 63-cell fall; and any open-loop coin law, correlated or not, at most about 1.08 for a fall and 1.4 for a
    death (the dying coins of the last 4-24 generations, imposed on independent states, kill them 1.14 +- 0.12 times as
    often as fresh coins). **[measured]** A direct check (`isd.c`, 45 cells, four tilts of the depth-4/5 biases by
    +-0.05 and -0.1 over 10 generations): unbiased within 2 errors, gain 0.08-0.28, and the tilts do not even change
