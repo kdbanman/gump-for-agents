@@ -62,7 +62,7 @@ ratio to the unconditional fall rate (falls per exposure lane-generation: 4.69e-
 |---|---|---|---|---|---|---|
 | 45, d = 4 | 0.953 ± 0.002 | 0.582 ± 0.005 | 0.193 ± 0.003 (41) | 0.041 ± 0.001 (8.8) | 0.0111 ± 0.0003 (2.4) | `falls/f45_d4b.sum` (rerun `f45_d4.sum` agrees) |
 | 63, d = 4 | 0.888 ± 0.004 | 0.447 ± 0.005 | 0.099 ± 0.002 (65) | 0.0137 ± 0.0004 (9.0) | 0.0039 ± 0.0001 (2.5) | `falls/f63_d4.sum` |
-| 84, d = 4 | 0.814 ± 0.006 | 0.340 ± 0.007 | 0.054 ± 0.002 (≈ 100) | 0.0056 ± 0.0003 (≈ 10) | 0.0011 ± 0.0001 (≈ 2) | `falls/f84_d4.sum` |
+| 84, d = 4 | 0.814 ± 0.006 | 0.340 ± 0.007 | 0.054 ± 0.002 (≈ 100) | 0.0056 ± 0.0003 (≈ 10) | 0.0011 ± 0.0001 (≈ 2) | `falls/f84_d4_partial.sum` (run unfinished at this commit) |
 | 45, d = 5 | 1 | 0.829 ± 0.004 | 0.429 ± 0.005 | 0.131 ± 0.002 (28) | 0.029 ± 0.001 (6.2) | `falls/f45_d5.sum` |
 | 45, d = 6 | 1 | 0.9997 | 0.773 ± 0.005 | 0.388 ± 0.005 | 0.116 ± 0.002 (25) | `falls/f45_d6.sum` |
 | 63, d = 5 | 1 | 0.719 ± 0.005 | 0.276 ± 0.004 | 0.052 ± 0.001 (34) | 0.0081 ± 0.0002 (5.3) | `falls/f63_d5.sum` |
@@ -292,6 +292,14 @@ death per 10 s.
    `collect.py research/scratch/blast/ffs2/tune13b_K8_i4_D6.txt` (scratch; the summary is quoted only here).
 3. The rest of that list (84-cell rows at d = 4, 5, 6 to ± 0.02, 108, 135, a fitted committor): see Part A's status.
 
+## Forecasts scored, block 3 (Part A; `PREDICTIONS.md`, commit 16573a2)
+
+3.1 miss (lag 2 at 45 cells 0.953 ± 0.002, just above 0.95). 3.2 miss (0.582). 3.3 miss (ratio 41). 3.4 miss (lag 3
+at 63 cells 0.447). 3.5 miss (65). 3.6 miss (≈ 9 and ≈ 2.5). 3.7 miss (0.719 against 0.888: 0.17 apart). 3.8 hit
+(0.624). 3.9 hit (ratio 1.13). 3.10 hit (1.39). 3.12 miss (no drought). 3.13 hit (replay ratio 1.01, 0.95). 3.16
+miss (0.39). 3.11, 3.14, 3.15: see A6 and A7. I took the handed claim's short memory as my prior and was wrong in the
+same direction seven times: the state's warning lasts two generations longer than I expected.
+
 ## Forecasts scored (`PREDICTIONS.md`, commit ce2905b)
 
 1.1 hit (9.8241 ± 0.0044, +1.2σ). 1.2 hit (−0.001 ± 0.006). 1.3 hit (+0.164). 1.4 hit (9.8276 ± 0.0043 against
@@ -299,10 +307,20 @@ death per 10 s.
 (+0.031 ± 0.052); 2.3–2.10 not reached; 2.11 and 2.12 **missed** (no 135- or 165-cell value). I did not forecast
 that splitting on F would fail; I would have given it 20%.
 
-## Not checked
+## Not checked (Part A)
 
-- The final source against the oracle beyond 60 generations at R = 9 (the stepper's inner loop is unchanged text;
-  the 1,000-generation validation ran on the build before the forecast code).
+- Whether my "fall" is the handed claim's fall (its definition was not read before these numbers were committed):
+  my death's fall, 35.9 → 19.0 at 63 cells, matches its 33.7 → 19.1, but its redraw criterion may differ.
+- The layer populations before falls at 63 and 84 cells (only 45 cells has them so far), the coin analysis by
+  position within a depth (only depth totals were tested; the replay test covers every pattern at once).
+- q(L) at 84 cells beyond a partial run; d = 5, 6 lifetimes (assumed equal to d = 4's from the earlier codes).
+- The `falls` mode's worker bookkeeping beyond the SELF replays and the agreement of copies with the main lanes'
+  own outcomes (NAT) and of ν(L)·q(L) with the brute-force rate.
+
+## Not checked (Part B)
+
+
+- (Resolved by Part A: the final source passes the 1,000-generation validation.)
 - Any row for d = 5, d = 6, d = 3 at 63 cells, gump at 63 cells by my own brute force (116 deaths only: 13.69 ± 0.09).
 - The RESTART weights with the forecast importance by the histogram test (done for Z = F only); the 63-cell forecast
   row agreeing with the earlier codes is the only check.
