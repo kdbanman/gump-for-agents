@@ -1,0 +1,6 @@
+# positive test of the certified deletion: python3 game18.py Hup 6 0 14 1/2 3/5 7/10 <scratch>/H18_K0_cert.npy
+pass 1 (14 s): |H| = 511, max over H of the upper bound 1.000000, deleting 16
+pass 2 (13 s): |H| = 495, max over H of the upper bound 0.536165, deleting 10
+pass 3 (13 s): |H| = 485, max over H of the upper bound 0.518760, deleting 4
+pass 4 (13 s): |H| = 481, max over H of the upper bound 0.492281, deleting 0
+CERTIFIED: S(3, 14, H, 1/2) holds on the tube (1,0) at rho = (3/5, 7/10) for the H saved (|H| = 481; max upper bound 0.492281)
