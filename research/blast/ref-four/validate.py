@@ -235,7 +235,7 @@ def main():
             report(f"{name}: replaced cells (lanes 0..2): bias z {r['full_bias_z']:+.2f}, corr z over time {r['full_corr_time_z']:+.2f}", ok)
         if pimg:
             a, b, c, d = pimg
-            rn = check_mode(binary, 7, gens, env, (a, b - 1 if b > a else b + 1, c, d), pfull, delay)
+            rn = check_mode(binary, 7, gens, env, (a, b - 1 if b > a else b + 1, c, d), pfull, None)
             report(f"{name}: negative control, Python step with readers {a}-{b - 1 if b > a else b + 1} must fail", not rn["step"])
         if pfull:
             j, k = pfull
