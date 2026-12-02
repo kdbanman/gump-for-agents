@@ -21,15 +21,36 @@ def evolve(n, W0, K, t):
     return W
 
 
-def check(n, tmax):
-    viol = {}
-    nbad = 0
-    maxratio = 0.0
+def instances_exhaustive(n, tmax):
     sites = [(j, r) for r in range(tmax) for j in range(n)]
     W0s = [set(c) for k in range((n + 1) // 2, n + 1) for c in itertools.combinations(range(n), k)]
     for W0 in W0s:
         for mask in range(1 << len(sites)):
-            Call = {sites[i] for i in range(len(sites)) if (mask >> i) & 1}
+            yield W0, {sites[i] for i in range(len(sites)) if (mask >> i) & 1}
+
+
+def instances_random(n, tmax, N, q, seed):
+    """closures drawn only at wet sites (sites of W_r), each with probability qq"""
+    import random
+    rng = random.Random(seed)
+    for _ in range(N):
+        k = rng.randint((n + 1) // 2, n)
+        W0 = set(rng.sample(range(n), k))
+        qq = rng.choice(q)
+        C, W = set(), set(W0)
+        for r in range(tmax):
+            Cr = {j for j in W if rng.random() < qq}
+            C |= {(j, r) for j in Cr}
+            W = {i for j in W - Cr for i in (j - 1, j, j + 1) if 0 <= i < n}
+        yield W0, C
+
+
+def check(n, tmax, gen=None):
+    viol = {}
+    nbad = 0
+    maxratio = 0.0
+    for (W0, Call) in (gen if gen is not None else instances_exhaustive(n, tmax)):
+        if True:
             W = evolve(n, W0, Call, tmax)
             # canonical: only closures at wet sites matter; skip patterns with a closure at a dry site
             if any(j not in W[r] for (j, r) in Call):
@@ -117,5 +138,9 @@ def check(n, tmax):
 
 
 if __name__ == '__main__':
-    v = check(int(sys.argv[1]), int(sys.argv[2]))
+    if sys.argv[1] == 'rand':     # lemmaP.py rand n N seed : t = 8n levels (the s_1 of Lemma P), random closures
+        n, N, seed = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+        v = check(n, 8 * n, instances_random(n, 8 * n, N, [0.3, 0.45, 0.6], seed))
+    else:
+        v = check(int(sys.argv[1]), int(sys.argv[2]))
     print('PASS' if v == 0 else 'FAIL')

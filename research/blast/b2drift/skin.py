@@ -19,7 +19,9 @@ of research/blast/density/slabgeom.py, validated here on its own).
         of r), r = the largest s carrying a live face cell.  Prints Lambda(kappa) (mean of ln mean weight after 20
         tilted generations; error from blocks of 20) and the root.
     python3 skin.py tail H K D L M age T seed thr1 thr2
-        plain running of M free fronts (band = s >= 45) for T generations: the law of the front's increments over
+        plain running of M free fronts (band = s >= 45) for T generations (axial coordinate = the linear form that
+        vanishes on the loop vector (H,K), divided by gcd; (2,2): j - i, 6 cells a unit; (4,0): j, 12 cells a unit);
+        a line COUNTS1 with the raw one-generation retreat counts; the law of the front's increments over
         lags 1..20, the tail of its retreats, the root each lag's sample moment would give.
 """
 import sys, os
@@ -191,12 +193,17 @@ def clone(H, K, D, L, M, age, burn, T, seed, thr, kappas):
 
 def tail(H, K, D, L, M, age, T, seed, thr):
     """plain running: increments of the front over lags, their die-back tail, and the roots a lag would give"""
+    from math import gcd
     rng = np.random.default_rng(seed)
     A, n, nbr = slabgeom.build(H, K, D)
     nbrL = nbr[:L * A]
     ids = np.arange(A); ii, jj = (ids // 3) // D, (ids // 3) % D
-    s = (jj - ii) % D
-    order = np.argsort(s, kind='stable'); per = A // D
+    g0 = gcd(H, K) if K else H
+    NB = H * D // g0                                    # number of values of the axial coordinate
+    s = ((H * jj - K * ii) // g0) % NB                  # the linear form that vanishes on the loop vector (H,K)
+    order = np.argsort(s, kind='stable'); per = A // NB
+    assert (np.bincount(s, minlength=NB) == per).all()
+    D = NB
     wall = np.flatnonzero(s < 3); band = np.flatnonzero(s >= 45)
     x = np.zeros((M, n + 1), np.uint8); x[:, :L * A] = rng.random((M, L * A)) < 0.35
     R = []
@@ -211,6 +218,10 @@ def tail(H, K, D, L, M, age, T, seed, thr):
     assert R.max() < D - 4, 'front reached the end: enlarge D'
     print('skin chain L=%d on (%d,%d),(0,%d): %d replicas x %d generations of a free front; speed %.4f, variance per generation %.4f (lag 20)'
           % (L, H, K, D, M, R.shape[0], (R[-1] - R[0]).mean() / (R.shape[0] - 1), (R[20:] - R[:-20]).var() / 20))
+    d1 = (R[1:] - R[:-1]).ravel()
+    print('COUNTS1 cells_per_unit %d n %d v %.5f var20 %.5f var1 %.5f retreats>=g(1..20): %s'
+          % (per, len(d1), (R[-1] - R[0]).mean() / (R.shape[0] - 1), (R[20:] - R[:-20]).var() / 20, d1.var(),
+             ' '.join(str(int((d1 <= -g).sum())) for g in range(1, 21))))
     ks = np.linspace(0.02, 6.0, 600)
     for lag in (1, 3, 6, 10, 20):
         d = np.concatenate([R[t0 + lag] - R[t0] for t0 in range(0, R.shape[0] - lag, lag)])

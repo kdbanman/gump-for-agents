@@ -82,7 +82,22 @@ def show(name, y, yf, r):
     print(f"  {name:44s} r = {r:.4f} (1/r = {1 / r:5.1f}); worst misfit ×{mis:5.2f}; ratios k:k+1 measured [{rat_m}] fitted [{rat_f}]")
 
 
+def face_walks():
+    cells, dep, nb, core = hull()
+    face = [p for p in cells if dep[p][0] == 0]
+    out = {}
+    for k in (3, 4):
+        out[k] = sum(1 for f in face for a in nb[f] for b in nb[a] if b in core and dep[b][0] == k)
+    return len(face), out
+
+
 def main():
+    global R
+    for RR in (9, 11, 13):
+        R = RR
+        A, fw = face_walks()
+        print(f"R = {RR} ({A}-cell face): two-step walks from face cells to core cells of layer 3: {fw[3]}, of layer 4: {fw[4]} (ratio {fw[3] / fw[4]:.1f})")
+    R = 9
     st = structure()
     print("Exact (R = 9 hull, core cells): k: cells; reads by (face, layer 1, layer 2); shortest-walk length L; walks w")
     for k, v in st.items():
