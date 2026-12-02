@@ -50,3 +50,8 @@ Seen: `g84a` (seed 8401, 319 deaths): V = 0.2119 (84→108), own run ln τ 18.16
 Seen: the literal floor at 45 cells (coins 0.4157: 9.793 ± 0.013 against 9.817; dead: chaos ends in ~10² generations).
 16. 63 cells, literal floor, coins 0.4157: ln τ of face 0 within 0.05 of my gump 13.650: **55%**; below it: **65%**.
 17. 63 cells, literal floor, dead: mean life under 1,000 generations and most exposure in settled lanes: **80%**.
+
+## Block 5 (12:09 UTC): two more seeds of my 84-cell law (`g84d` 8404, `g84e` 8405), before they run
+
+Seen: my three seeds 0.2119, 0.2136, 0.2127 (pooled 0.2130); theirs 0.2125, 0.2109, 0.2100 (pooled 0.2110).
+18. My five seeds pooled: V(84→108) in [0.2115, 0.2135]: **70%**; above 0.2120: **60%**.
