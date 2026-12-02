@@ -313,10 +313,11 @@ PENDING_SEL
 | row | ln τ | − gump (18.141 ± 0.005) | sd of one replication | CPU | file |
 |---|---|---|---|---|---|
 | 84 cells, d = 4, k = 4, seed 8401, 60 × 10,000 generations | **18.1797 ± 0.0197** | +0.039 ± 0.020 | 0.153 | 592 s | `data/rows/r84_d4.{txt,sum}`, pilot `r84_d4_pilot.txt` |
-PENDING_R84D6
+| 84 cells, d = 6, k = 5, seed 8601, 60 × 10,000 generations | **18.1455 ± 0.0262** | +0.005 ± 0.026 | 0.203 | 661 s | `data/rows/r84_d6.{txt,sum}` |
 
 The d = 4 offset from gump grows with the face: −0.001 ± 0.006 (45 cells, brute), +0.026 ± 0.020 (63, RESTART;
-earlier codes +0.016 ± 0.012, +0.013 ± 0.018), +0.039 ± 0.020 (84) [measured; each step under 2σ].
+earlier codes +0.016 ± 0.012, +0.013 ± 0.018), +0.039 ± 0.020 (84) [measured; each step under 2σ]; d = 6 at 84 cells sits on gump (+0.005 ± 0.026), d = 4 minus
+d = 6 = +0.034 ± 0.033. Both rows: crossings by level flat within 15%, all score at the deepest level.
 
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
@@ -502,8 +503,7 @@ that splitting on F would fail; I would have given it 20%.
 
 4.1 hit (63 cells, every coin 0.02: 13.408, 0.23 below). 4.2 hit (0.98: 13.356). 4.3 **miss** (every coin dead at
 45 cells: 9.698, lives end as often as with coins). 4.4 hit (0.001: 9.724 against 9.799). 4.5 hit, barely (+18% ± 6%).
-4.6 hit (+0.039 ± 0.020). 4.8 hit (9.8162 ± 0.0092). 4.9 hit (largest window |z| 1.8 at 63 cells, 1.0 at 45).
-4.7: A9.
+4.6 hit (+0.039 ± 0.020). 4.7 hit (+0.005 ± 0.026). 4.8 hit (9.8162 ± 0.0092). 4.9 hit (largest window |z| 1.8 at 63 cells, 1.0 at 45).
 
 ## Not checked (Part A)
 
