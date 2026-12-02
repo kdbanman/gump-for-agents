@@ -120,9 +120,12 @@ def tau(r1, r2, Nmax):
         Pf = kernel(N, r1, r2)
         assert np.allclose(Pf.sum(1), 1)
         Af = analyse(Pf)
-        Ac = analyse(kernel(N, r1, r2, wall=True))   # control: T held dead must give the walled row back
+        Pc = kernel(N, r1, r2, wall=True)   # control: T held dead must give the walled row's kernel back
+        sub = Pc[:1 << (2 * N), :1 << (2 * N)]          # states with every T dead (closed under Pc)
+        Ac = analyse(sub)
+        dk = float(np.max(np.abs(sub - Pw)))
         print(f"rho=({r1},{r2}) 2N={2 * N}: ln tau walled row (Theorem 2's chain) {Aw['lntau']:.4f}; "
-              f"freed row ({3 * N} cells) {Af['lntau']:.4f}; control (freed code, T held dead) {Ac['lntau']:.4f}",
+              f"freed row ({3 * N} cells) {Af['lntau']:.4f}; control (freed code, T held dead) {Ac['lntau']:.4f}, max kernel difference {dk:.1e}",
               flush=True)
 
 
