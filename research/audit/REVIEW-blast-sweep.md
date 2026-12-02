@@ -101,3 +101,74 @@ horizon 60, every start 20 … 100 generations after the cut) on fresh seeds 100
 
 **Verdict: the measurement stands; the number should read 0.194 with their estimator and protocol** (their
 0.1956 ± 0.0014 is a 1.4σ high draw), **and it is not yet a property of the front**: see §4.
+
+## 4. Claim 2: "below the lifetime slope by 0.0062 per cell, 4.5 standard errors": like with like?
+
+The front is measured on a skin chain, behind a wall, with a barrier a = 3 and starts drawn 20–100 generations after
+the cut. Each choice was varied. Tables: `results/protocols12.txt` (chain), `results/protocols12_gump.txt` (gump),
+made by `summary.py` from `results/hist/`; all on 2.0·10⁹ (chain) and 1.0·10⁹ (gump) starts unless a count is given.
+W = their count-weighted slope of −ln ψ per cell over the window named.
+
+**4.1 The barrier a does nothing from a = 2 on [measured].** W over 18–48 cells: 0.1957, 0.1939, 0.1936, 0.1935,
+0.1935, 0.1935 (each ± 0.0002) for a = 1, 2, 3, 5, 8 and no barrier at all (the deepest point within 100
+generations). ψ itself moves by 3% between a = 3 and no barrier (ln ψ(8) = −11.455 against −11.420): the events
+counted are single die-back episodes, and paths that first advance three units and then come back are 3% of them.
+
+**4.2 The start law changes the reviewed number by ± 0.008; it changes nothing beyond 30 cells [measured].**
+
+| starts | W 18–48 cells | W 24–48 | W 30–54 | W 36–60 |
+|---|---|---|---|---|
+| every generation, 20–100 after the cut (the reviewed law) | 0.1936 ± 0.0002 | 0.1926 ± 0.0003 | 0.1916 ± 0.0005 | 0.1928 ± 0.0008 |
+| 20–60 / 61–100 / 101–280 (the last on the long runs, 1.3·10⁹ starts) | 0.1935 / 0.1936 / 0.1937 | 0.1926 / 0.1927 / 0.1930 | 0.1917 / 0.1915 / 0.1924 | 0.1927 / 0.1928 / 0.1930 |
+| ladder starts: the front stands above its last 10 generations | 0.1994 ± 0.0002 | 0.1955 ± 0.0003 | 0.1915 ± 0.0004 | 0.1923 ± 0.0008 |
+| the generation after an advance | 0.1982 ± 0.0002 | 0.1947 ± 0.0003 | 0.1913 ± 0.0005 | 0.1924 ± 0.0008 |
+| the generation after a standstill | 0.1830 ± 0.0003 | 0.1882 ± 0.0004 | 0.1920 ± 0.0007 | 0.1930 ± 0.0012 |
+| the generation after a retreat | 0.1824 ± 0.0005 | 0.1896 ± 0.0008 | 0.1942 ± 0.0014 | 0.1975 ± 0.0025 |
+| the fresh cut, t0 = 0 (6.1·10⁷ cuts) | 0.1970 ± 0.0006 | 0.2017 ± 0.0012 | 0.2026 ± 0.0020 | 0.1977 ± 0.0030 |
+| 1–2 / 3–4 / 5–8 / 9–16 generations after the cut | 0.1851 / 0.1920 / 0.1930 / 0.1937 | 0.1867 / 0.1892 / 0.1915 / 0.1930 | 0.1952 / 0.1886 / 0.1886 / 0.1909 | 0.199 / 0.192 / 0.188 / 0.188 (± 0.003–0.004) |
+
+The reviewed window gives 0.182 to 0.199 according to how the start is chosen, because the weights sit on 18–30
+cells, where curves started from different states of the front have not yet merged (the stationary mixture happens
+to be straight from 24 cells). From 30 cells on, every law for a front at least three generations old gives
+0.191–0.194, and 0.192–0.193 from 36 cells. **The front's own number is 0.192 ± 0.001 per cell at 30–60 cells**,
+not 0.1956; it does not depend on the age of the front (20 to 280 generations) or on the barrier.
+
+**4.3 The fresh edge is steeper, and that is the edge, not old bulk [measured].** A cut into a 70- or 90-generation-old
+tube (`./run.sh f12`, `results/f12.txt`; 3.7·10⁷ cuts, and the 2.5·10⁷ cuts of set c12) has local slopes 0.1947,
+0.1965, 0.2047 ± 0.0015, 0.2035 ± 0.0026, 0.197 ± 0.005, 0.196 ± 0.008 at 18 … 48 cells: **0.2023 ± 0.0015 over
+24–54 cells**, against the free front's 0.1926 ± 0.0003. SWEEP.md's "the fresh edge's curve has the same slope
+(0.194 ± 0.010)" does not hold at this resolution, and "weaker by a factor of about 2, not by an exponent" should be
+"by a factor 0.5 at one unit, 0.8 at 3–5 units, 0.67 ± 0.04 at 8 units". But two generations after the cut the
+curve is already the free front's at 36–54 cells (ln ψ(6 … 9) = −9.05, −10.25, −11.43, −12.61 at t0 = 1–2 against
+−9.14, −10.29, −11.46, −12.61 for the stationary front), and three to eight generations after the cut, when a
+die-back of 6–9 units ends 2–7 units inside tube that has never been emptied, ψ(8) and ψ(9) are no lower than for
+the stationary front (−11.37 ± 0.04, −12.50 ± 0.06 against −11.455 ± 0.011, −12.610 ± 0.018; `results/hist/c12.age_*`). So die-backs into old tube cost what
+die-backs into the front's own wake cost; the fresh edge is slow to die back because nothing has yet thinned
+behind it. (The wake is short in any case: the face density is back to its bulk value 0.5157 five units behind
+the front, `results/claim5.txt`.)
+
+**4.4 The chain is faithful: gump itself gives the same front [measured].** The same protocol on gump's 8 layers,
+no coins (`./run.sh g12 4 && ./analyse.sh g12`, seeds 2001–2012, 9.95·10⁸ starts): ln ψ = −2.5236, −4.1514, −5.6800,
+−6.8452, −8.0082, −9.1535, −10.3041, −11.4690, −12.632 at x = 1 … 9, i.e. ψ is 1–1.5% lower than on the chain at
+every depth; **W over 18–48 cells 0.1935 ± 0.0003** (chain 0.1936 ± 0.0002), 24–54 cells 0.1927 ± 0.0005
+(0.1926 ± 0.0003), 36–60 cells 0.1929 ± 0.0010 (0.1928 ± 0.0008); front speed 0.5206 units a generation (chain
+0.5183); every row of §4.1–4.2 repeats within its error (`results/protocols12_gump.txt`).
+
+**4.5 The wall does nothing: a band with two real fronts in one ring [measured].** See §6.2: the band's ruin curve
+equals that of two independent walled fronts to 0.3% in ψ up to 30 cells and lies 1–12% above it at 36–60 cells.
+
+**4.6 Which lifetime slope.** The tubes' chords in the project's own notebook are 0.2023 ± 0.0004 (84→96 cells),
+0.2013 ± 0.0008 (96→108), **0.1974 ± 0.0012 (108→120) and 0.1978 ± 0.0025 (108→132)** (entry of 2026-12-02, "the price
+per cell falls gently with length"). SWEEP.md compares with 84–108 cells only. Against my front, 0.1935 ± 0.0003 in
+gump with their estimator: the 84–108 chord is 0.0081 ± 0.0006 higher (theirs: 0.0062 ± 0.0014), the 108–132 chord
+0.0043 ± 0.0025 higher (1.7σ). Both objects have local slopes that fall with size (front: 0.345, 0.263, 0.224,
+0.194, 0.192 at 6 … 30 cells; tubes: 0.2044, 0.2023, 0.2013, 0.1974 at 54 … 120 cells), and they are read at
+different sizes (front 18–60 cells, tubes 84–132 cells).
+
+**Verdict on claim 2: stands as a difference between two measured numbers, with rewording.** The gap is real and
+larger than they say (0.008, not 0.006; more than 10 standard errors) for the reviewed window against the 84–108-cell
+tubes; it is not an artefact of the chain, the wall, the barrier or the age of the front. The reviewed window is
+sensitive to the start law at ± 0.008 (the size of the gap itself), which a ledger should avoid by quoting 30–60
+cells (0.192 ± 0.001, where no such dependence remains). "The free front is cheaper to sweep back than the tubes
+are to kill" compares local slopes at different sizes, one of which is still falling; against the longest tubes
+measured the gap is 0.004 ± 0.0025.
