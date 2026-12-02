@@ -39,3 +39,18 @@ Agent `ffsw`, 2026-12-02. "Δ" = ln τ of the skin chain (splitting estimate) mi
     fronts): **55%**. On the 108-cell wide face the same test with "largest empty disc covers 30% of the area": 35%.
 12. The time from half population to death on the 240-cell tube exceeds 3 × that on the 84-cell tube (a sweep whose
     duration grows with length, not a flash): **50%**.
+
+## Block 4 (04:52 UTC): band holes in the living state (after the splitting on the face population was seen to fail;
+## seen so far: one 20,000-generation run of the 240-cell tube (2,2),(0,40), counts to 60 cells of band)
+
+A band = all face cells within a stretch across the shortest loop (it wraps the tube); ρ(n) = the living state's
+frequency of an empty band of n cells; marginal cost = −d ln ρ / dn.
+
+13. Tube (2,2),(0,40), 10¹⁰ lane-generations: the marginal cost at n = 60–84 cells is below 0.215 per cell: **70%**;
+    it is within ± 0.004 of the tube's lifetime chord 84→96 (0.2019): 30%. A fit −ln ρ = a + c·n + α·ln n on
+    30 ≤ n ≤ 90 gives α in [0.5, 1.5]: **55%** and c in [0.185, 0.200]: 50%. (If so, the "falling price" of long
+    tubes would be a power of the length in the prefactor, τ ∝ A^α e^{cA}, and its limit c.)
+14. At equal n in 48–72 cells the marginal costs order as girth² 9 < 12 < 16 < 81 (bands round the 9 × 9 torus):
+    **70%**.
+15. The same fit on the lifetimes of the loop² 12 tubes (78 … 132 cells, the project's anchors) cannot tell α = 0
+    from α = 1 (|Δχ²| < 4): 75%.
