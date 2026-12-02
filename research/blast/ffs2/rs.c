@@ -537,7 +537,8 @@ static int fallsmode(int argc, char **argv) {
    or WB generations; it scores LR if its life ends at generation T in [WA, WB] (WA >= T1) with the watched face
    empty. Fall events (F(T-1) >= FHI, F(T) <= FLO, T in [WA, WB], before the life ends) score LR each.
    Estimates: nu_hat = sum_T S_T (1 - nu_any)^-(T-1) / (N (WB - WA + 1)), S_T = summed LR of deaths at T, N =
-   copies, nu_any = the main lanes' rate of life ends; fall rate = summed fall LR / (N (WB - WA + 1)). */
+   copies, nu_any = the main lanes' rate of life ends; fall rate = sum_T SF_T (1 - nu_any)^-T / (N (WB - WA + 1)),
+   SF_T = summed LR of falls at T (a copy must be alive at T to fall there). */
 static int ismode(int argc, char **argv) {
     if (argc < 16) { fprintf(stderr, "rs R is SEED REPS GENS D BIAS G NX T0 T1 WA WB ALPHA TILT [FHI FLO]\n"); return 1; }
     u64 seed = strtoull(argv[3], 0, 10); int reps = atoi(argv[4]); long gens = atol(argv[5]); D = atoi(argv[6]);
@@ -578,7 +579,7 @@ static int ismode(int argc, char **argv) {
     for (int rep = 0; rep < reps; rep++) {
         seedrng(seed, rep);
         for (int l = 0; l < LANES; l++) { soup(M.S, l); age[l] = 0; }
-        double expo = 0, dmain = 0, anymain = 0, N = 0, ST[256] = {0}, SF = 0, nQ = 0, dQ = 0, dP = 0, smax = 0, s2 = 0, nfallraw = 0;
+        double expo = 0, dmain = 0, anymain = 0, N = 0, ST[256] = {0}, SFT[256] = {0}, SF = 0, nQ = 0, dQ = 0, dP = 0, smax = 0, s2 = 0, nfallraw = 0;
         nxq = 0; xh = 0;
         clock_t t0 = clock();
         long g = 0;
@@ -632,7 +633,7 @@ static int ismode(int argc, char **argv) {
                                 }
                                 continue;
                             }
-                            if (T >= WA && Fpc[l] >= FHI && Fc[l] <= FLO) { LR = 1.0 / (1.0 - alpha + alpha * exp(llr[l])); SF += LR; nfallraw += 1; }
+                            if (T >= WA && Fpc[l] >= FHI && Fc[l] <= FLO) { LR = 1.0 / (1.0 - alpha + alpha * exp(llr[l])); SF += LR; SFT[T] += LR; nfallraw += 1; }
                         }
                         alive[w] &= ~e;
                     }
@@ -660,7 +661,8 @@ static int ismode(int argc, char **argv) {
         double secs = (double)(clock() - t0) / CLOCKS_PER_SEC;
         double nuany = anymain / expo, S = 0, Sraw = 0;
         for (int T = WA; T <= WB; T++) { S += ST[T] * pow(1 - nuany, -(T - 1)); Sraw += ST[T]; }
-        double Wn = WB - WA + 1, nu = S / (N * Wn), fr = SF / (N * Wn);
+        double SFc = 0; for (int T = WA; T <= WB; T++) SFc += SFT[T] * pow(1 - nuany, -T);
+        double Wn = WB - WA + 1, nu = S / (N * Wn), fr = SFc / (N * Wn);
         printf("ISREP %d N %.0f lntau %.4f nu %.6e falls_rate %.6e fallsraw %.0f deathsQ %.0f deathsP %.0f maxshare %.4f sumLR2 %.6e sumLR %.6e nuany %.4e main_expo %.0f main_deaths %.0f lntau_brute %.4f secs %.1f nQ %.0f\n",
                rep, N, nu > 0 ? -log(nu) : 0.0, nu, fr, nfallraw, dQ, dP, Sraw > 0 ? smax / Sraw : 0.0, s2, Sraw, nuany, expo, dmain, dmain > 0 ? log(expo / dmain) : 0.0, secs, nQ);
         printf("ISDT rep %d:", rep); for (int T = WA; T <= WB; T++) printf(" %d:%.4e", T, ST[T]); printf("\n");

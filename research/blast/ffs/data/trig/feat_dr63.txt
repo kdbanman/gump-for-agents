@@ -1,0 +1,11 @@
+dr63.txt: A 63 LF 0.0 KR 24, 396 replayed events
+k  2: ln(mean P_X / P(D)) =  13.69 +- 0.01 (bootstrap, 396 events)
+k  3: ln(mean P_X / P(D)) =  13.39 +- 0.02 (bootstrap, 396 events)
+k  4: ln(mean P_X / P(D)) =  12.68 +- 0.04 (bootstrap, 396 events)
+k  6: ln(mean P_X / P(D)) =  10.39 +- 0.06 (bootstrap, 396 events)   R^2 (in-sample/cross-validated): pops 0.159/0.124  look 0.233/0.178  holes 0.260/0.188   holes-fit coefficients -0.053 +0.003 -0.007 +0.009 -0.055 -0.022 +0.028 +0.036 +0.079 +0.083 +0.086
+k  8: ln(mean P_X / P(D)) =   8.67 +- 0.09 (bootstrap, 396 events)   R^2 (in-sample/cross-validated): pops 0.281/0.276  look 0.374/0.303  holes 0.397/0.353   holes-fit coefficients +0.103 -0.013 -0.004 +0.004 -0.072 -0.009 +0.071 +0.022 -0.006 +0.061 +0.000
+k 10: ln(mean P_X / P(D)) =   7.36 +- 0.12 (bootstrap, 396 events)   R^2 (in-sample/cross-validated): pops 0.335/0.321  look 0.486/0.441  holes 0.513/0.422   holes-fit coefficients -0.036 +0.003 +0.013 -0.016 -0.070 -0.015 +0.041 +0.016 +0.051 +0.143 +0.058
+k 13: ln(mean P_X / P(D)) =   5.47 +- 0.17 (bootstrap, 396 events)   R^2 (in-sample/cross-validated): pops 0.183/0.119  look 0.237/0.120  holes 0.290/0.104   holes-fit coefficients +0.012 +0.006 +0.005 -0.016 -0.018 +0.006 +0.049 +0.003 +0.016 +0.061 +0.001
+k 16: ln(mean P_X / P(D)) =   3.82 +- 0.28 (bootstrap, 396 events)
+k 20: ln(mean P_X / P(D)) =   1.61 +- 0.50 (bootstrap, 396 events)
+k 24: ln(mean P_X / P(D)) =   0.80 +- 0.54 (bootstrap, 396 events)
