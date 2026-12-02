@@ -158,6 +158,14 @@ to 12 digits at ε = 0.12, y = 1.5 and 2.5, s = 5, 20, 59. **[computed]** The re
 0.135–0.1375 is the end of this union bound; going further needs a different count, and nothing with Theorem B's
 hypothesis can pass ε_c ≈ 0.2945 (below).
 
+**Where a better lemma could come from [conjectured].** The union bound counts blocking histories as if the
+closures that hold a run of D could be paid for separately at every run and every stage. Under the hypothesis, the
+adversary's power per run is no larger than independence gives: for a run of D with end sites a, b, its length
+changes by +1, 0, −1 with E[change] = P(a closed) + P(b closed) − 1 ≤ 2ε − 1 whatever the joint law, and a new run
+needs two adjacent closures (probability ≤ ε²) — the same first moments as independent closures, which survive up
+to ε_c ≈ 0.2945. A supermartingale over run lengths (rather than a sum over histories) might therefore reach well
+beyond 0.1375; what it must control is merging, where the adversary may correlate neighbouring runs. Not attempted.
+
 **The ceiling of any such lemma [proved, given the value of p_c].** Independent closures of density ε satisfy the
 hypothesis with equality, and then D_t is the complement of oriented site percolation on the brick lattice (a site
 of row t+1 is reached iff one of its two parents is reached and open), which on a ring of n started full dies in
