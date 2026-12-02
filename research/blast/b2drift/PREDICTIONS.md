@@ -207,3 +207,6 @@ Scored 09:38 UTC on two of three replications (`python3 ruinsum.py 9 3 10 …/ru
 the tube's death, which is a flash).
 R19 not scorable: splitting on the surrogate's girth-6 tube collapsed to 2 ancestors at level 3 and found no success at
 level 4 in either replication (`…/s2/ruin_d60_*.txt`). R14, R15 re-read on two girth-6 runs: unchanged (0.1854 ± 0.0009).
+Scored 09:57 UTC on one loop² 13 run (`X1=6 X2=14 python3 compound.py 6 6 …/plain13_404.txt`; stepper validated on
+(1,3),(0,10)): R16 HIT, weakly (front 0.2021 ± 0.0055 per cell over 18–42 cells, above loop² 12's 0.1956 ± 0.0014 by
+1.2σ). The fronts' order 12 < 13 < 16 follows the lifetimes; girth 6 breaks it at these depths (R17 MISS stands).

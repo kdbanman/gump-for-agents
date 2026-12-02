@@ -376,15 +376,16 @@ Readings:
 
 Same chain, coins and estimator; windows in cells as close as the units allow. Commands:
 `X1=2 X2=5 python3 compound.py 2 3 ../../scratch/blast/b2drift/s2/plain16_20*.txt` (loop² 16, `run_plain2.sh`,
-`run_plain3.sh`), `X1=1 X2=3 python3 compound.py 1 3 …/plain36_*.txt` (girth 6), `python3 lundberg.py 2 …/plain16_20*.txt`.
-The fast stepper passed the oracle on (4,0),(0,6) and (6,0),(0,4) (`data_ruin_validate.txt`).
+`run_plain3.sh`), `X1=1 X2=3 python3 compound.py 1 3 …/plain36_*.txt` (girth 6), `X1=6 X2=14 python3 compound.py 6 6 …/plain13_40[45].txt`
+(loop² 13, `run_last2.sh`, `run_final.sh B`), `python3 lundberg.py 2 …/plain16_20*.txt`.
+The fast stepper passed the oracle on (4,0),(0,6), (6,0),(0,4) and (1,3),(0,10) (`data_ruin_validate.txt`).
 
 | tube | cells a unit | runs | front: slope of −ln ψ per cell (window) | local slopes per cell | band (two fronts) | fresh/free at 1, 2 units | compound κ* | lifetime price |
 |---|---|---|---|---|---|---|---|---|
 | (2,2) loop² 12 | 6 | 14 | **0.1956 ± 0.0014** (18–48 cells) | 0.267, 0.236, 0.196, 0.196, 0.195 (6–18 … 30–42) | 0.205 ± 0.003 | 0.49, 0.58 | 0.2028 ± 0.0006 | 0.2016–0.2020 (84–108), 0.2044 (54–84) |
 | (4,0) loop² 16 | 12 | 4 | **0.2064 ± 0.0030** (24–60 cells) | 0.248 (12–36), 0.206 (24–48), 0.197 ± 0.010 (36–60) | 0.213 ± 0.002 | 0.14, 0.28 | 0.1987 ± 0.0015 | 0.2072 (54–84 cells) |
 | (6,0) girth 6, loop² 36 | 18 | 2 | 0.1854 ± 0.0009 (18–54 cells); 0.167 ± 0.003 (36–72) | 0.177 (18–54), 0.179 (36–72; 9 events at 72) | 0.152 ± 0.001 | 0.010 (21 events), — | 0.198 (G0 = 1; flicker) | wide line 0.2087 (63–126 cells) |
-| (1,3) loop² 13 | 3 | under way at this commit (`run_plain4.sh`; its validation on (1,3),(0,10) is queued) | | | | | 0.2060 (57–75 cells) |
+| (1,3) loop² 13 | 3 | 1 | **0.2021 ± 0.0055** (18–42 cells; a = 6 units = 18 cells, wall 12 units) | 0.244 (12–24), 0.2015 (24–36), 0.209 ± 0.017 (30–42) | 0.205 ± 0.009 | 0.74, 0.72 at 1, 2 units (3, 6 cells) | — | 0.2060 (57–75 cells) |
 
 Readings:
 - The loop² 16 front's exponent equals the loop² 16 tubes' price (0.2064 ± 0.0030 against 0.2072, measured on
