@@ -83,7 +83,8 @@ two neighbours on the row for every cell; 2.5·L distinct cells beneath; the onl
 of the row are one cell one layer in for each pair (p_{m−1}, p_m), m even. Lemma 1 holds verbatim (k ≤ 2, b ≤ 3),
 and the closed form with b_m = number of live cells among the three beneath p_m is validated against
 `oracle.step` on the torus H = L (1,500 random generations for each of L = 6, 8, 12, no mismatch; negative control
-fails). For the row over shared coins the b_{m,t} are independent for different t and for different cubes, and
+fails; at L = 4 the oracle's torus H = 4 is too small to hold the row without collisions, and R_4 is the chain
+defined by the closed form and the sharing pattern). For the row over shared coins the b_{m,t} are independent for different t and for different cubes, and
 within a cube the two events "closed" are positively correlated:
 
     P(both closed) = 1 − 2q + ρ1³ρ2² = ε̃²,   P(one given site closed) = ε ≤ ε̃,   P(both open) = ρ1³ρ2² ≥ q².      (0)
@@ -295,13 +296,13 @@ in-layer neighbours: rings and paths of cells, nothing two-dimensional. On a fac
 neighbours a comparison process must also certify that enough neighbours are dead.
 
 **Proposition 6 (the one-step certified comparison is subcritical on every face with six neighbours).** Take the
-dice surrogate S(G) on any face graph in which every cell has six distinct neighbours and three coins (every
-wrapped face with loops longer than 2), a(s, k) its probabilities, α₋ = min{a(s,k) : k ≤ 5, (s,k) ≠ (0,0)},
+dice surrogate S(G) on any face graph in which every cell has six distinct neighbours and three coins (for
+instance a wrapped face on which the six in-layer neighbours of every cell are distinct), a(s, k) its probabilities, α₋ = min{a(s,k) : k ≤ 5, (s,k) ≠ (0,0)},
 α₊ = max a. Realise the chain by X_t(j) = 1{U_{j,t} ≤ a(X_{t−1}(j), k_j(X_{t−1}))} with independent uniform U.
 Let ζ_0 = X_0 and ζ_t = {j : U_{j,t} ≤ α₋, some neighbour j′ of j has U_{j′,t−1} > α₊, and ζ_{t−1} meets the closed
 neighbourhood of j} (for t = 1 read the condition on U_{·,0} as "some neighbour of j is dead in X_0"). Then
-(a) ζ_t ⊂ X_t for every t, and ζ is monotone in ζ_0 and a function of the U's alone: a comparison that needs no
-    control of the outside;
+(a) ζ_t ⊂ X_t for every t, and ζ is monotone in ζ_0 and, after the first step, a function of the U's alone: a
+    comparison that needs no control of the outside;
 (b) α₋ ≤ 1/8, α₊ = 1 − min(P(b=0), P(b=3)) ≥ 7/8, and E|ζ_n| ≤ |ζ_0| · (7 α₋ (1 − α₊⁶))^{n−1} · 7 ≤ 7|ζ_0| · 0.4823^{n−1}
     for every coin densities: this comparison is extinct after O(ln A) generations.
 
@@ -329,16 +330,16 @@ with six neighbours has to control typical states of the outside, not all of the
 | what | command | result |
 |---|---|---|
 | geometry of the line from the oracle's offsets | `python3 line.py geom 8` | `coin cells: 24 distinct, none shared, none on the line: OK` (`data/geom.txt`) |
-| closed form of Lemma 1 against `reference/oracle.py` | `python3 line.py validate L 1500`, L = 3, 5, 8, 11 | 0 mismatches each; negative control fails (`data/validate.txt`) |
+| closed form of Lemma 1 against `reference/oracle.py` | `python3 line.py validate L 1500`, L = 3, 5, 8, 11 | e.g. `L=8 N=1500: formula vs oracle.step mismatches = 0; negative control mismatches = 725`, `PASS` (`data/validate.txt`) |
 | certificates of Lemma 4, exact rationals | `python3 check_peierls.py cert` | `eps=1/5 z=5/2 f=5: Psi(f)=5.000000 <= f True; x=0.20000; rate ln z=0.9163` and 8 more lines, then `PASS`; no certificate on the grid for ε ≥ 0.21 (`data/check_cert.txt`) |
 | Proposition 2 against exact P_full(T = t), exact rationals | `python3 check_peierls.py exact` | L = 3…6, ε = 1/5, 1/10, e.g. `eps=1/5 L=6: max_t P_full(T=t) = 1.015138e-04 (exact, t=7); delta_1 = 6.208000e-03`; `PASS (largest ratio 0.4419)` (`data/check_exact.txt`) |
 | the same in floats, percolation chain and line chain | `python3 check_peierls.py float` (70 s) | L = 3…12, ε = 0.05…0.2, t ≤ 60: `PASS (largest ratio 0.7670)` (`data/check_float.txt`) |
 | Lemma 2 on simulated deaths, genealogy rebuilt from the definitions | `python3 genealogy.py sim L ε n` (and `… line ρ`) | (1), (a)–(d) hold on every one of 15,000 deaths, L = 3…16 (`data/genealogy.txt`) |
 | Lemma 4 and the union bound below the root | `python3 genealogy.py w` | W_d(m) z^m ≤ f (exact rationals); exact P(a given arc is a gap at time s) ≤ W_{s−1}(m), within a factor 1.6 to 2.9, s ≤ 6, m ≤ 7 |
-| the row: geometry, sharing, closed form against the oracle | `python3 line.py rowgeom L`; `python3 line.py rowvalidate L 1500`, L = 6, 8, 12 | pairs of one cube share one cell; 0 mismatches; negative control fails (`data/validate_row.txt`) |
+| the row: geometry, sharing, closed form against the oracle | `python3 line.py rowgeom L`; `python3 line.py rowvalidate L 1500`, L = 6, 8, 12 | `shared pairs: [(0, 7), (1, 2), (3, 4), (5, 6)]` at L = 8; `row L=8 N=1500: formula vs oracle.step mismatches = 0; negative control mismatches = 631`, `PASS` (`data/geom.txt`, `data/validate_row.txt`) |
 | Theorem 2's bound against exact P_full(T = t), row over shared coins | `python3 check_peierls.py row` | L = 4…12, ρ = 0.965, 0.98: bound holds, largest ratio 0.12 (`data/check_row.txt`) |
 | exact ln τ of the line (quasi-stationary law by power iteration, dense kernel) | `python3 line.py tau ρ1 ρ2 4 12` | table below (`data/line_tau.txt`) |
-| sandwich chain | `python3 sandwich.py check`; `… disc 16 10 0.44 0.42 20`; `… hole 16 1 ρ ρ 6` | `data/sandwich_gump.txt`, `data/sandwich_scan.txt` |
+| sandwich chain | `python3 sandwich.py check`; `… disc 16 10 0.44 0.42 20`; `… hole 16 1 ρ ρ 6` | `2000 generations: known cells contradicting the true chain = 0; negative control = 195279`, `PASS`; tables in `data/sandwich_gump.txt`, `data/sandwich_scan.txt` |
 
 Exact ln τ(Λ_L) [measured: floating point, one code; the closed form itself is validated against the oracle]:
 

@@ -9,15 +9,16 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    (d = 3, 4, 6) agree with brute counts to 0.0–2.3 of their errors (table below); the three-layer excess comes out
    +0.159 ± 0.010 (45 cells) and +0.302 ± 0.016 (63 cells) against the known +0.169, +0.295.
 2. **[measured] It does NOT reach 108 or 135 cells.** Its gain over brute force (brute's variance x cost over the
-   estimator's) is 0.4 at 45 cells, 3.4 at 63, 8.4 at 84 with the best allocation found: the cost per independent
-   death still grows like e^(0.18 A) against brute force's e^(0.215 A). 108 cells would need about 10^9
-   lane-generations per effective death, 135 cells about 10^11. The 135-cell face was not measured.
+   estimator's) is 0.4 at 45 cells, 3.4 at 63, 8.4 at 84 with the best allocation found. Extrapolating the last
+   two **[conjectured]**, the cost per independent death grows like e^(0.17 A) against brute force's e^(0.215 A):
+   108 cells would need about 10^9 lane-generations per effective death, 135 cells about 10^11. Nothing beyond 84
+   cells was measured; the 135-cell face was not reached.
 3. **[measured] Why**: a death is short and sudden. The scatter between replications doubles at every level (x4 in
    variance per factor 10 of rarity, where brute force pays x10). The deaths descend from very few basin crossings
    (2,199 carriers, effective number 112, in 6 replications at 63 cells), and those cross the first level by a
    one-generation fall from a slightly over-full skin (face 33.7 -> 19.1 of 63; layers 1-3 at +2.3, +2.7, +1.8
    above their means before, at -12.5, -8.9, -5.1 after). A state 4 generations before a fall carries no warning of
-   it (redrawing the coins from 4 generations back reproduces the fall once in 330 tries = the unconditional rate;
+   it (redrawing the coins from 4 generations back reproduces the fall once in 380 tries, the unconditional 1/nu being 283;
    from 3 back once in 12; from 2 back once in 1.3).
 4. **[measured] 84 cells, four real layers: 18.153 ± 0.068** (30 replications; all 78 replications of three settings
    combined: 18.142 ± 0.061) against gump's 18.141 ± 0.005: no offset visible at ± 0.07. At 63 cells the offset
@@ -154,8 +155,11 @@ one replication falls like 1/M of the first stage (0.31 at M_1 = 10^5, 0.078 at 
   stage 2; the unconditional value 1/nu(17) is 283). **Caution**: the three small `ffr` rows at 63 cells with K >= 2
   read 13.693 ± 0.048, 13.705 ± 0.034 (d = 4) and 13.803 ± 0.067 (d = 6, K = 3) against 13.654 ± 0.008 and 13.647:
   all high, together +0.06 ± 0.026. Heavy tails with 20-30 replications, or a small bias of `ffr` at K >= 2 that I
-  have not found by reading the code; the 45-cell row (± 0.006) shows none. The queued row `pp63r_d4_s42001`
-  (40 replications, K = 2, the allocation of `v63_d4`) decides it: it must read 13.654 ± 0.012 or so.
+  have not found by reading the code. At 45 cells K = 3 reads 9.8231 ± 0.0060 (on the brute values) but K = 2
+  (`pp45r_d4_s41001`, 40 replications, finished 05:33) reads **9.8352 ± 0.0070** against 9.8082 ± 0.0070 for its own
+  basin runs (2.7 errors) and 9.8195 ± 0.0027 for all brute values of this chain pooled (2.1 errors). **Treat `ffr`
+  as not validated; every number in "In brief" is from `ffs` except where `ffr` is named.** The running row
+  `pp63r_d4_s42001` (40 replications, K = 2, the allocation of `v63_d4`) decides it: it must read 13.654 ± 0.012.
 
 ## Dips and their deadliness [measured]
 
@@ -177,26 +181,30 @@ a population at the mean (31), ending 5-10 generations before the end; 39% have 
 ratios equal to 0.01 at every lag); lopsidedness of the half-empty face 0.34 against 0.24 for a thinned living
 face (16% beyond its 95th percentile); the two halves of the face reach half population 2 generations apart
 (median of the largest of three cuts); a plane explains 13% of the variance of the cells' last-alive times (2%
-shuffled). 45 and 84 cells: runs queued (below), not analysed.
+shuffled). 45 cells (`out/paths45.txt`, from the `ffr` K = 2 row: 12,000 paths, 9,401 distinct ancestors, 7,261
+effective families): the largest one-generation fall is 10 cells (median) = 0.46 of the living mean, from 1.06 of
+the mean to 0.56; 9 generations (quartiles 6-13) from the last normal generation to empty; halves 3 generations
+apart; a plane explains 19% (3% shuffled). So far the fall is the same share of the face at 45 and 63 cells and the
+fade as long. 84 cells: run queued (below), not analysed.
 
 ## Scores of `PREDICTIONS.md`
 
 1 true (9.8234 ± 0.0095 vs 9.8189 ± 0.0070). 2 true (13.659 vs 13.649). 3 **false** (0.31; 0.078 needs 16 times
 the first stage). 4 true (+0.159, +0.302). 5: 84 cells true (+0.012 ± 0.068, too coarse to mean much); 108 not
 measured. 6, 7, 8, 10, 12, 14: not measured. 9 **false** (± 0.068 with 30 replications; value inside the interval).
-11 not measured. 13 true. 15 true (acceptance 1.000). 16 true. 17 first part true (0.17/0.45), second false (0.37).
+11 not measured. 13 true. 15 true (acceptance 1.000). 16 true for K = 3 (9.8231 ± 0.0060), **open for K = 2** (9.8352 ± 0.0070, 2.7 errors from its own brute). 17 first part true (0.17/0.45), second false (0.37).
 18 **false** (mean acceptance 0.08-0.13 at K = 3). Not forecast and found: the one-generation fall of the carriers.
 
 ## State and next steps (for a successor; written at 05:42 UTC)
 
 **Running when I stopped** (all write under `research/scratch/blast/ffs/`; `.part` until a row is complete):
 - PID 25056 `chain5.sh` (scratch): `ffr_prod` (= `ffr.c`), K = 2, d = 4, death paths: `rows/pp45r_d4_s41001.txt` +
-  `out/paths45.txt` (40 replications, about 05:45), then `rows/pp63r_d4_s42001.txt` + `out/paths63.txt` (40, about
-  06:10; **this is the check of `ffr` K = 2 at 63 cells**), then `rows/pp84r_d4_s43001.txt` + `out/paths84.txt` (30,
+  `out/paths45.txt` (done), now PID 28076 writing `rows/pp63r_d4_s42001.part` + `out/paths63.part` (40 replications,
+  about 06:10; **this is the check of `ffr` K = 2 at 63 cells**), then `rows/pp84r_d4_s43001.txt` + `out/paths84.txt` (30,
   about 07:00), then rows `rows/p84r_d6_s27001.txt`, `_s28001`, ... (84 cells, d = 6, `ffr` K = 3, 30 replications
   each) until 07:10 (a row started before then finishes by about 07:45).
 - PID 27154 `chunks.sh p84_d4 ... 22001` (`ffs_prod` PID 27162): `rows/p84_d4_s22001.txt`, about 06:00; a waiting
-  shell then runs `chunks.sh p84_d4 13 4 1 51001 30 60000 150000 16 <R13 biases> <07:10>`: rows `p84_d4_s51001`,
+  shell (PID 25312, a `bash -c` looping on `sleep 5`) then runs `chunks.sh p84_d4 13 4 1 51001 30 60000 150000 16 <R13 biases> <07:10>`: rows `p84_d4_s51001`,
   `_s52001`, ... (validated estimator, same settings as `p84_d4_s21001`: pool them all).
   To stop everything: `pkill -f chain5.sh; pkill -f chunks.sh; pkill ffs_prod; pkill ffr_prod`.
 
