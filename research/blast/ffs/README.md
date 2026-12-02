@@ -10,7 +10,8 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    cells, 352 at 63: at every lag (1-6 before a fall, 1-24 before a death), at every depth (4, 5, deeper) and every
    distance from the rim, the mean coin equals its bias (330 tests: largest |z| 3.2, 9 beyond 2 where chance gives 15). The
    relative entropy of the product of the conditioned coin marginals is D_prod = 0.0000 +- 0.0003 nats (falls, 63 cells,
-   6 lags), 0.0013 +- 0.0035 (deaths, 45 cells, 24 lags), 0.02 +- 0.10 (deaths, 63 cells), against the 9.8 and 13.65
+   6 lags), 0.0013 +- 0.0035 (deaths, 45 cells, 24 lags), 0.011 +- 0.018 (deaths, 63 cells, 1,874), -0.03 +- 0.08
+   (deaths, 84 cells, 464, 12 lags), against the 9.8, 13.65 and 18.1
    nats a death costs. Even the coins' push on the cells that read them (alive where that helps the reader, or hurts
    it) is the unconditional one. Neither glut nor drought: there is no "triggering class" of coins.
 2. **[measured] Coins alone do nothing.** A fall's own coin sequence (lags 1..k) imposed on about 400 independent
@@ -37,7 +38,7 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    30% (45 cells) and 42% (63 cells) of the spread of these probabilities, cross-validated, and nothing at k = 3-4.
 5. **[proved] Therefore importance sampling that tilts the coins cannot work.** For any product law Q of the coins
    over a window (a bias per coin and generation, chosen without looking at the state), the gain over brute force is
-   at most exp(D_prod) (proof below): at most 1.01 at 45 cells for a death, 1.3 at 63 cells (352 deaths only), 1.001
+   at most exp(D_prod) (proof below): at most 1.01 at 45 cells for a death, 1.05 at 63 cells (1,874 deaths), 1.001
    for a 63-cell fall; and any open-loop coin law, correlated or not, at most about 1.08 for a fall and 1.4 for a
    death (the dying coins of the last 4-24 generations, imposed on independent states, kill them 1.14 +- 0.12 times as
    often as fresh coins). **[measured]** A direct check (`isd.c`, 45 cells, four tilts of the depth-4/5 biases by
@@ -369,6 +370,16 @@ face + layer 1: 0.90, 0.84, 0.85, 0.86, 0.86. The face's share of the warning gr
 4.63 nats (k = 6) against 3.91 and 4.42 for ln tau. Coins before the 464 deaths (12 lags): largest |z| 2.9 of 36,
 pushes at chance, D_prod = -0.03 +- 0.08 nats.
 
+63 cells again, with 1,500 deaths and 16,384 copies (`runH.sh`: `TRIG_NRP=1500 TRIG_KS=8,10,13,16,20,24 TRIG_OWNX=32
+TRIG_MIX=1,3 ... trig 11 4 3 $B63 7681 3000000 0 24`; `data/trig/feat_dr63b.txt`, `tx63b.txt`, `anat_dr63b.txt`): L(k) =
+8.60 +- 0.05, 7.24 +- 0.06, 5.30 +- 0.10, 3.89 +- 0.21, 1.14 +- 0.24, 0.43 +- 0.29 (k = 8, 10, 13, 16, 20, 24), the first
+run's values within errors. The 63-cell excess over the 45-cell profile, L63 - L45 = 3.65, 3.56, 3.05, 2.69, 0.92,
+0.39 at those k: **[measured]** the 3.9 nats by which the larger face outlives the smaller are acquired mostly between
+20 and 10 generations before death. The face-only share of L falls at large k (0.72, 0.66, 0.58, 0.26 at k = 8, 10, 13,
+16), face + layer 1: 0.79, 0.77, 0.78, 0.58. Coins before the 1,874 deaths of the run (24 lags): D_prod = 0.011 +- 0.018
+nats (the gain bound at 63 cells is now e^0.05 = 1.05 at 2 errors); 15 of 144 depth-and-rim tests beyond 2 s.e. (6.6
+if independent; the depth and rim tables share coins), 2 beyond 3, largest 3.8.
+
 The endgame (the last ten generations) is nearly the same at 45 and 63 cells (and 84, above); the 3.9 nats by which the
 63-cell face outlives the 45-cell one are acquired between 10 and about 25 generations before death (the time-domain
 form of the predecessor's "q(L) does not depend on the size"). `feat.py` regressions (R^2 in-sample / 2-fold
@@ -473,7 +484,8 @@ gain of any such tilt is at most (1 - P(D))/(e^(-D_prod) - P(D)) ~ e^(D_prod).**
 non-negative covariances. ∎ The bound is attained only by a law whose coins are conditionally independent given D.
 
 *Inputs [measured].* For deaths at exactly step T with a window of the last 24 generations: D_prod = 0.0013 +- 0.0035
-(45 cells; < 0.012 at 2.5 errors, gain <= 1.012), 0.02 +- 0.10 (63 cells; gain <= 1.3). For falls (6 lags):
+(45 cells; < 0.012 at 2.5 errors, gain <= 1.012), 0.011 +- 0.018 (63 cells, 1,874 deaths; gain <= 1.05), -0.03 +- 0.08
+(84 cells, 464 deaths, 12 lags). For falls (6 lags):
 0.0000 +- 0.0003 at both sizes. A cross-entropy search in this family converges to q = p' = p: no tilt.
 
 *Any open-loop law.* The same argument with Q any law of the window's coins chosen without looking at the state
@@ -562,6 +574,7 @@ Block 8: 32 true (84 cells: L(2) - L(10) = 6.58 +- 0.10), 33 true (face-only sha
 **false** (-0.008 +- 0.046), 40 open until the last d = 6 chunk.
 Block 12: 41 first part **false** (k = 8: 0.45 < 0.5), second part true (k = 4: 0.40 > 0.3), third **false** (a
 layer-1 cell moves it slightly more than a face cell: 0.44 and 0.47 against 0.40 and 0.45).
+Block 12: 42 **false** (L63 - L45 = 3.05 and 2.69 at k = 13, 16 but 0.92 at k = 20).
 Block 9: 34 true (largest deviation 2.0 combined errors), 35 true (gain 0.08-0.28). Block 10: 37 **false** (d = 1
 shows |z| up to 6.7 but D_prod = 0.033 < 0.05; d = 2's D_prod is 0.0035), 38 true (0.0044). 36 **false as stated**: against P(D) the
 enrichments are 0.54, 1.19, 1.14, 1.04, 1.15 (k = 4, 8, 12, 16, 24), so k = 4 falls outside [0.7, 1.4] (a typical
