@@ -54,7 +54,7 @@ def boot(x, w=None, B=200):
 
 print(f'{fn}: PD = {PD:.4e} (ln tau = {-math.log(PD):.3f})')
 ks = sorted(k for (e, v, k) in data if e == 'D' and v == 'F')
-LF = {}
+LF = {}; QQ = {}
 if ks:
     print(f'\nDEATHS, own state at t - k, fresh coins (512 copies each; {len(data[("D", "F", ks[0])])} deaths)')
     print('   k | mean P(dies at exactly k)   L(k)=ln(mean/PD) | median P  P=0 in | steps k-2..k+2: mean  ln(/5PD) | dies within k+%d: mean   ln(/typical) | earlier than k   later (to k+%d)' % (XW, XW))
@@ -67,9 +67,16 @@ if ks:
         ever = H[:, 1:].sum(1) / ne; me, se = boot(ever)
         early = H[:, 1:k].sum(1) / ne; late = H[:, k + 1:].sum(1) / ne
         LF[k] = (math.log(m / PD), s / m)
+        QQ[k] = (np.median(ever), np.quantile(ever, 0.9), np.mean(ever >= 0.5), np.mean(ever >= 0.1), np.mean(ever >= 5 / 512))
         typ = 1 - math.exp(-(k + XW) * PD)
         print(f'  {k:2d} | {m:.5f} +- {s:.5f}   {math.log(m / PD):6.3f} +- {s / m:.3f} | {np.median(P):.4f}  {np.mean(P == 0):.3f} | '
               f'{mn:.5f}  {math.log(mn / (5 * PD)):6.3f} +- {sn / mn:.3f} | {me:.5f} +- {se:.5f}  {math.log(me / typ):6.3f} +- {se / me:.3f} | {early.mean():.5f}  {late.mean():.5f}')
+if ks:
+    print(f'\nDEATHS, the same copies: the law over deaths of q = P(dies within k + {XW} | state at t - k) (512 copies: resolution 0.002)')
+    print('   k | median q   90th percentile | share of deaths with q >= 0.5   >= 0.1   >= 5/512 | typical state: (k + XW) PD')
+    for k in ks:
+        a = QQ[k]
+        print(f'  {k:2d} | {a[0]:.4f}   {a[1]:.4f} | {a[2]:.3f}   {a[3]:.3f}   {a[4]:.3f} | {(k + XW) * PD:.4f}')
 ck = sorted(k for (e, v, k) in data if e == 'D' and v == 'c')
 if ck:
     print('\nDEATHS: a typical state (every counted hull at t - k), fresh coins: deaths per hull at step j, in units of PD (must be 1)')

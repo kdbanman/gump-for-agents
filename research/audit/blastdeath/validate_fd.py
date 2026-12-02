@@ -19,7 +19,7 @@ import validate as V   # noqa: E402   (builds sk if needed; nothing runs on impo
 import skgeom          # noqa: E402
 SCR = os.path.join(HERE, '..', '..', 'scratch', 'audit_death')
 os.makedirs(SCR, exist_ok=True)
-FD = os.path.join(SCR, 'fd')
+FD = os.path.join(SCR, 'fd_validate')     # its own binary: runs in progress keep theirs
 subprocess.check_call(['gcc', '-O3', '-march=native', '-o', FD, os.path.join(HERE, 'fd.c'), '-lm'])
 V.SK = FD
 ok = True
