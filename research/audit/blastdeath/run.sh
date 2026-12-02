@@ -3,7 +3,7 @@
 #   sh research/audit/blastdeath/run.sh TAG R DW DO BIAS SEED GENS [env assignments for fd, e.g. FD_K=64 FD_DUMP=1000 SK_ONLY0=1]
 #   BIAS: dens | orbit | a number (mkplan.py).  Output files: research/scratch/audit_death/<TAG>_s<SEED>.{txt,sum,dump,rep}
 #   sh research/audit/blastdeath/run.sh all      prints the list of every run of the review (jobs.txt … jobs4.txt), as run:
-#       sh research/audit/blastdeath/run.sh all | xargs -P 4 -L 1 sh research/audit/blastdeath/run.sh     (about 6 core-hours)
+#       sh research/audit/blastdeath/run.sh all | xargs -P 4 -L 1 sh research/audit/blastdeath/run.sh     (about 8 core-hours)
 cd "$(dirname "$0")/../../.." || exit 1
 A=research/audit/blastdeath; D=research/scratch/audit_death; S=research/scratch/audit_skin
 mkdir -p $D

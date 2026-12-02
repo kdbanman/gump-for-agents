@@ -14,7 +14,7 @@ session's statement, not verified here.
 | 1 | the coins before a fall or a death are ordinary coins; at most about 3·10⁻⁴ nats per face cell | D_prod = 0.0013 ± 0.0035 (5,082 deaths, 45 cells), 0.011 ± 0.018 (1,874 deaths, 63 cells), 0.0000 ± 0.0003 (falls) | not exactly ordinary: the nine coins under the face are alive 0.21 percentage points less often three generations before a death (26 s.e., 4.1·10⁶ deaths; 9.8 s.e. at 63 cells); D_prod = (1.81 ± 0.04)·10⁻⁴ nats = 4.0·10⁻⁶ per face cell (45 cells), (2.5 ± 0.6)·10⁻⁴ = 3.9·10⁻⁶ per face cell (63 cells); falls 2.3·10⁻⁵ and 5.9–7.7·10⁻⁴; pair correlations −0.0005 ± 0.0008; a death's coins on other states 1.009 ± 0.009 | **stands with rewording**: "ordinary to one part in 10⁴ of the death's price", not "ordinary"; the conclusion (a death is not made by a run of coins) stands, with a bound 75 times tighter |
 | 2 | the warning is in the face's own configuration | the state warns (falls: 0.51, 0.18, 0.048 at 63 cells); the face carries 37–57% (45), 64–73% (63) of it, the four layers 83–93% | the state warns (0.509 ± 0.003, 0.180 ± 0.002, 0.048 ± 0.001); the face alone 49–58% for k ≤ 8, 35% at k = 10, nothing at k ≥ 16 (45 cells); 67–73% for k ≤ 10, 41% at 16 (63); four layers 80–86% and 89–93% | **stands with rewording**: the warning is in the real layers' state, not the coins; "the face's own configuration" is half of it at 45 cells and only in the last 8–10 generations |
 | 3 | a death is decided over 15 to 25 generations (one code) | L(k) from 9.78 (k = 2) to 0.22 (k = 20) at 45 cells; 13.69 to 1.61 at 63 | L(k) reproduced at every k at both sizes (9.804 … 0.28 ± 0.03; 13.63 … 1.82 ± 0.16); by a window definition the excess risk lasts to k ≈ 24 (45 cells) and ≈ 30 (63 cells); the median death is more likely than not only 4–5 generations ahead | **stands with rewording** (now two codes): 15–25 is the reach of a mean dominated by a minority of deaths; say which statistic |
-| 4 | the coin law of the core has almost no leverage: ≤ 0.13 at 45 cells; every cell under the four layers dead: 2 to 4 nats | dead 9.698, full 9.806, gump 9.82; literal floor: full 7.245, 0.2: 7.59, dead: settles | core (27 cells): dead −0.122 ± 0.002, full −0.004 ± 0.003, fair +0.006 ± 0.003, extremes of seven biases −0.122 … +0.017; literal floor (312 cells): full −2.58, 0.2: −2.45, 0.8: −0.80, fair −0.005, dead: no living chain | **stands** (with the reading the session's own referee fixed: "core" = 27 cells) |
+| 4 | the coin law of the core has almost no leverage: ≤ 0.13 at 45 cells; every cell under the four layers dead: 2 to 4 nats | dead 9.698, full 9.806, gump 9.82; literal floor: full 7.245, 0.2: 7.59, dead: settles | core (27 cells): dead −0.122 ± 0.002, full −0.004 ± 0.003, fair +0.006 ± 0.003, extremes of seven biases −0.122 … +0.017; literal floor (312 cells): full −2.58, 0.2: −2.45, 0.8: −0.80, fair −0.005, dead: no living chain; 63 cells, core of 96: dead −0.324 ± 0.004, full −0.343 ± 0.004 (REPORT.md has 0.23–0.28) | **stands** at 45 cells (with the reading the session's own referee fixed: "core" = 27 cells); at 63 cells the extreme cores cost 0.32–0.34 |
 | 5 | [proved] no state-independent coin tilt gains more than e^{D_prod} | proof in `ffs/README.md` | proof read and correct for *product* laws fixed in advance; for correlated state-independent laws the proved bound is e^{D(P_D^C‖P)}, not e^{D_prod} | **stands with rewording** ("product tilt"); inputs now D_prod = 1.8·10⁻⁴ (gain ≤ 1.0002) and χ² < 0.03 (any open-loop law, gain ≤ 1.03) |
 
 Found here and not in their report:
@@ -137,8 +137,9 @@ Every run is one line of `blastdeath/rows.txt` and one line of `jobs.txt`, `jobs
 | LB_* | 45 | 4620–4623 | 6·10⁶ | six-cell core (four layers under all eight faces): gump's density, 0, 0.5, 1 |
 | LW_* | 45 | 4630–4636 | 1–6·10⁶ | the 312 cells under the watched face's four layers, watched face only |
 | LW2_*, LW1_* | 45 | 4650–4655 | 3·10⁶ | N widened towards the other faces (two, one real layer under them; 78, 168 cells) |
+| LA63_*, LS63_* | 63 | 6610, 6616, 6643, 6644 | 9·10⁷ | core N (96 cells) at bias 0 and 1; gump's biases shifted by −0.10, +0.10 |
 
-About 6 core-hours on one 4-core machine.
+About 8 core-hours on one 4-core machine.
 
 ## 4. Claim 1: the coins before a death or a fall
 
@@ -255,8 +256,9 @@ depth-and-lag tests 3 are beyond 3 s.e. (0.9 expected), of the control's none. T
 of the size per coin. **D_prod = (2.5 ± 0.6)·10⁻⁴ nats** over lags 1–24 ((1.9 ± 0.3)·10⁻⁴ over lags 1–6,
 (2.4 ± 0.4)·10⁻⁴ over 1–12): 3.9·10⁻⁶ per face cell, as at 45 cells. Theirs: 0.02 ± 0.10 (352 deaths),
 0.011 ± 0.018 (1,874 deaths), "a weak signal … is not excluded, worth at most 0.05 nats": there is a signal and it is
-worth 2.5·10⁻⁴ nats. The summed excess of live coins is −0.008 ± 0.032 (lags 1–24), too coarse to test the identity
-of 4.2 at this size (no lifetimes at shifted biases were run at 63 cells). Pairs: −0.005 ± 0.007 nats (4.3).
+worth 2.5·10⁻⁴ nats. The identity of 4.2 at this size: the score sums are −0.03 ± 0.13, −0.26 ± 0.19, −0.11 ± 0.22
+(lags 1–24, 1–48, 1–64) against −d ln τ/dδ = −0.165 ± 0.030 (ln τ = 13.6342 ± 0.0043 and 13.6671 ± 0.0043 at biases
+shifted by −0.10 and +0.10, `LS63_*`): compatible, without power. Pairs: −0.005 ± 0.007 nats (4.3).
 
 ### 4.6 Verdict on claim 1
 
@@ -373,7 +375,13 @@ difference 1.5 s.e., at 0.4157). With the cells of N constant the chain has no r
 on every real cell (`FD_GUARDALL=1`) caught 3 hulls in a cycle (dead) and 0 (alive) in 3·10⁹ hull-generations.
 Local slope +0.134 ± 0.009 per unit of bias (section 4.2).
 
-**Other floors:**
+**63 cells (N = 96 cells; `LA63_*`, `LS63_*`; 9·10⁷ generations each):** dead core 13.3312 ± 0.0037, alive
+13.3121 ± 0.0036, against the chain's 13.6554 ± 0.0014: **−0.324 ± 0.004 and −0.343 ± 0.004** (one hull caught in a
+cycle with the dead core, none with the alive one). `ffs2`: 13.382 ± 0.046 and 13.377 ± 0.046; `ref-price`:
+13.337 ± 0.017 and 13.309 ± 0.028. REPORT.md's "the extreme cores cost 0.23–0.28 at 63 cells" is `ffs2`'s pair and
+is low; with the two tighter codes it is 0.32–0.34. Local slope d ln τ/dδ = +0.165 ± 0.030 (0.134 ± 0.009 at 45 cells).
+
+**Other floors (45 cells):**
 
 | floor | cells of N | gump's density | 0 (dead) | 0.2 | 0.4157 | 0.5 | 0.8 | 1 (alive) |
 |---|---|---|---|---|---|---|---|---|
@@ -395,8 +403,8 @@ Local slope +0.134 ± 0.009 per unit of bias (section 4.2).
 - A fair coin in place of gump's density moves ln τ by −0.004 ± 0.004 (6 cells), +0.006 ± 0.003 (27 cells) and
   −0.045 ± 0.004 (312 cells, against gump's density cell class by cell class).
 
-**Verdict.** Stands, in the reading fixed by the session's own referee ("core" = the 27 cells that leave three real
-layers under every other face). Read as "everything under the four layers", the first half is false and the second
+**Verdict.** Stands at 45 cells, in the reading fixed by the session's own referee ("core" = the 27 cells that leave
+three real layers under every other face); at 63 cells the extreme cores cost 0.32–0.34, not 0.23–0.28. Read as "everything under the four layers", the first half is false and the second
 half ("2 to 4 nats") is the true statement, as REPORT.md now says.
 
 ## 7. Claim 5: the obstruction to coin tilts [proved; read]
@@ -440,8 +448,8 @@ relative variance is at least e^{−D_prod}/P(D) − 1 against 1/P(D) − 1 for 
   holds half (45 cells) to three quarters (63) of the warning in the last 8–10 generations and none 16–20 before.
   §5.
 - **[measured; level A: three codes]** The coin law of the 27-cell core moves ln τ by at most 0.122 ± 0.002 at
-  45 cells (dead core); with all 312 cells under the watched face's four layers alive, 2.58; dead, the four layers
-  freeze. §6.
+  45 cells (dead core); at 63 cells (96 cells) the dead and the alive core cost 0.324 ± 0.004 and 0.343 ± 0.004;
+  with all 312 cells under the 45-cell face's four layers alive, 2.58; dead, the four layers freeze. §6.
 - **[proved by the session; proof read; level B]** No product law of the coins fixed in advance gains more than
   e^{D_prod} = 1.0002 in importance sampling of a death at 45 cells; no open-loop law more than 1 + χ² ≤ 1.03. §7.
 
@@ -454,8 +462,8 @@ relative variance is at least e^{−D_prod}/P(D) − 1 against 1/P(D) − 1 for 
 - Three-coin and higher correlations of the coins are bounded only through the coins-alone test (χ² < 0.03), and that
   test was run for k = 8, 16, 24 at 45 cells only; at 63 cells it has no power (30 deaths in 2.6·10⁷ trials).
   The pair test is a sum over all pairs; a few strongly correlated pairs worth less than 0.002 nats in all would pass.
-- The score identity was checked for the common shift only, not depth by depth, and at 45 cells only.
-- At 63 cells the leverage (claim 4) was not re-measured; their 0.23–0.28 for the extreme cores is theirs.
+- The score identity was checked for the common shift only, not depth by depth; at 63 cells it has no power.
+- At 63 cells only the dead and alive cores and the shifts ±0.10 were run; no other floor, no other bias.
 - The transplants put layers into hulls whose other cells are typical; a transplant of everything *but* the face was
   not made. q uses a horizon of 24 generations past the death time; no other horizon was tried.
 - The dead literal floor: cycles of periods not dividing 840 or 792 are not caught by my guard (they show as old
@@ -467,7 +475,7 @@ relative variance is at least e^{−D_prod}/P(D) − 1 against 1/P(D) − 1 for 
 
 ```sh
 python3 research/audit/blastdeath/validate_fd.py                      # fd.c against reference/oracle.py, 1 minute
-sh research/audit/blastdeath/run.sh all | xargs -P 4 -L 1 sh research/audit/blastdeath/run.sh    # every run, 6 core-hours
+sh research/audit/blastdeath/run.sh all | xargs -P 4 -L 1 sh research/audit/blastdeath/run.sh    # every run, 8 core-hours
 #   one run:  sh research/audit/blastdeath/run.sh TAG R DW DO BIAS SEED GENS [FD_...=...]      (adds a line to rows.txt)
 S=research/scratch/audit_death; A=research/audit/blastdeath
 python3 $A/collect.py                                                 # every ln tau (sections 2, 4.2, 6)
