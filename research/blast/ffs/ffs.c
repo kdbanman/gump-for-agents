@@ -57,7 +57,7 @@ typedef struct {
 static Store st[MAXST];
 static int Klook = 1, nbytes, abytes, recface = 0;
 static double lamA, lam0, ALPHA = 0;
-static long nmismatch = 0;
+static long nmismatch = 0, nreplay = 0, nmiss = 0; static double sumabs = 0;
 #define KMAX 3
 static u64 *sring[KMAX]; static long gstep = 0;      /* sring[g % K] = the state K generations before generation g */
 static double mcur[NL], mring[NL][KMAX];
@@ -133,7 +133,7 @@ static void run_stage(Store *prev, Store *next, double lam_next, int final, long
       ss->lanegens++;
       int s = ++t_steps[l], p = pop[l], odl = (int)((od[l >> 6] >> (l & 63)) & 1); double m = mupdate(l);
       if (p > 0 && odl) { if (pilot) minp[finished++] = t_min[l]; else { ss->cens++; ss->fail++; ss->steps_f += s; finished++; } LAUNCH(l); continue; }
-      if (s <= Klook) { if (s == Klook && fabs(m - prev->cp[t_par[l]]) > 1e-9) nmismatch++; continue; }       /* the replayed crossing */
+      if (s <= Klook) { if (s == Klook) { nreplay++; double dv = m - prev->cp[t_par[l]]; if (fabs(dv) > 1e-9) { nmismatch++; sumabs += fabs(dv); if (m > prev->lam) nmiss++; } } continue; }       /* the replayed crossing */
       if (!pilot) { int q = t_len[l] < SEGMAX ? t_len[l] : SEGMAX - 1;
         if (t_len[l] >= SEGMAX) { memmove(t_pops[l], t_pops[l] + 1, SEGMAX - 1); if (recface) memmove(t_faces + ((size_t)l * SEGMAX) * abytes, t_faces + ((size_t)l * SEGMAX + 1) * abytes, (size_t)(SEGMAX - 1) * abytes); }
         else t_len[l]++;
@@ -181,6 +181,7 @@ int main(int argc, char **argv) {
   int kmax = (dw - 1 - JMAX) / 2; if (dov < 3 && kmax > 0) kmax = 0;
   if (JMAX > dw - 1) { fprintf(stderr, "the coordinate may use real layers only (1..%d)\n", dw - 1); return 2; }
   if (NB < 10 && R_ > 21) { fprintf(stderr, "layer too large for the counter\n"); return 2; }
+  if (getenv("FFS_FORCEK")) kmax = KMAX;     /* diagnostics only: the replay is then not deterministic, the estimate invalid; "mismatch" counts how often it differs */
   if (Klook > kmax || Klook > KMAX) { fprintf(stderr, "K = %d is not exact here (at most %d)\n", Klook, kmax < KMAX ? kmax : KMAX); return 2; }
   { char *isN = calloc(n + 1, 1); for (int j = 0; j < nN; j++) isN[Ncell[j]] = 1; rcell = malloc(sizeof(int) * n); nreal = 0; for (int i = 0; i < n; i++) if (!isN[i]) rcell[nreal++] = i; free(isN); }
   nbytes = (nreal + 7) / 8; abytes = (A + 7) / 8;
@@ -253,6 +254,7 @@ int main(int argc, char **argv) {
              ss.S - ss.imm ? (double)ss.steps_s / (ss.S - ss.imm) : 0.0, ss.fail ? (double)ss.steps_f / ss.fail : 0.0, dp);
       fflush(stdout);
       if (ss.S == 0) { zero = 1; } else lnP += log((double)ss.S / ss.M);
+      if (getenv("FFS_FORCEK")) { printf("REPLAY stage %d: replays %ld differing %ld (%.3f) of which above the level %ld (%.3f) mean |difference| %.2f\n", ns_ + 1, nreplay, nmismatch, (double)nmismatch / (nreplay ? nreplay : 1), nmiss, (double)nmiss / (nreplay ? nreplay : 1), nmismatch ? sumabs / nmismatch : 0.0); nreplay = nmismatch = nmiss = 0; sumabs = 0; }
       if (!(featf && ns_ == 0)) st_free_cfg(&st[ns_]);
       ns_++; cur = nxt; totS = ss.S;
     }

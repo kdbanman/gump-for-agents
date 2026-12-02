@@ -55,3 +55,24 @@ for d in (1, 2, 3, 4, 5, 6):
     for g in range(1, 6):
         row.append(int(v.dot(out))); v = v.dot(Tr)
     print(f'   d = {d}: coin reads reached at step 1..5: {row}   (per real layer: a cell at depth d-1 reads {int(out[d-1])} coins' + (f', at depth d-2 {int(out[d-2])}' if d > 1 else '') + ')')
+print('5. the g-step dependency set of a face cell p = (1,0,0) (cells within g neighbour steps) at its deepest layers:')
+ball = {p}
+for g in range(1, 5):
+    ball = ball | {q for c in ball for q in nbrs(c)}
+    tip = sorted(tuple(int(v) for v in q) for q in ball if ddep(p, q) == 2 * g)
+    sub = [q for q in ball if ddep(p, q) == 2 * g - 1]
+    deeper = [q for q in ball if ddep(p, q) > 2 * g]
+    print(f'   g = {g}: {len(ball)} cells; at depth {2 * g}: {tip} (= p + g (0,-2,-2)); at depth {2 * g - 1}: {len(sub)} cells; deeper: {len(deeper)}')
+print('6. exact check of the sharp two-generation cone on random configurations (oracle.step on a torus of side 16):')
+rng = np.random.default_rng(1); H = 32; m = oracle.masks(H); pc = np.array((17, 16, 16)); bad = 0; piv = 0; trials = 400
+cc = np.indices((H, H, H)); dep = (int(D @ pc) - (cc[0] + cc[1] + cc[2])) // 2
+for t in range(trials):
+    x = ((rng.random((H, H, H)) < 0.42) & (m[0] | m[1] | m[2])).astype(np.int8)
+    y = x.copy(); far2 = tuple(pc + 2 * np.array((0, -2, -2)))
+    deep = (dep >= 4) & (m[0] | m[1] | m[2]); deep[far2] = False
+    y[deep] = ((rng.random((H, H, H)) < 0.42) & (m[0] | m[1] | m[2])).astype(np.int8)[deep]      # everything at depth >= 4 redrawn, except p + 2 f
+    a2 = oracle.step(oracle.step(x, m), m)[tuple(pc)]; b2 = oracle.step(oracle.step(y, m), m)[tuple(pc)]
+    bad += int(a2 != b2)
+    z = x.copy(); z[far2] ^= 1; piv += int(oracle.step(oracle.step(z, m), m)[tuple(pc)] != a2)
+print(f'   depth >= 4 redrawn except the tip cell: the face cell after two generations changed in {bad} of {trials} trials (must be 0);')
+print(f'   the tip cell alone flipped: changed in {piv} of {trials} (the only way depth 4 reaches the face in two generations)')

@@ -77,3 +77,24 @@ for free in (True, False):
     if free:
         s += f', alpha = {p0[2]:.3f} +- {er[2]:.3f}'
     print(s)
+
+# ---- which form? (pooled counts, Poisson weights; chi2 here is relative: counts of neighbouring widths share holes) ----
+ws = [w for w in range(1, wmax + 1) if NMIN <= w * A / nb <= NMAX and pooled[1][w][col] >= 30 and w % per == 0]
+n = np.array([w * A / nb for w in ws]); y = np.array([lnrho(pooled, w) for w in ws]); sg = np.array([1 / np.sqrt(pooled[1][w][col]) for w in ws])
+
+
+def lsq(cols):
+    X = np.stack(cols, 1); p = np.linalg.lstsq(X / sg[:, None], y / sg, rcond=None)[0]
+    return p, (((X @ p - y) / sg) ** 2).sum()
+
+
+one = np.ones_like(n)
+p, chi = lsq([one, n]); print(f'forms on {NMIN:g} <= n <= {NMAX:g} ({len(ws)} widths), relative chi2:  a + c n: c = {p[1]:.5f}, chi2 {chi:.0f}')
+p, chi = lsq([one, n, np.log(n)]); print(f'   a + c n + alpha ln n: c = {p[1]:.5f}, alpha = {p[2]:.3f}, chi2 {chi:.1f}')
+p, chi = lsq([one, n, np.sqrt(n)]); print(f'   a + c n + b sqrt(n): c = {p[1]:.5f}, b = {p[2]:.3f}, chi2 {chi:.1f}')
+best = None
+for n0 in np.arange(4, 80, 1.0):
+    p, chi = lsq([one, n, np.exp(-n / n0)])
+    if best is None or chi < best[1]: best = (p, chi, n0)
+print(f'   a + c n + b exp(-n/n0): c = {best[0][1]:.5f}, n0 = {best[2]:.0f}, chi2 {best[1]:.1f}')
+p, chi = lsq([one, n, 1 / n]); print(f'   a + c n + b/n: c = {p[1]:.5f}, chi2 {chi:.1f}')

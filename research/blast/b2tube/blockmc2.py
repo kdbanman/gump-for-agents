@@ -128,7 +128,7 @@ if __name__ == '__main__':
         keep.extend(list(sel[: nstarts - len(keep)]))
     starts = np.array(keep)
     print('mode %s; ' % mode + 'u %d T %d theta %.2f: %d starts with score in [theta, theta+%.2f) (from %d candidates)' % (u, T, theta, len(starts), width, tries * 20000))
-    worst = (0.0, None); tot = []; pooled = []
+    worst = (0.0, None); tot = []; pooled = []; allf = []
     for rs in ('empty', 'full', 'coin'):
         for pol in ('dead', 'alive', 'coin', 'copy', 'greedy'):
             x = np.zeros((len(starts) * reps, 3 * R.Lr + 18), dtype=np.uint8)
@@ -145,6 +145,8 @@ if __name__ == '__main__':
             j = int(f.argmax())
             tot.append(f.mean())
             print('right %-5s outside %-5s: mean failure %.4f, largest over starts %.4f (start %d, live %d)' % (rs, pol, f.mean(), f.max(), j, starts[j].sum()), flush=True)
+            for jj in np.argsort(-f)[:3]:
+                allf.append((f[jj], rs, pol, int(jj)))
             if f.max() > worst[0]:
                 worst = (f.max(), (rs, pol, ''.join(map(str, starts[j]))))
     pooled = np.concatenate(pooled)
@@ -152,3 +154,17 @@ if __name__ == '__main__':
     print('pooled law of the score at time T: P(e < q) for q =', qs, ':', ' '.join('%.4f' % (pooled < q).mean() for q in qs))
     print('WORST failure frequency %.4f (reps %d per start, so its own noise is about %.3f) at %s' % (worst[0], reps, (worst[0] * (1 - worst[0]) / reps) ** 0.5, worst[1]))
     print('MEAN failure over starts and policies %.4f' % np.mean(tot))
+    # the five worst (start, scenario) pairs again, with fresh randomness and 2000 replicas (removes the selection bias)
+    reps2 = 2000
+    for f0, rs, pol, j in sorted(allf, reverse=True)[:5]:
+        x = np.zeros((reps2, 3 * R.Lr + 18), dtype=np.uint8)
+        x[:, R.lo:R.mid] = starts[j]
+        if rs == 'full':
+            x[:, R.mid:R.hi] = 1
+        elif rs == 'coin':
+            x[:, R.mid:R.hi] = rng.random((reps2, 3 * u)) < 0.5
+        x = R.run(x, T, pol, rng)
+        eL, eR = R.scores(x)
+        f1 = 1 - ((eL >= theta) & (eR >= theta)).mean()
+        print('RERUN start %3d right %-5s outside %-6s: first pass %.4f, fresh %d replicas %.4f +- %.4f   left half %s'
+              % (j, rs, pol, f0, reps2, f1, (f1 * (1 - f1) / reps2) ** 0.5, ''.join(map(str, starts[j]))), flush=True)

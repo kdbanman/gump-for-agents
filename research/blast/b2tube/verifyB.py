@@ -74,31 +74,28 @@ def poly_mul(p, q):
 
 
 def G_tables(smax, lmax):
-    """G[s][l] as polynomials in eps (lists of integer coefficients), l = 1..lmax, by the recursion of Lemma B3:
-       G^(0) = 0, G^(s+1)_l = sum over subsets D of a line of l+1 sites of eps^(l+1-|D|) prod_{runs J of D} G^(s)_|J|"""
-    G = [[[0] for _ in range(lmax + 2)]]
+    """G[s][l] as polynomials in eps (lists of integer coefficients), exact for s <= smax and l <= lmax, by the
+       recursion of Lemma B3: G^(0) = 0,
+       G^(s+1)_l = sum over subsets D of a line of l+1 sites of eps^(l+1-|D|) prod_{runs J of D} G^(s)_|J|.
+       (G^(s+1)_l needs G^(s)_j for j <= l+1, so the tables are built up to l = lmax + smax.)"""
+    Lm = lmax + smax + 1
+    G = [[[0] for _ in range(Lm + 2)]]
     for s in range(smax):
         prev = G[-1]
-        # line[m] = sum over subsets of a line of m sites; lineC[m]: last site not in D (or m = 0); lineD: last in D
-        cur = [[0] for _ in range(lmax + 2)]
-        need = lmax + 1
-        endC = [[1]] + [[0]] * need      # words ending with a closure block (or empty)
-        endD = [[0]] * (need + 1)        # words ending with a D-run
-        endC = [list(p) for p in endC]; endD = [list(p) for p in endD]
+        cur = [[0] for _ in range(Lm + 2)]
+        need = Lm + 1
+        endC = [[1]] + [[0] for _ in range(need)]      # words on m sites ending with a closure block (m = 0: empty word)
+        endD = [[0] for _ in range(need + 1)]          # words ending with a D-run
         for m in range(1, need + 1):
-            # last block is a closure block of length j >= 1 preceded by empty or a D-run
             accC = [0]; accD = [0]
             for j in range(1, m + 1):
                 epsj = [0] * j + [1]
-                before = endD[m - j] if m - j > 0 else [1]
+                before = endD[m - j] if m - j > 0 else [1]         # closure block of length j after a D-run or nothing
                 accC = poly_add(accC, poly_mul(epsj, before))
-                if j <= lmax + 1 and j < len(prev) :
-                    beforeD = endC[m - j]                     # a D-run of length j preceded by empty or closure block
-                    accD = poly_add(accD, poly_mul(prev[j] if j < len(prev) else [0], beforeD))
+                accD = poly_add(accD, poly_mul(prev[j], endC[m - j]))   # D-run of length j after a closure block or nothing
             endC[m] = accC; endD[m] = accD
-        for l in range(1, lmax + 1):
+        for l in range(1, Lm + 1):
             cur[l] = poly_add(endC[l + 1], endD[l + 1])
-        # G^(s)_l for l = lmax+1 is needed as a factor only up to index lmax+1; extend consistently with zeros
         G.append(cur)
     return G
 
@@ -110,19 +107,15 @@ def brute_G(prev, l):
     for D in range(1 << m):
         w = [0] * (m - bin(D).count('1')) + [1]
         k = 0
-        ok = True
         while k < m:
             if (D >> k) & 1:
                 j = k
                 while j < m and (D >> j) & 1:
                     j += 1
-                if j - k >= len(prev):
-                    ok = False; break
                 w = poly_mul(w, prev[j - k]); k = j
             else:
                 k += 1
-        if ok:
-            tot = poly_add(tot, w)
+        tot = poly_add(tot, w)
     return tot
 
 

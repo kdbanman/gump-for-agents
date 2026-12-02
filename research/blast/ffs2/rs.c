@@ -368,6 +368,29 @@ int main(int argc, char **argv) {
         for (int k = 0; k <= R; k++) if (ncore[k]) printf("DENS %d n %d first %.5f second %.5f all %.5f\n", k, ncore[k], acc[0][k] / (expo[0] * ncore[k]), acc[1][k] / (expo[1] * ncore[k]), (acc[0][k] + acc[1][k]) / ((expo[0] + expo[1]) * ncore[k]));
         return 0;
     }
+    if (!strcmp(mode, "diverge")) {
+        /* rs R diverge SEED ROUNDS D BIAS: how fast do copies of one state separate? Every 40 generations lane 64w
+           is copied into lanes 64w+1..64w+63 (real cells; coins are fresh); for k = 1..30 the variance of the
+           watched population F among the 64 copies, averaged over the 8 families and the rounds, over the
+           variance of F among unrelated lanes (lanes 64w of different words and rounds, same k). */
+        seedrng(strtoull(argv[3], 0, 10), 0); int rounds = atoi(argv[4]); D = atoi(argv[5]); region(argv[6]);
+        Batch B; binit(&B); int F[LANES]; u64 *st = malloc(8 * NRW + 8);
+        for (int l = 0; l < LANES; l++) soup(B.S, l);
+        for (int g = 0; g < 400; g++) gen(&B);
+        double vin[31] = {0}, s1[31] = {0}, s2[31] = {0}, nn[31] = {0}, dead = 0;
+        for (int r = 0; r < rounds; r++) {
+            for (int w = 0; w < W; w++) { extract(B.S, 64 * w, st); for (int l = 1; l < 64; l++) load(B.S, 64 * w + l, st); }
+            for (int k = 1; k <= 30; k++) {
+                gen(&B); lanecount(B.S, face[0], nface[0], F);
+                for (int w = 0; w < W; w++) { double a = 0, q = 0; for (int l = 0; l < 64; l++) { a += F[64 * w + l]; q += (double)F[64 * w + l] * F[64 * w + l]; }
+                    vin[k] += (q - a * a / 64) / 63; s1[k] += F[64 * w]; s2[k] += (double)F[64 * w] * F[64 * w]; nn[k] += 1; if (F[64 * w] == 0) dead += 1; }
+            }
+            for (int g = 0; g < 10; g++) gen(&B);
+        }
+        printf("DIVERGE R %d D %d face %d coins-read %d rounds %d (a base lane was dead at %.0f samples)\n", R, D, nface[0], NCO, rounds, dead);
+        for (int k = 1; k <= 30; k++) { double vt = s2[k] / nn[k] - (s1[k] / nn[k]) * (s1[k] / nn[k]); printf("DIVERGE k %d var_among_copies %.3f var_unrelated %.3f ratio %.3f\n", k, vin[k] / nn[k], vt, vin[k] / nn[k] / vt); }
+        return 0;
+    }
     int pilot = !strcmp(mode, "pilot");
     if (strcmp(mode, "run") && !pilot) { fprintf(stderr, "unknown mode\n"); return 1; }
     if (argc < 9) { fprintf(stderr, "see header\n"); return 1; }
