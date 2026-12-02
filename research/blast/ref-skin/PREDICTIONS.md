@@ -39,6 +39,6 @@ under the other faces; +0.004 +- 0.007 against gump's 9.8177 +- 0.0036) at the r
 - F5 (06:49 UTC, `clife.py run 9 1 120000 15`, `clife_R9d1.out`): ln tau(C, d = 1) = 9.0293 +- 0.0042, i.e. −0.789
   from gump (A: +0.564, B: +2.338): **"> +0.5" (55%): false.** Wrong in sign.
 
-## 5. 2026-12-02 07:10 UTC, before the 63-cell runs (`clife.py run 11 4 90000 SEED`, two seeds)
+## 5. 2026-12-02 07:10 UTC, before the 63-cell runs (`clife.py run 11 4 85000 SEED`, two seeds)
 
 - F6: ln tau(C, R = 11, d = 4) within +-0.10 of gump's 13.633 (column A: +0.016 +- 0.012): **70%**.
