@@ -1,0 +1,25 @@
+state  0: line P19 along (-1, -3, 4), 36 cells per repeat: oracle exact orbit True
+state  5: line P11 along (-1, -3, 4), 38 cells per repeat: oracle exact orbit True
+state  9: line P19 along (-1, -3, 4), 33 cells per repeat: oracle exact orbit True
+state 10: line P11 along (-1, -3, 4), 29 cells per repeat: oracle exact orbit True
+state 13: line P9 along (-3, 3, 0), 23 cells per repeat: oracle exact orbit True
+state 15: line P16 along (-2, 4, -2), 36 cells per repeat: oracle exact orbit True
+state 16: line P16 along (-2, 4, -2), 34 cells per repeat: oracle exact orbit True
+state 17: line P16 along (-2, 4, -2), 31 cells per repeat: oracle exact orbit True
+state 18: line P9 along (-3, 0, 3), 23 cells per repeat: oracle exact orbit True
+state 19: line P9 along (-3, 0, 3), 23 cells per repeat: oracle exact orbit True
+state 20: line P16 along (-2, 4, -2), 31 cells per repeat: oracle exact orbit True
+state 21: line P9 along (-3, 0, 3), 25 cells per repeat: oracle exact orbit True
+state 23: line P52 along (-3, 0, 3), 50 cells per repeat: oracle exact orbit True
+state 25: line P16 along (-2, 4, -2), 42 cells per repeat: oracle exact orbit True
+state 26: line P16 along (-2, 4, -2), 35 cells per repeat: oracle exact orbit True
+state 29: line P16 along (-2, 4, -2), 32 cells per repeat: oracle exact orbit True
+state 30: line P9 along (-3, 0, 3), 23 cells per repeat: oracle exact orbit True
+state 31: line P9 along (-3, 0, 3), 23 cells per repeat: oracle exact orbit True
+state 33: line P16 along (-2, 4, -2), 33 cells per repeat: oracle exact orbit True
+state 35: line P13 along (-3, 0, 3), 24 cells per repeat: oracle exact orbit True
+all exact; done in 1 s
+
+real	0m1.608s
+user	0m1.614s
+sys	0m0.020s

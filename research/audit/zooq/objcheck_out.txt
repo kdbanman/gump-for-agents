@@ -18,3 +18,9 @@ state 29 part P2 union 9 pops 6-6: lat.py exact True, one-to-one True, oracle (b
 state 32 part P9 union 25 pops 20-25: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P9.20a']
 state 34 part P9 union 35 pops 28-33: lat.py exact True, one-to-one True, oracle (box H=28) True; matches ['C9.28a']
 state 36 part P9 union 25 pops 20-25: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P9.20a']
+C52.33a: lat.py free period 52, oracle (box H=28) True; O_h image projecting one-to-one onto state 23 phase by phase: (((1, 0, 2), (1, 1, 1)), 1, (0, -2, 0))
+done in 13 s
+
+real	0m12.946s
+user	0m12.761s
+sys	0m0.008s

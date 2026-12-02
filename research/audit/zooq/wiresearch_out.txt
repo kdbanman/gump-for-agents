@@ -1,0 +1,31 @@
+state  0 P19: direct-link pieces ['finite P1 6c', 'line P19 29c']; partition True; each alone exact on the torus True
+state  0 P19: line P19 v=(-1, -3, 4) rotor cells 32; pieces partition True, each piece alone exact True; segments (repeats, starts reproducing the rotor, settled periods): [(1, 0, [1, 2]), (2, 0, [1, 2]), (3, 0, [1, 2, 3, 7]), (4, 0, [1, 2, 7]), (5, 0, [1, 2, 7])]
+state  1 P16: direct-link pieces ['finite P1 6c', 'finite P16 30c']; partition True; each alone exact on the torus True
+state  2 P13: direct-link pieces ['finite P1 6c', 'finite P1 6c', 'finite P13 28c']; partition True; each alone exact on the torus True
+state  3 P9: direct-link pieces ['finite P1 18c', 'finite P9 25c']; partition True; each alone exact on the torus True
+state  4 P9: direct-link pieces ['finite P1 6c', 'finite P9 25c']; partition True; each alone exact on the torus True
+state  5 P11: direct-link pieces ['finite P1 12c', 'line P11 29c']; partition True; each alone exact on the torus True
+state  5 P11: line P11 v=(-1, -3, 4) rotor cells 34; pieces partition True, each piece alone exact True; segments (repeats, starts reproducing the rotor, settled periods): [(1, 0, [1, 2]), (2, 0, [1, 2, 8]), (3, 0, [1, 2, 8]), (4, 0, [1, 2, 4, 8]), (5, 0, [1, 2, 8])]
+state  6 P9: direct-link pieces ['finite P1 12c', 'finite P9 27c']; partition True; each alone exact on the torus True
+state  7 P16: direct-link pieces ['finite P1 9c', 'finite P16 30c']; partition True; each alone exact on the torus True
+state  8 P13: direct-link pieces ['finite P13 30c']; partition True; each alone exact on the torus True
+state  9 P19: direct-link pieces ['line P1 9c', 'line P19 26c']; partition True; each alone exact on the torus True
+state  9 P19: line P19 v=(-1, -3, 4) rotor cells 29; pieces partition True, each piece alone exact True; segments (repeats, starts reproducing the rotor, settled periods): [(1, 0, [1, 10, 2, 3]), (2, 0, [1, 10, 19, 190]), (3, 0, [19, 190]), (4, 0, [19, 190]), (5, 0, [19, 190])]
+state 10 P11: direct-link pieces ['finite P1 6c', 'line P11 29c']; partition True; each alone exact on the torus True
+state 10 P11: line P11 v=(-1, -3, 4) rotor cells 23; pieces partition True, each piece alone exact True; segments (repeats, starts reproducing the rotor, settled periods): [(1, 0, [1, 2, 8]), (2, 0, [1, 2]), (3, 0, [1, 13, 2, 8]), (4, 0, [1, 13, 2]), (5, 0, [12, 13, 8])]
+state 11 P16: direct-link pieces ['finite P16 30c', 'line P1 17c']; partition True; each alone exact on the torus True
+state 12 P13: direct-link pieces ['finite P13 28c', 'line P1 13c']; partition True; each alone exact on the torus True
+state 13 P9: direct-link pieces ['finite P1 17c', 'line P9 23c']; partition True; each alone exact on the torus True
+state 13 P9: line P9 v=(-3, 3, 0) rotor cells 13; pieces partition True, each piece alone exact True; segments (repeats, starts reproducing the rotor, settled periods): [(1, 0, [1, 6]), (2, 0, [1, 30]), (3, 0, [150, 5, 50]), (4, 0, [30, 50]), (5, 0, [150, 30])]
+state 14 P48: direct-link pieces ['finite P16 30c', 'finite P3 17c']; partition True; each alone exact on the torus True
+state 15 P16: direct-link pieces ['finite P4 20c', 'line P16 28c']; partition True; each alone exact on the torus True
+state 15 P16: line P16 v=(-2, 4, -2) rotor cells 30; pieces partition True, each piece alone exact True; segments (repeats, starts reproducing the rotor, settled periods): [(1, 0, [1, 2]), (2, 0, [1, 13, 3, 7]), (3, 0, [1, 13, 16, 3]), (4, 0, [1, 13, 16]), (5, 0, [13, 16])]
+state 16 P16: direct-link pieces ['finite P1 14c', 'line P16 28c']; partition True; each alone exact on the torus True
+state 16 P16: line P16 v=(-2, 4, -2) rotor cells 23; pieces partition True, each piece alone exact True; segments (repeats, starts reproducing the rotor, settled periods): [(1, 0, [1, 3]), (2, 0, [1, 16]), (3, 0, [16]), (4, 0, [16]), (5, 0, [16])]
+state 17 P16: direct-link pieces ['finite P1 12c', 'line P16 28c']; partition True; each alone exact on the torus True
+state 17 P16: line P16 v=(-2, 4, -2) rotor cells 17; pieces partition True, each piece alone exact True; segments (repeats, starts reproducing the rotor, settled periods): [(1, 0, [1, 3]), (2, 0, [1, 16]), (3, 0, [16]), (4, 0, [16]), (5, 0, [16])]
+state 18 P9: direct-link pieces ['finite P1 6c', 'line P9 23c']; partition True; each alone exact on the torus True
+state 18 P9: line P9 v=(-3, 0, 3) rotor cells 13; pieces partition True, each piece alone exact True; segments (repeats, starts reproducing the rotor, settled periods): [(1, 0, [1, 6]), (2, 0, [1, 30]), (3, 0, [150, 5, 50]), (4, 0, [30, 50]), (5, 0, [150, 30])]
+state 19 P9: direct-link pieces ['finite P1 12c', 'line P9 23c']; partition True; each alone exact on the torus True
+state 19 P9: line P9 v=(-3, 0, 3) rotor cells 13; pieces partition True, each piece alone exact True; segments (repeats, starts reproducing the rotor, settled periods): [(1, 0, [1, 6]), (2, 0, [30, 5]), (3, 0, [150, 50]), (4, 0, [30]), (5, 0, [150])]
+state 20 P16: direct-link pieces ['finite P1 6c', 'line P16 28c']; partition True; each alone exact on the torus True
