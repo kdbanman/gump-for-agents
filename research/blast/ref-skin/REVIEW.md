@@ -32,7 +32,13 @@ rim`, `rim_freeze.out`):
 | 11 (63) | 4 | 162 | 123 / 144 | A: 111 of 276; B: 132 |
 
 (At R = 9, d = 4, B's only coins are the six faces of the central cube: depth ≥ 4 under every face ⇔ |x|+|y|+|z| ≤ 1.)
-CLIFE_RESULT
+**Its effect on the lifetime is small at 45 cells and d = 4** [measured]: `python3 research/blast/ref-skin/clife.py run 9 4
+120000 11` (`clife_R9d4.out`; a 2,048-lane bit-sliced stepper of `ofHull`, checked against `oracle.step` on 150 random
+(x, ω) per depth with a mutant that fails, `clife_check.out`; protocol of `nz.c`/`slab.c`: soup 0.35, 200 generations
+of ageing, τ = exposure/deaths; forecast F1 in `PREDICTIONS.md` committed before the run): ln τ = **9.797 ± 0.010**
+(13,494 deaths; error from 8 lane groups) against gump's 9.8177 ± 0.0036 and column A's 9.822 ± 0.007: C is 0.021 ±
+0.011 below gump. D1 is therefore a definitional defect with a measured cost of ~0.02 here; at other sizes and
+depths it is not measured (at d = 1 A and B differ by 1.8, so the rim matters there). DTHREE_RESULT
 `ofTorus` has no rim and is the slab chain of `density/slab.c` (layers ≥ L coins, the top layer the face), up to the
 per-depth biases [checked by reading `slab.c`'s header only]. Fix: call `ofHull` a third chain in the notes and rows
 ("C: the watched face's d layers real, everything under them coins, no other face"), or define A and B in Lean.

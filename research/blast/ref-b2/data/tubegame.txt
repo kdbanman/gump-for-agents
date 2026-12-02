@@ -1,3 +1,31 @@
 R = 4 units (12 cells); boundary 5 + 5 cells: left [(0, -2), (0, -1), (1, -2), (1, -1), (2, -1)] right [(0, 4), (0, 5), (1, 4), (2, 4), (2, 5)]
 t= 1  V_t(x_X) = 0.0050545   min over non-empty starts 0.000000
 t= 2  V_t(x_X) = 0.0578427   min over non-empty starts 0.001458
+t= 3  V_t(x_X) = 0.1762961   min over non-empty starts 0.053106
+t= 4  V_t(x_X) = 0.2938388   min over non-empty starts 0.144258
+t= 5  V_t(x_X) = 0.4009039   min over non-empty starts 0.254189
+t= 6  V_t(x_X) = 0.4954083   min over non-empty starts 0.363120
+t= 7  V_t(x_X) = 0.5768187   min over non-empty starts 0.462429
+t= 8  V_t(x_X) = 0.6458411   min over non-empty starts 0.548695
+t= 9  V_t(x_X) = 0.7039061   min over non-empty starts 0.622228
+t=10  V_t(x_X) = 0.7525774   min over non-empty starts 0.684140
+t=11  V_t(x_X) = 0.7932997   min over non-empty starts 0.736051
+t=12  V_t(x_X) = 0.8273405   min over non-empty starts 0.779490
+t=13  V_t(x_X) = 0.8557837   min over non-empty starts 0.815803
+t=14  V_t(x_X) = 0.8795447   min over non-empty starts 0.846146
+t=15  V_t(x_X) = 0.8993923   min over non-empty starts 0.871495
+t=16  V_t(x_X) = 0.9159701   min over non-empty starts 0.892669
+t=17  V_t(x_X) = 0.9298165   min over non-empty starts 0.910354
+t=18  V_t(x_X) = 0.9413813   min over non-empty starts 0.925126
+t=19  V_t(x_X) = 0.9510406   min over non-empty starts 0.937464
+t=20  V_t(x_X) = 0.9591082   min over non-empty starts 0.947769
+t=21  V_t(x_X) = 0.9658464   min over non-empty starts 0.956375
+t=22  V_t(x_X) = 0.9714743   min over non-empty starts 0.963564
+t=23  V_t(x_X) = 0.9761748   min over non-empty starts 0.969568
+t=24  V_t(x_X) = 0.9801008   min over non-empty starts 0.974583
+t=25  V_t(x_X) = 0.9833798   min over non-empty starts 0.978771
+t=26  V_t(x_X) = 0.9861185   min over non-empty starts 0.982269
+t=27  V_t(x_X) = 0.9884059   min over non-empty starts 0.985191
+t=28  V_t(x_X) = 0.9903164   min over non-empty starts 0.987631
+t=29  V_t(x_X) = 0.9919121   min over non-empty starts 0.989669
+t=30  V_t(x_X) = 0.9932448   min over non-empty starts 0.991372
