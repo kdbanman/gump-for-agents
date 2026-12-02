@@ -5,25 +5,26 @@ the repository alone). Forecasts and their scores: `PREDICTIONS.md`. "State and 
 to start.
 
 **Short version.** The splitting estimator exists, is bit-exact (re-validated on the final source) and unbiased for the
-rate, and does not do what the brief hoped: on a wrapped face it gains a factor 1 (63 cells) to 2–3 (84 cells) in
-variance over plain running. **The decisive diagnostic (Results 5–7) says why, and that no coordinate of the kinds
-tried can do much better:** along real death paths the committor q (the chance that a clone of the state, on fresh
+rate, and does not do what the brief hoped: on a wrapped face it gains a factor 1 (63 cells) to 2–3 (84 and 96 cells)
+in variance over plain running. **The decisive diagnostic (Results 5–7) says why, and that no coordinate of the kinds
+tried can do much better.** Along real death paths the committor q (the chance that a clone of the state, on fresh
 coins, dies too) is exactly 1 for the last two generations, passes through middle values for about three generations
-(median, at 63, 84 and 96 cells), and climbs from the floor (an ordinary state) to e^−3.8, e^−4.7 to −5.3, e^−5.8 to
-−7.5 (two seeds) in the one or two generations before the over-full face is fixed, while every population the state determines looks ordinary and the
-coins look ordinary too: the rarity is paid in the arrangement of the hidden layers 2–4 (redrawing layer 4 alone at the
-moment the boom is fixed divides the death chance by 8, 20, 41 at 63, 84, 96 cells). The variance gain of any
-estimator that counts crossings of a level and estimates their death chance is at most 1/E[q at the crossing over death
-paths] (proved under stated hypotheses); for the population and cluster-score coordinates that cap is **2.3, 2.8, 3.4
-at 63, 84, 96 cells**; clone look-aheads see the hidden climb and their caps grow, but per step computed they stay at
-**≤ 3.9 (one clone) and ≤ 2.4 (16 clones) at 96 cells**, about 10 and 6 at 120 by extrapolation, against the 10³ the
-120-cell question needs. Perturbing real cells at the branch point biases the rate by a factor 0.56–0.72 (63 cells); a uniform
-coin tilt finds nothing (0.018 nats). None of the open numbers was reached; they need exposure on an independent code
-(section "The 120-cell tube"). Measured on the way: four real layers are not enough on a wrapped face, and the more so the larger the face (+0.067 ± 0.009 at 63 cells, +0.115 ± 0.025 at 84,
-36 replications), five are (−0.006 ± 0.013, −0.016 ± 0.024; plain running at 96 cells 19.675 ± 0.071
-against 19.74); splitting rows whose replications hold few deaths' worth read high by half their variance (+0.46 at
-one death's worth, 400 replications), which explains the 96- and 108-cell rows (28 replications at 96 cells pool to
-19.835 ± 0.048 by the ln of the mean rate, gump 19.7405); the loop² 9 tube rows measure
+(median, at 63, 84 and 96 cells), and climbs from the floor (an ordinary state) to e^−3.8, e^−4.7 to −5.3 and e^−5.8
+to −7.5 (two seeds) in the one or two generations before the over-full face is fixed, while every population the
+state determines looks ordinary and the coins look ordinary too: the rarity is paid in the arrangement of the hidden
+layers 2–4 (redrawing layer 4 alone at the moment the boom is fixed divides the death chance by 8, 20, 41 at 63, 84,
+96 cells). The variance gain of any estimator that counts crossings of a level and estimates their death chance is at
+most 1/E[q at the crossing over death paths] (proved under stated hypotheses); for the population and cluster-score
+coordinates that cap is **2.3, 2.8, 3.4 at 63, 84, 96 cells**; clone look-aheads see the hidden climb and their caps
+grow, but per step computed they stay at **≤ 3.9 (one clone) and ≤ 2.4 (16 clones) at 96 cells**, about 10 and 6 at
+120 by extrapolation, against the 10³ the 120-cell question needs. Perturbing real cells at the branch point biases
+the rate by a factor 0.56–0.72 (63 cells); a uniform coin tilt finds nothing (0.018 nats). None of the open numbers
+was reached; they need exposure on an independent code (section "The 120-cell tube"). Measured on the way: four real
+layers are not enough on a wrapped face (+0.067 ± 0.009 at 63 cells, +0.115 ± 0.025 at 84 with 36 replications: the
+excess grows with the face, at 1.5–1.9 errors), five are (−0.006 ± 0.013, −0.016 ± 0.024; plain running of the
+chain at 96 cells 19.675 ± 0.071 against gump's 19.7405); splitting rows whose replications hold few deaths' worth
+read high by half their variance (+0.46 at one death's worth, 400 replications), which explains the 96- and 108-cell
+rows (28 replications at 96 cells pool to 19.835 ± 0.048 by the ln of the mean rate); the loop² 9 tube rows measure
 firewalls, not face deaths; an empty band in a living tube costs 0.213 per cell; the loop² 12 anchors fit
 τ ∝ A·e^(0.191 A) better than a pure exponential (2.2 σ).
 
