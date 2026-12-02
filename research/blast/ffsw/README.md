@@ -146,7 +146,7 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
 - The point of no return read from the stages (63 cells, λ_0 = 11 run): a first descent to ≤ 5, ≤ 3, ≤ 1 cells ends in
   death with probability 0.21, 0.46, 0.86.
 
-## Result 2. Four real layers are not enough on a wrapped face; five are [measured, 63 cells; 84 cells below]
+## Result 2. Four real layers are not enough on a wrapped face; five are [measured, 63 and 84 cells]
 
 Plain running, `ffsw 1 4 21 brute SEED GENS L BIASES` and `ffsw 1 4 21 dens SEED GENS` (rows `data/*brute_1_4_21*.txt`,
 pooled by `summary.py`); anchor 13.1622 ± 0.0007:
@@ -157,6 +157,15 @@ pooled by `summary.py`); anchor 13.1622 ± 0.0007:
 | 5 (coins 0.4056, 0.4345) | 5,936 | 13.1564 ± 0.0130 | −0.006 ± 0.013 | +0.004 ± 0.015 |
 | 6 (coins 0.4345, 0.5172) | 5,939 | 13.1559 ± 0.0130 | −0.006 ± 0.013 | +0.004 ± 0.015 |
 | 8 = gump, this program | 17,872 | 13.1524 ± 0.0075 | −0.010 ± 0.008 | |
+
+**At 84 cells** (wide torus (1,4),(0,28), splitting on Φ with λ_0 = 6, twelve replications each, `ffsw 1 4 28 ffsphi 21 12 4
+0.41582,0.40564 2000000 100000 9 6 0.75` and `… ffsphi 22 12 5 0.40564,0.43455 …`; rows `data/ffsphi_1_4_28_L*.txt`;
+anchor 17.5387 ± 0.0031): four layers 17.6157 ± 0.0361, **+0.077 ± 0.036**; five layers 17.5355 ± 0.0366, **−0.003 ±
+0.037**; four minus five +0.080 ± 0.051. [measured] So five layers are gump at 84 cells too (to ± 0.04), and the
+four-layer excess at 84 cells equals the 63-cell one within its error: whether it grows with the face (+0.067 at 63
+cells would be +0.089 at 84 if it grew in proportion to A) is not decided at this precision; telling the two apart
+needs an error of about 0.01 at 84 cells, i.e. 16 times these runs. (The ln of the mean rate gives 17.6088 ± 0.0346
+and 17.5282 ± 0.0363: the Jensen correction is 0.007.)
 
 The density agent's +0.029 ± 0.023 for four layers was a first sight of the same excess. With five layers the
 face at t+2 is still a function of the real layers alone, which may be why the fifth layer matters (the report's

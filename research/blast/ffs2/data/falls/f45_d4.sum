@@ -1,0 +1,39 @@
+# research/scratch/blast/ffs2/falls/f45_d4.txt
+# R=9 face=45 D=4 coins-read=27 FHI=22 FLO=14 LFATE=12 FREC=22
+# FALLSUM gens 100000 expo 47280345 watched_deaths 2574 any_deaths 18324 lntau_brute 9.8184 falls 222080 (rate per counted lane-generation 4.6971e-03) fates 738927
+unconditional fall rate per exposure lane-generation: 4.6971e-03 (1 in 213); brute ln tau 9.8184 +- 0.0197 (2574 deaths)
+SELF replays (must all be exact): 20 of 20 exact
+redraw: lag k, falls tested, reproduction P(fall at t | X(t-k)) +- se, ratio to the unconditional rate, P(F'(t) <= F(t)), mean F'(t) - F(t)
+  k 1: n 4000  1.0000 +- 0.0000  (1 in 1.0)  ratio 212.90  low 1.000  meanF'-F -13.15
+  k 2: n 4000  0.9544 +- 0.0023  (1 in 1.0)  ratio 203.18  low 0.910  meanF'-F -13.15
+  k 3: n 4000  0.5832 +- 0.0051  (1 in 1.7)  ratio 124.16  low 0.422  meanF'-F -13.15
+  k 4: n 4000  0.1948 +- 0.0031  (1 in 5.1)  ratio 41.46  low 0.147  meanF'-F -13.13
+  k 5: n 4000  0.0412 +- 0.0009  (1 in 24.3)  ratio 8.76  low 0.055  meanF'-F -13.11
+  k 6: n 4000  0.0112 +- 0.0003  (1 in 89.7)  ratio 2.37  low 0.046  meanF'-F -13.09
+replay of the fall's coins C(t-6..t-1) on 64 independent living states: fall rate 4.6719e-03 +- 1.4e-04; same states, fresh coins 4.6484e-03 +- 1.3e-04; difference +2.34e-05 +- 2.0e-04; ratio 1.01 (n 4000 falls)
+  P(F' <= F(t) of the fall) after the replay 0.0023 +- 0.0001; fresh coins 0.0023 +- 0.0001
+coins before a fall: lag, depth, coins n, mean live (expected), z of the mean, mean per-fall deficit in binomial sd
+  lag 1 depth 4: n 9 mean 3.768 (3.751)  z +0.74  deficit +0.012
+  lag 1 depth 5: n 9 mean 3.729 (3.751)  z -0.95  deficit -0.015
+  lag 1 depth 6: n 9 mean 3.715 (3.731)  z -0.70  deficit -0.011
+  lag 2 depth 4: n 9 mean 3.784 (3.751)  z +1.40  deficit +0.022
+  lag 2 depth 5: n 9 mean 3.782 (3.751)  z +1.31  deficit +0.021
+  lag 2 depth 6: n 9 mean 3.748 (3.731)  z +0.71  deficit +0.011
+  lag 3 depth 4: n 9 mean 3.791 (3.751)  z +1.69  deficit +0.027
+  lag 3 depth 5: n 9 mean 3.732 (3.751)  z -0.81  deficit -0.013
+  lag 3 depth 6: n 9 mean 3.745 (3.731)  z +0.62  deficit +0.010
+  lag 4 depth 4: n 9 mean 3.716 (3.751)  z -1.51  deficit -0.024
+  lag 4 depth 5: n 9 mean 3.773 (3.751)  z +0.94  deficit +0.015
+  lag 4 depth 6: n 9 mean 3.736 (3.731)  z +0.21  deficit +0.003
+  lag 5 depth 4: n 9 mean 3.744 (3.751)  z -0.29  deficit -0.005
+  lag 5 depth 5: n 9 mean 3.748 (3.751)  z -0.15  deficit -0.002
+  lag 5 depth 6: n 9 mean 3.731 (3.731)  z +0.01  deficit +0.000
+  lag 6 depth 4: n 9 mean 3.759 (3.751)  z +0.33  deficit +0.005
+  lag 6 depth 5: n 9 mean 3.722 (3.751)  z -1.23  deficit -0.019
+  lag 6 depth 6: n 9 mean 3.731 (3.731)  z +0.00  deficit +0.000
+falls: mean F(t-1) 24.73, F(t) 13.15 (n 4000)
+q(L) = P(watched death before return to >= FREC | first passage to <= L); copies (64 per passage) and the main lane's own outcome (NAT)
+  L 2: passages 4750 (rate 1.005e-04); q 4.6348e-01 +- 6.4e-03 (other 1.3e-02, open 0.0e+00); NAT 2209/4750 = 0.4651; nu*q 4.656e-05 vs brute 5.444e-05; one-generation falls from >= FHI among them 0, their q nan +- nan
+  L 3: passages 8296 (rate 1.755e-04); q 2.9562e-01 +- 4.4e-03 (other 1.6e-02, open 0.0e+00); NAT 2437/8296 = 0.2938; nu*q 5.187e-05 vs brute 5.444e-05; one-generation falls from >= FHI among them 0, their q nan +- nan
+  L 4: passages 13445 (rate 2.844e-04); q 1.8733e-01 +- 2.9e-03 (other 1.6e-02, open 0.0e+00); NAT 2512/13444 = 0.1868; nu*q 5.327e-05 vs brute 5.444e-05; one-generation falls from >= FHI among them 1, their q 6.2500e-02 +- nan
+  L 5: passages 21760 (rate 4.602e-04); q 1.1668e-01 +- 1.8e-03 (other 1.6e-02, open 0.0e+00); NAT 2540/21759 = 0.1167; nu*q 5.370e-05 vs brute 5.444e-05; one-generation falls from >= FHI among them 10, their q 2.8281e-01 +- 1.3e-01

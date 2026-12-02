@@ -16,7 +16,7 @@ example : (ofHull 6 2).A = 0 := by decide +kernel
 /-- No living state of the face chain at even R: `ofHull_face_closed` etc. hold vacuously there. -/
 example (x : (ofHull 4 3).Living (hFace 4)) : False := by
   have e : (2 : ℕ) ^ hFace 4 = 1 := by decide +kernel
-  obtain ⟨⟨v, -⟩, h⟩ := x
+  obtain ⟨⟨v, hv⟩, h⟩ := x
   exact h (by rw [e, Nat.mod_one])
 
 /-! ### 2. H = 0 or D = 0: the wrapped skin is empty -/
