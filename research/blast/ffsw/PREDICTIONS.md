@@ -64,3 +64,9 @@ p(k) = the chance that a clone of the state k generations before a real death, o
 17. The variance gain of the cluster-coordinate splitting over plain running (1 at 63 cells, 3–6 at 84) is above 8 at
     96 cells and above 15 at 108: **45%**; it is below 100 at 108: 85%.
 18. L-test at 84 cells (wide torus (1,4),(0,28), 12 replications each): L = 4 above L = 5 by more than 0.04: 60%.
+
+## Block 6 (05:28 UTC): loop² 9 tubes (3,0),(0,D) by plain running on gump, D = 7, 8, 9, 10 (63, 72, 81, 90 cells)
+
+19. Chords of ln τ_face per cell: 63→72: 0.196 ± 0.004; 72→81: 0.193 ± 0.004; 81→90: 0.191 ± 0.005. The chord 72→81
+    is below the loop² 12 tubes' 0.2019: **85%**. The chord falls from 63→72 to 81→90 by more than 0.002: 60%.
+    ln τ(63 cells) = 12.4 ± 0.3.

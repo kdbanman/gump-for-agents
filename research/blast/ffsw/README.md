@@ -50,29 +50,39 @@ Speed on one core: 3.7 × 10⁷ lane-generations per second for gump at 63 cells
 
 ## The estimator [exact; unbiased for the flux-times-probability form]
 
-Progress coordinate g(X) = the population the face will have at the next generation, a function of the present
-state (layers 0 … 2 of X). It is the earliest coordinate available: the face at t+1 is fixed by X_t, the face at t+2
-by X_t and the coins of time t.
-Basin 𝒜 = {g ≥ λ_A}; interfaces λ_0 > λ_1 > … > λ_m = 0 (λ_0 < λ_A, spacing DLAM).
+Fixed-effort forward flux on a coordinate g of the chain's state, a basin 𝒜 = {g ≥ λ_A} and interfaces
+λ_0 > λ_1 > … > λ_m (the last one = death):
 1. Basin run: 512 lanes from a 0.35 soup, 200 generations of ageing, then G0 generations. A lane is *armed* when it
    is in 𝒜; an armed lane with g ≤ λ_0 is a *crossing*: its state is stored (reservoir of 400,000) and the lane is
    disarmed. Flux Φ = crossings / lane-generations (all lane-generations after ageing; a lane that dies is
    restarted and aged again).
 2. Stage i = 0 … m−1: M trials. Each draws a stored state of interface i uniformly with replacement, loads it into a
    free lane (fresh coins) and runs until g ≤ λ_{i+1} (success: the state is stored for interface i+1) or g ≥ λ_A
-   (failure). A stored state already at or below λ_{i+1} succeeds at once. Exactly M trials are launched and all
-   are run to their end. P̂_i = successes / M.
+   (failure; a trial longer than 3,000 generations is a failure too: the face sits in the immortal class). A stored
+   state already at or below λ_{i+1} succeeds at once. Exactly M trials are launched and all are run to their end.
+   P̂_i = successes / M.
 3. 1/τ̂ = Φ̂ · Π P̂_i.
 
 Why this is right: in the stationary chain with restarts every death has a last visit to 𝒜, after which it crosses
 each interface once without returning; so deaths per generation = (first crossings of λ_0 since 𝒜 per generation) ×
-P(reach 0 before 𝒜 | such a crossing), exactly, whatever the coordinate. The product Π P̂_i with a fixed number of
-trials per stage and uniform resampling is the unnormalised Feynman–Kac particle estimate, which is unbiased for that
-probability given crossing states drawn from the stationary crossing law (Del Moral's theorem for fixed-effort
-splitting; a stage with no success returns rate 0). Φ̂ is a ratio of a count to a fixed time. ln τ̂ then carries the
-Jensen bias −var/2, negligible when the error is small. Errors: REPS independent replications of the whole estimate
-(own basin run each); the program prints the mean and standard error of ln τ̂ and ln of the mean rate.
-The program also prints, per stage, the number of distinct λ_0-ancestors ("roots") of the stored states.
+P(reach death before 𝒜 | such a crossing), exactly, **whatever the coordinate**. The product Π P̂_i with a fixed
+number of trials per stage and uniform resampling is the unnormalised Feynman–Kac particle estimate, unbiased for
+that probability given crossing states drawn from the stationary crossing law (fixed-effort splitting; a stage with
+no success returns rate 0). Φ̂ is a count over a fixed time. ln τ̂ then carries the Jensen bias −var/2, negligible
+when the error is small. Errors: REPS independent replications of the whole estimate (own basin run each); the
+program prints the mean and standard error of ln τ̂ and the ln of the mean rate. It also prints, per stage, the
+number of distinct λ_0-ancestors ("roots") of the stored states: the estimate cannot be better than a plain count of
+that many events.
 
-`research/blast/ffsw/run.sh H K D L REPS G0 M [SEED ZA Z0 DLAM]` measures gump's layer densities for the lattice
-and runs the estimator (λ_A = μ − ZA·σ, λ_0 = μ − Z0·σ of the face population, or absolute values written `=N`).
+Three coordinates were built (all functions of the chain's state, or of the state and independent auxiliary coins):
+- `ffs`: g = the population the face has at the next generation (the state is stored one step back; the face at t+1
+  is a function of X_t, at t+2 of X_t and, for L = 4, of the coins of time t; for L = 5, 6 the face at t+2 is still a
+  function of X_t alone). `run.sh H K D L REPS G0 M SEED ZA Z0 DLAM` (λ_A = μ − ZA·σ, λ_0 = μ − Z0·σ, or `=N`).
+- `ffsphi`: g = Φ = Σ over the clusters of the next face (connected through the 6 in-layer neighbours) of
+  s(size), s = 0.105, 0.456, 1.29, 2.0, 2.55, 3.1, 4.0, 4.6, 5.3, 5.9, 6.5, 7.0 for sizes 1 … 12 and 0.6·size beyond
+  (−ln of the report's chances that a cluster of that size fails to regrow the face, smoothed), Φ = ∞ when the
+  population exceeds PMAX = A/3. `MODE=ffsphi run.sh H K D L REPS G0 M SEED PHIA PHI0 DPHI`.
+- `ffslook`: g = U_t = the smallest face population met by ONE clone of X_t run LK generations on its own coins and
+  then discarded (−1 once the face is dead). (X_t, U_t) is a Markov chain, so the identity holds; a state is stored
+  LK generations before a population interface would see the fall. `ffsw H K D ffslook SEED REPS L BIASES G0 M
+  LAMA LAM0 DLAM LK`.
