@@ -628,6 +628,16 @@ _Last updated 2026-11-14 by the lead._
   A 114, B 99, C 13, D 1. Owed next: pull request 43 merged once CI passes; the site's skin tiles and Version 21
   of the overview; the other session's results of 2026-12-02 when it names a commit (one agent at a time).
 
+  **11:45 UTC 2026-12-02: pull request 43 merged (main is c41b6fd); the overview is at Version 21.** Main now holds the day's
+  reviews (signals SG36/SG41/SG27, Z13/Q4, the other session's skin and strips, the Lean reading), the ledger at 227 claims
+  and the other session's commit 2acf2af under `research/blast/`. The site's plate "What lies beneath a face" has two new
+  tiles and a new "Open" line (four layers are not a threshold; independence, not density; `site/collect/REFRESHES.md`,
+  refresh of 2026-12-02), and the essay's "Coins will do" has a paragraph on the same. Version 21 of the overview was
+  published 11:43 UTC from that source. Pull request 39 (the other session's) is open and not merged as it stands; the
+  findings are in its comment 7344121804 and no reply had come by 11:43 UTC. Owed next: the other session's results of
+  2026-12-02 when it names a commit (one agent at a time); a second program on the 84-cell rows with five and six real
+  layers (CLAIMS X8, the B− part); the owner told of the Fable window running out at about 07:30 UTC.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
