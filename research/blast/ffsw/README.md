@@ -206,7 +206,7 @@ _phi6.txt`): 17.634 ± 0.047 and 17.528 ± 0.035. **Pooled, 24 replications each
 17.616 ± 0.028 and 17.525 ± 0.025 (each replication holds about 25 deaths' worth, so the Jensen excess is under
 0.01). [measured] So five layers are gump at 84 cells too (to ± 0.025), and the four-layer excess at 84 cells, +0.077
 to +0.086 ± 0.029, lies between "constant" (+0.067, the 63-cell value) and "in proportion to A" (+0.089): not decided;
-telling the two apart at two errors needs ± 0.011 at 84 cells, about 7 times these 48 replications.
+telling the two apart at two errors needs ± 0.011 at 84 cells, about 7 times these 24 four-layer replications.
 
 The density agent's +0.029 ± 0.023 for four layers was a first sight of the same excess. With five layers the
 face at t+2 is still a function of the real layers alone, which may be why the fifth layer matters (the report's
