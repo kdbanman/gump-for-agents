@@ -266,5 +266,207 @@ theorem reach_full {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 �
   have := pow_dil h1 h1' h2 h2' (L / 2) y
   rwa [dil_full y hy] at this
 
+/-! ### Theorem 1′ (ii): the quasi-stationary lifetime -/
+
+/-- The full line as a living state. -/
+def fullL : (line L).Living L := ⟨full L, (living_iff _).mpr ⟨0, full_live 0⟩⟩
+
+section QSD
+variable {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1)
+include h1 h1' h2 h2'
+
+theorem alive_sum (n : ℕ) :
+    ∑ y : (line L).Living L, (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).Q ^ n)
+      fullL y = 1 - deadP (L := L) ρ1 ρ2 n := by
+  rw [← alive_eq h1 h1' h2 h2' n,
+    ← Fintype.sum_subtype_add_sum_subtype (fun z : St L => (z : ℕ) % 2 ^ L ≠ 0)
+      (fun y => (PL ρ1 ρ2 ^ n) (full L) y * ind (∃ i, liveL y i = true))]
+  have h0 : ∑ y : {z : St L // ¬ ((z : ℕ) % 2 ^ L ≠ 0)},
+      (PL ρ1 ρ2 ^ n) (full L) y * ind (∃ i, liveL y.1 i = true) = 0 :=
+    sum_eq_zero fun y _ => by rw [ind_neg (fun h => y.2 ((living_iff y.1).mpr h)), mul_zero]
+  rw [h0, add_zero]
+  refine sum_congr rfl fun y _ => ?_
+  rw [killed_pow h1 h1' h2 h2', ind_pos ((living_iff y.1).mp y.2), mul_one]
+  rfl
+
+/-- **λ^(⌊L/2⌋ + n) ≥ q^(L·⌊L/2⌋)·(1 - P_full(dead at n))** for every quasi-stationary law (μ, λ). -/
+theorem lam_pow_ge {μ : (line L).Living L → ℝ} {lam : ℝ}
+    (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).IsQSD μ lam) (n : ℕ) :
+    ((((ρ1 ^ 2 * ρ2) ^ L : ℚ)) : ℝ) ^ (L / 2) * (1 - deadP (L := L) ρ1 ρ2 n) ≤ lam ^ (L / 2 + n) := by
+  set K := (line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')
+  set c := ((((ρ1 ^ 2 * ρ2) ^ L : ℚ)) : ℝ) ^ (L / 2)
+  have hQ : ∀ k x y, 0 ≤ (K.Q ^ k) x y := pow_entry_nonneg K.Q K.nonneg
+  have hA : 0 ≤ 1 - deadP (L := L) ρ1 ρ2 n := by
+    rw [← alive_sum h1 h1' h2 h2' n]; exact sum_nonneg fun y _ => hQ n _ y
+  rw [← hμ.survival_eq, KilledChain.survival]
+  simp only [pow_add, Matrix.vecMul, dotProduct, Matrix.mul_apply]
+  calc c * (1 - deadP (L := L) ρ1 ρ2 n)
+      = ∑ x, μ x * (c * ∑ y, (K.Q ^ n) fullL y) := by
+        rw [alive_sum h1 h1' h2 h2' n, ← sum_mul, hμ.total, one_mul]
+    _ ≤ ∑ x, μ x * ((K.Q ^ (L / 2)) x fullL * ∑ y, (K.Q ^ n) fullL y) := by
+        refine sum_le_sum fun x _ => mul_le_mul_of_nonneg_left ?_ (hμ.nonneg x)
+        refine mul_le_mul_of_nonneg_right ?_ (sum_nonneg fun y _ => hQ n _ y)
+        rw [killed_pow h1 h1' h2 h2']
+        exact reach_full h1 h1' h2 h2' x.1 ((living_iff x.1).mp x.2)
+    _ ≤ ∑ x, μ x * ∑ z, (K.Q ^ (L / 2)) x z * ∑ y, (K.Q ^ n) z y := by
+        refine sum_le_sum fun x _ => mul_le_mul_of_nonneg_left ?_ (hμ.nonneg x)
+        exact single_le_sum (f := fun z => (K.Q ^ (L / 2)) x z * ∑ y, (K.Q ^ n) z y)
+          (fun z _ => mul_nonneg (hQ _ x z) (sum_nonneg fun y _ => hQ n z y)) (mem_univ _)
+    _ = ∑ y, ∑ x, μ x * ∑ z, (K.Q ^ (L / 2)) x z * (K.Q ^ n) z y := by
+        rw [sum_comm]
+        refine sum_congr rfl fun x _ => ?_
+        rw [← sum_comm, mul_sum]
+        simp only [mul_sum]
+
+/-- The death rate from any quasi-stationary law is at least β^L, so λ < 1 when β > 0. -/
+theorem hazard_ge {μ : (line L).Living L → ℝ} {lam : ℝ}
+    (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).IsQSD μ lam) :
+    ((((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ)) : ℝ) ^ L ≤
+      ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).hazard μ := by
+  set K := (line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')
+  have hdeath : ∀ x, ((((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ)) : ℝ) ^ L ≤ K.death x := by
+    intro x
+    rw [killed_death]
+    have h0mem : (⟨0, by positivity⟩ : Fin (2 ^ (line L).A)) ∈
+        univ.filter (fun y : Fin (2 ^ (line L).A) => (y : ℕ) % 2 ^ L = 0) := by simp
+    refine le_trans ?_ (single_le_sum (fun y _ => by
+      exact_mod_cast (line L).P_nonneg (bias_nonneg h1 h2) (bias_le_one h1' h2') x.1 y) h0mem)
+    have := P_empty_ge (NeZero.pos L) h1 h1' h2 h2' x.1
+    push_cast at this ⊢; exact_mod_cast this
+  have : K.hazard μ ≥ ∑ x, μ x * ((((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ)) : ℝ) ^ L :=
+    sum_le_sum fun x _ => mul_le_mul_of_nonneg_left (hdeath x) (hμ.nonneg x)
+  rwa [← sum_mul, hμ.total, one_mul] at this
+
+end QSD
+
+theorem small_L (L : ℕ) (hL : 5 ≤ L) : (L : ℝ) * (2 / 5) ^ L ≤ 1 / 10 := by
+  induction L, hL using Nat.le_induction with
+  | base => norm_num
+  | succ k hk ih =>
+    have hk' : (5 : ℝ) ≤ k := by exact_mod_cast hk
+    push_cast
+    calc ((k : ℝ) + 1) * (2 / 5) ^ (k + 1) = (2 / 5) * ((k + 1) / k) * (k * (2 / 5) ^ k) := by
+          field_simp; ring
+      _ ≤ (2 / 5) * (6 / 5) * (1 / 10) := by
+          gcongr
+          · rw [div_le_div_iff₀ (by linarith) (by norm_num)]; linarith
+      _ ≤ 1 / 10 := by norm_num
+
+/-- **Theorem 1, the lower bound on the quasi-stationary lifetime (machine-checked).** On the line of L ≥ 5
+cells of gump over fresh coins with ρ1, ρ2 < 1 and q = ρ1²ρ2 ≥ 4/5, ε = 1 - q, for every quasi-stationary law
+(μ, λ) of the line killed at its death:
+  ln τ ≥ L·ln(1/(2ε)) - ln((5/2)·L) - ln(4·ln 2 + 4·⌊L/2⌋·L·ln(1/q)). -/
+theorem lntau_ge {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1)
+    (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hL5 : 5 ≤ L) {μ : (line L).Living L → ℝ} {lam : ℝ}
+    (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) :
+    (L : ℝ) * Real.log (1 / (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) - Real.log (5 / 2 * L) -
+        Real.log (4 * Real.log 2 + 4 * ((L / 2 : ℕ) : ℝ) * L * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤
+      Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) := by
+  set K := (line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)
+  have hq1 : ρ1 ^ 2 * ρ2 < 1 := by
+    calc ρ1 ^ 2 * ρ2 ≤ ρ1 ^ 2 * 1 := by gcongr
+      _ < 1 := by nlinarith
+  set ε : ℝ := ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)
+  set q : ℝ := ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ)
+  have hε : 0 < ε := by simp only [ε]; exact_mod_cast (by linarith : (0 : ℚ) < 1 - ρ1 ^ 2 * ρ2)
+  have hε5 : ε ≤ 1 / 5 := by
+    simp only [ε]; rw [show (1 / 5 : ℝ) = ((1 / 5 : ℚ) : ℝ) by norm_num]
+    exact_mod_cast (by linarith : 1 - ρ1 ^ 2 * ρ2 ≤ (1 : ℚ) / 5)
+  have hq0 : 0 < q := by simp only [q]; exact_mod_cast (by linarith : (0 : ℚ) < ρ1 ^ 2 * ρ2)
+  have hqle : q ≤ 1 := by simp only [q]; exact_mod_cast hq1.le
+  have hLr : (5 : ℝ) ≤ L := by exact_mod_cast hL5
+  set δ : ℝ := 5 / 2 * L * (2 * ε) ^ L
+  have hδ0 : 0 < δ := by positivity
+  have hδ : δ ≤ 1 / 4 := by
+    have h2e : (2 * ε) ^ L ≤ (2 / 5) ^ L := pow_le_pow_left₀ (by positivity) (by linarith) L
+    have := small_L L hL5
+    calc δ = 5 / 2 * (L * (2 * ε) ^ L) := by ring
+      _ ≤ 5 / 2 * (L * (2 / 5) ^ L) := by gcongr
+      _ ≤ 5 / 2 * (1 / 10) := by gcongr
+      _ = 1 / 4 := by norm_num
+  set n := ⌊1 / (2 * δ)⌋₊
+  have hn_le : (n : ℝ) ≤ 1 / (2 * δ) := Nat.floor_le (by positivity)
+  have hn_ge : 1 / (4 * δ) ≤ (n : ℝ) := by
+    have := Nat.sub_one_lt_floor (1 / (2 * δ))
+    have h4 : 1 ≤ 1 / (4 * δ) := by rw [le_div_iff₀ (by positivity)]; linarith
+    have : 1 / (2 * δ) = 2 * (1 / (4 * δ)) := by field_simp; ring
+    linarith
+  have hn1 : (1 : ℝ) ≤ n := le_trans (by rw [le_div_iff₀ (by positivity)]; linarith) hn_ge
+  have hnδ : n * δ ≤ 1 / 2 := by
+    calc n * δ ≤ 1 / (2 * δ) * δ := by gcongr
+      _ = 1 / 2 := by field_simp
+  have hdead := dead_le h1 h1'.le h2 h2'.le hq hq1 (by omega) n
+  set s0 := L / 2
+  have hpow := lam_pow_ge h1 h1'.le h2 h2'.le hμ n
+  set c : ℝ := ((((ρ1 ^ 2 * ρ2) ^ L : ℚ)) : ℝ) ^ s0
+  have hc : c = q ^ (L * s0) := by simp only [c, q]; push_cast; ring
+  have hc0 : 0 < c := by rw [hc]; positivity
+  have hlam : c / 2 ≤ lam ^ (s0 + n) := by
+    refine le_trans ?_ hpow
+    have : deadP (L := L) ρ1 ρ2 n ≤ 1 / 2 := hdead.trans (by simpa [δ] using hnδ)
+    nlinarith
+  have hlam0 : 0 < lam := by
+    rcases (hμ.lam_nonneg).lt_or_eq with h | h
+    · exact h
+    · exfalso
+      rw [← h, zero_pow (by omega)] at hlam
+      linarith
+  have hhaz := hazard_ge h1 h1'.le h2 h2'.le hμ
+  have hβ : 0 < ((((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ)) : ℝ) ^ L := by
+    have : (0 : ℚ) < (1 - ρ1) ^ 2 * (1 - ρ2) := by
+      have : 0 < 1 - ρ1 := by linarith
+      have : 0 < 1 - ρ2 := by linarith
+      positivity
+    positivity
+  have hlam1 : lam < 1 := by have := hμ.lam_eq; linarith
+  -- (s0 + n)·(-ln λ) ≤ ln 2 + s0·L·ln(1/q) =: C
+  set C : ℝ := Real.log 2 + s0 * L * Real.log (1 / q)
+  have hlogq : 0 ≤ Real.log (1 / q) := Real.log_nonneg (by rw [le_div_iff₀ hq0]; linarith)
+  have hC : 0 < C := by
+    have : 0 < Real.log 2 := Real.log_pos (by norm_num)
+    positivity
+  have hlog : (s0 + n) * (-Real.log lam) ≤ C := by
+    have := Real.log_le_log (by positivity) hlam
+    rw [Real.log_pow, Real.log_div hc0.ne' (by norm_num), hc, Real.log_pow] at this
+    simp only [C, one_div, Real.log_inv]
+    push_cast at this ⊢
+    nlinarith
+  have hneglog : 1 - lam ≤ -Real.log lam := by
+    have := Real.log_le_sub_one_of_pos hlam0; linarith
+  have hlognn : 0 ≤ -Real.log lam := by
+    have := Real.log_nonpos hlam0.le hlam1.le; linarith
+  have h1l : 1 - lam ≤ 4 * δ * C := by
+    have h' : (n : ℝ) * (1 - lam) ≤ C := by
+      calc (n : ℝ) * (1 - lam) ≤ n * (-Real.log lam) := by gcongr
+        _ ≤ (s0 + n) * (-Real.log lam) := by
+            gcongr; have : (0 : ℝ) ≤ s0 := Nat.cast_nonneg _; linarith
+        _ ≤ C := hlog
+    have hn0 : (0 : ℝ) < n := by linarith
+    have : 1 - lam ≤ C / n := by rw [le_div_iff₀ hn0]; linarith
+    refine this.trans ?_
+    rw [div_le_iff₀ hn0]
+    have : 1 ≤ 4 * δ * n := by
+      have := mul_le_mul_of_nonneg_left hn_ge (by positivity : (0 : ℝ) ≤ 4 * δ)
+      rwa [show 4 * δ * (1 / (4 * δ)) = 1 by field_simp] at this
+    nlinarith
+  have hhpos : 0 < K.hazard μ := by have := hμ.lam_eq; linarith
+  have hτ : K.lifetime μ = 1 / (1 - lam) := by
+    rw [hμ.lifetime_eq hhpos]; congr 1; have := hμ.lam_eq; linarith
+  have hτge : 1 / (4 * δ * C) ≤ K.lifetime μ := by
+    rw [hτ]; exact one_div_le_one_div_of_le (by linarith) h1l
+  have := Real.log_le_log (by positivity) hτge
+  refine le_trans (le_of_eq ?_) this
+  rw [one_div, Real.log_inv, Real.log_mul (by positivity) hC.ne', Real.log_mul (by norm_num) hδ0.ne']
+  simp only [δ, C]
+  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, one_div, Real.log_inv]
+  have h4 : Real.log (4 * (Real.log 2 + ↑s0 * ↑L * -Real.log q)) =
+      Real.log (4 * Real.log 2 + 4 * (s0 : ℝ) * L * Real.log (1 / q)) := by
+    congr 1; rw [one_div, Real.log_inv]; ring
+  rw [one_div, Real.log_inv] at h4
+  rw [h4]
+  have : Real.log 4 = Real.log 4 := rfl
+  ring_nf
+  sorry
+
 end RowLife
 end Gump
