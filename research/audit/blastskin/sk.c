@@ -37,6 +37,7 @@
  *       AGE lower_edge exposure d0 d0+...+d7        the same by the age of the hull
  *     env SK_ONLY0=1: only the watched face is looked at (a life ends when it is empty); cells of the other faces
  *         may then be in N.  Used for "the face and d - 1 layers over a bath": N = every cell at depth >= d.
+ *     env SK_NF=2: only faces 0 and 1 are looked at (a slab vessel: its two faces).
  *     env SK_RELEVANT=1: coins are drawn only for the cells of N that have a real neighbour (the others are never
  *         read by a real cell, so the law of the real cells is the same; they are left as they are).
  *     env SK_DENS=k SK_DENSOUT=file: every k-th generation add each cell's live hulls among the counted ones;
@@ -173,7 +174,7 @@ int main(int argc, char **argv) {
   Nc = malloc(sizeof(int) * n); Nt = malloc(sizeof(int) * n); real = malloc(sizeof(int) * n);
   M = getenv("SK_M") ? atoi(getenv("SK_M")) : 0;
   int only0 = getenv("SK_ONLY0") ? atoi(getenv("SK_ONLY0")) : 0, relevant = getenv("SK_RELEVANT") ? atoi(getenv("SK_RELEVANT")) : 0;
-  int nfw = only0 ? 1 : 8, nNall = 0;
+  int nfw = only0 ? 1 : (getenv("SK_NF") ? atoi(getenv("SK_NF")) : 8), nNall = 0;   /* SK_NF=2: a slab (faces 0 and 1) */
   int *pt = malloc(sizeof(int) * (n + 1));
   for (int i = 0; i < n; i++) pt[i] = RD();
   pt[n] = 0;                                              /* the outside: not a real cell */
@@ -327,7 +328,7 @@ int main(int argc, char **argv) {
              (unsigned long long)ties, (unsigned long long)young, (unsigned long long)settled, (unsigned long long)frozen,
              (unsigned long long)dips, (unsigned long long)cdip, (unsigned long long)nhit1, (unsigned long long)chit1,
              (unsigned long long)popsum, H);
-      if (only0 || relevant) printf("OPT only0 %d relevant %d coins_drawn %d\n", only0, relevant, nN);
+      if (only0 || relevant || nfw != 8) printf("OPT only0 %d relevant %d coins_drawn %d nf %d\n", only0, relevant, nN, nfw);
       u64 tE[NAB]; memcpy(tE, aE, sizeof(tE));
       for (int r = 0; r < NREP; r++) age_exposure(tE, g - born[r], burn);
       for (int k = 0; k < NAB; k++) if (tE[k]) printf("AGE %llu %llu %llu %llu\n", (unsigned long long)aedge[k],

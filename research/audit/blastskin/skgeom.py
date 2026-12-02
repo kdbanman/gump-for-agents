@@ -5,6 +5,8 @@
   oracle's twelve offsets, a neighbour outside the hull is dead.  Face f is s_f.p = R for the sign pattern s_f
   (f = 0 is (+,+,+), the watched face); depth of p under face f = (R - s_f.p) / 2, so a face's own cells have depth 0.
 
+  slab s<h>-<k>-<d>: a wrapped face, 8 layers on a torus (see slab()); R below may be such a name, e.g. s1-4-21.
+
   python3 skgeom.py vessel R                  writes scratch/audit_skin/hull_R.bin, prints the layer sizes
   python3 skgeom.py plan R DW DO OUT [--dens FILE] [--key depth|orbit] [--shift X] [--fair] [--p P]
       N = cells at depth >= DW under face 0 and >= DO under each of faces 1..7 (DW = 0: no coins, gump).
@@ -44,8 +46,49 @@ def hull(R):
     return cells, nb, dep
 
 
+def slab(h, k, d, T=8):
+    """A wrapped face: T {111} layers t = (x+y+z-1)/2 = 0..T-1, periodic under the cube steps (a, b, -a-b) for (a, b)
+    in Z(h,k) + Z(0,d); 3hd cells a layer.  The construction is the lead's (research/audit/blast/geom.py, slab).
+    Face 0 is layer 0; the other face is layer T-1 (dep columns 1..7 all hold the depth under it)."""
+    def key(p):
+        x, y, z = p
+        t = (x + y + z - 1) // 2
+        m = x // (2 * h)
+        x -= 2 * h * m; y -= 2 * k * m
+        y %= 2 * d
+        return (x, y, 2 * t + 1 - x - y)
+    cells = []
+    for t in range(T):
+        for x in range(2 * h):
+            for y in range(2 * d):
+                p = (x, y, 2 * t + 1 - x - y)
+                if sum(c % 2 for c in p) == 1:
+                    assert key(p) == p
+                    cells.append(p)
+    idx = {p: i for i, p in enumerate(cells)}
+    n = len(cells)
+    assert n == 3 * h * d * T
+    nb = np.full((n, 12), n, np.int32)
+    for i, p in enumerate(cells):
+        a = [q for q in range(3) if p[q] % 2][0]
+        for j, o in enumerate(oracle.offsets(a)):
+            q = tuple(u + v for u, v in zip(p, o))
+            if 0 <= (sum(q) - 1) // 2 < T:
+                nb[i, j] = idx[key(q)]
+    t = np.array([(sum(p) - 1) // 2 for p in cells], np.int32)
+    dep = np.stack([t] + [T - 1 - t] * 7, 1).astype(np.int32)
+    return cells, nb, dep, key
+
+
+def get(spec):
+    """spec: an odd integer R (hull) or 's<h>-<k>-<d>' (slab torus of 8 layers)."""
+    if str(spec).startswith('s'):
+        return slab(*[int(v) for v in str(spec)[1:].split('-')])[:3]
+    return hull(int(spec))
+
+
 def write_vessel(R, nb=None, name=None):
-    cells, nb0, dep = hull(R)
+    cells, nb0, dep = get(R)
     nb = nb0 if nb is None else nb
     os.makedirs(SCR, exist_ok=True)
     path = os.path.join(SCR, (name or f'hull_{R}') + '.bin')
@@ -72,7 +115,7 @@ def read_dens(path):
 
 
 def plan(R, DW, DO, dens=None, key='depth', shift=0.0, fair=False, p=None):
-    cells, nb, dep = hull(R)
+    cells, nb, dep = get(R)
     inN = region(dep, DW, DO)
     T = -np.ones(len(cells), np.int32)
     groups = {}
@@ -97,14 +140,14 @@ def write_plan(path, T):
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'vessel':
-        R = int(sys.argv[2])
+        R = sys.argv[2]
         path, cells, nb, dep = write_vessel(R)
-        full = [int((dep[:, 0] == k).sum()) for k in range(R + 1)]
-        core = [int(((dep[:, 0] == k) & (dep[:, 1:].min(1) >= 3)).sum()) for k in range(R + 1)]
+        full = [int((dep[:, 0] == k).sum()) for k in range(dep[:, 0].max() + 1)]
+        core = [int(((dep[:, 0] == k) & (dep[:, 1:].min(1) >= 3)).sum()) for k in range(dep[:, 0].max() + 1)]
         print(f'{path}: n {len(cells)}; cells at depth k under face 0, k = 0..{R}: {full}; of them at depth >= 3 under '
               f'the other seven: {core}')
     elif cmd == 'plan':
-        R, DW, DO, out = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+        R, DW, DO, out = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
         a = sys.argv[6:]
         opt = lambda f, d=None: (a[a.index(f) + 1] if f in a else d)
         dens = read_dens(opt('--dens')) if '--dens' in a else None
