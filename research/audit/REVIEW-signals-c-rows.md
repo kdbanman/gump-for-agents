@@ -354,8 +354,8 @@ catalogue. **"None found" is a statement about these samples; it is not "none ex
 
 ## 5. Not checked
 
-- **SG36.** An UNSAT certificate for either enumeration (three solvers' encodings agree on the lists; none
-  certifies completeness). What the 833 other guns leave further than 76 units below the gun. All
+- **SG36.** A certificate of completeness for either list (three encodings and two solvers agree on them; none
+  writes an UNSAT proof). What the 833 other guns leave further than 76 units below the gun. All
   867 guns on the oracle itself. Lines with the other 33 guns at N other than 80, and with ends other than 70 at N
   other than 80; ends at C = 39; lines with a gun that is not one of the 34 (the review's "with gun 4: debris").
   The review's `where` on the line (signals at other places and times, U, E followed by holes) and the riders of
