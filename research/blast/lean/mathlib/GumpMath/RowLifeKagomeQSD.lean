@@ -478,7 +478,7 @@ theorem lntau_of_deadR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 
   have hτge : 1 / (4 * δ * C) ≤ K.lifetime μ := by
     rw [hτ]; exact one_div_le_one_div_of_le (by linarith) h1l
   have hfin := Real.log_le_log (by positivity) hτge
-  have h4C : 4 * Real.log 2 + 4 * (N : ℝ) * N * Real.log (1 / q) = 4 * C := by simp only [C]
+  have h4C : 4 * Real.log 2 + 4 * (N : ℝ) * N * Real.log (1 / q) = 4 * C := by simp only [C]; ring
   have hlast : Real.log (1 / (4 * δ * C)) = -(Real.log δ + Real.log (4 * C)) := by
     rw [one_div, Real.log_inv, show 4 * δ * C = δ * (4 * C) by ring, Real.log_mul hδ0.ne' (by positivity)]
   rw [h4C]
