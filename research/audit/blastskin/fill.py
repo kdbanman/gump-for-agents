@@ -14,6 +14,7 @@ collect.py computes from rows.txt, so that the review's numbers are the rows'.  
   {DX:tag|ctl}         ln tau of tag's watched face minus ln tau of ctl over all its faces
   {ANCHOR} {ANCHORI} {HULLEXP}
   {DD:a|b}             ln tau of a's watched face minus ln tau of b's watched face
+  {DD8:a|b}            the same over all faces of each (no control enters)
   {RAT8:a|b}           Delta of a over Delta of b (all faces of each);  {PC8:a|} Delta of a per replaced cell, 10^-4
 """
 import math, os, re, sys
@@ -120,8 +121,18 @@ def dd(m):
     return pm(v - w, math.hypot(e, f), True)
 
 
+def dd8(m):
+    """{DD8:a|b}: ln tau over all faces of a minus the same of b (no control enters)."""
+    a, b = pool.get(m.group(1)), pool.get(m.group(2))
+    if a is None or b is None:
+        return '(not run)'
+    v, e, _ = C.lt(a, True); w, f, _ = C.lt(b, True)
+    return pm(v - w, math.hypot(e, f), True)
+
+
 s = open(os.path.join(HERE, 'review.tmpl.md')).read()
 s = re.sub(r'\{DD:([A-Za-z0-9_\-]+)\|([A-Za-z0-9_\-]+)\}', dd, s)
+s = re.sub(r'\{DD8:([A-Za-z0-9_\-]+)\|([A-Za-z0-9_\-]+)\}', dd8, s)
 s = re.sub(r'\{(RAT8|PC8):([A-Za-z0-9_\-]+)\|([A-Za-z0-9_\-]*)\}', rat, s)
 s = re.sub(r'\{DX:([A-Za-z0-9_\-]+)\|([A-Za-z0-9_\-]+)\}', dx, s)
 s = re.sub(r'\{([A-Z0-9]+):([A-Za-z0-9_\-]+)\}', tok, s)
