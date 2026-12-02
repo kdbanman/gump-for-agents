@@ -2,7 +2,7 @@
 research/blast/four: the exact layer facts behind "why four layers", against `Gump.step`.
 
 Core Lean only (no Mathlib); imports the blast's core package (`research/blast/lean/Gump`).
-Check:  cd research/blast/lean && lake env lean ../four/Four.lean      (prints only the axioms of the three
+Check:  cd research/blast/lean && lake env lean ../four/Four.lean      (prints only the axioms of the four
         theorems named at the end: Lean's standard ones; an error or a `sorry` warning would be printed too)
 
 Depth under a face with outward diagonal `d`: a cell `q` is `k` layers deeper than `p` iff
@@ -13,7 +13,9 @@ Depth under a face with outward diagonal `d`: a cell `q` is `k` layers deeper th
 * `far_shares_none`   a cell and that neighbour have no common neighbour (the link closes no triangle);
 * `two_down`          two neighbour steps go eight units down only by `far` twice;
 * `two_steps_tip`     the state of a cell after two generations depends on the cells four or more layers
-                      below it only through ONE cell, `p + far + far`.
+                      below it only through ONE cell, `p + far + far`;
+* `far_late_invisible` what the far cell holds now does not reach, in one generation, any other neighbour of
+                      the cell: the rest of the reader's count is no function of the far cell one generation ago.
 -/
 import Gump.Basic
 import Gump.Layers
@@ -121,6 +123,38 @@ theorem two_steps_tip (d : Diag) (c c' : Config) (p : Pt)
       exact htip
     · exact h _ (by rw [Diag.dot_add, Diag.dot_add]; omega)
 
+theorem Pt.ext' (u v : Pt) (hx : u.x = v.x) (hy : u.y = v.y) (hz : u.z = v.z) : u = v := by
+  cases u; cases v; simp_all
+
+/-- No two neighbour steps lead from a cell to its neighbour two layers down (whatever the orientation of
+the cell in between): the far link is the only walk of length ≤ 2 between the two cells. -/
+theorem far_not_two_steps (a a' : Axis) (d : Diag) :
+    ∀ o1 ∈ offsets a, ∀ o2 ∈ offsets a', o1 + o2 ≠ far a d := by
+  obtain ⟨sx, sy, sz⟩ := d
+  cases a <;> cases a' <;> cases sx <;> cases sy <;> cases sz <;> decide
+
+/-- **A far cell one generation late is invisible to the rest of the reader's neighbourhood.** If two
+configurations differ at most at the far cell `q = p + far` of `p`, then one generation later every other
+neighbour of `p` has the same state in both: the eleven cells that `p` counts besides `q` are no function
+of what `q` held a generation earlier. (For an edge-sharing neighbour this is false: two of the eleven
+read it.) -/
+theorem far_late_invisible (d : Diag) (c c' : Config) (p : Pt)
+    (h : ∀ r, r ≠ p + far p.axis d → c r = c' r) :
+    ∀ s ∈ nbrs p, s ≠ p + far p.axis d → step c s = step c' s := by
+  intro s hs hne
+  obtain ⟨o1, ho1, rfl⟩ := List.mem_map.1 hs
+  apply step_congr (h _ hne)
+  intro r hr
+  obtain ⟨o2, ho2, rfl⟩ := List.mem_map.1 hr
+  apply h
+  intro heq
+  have hx := congrArg Pt.x heq
+  have hy := congrArg Pt.y heq
+  have hz := congrArg Pt.z heq
+  simp only [Pt.add_x, Pt.add_y, Pt.add_z] at hx hy hz
+  exact far_not_two_steps p.axis (p + o1).axis d o1 ho1 o2 ho2
+    (Pt.ext' _ _ (by simp only [Pt.add_x]; omega) (by simp only [Pt.add_y]; omega) (by simp only [Pt.add_z]; omega))
+
 /-- In words of the coin chains: a cell at depth `k` reads no cell deeper than `k + 2`, and exactly one
 at depth `k + 2`. So with coins from depth 4 on, the cells the face reads (depths 0, 1, 2) read coins
 only at depth 2, one coin each, through a link that closes no triangle; with coins from depth 5 on they
@@ -133,3 +167,4 @@ end Gump.Four
 #print axioms Gump.Four.two_steps_tip
 #print axioms Gump.Four.far_shares_none
 #print axioms Gump.Four.far_unique
+#print axioms Gump.Four.far_late_invisible
