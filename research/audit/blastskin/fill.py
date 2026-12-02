@@ -93,13 +93,13 @@ def tok(m):
         return f'{p["frozen"]:,}'
     if x == 'SET':
         return f'{p["settled"]:,}'
-    if x == 'HAZ':
+    if x in ('HAZ', 'HAZ4'):
         s = C.sym(p); tot = (sum(p['d'][:p['nf']]) if s else p['d'][0]) / p['E']; out = []
         for a in sorted(p['age']):
             E, d0, da = p['age'][a]; dd = da if s else d0
             if dd >= 20:
                 out.append(f'{dd / E / tot:.3f} ± {1 / math.sqrt(dd):.3f}')
-        return ', '.join(out)
+        return ', '.join(out[:4] if x == 'HAZ4' else out)
     return m.group(0)
 
 

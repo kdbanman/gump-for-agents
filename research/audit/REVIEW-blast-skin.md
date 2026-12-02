@@ -30,8 +30,8 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 | d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: +0.0009 ± 0.0013 / +0.0205 ± 0.0055 / +0.016 ± 0.023; 8: +0.0031 ± 0.0006 / +0.0222 ± 0.0028 / +0.056 ± 0.011 | **stands with a correction**: their rows are reproduced; the excess is not zero (0.3% at 45 cells, 2% at 63, their +0.016 was it) and grows with the face |
 | d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | 63 cells: +0.0076 ± 0.0075 (A), +0.0033 ± 0.0036 (8) | **stands** at 63 cells (zero to ± 0.005) |
 | 84 cells (not measured by them) | | A, d = 4: +0.016 ± 0.023. 8: d = 4 +0.056 ± 0.011, d = 5 +0.033 ± 0.013, d = 6 +0.029 ± 0.011 | **new**: four layers are not enough in the eight-face chain, and five or six are no better; column A does not decide |
-| bias ± 0.01 at d = 4 changes nothing | 45: +0.003, +0.001 ± 0.004; 63 (+0.01): +0.019 ± 0.021 | 45: +0.0002 ± 0.0026, +0.0054 ± 0.0026; 63: not run | **stands** at ± 0.01; not at ± 0.05 (below) |
-| death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | 0.7718 ± 0.0005 / 0.7683 ± 0.0019 against 0.7717 ± 0.0004 / 0.7742 ± 0.0021 | **stands** to ± 0.005 |
+| bias ± 0.01 at d = 4 changes nothing | 45: +0.003, +0.001 ± 0.004; 63 (+0.01): +0.019 ± 0.021 | 45: +0.0002 ± 0.0026, +0.0054 ± 0.0026; 63: not run | **stands** (45 cells); ± 0.05 moves ln τ by under 0.01 (section 4) |
+| death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | 0.7718 ± 0.0005 / 0.7683 ± 0.0019 against 0.7717 ± 0.0004 / 0.7742 ± 0.0021 | **stands** at 45 cells; at 63 cells 0.006 lower, 1.5 errors |
 | the wrapped face agrees | +0.003 ± 0.005 / +0.029 ± 0.023 | +0.0633 ± 0.0017 / +0.0559 ± 0.0070 | **does not stand**: their 45-cell reference holds settled hulls that never die |
 | reading: "a finite Markov chain per face" (the face and three layers over a bath) | conjectured | with the rim in the bath too: +0.0477 ± 0.0026 / +0.0880 ± 0.0077 (45 / 63 cells) | **does not stand** as worded; what d = 4 keeps is the whole surface of the hull, four layers deep |
 | density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | +0.678 ± 0.016 / +0.535 ± 0.015 | **stands** |
@@ -159,11 +159,9 @@ against the independent control is given beside it. Seeds at the smaller sizes: 
 | 8, d = 6 [B13_d6] | 6 | 9,495 | 18.168 ± 0.010 | +0.029 ± 0.011 | +0.034 ± 0.013 |
 | **A, d = 4** [A13_d4] | 234 | 2,004 | 18.155 ± 0.022 | **+0.016 ± 0.023** | +0.021 ± 0.023 |
 
-Seeds: B13_d4 χ² 0.9 on 2, B13_d5 0.2 on 1, A13_d4 1.6 on 2, gump 1.0 on 2. Hazard by the hull's age
-(bins from 3 × 10⁴ generations up, ratio to the pooled rate), B13_d4: 0.928 ± 0.224, 0.985 ± 0.116, 0.999 ± 0.069, 1.063 ± 0.037, 0.990 ± 0.024, 0.996 ± 0.017, 1.004 ± 0.020, 0.910 ± 0.069; B13_d5: 1.055 ± 0.135, 0.933 ± 0.085, 0.955 ± 0.046, 1.018 ± 0.029, 0.990 ± 0.020, 1.013 ± 0.024, 1.061 ± 0.085. No control
-enters the differences between coin rows: four layers minus six +0.027 ± 0.015, five minus six
-+0.004 ± 0.016, four minus five +0.023 ± 0.016; and the six-cell row is itself a control run through the
-coin code: against this directory's gump rows alone it reads +0.038 ± 0.016.
+Seeds: B13_d4 χ² 0.9 on 2, B13_d5 0.2 on 1, B13_d6 1.5 on 2, A13_d4 1.6 on 2, gump
+1.0 on 2. The eight faces' death counts against their mean: χ² on 7 of 10.0 (gump), 13.7 (S13_d3), 3.4 (B13_d4), 17.1 (B13_d5, two seeds; the highest of any row here) and about 7 (B13_d6). `settled` and
+`frozen` are 0 in all of them. Hazard by the hull's age: section 6.2.
 
 **Reading of the 84-cell rows** [measured]:
 
@@ -219,12 +217,15 @@ coin code: against this directory's gump rows alone it reads +0.038 ± 0.016.
 | gump's density (0.4145 to 0.4168) [A9_d4] | +0.0009 ± 0.0013 | 617,280 | |
 | every bias − 0.01 [A9_d4m] | +0.0002 ± 0.0026 | 154,441 | -0.0007 ± 0.0028 |
 | every bias + 0.01 [A9_d4p] | +0.0054 ± 0.0026 | 153,605 | +0.0045 ± 0.0029 |
-| every bias − 0.05 [A9_d4m5] | (not run) | (not run) | (not run) |
-| every bias + 0.05 [A9_d4p5] | (not run) | (not run) | (not run) |
-| fair coins, 0.5 [A9_d4f] | (not run) | (not run) | (not run) |
+| every bias − 0.05 [A9_d4m5] | -0.0080 ± 0.0026 | 155,719 | -0.0089 ± 0.0028 |
+| every bias + 0.05 [A9_d4p5] | +0.0061 ± 0.0026 | 153,450 | +0.0052 ± 0.0029 |
+| fair coins, 0.5 [A9_d4f] | +0.0077 ± 0.0026 | 153,124 | +0.0067 ± 0.0029 |
 
-Their claim (± 0.01 changes nothing measurable) stands. The bath's density is not irrelevant, though: see the rows
-at ± 0.05 and at 0.5.
+Their claim stands: ± 0.01 in the bath's density moves nothing resolved (their +0.003 and +0.001 ± 0.004). The
+density is not irrelevant: 0.05 less shortens the life by 0.9% (three errors), 0.05 more and fair coins lengthen it
+by 0.5 to 0.7% (two errors each); between the two ± 0.05 rows the slope is 0.14 ± 0.04 in ln τ per unit of bias,
+so the ± 0.01 rows could not have shown it (± 0.0014 expected). One seed each, 45 cells only; not run at 63 or 84
+cells, where the excess to be explained is larger.
 
 ## 5. The way of dying at d = 4 [measured]
 
@@ -255,15 +256,19 @@ and says little.
    layer, 2 at depth 1 and 1 at depth 2 (T1; the other three lie outside the hull). With the face empty at most 3 are
    alive and birth needs 4. So an empty face stays empty whatever the cells under it do, coins included: "the first
    generation with the face empty" cannot be undone by the bath, and is timed alike in gump and in a skin chain.
-2. **Burn-in** [measured]. The hazard by the hull's age is flat from age 200 on in every row with deaths to show it
-   (`collect.py`, second table): 45-cell gump, ratio to the pooled rate in the bins from 200, 1,000, 3,000 and 10,000
-   generations: 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.003; B9_d4: 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.001, 0.997 ± 0.003; B11_d4: 0.990 ± 0.022, 1.003 ± 0.014, 0.996 ± 0.008, 1.004 ± 0.005, 1.001 ± 0.003, 0.997 ± 0.003, 1.004 ± 0.008. The 63-cell control has
-   0.982 ± 0.024, 1.016 ± 0.015, 1.000 ± 0.008, 1.003 ± 0.005, 1.005 ± 0.003, 0.994 ± 0.004, 0.995 ± 0.009: its second bin is two errors high and is the largest departure seen.
+2. **Burn-in** [measured]. The hazard by the hull's age is flat from age 200 on in the 45- and 63-cell rows
+   (`collect.py`, second table; ratio to the pooled rate, here in the first four bins: from 200, 1,000, 3,000 and
+   10,000 generations). 45-cell gump: 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.003; B9_d4: 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.001, 0.997 ± 0.003. 63-cell gump: 0.982 ± 0.024, 1.016 ± 0.015, 1.000 ± 0.008, 1.003 ± 0.005; B11_d4:
+   0.990 ± 0.022, 1.003 ± 0.014, 0.996 ± 0.008, 1.004 ± 0.005. At 84 cells there are deaths enough only from 10⁴ generations on (bins from 10⁴, 3 × 10⁴, 10⁵,
+   3 × 10⁵), and the first bin is high in gump and in the six-cell row alike (gump: 1.444 ± 0.200, 0.863 ± 0.139, 1.122 ± 0.073, 0.976 ± 0.043; B13_d6:
+   1.456 ± 0.174, 1.155 ± 0.105, 1.112 ± 0.064, 0.998 ± 0.037): young 84-cell hulls may die a little more often for longer than 200 generations. The oldest bin
+   (3 × 10⁷ and more) is about one error low in most 84-cell rows, gump included. Both are the same in the control
+   and the coin rows and touch a few per cent of the exposure, so they move no Δ here; not followed up.
 3. **The other seven faces** [measured]. In column A they keep three real layers, live longer and end fewer lives:
    each of them ends 0.879, 0.786, 0.677 lives for one ended by the watched face (45, 63, 84
    cells; 1.000 in gump). A life ended by another face cuts short 0.74% of the watched face's descents to one
-   cell in 45-cell gump, 0.64% in column A at d = 4 and 0.71% in the eight-face row; a cut descent is a
-   death that was not counted (78% of the uncut ones end in death), so column A's Δ at 45 cells carries a bias of
+   cell in 45-cell gump, 0.64% in column A at d = 4 and 0.71% in the eight-face row; a cut descent
+   counts as a survival where 78% of the uncut ones end in death, so column A's Δ at 45 cells carries a bias of
    about −0.0007 from the protocol alone [estimated from these counts]; at 63 cells the cut share is 0.04%
    and the bias nil. The eight-face rows have gump's protocol exactly, every face equivalent, and are the cleaner
    test. Column A minus the eight-face row at d = 4: -0.0022 ± 0.0013, -0.0017 ± 0.0055, -0.040 ± 0.025 (45, 63, 84

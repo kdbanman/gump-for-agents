@@ -4,7 +4,7 @@
     python3 research/audit/zooq/statelift.py      # ~1 min
 
 For each state: if no piece has rank 2, choose the target space (free space when every piece is finite, else the
-strip periodic along the common vector v of the line pieces, other copies FAR away), keep each line piece at its own
+strip periodic along the common vector v of the line pieces, other copies 300 torus generators away), keep each line piece at its own
 lift, and place each finite piece at a torus-lattice translate a g1 + b g2, |a|, |b| <= 3 (g1, g2 the torus
 generators), trying all combinations.  A placement is accepted when (i) the union projects one-to-one onto the torus
 orbit, phase by phase, and (ii) it is an exact orbit of the target space (lat.py).  This is the producer's notion
@@ -34,7 +34,10 @@ def main():
         if len(vs) > 2:
             print(f'state {n:2d}: line pieces along different vectors {sorted(vs)}'); summary[n] = 'mixed'; continue
         if vs:
-            v = max(vs); S = Space([tuple(2 * c for c in v), far_partner(v), (FAR, 0, 0)]); target = 'strip along %s' % (v,)
+            v = max(vs); g1, g2 = torus_gens(*L)[:2]
+            g = g1 if v[0] * g1[1] - v[1] * g1[0] != 0 else g2      # far partner inside the torus lattice, so that
+            S = Space([tuple(2 * c for c in v), tuple(300 * c for c in g), (FAR, 0, 0)])   # projection is well defined
+            target = 'strip along %s' % (v,)
         else:
             S = Space(FREE); target = 'free space'
         g1, g2 = torus_gens(*L)[:2]
