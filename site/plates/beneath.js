@@ -14,7 +14,7 @@
       x: { d: [0.4, 6.6], ticks: [1, 2, 3, 4, 5, 6], fmt: v => 'd = ' + v, title: nar ? 'coins from d layers down' : 'the coins start d layers under the face' },
       y: { d: [-0.06, 0.74], ticks: [0, 0.2, 0.4, 0.6], fmt: v => v === 0 ? '0' : '+' + v.toFixed(1), title: 'ln τ longer than gump’s' }, m: { t: 22, r: 14, b: 38, l: 44 } });
     S('line', { x1: f.X(0.4), x2: f.X(6.6), y1: f.Y(0), y2: f.Y(0), stroke: 'var(--ink-3)', 'stroke-width': 1 }, f.svg);
-    lab6(f, f.X(6.55), f.Y(0) - 6, 'gump, no coins', 'end', 't-mono');
+    lab6(f, f.X(0.45), f.Y(0) - 6, 'gump, no coins', 'start', 't-mono');
     S('path', { class: 'ln', stroke: CP, 'stroke-width': 2, d: pathOf(f, dep.map(r => [r[0], r[7]])) }, f.svg);
     dep.forEach(r => {
       dot(f, r[0] - 0.16, r[1], CA, () => ['The author’s code, d = ' + r[0], sgn(r[1], 3) + ' ± ' + r[2].toFixed(3) + ' in ln τ'], { se: r[2], r: 3.4, hollow: true });
@@ -26,7 +26,7 @@
   });
   tableView(H.parentNode, ['d', 'author’s code', '±', 'rebuild', '±', 'difference', '±', 'pooled', '±'], dep.map(r => [r[0], sgn(r[1], 3), r[2].toFixed(3), sgn(r[3], 3), r[4].toFixed(3), sgn(r[5], 3), r[6].toFixed(3), sgn(r[7], 3), r[8].toFixed(3)]));
   const ly = B.layers, st = B.setup, ag = B.agree;
-  $('#x-beneath').textContent = 'Each point is the watched face’s ln(mean lifetime) minus gump’s (' + st[4] + ' ± ' + st[5] + ' at this size), from ' + fmtInt(st[2]) + ' generations of ' + st[3] + ' hulls a row; bars are one standard error. Two independent codes, on different seeds, agree row by row (χ² ' + ag[0] + ' on ' + ag[1] + '). Layer by layer, letting the coins into the first layer under the face adds ' + sgn(ly[0], 3) + ', the second ' + sgn(ly[2], 3) + ', the third ' + sgn(ly[4], 3) + ', the fourth and fifth ' + sgn(ly[6], 3) + ' and ' + sgn(ly[8], 3) + '; six layers down nothing is left. The first two layers carry five sixths of the effect. The coins never shorten the life.';
+  $('#x-beneath').textContent = 'Each point is the watched face’s ln(mean lifetime) minus gump’s (' + st[4] + ' ± ' + st[5] + ' at this size), from ' + fmtInt(st[2]) + ' generations of ' + st[3] + ' hulls a row; bars are one standard error. Two independent codes, on different seeds, agree row by row (χ² ' + ag[0] + ' on ' + ag[1] + '). Layer by layer, letting the coins into the first layer under the face adds ' + sgn(ly[0], 3) + ', the second ' + sgn(ly[2], 3) + ', the third ' + sgn(ly[4], 3) + ', the fourth and fifth ' + sgn(ly[6], 3) + ' and ' + sgn(ly[7], 3) + '; six layers down nothing is left. The first two layers carry five sixths of the effect. The coins never shorten the life.';
   const N = $('#n-beneath'), iso = B.iso, sv = B.seven;
   numTile(N, '×' + ly[10], 'the watched face’s life with coins directly under it (e^' + dep[0][7].toFixed(3) + '): fresh noise one layer down nearly doubles it.', ['meas', 'A: two codes']);
   numTile(N, '−' + iso[1] + '%', '± ' + iso[2] + '%: the change in the life of a ' + iso[0] + '-cell face when every cell six or more layers under it is a fresh coin every generation; at ' + iso[3] + ' cells +' + iso[4] + ' ± ' + iso[5] + '%, at ' + iso[6] + ' cells with a quarter of the noise +' + iso[7] + ' ± ' + iso[8] + '%. Six layers down, noise in place of the rule leaves the life as it was.', ['meas', 'A: two codes']);

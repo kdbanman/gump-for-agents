@@ -158,7 +158,10 @@ def train_at(k, t, first, last):
     """the capped plain wire with k units b at lead(t) + 2j"""
     word = ['7'] * (last - first + 1)
     for j in range(k):
-        word[lead(t) + 2 * j - first] = 'b'
+        i = lead(t) + 2 * j - first
+        if not 0 <= i < len(word):
+            return None
+        word[i] = 'b'
     return cp.wire(''.join(word), first)
 
 
