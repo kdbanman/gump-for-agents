@@ -668,6 +668,22 @@ _Last updated 2026-11-14 by the lead._
   main in a new pull request). The lead's next pull request will carry the 84-cell record (X8 reworded, the tile,
   Version 22). No pull request is open for the lead's branch until its next push of new work.
 
+  **16:00 UTC 2026-12-02: the lead's own 84-cell rows are in, and they change the reading again; NOT yet in the
+  notebook or the ledger.** `python3 research/audit/blastskin84/pool.py` prints everything. On the other session's
+  program (`nzd`), with its own plain-rule control at equal statistics (42,824 deaths: 18.1530 ± 0.0048), five and six
+  real layers leave nothing: +0.006 ± 0.008 and −0.006 ± 0.007. The reviewer's program (`sk`) by its own control
+  (9,845 deaths: 18.131 ± 0.010) says +0.044 and +0.036 (± 0.014). The two programs' coin rows differ by 1.4 and 1.8
+  errors and their controls by 1.9 the other way: by own controls the excess at five and six layers differs between
+  them by 3.0 errors. With all four programs' controls pooled (18.1445 ± 0.0031, χ² 6.0 on 3) and both programs' rows
+  pooled: four layers +0.051 ± 0.009 (stands), five +0.018 ± 0.006, six +0.007 ± 0.006. **Running to settle the
+  control:** eight more `sk` gump runs of 60 M generations on two cores (`blastskin84/rows_sk_lead.txt`, ending about
+  17:40 UTC). **Owed after that:** the notebook entry, CLAIMS X8 reworded, the site's tile, Version 22, the totals on
+  pull request 39 (the interim posted there at 13:54 said +0.021 ± 0.006 for five and six together), pull request 45.
+  **Also in flight since 16:00 UTC (one agent, due 19:15 UTC):** an outside referee of the other session's row-lifetime
+  theorems (`research/blast/b2free/PROOF.md`), writing `research/audit/REVIEW-blast-rowproof.md` and
+  `research/audit/blastrow/`: the first review of that session's results of 2026-12-02. Still unreviewed after it: the
+  splitting to 135 cells (`ffs`, `ffs2`, `ffsw`), `four`, `price`, the tube's sweep price, the Lean build.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
