@@ -1,0 +1,74 @@
+T2 counting step: a dead cell 2 (4) layers outside a (111) half-space has at most 3 (1) live neighbours inside it, so the half-space is invariant iff min B > 3
+  B45/S345 (gump): witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: False; max s after one step None
+  B3/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B34/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B35/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B345/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B36/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B37/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+  B3456/S345: witness (3 cells at s <= 1, all below cell (1,2,0) at s = 3) -> cell born: True; max s after one step 3
+B45/S345 (gump)
+   soup 6^3 cubes d=0.4 #0    pop 251 -> 552 (gen cap 60); max hull excess (doubled) by gen {5: -2, 10: -2, 15: -2, 20: -2, 30: -2, 40: -2, 60: -2}; max over run 0
+   soup 6^3 cubes d=0.4 #1    pop 257 -> 635 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   soup 6^3 cubes d=0.4 #2    pop 242 -> 571 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   soup 6^3 cubes d=0.4 #3    pop 263 -> 472 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   one cube (6 faces)         pop 6 -> 6 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   12 faces at one vertex     pop 12 -> 12 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   closed cube side 3         pop 108 -> 6 (gen cap 60); max hull excess (doubled) by gen {5: -6, 10: -6, 15: -6, 20: -6, 30: -6, 40: -6, 60: -6}; max over run 0
+B3/S345
+   soup 6^3 cubes d=0.4 #0    pop 251 -> 14796 (gen cap 60); max hull excess (doubled) by gen {5: 4, 10: 6, 15: 10, 20: 12, 30: 18, 40: 24, 60: 38}; max over run 38
+   soup 6^3 cubes d=0.4 #1    pop 257 -> 14664 (gen cap 60); max hull excess (doubled) by gen {5: 2, 10: 4, 15: 8, 20: 10, 30: 20, 40: 24, 60: 36}; max over run 36
+   soup 6^3 cubes d=0.4 #2    pop 242 -> 14539 (gen cap 60); max hull excess (doubled) by gen {5: 4, 10: 6, 15: 8, 20: 10, 30: 18, 40: 24, 60: 36}; max over run 36
+   soup 6^3 cubes d=0.4 #3    pop 263 -> 15546 (gen cap 60); max hull excess (doubled) by gen {5: 2, 10: 6, 15: 10, 20: 14, 30: 20, 40: 26, 60: 40}; max over run 40
+   one cube (6 faces)         pop 6 -> 6 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   12 faces at one vertex     pop 12 -> 12 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   closed cube side 3         pop 108 -> 48 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 2, 15: 2, 20: 2, 30: 2, 40: 2, 60: 2}; max over run 2
+B34/S345
+   soup 6^3 cubes d=0.4 #0    pop 251 -> 27970 (reached array edge zone at gen 44); max hull excess (doubled) by gen {5: 4, 10: 8, 15: 14, 20: 18, 30: 28, 40: 38}; max over run 42
+   soup 6^3 cubes d=0.4 #1    pop 257 -> 26428 (reached array edge zone at gen 43); max hull excess (doubled) by gen {5: 4, 10: 10, 15: 14, 20: 20, 30: 30, 40: 38}; max over run 42
+   soup 6^3 cubes d=0.4 #2    pop 242 -> 28000 (reached array edge zone at gen 44); max hull excess (doubled) by gen {5: 6, 10: 10, 15: 16, 20: 22, 30: 32, 40: 40}; max over run 44
+   soup 6^3 cubes d=0.4 #3    pop 263 -> 29549 (reached array edge zone at gen 45); max hull excess (doubled) by gen {5: 4, 10: 8, 15: 14, 20: 18, 30: 30, 40: 40}; max over run 44
+   one cube (6 faces)         pop 6 -> 6 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   12 faces at one vertex     pop 12 -> 12 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   closed cube side 3         pop 108 -> 17688 (reached array edge zone at gen 37); max hull excess (doubled) by gen {5: 4, 10: 8, 15: 14, 20: 18, 30: 30}; max over run 40
+B35/S345
+   soup 6^3 cubes d=0.4 #0    pop 251 -> 31724 (reached array edge zone at gen 58); max hull excess (doubled) by gen {5: 2, 10: 6, 15: 10, 20: 14, 30: 24, 40: 32}; max over run 46
+   soup 6^3 cubes d=0.4 #1    pop 257 -> 35123 (reached array edge zone at gen 60); max hull excess (doubled) by gen {5: 4, 10: 8, 15: 12, 20: 16, 30: 26, 40: 34, 60: 52}; max over run 52
+   soup 6^3 cubes d=0.4 #2    pop 242 -> 34493 (gen cap 60); max hull excess (doubled) by gen {5: 6, 10: 8, 15: 12, 20: 16, 30: 22, 40: 32, 60: 48}; max over run 48
+   soup 6^3 cubes d=0.4 #3    pop 263 -> 35372 (reached array edge zone at gen 60); max hull excess (doubled) by gen {5: 4, 10: 8, 15: 14, 20: 18, 30: 26, 40: 34, 60: 50}; max over run 50
+   one cube (6 faces)         pop 6 -> 6 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   12 faces at one vertex     pop 12 -> 12 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   closed cube side 3         pop 108 -> 72 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 2, 15: 4, 20: 4, 30: 4, 40: 4, 60: 4}; max over run 4
+B345/S345
+   soup 6^3 cubes d=0.4 #0    pop 251 -> 27779 (reached array edge zone at gen 38); max hull excess (doubled) by gen {5: 4, 10: 10, 15: 14, 20: 20, 30: 30}; max over run 40
+   soup 6^3 cubes d=0.4 #1    pop 257 -> 26142 (reached array edge zone at gen 37); max hull excess (doubled) by gen {5: 6, 10: 10, 15: 16, 20: 20, 30: 30}; max over run 38
+   soup 6^3 cubes d=0.4 #2    pop 242 -> 26711 (reached array edge zone at gen 37); max hull excess (doubled) by gen {5: 6, 10: 10, 15: 16, 20: 20, 30: 30}; max over run 40
+   soup 6^3 cubes d=0.4 #3    pop 263 -> 25559 (reached array edge zone at gen 37); max hull excess (doubled) by gen {5: 4, 10: 10, 15: 14, 20: 20, 30: 32}; max over run 38
+   one cube (6 faces)         pop 6 -> 6 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   12 faces at one vertex     pop 12 -> 12 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   closed cube side 3         pop 108 -> 21462 (reached array edge zone at gen 37); max hull excess (doubled) by gen {5: 4, 10: 8, 15: 14, 20: 20, 30: 30}; max over run 38
+B36/S345
+   soup 6^3 cubes d=0.4 #0    pop 251 -> 23085 (gen cap 60); max hull excess (doubled) by gen {5: 2, 10: 6, 15: 8, 20: 12, 30: 20, 40: 28, 60: 42}; max over run 42
+   soup 6^3 cubes d=0.4 #1    pop 257 -> 21664 (gen cap 60); max hull excess (doubled) by gen {5: 4, 10: 6, 15: 10, 20: 14, 30: 20, 40: 26, 60: 42}; max over run 42
+   soup 6^3 cubes d=0.4 #2    pop 242 -> 22352 (gen cap 60); max hull excess (doubled) by gen {5: 2, 10: 6, 15: 10, 20: 14, 30: 20, 40: 28, 60: 44}; max over run 44
+   soup 6^3 cubes d=0.4 #3    pop 263 -> 21623 (gen cap 60); max hull excess (doubled) by gen {5: 2, 10: 6, 15: 8, 20: 12, 30: 20, 40: 28, 60: 42}; max over run 42
+   one cube (6 faces)         pop 6 -> 6 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   12 faces at one vertex     pop 12 -> 12 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   closed cube side 3         pop 108 -> 48 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 2, 15: 4, 20: 6, 30: 6, 40: 6, 60: 6}; max over run 6
+B37/S345
+   soup 6^3 cubes d=0.4 #0    pop 251 -> 17593 (gen cap 60); max hull excess (doubled) by gen {5: 2, 10: 6, 15: 8, 20: 12, 30: 18, 40: 24, 60: 38}; max over run 38
+   soup 6^3 cubes d=0.4 #1    pop 257 -> 17546 (gen cap 60); max hull excess (doubled) by gen {5: 2, 10: 6, 15: 8, 20: 12, 30: 20, 40: 26, 60: 42}; max over run 42
+   soup 6^3 cubes d=0.4 #2    pop 242 -> 17950 (gen cap 60); max hull excess (doubled) by gen {5: 4, 10: 6, 15: 10, 20: 14, 30: 22, 40: 28, 60: 40}; max over run 40
+   soup 6^3 cubes d=0.4 #3    pop 263 -> 15997 (gen cap 60); max hull excess (doubled) by gen {5: 2, 10: 4, 15: 8, 20: 12, 30: 18, 40: 24, 60: 40}; max over run 40
+   one cube (6 faces)         pop 6 -> 6 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   12 faces at one vertex     pop 12 -> 12 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   closed cube side 3         pop 108 -> 48 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 2, 15: 2, 20: 2, 30: 2, 40: 2, 60: 2}; max over run 2
+B3456/S345
+   soup 6^3 cubes d=0.4 #0    pop 251 -> 30853 (reached array edge zone at gen 37); max hull excess (doubled) by gen {5: 4, 10: 10, 15: 14, 20: 20, 30: 32}; max over run 38
+   soup 6^3 cubes d=0.4 #1    pop 257 -> 29819 (reached array edge zone at gen 37); max hull excess (doubled) by gen {5: 6, 10: 10, 15: 16, 20: 20, 30: 32}; max over run 40
+   soup 6^3 cubes d=0.4 #2    pop 242 -> 30605 (reached array edge zone at gen 37); max hull excess (doubled) by gen {5: 6, 10: 12, 15: 16, 20: 22, 30: 34}; max over run 42
+   soup 6^3 cubes d=0.4 #3    pop 263 -> 28827 (reached array edge zone at gen 37); max hull excess (doubled) by gen {5: 4, 10: 10, 15: 14, 20: 20, 30: 30}; max over run 38
+   one cube (6 faces)         pop 6 -> 6 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   12 faces at one vertex     pop 12 -> 12 (gen cap 60); max hull excess (doubled) by gen {5: 0, 10: 0, 15: 0, 20: 0, 30: 0, 40: 0, 60: 0}; max over run 0
+   closed cube side 3         pop 108 -> 17298 (reached array edge zone at gen 37); max hull excess (doubled) by gen {5: 4, 10: 8, 15: 14, 20: 20, 30: 30}; max over run 40
+done in 53 s

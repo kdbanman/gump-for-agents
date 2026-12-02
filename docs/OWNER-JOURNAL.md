@@ -42,6 +42,12 @@ What speaks to it (the lead, same day):
   *Added 2026-11-19:* measured layer by layer by two programs (X7): coins directly under a face nearly double its
   life, the first two layers down carry five sixths of the effect, and with the coins six layers down nothing is
   left. So the isolation has a profile, and it is about two layers thick.
+  *Added 2026-12-02:* two things from the other session's work, rebuilt from outside (notebook 2026-12-02, "the
+  other session's skin"; CLAIMS X8 to X11). Why the coins lengthen a life: mostly because they are independent of
+  the face above them, not because they are dense (with the density matched, four fifths of the effect remains).
+  And the isolation is not quite complete on a bigger face: keep four real layers under every face and replace
+  the rest by coins, and the faces live 0.3%, 2% and 6% longer at 45, 63 and 84 cells; at 84 cells even six real
+  layers seem to leave 3% (one program so far). So the depth that matters grows with the face.
 - **Signals as a lens on it.** `research/signals/` (started 2026-11-15): whether anything can carry a signal. In
   the chaos the two numbers above say no usable signal survives a cube or two; the open case is the ordered
   remains (wires, sheets, clocks), where nothing forgets.
@@ -135,11 +141,13 @@ What speaks to it (the lead, same day):
 - **2026-11-18: a memory, and one sentence above taken back** (notebook entries of that date: "the eighth signals
   push, reviewed", "three more signals results in one night"; CLAIMS SG33 to SG38). "No gun survives being
   answered" is wrong: of 867 guns that can be listed one size up, 34 survive the answer, changed (a reviewer's
-  find; nobody has repeated it). And the count that was written in a dying wire can now be kept. A capped length of
+  find; repeated on 2026-12-02 by a second agent with its own list of guns, its own stepper and its own tests: the
+  same 34 and no other). And the count that was written in a dying wire can now be kept. A capped length of
   the third wire absorbs each pulse sent into it and grows a stretch one unit longer per pulse; it holds that
   number for ever; one cell removed gives it back as exactly that many pulses (proved for every count); two
-  pulses on a wire laid across it do the same without a hand (rebuilt by a reviewer and proved for every count,
-  the proof not yet refereed; the pair itself is still made by a hand); and a pair of pulses on another crossing wire reads whether one place is empty without
+  pulses on a wire laid across it do the same without a hand (rebuilt by a reviewer and proved for every count;
+  the proof was refereed on 2026-12-02 and stands, with one thing made explicit: the wire and the line must be in step,
+  and one generation out of step the same pair releases nothing; the pair itself is still made by a hand); and a pair of pulses on another crossing wire reads whether one place is empty without
   changing it. So ordered parts of gump can now speak, keep, add and hand over. What is still missing is the thing
   the note asked about turned round: nothing found lets what is stored decide what is sent next.
   *Later the same day (notebook "the ninth signals push, reviewed"; CLAIMS SG39, SG40):* two exceptions, both on

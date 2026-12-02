@@ -1,0 +1,2 @@
+pycheck prism_5_4 T0 300 lanes 1000 gens 9000 seed 1: all 8.5579 ± 0.0137 (5306 deaths)  no wall before 8.6172 ± 0.0141 (4996 deaths)  walls 322  share 6.1%  periodic 34
+RUN vessel=prism_5_4.bin n=216 nf=4 A=36 seed=21 T0=300 soup=0.40 pk=0 gens=3496960 secs=20 ns_cellgen=26.48 D_all=1095962 E_all=1419664967 lt_all=8.5528+-0.0010 D_t3=1031868 E_t3=1418408221 lt_t3=8.6122+-0.0010 same=11564 walls=66456 D_k=990083 E_k=1419664967 lt_k=8.6544+-0.0010 sealed_before_death_no_wall=41785 sealed_periodic

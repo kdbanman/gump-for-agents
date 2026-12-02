@@ -1,0 +1,44 @@
+PASS  A  tape base: a ring of 32 units with all 32 runs of five over {7, b} moves one unit towards -v every 2 generations, 40 times (oracle, cubic torus of side 64)
+PASS  B  the line alone with the CALL is the line at rest from generation 42 (and at every even generation to 60); 287 cells are ever live in it, none of them in the wire's hull; 29 cells have a closed neighbour among them and one in the wire's hull; those see the wire on units 34..38 (c - 1 .. c + 3)
+PASS  C  lemma T: for each of the 512 words over {7, b} on the nine units c-3..c+5 (plain wire around), the wire with the line at rest is after one and after two generations the union of the wire alone and the line alone; exceptions: [] (0); 20 s
+PASS  D  k = 1: V_k is exactly plain wire with 1 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 36 (2k + 34 = 36) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 2: V_k is exactly plain wire with 2 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 38 (2k + 34 = 38) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 3: V_k is exactly plain wire with 3 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 40 (2k + 34 = 40) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 4: V_k is exactly plain wire with 4 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 42 (2k + 34 = 42) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 5: V_k is exactly plain wire with 5 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 44 (2k + 34 = 44) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 6: V_k is exactly plain wire with 6 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 46 (2k + 34 = 46) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 7: V_k is exactly plain wire with 7 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 48 (2k + 34 = 48) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 8: V_k is exactly plain wire with 8 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 50 (2k + 34 = 50) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 9: V_k is exactly plain wire with 9 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 52 (2k + 34 = 52) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 10: V_k is exactly plain wire with 10 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 54 (2k + 34 = 54) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 11: V_k is exactly plain wire with 11 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 56 (2k + 34 = 56) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 3 s
+PASS  D  k = 12: V_k is exactly plain wire with 12 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 58 (2k + 34 = 58) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 4 s
+PASS  D  k = 13: V_k is exactly plain wire with 13 units b at units lead(t) + 2j, lead(t) = c + 3 - (t - 28)/2, at every even t from 60 (2k + 34 = 60) to 124 and at no earlier one; on all units <= c + 5 it is a word over {7, b} at every even t >= 44 (W(k)); the four end units stand throughout: True; 5 s
+PASS  E  H(12): a seam path m(t), t = 31..124, exists with |m(t+1) - m(t)| <= 1, m(t) <= m(t-2) + 1, w + 3 <= m(31) <= w + K0 - 5, m(44) >= w + 3, lead + 2 <= m <= lead + 2 K0 - 2 at even t >= 2 K0 + 36, m(124) = lead + 3, on which V_12(t) and tau V_12(t-2) agree on units m-1..m+1
+      m(t) - w for t = 31..124: 3 3 2 1 1 0 0 0 0 1 1 2 2 3 2 1 0 -1 -2 -3 -4 -5 -6 -7 -8 -9 -10 -11 -11 -12 -12 -13 -13 -14 -14 -15 -15 -16 -16 -17 -17 -18 -18 -19 -19 -20 -20 -21 -21 -22 -22 -23 -23 -24 -24 -25 -25 -26 -26 -27 -27 -28 -28 -29 -29 -30 -30 -31 -31 -32 -32 -33 -33 -34 -34 -35 -35 -36 -36 -37 -37 -38 -38 -39 -39 -40 -40 -41 -41 -42 -42 -43 -43 -43
+      size of the agreement sets (of 79 units): min 70
+PASS  E  (a test of the argument) V_12 glued along the path is the oracle's own V_13 on every unit compared at every generation 31..124: True
+PASS  F  k = 1: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 2: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 3: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 4: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 5: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 6: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 7: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 8: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 9: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 10: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 11: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 12: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 13: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 14: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 15: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 16: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 17: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+PASS  F  k = 18: X_k(t) = V_k(t) + Lf(t), disjoint, at every generation 0..46 (oracle; the four end units of the wire stand throughout: True)
+      41 s
+ALL PASS
+
+real	1m45.065s
+user	1m36.555s
+sys	0m1.056s

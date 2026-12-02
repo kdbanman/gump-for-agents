@@ -1,0 +1,26 @@
+library: 1406 objects
+state  1 part P16 union 30 pops 15-24: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P16.15a']
+state  2 part P13 union 28 pops 22-27: lat.py exact True, one-to-one True, oracle (box H=26) True; matches ['P13.22a']
+state  3 part P9 union 25 pops 20-25: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P9.20a']
+state  4 part P9 union 25 pops 20-25: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P9.20a']
+state  6 part P9 union 27 pops 24-25: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['C9.24a']
+state  7 part P16 union 30 pops 15-24: lat.py exact True, one-to-one True, oracle (box H=22) True; matches ['P16.15a']
+state  8 part P13 union 30 pops 24-28: lat.py exact True, one-to-one True, oracle (box H=26) True; matches ['C13.24a']
+state 11 part P16 union 30 pops 15-24: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P16.15a']
+state 12 part P13 union 28 pops 22-27: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P13.22a']
+state 14 part P16 union 30 pops 15-24: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P16.15a']
+state 14 part P3 union 17 pops 13-17: lat.py exact True, one-to-one True, oracle (box H=22) True; matches ['P3.13a']
+state 15 part P4 union 20 pops 14-17: lat.py exact True, one-to-one True, oracle (box H=22) True; matches ['P4.14e']
+state 22 part P11 union 36 pops 29-34: lat.py exact True, one-to-one True, oracle (box H=28) True; matches ['C11.29a']
+state 24 part P22 union 33 pops 20-27: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P22.20a']
+state 28 part P16 union 30 pops 15-24: lat.py exact True, one-to-one True, oracle (box H=22) True; matches ['P16.15a']
+state 29 part P2 union 9 pops 6-6: lat.py exact True, one-to-one True, oracle (box H=20) True; matches ['P2.6a']
+state 32 part P9 union 25 pops 20-25: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P9.20a']
+state 34 part P9 union 35 pops 28-33: lat.py exact True, one-to-one True, oracle (box H=28) True; matches ['C9.28a']
+state 36 part P9 union 25 pops 20-25: lat.py exact True, one-to-one True, oracle (box H=24) True; matches ['P9.20a']
+C52.33a: lat.py free period 52, oracle (box H=28) True; O_h image projecting one-to-one onto state 23 phase by phase: (((1, 0, 2), (1, 1, 1)), 1, (0, -2, 0))
+done in 13 s
+
+real	0m12.946s
+user	0m12.761s
+sys	0m0.008s

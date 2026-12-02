@@ -629,7 +629,9 @@ for sec in ("blast", "wrap18", "sig18"):
 for f in N18["forecasts"]: checked(f)
 for c in N18["corrections"]: checked(c)
 for a in N18["audits"]: assert (repo / a["file"]).exists(), a["file"]
-out["forecasts"] += [{"line": f["line"], "result": f["result"]} for f in N18["forecasts"]]
+# (2026-12-02: the W14-W16 line, "pending" here, is replaced by its three scored lines from update-2026-12-02.json; the
+#  120-cell line's result now says "withdrawn", edited in update-2026-11-18.json, see REFRESHES.md)
+out["forecasts"] += [{"line": f["line"], "result": f["result"]} for f in N18["forecasts"] if not f["line"].startswith("W14–W16")]
 out["corrections"] += [{"said": c["said"], "now": c["now"], "by": c["by"], "who": who(c["by"]), "line": c["line"]} for c in N18["corrections"]]
 out["project"]["audits"] += [[a["label"], a["line"]] for a in N18["audits"]]
 tl["milestones"] += [{"date": x["date"], "text": x["text"]} for x in N18["milestones"]]
@@ -685,13 +687,15 @@ ch = [[(b[1] - a[1]) / (b[0] - a[0]), math.hypot(a[2], b[2]) / (b[0] - a[0])] fo
 cq = xv("chords"); assert all(abs(c[0] - cq[2 * i]) < 2e-5 and abs(c[1] - cq[2 * i + 1]) < 2e-5 for i, c in enumerate(ch)), ch
 F13, F16a, F16b = face("eqtorus_1_3_32"), face("eqtorus_4_0_8"), face("eqtorus_1_8_32")
 assert F13[1:3] == xv("l13")[2:4] and F16a[1:3] == xv("l16rows")[0:2] and F16b[1:3] == xv("l16rows")[2:4]
-out["wrap"]["w18"] = {"t12": T12, "chords": ch, "tube120": t120, "line": [cq[8], cq[9]], "high": xv("high"), "l12": l12, "l13": xv("l13"), "f13": F13,
+# (2026-12-02: "tube120" and "high", the drop at 120 cells and "every forecast high", are no longer written: withdrawn, NB 2026-11-20;
+#  they are still checked above as quotes. t12[3] is the 120-cell file's eight seeds, not drawn; the final rows are wrap.w2)
+out["wrap"]["w18"] = {"t12": T12, "chords": ch[:2], "line": [cq[8], cq[9]], "l12": l12, "l13": xv("l13"), "f13": F13,
                       "l16": xv("l16"), "f16": [F16a, F16b], "cpu": xv("cpu"), "bends": xv("bends")[0], "loop21": xv("loop21"), "eq108": xv("eq108"),
                       "pair": xv("pair"), "W": [xv("W14"), xv("W15"), xv("W16")]}
 fr18 = xv("frozen")
 out["wrap"]["long"].update({"c": l12[4], "se": l12[5], "below": [fr18[0], fr18[3]], "z": [fr18[2], fr18[5]], "since": "CLAIMS WL10 (eight seeds)"})
 out["prices"].update({"long": [l12[4], l12[5], 84, 108], "longz": [fr18[2], fr18[5]]})
-out["prices"]["w18"] = {"l12": l12, "chord120": [cq[4], cq[5]], "tube120": t120[1:3], "blast": [bv("falls")[0], bv("fade")[1]]}
+out["prices"]["w18"] = {"l12": l12, "blast": [bv("falls")[0], bv("fade")[1]]}
 # the memory cell (SG33, SG34, SG38): the object files, copied for the page's live runs (laid out by signals-core.js memory,
 # stepped by gump-core.js makeSparse; site/checks/check-signals.js runs every one against the files' checks and the oracle)
 sv = lambda k: N18["sig18"][k].get("value")
@@ -708,6 +712,47 @@ MR = [mrun("research/signals/push9/objects/call9.json", c9, "cycle", "write 3, c
 assert 38 + 5 * MR[0]["N"] == sv("cell")[0] + sv("cell")[1] * MR[0]["N"] and len(MR[0]["extra"]) == sv("callline")[1]
 out["reg"] = {"line7": sv("line7"), "line7b": sv("line7b"), "guns34": sv("guns34")}
 out["memory"] = {"obj": {k: c8[k] for k in ("capL", "capR", "stators", "sites")}, "runs": MR}
+
+# ---- the refresh of 2026-12-02: update-2026-12-02.json. The 120-cell tube's drop withdrawn and the long tubes' final rows
+#      (NB 2026-11-20, 2026-12-02; CLAIMS WL11); coins under a hull face (NB 2026-11-18, 2026-11-19, the noisy hull; CLAIMS
+#      X4-X7); the other session's Lean proofs, read and not built (NB 2026-12-02) ----
+N2 = S("update-2026-12-02.json")
+for sec in ("tubes", "hull", "lean"):
+    for k, v in N2[sec].items(): checked(v)
+for f in N2["forecasts"]: checked(f)
+for c in N2["corrections"]: checked(c)
+for a in N2["audits"]: assert (repo / a["file"]).exists(), a["file"]
+out["forecasts"] += [{"line": f["line"], "result": f["result"]} for f in N2["forecasts"]]
+out["corrections"] += [{"said": c["said"], "now": c["now"], "by": c["by"], "who": who(c["by"]), "line": c["line"]} for c in N2["corrections"]]
+out["project"]["audits"] += [[a["label"], a["line"]] for a in N2["audits"]]
+tl["milestones"] += [{"date": x["date"], "text": x["text"]} for x in N2["milestones"]]
+tv = lambda k: N2["tubes"][k].get("value")
+tr = tv("rows")   # 108: card, cpu (deaths); 120: card (deaths), cpu, cpu above card; 126; 132 (deaths)
+F12 = [[108, tr[1], tr[2], None, 8], [120, tr[7], tr[8], tr[9], 16], [126, tr[16], tr[17], None, 9], [132, tr[19], tr[20], tr[21], 8]]   # A, ln tau, se, deaths, seeds
+assert [r[0] for r in F12] == [tr[0], tr[6], tr[15], tr[18]] and F12[0][1:3] == l12[2:4]   # the 108-cell face is WL10's
+chq = tv("chords")
+ch2 = [[(b[1] - a[1]) / (b[0] - a[0]), math.hypot(a[2], b[2]) / (b[0] - a[0])] for a, b in zip(F12, F12[1:])] + \
+      [[(F12[3][1] - F12[0][1]) / 24, math.hypot(F12[0][2], F12[3][2]) / 24]]
+# (the quote's 0.1978 from 108 to 132 cells is 0.0001 above the plain chord of the quoted rows, 0.19774: allowed here, see REFRESHES.md)
+for i, ((c, e), (qc, qe)) in enumerate(zip(ch2, [chq[4:6], chq[6:8], chq[8:10], chq[10:12]])):
+    dp = len(str(qc).split(".")[1]); assert abs(c - qc) <= (0.6 * 10 ** -dp if i < 3 else 1.5e-4) and abs(e - qe) <= 0.6 * 10 ** -len(str(qe).split(".")[1]) + 1e-12, (c, e, qc, qe)
+ln120 = cq[8]   # the straight line through 84 to 108 cells at 120 cells (update-2026-11-18.json, wrap18.chords), slope WL10's
+dq = tv("line"); below = [ln120 + l12[4] * (r[0] - 120) - r[1] for r in F12[1:]]
+assert all(abs(b - q) < 0.0015 for b, q in zip(below, dq[0::2])), below
+out["wrap"]["w2"] = {"rows": F12, "cpu": [[108, tr[3], tr[4], tr[5]], [120, tr[10], tr[11]]], "cpuabove": tr[12:15], "chords": [chq[2 * i: 2 * i + 2] for i in range(6)],
+                     "line": [ln120, l12[4]], "below": [dq[0:2], dq[2:4], dq[4:6]], "low8": tv("lowdraw"), "disp": tv("disp"), "disp2": tv("disp2"), "wider": tv("disp3")[1],
+                     "W": tv("W")}
+out["prices"]["w2"] = {"chord": chq[10:12], "c120": chq[4:6]}
+# coins under a hull face (X4-X7): the depth table parsed from its quote, the pooled column asserted equal to X7's list
+hv = lambda k: N2["hull"][k].get("value")
+num = lambda t: float(t.replace("−", "-"))
+dep = [[int(d)] + [num(x) for x in xs] for d, *xs in re.findall(r"\| (\d) \| ([−+][\d.]+) ± ([\d.]+) \| ([−+][\d.]+) ± ([\d.]+) \| ([−+][\d.]+) ± ([\d.]+) \| ([−+][\d.]+) ± ([\d.]+) \|", N2["hull"]["depth"]["quote"])]
+assert [r[0] for r in dep] == [6, 5, 4, 3, 2, 1], dep
+x7 = hv("x7"); assert [r[7] for r in dep[::-1]] == x7[0:9:2] + [x7[9]] and [r[8] for r in dep[::-1]][:5] == [x7[1], x7[3], x7[5], x7[7], x7[7]]
+assert all(abs((r[3] - r[1]) - r[5]) < 0.0015 for r in dep)   # the difference column is nb minus nz
+out["beneath"] = {"depth": sorted(dep), "layers": hv("layers"), "setup": hv("setup"), "agree": hv("agree"), "iso": hv("iso"), "seven": hv("seven"), "region": hv("region"),
+                  "skin4": hv("skin4"), "deep84": hv("deep84"), "chain": hv("chain"), "dens": hv("dens")}   # 2026-12-02: the skin rebuilt (X8, X9, X11)
+out["project"]["lean"] = {"tie": N2["lean"]["tie"]["value"]}
 
 # the footer's date: the newest date among the files the data were gathered into (update-<date>*.json); the stamp under it
 # gives the repository state the timeline was read from

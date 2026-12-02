@@ -1,0 +1,4 @@
+PASS  1  CallData.lean: line = the 162 cells of call9.json run 0 extra; callCells = [(40, -23, -72), (42, -23, -70)] = its ops[3]; cross = 35
+PASS  2  V_k(28 + 2n) is the hex word VW k n of Gump/CallProof.lean, whole state on the capped wire, k = 1..40, n = 2..k + 8 (cp stepper); failures []
+PASS  3  in the closed form the first n at which VW k n is a word over {7, b} is k + 3 (t = 2k + 34) for every k = 1..40; for n >= 8 (t >= 44) every unit <= c + 5 holds 7 or b (the review's W(k)); failures []
+ALL PASS

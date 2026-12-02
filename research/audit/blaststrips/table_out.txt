@@ -1,0 +1,370 @@
+== A. every vessel, mine (soup 0.4, T0 1000, walls looked for every generation) against theirs (soup 0.5)
+   booking "all": every first face death.  "wall": life censored at the first T3 wall, deaths with no wall before.
+vessel      cells         mine all  deaths       theirs all     diff   sig |        mine wall  deaths      theirs nofw     diff   sig | walls% mine theirs
+hull_9         45  9.8235 ± 0.0012  697612   9.8219 ± 0.0018  +0.0016  +0.7 |  9.8235 ± 0.0012  697612   9.8219 ± 0.0018  +0.0016  +0.7 |    0.0    0.0
+prism_5_3      27  6.6251 ± 0.0036   77184   6.6463 ± 0.0032  -0.0212  -4.4 |  6.6266 ± 0.0036   77039   6.6459 ± 0.0032  -0.0193  -4.0 |    0.3    0.3
+prism_5_4      36  8.5529 ± 0.0009 1119612   8.5488 ± 0.0032  +0.0041  +1.2 |  8.6118 ± 0.0010 1054582   8.6088 ± 0.0033  +0.0030  +0.9 |    6.0    6.1
+prism_5_5      45  9.8520 ± 0.0012  646623   9.8501 ± 0.0032  +0.0019  +0.6 | 10.4330 ± 0.0017  360262  10.4316 ± 0.0042  +0.0014  +0.3 |   44.3   44.3
+prism_5_6      54 10.2116 ± 0.0012  667824  10.2111 ± 0.0032  +0.0005  +0.1 | 12.1447 ± 0.0032   95605  12.1464 ± 0.0084  -0.0017  -0.2 |   85.6   85.6
+prism_5_7      63 10.1606 ± 0.0013  619660  10.1553 ± 0.0032  +0.0053  +1.5 | 13.7906 ± 0.0079   16101  13.8044 ± 0.0198  -0.0138  -0.6 |   97.4   97.4
+prism_5_8      72 10.0445 ± 0.0009 1161677  10.0451 ± 0.0032  -0.0006  -0.2 | 15.3973 ± 0.0137    5325  15.3496 ± 0.0455  +0.0477  +1.0 |   99.5   99.5
+prism_7_3      36  8.1467 ± 0.0009 1212117   8.1451 ± 0.0013  +0.0016  +1.0 |  8.1467 ± 0.0009 1212056   8.1451 ± 0.0013  +0.0016  +1.0 |    0.0    0.0
+prism_7_4      48 11.0903 ± 0.0016  410273  11.0852 ± 0.0035  +0.0051  +1.3 | 11.0906 ± 0.0016  410180  11.0853 ± 0.0035  +0.0053  +1.4 |    0.0    0.0
+prism_7_5      60 13.8454 ± 0.0052   37135  13.8443 ± 0.0050  +0.0011  +0.1 | 13.8475 ± 0.0052   37057  13.8464 ± 0.0050  +0.0011  +0.1 |    0.2    0.2
+prism_7_6      72 16.4657 ± 0.0110    8213  16.4680 ± 0.0091  -0.0023  -0.2 | 16.4960 ± 0.0112    7968  16.4981 ± 0.0093  -0.0021  -0.1 |    3.0    3.0
+prism_7_7      84 18.6816 ± 0.0149    4496  18.7164 ± 0.0196  -0.0348  -1.4 | 19.0694 ± 0.0181    3051  19.1106 ± 0.0239  -0.0412  -1.4 |   32.2   32.6
+prism_9_3      45  9.6763 ± 0.0013  599688   9.6765 ± 0.0013  -0.0002  -0.1 |  9.6763 ± 0.0013  599688   9.6765 ± 0.0013  -0.0002  -0.1 |    0.0    0.0
+prism_9_4      60 13.4220 ± 0.0041   60716  13.4191 ± 0.0058  +0.0029  +0.4 | 13.4220 ± 0.0041   60716  13.4191 ± 0.0058  +0.0029  +0.4 |    0.0    0.0
+prism_9_5      75 16.9251 ± 0.0115    7531  16.9241 ± 0.0096  +0.0010  +0.1 | 16.9251 ± 0.0115    7531  16.9241 ± 0.0096  +0.0010  +0.1 |    0.0    0.0
+prism_9_6      90 20.2948 ± 0.0312    1028  20.3003 ± 0.0216  -0.0055  -0.1 | 20.2948 ± 0.0312    1028  20.3003 ± 0.0216  -0.0055  -0.1 |    0.0    0.0
+prism_11_3     54 11.2251 ± 0.0026  151052  11.2205 ± 0.0041  +0.0046  +1.0 | 11.2251 ± 0.0026  151052  11.2205 ± 0.0041  +0.0046  +1.0 |    0.0    0.0
+prism_11_4     72 15.7631 ± 0.0110    8318  15.7560 ± 0.0129  +0.0071  +0.4 | 15.7631 ± 0.0110    8318  15.7560 ± 0.0129  +0.0071  +0.4 |    0.0    0.0
+prism_11_5     90 19.9579 ± 0.0252    1574  19.9156 ± 0.0328  +0.0423  +1.0 | 19.9579 ± 0.0252    1574  19.9156 ± 0.0328  +0.0423  +1.0 |    0.0    0.0
+prism_13_3     63 12.7793 ± 0.0042   55389               --                | 12.7793 ± 0.0042   55389               --                |    0.0
+slab_4_0_3     36  7.3843 ± 0.0011  861830   7.3920 ± 0.0022  -0.0077  -3.2 |  7.3881 ± 0.0011  858119   7.3959 ± 0.0022  -0.0078  -3.2 |    0.5    0.5
+slab_4_0_4     48  9.9246 ± 0.0018  293583   9.9219 ± 0.0041  +0.0027  +0.6 |  9.9263 ± 0.0018  293052   9.9235 ± 0.0041  +0.0028  +0.6 |    0.2    0.2
+slab_5_0_3     45  9.2503 ± 0.0015  458209   9.2467 ± 0.0032  +0.0036  +1.0 |  9.2710 ± 0.0015  448028   9.2672 ± 0.0032  +0.0038  +1.1 |    2.1    2.2
+slab_7_0_3     63 12.1845 ± 0.0044   51136  12.1799 ± 0.0050  +0.0046  +0.7 | 12.8553 ± 0.0062   25742  12.8519 ± 0.0071  +0.0034  +0.4 |   49.5   49.6
+   chi2 mine against theirs, booking all: 43.1 on 23 rows; without prism_5_3 and slab_4_0_3 (theirs high by settled lanes, review section 1): 13.7 on 21
+   chi2 mine against theirs, booking wall: 37.2 on 22 rows; without prism_5_3 and slab_4_0_3 (theirs high by settled lanes, review section 1): 11.2 on 20
+   (the two bookings of a row share most of their deaths: the two chi2 are not independent)
+   common offset, booking wall, without those two rows: mine - theirs = +0.0017 ± 0.0009 (weighted mean); mine is the higher on 15 of 21 rows
+
+== A2. three codes on rim's nine strips (all first deaths): mine - theirs, mine - rim, theirs - rim, in combined errors
+  prism_7_3   mine 8.1467 ± 0.0009  theirs 8.1451 ± 0.0013  rim 8.1447 ± 0.0015   +1.0  +1.1  +0.2
+  prism_7_4   mine 11.0903 ± 0.0016  theirs 11.0852 ± 0.0035  rim 11.0912 ± 0.0032   +1.3  -0.2  -1.3
+  prism_7_5   mine 13.8454 ± 0.0052  theirs 13.8443 ± 0.0050  rim 13.8608 ± 0.0082   +0.1  -1.6  -1.7
+  prism_7_6   mine 16.4657 ± 0.0110  theirs 16.4680 ± 0.0091  rim 16.4735 ± 0.0264   -0.2  -0.3  -0.2
+  prism_9_3   mine 9.6763 ± 0.0013  theirs 9.6765 ± 0.0013  rim 9.6694 ± 0.0026   -0.1  +2.4  +2.4
+  prism_9_4   mine 13.4220 ± 0.0041  theirs 13.4191 ± 0.0058  rim 13.4383 ± 0.0076   +0.4  -1.9  -2.0
+  prism_9_5   mine 16.9251 ± 0.0115  theirs 16.9241 ± 0.0096  rim 16.8863 ± 0.0203   +0.1  +1.7  +1.7
+  prism_11_3  mine 11.2251 ± 0.0026  theirs 11.2205 ± 0.0041  rim 11.2277 ± 0.0037   +1.0  -0.6  -1.3
+  prism_11_4  mine 15.7631 ± 0.0110  theirs 15.7560 ± 0.0129  rim 15.7736 ± 0.0247   +0.4  -0.4  -0.6
+   chi2 on these rows: mine - theirs 4.1, mine - rim 16.5, theirs - rim 19.6
+
+== B. seeds against each other (booking "wall")
+  hull_9      seed 1: 9.8240 ± 0.0017  seed 2: 9.8229 ± 0.0017   chi2 0.21 on 1
+  prism_7_3   seed 11: 8.1473 ± 0.0013  seed 12: 8.1461 ± 0.0013   chi2 0.44 on 1
+  prism_7_4   seed 11: 11.0897 ± 0.0022  seed 12: 11.0914 ± 0.0022   chi2 0.32 on 1
+  prism_7_5   seed 11: 13.8490 ± 0.0073  seed 12: 13.8460 ± 0.0074   chi2 0.08 on 1
+  prism_7_6   seed 11: 16.4890 ± 0.0156  seed 12: 16.5033 ± 0.0161   chi2 0.41 on 1
+  prism_7_7   seed 11: 18.9988 ± 0.0352  seed 12: 19.0812 ± 0.0359  seed 13: 19.0845 ± 0.0366  seed 14: 19.1160 ± 0.0373   chi2 5.87 on 3
+  prism_9_3   seed 11: 9.6760 ± 0.0018  seed 12: 9.6767 ± 0.0018   chi2 0.06 on 1
+  prism_9_4   seed 11: 13.4223 ± 0.0057  seed 12: 13.4217 ± 0.0057   chi2 0.01 on 1
+  prism_9_5   seed 11: 16.9167 ± 0.0162  seed 12: 16.9336 ± 0.0164   chi2 0.54 on 1
+  prism_9_6   seed 11: 20.3424 ± 0.0452  seed 12: 20.2496 ± 0.0431   chi2 2.21 on 1
+  prism_11_3  seed 11: 11.2220 ± 0.0036  seed 12: 11.2283 ± 0.0036   chi2 1.47 on 1
+  prism_11_4  seed 11: 15.7590 ± 0.0155  seed 12: 15.7673 ± 0.0156   chi2 0.14 on 1
+  prism_11_5  seed 11: 19.9498 ± 0.0399  seed 12: 19.9643 ± 0.0407  seed 13: 19.9612 ± 0.0540   chi2 0.07 on 2
+  prism_13_3  seed 11: 12.7783 ± 0.0060  seed 12: 12.7804 ± 0.0060   chi2 0.06 on 1
+   total chi2 11.9 on 17
+
+== C. the firewall exit, rows where walls occur (age >= T0 throughout)
+   walls: lives whose first T3 wall came before any face death; same: face deaths whose first wall is in the generation of
+   the death; sealed/no wall: face deaths with a dead sealed set (T6) in the generation before and no T3 wall before;
+   delay: generations from the first wall to the face death; fwmin, ordmin: the smallest face population (cells) at the
+   first wall and in ordinary time; "k": the booking with any dead sealed set in place of the wall (searched every pk).
+  hull_9      A  45: all 9.8235 ± 0.0012  wall 9.8235 ± 0.0012   (all runs of the vessel)
+              runs with the search (pk 0): wall 9.8235 ± 0.0012  sealed 9.8238 ± 0.0012  sealed - wall +0.0004 (D_sealed 697353, D_wall 697612: 0.04% of the wall booking's deaths had a sealed set before)
+              walls 0  clean deaths 697612  share 0.0%  same 0  sealed/no wall before a death 259  sealed found in the periodic search 0 (no wall yet: 0)  delay mean nan (n 0)  periodic 0
+              wall -> death delays: none;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2   fwmin mean -1.0 q10 -1 q50 -1; ordmin mean 15.6 q01 5 q10 11 q50 16
+  prism_5_3   A  27: all 6.6251 ± 0.0036  wall 6.6266 ± 0.0036   (all runs of the vessel)
+              runs with the search (pk 16): wall 6.6266 ± 0.0036  sealed 6.6483 ± 0.0036  sealed - wall +0.0217 (D_sealed 75274, D_wall 77039: 2.29% of the wall booking's deaths had a sealed set before)
+              walls 219  clean deaths 77039  share 0.3%  same 273  sealed/no wall before a death 1765  sealed found in the periodic search 763 (no wall yet: 689)  delay mean 5 (n 145)  periodic 93040
+              wall rate per generation and unit of length: 5.021e-06 ± 7%  (-ln = 12.20);  any sealed set (periodic search): 1.752e-05
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 6.6261 ± 0.0036 (76970 deaths; 69 deaths moved); cut - wall -0.0006
+              wall -> death delays: 140 of 145 under 32 generations, 0 over 255;  sealed set (no wall) -> death with no wall ever: 272 of 341 under 32 generations, 1 over 255;  sealed set -> first wall: 24 of 36 under 32 generations, 0 over 255
+              sealed sets found with no wall present, cells: least 50, q10 84, median 117 (a straight wall of three layers: 81 cells)
+              first seed: delay_log2 1:78,2:23,3:16,4:14,5:9,6:4,7:1,  fwmin mean 2.2 q10 1 q50 2; ordmin mean 10.8 q01 2 q10 6 q50 11
+  prism_5_4   A  36: all 8.5529 ± 0.0009  wall 8.6118 ± 0.0010   (all runs of the vessel)
+              runs with the search (pk 16): wall 8.6118 ± 0.0010  sealed 8.6531 ± 0.0010  sealed - wall +0.0412 (D_sealed 1011630, D_wall 1054582: 4.07% of the wall booking's deaths had a sealed set before)
+              walls 67478  clean deaths 1054582  share 6.0%  same 12034  sealed/no wall before a death 42952  sealed found in the periodic search 74727 (no wall yet: 39105)  delay mean 17 (n 65030)  periodic 11051
+              wall rate per generation and unit of length: 1.164e-05 ± 0%  (-ln = 11.36);  any sealed set (periodic search): 1.290e-05
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 8.6157 ± 0.0010 (1050188 deaths; 4394 deaths moved); cut - wall +0.0038
+              wall -> death delays: 53939 of 65030 under 32 generations, 0 over 255;  sealed set (no wall) -> death with no wall ever: 17784 of 22178 under 32 generations, 1 over 255;  sealed set -> first wall: 12168 of 15020 under 32 generations, 1 over 255
+              sealed sets found with no wall present, cells: least 67, q10 84, median 84 (a straight wall of three layers: 81 cells)
+              first seed: delay_log2 1:7018,2:7318,3:9985,4:14214,5:15404,6:9375,7:1689,8:27,  fwmin mean 4.2 q10 1 q50 4; ordmin mean 15.4 q01 5 q10 11 q50 16
+  prism_5_5   A  45: all 9.8520 ± 0.0012  wall 10.4330 ± 0.0017   (all runs of the vessel)
+              runs with the search (pk 16): wall 10.4330 ± 0.0017  sealed 10.5289 ± 0.0017  sealed - wall +0.0960 (D_sealed 326981, D_wall 360262: 9.24% of the wall booking's deaths had a sealed set before)
+              walls 286606  clean deaths 360262  share 44.3%  same 7211  sealed/no wall before a death 33281  sealed found in the periodic search 292873 (no wall yet: 134048)  delay mean 42 (n 286361)  periodic 3733
+              wall rate per generation and unit of length: 1.874e-05 ± 0%  (-ln = 10.88);  any sealed set (periodic search): 1.917e-05
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 10.4543 ± 0.0017 (352332 deaths; 7930 deaths moved); cut - wall +0.0213
+              wall -> death delays: 128040 of 286361 under 32 generations, 14 over 255;  sealed set (no wall) -> death with no wall ever: 15055 of 22985 under 32 generations, 16 over 255;  sealed set -> first wall: 73926 of 111690 under 32 generations, 56 over 255
+              sealed sets found with no wall present, cells: least 81, q10 84, median 84 (a straight wall of three layers: 81 cells)
+              first seed: delay_log2 1:5980,2:9093,3:16565,4:32737,5:63665,6:93996,7:58484,8:5827,9:14,  fwmin mean 7.7 q10 3 q50 8; ordmin mean 19.8 q01 9 q10 15 q50 20
+  prism_5_6   A  54: all 10.2116 ± 0.0012  wall 12.1447 ± 0.0032   (all runs of the vessel)
+              runs with the search (pk 16): wall 12.1447 ± 0.0032  sealed 12.2927 ± 0.0035  sealed - wall +0.1480 (D_sealed 82335, D_wall 95605: 13.88% of the wall booking's deaths had a sealed set before)
+              walls 568728  clean deaths 95605  share 85.6%  same 2429  sealed/no wall before a death 13270  sealed found in the periodic search 571024 (no wall yet: 253054)  delay mean 84 (n 572219)  periodic 4251
+              wall rate per generation and unit of length: 2.108e-05 ± 0%  (-ln = 10.77);  any sealed set (periodic search): 2.120e-05
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 12.1829 ± 0.0033 (91893 deaths; 3712 deaths moved); cut - wall +0.0382
+              wall -> death delays: 79194 of 572219 under 32 generations, 2280 over 255;  sealed set (no wall) -> death with no wall ever: 6090 of 9802 under 32 generations, 9 over 255;  sealed set -> first wall: 153512 of 245966 under 32 generations, 227 over 255
+              sealed sets found with no wall present, cells: least 81, q10 84, median 84 (a straight wall of three layers: 81 cells)
+              first seed: delay_log2 1:2199,2:3889,3:7792,4:17489,5:47825,6:138620,7:249138,8:102987,9:2280,  fwmin mean 11.9 q10 7 q50 12; ordmin mean 24.2 q01 12 q10 19 q50 25
+  prism_5_7   A  63: all 10.1606 ± 0.0013  wall 13.7906 ± 0.0079   (all runs of the vessel)
+              runs with the search (pk 16): wall 13.7906 ± 0.0079  sealed 13.9845 ± 0.0087  sealed - wall +0.1939 (D_sealed 13241, D_wall 16101: 17.76% of the wall booking's deaths had a sealed set before)
+              walls 595110  clean deaths 16101  share 97.4%  same 477  sealed/no wall before a death 2860  sealed found in the periodic search 594868 (no wall yet: 261231)  delay mean 134 (n 603559)  periodic 4574
+              wall rate per generation and unit of length: 2.165e-05 ± 0%  (-ln = 10.74);  any sealed set (periodic search): 2.168e-05
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 13.8458 ± 0.0081 (15211 deaths; 890 deaths moved); cut - wall +0.0552
+              wall -> death delays: 20781 of 603559 under 32 generations, 25435 over 255;  sealed set (no wall) -> death with no wall ever: 1301 of 2191 under 32 generations, 4 over 255;  sealed set -> first wall: 162860 of 263817 under 32 generations, 250 over 255
+              sealed sets found with no wall present, cells: least 80, q10 84, median 84 (a straight wall of three layers: 81 cells)
+              first seed: delay_log2 1:478,2:871,3:1763,4:4274,5:13395,6:56779,7:222847,8:277717,9:25430,10:5,  fwmin mean 16.2 q10 11 q50 17; ordmin mean 28.6 q01 16 q10 23 q50 29
+  prism_5_8   A  72: all 10.0445 ± 0.0009  wall 15.3973 ± 0.0137   (all runs of the vessel)
+              runs with the search (pk 16): wall 15.3973 ± 0.0137  sealed 15.6471 ± 0.0155  sealed - wall +0.2498 (D_sealed 4140, D_wall 5325: 22.25% of the wall booking's deaths had a sealed set before)
+              walls 1127072  clean deaths 5325  share 99.5%  same 197  sealed/no wall before a death 1185  sealed found in the periodic search 1125222 (no wall yet: 493167)  delay mean 186 (n 1156352)  periodic 9000
+              wall rate per generation and unit of length: 2.176e-05 ± 0%  (-ln = 10.74);  any sealed set (periodic search): 2.176e-05
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 15.4674 ± 0.0142 (4955 deaths; 370 deaths moved); cut - wall +0.0701
+              wall -> death delays: 9751 of 1156352 under 32 generations, 200065 over 255;  sealed set (no wall) -> death with no wall ever: 549 of 919 under 32 generations, 1 over 255;  sealed set -> first wall: 313136 of 507624 under 32 generations, 458 over 255
+              sealed sets found with no wall present, cells: least 80, q10 84, median 84 (a straight wall of three layers: 81 cells)
+              first seed: delay_log2 1:191,2:367,3:746,4:1981,5:6466,6:32066,7:217161,8:697309,9:199645,10:420,  fwmin mean 20.6 q10 15 q50 21; ordmin mean 33.1 q01 20 q10 27 q50 33
+  prism_7_3   A  36: all 8.1467 ± 0.0009  wall 8.1467 ± 0.0009   (all runs of the vessel)
+              runs with the search (pk 0): wall 8.1467 ± 0.0009  sealed 8.1558 ± 0.0009  sealed - wall +0.0091 (D_sealed 1201122, D_wall 1212056: 0.90% of the wall booking's deaths had a sealed set before)
+              walls 133  clean deaths 1212056  share 0.0%  same 93  sealed/no wall before a death 10934  sealed found in the periodic search 0 (no wall yet: 0)  delay mean 3 (n 61)  periodic 2083
+              wall rate per generation and unit of length: 4.238e-08 ± 9%  (-ln = 16.98)
+              wall -> death delays: 61 of 61 under 32 generations, 0 over 255;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2 1:25,2:8,3:3,  fwmin mean 2.1 q10 1 q50 2; ordmin mean 14.6 q01 4 q10 10 q50 15
+  prism_7_4   A  48: all 11.0903 ± 0.0016  wall 11.0906 ± 0.0016   (all runs of the vessel)
+              runs with the search (pk 0): wall 11.0906 ± 0.0016  sealed 11.0934 ± 0.0016  sealed - wall +0.0028 (D_sealed 409018, D_wall 410180: 0.28% of the wall booking's deaths had a sealed set before)
+              walls 123  clean deaths 410180  share 0.0%  same 28  sealed/no wall before a death 1162  sealed found in the periodic search 0 (no wall yet: 0)  delay mean 25 (n 93)  periodic 67
+              wall rate per generation and unit of length: 4.575e-09 ± 9%  (-ln = 19.20)
+              wall -> death delays: 73 of 93 under 32 generations, 0 over 255;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2 1:8,2:6,3:8,4:9,5:10,6:5,7:4,8:1,  fwmin mean 3.5 q10 1 q50 3; ordmin mean 21.0 q01 10 q10 16 q50 21
+  prism_7_5   A  60: all 13.8454 ± 0.0052  wall 13.8475 ± 0.0052   (all runs of the vessel)
+              runs with the search (pk 0): wall 13.8475 ± 0.0052  sealed 13.8489 ± 0.0052  sealed - wall +0.0014 (D_sealed 37004, D_wall 37057: 0.14% of the wall booking's deaths had a sealed set before)
+              walls 79  clean deaths 37057  share 0.2%  same 0  sealed/no wall before a death 53  sealed found in the periodic search 0 (no wall yet: 0)  delay mean 167 (n 78)  periodic 1
+              wall rate per generation and unit of length: 1.652e-09 ± 11%  (-ln = 20.22)
+              wall -> death delays: 9 of 78 under 32 generations, 17 over 255;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2 2:1,3:2,4:1,5:2,6:5,7:13,8:10,9:6,10:1,  fwmin mean 9.8 q10 5 q50 10; ordmin mean 27.0 q01 16 q10 22 q50 27
+  prism_7_6   A  72: all 16.4657 ± 0.0110  wall 16.4960 ± 0.0112   (all runs of the vessel)
+              runs with the search (pk 16): wall 16.4960 ± 0.0112  sealed 16.4966 ± 0.0112  sealed - wall +0.0006 (D_sealed 7963, D_wall 7968: 0.06% of the wall booking's deaths had a sealed set before)
+              walls 246  clean deaths 7968  share 3.0%  same 0  sealed/no wall before a death 5  sealed found in the periodic search 246 (no wall yet: 50)  delay mean 441 (n 245)  periodic 1
+              wall rate per generation and unit of length: 1.411e-09 ± 6%  (-ln = 20.38);  any sealed set (periodic search): 1.411e-09
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 16.4962 ± 0.0112 (7966 deaths; 2 deaths moved); cut - wall +0.0003
+              wall -> death delays: 8 of 245 under 32 generations, 178 over 255;  sealed set (no wall) -> death with no wall ever: 1 of 3 under 32 generations, 2 over 255;  sealed set -> first wall: 3 of 47 under 32 generations, 27 over 255
+              sealed sets found with no wall present, cells: least 180, q10 180, median 180 (a straight wall of three layers: 144 cells)
+              first seed: delay_log2 3:2,4:1,5:3,7:9,8:25,9:52,10:40,11:6,  fwmin mean 16.4 q10 10 q50 17; ordmin mean 33.0 q01 21 q10 27 q50 33
+  prism_7_7   A  84: all 18.6816 ± 0.0149  wall 19.0694 ± 0.0181   (all runs of the vessel)
+              runs with the search (pk 16): wall 19.0401 ± 0.0251  sealed 19.0420 ± 0.0251  sealed - wall +0.0019 (D_sealed 1583, D_wall 1586: 0.19% of the wall booking's deaths had a sealed set before)
+              walls 733  clean deaths 1586  share 31.6%  same 0  sealed/no wall before a death 3  sealed found in the periodic search 735 (no wall yet: 144)  delay mean 919 (n 733)  periodic 0
+              wall rate per generation and unit of length: 1.422e-09 ± 4%  (-ln = 20.37);  any sealed set (periodic search): 1.425e-09
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 19.0413 ± 0.0251 (1584 deaths; 2 deaths moved); cut - wall +0.0013
+              wall -> death delays: 1 of 733 under 32 generations, 708 over 255;  sealed set (no wall) -> death with no wall ever: 0 of 2 under 32 generations, 2 over 255;  sealed set -> first wall: 13 of 142 under 32 generations, 95 over 255
+              sealed sets found with no wall present, cells: least 174, q10 180, median 180 (a straight wall of three layers: 144 cells)
+              first seed: delay_log2 7:1,8:12,9:50,10:170,11:113,12:8,  fwmin mean 23.3 q10 17 q50 23; ordmin mean 38.9 q01 27 q10 33 q50 39
+  prism_9_3   A  45: all 9.6763 ± 0.0013  wall 9.6763 ± 0.0013   (all runs of the vessel)
+              runs with the search (pk 0): wall 9.6763 ± 0.0013  sealed 9.6801 ± 0.0013  sealed - wall +0.0038 (D_sealed 597420, D_wall 599688: 0.38% of the wall booking's deaths had a sealed set before)
+              walls 2  clean deaths 599688  share 0.0%  same 0  sealed/no wall before a death 2268  sealed found in the periodic search 0 (no wall yet: 0)  delay mean nan (n 0)  periodic 36
+              wall rate per generation and unit of length: 2.790e-10 ± 71%  (-ln = 22.00)
+              wall -> death delays: none;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2   fwmin mean 3.0 q10 3 q50 3; ordmin mean 18.6 q01 8 q10 13 q50 19
+  prism_9_4   A  60: all 13.4220 ± 0.0041  wall 13.4220 ± 0.0041   (all runs of the vessel)
+              runs with the search (pk 0): wall 13.4220 ± 0.0041  sealed 13.4233 ± 0.0041  sealed - wall +0.0013 (D_sealed 60635, D_wall 60716: 0.13% of the wall booking's deaths had a sealed set before)
+              walls 1  clean deaths 60716  share 0.0%  same 0  sealed/no wall before a death 81  sealed found in the periodic search 0 (no wall yet: 0)  delay mean nan (n 0)  periodic 1
+              wall rate per generation and unit of length: 2.441e-11 ± 100%  (-ln = 24.44)
+              wall -> death delays: none;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2   fwmin mean 2.0 q10 2 q50 2; ordmin mean 26.7 q01 16 q10 21 q50 27
+  prism_9_5   A  75: all 16.9251 ± 0.0115  wall 16.9251 ± 0.0115   (all runs of the vessel)
+              runs with the search (pk 0): wall 16.9251 ± 0.0115  sealed 16.9255 ± 0.0115  sealed - wall +0.0004 (D_sealed 7528, D_wall 7531: 0.04% of the wall booking's deaths had a sealed set before)
+              walls 0  clean deaths 7531  share 0.0%  same 0  sealed/no wall before a death 3  sealed found in the periodic search 0 (no wall yet: 0)  delay mean nan (n 0)  periodic 0
+              wall -> death delays: none;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2   fwmin mean -1.0 q10 -1 q50 -1; ordmin mean 34.2 q01 23 q10 29 q50 34
+  prism_11_3  A  54: all 11.2251 ± 0.0026  wall 11.2251 ± 0.0026   (all runs of the vessel)
+              runs with the search (pk 0): wall 11.2251 ± 0.0026  sealed 11.2268 ± 0.0026  sealed - wall +0.0017 (D_sealed 150794, D_wall 151052: 0.17% of the wall booking's deaths had a sealed set before)
+              walls 0  clean deaths 151052  share 0.0%  same 0  sealed/no wall before a death 258  sealed found in the periodic search 0 (no wall yet: 0)  delay mean nan (n 0)  periodic 0
+              wall -> death delays: none;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2   fwmin mean -1.0 q10 -1 q50 -1; ordmin mean 22.7 q01 11 q10 17 q50 23
+  prism_11_4  A  72: all 15.7631 ± 0.0110  wall 15.7631 ± 0.0110   (all runs of the vessel)
+              runs with the search (pk 0): wall 15.7631 ± 0.0110  sealed 15.7634 ± 0.0110  sealed - wall +0.0002 (D_sealed 8316, D_wall 8318: 0.02% of the wall booking's deaths had a sealed set before)
+              walls 0  clean deaths 8318  share 0.0%  same 0  sealed/no wall before a death 2  sealed found in the periodic search 0 (no wall yet: 0)  delay mean nan (n 0)  periodic 0
+              wall -> death delays: none;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2   fwmin mean -1.0 q10 -1 q50 -1; ordmin mean 32.4 q01 21 q10 27 q50 33
+  prism_13_3  A  63: all 12.7793 ± 0.0042  wall 12.7793 ± 0.0042   (all runs of the vessel)
+              runs with the search (pk 0): wall 12.7793 ± 0.0042  sealed 12.7798 ± 0.0043  sealed - wall +0.0005 (D_sealed 55363, D_wall 55389: 0.05% of the wall booking's deaths had a sealed set before)
+              walls 0  clean deaths 55389  share 0.0%  same 0  sealed/no wall before a death 26  sealed found in the periodic search 0 (no wall yet: 0)  delay mean nan (n 0)  periodic 0
+              wall -> death delays: none;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2   fwmin mean -1.0 q10 -1 q50 -1; ordmin mean 26.9 q01 15 q10 21 q50 27
+  slab_4_0_3  A  36: all 7.3843 ± 0.0011  wall 7.3881 ± 0.0011   (all runs of the vessel)
+              runs with the search (pk 16): wall 7.3881 ± 0.0011  sealed 7.3937 ± 0.0011  sealed - wall +0.0055 (D_sealed 852223, D_wall 858119: 0.69% of the wall booking's deaths had a sealed set before)
+              walls 4718  clean deaths 858119  share 0.5%  same 1148  sealed/no wall before a death 5896  sealed found in the periodic search 5959 (no wall yet: 3880)  delay mean 69 (n 3711)  periodic 7739
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 7.3880 ± 0.0011 (857086 deaths; 1033 deaths moved); cut - wall -0.0001
+              wall -> death delays: 2038 of 3711 under 32 generations, 243 over 255;  sealed set (no wall) -> death with no wall ever: 936 of 1969 under 32 generations, 564 over 255;  sealed set -> first wall: 138 of 796 under 32 generations, 301 over 255
+              first seed: delay_log2 1:602,2:434,3:287,4:319,5:396,6:454,7:558,8:418,9:216,10:27,  fwmin mean 5.0 q10 1 q50 4; ordmin mean 16.0 q01 5 q10 11 q50 16
+  slab_4_0_4  A  48: all 9.9246 ± 0.0018  wall 9.9263 ± 0.0018   (all runs of the vessel)
+              runs with the search (pk 0): wall 9.9263 ± 0.0018  sealed 9.9279 ± 0.0018  sealed - wall +0.0016 (D_sealed 292603, D_wall 293052: 0.15% of the wall booking's deaths had a sealed set before)
+              walls 675  clean deaths 293052  share 0.2%  same 84  sealed/no wall before a death 449  sealed found in the periodic search 0 (no wall yet: 0)  delay mean 295 (n 531)  periodic 234
+              wall -> death delays: 272 of 531 under 32 generations, 168 over 255;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: none
+              first seed: delay_log2 1:59,2:53,3:50,4:54,5:56,6:22,7:28,8:41,9:54,10:72,11:31,12:11,  fwmin mean 5.7 q10 2 q50 5; ordmin mean 22.3 q01 11 q10 17 q50 23
+  slab_5_0_3  A  45: all 9.2503 ± 0.0015  wall 9.2710 ± 0.0015   (all runs of the vessel)
+              runs with the search (pk 16): wall 9.2710 ± 0.0015  sealed 9.2728 ± 0.0015  sealed - wall +0.0018 (D_sealed 447203, D_wall 448028: 0.18% of the wall booking's deaths had a sealed set before)
+              walls 9825  clean deaths 448028  share 2.1%  same 421  sealed/no wall before a death 825  sealed found in the periodic search 9433 (no wall yet: 706)  delay mean 436 (n 10181)  periodic 539
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 9.2711 ± 0.0015 (447950 deaths; 78 deaths moved); cut - wall +0.0001
+              wall -> death delays: 1381 of 10181 under 32 generations, 5538 over 255;  sealed set (no wall) -> death with no wall ever: 108 of 186 under 32 generations, 42 over 255;  sealed set -> first wall: 44 of 214 under 32 generations, 66 over 255
+              first seed: delay_log2 1:265,2:274,3:235,4:260,5:347,6:606,7:983,8:1673,9:2296,10:2171,11:968,12:102,13:1,  fwmin mean 10.1 q10 4 q50 11; ordmin mean 20.5 q01 9 q10 15 q50 21
+  slab_7_0_3  A  63: all 12.1845 ± 0.0044  wall 12.8553 ± 0.0062   (all runs of the vessel)
+              runs with the search (pk 16): wall 12.8553 ± 0.0062  sealed 12.8554 ± 0.0062  sealed - wall +0.0002 (D_sealed 25739, D_wall 25742: 0.01% of the wall booking's deaths had a sealed set before)
+              walls 25213  clean deaths 25742  share 49.5%  same 28  sealed/no wall before a death 3  sealed found in the periodic search 25155 (no wall yet: 2)  delay mean 3040 (n 25394)  periodic 58
+              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall came before it or a sealed set was found 32 or more generations before it: 12.8553 ± 0.0062 (25742 deaths; 0 deaths moved); cut - wall +0.0000
+              wall -> death delays: 122 of 25394 under 32 generations, 24662 over 255;  sealed set (no wall) -> death with no wall ever: none;  sealed set -> first wall: 0 of 1 under 32 generations, 1 over 255
+              first seed: delay_log2 1:17,2:20,3:18,4:34,5:33,6:82,7:162,8:366,9:824,10:2208,11:5530,12:9591,13:5939,14:569,15:1,  fwmin mean 19.8 q10 14 q50 20; ordmin mean 29.3 q01 17 q10 23 q50 30
+
+== D. hazard by age, booking "wall": ln tau_face in the age bins from T0 * 2^j (pooled over seeds)
+  hull_9      1000: 9.823±0.002  2000: 9.822±0.002  4000: 9.827±0.003  8000: 9.823±0.006  16000: 9.796±0.031
+  prism_5_3   1000: 6.627±0.004  2000: 6.641±0.052
+  prism_5_4   1000: 8.612±0.001  2000: 8.612±0.002  4000: 8.612±0.003  8000: 8.611±0.015
+  prism_5_5   1000: 10.439±0.004  2000: 10.430±0.003  4000: 10.433±0.003  8000: 10.433±0.004  16000: 10.426±0.008  32000: 10.434±0.044
+  prism_5_6   1000: 12.143±0.009  2000: 12.141±0.007  4000: 12.145±0.006  8000: 12.153±0.007  16000: 12.129±0.010  32000: 12.163±0.032
+  prism_5_7   1000: 13.799±0.021  2000: 13.791±0.016  4000: 13.789±0.015  8000: 13.782±0.016  16000: 13.814±0.027  32000: 13.704±0.085
+  prism_5_8   1000: 15.433±0.035  2000: 15.422±0.028  4000: 15.374±0.025  8000: 15.368±0.029  16000: 15.421±0.053  32000: 15.484±0.213
+  prism_7_3   1000: 8.147±0.001  2000: 8.146±0.002  4000: 8.148±0.005  8000: 8.186±0.054
+  prism_7_4   1000: 11.088±0.006  2000: 11.088±0.005  4000: 11.085±0.004  8000: 11.095±0.003  16000: 11.091±0.003  32000: 11.094±0.004  64000: 11.079±0.011  128000: 11.094±0.076
+  prism_7_5   1000: 13.747±0.078  2000: 13.855±0.059  4000: 13.831±0.041  8000: 13.854±0.030  16000: 13.875±0.022  32000: 13.856±0.016  64000: 13.831±0.012  128000: 13.847±0.011  256000: 13.850±0.011  512000: 13.848±0.015  1024000: 13.862±0.040
+  prism_7_6   8000: 16.282±0.200  16000: 16.429±0.152  32000: 16.671±0.122  64000: 16.532±0.081  128000: 16.460±0.056  256000: 16.544±0.043  512000: 16.524±0.032  1024000: 16.507±0.025  2048000: 16.486±0.022  4096000: 16.454±0.025  8192000: 16.488±0.045  16384000: 16.858±0.200
+  prism_7_7   256000: 19.277±0.189  512000: 18.997±0.117  1024000: 19.121±0.089  2048000: 19.084±0.064  4096000: 19.034±0.047  8192000: 19.029±0.038  16384000: 19.082±0.035  32768000: 19.093±0.042  65536000: 19.119±0.177
+  prism_9_3   1000: 9.681±0.003  2000: 9.676±0.002  4000: 9.673±0.002  8000: 9.677±0.003  16000: 9.678±0.009  32000: 9.731±0.060
+  prism_9_4   1000: 13.499±0.054  2000: 13.424±0.037  4000: 13.407±0.026  8000: 13.432±0.019  16000: 13.412±0.014  32000: 13.434±0.011  64000: 13.421±0.009  128000: 13.417±0.008  256000: 13.426±0.010  512000: 13.403±0.019  1024000: 13.524±0.094
+  prism_9_5   16000: 17.072±0.218  32000: 16.934±0.144  64000: 16.787±0.095  128000: 16.780±0.068  256000: 16.933±0.053  512000: 16.908±0.038  1024000: 16.923±0.030  2048000: 16.934±0.024  4096000: 16.915±0.023  8192000: 16.950±0.030  16384000: 17.034±0.063
+  prism_9_6   2048000: 20.259±0.196  4096000: 20.102±0.130  8192000: 20.195±0.100  16384000: 20.244±0.077  32768000: 20.327±0.064  65536000: 20.390±0.058  131072000: 20.267±0.101
+  prism_11_3  1000: 11.222±0.011  2000: 11.223±0.008  4000: 11.227±0.006  8000: 11.224±0.005  16000: 11.222±0.005  32000: 11.234±0.007  64000: 11.223±0.014  128000: 11.215±0.080
+  prism_11_4  4000: 15.385±0.180  8000: 15.771±0.154  16000: 15.825±0.113  32000: 15.668±0.074  64000: 15.803±0.057  128000: 15.727±0.040  256000: 15.750±0.030  512000: 15.804±0.025  1024000: 15.713±0.021  2048000: 15.802±0.025  4096000: 15.811±0.043  8192000: 15.441±0.177
+  prism_11_5  1024000: 19.914±0.189  2048000: 19.857±0.131  4096000: 19.906±0.097  8192000: 19.975±0.074  16384000: 19.980±0.057  32768000: 19.995±0.048  65536000: 19.951±0.051  131072000: 19.724±0.177
+  prism_13_3  1000: 12.742±0.039  2000: 12.787±0.028  4000: 12.747±0.020  8000: 12.783±0.015  16000: 12.763±0.011  32000: 12.787±0.009  64000: 12.786±0.008  128000: 12.784±0.010  256000: 12.769±0.019  512000: 12.816±0.081
+  slab_4_0_3  1000: 7.388±0.001  2000: 7.389±0.002  4000: 7.387±0.007  8000: 7.378±0.087
+  slab_4_0_4  1000: 9.921±0.006  2000: 9.926±0.005  4000: 9.930±0.004  8000: 9.934±0.004  16000: 9.918±0.004  32000: 9.915±0.009  64000: 9.927±0.042
+  slab_5_0_3  1000: 9.277±0.004  2000: 9.273±0.003  4000: 9.267±0.003  8000: 9.270±0.003  16000: 9.268±0.006  32000: 9.256±0.030
+  slab_7_0_3  1000: 12.880±0.062  2000: 12.849±0.043  4000: 12.873±0.032  8000: 12.861±0.023  16000: 12.855±0.017  32000: 12.855±0.014  64000: 12.852±0.012  128000: 12.859±0.014  256000: 12.846±0.024  512000: 12.797±0.088
+
+== E. prices per cell, no wall before (mine | theirs | the two pooled)
+  width price w -> w+1 at L: [ln tau(w+1,L) - ln tau(w,L)] / 3L
+    w = 3, L = 3: 0.1689 ± 0.0004 | 0.1666 ± 0.0004 | 0.1676 ± 0.0003
+    w = 3, L = 4: 0.2066 ± 0.0002 | 0.2064 ± 0.0004 | 0.2065 ± 0.0001
+    w = 3, L = 5: 0.2276 ± 0.0004 | 0.2277 ± 0.0004 | 0.2276 ± 0.0003
+    w = 3, L = 6: 0.2417 ± 0.0006 | 0.2418 ± 0.0007 | 0.2418 ± 0.0004
+    w = 3, L = 7: 0.2514 ± 0.0009 | 0.2527 ± 0.0015 | 0.2520 ± 0.0008
+    w = 4, L = 3: 0.1700 ± 0.0002 | 0.1702 ± 0.0002 | 0.1700 ± 0.0001
+    w = 4, L = 4: 0.1943 ± 0.0004 | 0.1945 ± 0.0006 | 0.1943 ± 0.0003
+    w = 4, L = 5: 0.2052 ± 0.0008 | 0.2052 ± 0.0007 | 0.2052 ± 0.0005
+    w = 4, L = 6: 0.2110 ± 0.0018 | 0.2112 ± 0.0013 | 0.2112 ± 0.0011
+    w = 5, L = 3: 0.1721 ± 0.0003 | 0.1716 ± 0.0005 | 0.1719 ± 0.0003
+    w = 5, L = 4: 0.1951 ± 0.0010 | 0.1947 ± 0.0012 | 0.1949 ± 0.0007
+    w = 5, L = 5: 0.2022 ± 0.0018 | 0.1994 ± 0.0023 | 0.2012 ± 0.0014
+    w = 6, L = 3: 0.1727 ± 0.0006 |       --        | 0.1728 ± 0.0005
+  mixed difference (w -> w+1, L -> L+1) / 3
+    w = 3, L = 3: 0.3195 ± 0.0014 | 0.3258 ± 0.0020 | 0.3231 ± 0.0010
+    w = 3, L = 4: 0.3119 ± 0.0019 | 0.3128 ± 0.0027 | 0.3120 ± 0.0014
+    w = 3, L = 5: 0.3123 ± 0.0043 | 0.3123 ± 0.0047 | 0.3127 ± 0.0029
+    w = 3, L = 6: 0.3092 ± 0.0076 | 0.3182 ± 0.0112 | 0.3132 ± 0.0060
+    w = 4, L = 3: 0.2673 ± 0.0015 | 0.2675 ± 0.0023 | 0.2670 ± 0.0013
+    w = 4, L = 4: 0.2487 ± 0.0045 | 0.2480 ± 0.0043 | 0.2487 ± 0.0030
+    w = 4, L = 5: 0.2404 ± 0.0118 | 0.2415 ± 0.0086 | 0.2412 ± 0.0069
+    w = 5, L = 3: 0.2641 ± 0.0040 | 0.2643 ± 0.0049 | 0.2639 ± 0.0031
+    w = 5, L = 4: 0.2305 ± 0.0100 | 0.2182 ± 0.0123 | 0.2262 ± 0.0077
+  length price L -> L+1: [ln tau(w,L+1) - ln tau(w,L)] / 3w
+    w = 3, L = 3: 0.2206 ± 0.0004 | 0.2181 ± 0.0005 | 0.2194 ± 0.0003
+    w = 3, L = 4: 0.2023 ± 0.0002 | 0.2025 ± 0.0006 | 0.2024 ± 0.0002
+    w = 3, L = 5: 0.1902 ± 0.0004 | 0.1905 ± 0.0010 | 0.1902 ± 0.0004
+    w = 3, L = 6: 0.1829 ± 0.0009 | 0.1842 ± 0.0024 | 0.1831 ± 0.0009
+    w = 3, L = 7: 0.1785 ± 0.0018 | 0.1717 ± 0.0055 | 0.1779 ± 0.0017
+    w = 4, L = 3: 0.2453 ± 0.0002 | 0.2450 ± 0.0003 | 0.2453 ± 0.0001
+    w = 4, L = 4: 0.2297 ± 0.0005 | 0.2301 ± 0.0005 | 0.2298 ± 0.0003
+    w = 4, L = 5: 0.2207 ± 0.0010 | 0.2210 ± 0.0009 | 0.2209 ± 0.0007
+    w = 4, L = 6: 0.2144 ± 0.0018 | 0.2177 ± 0.0021 | 0.2156 ± 0.0013
+    w = 5, L = 3: 0.2497 ± 0.0003 | 0.2495 ± 0.0004 | 0.2496 ± 0.0002
+    w = 5, L = 4: 0.2335 ± 0.0008 | 0.2337 ± 0.0007 | 0.2336 ± 0.0005
+    w = 5, L = 5: 0.2246 ± 0.0022 | 0.2251 ± 0.0016 | 0.2249 ± 0.0013
+    w = 6, L = 3: 0.2521 ± 0.0006 | 0.2520 ± 0.0008 | 0.2520 ± 0.0005
+    w = 6, L = 4: 0.2330 ± 0.0015 | 0.2311 ± 0.0020 | 0.2323 ± 0.0012
+  depth test: width price (w+1 -> w+2) minus (w -> w+1) at the same L
+    w = 4->5->6, L = 3, mine  : +0.0021 ± 0.0004  (+5.1 sigma)
+    w = 4->5->6, L = 3, theirs: +0.0014 ± 0.0006  (+2.5 sigma)
+    w = 4->5->6, L = 3, pooled: +0.0019 ± 0.0003  (+5.8 sigma)
+    w = 5->6->7, L = 3, mine  : +0.0006 ± 0.0008  (+0.8 sigma)
+    w = 5->6->7, L = 3, pooled: +0.0009 ± 0.0007  (+1.3 sigma)
+    w = 4->5->6, L = 4, mine  : +0.0008 ± 0.0011  (+0.7 sigma)
+    w = 4->5->6, L = 4, theirs: +0.0003 ± 0.0015  (+0.2 sigma)
+    w = 4->5->6, L = 4, pooled: +0.0006 ± 0.0009  (+0.7 sigma)
+    w = 4->5->6, L = 5, mine  : -0.0030 ± 0.0023  (-1.3 sigma)
+    w = 4->5->6, L = 5, theirs: -0.0057 ± 0.0026  (-2.2 sigma)
+    w = 4->5->6, L = 5, pooled: -0.0040 ± 0.0017  (-2.4 sigma)
+
+== F. where does the width price go?  p(L) = p_inf - b f(L), weighted least squares (2 parameters)
+  theirs rows 4->5, L = (3, 4, 5, 6): f = 1/L       p_inf = 0.2592 ± 0.0013  b = 0.267  chi2 = 20.7 on 2
+  theirs rows 4->5, L = (3, 4, 5, 6): f = 1/L^2     p_inf = 0.2252 ± 0.0008  b = 0.495  chi2 = 0.3 on 2
+  theirs rows 4->5, L = (3, 4, 5, 6): f = 1/L^3     p_inf = 0.2142 ± 0.0006  b = 1.191  chi2 = 8.2 on 2
+  theirs rows 4->5, L = (3, 4, 5, 6): f = exp(-L)   p_inf = 0.2103 ± 0.0006  b = 0.808  chi2 = 8.6 on 2
+  theirs rows 4->5, L = (3, 4, 5, 6): f = exp(-L/2) p_inf = 0.2269 ± 0.0008  b = 0.254  chi2 = 18.9 on 2
+  theirs rows 4->5, L = (4, 5, 6): f = 1/L       p_inf = 0.2463 ± 0.0032  b = 0.207  chi2 = 0.4 on 1
+  theirs rows 4->5, L = (4, 5, 6): f = 1/L^2     p_inf = 0.2244 ± 0.0017  b = 0.479  chi2 = 0.0 on 1
+  theirs rows 4->5, L = (4, 5, 6): f = 1/L^3     p_inf = 0.2172 ± 0.0012  b = 1.457  chi2 = 0.6 on 1
+  theirs rows 4->5, L = (4, 5, 6): f = exp(-L)   p_inf = 0.2123 ± 0.0009  b = 0.980  chi2 = 1.6 on 1
+  theirs rows 4->5, L = (4, 5, 6): f = exp(-L/2) p_inf = 0.2213 ± 0.0015  b = 0.198  chi2 = 0.1 on 1
+  theirs rows 5->6, L = (3, 4, 5): f = 1/L       p_inf = 0.2546 ± 0.0038  b = 0.249  chi2 = 9.6 on 1
+  theirs rows 5->6, L = (3, 4, 5): f = 1/L^2     p_inf = 0.2210 ± 0.0022  b = 0.445  chi2 = 4.4 on 1
+  theirs rows 5->6, L = (3, 4, 5): f = 1/L^3     p_inf = 0.2101 ± 0.0017  b = 1.041  chi2 = 1.6 on 1
+  theirs rows 5->6, L = (3, 4, 5): f = exp(-L)   p_inf = 0.2067 ± 0.0015  b = 0.706  chi2 = 1.9 on 1
+  theirs rows 5->6, L = (3, 4, 5): f = exp(-L/2) p_inf = 0.2243 ± 0.0024  b = 0.236  chi2 = 9.9 on 1
+  pooled rows 4->5, L = (3, 4, 5, 6): f = 1/L       p_inf = 0.2612 ± 0.0009  b = 0.273  chi2 = 45.8 on 2
+  pooled rows 4->5, L = (3, 4, 5, 6): f = 1/L^2     p_inf = 0.2252 ± 0.0005  b = 0.497  chi2 = 0.3 on 2
+  pooled rows 4->5, L = (3, 4, 5, 6): f = 1/L^3     p_inf = 0.2135 ± 0.0004  b = 1.174  chi2 = 20.7 on 2
+  pooled rows 4->5, L = (3, 4, 5, 6): f = exp(-L)   p_inf = 0.2097 ± 0.0004  b = 0.797  chi2 = 20.3 on 2
+  pooled rows 4->5, L = (3, 4, 5, 6): f = exp(-L/2) p_inf = 0.2280 ± 0.0005  b = 0.259  chi2 = 42.9 on 2
+  pooled rows 4->5, L = (4, 5, 6): f = 1/L       p_inf = 0.2470 ± 0.0023  b = 0.211  chi2 = 0.8 on 1
+  pooled rows 4->5, L = (4, 5, 6): f = 1/L^2     p_inf = 0.2246 ± 0.0013  b = 0.485  chi2 = 0.0 on 1
+  pooled rows 4->5, L = (4, 5, 6): f = 1/L^3     p_inf = 0.2172 ± 0.0009  b = 1.470  chi2 = 0.8 on 1
+  pooled rows 4->5, L = (4, 5, 6): f = exp(-L)   p_inf = 0.2123 ± 0.0007  b = 0.986  chi2 = 2.4 on 1
+  pooled rows 4->5, L = (4, 5, 6): f = exp(-L/2) p_inf = 0.2216 ± 0.0011  b = 0.201  chi2 = 0.2 on 1
+  pooled rows 5->6, L = (3, 4, 5): f = 1/L       p_inf = 0.2558 ± 0.0024  b = 0.251  chi2 = 16.4 on 1
+  pooled rows 5->6, L = (3, 4, 5): f = 1/L^2     p_inf = 0.2219 ± 0.0014  b = 0.449  chi2 = 6.0 on 1
+  pooled rows 5->6, L = (3, 4, 5): f = 1/L^3     p_inf = 0.2109 ± 0.0011  b = 1.051  chi2 = 1.2 on 1
+  pooled rows 5->6, L = (3, 4, 5): f = exp(-L)   p_inf = 0.2074 ± 0.0010  b = 0.713  chi2 = 1.6 on 1
+  pooled rows 5->6, L = (3, 4, 5): f = exp(-L/2) p_inf = 0.2252 ± 0.0015  b = 0.238  chi2 = 17.0 on 1
+  closed tubes of the same girth, row price (lead's table): girth 4, 4->5: 0.2128 ± 0.0002; girth 4, 5->6: 0.2070 ± 0.0002; girth 4, 6->7: 0.2078 ± 0.0004; girth 5, 5->6: 0.2083 ± 0.0008; girth 5, 6->7: 0.2069 ± 0.0028; girth 6, 6->7: 0.2131 ± 0.0062
+  closed faces, mixed difference (lead's table): (4->5, 4->5): 0.2069 ± 0.0012; (4->5, 5->6): 0.2134 ± 0.0039; (5->6, 5->6): 0.2191 ± 0.0156
+    strip (rows 4->5, L 4->5) minus closed (4->5, 4->5): +0.0418 ± 0.0032
+    strip (rows 4->5, L 5->6) minus closed (4->5, 5->6): +0.0278 ± 0.0080
+    strip (rows 5->6, L 4->5) minus closed (4->5, 5->6): +0.0128 ± 0.0086
+
+== G. strips/PREDICTIONS.md (blocks A and B) against the rows: forecast | theirs | mine | pooled; miss in units of the forecast band
+  A2 (4 rows, L=7), all first deaths                         forecast 18.9700 ± 0.1000 | theirs 18.7164 ± 0.0196 (-2.5) mine 18.6816 ± 0.0149 (-2.9) pooled 18.6944 ± 0.0119 (-2.8)
+  A2 (4 rows, L=7), no wall before                           forecast 18.9700 ± 0.1000 | theirs 19.1106 ± 0.0239 (+1.4) mine 19.0694 ± 0.0181 (+1.0) pooled 19.0844 ± 0.0144 (+1.1)
+  A2 length price 6->7, 4 rows, all first deaths             forecast 0.2080 ± 0.0080 | theirs 0.1874 ± 0.0018 (-2.6) mine 0.1847 ± 0.0015 (-2.9) pooled 0.1856 ± 0.0011 (-2.8)
+  A2 length price 6->7, 4 rows, no wall before               forecast 0.2080 ± 0.0080 | theirs 0.2177 ± 0.0021 (+1.2) mine 0.2144 ± 0.0018 (+0.8) pooled 0.2156 ± 0.0013 (+0.9)
+  A3 (5 rows, L=6)                                           forecast 20.1500 ± 0.1200 | theirs 20.3003 ± 0.0216 (+1.3) mine 20.2948 ± 0.0312 (+1.2) pooled 20.2985 ± 0.0178 (+1.2)
+  A3 width price 4->5 at L=6                                 forecast 0.2045 ± 0.0060 | theirs 0.2112 ± 0.0013 (+1.1) mine 0.2110 ± 0.0018 (+1.1) pooled 0.2112 ± 0.0011 (+1.1)
+  A3 mixed difference (4->5, 5->6)                           forecast 0.2180 ± 0.0300 | theirs 0.2415 ± 0.0086 (+0.8) mine 0.2404 ± 0.0118 (+0.7) pooled 0.2412 ± 0.0069 (+0.8)
+  A6 closed 3x4, no wall before                              forecast 7.3900 ± 0.0300 | theirs 7.3959 ± 0.0022 (+0.2) mine 7.3881 ± 0.0011 (-0.1) pooled --
+  A6 closed 3x5, no wall before                              forecast 9.2700 ± 0.0500 | theirs 9.2672 ± 0.0032 (-0.1) mine 9.2710 ± 0.0015 (+0.0) pooled --
+  A6 closed 3x7, no wall before                              forecast 12.8500 ± 0.1500 | theirs 12.8519 ± 0.0071 (+0.0) mine 12.8553 ± 0.0062 (+0.0) pooled --
+  B1 (6 rows, L=5)                                           forecast 20.0000 ± 0.0600 | theirs 19.9156 ± 0.0328 (-1.4) mine 19.9579 ± 0.0252 (-0.7) pooled 19.9422 ± 0.0200 (-1.0)
+  B1 width price 5->6 at L=5                                 forecast 0.2050 ± 0.0040 | theirs 0.1994 ± 0.0023 (-1.4) mine 0.2022 ± 0.0018 (-0.7) pooled 0.2012 ± 0.0014 (-1.0)
+  B2 mixed difference (5->6, 4->5)                           forecast 0.2460 ± 0.0150 | theirs 0.2182 ± 0.0123 (-1.9) mine 0.2305 ± 0.0100 (-1.0) pooled 0.2262 ± 0.0077 (-1.3)
+  A6 closed 4x4 against the lead's 9.9324 ± 0.0020: theirs 9.9235 ± 0.0041 (-0.0089), mine 9.9263 ± 0.0018 (-0.0061)
+  A5 wall shares: see section C (forecast: (4,4) < 2%, (4,6) < 10%, (3,6) > 50%)
+
+== H. the hull face as a stack of rows (arithmetic on anchors; a hull row of k units set beside a strip loop of k units)
+  strip law from rows 4->5, pooled: p(L) = 0.2252 - 0.497 / L^2  (chi2 0.3 on 2)
+    k = 5: hull, first difference per added cell 0.2010 ± 0.0002 | strip law 0.2053 | strip rows 4->5 0.2052 ± 0.0005 | strip rows 5->6 0.2012 ± 0.0014
+    k = 6: hull, first difference per added cell 0.2120 ± 0.0002 | strip law 0.2114 | strip rows 4->5 0.2112 ± 0.0011 | strip rows 5->6 --
+    k = 7: hull, first difference per added cell 0.2146 ± 0.0002 | strip law 0.2151 | strip rows 4->5 -- | strip rows 5->6 --
+    k = 8: hull, first difference per added cell 0.2166 ± 0.0005 | strip law 0.2174 | strip rows 4->5 -- | strip rows 5->6 --
+  hull second differences per cell: 0.2302, 0.2306; the strip law gives p_inf + b / (k (k - 1)) = 0.2370, 0.2341; with p_inf = 0.2087 and the same b: 0.2205, 0.2176
+  faces of 135 and 165 cells: strip law 29.254, 35.862 | the second difference repeats 29.229, 35.811 | strips/README 29.20 ± 0.03, 35.72 ± 0.07
+
+== I. numbers the review derives from the rows (mine and theirs pooled unless said)
+  row price 4->5 at L = 6: 0.2112 ± 0.0011; minus tube of girth 6 at lengths 5->6 (0.2101 ± 0.0024): +0.0011 ± 0.0026 (+0.4 sigma); at lengths 4->5 (0.2120 ± 0.0006): -0.0008 ± 0.0012 (-0.6 sigma); minus wrapped 0.2086 ± 0.0001: +0.0026 ± 0.0011 (+2.4 sigma)
+  tube minus strip: girth 4 (5->6) +0.0128 ± 0.0003 (+37.7 sigma) and +0.0121 ± 0.0008 (+15.8 sigma); girth 5 (5->6) +0.0031 ± 0.0009 (+3.3 sigma) and +0.0071 ± 0.0016 (+4.4 sigma)
+  steps of the 4->5 row price per unit of loop: +0.0243, +0.0109, +0.0060 ± 0.0012 (+5.0 sigma); of the 5->6 row price: +0.0230, +0.0063 ± 0.0016 (+3.9 sigma)
+  5->6 pair, 1/L^2 through L = 3, 4: 0.2245 - 0.473 / L^2, at L = 5: 0.2056; measured minus that: -0.0044 ± 0.0018 (-2.4 sigma)
+  if 5->6 rows cost the 4->5 law at L = 5 (0.2053), (6, 5) = 20.0047; pooled: 19.9422 ± 0.0200, -0.0625 ± 0.0213 (-2.9 sigma)
+  if 5->6 rows cost the 4->5 law at L = 5 (0.2053), (6, 5) = 20.0047; mine: 19.9579 ± 0.0252, -0.0468 ± 0.0263 (-1.8 sigma)
+  if 5->6 rows cost the 4->5 law at L = 5 (0.2053), (6, 5) = 20.0047; theirs: 19.9156 ± 0.0328, -0.0891 ± 0.0336 (-2.6 sigma)
+  (6 rows, L = 6) from (5, 6) = 20.2985 ± 0.0178: 5->6 price levelled at its L = 5 value 23.920; depth difference of L = 5 carried over 24.028; rows alike 24.100; 0.2087 a cell 24.055
+  marginal price of the 5->6 pair (L 4->5), pooled: 0.2262 ± 0.0077; minus the hull 0.2307 ± 0.0047: -0.0045 ± 0.0090 (-0.5 sigma); minus 0.2087: +0.0175 ± 0.0077 (+2.3 sigma)
+  marginal price of the 5->6 pair (L 4->5), mine: 0.2305 ± 0.0100; minus the hull 0.2307 ± 0.0047: -0.0002 ± 0.0111 (-0.0 sigma); minus 0.2087: +0.0218 ± 0.0100 (+2.2 sigma)
+  marginal price of the 5->6 pair (L 4->5), theirs: 0.2182 ± 0.0123; minus the hull 0.2307 ± 0.0047: -0.0125 ± 0.0132 (-0.9 sigma); minus 0.2087: +0.0095 ± 0.0123 (+0.8 sigma)
+  4-row length price, pooled: 0.2453 ± 0.0001, 0.2298 ± 0.0003, 0.2209 ± 0.0007, 0.2156 ± 0.0013; steps -0.0155, -0.0089, -0.0053 (last ± 0.0015)
+  4-row length price, mine: 0.2453 ± 0.0002, 0.2297 ± 0.0005, 0.2207 ± 0.0010, 0.2144 ± 0.0018; steps -0.0156, -0.0090, -0.0063 (last ± 0.0021)
+  4-row length price, theirs: 0.2450 ± 0.0003, 0.2301 ± 0.0005, 0.2210 ± 0.0009, 0.2177 ± 0.0021; steps -0.0149, -0.0091, -0.0033 (last ± 0.0023)
+  4-row length price, pooled: last step / the step before = 0.59 (the one before: 0.57); a geometric continuation ends at 0.2080
+  deaths in hand: (6, 5) 2501, (5, 5) 18299; for ± 0.010 and ± 0.005: 10000 and 40000
+  3-row strip, any dead sealed set as the cut: 8.653, 10.529, 12.293, 13.984, 15.647 at L = 4 ... 8; length prices 0.2084, 0.1960, 0.1880, 0.1847; by their rule (theirs) 0.2025, 0.1905, 0.1842, 0.1717
+  3-row strip minus the line through 4 and 5 rows (pooled): sealed booking -0.11, -0.24, -0.40; their rule, theirs -0.14, -0.34, -0.55

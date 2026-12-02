@@ -275,3 +275,7 @@ they fall below).
 - **W15 (55%).** The 132-cell tube (1,20),(0,44) is within 0.07 of 26.88.
 - **W16 (85%).** Both are more than 0.04 below the straight line (below 25.761 and 26.973).
 - If W14 fails, 70% that it fails low.
+- **Scored 2026-12-02** (the card's final rows: 126 cells 25.7691 ± 0.0303 on nine seeds, 132 cells 26.9057 ±
+  0.0584; notebook 2026-12-02): W14 missed, high by 0.064; W15 held (+0.026); W16 missed (the 126-cell tube is
+  0.032 ± 0.033 below the line, not 0.04); the conditional missed (it failed high). One of four. These were frozen
+  on the card's first 120-cell value, which was a low draw.

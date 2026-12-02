@@ -1,0 +1,4 @@
+PASS  1  V_k(32) = VW k 2 (whole state, capped wire), and it differs from the standing store only on units c-3..c+3, k = 1..40 (k >= 7: the same letters on c-7..c+7, so the same V_k(32) there); failures []
+PASS  2  the 49 (run of five letters of VW k n, letter of VW k (n+1) at the middle unit), k = 1..40, n = 2..k + 8: two generations turn the middle unit of every run into exactly the cells of its letter, whatever stands beyond the five units (three surroundings tried); exceptions []
+PASS  3  the list is complete at k <= 7: no new run for k = 8..40 ([16, 29, 43, 48, 49, 49, 49, 49, 49] runs for k <= 1, 2, 4, 6, 8, 10, 12, 20, 40)
+ALL PASS

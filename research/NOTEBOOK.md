@@ -4314,3 +4314,348 @@ that account and did not recompute it from the rows.
   pushed first (block 11), about 48 hours from 2026-11-20.
 - **Not checked by the lead:** any of these numbers from the rows; the CPU run's final value (it ended about 19:30
   UTC on 2026-11-20). The site and the overview page (Version 19) still show the drop as found.
+
+
+## 2026-12-02: the long tubes, final rows from the card before it was stopped: the gentle fall stands, nothing sharper does, and seeds on tubes of 120 cells and more scatter more than counting allows on both codes
+
+Closes the entry of 2026-11-20. Source: the card session's account, `research/gpu-local/README.md` ("Chain 4",
+last block) and `research/gpu-local/PREDICTIONS.md` (blocks 11 to 13) on `origin/claude/gpu-local-1080` at 1866740
+(2026-11-21; both its chains were stopped that day at the owner's request). Read by the lead, not recomputed from
+the rows (the runs' json files are not in git).
+
+- **[measured; two codes at 108 and 120 cells] The 12-tube family** (a = 1, loop² 12):
+
+  | cells | card (GPU) | second code `fr.c` (CPU) |
+  |---|---|---|
+  | 108 | 22.1599 ± 0.0086 | 22.1565 ± 0.0153 (4,259 deaths) |
+  | 120 | 24.5291 ± 0.0120 (sixteen seeds, 6,893 deaths) | 24.597 ± 0.037 (0.068 ± 0.039 above, 1.7 errors) |
+  | 126 | 25.7691 ± 0.0303 (nine seeds) | none |
+  | 132 | 26.9057 ± 0.0584 (eight seeds, 293 deaths) | none |
+
+  The card's first eight seeds at 120 cells (24.5086 ± 0.0169) were a low draw of about 1.7 errors; its next eight
+  read 24.550 ± 0.017. The codes agree at 108 cells, so no difference between them grows with the face.
+- **[measured] The price per cell falls gently with length.** Chords: 0.2023 ± 0.0004 (84 to 96 cells), 0.2013 ±
+  0.0008 (96 to 108), 0.1974 ± 0.0012 (108 to 120), 0.207 ± 0.005 (120 to 126), 0.189 ± 0.011 (126 to 132); 0.1978
+  ± 0.0025 from 108 to 132 (the card's figure; the rows as rounded here give 0.1977). The straight line through 84, 96 and 108 cells is 0.060 ± 0.016, 0.032 ± 0.033 and
+  0.107 ± 0.060 above the three long tubes. Nothing sharper than that is supported.
+- **[measured; not understood] Over-dispersion between runs.** χ² of the seeds about their mean: the card 27.9 on
+  15 at 120 cells, 21.4 on 8 at 126, 12.0 on 7 at 132; `fr.c` 17.6 on 11 at 120 and 18.7 on 11 at 108; together
+  97.6 on 52 (p about 10⁻⁴). Faces up to 108 cells on the card do not show it (10.0 on 7, 6.8 on 7, 6.0 on 9).
+  Deaths are not bunched in time within a run. Replicas that restart independently at each death cannot scatter
+  more than counting, so either a run's replicas are not independent or something set per run persists through it.
+  Until understood, errors on tubes of 120 cells and more should be read as about 1.4 times larger. What would
+  tell is in `research/GPU-QUEUE.md` (note of 2026-11-20): quarters of each run, standing populations of high and
+  low seeds, and what the protocol keeps across a death.
+- **The lead's forecasts W14 to W16** (`research/wrap/PREDICTIONS.md`, frozen 2026-11-18 on the low 120-cell
+  value): W14 (126 cells within 0.05 of 25.705) **missed, high** by 0.064; W15 (132 cells within 0.07 of 26.88)
+  **held** (+0.026); W16 (both more than 0.04 below the straight line) **missed** (126 cells is 0.032 ± 0.033 below
+  it); "if W14 fails, it fails low" **missed**. One of four: the forecasts leaned on a low draw.
+- **Not checked:** any number here from the rows; no second code at 126 or 132 cells; the two runs that were
+  stopped (seven more 126-cell seeds; the second code at 120 cells) are described in the card's `AGENT.md`.
+
+
+## 2026-12-02: the other session's Lean proofs, read from outside and not built: the object is gump's rule, the statements say what its README says with a handful of corrections, and every proof rests on its own build
+
+**What was reviewed.** `research/blast/lean/` on pull request 39 at 2acf2af: a core package (Lean 4, no Mathlib)
+about gump itself, and a Mathlib package about a one-layer "dice" surrogate. The other session reports that its
+`check.sh --mathlib --long` passes with no axioms beyond the standard three.
+
+**How.** A reading audit by an independent agent: `research/audit/REVIEW-blast-lean.md` (330 lines, 76 file-and-line
+references), scripts in `research/audit/blastlean/`. **Nothing was compiled**: there is no Lean in the lead's
+container, and a brief that had the agent install the toolchain was declined by the permission system, so the
+build was not attempted. The lead re-ran `rule_tie.py`, `object_tie.py`, `laws_oracle.py` and `refs_check.py`
+(all pass).
+
+- **[measured, by test] The object is gump's rule.** `Gump/Basic.lean`: cells with exactly one odd coordinate on
+  the infinite lattice, the 12 neighbours, birth on 4 or 5, survival on 3, 4 or 5, synchronous. The 36 offsets
+  parsed from the file equal the oracle's; a hand transliteration agrees with `reference/oracle.py` on all
+  3 × 2¹³ = 24,576 states of a cell and its neighbours and on 490 soup generations
+  (`cd research/audit/blastlean && python3 -B rule_tie.py`). The other session's own tie is likewise a test, not a
+  proof: one Lean theorem (the executable stepper equals `step`), then the compiled stepper against the oracle.
+  Tori are covered for even H only.
+- **[read] The statements match the prose; none is vacuous.** No hypothesis that cannot be met, no definition that
+  makes a theorem trivial. Corrections to the short description: T5 is in the Mathlib package, for a finite vessel
+  in the infinite lattice only, so "T1 to T6 in core" is wrong for T5; T3 for tori is not a theorem; the clock's
+  exact period 4N + 2 is proved for every N ≥ 1 through two theorems; the divider is N ≥ 8; of the four meetings
+  one is general and three are each at one placement; tape, unzip, call and readers are on infinite wires at even
+  generations, and the finite memory cell is not covered.
+- **[read] The unzip and call laws are the ledger's.** `unzip_law_sharp` is SG34's sentence made exact (holds
+  from generation 2k + 6, false at 2k + 4, k ≥ 1). `call_law` has exactly SG38's scope (the catalogue's line and
+  seed place, an infinite store wire, every k ≥ 1). On the oracle's rule at small sizes every catalogue law holds
+  with its stated boundary (`laws_oracle.py`). If the build is confirmed, it is the first check of the call law's
+  proof by anything other than its author.
+- **[read] The Mathlib package is about a surrogate and says so.** `Face.P` is not gump. Its bounds (ln τ <
+  2.2165·A on hull faces, < 1.9228·A on wrapped faces) hold at one pair of densities; "unique quasi-stationary law"
+  is unique among laws with positive rate; the "sum of per-cell prices" is exact but by linearity, with no
+  locality; one theorem is conditional on hypotheses not proved; no lower bound c·A is proved, as its author says.
+- **[read] What the checking rests on.** No `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`,
+  `extern`, `opaque`, `partial`, `csimp` or custom syntax in either package; 221 uses of `decide +kernel` (kernel
+  evaluation, no axiom). No independent checker was run by anyone. `check.sh` prints the same success line with or
+  without its `--mathlib` and `--long` parts. "1,307 catalogue objects certified" means: for each catalogue row,
+  a generated theorem that the cell list, alone on the infinite lattice, returns after exactly P generations and
+  no fewer, checked by the kernel, tallied by a Python script; nothing about identity, distinctness or
+  completeness.
+- **Rests on the other session's build alone:** every theorem of both packages, the axioms listing, the census, and
+  the Lean half of every comparison with the oracle. Recorded as "read, not built here".
+- **Not checked:** any proof; whether any file compiles; Mathlib statements outside the review's table; the
+  surrogate against its Python model; T1 to T6 numerically.
+
+## 2026-12-02: the call law's proof, refereed: it stands, with repairs of exposition; the relative phase of wire and line is a hypothesis; a second proof of the train
+
+The proof that a call releases a stretch of every length (CLAIMS SG38; `research/audit/REVIEW-signals-9.md`,
+section 3) had been read by nobody but its author. A referee read it as an adversary and rebuilt its base with a
+stepper of its own written from the oracle (nothing imported from `research/audit/signals9/` or
+`research/signals/`; only the cells of `call9.json` and the unit conventions reused). Report:
+`research/audit/REVIEW-call-proof.md`; code `research/audit/callproof/`.
+
+- **[proved, refereed] The theorem, exact.** Infinite store wire B at its letter phase with `d` on units 36 to
+  35 + k, `f` on 36 + k, `7` elsewhere (S_k); the 162 cells of the line of `call9.json`; the two cells of the call
+  made live at generation 0. Let V_k be S_k alone with the single cell e1 = (71, 2, −70) made live in the state of
+  generation 29, and Lf the line and call alone. For every k ≥ 1: (a) the whole state is the disjoint union of
+  V_k(t) and Lf(t) at every generation; (b) at every even t ≥ 2k + 34, V_k(t) is plain wire with exactly k pulses
+  `b`, two units apart, the leading one on unit 52 − t/2. The line is at rest from generation 41. Not in the
+  theorem: a finite wire, other seed places, anything about odd generations of the train.
+- **Verdict: stands with repairs; no step fails.** (1) The lemma that the store stands for every k on the infinite
+  wire is used three times and was neither cited nor among the base runs (it is the eighth push's; its base
+  re-derived). (2) The seam after generation 124 was argued at even generations only; one line closes the odd ones
+  (checked to generation 160). (3) The finite runs stand for the infinite wire only if the collar units are plain
+  wire at both phases (checked). (4) The statement left the phase implicit. (5) `proof9.py`'s docstring pointed to
+  the wrong section (corrected). The repaired text is section 7 of the referee's report. The induction's window is
+  non-empty from k = 8 and the proof's switch at k = 18 is the least count that works; no off-by-one found.
+- **[measured] The phase is a real hypothesis.** With the store wire one generation out of step with the line,
+  the same two cells release nothing: the pair passes, e1 is never born (k = 1, 2, 3, 5, 8 to generation 200; k = 3
+  also on the oracle's own step). Outside the theorem, not a counterexample; it halves the timings at which this
+  call works.
+- **[measured] The law by direct runs:** k = 1 to 64, 80, 100, 128, 200, 333 on the referee's stepper ((a) at every
+  generation; (b) exact from 2k + 34 and at no earlier even generation), 19 of them on the oracle's own step, none
+  of which the review had run (13, 14, 15, 17, 18, 19, 21 to 24, 26 to 29, 31, 35, 45, 50, 64).
+- **A second proof of (b), by induction on time.** The other session's Lean file `Gump/CallProof.lean` (read,
+  not built) proves the train from a closed form: a front `f b 9` runs through the stretch one unit per two
+  generations and leaves one pulse for every unit it passes. The referee re-derived that with its own stepper: the
+  closed form is the whole state for k = 1 to 40, and 49 five-unit windows carry the induction. That the 49 are
+  complete for every k is a short argument here, a formal one in the Lean file. It shares no base run with the
+  review's proof and gives more: the state at every even generation from 32.
+- **The Lean statement is the same theorem** (`CallLaw` in `Gump/Call.lean`: same wire, line, call, e1 at 29,
+  phase, (a) with disjointness, (b) for k ≥ 1), by reading. Its proof of (b) is the independent one above; its
+  proof of (a) is the review's argument with different finite checks. Whether it compiles is still unchecked
+  outside the session that wrote it.
+- **The lead's check:** `check_stepper.py` (19 s: the referee's stepper equals `oracle.step` on 27 soups and on
+  three call states at every generation, and notices three wrong rules), `base.py` (8 s, every base fact and the
+  induction step at k = 12 to 40), `direct.py` (16 s), `phase.py` (6 s): ALL PASS, re-run by the lead. `direct.py --orc`,
+  the lead's run: every count k = 1 to 58 on the oracle's own step, equal to the referee's stepper at every
+  generation and the law exact (about a minute a count near k = 57 on a busy machine; stopped there).
+- **Not checked:** the Lean build; the completeness of the 49 windows by machine beyond k = 40; the finite memory
+  cell and its caps (measured to k = 40, as before); other seed places; the other phase beyond five counts.
+
+Reproduce, from `research/audit/callproof/`: `python3 check_stepper.py`, `python3 base.py`, `python3 direct.py`,
+`python3 direct.py --orc`, `python3 phase.py`, `python3 front.py`, `python3 lean_front.py` (the last reads the
+other session's files under `research/scratch/blast-wt3/`, a checkout of its branch at 2acf2af).
+
+## 2026-12-02: three signals claims that only one code had run, audited: all three stand, with rewording (SG36, SG41, SG27)
+
+Three rows of the signals ledger sat at grade C: each rested on one code that nobody else had run. A second agent
+audited them with its own steppers and its own tests, importing nothing from `research/signals/` or the earlier
+audits. Report: `research/audit/REVIEW-signals-c-rows.md`; code: `research/audit/sigc/`.
+
+**The steppers.** `tube.py` with `gstep.c` (a neighbour-table gather, C core and numpy twin) and `sparse.py`
+(sparse, infinite lattice). **[measured]** 30 torus soups, 60 generations each, equal to `oracle.step` at every
+generation; three wrong rules and the edge-sharing neighbourhood are each noticed at generation 1
+(`cd research/audit/sigc && python3 validate.py soup` (1 s), `python3 validate.py wrong`). The lead re-ran both:
+ALL PASS, ALL NOTICED.
+
+**SG36, the guns that survive the echo changed. Stands; one correction of wording.**
+- **[measured, two codes; the 34 on the oracle]** Of the 867 guns at C ≤ 39 the same 34 and no other survive E
+  changed. Each is an exact orbit of period 4 on `oracle.step` itself (`python3 sg36.py orbit`, 3 s; re-run by the
+  lead: 34 of 34). Within 140 generations of an E put on 24 units down the stream each fires the stream with a hole
+  after every rake, at every generation to 1,000 (`python3 sg36.py survive 1000`, 83 s). The same after N1 and EE;
+  U kills them.
+- **[measured]** The other 833 guns: none is restored and none is left firing anything (`python3 sg36.py all`,
+  about 8 minutes). The auditor's own enumeration gives 873 entries and, with its own key for duplicates, 867 guns,
+  67 of them at C ≤ 37 (`python3 enum_own.py 39`, 83 s).
+- **[measured] The clock, restated.** The row said "period 4N − 12 (or −16, −20), N = 80 to 120". The law is
+  period 4n + 4, with n the units of plain train between end and gun. With end 70 that is 4N − 12, and it holds at
+  every N tried from 40 to 300, odd N included (`python3 sg36.py clock`, 3 s; re-run by the lead: 21 lengths
+  pass). The "−16, −20" were ends one and two units longer, run at N = 80 only: the same law. All 599 healing ends
+  at C ≤ 37 with gun 723 give 4n + 4 at N = 80 (`python3 sg36.py ends37`, 101 s).
+- Not done: all 867 guns on the oracle itself (the count rests on two steppers, each checked against the oracle);
+  a certificate that the lists are complete; lines with the other 33 guns or other ends at N other than 80; why
+  these 34.
+
+**SG41, write, read and call on one store. Stands; one correction.**
+- **[measured, two codes on the oracle]** The three scenarios equal `oracle.step` at every generation and give the
+  review's results; the five tables are identical line for line to the review's (`python3 sg41.py orc`, 92 s;
+  re-run by the lead: equal at every generation). 
+- **Correction.** "A call then destroys reader, line and wire" holds in 7 of the 10 inside placements. With the
+  reader on the last unit of the stretch, (k, j) = (5,4), (6,5), (7,6), all 162 cells of the line are still
+  there at generations 400 and 402 on the oracle and at 800 on the auditor's stepper (`python3 sg41.py inside`).
+  The conclusion is unchanged: reader and wire are destroyed, so write, read and call still do not coexist
+  usefully on one store.
+- Smaller: "13 or more units" was tested for 13 to 30; "17 words at 17 offsets" is the empty wire and 16 offsets
+  (at offset 0 the store is released and nothing is compared).
+
+**SG27, beside the stream no listener was found. Stands as a sample.**
+- **[measured, two codes]** The divider at N = 16: 71 standing placements, 1,034 gap runs, 1,021 heal, 13 destroy
+  the oscillator (`python3 sg27.py divider 16`, 6 s; re-run by the lead: the same four numbers). At N = 12, 20 and
+  24 there are no listeners either.
+- **[measured, two codes]** The producer's two samples replayed placement for placement with the auditor's stepper:
+  every tally equal, no listener (`python3 sg27.py replay`, about 5 minutes).
+- **A note on the count.** For the 21 odd-period oscillators the two gaps of a placement are the same hole, so the
+  21,320 and 9,824 gap runs are 18,995 and 8,759 different runs (`python3 sg27.py dup`).
+- **[measured, one code]** A second sample with other seeds and four rakes per placement: 34,254 placements,
+  86,821 gap runs, no listener.
+- It remains "none found", not "none exists": 99 oscillators, N = 12, a halo touching units 4 to 7 or the end only,
+  one one-cell hole.
+
+**Recorded.** CLAIMS SG36, SG41 and SG27 reworded as above and raised from C to A (SG27: A for the counts and the
+divider; the negative stays a sample). The ledger now has 15 rows at C.
+
+## 2026-12-02: two older single-code claims audited: what the 37 settled states are (Z13, corrected), and that birth at 3 breaks confinement (Q4, partly proved)
+
+A second agent audited two more rows that rested on one agent's code, with its own stepper and its own lifts.
+Report: `research/audit/REVIEW-zoo-q-rows.md`; code and outputs: `research/audit/zooq/`.
+
+**The stepper.** **[measured]** `python3 research/audit/zooq/validate.py` (3 s): 20 of 20 runs agree with
+`oracle.step` at every generation (gump and four birth-at-3 rules); three wrong rules and the edge-sharing
+neighbourhood each diverge at generation 1. `controls.py`: the exactness tests reject wrong orbits. The lead
+re-ran both: PASS.
+
+**Z13, the 37 settled states of period 9 to 52. Stands, with two corrections and one precision.** The states are
+read as data from `research/audit/shape3/zombie_states.txt`.
+- **[proved by exact check]** All 37 have the stated period on the auditor's stepper and on `oracle.step`
+  (`python3 research/audit/zooq/z13.py`, 3 s). The tori are (1,3,12) for 15 states, (1,4,12) for 20, (1,5,15) and
+  (2,2,8) for one each. The earlier entry also names (1,4,15); no state comes from it.
+- **[proved]** None needs the walls: the orbits are identical with no walls at all. This is true of every state
+  inside a slab, by T2, not only of these 37.
+- **[proved by exact check]** 14 lift whole to finite objects of free space. The auditor lifted 13 itself, each an
+  exact orbit on the oracle in a padded box and one-to-one onto the slab's orbit; for state 23 it checked the
+  producer's `C52.33a` (period 52 on the oracle, an image of it projects onto state 23 phase by phase)
+  (`python3 research/audit/zooq/objcheck.py`, 13 s; re-run by the lead).
+- **Correction 1: three of the "wires" are not oscillating lines.** In states 11, 12 and 24 the oscillator is a
+  finite catalogued object (P16.15a, P13.22a, P22.20a), exact alone on the oracle; only a still line wraps the
+  torus. So period 22 is not a wire period.
+- **[proved by exact check]** 19 states have a moving part that is an infinite line, periodic along one short
+  vector of the torus, with periods 9, 11, 13, 16 and 19. Each line is an exact orbit on the oracle
+  (`python3 research/audit/zooq/wireoracle.py`, 2 s; re-run by the lead).
+- **Correction 2: one sheet, not two.** Only state 27 is a sheet. State 13's moving part is a period-9 line that
+  is exact on its own; what closes only on the torus is its 17-cell still stator.
+- **Precision on the twist.** The mirror twist of the period-48 state holds for its 28-cell moving part: phase
+  t + 24 is phase t under (x,y,z) ↦ (z,y,x), with no translation, the only symmetry found over 48 point
+  operations, 12 translations and 48 time shifts (`python3 research/audit/zooq/symsearch.py 27 --moving`). The
+  whole 40-cell state is not symmetric, because of a 12-cell still life beside it.
+- **The count now:** 14 finite, 3 finite beside a still line, 19 lines, 1 sheet: 37.
+- **[measured, weak]** That the 19 lines and the sheet have no finite lift rests on searches only. The auditor's
+  own searches found none, and its segment search fails its positive control on state 23, so this negative stays
+  at grade C.
+
+**Q4, birth at 3 breaks confinement. Stands; part of it is now proved.**
+- **[proved]** T2's counting step fails exactly at min B = 3: a dead cell one layer outside a {111} half-space
+  can see 3 live cells inside it, and never more. A 3-cell witness gives a birth outside the half-space under
+  all seven birth-at-3 rules tried and none under gump (`python3 research/audit/zooq/q4.py`, 54 s; the lead
+  re-ran it and read the witness lines).
+- **[measured, on `oracle.step` with the rule's sets]** Random soups of 6³ cubes at density 0.4 outgrow their
+  diagonal hull by 36 to 52 doubled units in 37 to 60 generations under B3, B34, B35, B345, B36, B37 and B3456
+  with survival 345, still growing when stopped; under gump no seed ever exceeds its hull. On a torus a 12-layer
+  {111} vacuum slab beside a soup is reached to its middle layer within 10 to 20 generations under every
+  birth-at-3 rule and stays empty to generation 40 under gump (`python3 research/audit/zooq/q4gap.py`, 2 s;
+  re-run by the lead).
+- **Not every seed grows.** One cube and the 12 faces at a vertex are still under all rules; a closed cube of
+  side 3 grows without bound under B34, B345 and B3456 and stops after crossing its hull by 2 to 6 doubled units
+  under B3, B35, B36 and B37.
+- Not checked: the phase study's torus numbers as first stated; other survival sets; growth past 60 generations.
+
+**Recorded.** CLAIMS Z13 reworded and raised to A for the exact parts (C for the negative); Q4 reworded and
+raised to A. Ledger: 219 claims, A 110, B 95, C 13, D 1. The site's tile for the 37 states now reads 19 lines,
+3 finite beside a still line, 1 sheet.
+
+## 2026-12-02: the other session's skin (how deep a hull face's death is decided) rebuilt from outside: four layers are not a threshold, "one chain per face" does not hold, the density control stands
+
+The other session's work of 2026-11-24 (pull request 39, `research/blast/`) claimed that a hull face with its top
+four layers real and everything deeper replaced by fresh independent coins at gump's own layer densities has gump's
+lifetime, at 45 and 63 cells: "a finite Markov chain for each face". A second agent rebuilt it with its own chain
+(`research/audit/blastskin/sk.c`), bit-exact against `reference/oracle.py` with the coins off and against a slow
+numpy reference on the same random stream with the coins on. Report: `research/audit/REVIEW-blast-skin.md`; rows:
+`research/audit/blastskin/rows.txt` (73 rows). Δ below is ln τ minus gump's on the same code; d is the number of
+real layers kept under a face; errors are 1/√deaths in quadrature with the control's.
+
+- **[measured, two codes] What stands as claimed:** the chain, the depth convention and gump's density by depth;
+  d = 1, 2 and 3 at 45 and 63 cells (d = 3: +0.169 ± 0.008 and +0.295 ± 0.023 theirs, +0.1633 ± 0.0028 and
+  +0.3102 ± 0.0086 here in their own column); a shift of ± 0.01 in the coins' bias at d = 4 (45 cells); death from
+  one cell at 45 cells (0.7718 ± 0.0005 against gump's 0.7717 ± 0.0004).
+- **[measured] Correction: four real layers are not a threshold.** With all eight faces counted, and every cell at
+  depth ≥ d under every face a coin, d = 4 leaves +0.0031 ± 0.0006 at 45 cells (only the six central cells are
+  coins there), +0.0222 ± 0.0028 at 63 cells and +0.056 ± 0.011 at 84 cells: 0.3%, 2% and 6%, growing with the
+  face. The author's own +0.016 ± 0.012 at 63 cells was that excess, read as zero. At 63 cells a fifth layer
+  removes it (+0.0033 ± 0.0036).
+- **[measured, one program; an indication] At 84 cells a fifth and a sixth layer do not restore gump's lifetime:**
+  +0.037 ± 0.011 at d = 5 and +0.029 ± 0.011 at d = 6 (six central coins only), 4.0 errors pooled. The 84-cell
+  control is anchored on three programs (18.131 ± 0.010 here, 18.137 ± 0.009, 18.141 ± 0.005). Not explained; to
+  be repeated by a second program before it is leaned on.
+- **[measured] Correction: "a finite Markov chain for each face" does not hold as worded.** The chain that comes
+  close keeps four layers under all eight faces and replaces only the hull's core. One watched face with three
+  layers under it and every other cell a coin lives +0.0477 ± 0.0026 (45 cells) and +0.0880 ± 0.0077 (63 cells)
+  longer than gump's.
+- **[measured] The wrapped-face corroboration does not hold.** The author's `slab.c` has no guard against settled
+  hulls, which never die; without a guard the rebuild reproduces its reference (9.346 against 9.352). With
+  settled and frozen hulls replaced, the wrapped face with four real layers reads +0.0633 ± 0.0017 (45 cells) and
+  +0.0559 ± 0.0070 (63 cells), of which 0.01 to 0.02 belongs to the far face of the eight-layer slab.
+- **[measured, three codes] The density control stands.** Coins at ε = 1/4 under a 63-cell face: fair coins
+  +0.678 ± 0.016 (theirs +0.678, their referee +0.653); coins at the density of the layer they replace
+  +0.535 ± 0.015 (+0.532, +0.535). So four fifths of the lengthening is there with the density matched: the
+  coins lengthen a life by being independent of the face above them, not by being dense. This answers open
+  problem 9 (r)'s control.
+- **The lead's check.** `sh research/audit/blastskin/run.sh check` (2 min): VALIDATION PASSED. Two rows of the
+  lead's own at 63 cells, eight faces counted, 24 million generations each: d = 4 gives 13.6566 ± 0.0029 and d = 5
+  gives 13.6381 ± 0.0029, a difference of +0.0185 ± 0.0041 (the review: +0.019 ± 0.004). `collect.py` and
+  `checkrows.py`: the report's table recomputed from the rows, 73 rows, no mismatch.
+- **Not checked:** faces above 84 cells; the author's column at d = 5 on 84 cells; bias shifts at 63 and 84 cells;
+  why the excess outlasts the fourth layer on the larger hull; most rows are one seed; at 63 cells the share of
+  deaths from one cell is two errors low (0.7683 ± 0.0019 against 0.7742 ± 0.0021), unresolved.
+
+What it means for the picture: a face's death is still decided almost entirely in its top few layers (three
+layers leave +0.17 to +0.46 in ln τ, four leave +0.003 to +0.06), but the depth that matters grows with the face, and the larger hull
+is not quite deaf to its centre. The owner's journal note "The isolation" is touched by this: at 63 cells six
+central coins change nothing; at 84 cells they seem to.
+
+Reproduce: `sh research/audit/blastskin/run.sh check`; a headline pair, 3.5 minutes each on one core:
+`C=research/scratch/audit_skin/chk.txt; ROWS=$C sh research/audit/blastskin/run.sh row B11_d4 11 4 4 21204 24000000 --key orbit; ROWS=$C sh research/audit/blastskin/run.sh row B11_d5 11 5 5 21205 24000000 --key orbit; python3 research/audit/blastskin/collect.py $C`.
+
+## 2026-12-02: the other session's corner-free strips reviewed: the lifetimes stand on two codes; the firewall test misses kinked walls on three-row strips; where a rimmed row's price ends is open
+
+The same pull request measured strips with a rim and no corner (`research/blast/strips/`) and inferred that the
+hull's 0.231 per cell is only a marginal price. A second agent rebuilt the measurement with a program written and
+checked against the oracle before the author's `strips.c` was opened (`research/audit/blaststrips/vessel.py`,
+`sf.c`). Report: `research/audit/REVIEW-blast-strips.md`; 41 runs in `research/audit/blaststrips/runs.txt`;
+`table.py` reproduces every number. All values are ln τ_face.
+
+- **[measured, two codes] The lifetimes stand:** χ² 11.2 on 20 rows between the two programs. Pooled:
+  (4 rows, L = 7) 19.0844 ± 0.0144; (5, 6) 20.2985 ± 0.0178; (6, 5) 19.9422 ± 0.0200. Two small rows are 0.019
+  and 0.008 high in the author's table from settled lanes: (3, 3) is 6.627 ± 0.004 and the closed 3 × 4 is
+  7.3881 ± 0.0011.
+- **[proved for the estimator; measured] The firewall set-aside is sound but its test is incomplete.** Dropping a
+  death that follows a wall, while keeping the exposure up to the wall, is a censoring and does not bias the
+  remaining lifetimes. The author's test for a wall (three consecutive dead layers of a winding diagonal) gives
+  nearly the same wall shares here (6.0, 44.3, 85.6, 97.4, 99.5% for 6.1, 44.3, 85.6, 97.4, 99.5%). It misses kinked walls. With any dead sealed set
+  counted as a cut, 4 to 22% of the deaths the rule keeps on three-row strips follow one, and the three-row
+  values become 8.653, 10.529, 12.293, 13.984, 15.647 at L = 4 to 8 (for 8.609, 10.432, 12.146, 13.804, 15.350).
+  Four-row strips move by 0.002 at most; closed tubes of girth 3 not at all.
+- **[measured] "Flattening near 0.217" is not established.** The price of added length for four rows is 0.2453,
+  0.2298, 0.2209, 0.2156 ± 0.0013 from L = 3→4 to 6→7, still falling (last step −0.0053 ± 0.0015).
+- **[measured] The price of added width.** From 4 to 5 rows: 0.1700, 0.1943, 0.2052, 0.2112 ± 0.0011 at L = 3 to
+  6: below a tube's row of the same girth at L = 3, 4, 5, equal to it at 6, and 0.0026 ± 0.0011 above the wrapped
+  0.2086 and still rising. From 5 to 6 rows: 0.1719, 0.1949, 0.2012 ± 0.0014 at L = 3, 4, 5.
+- **[conjectured; the rows do not decide it] That a thick strip's marginal price comes down to the wrapped
+  price.** The strip's marginal price is 0.267, 0.249, 0.2412 ± 0.0069 (4→5 rows) and 0.264, 0.2262 ± 0.0077
+  (5→6 rows), with no corner anywhere; the last is 0.5 errors from the hull's 0.2307 and 2.3 from 0.2087. The
+  reviewer puts the author's inference ("0.231 is only a marginal price") at even odds, not 0.65. What decides
+  it: (6 rows, L = 6) reads 23.92 if the 5→6 pair has levelled and 24.10 if rows are alike; ± 0.06 costs about 13
+  core-hours.
+- **The lead's check.** `sh research/audit/blaststrips/validate_final.sh` (1 min): 12 × PASS. The three-row strip
+  at L = 6, 45 s: 12.1444 ± 0.0036 with the author's wall test, 12.2923 ± 0.0039 with any sealed set, wall share
+  0.856. `table.py` output identical to the committed table.
+- **Not checked:** the sealed-set booking has one implementation; kinked walls over whole lives in 5- and 6-row
+  strips and in tubes of girth 4 and more (this could touch the tube table at girth 4; minutes to run); the
+  tetrahedron; the bust shares; `rim/`'s code; a common offset of +0.0017 ± 0.0009 between the two codes, which
+  cancels in every price.
+
+Reproduce: `sh research/audit/blaststrips/validate_final.sh`; `python3 research/audit/blaststrips/table.py`;
+the headline: `S=research/scratch/audit_strips; python3 research/audit/blaststrips/vessel.py check prism 5 6 2000 >/dev/null; $S/sf $S/prism_5_6.bin life 11 1000 100000000 45 0.4 16`.

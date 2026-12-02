@@ -543,6 +543,91 @@ _Last updated 2026-11-14 by the lead._
   density control (coins at the replaced layer's density; its forecast is frozen in `noisy/PREDICTIONS.md` block
   4), the Lean pass, a review of `strips/`.
 
+  **04:50 UTC 2026-12-02: the deferred reviews of the other session's work of 24 November are running; the
+  Lean one is back.** Review target: its branch at 2acf2af (read-only checkout `research/scratch/blast-wt3`); none
+  of that work is in main. (1) Lean, a reading audit, DONE and recorded (`research/audit/REVIEW-blast-lean.md`,
+  scripts in `research/audit/blastlean/` re-run by the lead, notebook 2026-12-02 "the other session's Lean proofs,
+  read from outside and not built", findings posted on pull request 39). Read, not built: the first brief, which
+  had an agent install the Lean toolchain here, was refused by the harness; do not retry an install without the
+  owner's word. (2) Skin (a face and its top layers over fresh coins: four layers suffice at 45 and 63 cells) and
+  the density control, an outside rebuild with the first 84-cell rows: agent running, due 08:30 UTC, writes
+  `research/audit/REVIEW-blast-skin.md`, `research/audit/blastskin/`. (3) `strips/`: agent running, due 08:30 UTC,
+  writes `research/audit/REVIEW-blast-strips.md`, `research/audit/blaststrips/`. Also recorded today: the card's
+  final long-tube rows and the scoring of W14 to W16 (notebook 2026-12-02, WL11, open problem 9 (q)); the card's
+  chains were stopped on 21 November at the owner's request. **Owed when (2) and (3) report:** the lead's own
+  check of each, notebook entries, CLAIMS rows (skin, density control, strips, Lean, a pointer from SG38 to the
+  Lean `call_law`), open problem 9 (r) (the density control answers it: independence, not density), findings on
+  pull request 39, then the other session's reviewed commit merged into the lead's branch, `research/check.sh`,
+  pull request 43 merged. Then the site and the overview page (Version 19 still shows the 120-cell drop as found
+  and has none of the noisy hull, the skin or Lean). The other session is running a new set of agents today
+  (splitting on the skin chain to 135 cells, lower-bound attempts, why four layers, the skin chain in Lean); its
+  results will come to pull request 39 before 11:00 UTC and are to be reviewed after that. **Usage:** this session
+  cannot read it; the other session's notes say both windows read 3% at 03:51 UTC, the weekly window resets at
+  11:00 UTC 2026-12-02, and that it stops at 95%. After the reset: moderate again, no big pushes.
+  **05:03 UTC 2026-12-02: Version 20 of the overview is published** (same private link; 104 supporting files; 219
+  claims). The site's refresh of 2 December (an Opus agent; `site/collect/REFRESHES.md`, "Refresh of 2026-12-02"):
+  the 120-cell drop is gone from every plate, tile and data file and the final tube rows are drawn (law page,
+  `#wrap`, `#constant`); a new plate `#beneath` (dying page) for coins under a hull face (X4, X5, X7); a "proofs
+  read, not built" note for the Lean files (`#checked`, pointer on `#memory`). The lead looked at the changed
+  plates and ran `bash site/check.sh --quick` and the artifact check: all pass. The record was tidied where the
+  site agent found it stale: CLAIMS WL11 now leads with what stands and keeps the first reading as withdrawn; open
+  problem 9's first statement of the drop is marked withdrawn; the notebook says the 108-to-132 chord 0.1978 is the
+  card's figure (0.1977 from the rounded rows). Not on the site yet: the skin, the density control (reviews
+  running). A fourth agent is running: a referee of the call-law proof (CLAIMS SG38, "proof not refereed";
+  `research/audit/REVIEW-signals-9.md` section 3), due 08:30 UTC, writes `research/audit/REVIEW-call-proof.md`.
+  **05:37 UTC 2026-12-02: the call law's proof is refereed and recorded.** It stands, with repairs of exposition;
+  the wire's phase relative to the line is a hypothesis (one generation out of step the same pair releases
+  nothing); a second proof of the train by induction on time was re-derived; the other session's Lean `CallLaw`
+  states the same theorem (read, not built). `research/audit/REVIEW-call-proof.md`, `research/audit/callproof/`;
+  the lead re-ran its checks and ran k = 1 to 58 on the oracle's own step. Notebook 2026-12-02, CLAIMS SG38 (proof
+  part now A; 219 claims, A 105 of which 59 alone), open problem 13's note, the owner's journal, the site's memory
+  plate (source updated; **the overview is not yet republished with it: Version 21 is owed together with the skin
+  plate**). Still running: the skin rebuild and the strips review, due 08:30 UTC.
+  **07:00 UTC 2026-12-02: three signals rows that only one code had run are audited and recorded.** SG36 (the 34
+  guns that survive the echo changed), SG41 (write, read and call on one store) and SG27 (no listener beside the
+  stream) all stand with a second agent's own steppers, enumeration and tests; reworded (the clock is period
+  4n + 4; the line survives a call in 3 of 10 inside placements; the samples' different-run counts) and raised from
+  C to A. Report `research/audit/REVIEW-signals-c-rows.md`, code `research/audit/sigc/`; the lead re-ran
+  `validate.py`, `sg36.py orbit`, `clock`, `sg27.py divider 16`, `sg41.py orc`. Notebook entry of 2026-12-02;
+  ledger 219 claims: A 108, B 95, C 15, D 1. The site's sources and two tiles (register, memory) carry the new
+  wording; the published overview is still Version 20 (Version 21 is owed with the skin plate). Still running: the
+  skin rebuild and the strips review (due 08:30 UTC). The other session's pushes send a CI notice about three times
+  a minute; an ask to push less often is on pull request 39 (comment 7337389268).
+
+  **07:02 UTC 2026-12-02: one more audit is running**, of two rows that rest on one agent's code: Z13 (what the 37
+  unrecognised settled states are) and Q4 (birth at 3 breaks confinement). An Opus agent, one core, due 08:45 UTC,
+  writing `research/audit/REVIEW-zoo-q-rows.md` and `research/audit/zooq/`. Owed on return: the lead's check, a
+  notebook entry, the rows' grades and the count.
+
+  **11:14 UTC 2026-12-02: the Fable allowance ran out about 07:30 UTC and reset at 11:00; what that did.** The
+  account's Fable window reached its limit before the weekly reset (the lead cannot read the figure from this
+  session; the other session was spending to a target by the owner's word to it). The skin rebuild and the strips
+  review, both Fable agents, were cut off mid-report; the machine restarted at 11:07 UTC; nothing on disk was
+  lost. Both agents were resumed at about 11:12 UTC to finish their reports from the rows they have, due 12:00 UTC.
+  The audit of Z13 and Q4 (an Opus agent) had finished at 07:29 and is now checked by the lead and recorded: Z13
+  corrected (14 finite, 3 finite beside a still line, 19 lines, 1 sheet; period 22 is not a wire period), Q4
+  stands and its counting step is proved; notebook entry of 2026-12-02; ledger 219 claims: A 110, B 95, C 13, D 1.
+  Since the reset the pace is moderate again: the two resumed agents, then the record, the comment on pull request
+  39, the merge, Version 21 of the overview; no new big pushes.
+
+  **11:33 UTC 2026-12-02: the outside reviews of the other session's work of 24 November are back, checked by the
+  lead and recorded.** The skin (`research/audit/REVIEW-blast-skin.md`): d = 1 to 3 stand; four real layers are
+  not a threshold (what they leave grows with the face: +0.003, +0.022, +0.056 in ln τ at 45, 63, 84 cells; at 84
+  cells a fifth and a sixth layer still leave 3 to 4%, one program); "a finite Markov chain for each face" does
+  not hold as worded; the wrapped-face corroboration was an artefact of settled hulls; the density control stands
+  on three programs (independence, not density). The strips (`research/audit/REVIEW-blast-strips.md`): the
+  lifetimes stand on two programs; the firewall test misses kinked walls on three-row strips; "0.231 is only a
+  marginal price" is not carried by the rows (conjecture, even odds). Two notebook entries of 2026-12-02; CLAIMS
+  X8 to X11 and ST1 to ST3; ledger 226 claims: A 114, B 98, C 13, D 1; OPEN-PROBLEMS 9 (r) rewritten. Owed next,
+  in order: the findings on pull request 39; the other session's commit 2acf2af merged into this branch;
+  `research/check.sh`; pull request 43 merged; the site's skin tiles and Version 21 of the overview.
+
+  **11:36 UTC 2026-12-02: the other session's commit 2acf2af is merged into the lead's branch** (560 files, all
+  under `research/blast/`; `research/check.sh` 20/20), the findings are on pull request 39 (comment 7344121804),
+  and the Lean reading audit has its ledger row (LN1: B for the reading, C for the build). Ledger: 227 claims,
+  A 114, B 99, C 13, D 1. Owed next: pull request 43 merged once CI passes; the site's skin tiles and Version 21
+  of the overview; the other session's results of 2026-12-02 when it names a commit (one agent at a time).
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,

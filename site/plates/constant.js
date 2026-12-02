@@ -1,7 +1,8 @@
 'use strict';
 // ---- one price per cell? No (NB 2026-11-16: the hull face of 108 cells; a living hull face is occupied …; the card's tube and
 //      wrapped faces. CLAIMS CN2-CN4, WL3, WL7, WL8; OPEN-PROBLEMS 9 (i)-(m)). Every number is D.prices, quoted in
-//      collect/sources/update-2026-11-16a.json and checked by collect.py; the wide-face line of the nine is D.tori. ----
+//      collect/sources/update-2026-11-16a.json and checked by collect.py; the wide-face line of the nine is D.tori.
+//      2026-12-02: the long tubes' chord from 108 to 132 cells (D.prices.w2, update-2026-12-02.json; NB 2026-12-02; CLAIMS WL11). ----
 (function () {
   const P = D.prices, tb = P.tubes, H = $('#f-prices'), wide = D.tori.price[0];
   $('#n-pr-rim').textContent = P.rimmed[3].toFixed(3).replace(/0$/, '');
@@ -14,7 +15,7 @@
     { lab: 'tubes of girth 4 (loop² 16), 60–108 cells', sh: 'tubes, girth 4', v: tb[4], se: tb[5], c: 'var(--s3)', g: 'C: the lead’s line fit, not reviewed', t: '7 faces' },
     { lab: 'tubes of girth √13, 57–75 cells', sh: 'tubes, girth √13', v: tb[2], se: tb[3], c: 'var(--s1)', g: 'C: the lead’s line fit, not reviewed', t: '7 faces' },
     { lab: 'tubes of girth √12, 54–84 cells', sh: 'tubes, girth √12', v: tb[0], se: tb[1], c: 'var(--ember)', g: 'C: the lead’s line fit, not reviewed', t: '8 faces' },
-    { lab: 'tubes of girth √12, ' + P.long[2] + '–' + P.long[3] + ' cells', sh: 'long tubes, √12', v: P.long[0], se: P.long[1], c: 'var(--ember)', big: 1, g: 'B to 96 cells (two codes), C at 108', t: 'three faces on your card (eight seeds at 96 and 108), straight among themselves; 96 and 108 cells ' + P.longz[0] + ' and ' + P.longz[1] + ' combined errors below the shorter line; the 120-cell tube lies below this line too' },
+    { lab: 'tubes of girth √12, ' + P.long[2] + '–' + P.long[3] + ' cells', sh: 'long tubes, √12', v: P.long[0], se: P.long[1], c: 'var(--ember)', big: 1, g: 'B to 96 cells (two codes), C at 108', t: 'three faces on your card (eight seeds at 96 and 108), straight among themselves; 96 and 108 cells ' + P.longz[0] + ' and ' + P.longz[1] + ' combined errors below the shorter line; the tubes of 120 to 132 cells lie a little below it (' + P.w2.chord[0] + ' ± ' + P.w2.chord[1] + ' per cell from 108 to 132 cells)' },
   ];
   const KK = $('#k-prices'), key = (sw, t) => { const k = E('span', { class: 'key' }, KK); E('span', { class: 'sw', style: sw }, k); k.appendChild(document.createTextNode(t)); };
   key('background:var(--ink);border-radius:50%', 'measured slope (bars: one standard error, where wider than the dot)');
@@ -44,7 +45,7 @@
   pmTile(numTile(N, String(hb[2]), 'ln τ of the rimmed face of ' + hb[0] + ' cells (hull radius ' + hb[1] + '), measured on your card: ' + fmtInt(hb[4]) + ' deaths, two seeds. One price of ' + rf[0] + ' per cell with any term linear in the rim said ' + rf[1] + ' ± ' + rf[2].toFixed(3) + ': refuted at ' + rf[3] + ' combined errors. The smaller faces’ second difference repeating said ' + sc[0] + ' ± ' + sc[1] + ', the card’s own forecast ' + sc[3] + ' ± ' + sc[4] + '. An earlier run by another code: ' + ea[1] + ' ± ' + ea[2] + ' (' + fmtInt(ea[0]) + ' deaths), ' + ea[3] + 'σ above.', ['meas', 'B · no adversarial review']), ' ± ' + hb[3]);
   pmTile(numTile(N, String(rm[3]), 'per cell for rimmed faces, against ' + rm[5] + ' for wrapped ones. Not excluded: a correction for small rimmed faces that is not linear in the rim (0.2 at 45 cells, 0.07 at 63, none from 84). The ' + P.d135[0] + '-cell face would decide (' + P.d135[1].toFixed(3) + ' against ' + P.d135[2] + ') and is out of the card’s reach.', ['meas', 'B']), ' ± ' + rm[4]);
   const P8 = P.w18;
-  pmTile(numTile(N, String(P8.l12[4]), 'per cell for tubes of girth √12 from 84 to 108 cells (eight seeds), against ' + tb[0] + ' ± ' + tb[1] + ' from 54 to 84; from 108 to 120 cells ' + P8.chord120[0].toFixed(4) + ' ± ' + P8.chord120[1].toFixed(4) + '. So a tube’s price is not one number either, and it is still falling at 120 cells. More on “What a short way round costs”.', ['unchk', 'B to 96 cells (two codes); C at 108 and 120 (one code)']), ' ± ' + P8.l12[5]);
+  pmTile(numTile(N, String(P8.l12[4]), 'per cell for tubes of girth √12 from 84 to 108 cells (eight seeds), against ' + tb[0] + ' ± ' + tb[1] + ' from 54 to 84; from 108 to 132 cells ' + P.w2.chord[0] + ' ± ' + P.w2.chord[1] + ' (the final rows; a sharper drop first read at 120 cells is not confirmed). So a tube’s price is not one number either: it falls gently as the tube grows. More on “What a short way round costs”.', ['unchk', 'B to 96 cells (two codes); C beyond (rows read, not recomputed)']), ' ± ' + P8.l12[5]);
   numTile(N, P8.blast[0] + '% · ' + P8.blast[1] + '%', 'of deaths with a one-generation crash of 0.4 of the face on a 63-cell wrapped face, against ' + P8.blast[1] + '% with a fall of half the face on a hull face of that area. The two prices have two ways of dying behind them: a wrapped face over-fills and crashes, a face with a rim fades (“Two ways to die”). That is a mechanism; neither price has been computed from it.', ['meas', 'A: three lines; no price derived']);
   // where the difference is not, and what is checked and open
   const li = (L, b, t) => { const e = E('li', {}, L); if (b) E('b', {}, e, b + ' '); e.appendChild(document.createTextNode(t)); };
@@ -56,7 +57,7 @@
   const L2 = $('#l-prices-check');
   li(L2, 'The 108-cell face:', 'grade B. The card’s code, calibrated at 63 cells against the value on file; an earlier run by another code agrees at ' + ea[3] + 'σ; the lead recomputed the value from the rows. No adversarial review; the age tables were not re-derived.');
   li(L2, 'The living face:', 'B for the interior and the first three rows at radius 15 (two codes, one of them the reference stepper alone); C for the other radii, the rim sums and the thick slabs (one code). Nobody has run the larger radii on the reference stepper; the path to death was not measured.');
-  li(L2, 'Thickness and the long tubes:', 'C for the thick slabs (the card’s code, one seed each). The long tubes: since 2026-11-18 eight seeds at 96 and 108 cells and a CPU second code at 96 (B there), one code at 108 and 120 (C). The lead checked the arithmetic from the rows, not the runs.');
+  li(L2, 'Thickness and the long tubes:', 'C for the thick slabs (the card’s code, one seed each). The long tubes: eight seeds at 96 and 108 cells and a CPU second code at 96 (B there); the final rows of 2026-12-02, two codes at 108 and 120 cells and the card alone at 126 and 132, read by the lead from the card session’s account and not recomputed (C). Seeds on tubes of 120 cells and more scatter more than counting allows, on both codes; why is not known.');
   li(L2, 'Open:', 'why the fade costs more per cell than the crash, as a calculation (open problem 9 (n)); why a hull face with k cells left dies less often than a wrapped one (9 (p)); why a tube, over-full as often as a wide face, dies 1.25 times as often at 84 cells (9 (q)); the form of a long tube’s lifetime, and whether girth 4 bends (9 (l)); whether a loop of √21 costs anything (9 (m): on two codes, midway, undecided). The hull’s rare crashes are not a second, cheaper way to die within reach: the share is flat from 63 to 84 cells (9 (o)).');
 })();
 

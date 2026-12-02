@@ -121,9 +121,10 @@ how sure we are, and what would settle it. Remove an item when it is settled (an
    cells is 4.0 combined errors below its line, loop² 16 leans (2.2), and the 12-tubes hold at 0.20198 ± 0.00031 on
    eight seeds. Still open: the form (the 120-cell tube is due on the 18th); whether 16 bends; and what the
    firewalls on girth-4 faces (ten per face death at 96 cells) do to those lifetimes.
-   **Since (later the same day, CLAIMS WL11):** the 120-cell tube is 4.1 errors below the line of 84 to 108 cells
-   and the last chord is 0.1957 per cell: the price is still falling, faster than a constant curvature. The 126- and
-   132-cell tubes are running (forecasts W14 to W16). For (m): on two codes the loop-21 face is midway between the
+   **Since (later the same day, CLAIMS WL11; withdrawn 2026-11-20, what stands is under (q) below):** as first
+   read, the 120-cell tube was 4.1 errors below the line of 84 to 108 cells with a last chord of 0.1957 per cell,
+   "still falling, faster than a constant curvature". The first eight seeds were a low draw; the 126- and 132-cell
+   tubes have been run since (forecasts W14 to W16 scored: one of four held). For (m): on two codes the loop-21 face is midway between the
    two readings; undecided, and no longer leaning.
    **Since (2026-11-18, the audit of the other session's night; CLAIMS DY16 to DY21):** the two prices belong to
    two ways of dying. A wrapped face over-fills in one step to 0.74 of its area and crashes by overcrowding (80% of
@@ -139,10 +140,20 @@ how sure we are, and what would settle it. Remove an item when it is settled (an
    as often at 84 cells (its halves crash apart twice as often): the other session's fit for the tube's price
    failed at 120 cells (2026-11-20: withdrawn for now; the card's 120-cell value is not reproduced by the second
    code, which sits on the straight line and inside that fit's forecasts; and seeds at 120 and 126 cells scatter
-   more than counting allows, which is not understood: notebook 2026-11-20); (r) why fresh coins under a hull face lengthen its life: directly under it they nearly
+   more than counting allows, which is not understood: notebook 2026-11-20; final rows, notebook 2026-12-02: a
+   gentle fall of the tube's price, 0.1978 ± 0.0025 from 108 to 132 cells, and the scatter between runs confirmed
+   on both codes at p about 10⁻⁴, still unexplained); (r) why fresh coins under a hull face lengthen its life: directly under it they nearly
    double it, the first two layers carry five sixths of the effect, six layers down nothing is left (CLAIMS X4, X5,
-   X7; notebook 2026-11-18 and 2026-11-19, noisy hull). The control is not run: coins at the density of the layer
-   they replace. A sampler for faces beyond brute force exists, is exact at 45, 63 and 84 cells, and its error at
+   X7; notebook 2026-11-18 and 2026-11-19, noisy hull). The control is run (2026-11-24, the other
+   session; rebuilt 2026-12-02, three programs; CLAIMS X11): with the coins at the density of the layer they
+   replace, four fifths of the lengthening remains (+0.535 ± 0.015 for +0.678 ± 0.016 at 63 cells), so the coins
+   lengthen a life by being independent of the face, not by being dense. **Open now (notebook 2026-12-02, the skin
+   rebuilt; CLAIMS X8 to X10):** how many real layers a face needs as it grows. Four layers leave +0.003, +0.022
+   and +0.056 in ln τ at 45, 63 and 84 cells, and at 84 cells a fifth and a sixth layer still leave 3 to 4% (one
+   program; to be repeated by a second). If that holds, the hull is not quite deaf to its centre at 84 cells, and
+   "a finite chain per face" needs a depth that grows with the face. Also open: where a rimmed strip's row price
+   ends, which decides whether the hull's 0.231 is only a marginal price (CLAIMS ST3; the row of 6 rows at L = 6
+   would decide it). A sampler for faces beyond brute force exists, is exact at 45, 63 and 84 cells, and its error at
    108 cells is not trustworthy until it also moves the initial state (X6).
 10. **Interior firewalls** cost ≈0.12 per cell of the band; no account of that number.
 11. **The favoured nine-cell state of a dying symmetric face** (10× over-represented) has been counted, not looked at.
@@ -233,13 +244,14 @@ how sure we are, and what would settle it. Remove an item when it is settled (an
    smallest loop, and what a row of unary counters with calls can compute.
    **Since (05:36 UTC the same night; CLAIMS SG35 to SG38):** (u) has an answer that is not yet reviewed: two
    pulses on a crossing wire C call the count out as k pulses, reusably, and stores feed stores (ninth push). The
-   seventh push's review found 34 guns that survive the echo changed. **Open now: (u′)** an adversarial review of the
+   seventh push's review found 34 guns that survive the echo changed. (Audited 2026-12-02 with a second enumeration and stepper: the same 34 and no other; the clock is period 4n + 4, n the units of plain train; CLAIMS SG36, SG41 and SG27 are now A.) **Open now: (u′)** an adversarial review of the
    ninth push and a proof of the call for every k; **(y)** a source for the calling pair (one pulse into two); **(z)**
    the period-3 oscillator that may make a reusable call on the store's own wire; **(v)** still stands (no write
    under a reader); and whether add, move and an is-it-empty test, with no copy and no subtraction, compute
    anything beyond sums.
    **Since (2026-11-18, the ninth push reviewed; CLAIMS SG38 to SG41):** (x) is done in part: the call stands on
-   the oracle and its law is proved for every count (proof not yet refereed). The reviewer found a call by one
+   the oracle and its law is proved for every count (proof refereed 2026-12-02: it stands; the wire's phase relative to the
+   line is a hypothesis, and one generation out of step nothing is released; `research/audit/REVIEW-call-proof.md`). The reviewer found a call by one
    pulse on the store's own wire (an oscillator at the wall, one arrival timing in three), and a collision that
    takes one off a count and lets a pulse escape exactly when the store was empty. Its analysis: without a
    decrement the stores compute only sums of inputs chosen by which inputs are zero; **a decrement that reports

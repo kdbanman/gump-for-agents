@@ -97,7 +97,7 @@
   const okSplit = count[1] === C.split['1'] && count[4] === C.split['4'] && count[13] === C.split['13'] && faces.length === C.union;
   if (!okSplit) E('p', { class: 'cap', style: 'color:var(--ember)' }, H, 'This page’s stepper does not give the recorded split; trust the ledger, not this drawing.');
 
-  const N = $('#n-c52'), k = C.kinds;   // 37 states; 14 finite, 21 wires, 2 sheets
-  pmTile(numTile(N, k[2] + ' of ' + k[0] + ' ', 'of the settled states that had gone unrecognised are wires: a moving line that is periodic along one short loop of the small torus, so in the infinite lattice an endless oscillating line (periods ' + k.slice(4).join(', ') + '). ' + k[3] + ' more are sheets that close only on their own torus. Each exists because a small torus lets a line close on itself.', ['unchk', 'one agent’s classification']), 'wires');
+  const N = $('#n-c52'), k = C.kinds;   // 37 states; 14 finite, 3 finite beside a still line, 19 lines, 1 sheet; then the lines' periods
+  pmTile(numTile(N, k[3] + ' of ' + k[0] + ' ', 'of the settled states that had gone unrecognised are lines: the moving part is periodic along one short loop of the small torus, so in the infinite lattice an endless oscillating line (periods ' + k.slice(5).join(', ') + '). In ' + k[2] + ' more the oscillator is a finite catalogued object and only a still line wraps the torus; ' + k[4] + ' is a sheet that closes only on its own torus. Each exists because a small torus lets a line close on itself.', ['meas', 'A: re-derived by a second code; each line an exact orbit on the reference stepper']), 'wires');
   pmTile(numTile(N, k[1] + ' ', 'are finite objects of free space; four were in the catalogue and five are new: ' + C.new.join(', ') + ' (periods ' + C.periods.join(', ') + '). None needs the walls.', ['proved', 'proved by stepping; re-derived by the lead']), 'finite');
 })();
