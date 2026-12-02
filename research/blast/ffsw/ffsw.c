@@ -391,6 +391,33 @@ static void commit_mode(long gens, int ndeath, int R) {
   }
 }
 
+/* ---- qpath (agent ffsw's successor): the committor along real death paths, resolved to small values. Plain running
+ * collects NDEATH deaths (lane older than T0 + KB2); for each, the real layers of the state k generations before the
+ * empty face (k = 1 .. KB2-1) are copied into all 512 lanes and run on fresh coins for k + WIN generations, batch after
+ * batch, until SMIN clones have died or CMAX clones have run; q = died / run. Output: one line per (death, k) with the
+ * counts; OUTFILE receives the states (header int32 {A, Lr, nbits, nw, KB2, ndeath}, then per death per k = 0..KB2-1
+ * the nw words of the real layers; k = 0 is the empty face). ---- */
+#define KB2 32
+static void bcast(const u64 *cfg, int nbits) { for (int i = 0; i < nbits; i++) { u64 v = 0 - ((cfg[i >> 6] >> (i & 63)) & 1); for (int w = 0; w < W; w++) a[i][w] = v; } }
+static void qpath_mode(long gens, int ndeath, int win, long cmax, long smin, const char *outp) {
+  int nbits = Lr * A, nw = (nbits + 63) / 64, nd = 0; size_t nr = (size_t)Lr * A;
+  vec *ring = aligned_alloc(64, (size_t)KB2 * nr * 64); u64 *cfg = malloc((size_t)ndeath * KB2 * nw * 8); static long age[NL];
+  for (int l = 0; l < NL; l++) { soup(l); age[l] = 0; } coins(); long g;
+  for (g = 0; g < gens + T0 && nd < ndeath; g++) {
+    step(); coins(); memcpy(ring + (size_t)(g % KB2) * nr, a, nr * 64); popcount(0);
+    for (int l = 0; l < NL; l++) { int p = lanepop(l); age[l]++;
+      if (p == 0) { if (age[l] > T0 + KB2 && nd < ndeath) { for (int k = 0; k < KB2; k++) lane_store(ring + (size_t)((g - k) % KB2) * nr, l, cfg + ((size_t)nd * KB2 + k) * nw, nbits); nd++; } soup(l); age[l] = 0; } } }
+  printf("QPATH A %d L %d deaths %d after %ld generations x 512 lanes; window k+%d; clones per state until %ld died or %ld run\n", A, Lr, nd, g, win, smin, cmax); fflush(stdout);
+  if (outp) { FILE *f = fopen(outp, "wb"); int hd[6] = {A, Lr, nbits, nw, KB2, nd}; fwrite(hd, 4, 6, f); fwrite(cfg, 8, (size_t)nd * KB2 * nw, f); fclose(f); }
+  for (int d = 0; d < nd; d++) for (int k = 1; k < KB2; k++) {
+    long run = 0, died = 0;
+    while (run < cmax && died < smin) {
+      bcast(cfg + ((size_t)d * KB2 + k) * nw, nbits); coins(); vec dm = (vec){0};
+      for (int t = 0; t < k + win; t++) { step(); coins(); popcount(0); dm |= lt_const(1); }
+      died += (long)vpop(dm); run += NL; }
+    printf("Q %d %d %ld %ld\n", d, k, died, run); fflush(stdout); }
+}
+
 static void parse_bias(const char *s) { char buf[256]; strncpy(buf, s, 255); buf[255] = 0; int l = Lr;
   for (char *t = strtok(buf, ","); t && l < MLAY; t = strtok(0, ","), l++) cth[l] = (unsigned)floor(atof(t) * (1 << CB) + 0.5); }
 
@@ -445,6 +472,8 @@ int main(int argc, char **argv) {
     return 0; }
   if (!strcmp(argv[4], "commit") && argc >= 11) {     /* ffsw H K D commit SEED GENS L BIASES NDEATH R */
     Lr = atoi(argv[7]); parse_bias(argv[8]); seed_all(seed); commit_mode(atol(argv[6]), atoi(argv[9]), atoi(argv[10])); return 0; }
+  if (!strcmp(argv[4], "qpath") && argc >= 13) {      /* ffsw H K D qpath SEED GENS L BIASES NDEATH WIN CMAX SMIN [OUTFILE] */
+    Lr = atoi(argv[7]); parse_bias(argv[8]); seed_all(seed); qpath_mode(atol(argv[6]), atoi(argv[9]), atoi(argv[10]), atol(argv[11]), atol(argv[12]), argc > 13 ? argv[13] : 0); return 0; }
   fprintf(stderr, "bad mode\n"); return 2;
 }
 #endif
