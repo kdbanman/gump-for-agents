@@ -282,8 +282,10 @@ Readings:
 - The local slope falls from 0.267 (6–18 cells) to 0.196 (18–30 cells) and then stays at 0.19–0.195 to 54 cells.
   Over 18–48 cells, **κ_R = 1.174 ± 0.008 per unit of s = 0.1956 ± 0.0014 per cell**; over 24–54 cells 0.1960 ± 0.0020.
 - It is BELOW the lifetime slope of the loop² 12 tubes (0.2016–0.2020 at 84–108 cells) by 0.0062 per cell, and
-  below the compound model's κ* (0.2008 ± 0.005; its own ruin curve has slope 0.201–0.203 from 18 cells on): the
-  compound model overestimates the front's resistance; the free front's ruin needs no tail continued, and its curve
+  below the compound model's κ* (0.2008 ± 0.005 on the predecessor's 1.07·10⁶ front-generations; **0.2028 ±
+  0.0006** on these runs' 3.9·10⁷, `python3 lundberg.py 3 ../../scratch/blast/b2drift/s2/plain12_1*.txt`, tail rate
+  θ = 0.2169 ± 0.0010; its own ruin curve has slope 0.201–0.203 from 18 cells on): the compound model overestimates
+  the front's resistance, because a die-back is a thinning spread over several generations, not independent jumps; the free front's ruin needs no tail continued, and its curve
   is steeper than the model's only at x ≤ 2 (the flicker of the leading edge, which the model's Gaussian part
   ignores).
 - A band whose ends are two independent fronts (PSI2): 0.2049 ± 0.0020 per cell over 18–48 cells, local 0.209 → 0.190:

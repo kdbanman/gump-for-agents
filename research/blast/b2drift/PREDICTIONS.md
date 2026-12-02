@@ -190,3 +190,10 @@ R18. Surrogate tube (3,0) (9 cells a unit): splitting slope of −ln ψ over x =
      of the lifetime slopes 2.22–2.34 (rigour), i.e. in [1.97, 2.59]. Probability 0.55.
 R19. Surrogate tube (6,0) (18 cells a unit): slope over x = 2 … 6 per cell within 0.015 of the surrogate's wide-face
      price 0.2524. Probability 0.40.
+Scored 08:31 UTC (14 loop² 12 plain runs, `python3 compound.py 3 3 …/plain12_1*.txt`, `X1=6 X2=9 python3 compound.py …`,
+`python3 lundberg.py 3 …/plain12_1*.txt`): R10 MISS (the measured slope over 18–48 cells, 0.1956 ± 0.0014, is BELOW
+the compound κ* of the same runs, 0.2028 ± 0.0006, not above it). R11 MISS, narrowly (slope over 36–54 cells
+0.1957 ± 0.0086, not below 0.195). R12 HIT pooled (ψ_fresh(2)/ψ(2) = 0.58 ± 0.01, eleven runs).
+R1–R4, R6: not scorable as posed (the splitting read-out does not exist; SWEEP.md §7.2). For the record only, not a
+score: the model-free slope 0.1956 ± 0.0014 lies within 0.01 of 0.2018 (R1's interval), not above 0.2118 (R2), not
+within 0.005 of 0.2130 (R3), below 0.2008 (R4's direction).
