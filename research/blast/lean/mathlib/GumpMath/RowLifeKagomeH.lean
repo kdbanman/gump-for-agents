@@ -350,7 +350,8 @@ theorem prod_Ek_le {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 �
   rw [hcard, ← prod_pow_eq_pow_sum]
   push_cast
   refine prod_le_prod₀ (fun k _ => ?_) (fun k _ => ?_)
-  · unfold Ek; split_ifs <;> push_cast <;> linarith [hx, hq1]
+  · have : 0 ≤ Ek ρ1 ρ2 S k := by unfold Ek; split_ifs <;> linarith [hx, hq1]
+    exact_mod_cast this
   · unfold Ek
     by_cases ha : 2 * k ∈ S <;> by_cases hc : 2 * k + 1 ∈ S <;> simp only [ha, hc, ite_true, ite_false]
     · rw [show (1 : ℕ) + 1 = 2 by rfl, he2]
