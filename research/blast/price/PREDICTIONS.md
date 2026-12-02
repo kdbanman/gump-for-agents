@@ -155,3 +155,13 @@ of the 63-cell kernel to 84 and 108 cells **false** (−0.72, −1.46); the hybr
 108 **false** (−0.85); H4 at 108 **true** at ± 0.5 (−0.44), its slope **false** by 0.0016; H5 at 108 **false** (−0.75);
 "V of the wrapped 63-cell functions = the wrapped slope" **false** (0.186 against 0.2087); "the boom route is the
 cheaper one on the wrapped 63-cell face" **true** by 0.07 only, and reversed at 84 cells (not forecast).
+
+## Block 8 (06:34 UTC by the clock): the thin rows of the 84-cell face, before the long run (`pk 13 13002 3000000`) is read
+
+39. Rows with ≥ 2,000 counts will reach down to p = 6 or lower: **70%**.
+40. H5 with that run's rows (p_c ≈ 6; rows 1–5 from 63 cells at equal population) gives ln τ within 0.10 of 18.141:
+    **60%** (rows 1–5 are nearly the same at 45 and 63 cells; the rest is then the face's own kernel).
+41. g at p = 8 on the 84-cell face is 1.219 ± 0.006 (1.127, 1.182, 1.207 at 30, 45, 63): **55%**; θ(8) in
+    [0.585, 0.615]: **55%**.
+42. Thin part Σ_{x < 0.25} θ/A at 84 cells (rows below p_c from 63 cells at equal population) in [0.122, 0.128]:
+    **55%** (0.085, 0.112, 0.119 at 30, 45, 63).
