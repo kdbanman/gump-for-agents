@@ -315,6 +315,10 @@ PENDING_SEL
 | 84 cells, d = 4, k = 4, seed 8401, 60 × 10,000 generations | **18.1797 ± 0.0197** | +0.039 ± 0.020 | 0.153 | 592 s | `data/rows/r84_d4.{txt,sum}`, pilot `r84_d4_pilot.txt` |
 | 84 cells, d = 6, k = 5, seed 8601, 60 × 10,000 generations | **18.1455 ± 0.0262** | +0.005 ± 0.026 | 0.203 | 661 s | `data/rows/r84_d6.{txt,sum}` |
 
+Brute anchors on this code at 63 cells (2,400,000 generations each; `rs 11 run 6899 2400000 1 99 - -`, likewise
+seeds 6805, 6806 with d = 5, 6 and `$(cat …bias_R11.txt)`; `data/is/anchors63.sum`): gump **13.646 ± 0.026** (1,453
+deaths; anchor 13.633), d = 5 **13.672 ± 0.027**, d = 6 **13.644 ± 0.026**.
+
 The d = 4 offset from gump grows with the face: −0.001 ± 0.006 (45 cells, brute), +0.026 ± 0.020 (63, RESTART;
 earlier codes +0.016 ± 0.012, +0.013 ± 0.018), +0.039 ± 0.020 (84) [measured; each step under 2σ]; d = 6 at 84 cells sits on gump (+0.005 ± 0.026), d = 4 minus
 d = 6 = +0.034 ± 0.033. Both rows: crossings by level flat within 15%, all score at the deepest level.
@@ -511,7 +515,6 @@ that splitting on F would fail; I would have given it 20%.
   (SELF), its copies agree with the main lanes' own outcomes (NAT) and ν(L)q(L) with the brute rate; `is` and `sel`
   were validated only by agreement with brute force (45, 63 cells); the stepper they call is the validated one.
 - The coins by position within a depth (depth totals, the replay test and the other code's rim classes cover it).
-- d = 5, 6 lifetimes on this code (taken from the earlier codes: equal to d = 4's within their errors).
 - The coin-law scan at 63 cells beyond b = 0, 0.02, 0.98, 1, and at 84 cells at all; whether the floor's leverage
   keeps growing with the face (0.13 → 0.3 nats from 45 to 63 cells).
 - The stationarity hypothesis of `is`/`sel` beyond the agreement of the α = 0 rows with brute force (0.7 se at 45
