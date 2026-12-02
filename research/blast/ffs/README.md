@@ -453,16 +453,16 @@ non-negative covariances. ∎ The bound is attained only by a law whose coins ar
 the gain is at most exp(D(P_D^C||P)), the information the coins alone carry about D. For falls it is measured by the
 `oth_own` replays: D(P(C|F)||P(C)) = -ln P(F) + E_{C|F} ln phi(C) = 0.03, 0.03, 0.08 nats (63 cells, k = 3, 4, 5) and
 0.00, -0.01, -0.03 (45 cells), phi from about 400 lanes each (Poisson-noisy, 1.4 and 4.4 expected successes): no
-open-loop coin law over the last five generations gains more than about 8% for a fall. For deaths over 24 generations
-this information was not measured (P(D) is too small for `oth_own`).
+open-loop coin law over the last five generations gains more than about 8% for a fall. For deaths, `oth_own` gives
+the chi-square instead (next paragraph): E_{C|D}[phi(C)] / P(D) = 1 + chi^2(P_D^C || P), and D <= ln(1 + chi^2).
 
 *Coins alone before deaths* (`runG.sh`: `TRIG_NRP=1500 TRIG_KS=4,8,12,16,24 TRIG_FULLV=0 TRIG_CTRL=0 trig 9 4 3 $B45 7571
 60000 0 24`, `data/trig/ca45.txt`): the dying lane's coins of its last k generations imposed on its ~470 eligible
 independent living lanes kill them at exactly step k 21, 46, 44, 40, 44 times (k = 4, 8, 12, 16, 24; about 705,000
 trials each) against 20, 38, 48, 37, 30 with fresh coins on the same lanes (and 38.6 expected from P(D) = 5.46e-5;
 step 4 is too early for a typical state): ratios 1.05, 1.21, 0.92, 1.08, 1.47, pooled over k >= 8 1.14 +- 0.12. So the
-coins of a death's last 24 generations carry at most a chi-square of about 0.3 about it (2 errors): no open-loop coin
-law gains more than about 1.3 for a death either.
+coins of a death's last 8-24 generations carry a chi-square of 0.14 +- 0.12 about it (below 0.38 at 2 errors): no
+open-loop coin law gains more than about 1.4 for a death either [measured input; the bound itself is proved].
 
 *Check by simulation* (`isd.c`; `runG.sh`: `isd 9 4 3 $B45 SEED 10 4000 8 12 10 DELTA4 DELTA5`, 10 replications of
 4,000 trials each, deaths at exactly step 12 of a trial started from the basin; `python3 research/blast/ffs/isan.py
@@ -484,7 +484,8 @@ only spread the weights.
 exact). The natural feature, the coin's push on its readers, carries nothing: E[H | death] is zero at every lag (above),
 so the exponential family q = sigma(logit p + beta e_i) has its cross-entropy optimum at beta = 0 to first order. What
 would work is the Doob transform, a tilt proportional to the committor of the next state; it needs a model of the
-committor, i.e. of the configuration features that carry the warning (populations carry <= 20% of it). Not attempted.
+committor, i.e. of the configuration features that carry the warning; the pilot ("A learnable committor?") finds none
+that a linear or pairwise model can use. Not attempted.
 
 ## The price per cell as a relative entropy (item 4) [measured; the conclusion is negative]
 
