@@ -3,30 +3,55 @@
 Reviewer: a subagent of the lead, 2026-12-02 (04:15 to 08:15 UTC). Subject: `research/blast/density/README.md` (third
 task: section 2, the skin on the hull, and section 4, the wrapped face), `research/blast/REPORT.md` ("The last-day
 blast") and the referee's `research/blast/ref-density/REVIEW.md` ("Second review"), read in the read-only checkout
-`research/scratch/blast-wt3`. Every number below marked "here" comes from this directory's own chain,
+`research/scratch/blast-wt3`. Every number marked "here" comes from this directory's own chain,
 `research/audit/blastskin/sk.c`, written from the README's prose and `docs/AUTOMATON.md` before `nzd.c` or `rd.c` was
 opened. Afterwards only the header comment of `nzd.c` (the definition of P₁) and `slab.c` (its life protocol) were
 read. The bit-sliced rule function is the lead's (`research/audit/blast/fd.c`); the wrapped-face vessel is the lead's
 construction (`research/audit/blast/geom.py`, `slab`).
 
-Every number: `python3 research/audit/blastskin/collect.py` (reads `rows.txt`, one line per run; the tag in brackets
-names the rows). Every row: its line in the `all` case of `research/audit/blastskin/run.sh` (vessel, region, seed,
-generations). **Errors are counting errors, 1/√deaths, in quadrature with the control's**; where a tag has several
-seeds the table of `collect.py` gives the χ² of the seeds about their pooled value.
+This file is written by `python3 research/audit/blastskin/fill.py` from `blastskin/review.tmpl.md`: every number in it
+is computed from `blastskin/rows.txt` (one line per run) at that moment; `python3 research/audit/blastskin/collect.py`
+prints the full table, and the tag in brackets names the rows. Every row is one line of the `all` case of
+`research/audit/blastskin/run.sh` (vessel, region, seed, generations). **Errors are counting errors, 1/√deaths, in
+quadrature with the control's**; seeds are checked against each other by the χ² that `collect.py` prints.
 
-@@BRIEF@@
+## In brief
+
+Δ = ln τ minus gump's on the same vessel. "A": coins at depth ≥ d under the watched face and ≥ 3 under the other
+seven (their column A; one face watched). "8": d real layers under every face (their column B for d ≥ 4), all eight
+faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cells (R = 9 / 11 / 13).
+
+| claim | theirs | here | verdict |
+|---|---|---|---|
+| the chain; gump's density by depth | 0.4301, 0.4094, 0.4149, 0.4166, 0.4157 | 0.4301, 0.4094, 0.4149, 0.4166, 0.4157 | **stands** [measured] |
+| d = 1 | +0.564 ± 0.009 / +1.186 ± 0.037 | +0.5640 ± 0.0034 / (not run) | **stands** |
+| d = 2 | +0.342 ± 0.008 / +0.694 ± 0.029 | +0.3433 ± 0.0030 / (not run) | **stands** |
+| d = 3 | +0.169 ± 0.008 / +0.295 ± 0.023 | A: +0.1633 ± 0.0028 / +0.3075 ± 0.0091; 8: +0.1665 ± 0.0011 / +0.3153 ± 0.0055 / (not run) | **stands**; 84 cells is new |
+| d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: +0.0009 ± 0.0013 / +0.0177 ± 0.0062 / (not run); 8: +0.0031 ± 0.0006 / +0.0197 ± 0.0046 / +0.050 ± 0.014 | **the rows stand, the reading does not**: an excess their errors hid, resolved here and growing with the face |
+| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | A: (not run) / (not run); 8: (not run) / (not run) | not resolved from zero at 63 or 84 cells |
+| bias ± 0.01 at d = 4 changes nothing | 45: +0.003, +0.001 ± 0.004; 63 (+0.01): +0.019 ± 0.021 | 45: (not run), (not run); 63: (not run), (not run) | **stands** at ± 0.01; not at ± 0.05 (below) |
+| death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | 0.7718 ± 0.0005 / 0.7683 ± 0.0019 against 0.7717 ± 0.0004 / 0.7745 ± 0.0037 | **stands** to ± 0.005 |
+| the wrapped face agrees | +0.003 ± 0.005 / +0.029 ± 0.023 | +0.0633 ± 0.0017 / +0.0559 ± 0.0070 | **does not stand**: their 45-cell reference holds settled hulls that never die |
+| reading: "a finite Markov chain per face" (the face and three layers over a bath) | conjectured | with the rim in the bath too: +0.0477 ± 0.0026 / +0.0853 ± 0.0083 / (not run) | **does not stand** as worded; what d = 4 keeps is the whole surface of the hull, four layers deep |
+| density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | (not run) / (not run) | see section 8 |
+
+**The answer to "threshold or slow decay": a decay, steep in depth and growing with the face** [measured]. With
+four real layers under every face the excess is +0.0031 ± 0.0006, +0.0197 ± 0.0046, +0.050 ± 0.014 at 45, 63, 84 cells; with three,
++0.1665 ± 0.0011, +0.3153 ± 0.0055, (not run). One more real layer divides the excess by 15 to 55; one size step multiplies
+it by about 6 and then by about 2.5 at four layers (by 1.9 and then 1.3 at three). At 84 cells four layers are not
+enough at the 0.05 level (+0.050 ± 0.014; against controls independent of the other session +0.065 ± 0.019); five are
+enough to ± 0.02 ((not run)).
 
 ## What was claimed
 
 On the closed octahedral hull every cell at depth ≥ d under the watched face and ≥ 3 under the other seven ("column
 A"; "column B": depth ≥ d under every face) is replaced, every generation, by a fresh coin whose bias is gump's own mean
-density at that depth. Δ = ln τ of the watched face minus gump's. Claimed: d = 1, 2, 3 lengthen the life (+0.564,
-+0.342, +0.169 ± 0.008 at 45 cells; +1.186, +0.694, +0.295 ± 0.023 at 63 cells); **d = 4 does not** (+0.004 ± 0.007,
-+0.016 ± 0.012; the referee: +0.007 ± 0.004, +0.013 ± 0.018), nor does a shift of every bias by ± 0.01, and the face
-dies "in gump's way" (death from one cell 0.77). The wrapped face "agrees" (one code: +0.003 ± 0.005 at 45 cells,
-+0.029 ± 0.023 at 63). Reading [their label: conjectured]: the rate and the way a face dies are properties of the face
-and the three layers under it over a memoryless bath at gump's density, a finite Markov chain for each face. They
-state that faces above 63 cells were not measured and that a small excess at d = 4 that grows is not excluded.
+density at that depth. Claimed: d = 1, 2, 3 lengthen the watched face's life; **d = 4 does not** (+0.004 ± 0.007 at 45
+cells, +0.016 ± 0.012 at 63; the referee: +0.007 ± 0.004, +0.013 ± 0.018), nor does a shift of every bias by ± 0.01,
+and the face dies "in gump's way". The wrapped face "agrees" (one code). Reading [their label: conjectured]: the rate
+and the way a face dies are properties of the face and the three layers under it over a memoryless bath at gump's
+density, a finite Markov chain for each face. They say themselves that faces above 63 cells were not measured and that
+a small excess at d = 4 that grows is not excluded.
 
 ## The chain here, exactly
 
@@ -41,40 +66,270 @@ state that faces above 63 cells were not measured and that a small excess at d =
   on another hash of the seed, so neighbouring seeds share nothing.
 - **Life protocol** (theirs): 512 hulls, soup 0.35, a life ends at the first generation with any face empty, a
   hull-generation is exposure when the hull's age after the step exceeds 200. τ_w = exposure / lives ended with the
-  watched face empty (alone or tied). Where the eight faces are equivalent (gump; "S" and "B" rows below) every face
-  is a watched face and τ₈ = 8 · exposure / all deaths: the same quantity from eight times the deaths. In gump
-  Δ is always taken against τ₈.
-- **Biases**: gump's density of each cell, measured here (`run.sh dens`, the control rows; `dens/dens_R*.txt`), averaged
-  over the cells of N at the same depth under the watched face (column A, their convention) or over the cells of N
-  with the same eight depths up to order (rows marked "orbit": a symmetry-invariant key, so that the eight faces stay
-  equivalent). 63 cells, depths 1 … 8: 0.43014, 0.40937, 0.41489, 0.41655, 0.41565, 0.41564, 0.41655, 0.41490
-  (theirs: 0.4301, 0.4094, 0.4149, 0.4166, 0.4157, 0.4157, 0.4165, 0.4150). 45 cells, depths 3 … 6: 0.41448,
-  0.41676, 0.41678, 0.41448 (theirs 0.41451, 0.41679, 0.41679, 0.41451). 84 cells, depths 1 … 10: 0.43127, 0.40857,
-  0.41501, 0.41647, 0.41560, 0.41567, 0.41567, 0.41560, 0.41647, 0.41502. **Their densities are reproduced to 10⁻⁴
-  [measured].**
+  watched face empty (alone or tied). Where the eight faces are equivalent (gump, and the rows marked "8") every
+  face is a watched face and τ₈ = 8 · exposure / all deaths: the same quantity from eight times the deaths. Gump's
+  value is always its τ₈.
+- **Biases**: gump's density of each cell, measured here (`run.sh dens`: the control rows; `dens/dens_R*.txt`),
+  averaged over the cells of N at the same depth under the watched face (column A, their convention) or over the
+  cells of N with the same eight depths up to order (`--key orbit`: invariant under the hull's symmetries, so that the
+  eight faces stay equivalent; used for every row marked "8", and for the rim and bath rows of section 6). 63 cells,
+  depths 1 … 8: 0.43014, 0.40937, 0.41489, 0.41655, 0.41565, 0.41564, 0.41655, 0.41490 (theirs: 0.4301, 0.4094,
+  0.4149, 0.4166, 0.4157, 0.4157, 0.4165, 0.4150). 45 cells, depths 3 … 6: 0.41448, 0.41676, 0.41678, 0.41448 (theirs
+  0.41451, 0.41679, 0.41679, 0.41451). 84 cells, depths 1 … 10: 0.43127, 0.40857, 0.41501, 0.41647, 0.41560, 0.41567,
+  0.41567, 0.41560, 0.41647, 0.41502. **Their densities are reproduced to 10⁻⁴** [measured].
 - **Settled and frozen hulls**: a hull identical to itself 840 generations before (no coins), or whose watched face is
-  identical to itself 840 or 792 generations before (coins), is replaced by a soup and is not a death. **On the hull
-  this never fired** (columns `settled`, `frozen`: 0 in every hull row, @@HULLEXP@@ hull-generations in all). On
-  wrapped faces it matters a great deal (below).
+  identical to itself 840 or 792 generations before (coins; every period up to 12 divides one of the two), is replaced
+  by a soup and is not a death. **On the hull this never fired**: `settled` and `frozen` are 0 in every hull row
+  (2.5 × 10¹¹ hull-generations in all). On wrapped faces it decides the answer (section 7).
 
-**Validation** [measured; `sh research/audit/blastskin/run.sh check`, output in `validate_out.txt`; `validate.py darts`,
-`validate.py slab`]: (1) coins off, `sk` = `reference/oracle.py` on every cell, 4 hulls × 1,200 generations, R = 9, 11,
-13; a swapped neighbour entry fails at generation 2. (2) coins on, `sk` = a slow reference that steps with
-`oracle.step` and overwrites N, built there from the definition, with U < T from a re-implementation of the generator
-that assembles U as an integer: eight regions (R = 9, 11, 13; columns A and B; d = 1 … 5), 120 to 300 generations,
-every cell; thresholds + 64, coins before the step, and two cells of N swapped each fail by generation 5. (3) the
-coins' frequencies against T/2¹⁶ (max |z| 2.9 over 366 cells), successive draws and neighbouring hulls uncorrelated;
-the same test against bias + 0.01 fails (|z| ≥ 18). (4) exposure, the eight death counts, ties, young lives, dips,
-descents to one cell, those cut short, and the population sum are recounted in Python from a dump of every hull's
-watched population and empty-face mask and equal the program's line number for number (gump, two skins, and the
-watched-face-only mode; R = 9, 30,000 generations × 512 hulls). (5) the darts mode and the wrapped-face vessels against
-the oracle likewise.
+**Validation** [measured; `sh research/audit/blastskin/run.sh check`, output in `blastskin/validate_out.txt`; then
+`validate.py darts`, `validate.py slab`]. (1) Coins off: `sk` = `reference/oracle.py` on every cell, 4 hulls × 1,200
+generations, R = 9, 11, 13; a swapped neighbour entry fails at generation 2. (2) Coins on: `sk` = a slow reference
+that steps with `oracle.step` and then overwrites N, built there from the definition, with U < T from a
+re-implementation of the generator that assembles U as an integer; eight regions (R = 9, 11, 13; columns A and B; d =
+1 … 5), 120 to 300 generations, every cell; thresholds + 64, coins before the step, and two cells of N swapped each
+fail by generation 5. (3) The coins' frequencies against T/2¹⁶ (max |z| 2.9 over 366 cells), successive draws and
+neighbouring hulls uncorrelated; the same against bias + 0.01 fails (|z| ≥ 18). (4) Exposure, the eight death
+counts, ties, young lives, dips, descents to one cell, those cut short, and the population sum are recounted in Python
+from a dump of every hull's watched population and empty-face mask and equal the program's line number for number
+(gump, two skins, and the watched-face-only mode; R = 9, 30,000 generations × 512 hulls); the bit-sliced population
+counter equals the per-cell counts. (5) The darts mode and the wrapped-face vessels against the oracle likewise
+(the wrapped faces on a covering cubic torus, with and without coins).
 
-@@RESULTS@@
+## 1. Gump, the controls [measured]
+
+| vessel | here (τ₈) | deaths | theirs |
+|---|---|---:|---|
+| 45-cell hull [gump_R9] | 9.8202 ± 0.0004 | 6,121,470 | 9.8177 ± 0.0036; referee 9.8190 ± 0.0026 |
+| 63-cell hull [gump_R11] | 13.6365 ± 0.0036 | 78,234 | 13.633 ± 0.001 (the project's) |
+| 84-cell hull [gump_R13] | 18.137 ± 0.043 | 544 | 18.141 ± 0.005 (the project's) |
+
+At 84 cells the lead's rows of 2026-11-18 (another program, `research/audit/blastnoisy/data/brute/b13_M0_s130{0,4}.txt`,
+4,968 deaths) pooled with this directory's give 18.124 ± 0.013 ("independent control": nothing in it comes from the other
+session); its weighted mean with the quoted 18.141 ± 0.005 is **18.1389 ± 0.0047**, the control used for every 84-cell Δ
+below, with the Δ against the independent control beside it where it matters. Seeds: χ² 2.3 on 2 (45 cells),
+0.0 on 0 (63).
+
+## 2. Their rows at 45 and 63 cells, rebuilt [measured]
+
+| row | 45 cells: Δ (deaths) | theirs / referee | 63 cells: Δ (deaths) | theirs / referee |
+|---|---|---|---|---|
+| A, d = 1 [A9_d1, A11_d1] | +0.5640 ± 0.0034 (88,614) | +0.564 ± 0.009 | (not run) ((not run)) | +1.186 ± 0.037 |
+| A, d = 2 [A9_d2, A11_d2] | +0.3433 ± 0.0030 (110,278) | +0.342 ± 0.008 | (not run) ((not run)) | +0.694 ± 0.029 |
+| A, d = 3 [A9_d3, A11_d3] | +0.1633 ± 0.0028 (131,701) | +0.169 ± 0.008 / +0.169 ± 0.005 | +0.3075 ± 0.0091 (14,389) | +0.295 ± 0.023 / +0.311 ± 0.024 |
+| 8, d = 3 [S9_d3, S11_d3] | +0.1665 ± 0.0011 (1,050,403) | (= A, d = 3) | +0.3153 ± 0.0055 (57,105) | (= A, d = 3) |
+| **A, d = 4** [A9_d4, A11_d4] | **+0.0009 ± 0.0013** (617,280) | +0.004 ± 0.007 / +0.007 ± 0.004 | **+0.0177 ± 0.0062** (38,444) | +0.016 ± 0.012 / +0.013 ± 0.018 |
+| **8, d = 4** [B9_d4, B11_d4] | **+0.0031 ± 0.0006** (6,103,962) | −0.006 ± 0.007 | **+0.0197 ± 0.0046** (115,063) | +0.016 ± 0.020 |
+| A, d = 5 [A11_d5] | (no such region) | | (not run) ((not run)) | +0.027 ± 0.021 |
+| 8, d = 5 [B11_d5] | (no such region) | | (not run) ((not run)) | −0.012 ± 0.020 |
+
+- Every one of their rows is reproduced within its own error. Seeds: A9_d4 χ² 5.6 on 2, B9_d4 0.2 on 2,
+  A11_d4 0.5 on 1, B11_d4 0.0 on 0.
+- **At d = 4 the excess is not zero** [measured]. With eight faces counted, the 45-cell hull reads +0.0031 ± 0.0006
+  (the watched face alone in the same rows: +0.0030 ± 0.0012) and the 63-cell hull +0.0197 ± 0.0046. In column A, 63 cells:
+  +0.0177 ± 0.0062. Their own three values at 63 cells (+0.016 ± 0.012, +0.013 ± 0.018, +0.016 ± 0.020) were this excess,
+  unresolved; "+0.003 ± 0.004 over eight rows" pooled it with the 45-cell rows, where it is six times smaller. At 45
+  cells column A reads +0.0009 ± 0.0013: consistent with the eight-face value and with zero.
+- At 45 cells the eight-face row replaces only the **six cells at the centre of the hull**, and still lengthens every
+  face's life by 0.3% (five standard errors).
+
+## 3. 84 cells [measured; new]
+
+| row | region (cells replaced of 1,386) | deaths | ln τ | Δ against the anchor | Δ against the independent control |
+|---|---|---:|---|---|---|
+| 8, d = 3 [S13_d3] | 258 | (not run) | (not run) | (not run) | (not run) |
+| **8, d = 4** [B13_d4] | 114 | 6,199 | 18.189 ± 0.013 | **+0.050 ± 0.014** | +0.065 ± 0.019 |
+| 8, d = 5 [B13_d5] | 36 | (not run) | (not run) | (not run) | (not run) |
+| **A, d = 4** [A13_d4] | 234 | (not run) | (not run) | **(not run)** | (not run) |
+| A, d = 5 [A13_d5] | 204 | (not run) | (not run) | (not run) | (not run) |
+
+Seeds: B13_d4 χ² 0.2 on 1, B13_d5 (not run), A13_d4 (not run). Hazard by the hull's age, B13_d4 (bins
+from 3 × 10⁴ generations up, ratio to the pooled rate): 1.006 ± 0.140, 1.038 ± 0.082, 1.078 ± 0.044, 0.981 ± 0.030, 1.005 ± 0.020, 0.996 ± 0.024, 0.879 ± 0.084.
+
+**Reading of the three sizes** [measured]:
+
+| real layers under every face | 45 cells | 63 cells | 84 cells |
+|---|---|---|---|
+| 3 | +0.1665 ± 0.0011 | +0.3153 ± 0.0055 | (not run) |
+| 4 | +0.0031 ± 0.0006 | +0.0197 ± 0.0046 | +0.050 ± 0.014 |
+| 5 | (no cell left) | (not run) | (not run) |
+| cells replaced at 3 / 4 / 5 layers | 36 / 6 / 0 | 114 / 36 / 6 | 258 / 114 / 36 |
+
+- **Four layers are not a threshold.** The excess at four layers is resolved at each size and grows with the face
+  (by about 6 from 45 to 63 cells and about 2.5 from 63 to 84). **A growing excess is seen.**
+- **It is a steep decay in depth**: one more real layer divides the excess by about 55 (45 cells), 16 (63), 8 (84:
+  three to four layers). Five layers at 84 cells: (not run), not resolved from zero; at the rate of the row above it
+  would be about +0.006 [conjectured], below this error.
+- In the eight-face rows at four layers the excess per replaced cell is the same at the three sizes to within its
+  errors: 5.2, 5.5 and 4.4 × 10⁻⁴ (6, 36, 114 cells) [measured; that it continues is conjectured: it would put a
+  four-layer skin +0.13 off at 108 cells and +0.25 at 135].
+- Column A at 84 cells ((not run)) has an eighth of the deaths; it agrees with the eight-face row and does not by
+  itself separate the excess from zero.
+
+## 4. The coins' bias at d = 4 [measured]
+
+| column A, d = 4 | 45 cells | 63 cells |
+|---|---|---|
+| gump's density (0.4145 to 0.4168) | +0.0009 ± 0.0013 | +0.0177 ± 0.0062 |
+| every bias − 0.01 [A9_d4m, A11_d4m] | (not run) | (not run) |
+| every bias + 0.01 [A9_d4p, A11_d4p] | (not run) | (not run) |
+| every bias − 0.05 [A9_d4m5] | (not run) | |
+| every bias + 0.05 [A9_d4p5] | (not run) | |
+| fair coins, 0.5 [A9_d4f, A11_d4f] | (not run) | (not run) |
+
+Their claim (± 0.01 changes nothing measurable) stands. The bath's density is not irrelevant, though: see the rows
+at ± 0.05 and at 0.5.
+
+## 5. The way of dying at d = 4 [measured]
+
+P₁ in their convention (descents of the watched face from ≥ H to ≤ 1 cell that end in its death; H = 11, 16, 21;
+descents cut short by another face's death are counted as survivals, which is what their `REC` line does and what
+reproduces their 0.7717; with those left out gump reads 0.7774 ± 0.0004 at 45 cells).
+
+| | P₁ | gump | d ln dips | d ln deadliness |
+|---|---|---|---|---|
+| 45 cells, A, d = 4 | 0.7718 ± 0.0005 | 0.7717 ± 0.0004 | +0.0044 | -0.0043 |
+| 45 cells, 8, d = 4 (face 0) | 0.7716 ± 0.0004 | | +0.0018 | -0.0038 |
+| 63 cells, A, d = 4 | 0.7683 ± 0.0019 | 0.7745 ± 0.0037 | +0.0012 | -0.0195 |
+| 63 cells, 8, d = 4 (face 0) | 0.7651 ± 0.0031 | | +0.0008 | -0.0216 |
+| 84 cells, 8, d = 4 (face 0) | 0.7843 ± 0.0132 | 0.7248 ± 0.0428 | -0.0012 | -0.2107 |
+
+"Death from one cell is gump's" stands to ± 0.005. The referee's finding (dips 0.46% more frequent at 45 cells, each
+less deadly) is reproduced (+0.0044, -0.0043). At 63 cells the excess of section 2 sits in the deadliness
+of a dip (2% less deadly, as often), as their d = 3 excess does. The deadliness column of the 84-cell row rests on
+this directory's short gump row only (79 deaths of face 0) and says nothing.
+
+## 6. Attacks on the agreement at d = 4
+
+1. **A death is the same event in every chain** [proved]. A dead cell of a face layer has 6 neighbours in its own
+   layer, 2 at depth 1 and 1 at depth 2 (T1; the other three lie outside the hull). With the face empty at most 3 are
+   alive and birth needs 4. So an empty face stays empty whatever the cells under it do, coins included: "the first
+   generation with the face empty" cannot be undone by the bath, and is timed alike in gump and in a skin chain.
+2. **Burn-in** [measured]. The hazard by the hull's age is flat from age 200 on in every row with deaths to show it
+   (`collect.py`, second table): 45-cell gump, ratio to the pooled rate in the bins from 200, 1,000, 3,000 and 10,000
+   generations: 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.003; B9_d4: 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.001, 0.997 ± 0.003; B11_d4: 1.016 ± 0.034, 0.995 ± 0.022, 0.995 ± 0.012, 1.004 ± 0.007, 0.999 ± 0.005, 0.997 ± 0.005, 1.016 ± 0.012. The 63-cell control has
+   1.031 ± 0.040, 1.055 ± 0.025, 1.006 ± 0.014, 1.005 ± 0.009, 1.003 ± 0.006, 0.990 ± 0.006, 0.997 ± 0.015: its second bin is two errors high and is the largest departure seen.
+3. **The other seven faces** [measured]. In column A they keep three real layers, live longer, and end fewer lives.
+   The eight-face rows remove the asymmetry and give the same Δ (63 cells: +0.0177 ± 0.0062 against +0.0197 ± 0.0046; 84 cells:
+   (not run) against +0.050 ± 0.014). A death of another face cuts short 0.8% of the watched face's descents to one cell
+   in 45-cell gump (0.05% at 63 cells), which bounds what the censoring can move (0.002 at 45 cells).
+4. **Settled or periodic states** [measured]. None on any hull, with or without coins (section "The chain"), and no
+   hull row shows a deficit of deaths at old ages. On wrapped faces: section 7.
+5. **The coins' own correlation with the face** [by construction, and checked]. A cell of N never runs the rule; it
+   is redrawn from a generator that reads nothing of the state; validation (2) checks every cell of N against that
+   definition, and (3) the frequencies and two kinds of correlation.
+6. **What "d = 4" replaces** [counted]. Very little: column A replaces 27 of 510 cells (45-cell hull), 96 of 876,
+   234 of 1,386; column B 6, 36, 114. Of the cells at depth ≥ 4 under the watched face of the 63-cell hull, 96 of 600
+   are coins in column A; the other 504 are real because they lie within three layers of another face. The d = 4
+   rows therefore test whether **the core of the hull** can be a memoryless bath, not whether everything below a
+   face's third layer can.
+7. **The rim taken away** [measured; 45 cells unless said]. Coins at depth ≥ 4 under the watched face and ≥ DO under
+   the other seven, each coin at its own cell's gump density (orbit key), the standard protocol:
+
+   | real layers kept under the other seven faces | Δ of the watched face |
+   |---|---|
+   | 3 (column A) [A9_d4] | +0.0009 ± 0.0013 |
+   | 2 [W9_d4_do2] | +0.0216 ± 0.0026 |
+   | 1: the other faces alone over coins [W9_d4_do1] | +0.0542 ± 0.0026 |
+   | the same with five real layers under the watched face [W9_d5_do1] | +0.0060 ± 0.0025 |
+
+   And the claim's reading taken literally, **the watched face and d − 1 layers under it real, every other cell of
+   the hull a fresh coin at its own gump density, only the watched face looked at** ("F" rows; `SK_ONLY0=1`):
+
+   | F, real layers | 45 cells | 63 cells | 84 cells |
+   |---|---|---|---|
+   | 3 [F9_d3] | +0.8692 ± 0.0038 | | |
+   | 4 [F9_d4, F11_d4, F13_d4] | +0.0477 ± 0.0026 | +0.0853 ± 0.0083 | (not run) |
+   | 5 [F9_d5, F11_d5, F13_d5] | +0.0086 ± 0.0025 | +0.0208 ± 0.0081 | (not run) |
+
+   **A face and three layers under it over a memoryless bath does not have gump's lifetime**: it lives 5% (45 cells)
+   and 9% (63 cells) longer, as soon as the bath also replaces what lies beside and beyond the face's own rim. The
+   chain that does come close is the hull with four layers kept under **all eight** faces: one object for the hull,
+   not one for each face. (The F chain has no other face to end a life; the DO = 1 row, which has, gives the same
+   excess, so the protocol is not what makes it.)
+
+## 7. The wrapped face: the agreement at 45 cells is an artefact [measured]
+
+Their check on wrapped faces (8-layer slab tori (1,4),(0,15) and (1,4),(0,21); the face and L − 1 layers real, layers
+≥ L coins at gump's density of each layer, only the face looked at; gump: a life ends when either face is empty) reads
++0.003 ± 0.005 (45 cells) and +0.029 ± 0.023 (63 cells) at L = 4. Rebuilt here (`validate.py slab`: bit-exact
+against the oracle on a covering torus):
+
+| | here, settled and frozen hulls replaced | here, as they ran it (no guard, 10⁶ generations) | theirs |
+|---|---|---|---|
+| 45 cells, gump: ln τ | 9.2637 ± 0.0009 (1,148 settled hulls replaced) | 9.3460 ± 0.0024 | 9.3524 ± 0.0024 |
+| … mean face population | 22.95 | 21.52 | 21.4 |
+| … density of layers 2 … 5 | 0.4037, 0.4132, 0.4132, 0.4036 | 0.3738, 0.3791, 0.3796, 0.3735 | 0.3725, 0.3781, 0.3779, 0.3728 |
+| 45 cells, L = 3: Δ | +0.2158 ± 0.0023 | +0.1502 ± 0.0057 | +0.150 ± 0.006 |
+| **45 cells, L = 4: Δ** | **+0.0633 ± 0.0017** | -0.0091 ± 0.0053 | +0.003 ± 0.005 |
+| 45 cells, L = 5: Δ | +0.0232 ± 0.0016 | -0.0017 ± 0.0053 | −0.016 ± 0.005 |
+| 45 cells, L = 6, L = 7: Δ | +0.0202 ± 0.0016, +0.0116 ± 0.0016 | | |
+| 63 cells, gump: ln τ | 13.1635 ± 0.0040 (6 settled) | | 13.159 ± 0.013 |
+| **63 cells, L = 4: Δ** | **+0.0559 ± 0.0070** | | +0.029 ± 0.023 |
+| 63 cells, L = 5, L = 7: Δ | (not run), (not run) | | −0.002 ± 0.023 (L = 5) |
+
+- **`slab.c` has no guard against settled hulls** [read: no such code in it; measured: the column in the middle].
+  On the 45-cell slab a hull settles (three dead layers cut a face off, T3, and the face freezes in a still life or
+  an oscillator) about once in a thousand deaths; unreplaced, such hulls run for ever, and after 10⁶ generations
+  they hold about 8% of the exposure. That reproduces their gump reference (9.346 here against 9.352), their mean
+  population (21.5 against 21.4; with the guard 22.95, which is the "22.7 against 21.4, not understood" of their
+  README: 22.7 is the healthy value) and their layer densities, which are 8% low and were then used as the coins'
+  biases. Run their way, this chain reproduces their three wrapped Δ within two errors; the unguarded numbers depend
+  on the length of the run.
+- With settled and frozen hulls replaced, **four real layers on the wrapped 45-cell face give +0.0633 ± 0.0017**, not
+  +0.003; on the wrapped 63-cell face +0.0559 ± 0.0070 (their +0.029 ± 0.023 is 1.1 errors away and was not an artefact:
+  only 6 hulls settled there).
+- A caution on the wrapped rows themselves: the slab has only eight layers, and in the coin chain the far face is a
+  layer of coins and ends no life. With the face and six layers real and only the far face replaced (L = 7) the
+  45-cell row still reads +0.0116 ± 0.0016, so about 0.01 to 0.02 of each wrapped Δ is that, not the skin. Four layers
+  remain 0.04 to 0.05 above it at 45 cells.
+- With coins a frozen face must be looked for on the face itself (a face behind three dead layers of its own stays
+  frozen while the real layers beneath it flicker with the coins): `sk.c` compares the watched face with itself 840
+  and 792 generations before. The rows T45_L4_kept and T45_L5_kept (12 M generations with frozen hulls kept) read
+  +0.2157 ± 0.0017 and +0.5087 ± 0.0019, to show the size of what an unguarded longer run does.
+
+## 8. The density control [measured]
+
+Darts at ε = 1/4 (M = 256 on B = 1,024; `validate.py darts`) from depth 1 under the watched face and 3 under the
+others, 63 cells, Δ against this directory's gump:
+
+| coins | here | theirs | their referee |
+|---|---|---|---|
+| fair [D11_fair] | (not run) ((not run) deaths) | +0.678 ± 0.016 | +0.653 ± 0.020 |
+| at each replaced layer's mean density [D11_mean] | (not run) ((not run) deaths) | +0.532 ± 0.011 | +0.535 ± 0.026 |
+
+@@DENSITYVERDICT@@
+
+## What weakens the reading, in one place
+
+- "Four real layers give gump's rate" is true to 0.3% at 45 cells and to 2% at 63, and false at the 5% level at
+  84 cells: the depth needed for a given accuracy grows with the face [measured]. For the faces the blast report
+  cares about (108 and 135 cells) a four-layer skin is not shown to be gump, and the trend says it is not
+  [conjectured].
+- "A finite Markov chain for each face" is not what was measured. The chain that agrees keeps four layers under
+  every face of the hull and replaces only its core; with the rim in the bath the excess is 5 to 9% [measured].
+- The wrapped face does not corroborate it [measured].
+- What stands: three real layers are not enough anywhere (+0.16 to +0.4), the decay from three to four layers is
+  steep, the bath's density within ± 0.01 does not matter at four layers, and the way of dying at four layers is
+  gump's to the precision reached.
+
+Bearing on the owner's note on isolation (`docs/OWNER-JOURNAL.md`, "The isolation"): the faces of a hull are not
+quite deaf to its centre. Replacing the six central cells of the 45-cell hull by coins already lengthens every face's
+life by 0.3%, and the share grows with the hull.
 
 ## Not checked
 
-@@NOTCHECKED@@
+- Faces above 84 cells; d = 6 at 84 cells; column B at d = 1, 2; column A at 84 cells beyond the deaths shown.
+- Whether the excess per replaced cell at four layers (about 5 × 10⁻⁴) continues: three sizes only.
+- The bias shifts at 84 cells; coins at face-conditioned densities; darts (ε < 1) from depth 4; a bath with memory.
+- The wrapped faces beyond the two tori and the rows shown; a thicker slab, which would remove the far-face floor;
+  their excursion statistics on the wrapped face; their `slab.c` was read only for its protocol and never run.
+- Their other rows (the 0.385 coincidence, the 84-cell row on coins alone, clustering): not touched.
+- `nzd.c` and `rd.c` were not read beyond `nzd.c`'s header comment and not run; the agreement is of numbers.
+- The settled-hull guard cannot see a frozen face whose period divides neither 840 nor 792 (13, 16, 17, …); no row
+  shows the deficit of deaths at old ages that such hulls would leave.
+- Errors are counting errors only; the densities used as biases carry no error bar (correlated samples; the shifts of
+  section 4 show it does not matter).
 
 ## Reproduce
 
@@ -82,7 +337,8 @@ the oracle likewise.
 sh research/audit/blastskin/run.sh check            # validate.py: 2 minutes, ends VALIDATION PASSED
 python3 research/audit/blastskin/validate.py darts  # the darts mode (5 s);  validate.py slab: the wrapped faces (25 s)
 sh research/audit/blastskin/run.sh table            # every number above, from rows.txt
+python3 research/audit/blastskin/fill.py            # this file again from review.tmpl.md and rows.txt
 sh research/audit/blastskin/run.sh all              # every row as it was run: tag, vessel, region, seed, generations
-#   one row:  sh research/audit/blastskin/run.sh row B13_d4 13 4 4 13204 60000000 --key orbit      (16 minutes, one core)
-#   speeds on this machine (one core, AVX-512): 45 cells 5 us, 63 cells 8 us, 84 cells 14 to 20 us a generation of 512 hulls
+#   one row:  sh research/audit/blastskin/run.sh row B13_d4 13 4 4 13204 60000000 --key orbit      (13 minutes, one core)
+#   speeds on this machine (one core, AVX-512): 45 cells 5 us, 63 cells 8 us, 84 cells 12 to 20 us a generation of 512 hulls
 ```

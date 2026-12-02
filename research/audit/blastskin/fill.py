@@ -10,6 +10,7 @@ collect.py computes from rows.txt, so that the review's numbers are the rows'.  
   {DI:tag} {DI8:tag}   84 cells: minus the independent control only (this directory's gump rows and the lead's)
   {P1:tag} {P1C:tag}   death from one cell (cut descents kept / left out);  {DIPS:tag} {DEADL:tag} d ln against gump
   {POP:tag} {CHI:tag} {CHI8:tag} {GEN:tag} {FRZ:tag} {SET:tag} {HAZ:tag}
+  {DX:tag|ctl}         ln tau of tag's watched face minus ln tau of ctl over all its faces
   {ANCHOR} {ANCHORI} {HULLEXP}
 """
 import math, os, re, sys
@@ -78,7 +79,16 @@ def glob(m):
     return m.group(0)
 
 
+def dx(m):
+    a, b = pool.get(m.group(1)), pool.get(m.group(2))
+    if a is None or b is None:
+        return '(not run)'
+    v, e, _ = C.lt(a, False); w, f, _ = C.lt(b, True)
+    return pm(v - w, math.hypot(e, f), True)
+
+
 s = open(os.path.join(HERE, 'review.tmpl.md')).read()
+s = re.sub(r'\{DX:([A-Za-z0-9_\-]+)\|([A-Za-z0-9_\-]+)\}', dx, s)
 s = re.sub(r'\{([A-Z0-9]+):([A-Za-z0-9_\-]+)\}', tok, s)
 s = re.sub(r'\{(ANCHOR|ANCHORI|HULLEXP)\}', glob, s)
 out = os.path.join(HERE, '..', 'REVIEW-blast-skin.md')
