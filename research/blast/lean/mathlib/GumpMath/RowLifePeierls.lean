@@ -753,8 +753,8 @@ theorem root_le {ε : ℝ} (hε : 0 ≤ ε) (hP0 : ∀ x y, 0 ≤ P x y)
     · rw [ind_neg h]; exact ind_nonneg _
   have h2 := hH y S (fun i hi => (mem_filter.mp hi).2)
   have hcard : S.card = 1 + cnt live y (b + 1) (L - 1) := by
-    rw [card_filter, sum_zmod_shift _ b, show L = 1 + (L - 1) from (Nat.add_sub_cancel' NeZero.one_le).symm,
-      sum_range_add, Nat.add_sub_cancel_left]
+    have hr : range L = range (1 + (L - 1)) := by congr 1; have := NeZero.one_le (n := L); omega
+    rw [card_filter, sum_zmod_shift _ b, hr, sum_range_add]
     congr 1
     · simp [hbE]
     · unfold cnt
@@ -879,7 +879,7 @@ theorem Wseq_gf {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f)
         congr 1
         · simp [sum_range_succ, b, hT0]
         · refine sum_congr rfl fun k _ => ?_
-          simp only [b, show min (3 + k) 3 = 3 by omega, show 3 + k - 3 = k by omega]
+          simp only [b, show min (3 + k) 3 = 3 by omega, show 3 + k - 3 = k by omega]; ring
       have hstep : ∀ N, Pn (N + 1) ≤ 1 + u * Pn N + Q * (1 + u + u ^ 2 + u ^ 3 * Pn N) := by
         intro N
         simp only [Pn]
@@ -887,7 +887,9 @@ theorem Wseq_gf {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f)
         simp only [hrec, sum_add_distrib, ← mul_sum]
         have hC : ∑ n ∈ range N, ∑ i ∈ range (n + 1), a i * b (n - i) ≤
             (∑ i ∈ range N, a i) * (∑ r ∈ range N, b r) := by
-          rw [sum_range_diag_flip, sum_mul]
+          have hflip := sum_range_diag_flip N (fun i j => a i * b j)
+          simp only at hflip
+          rw [hflip, sum_mul]
           refine sum_le_sum fun i hi => ?_
           rw [← mul_sum]
           exact mul_le_mul_of_nonneg_left
