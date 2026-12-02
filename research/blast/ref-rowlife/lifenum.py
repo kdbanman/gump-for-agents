@@ -309,3 +309,21 @@ if __name__ == '__main__':
         run(int(sys.argv[2]))
     elif sys.argv[1] == 'mp':
         mp_check(int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 0)
+
+
+def negative_control():
+    """the checker must reject false bounds: ln tau <= (1/2) L ln(1/beta), and inc_max <= (1 - lambda)/10 (false: the
+    increments settle at about 1 - lambda), at q = 4/5"""
+    name, a, b = dens()[0]
+    r1, r2 = float(a), float(b)
+    caught = []
+    for L in (3, 6, 9):
+        A = analyse(line_kernel(L, r1, r2))
+        beta = (1 - r1) ** 2 * (1 - r2)
+        eps = 1 - r1 * r1 * r2
+        caught.append((L, A['lntau'] > 0.5 * L * math.log(1 / beta), A['inc_max'] > math.exp(-A['lntau']) / 10))
+    print('negative control (False bounds must be caught):', caught)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'neg':
+    negative_control()
