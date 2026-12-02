@@ -116,3 +116,9 @@ Transplant of the dying state's face and layer 1, split by the rim: the outer ba
 36. (06:25 UTC, before `ca45`) Deaths at 45 cells: the dying lane's coins of the last k generations (k = 4, 8, 12, 16,
     24) imposed on about 450 independent living states kill them at exactly step k with an enrichment over P(D) in
     [0.7, 1.4] for every k (about 37 expected successes per k under no enrichment): **70%**.
+
+## Block 10, 2026-12-02 06:45 UTC (before the shallow-skin death runs `sd45_d1..3`, 45 cells, column A)
+
+37. With the coins within two layers of the face (d = 1 or 2), the death-conditioned coins are NOT ordinary: some
+    depth-and-lag excess beyond 4 s.e. and D_prod above 0.05 nats, at both d = 1 and d = 2: **70%**.
+38. At d = 3, D_prod over 24 lags is below 0.02 nats: **55%**.
