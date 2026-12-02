@@ -1,6 +1,6 @@
 # research/blast/price: where the hull face's constant comes from (agent `price` 05:48–06:37 UTC; successor 06:38–11:05 UTC, 2026-12-02)
 
-Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (25 blocks, each committed before
+Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (26 blocks, each committed before
 its numbers) and their scores: `PREDICTIONS.md`, scores also below. Bulk output: `research/scratch/blast/price/`; what
 the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`, `pkr_*.txt`), so
 `fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
@@ -15,10 +15,10 @@ plus the drift of that law with the face's size. At 84 cells (three seeds): V = 
 living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2147/0.2156 (0.2148 for the last with three 84-cell
 seeds) and is low in level by one size step's
 drift (0.14). The drift on the hull is the rim leaving the thin face (all of it from 45 to 63 cells; from 63 to 84 it predicts +0.023 for +0.018 measured). Rimmed against wrapped: the
-order comes out (frozen forecast); about 40% of the gap (0.0031 of 0.0079) is in the laws at equal size, whose
+order comes out (frozen forecast); about 45% of the gap (0.0035 of 0.0079) is in the laws at equal size, whose
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
 (its crash: boom and bust); the rest is in opposite drifts. Over 84 → 108 the three vessels split exactly into fixed
-law + drift as hull 0.2110 + 0.0056, wide wrapped 0.2079 + 0.0005, tube 0.2070 − 0.0054: the laws at equal size set
+law + drift as hull 0.2110 + 0.0056, wide wrapped 0.2075 + 0.0009, tube 0.2070 − 0.0054: the laws at equal size set
 the hull apart, the drifts order all three. Why the laws and drifts differ is not explained beyond the hull's rim.
 
 ## In brief (successor; final, 10:30 UTC)
@@ -109,14 +109,15 @@ the hull apart, the drifts order all three. Why the laws and drifts differ is no
    low by 0.006 on the wrapped faces, whose deficit grows from 84 to 108 cells (rule P takes the larger face's own
    ramp, which on wrapped faces is lower, but not its thin rows, which are higher; the hull's deficit stays at 0.14;
    the (1,4),(0,36) target gives 22.071, within 0.10 of the (6,0),(0,6) one). **Laws at equal size, seeds pooled:**
-   V(hull 84) − V(wrapped 84) = 0.2110 − 0.2079 = **0.0031** (84 → 108, three and two seeds; the second seeds alone
-   gave 0.0018, the first 0.0051, forecast 64 false; forecast 82 true) and 0.2124 − 0.2106 = 0.0018 (108 → 135): about half of gump's 0.0079; the rest is the drift. **In the
+   V(hull 84) − V(wrapped 84) = 0.2110 − 0.2075 = **0.0035 ± 0.0011** (84 → 108, three seeds each: hull 0.2125, 0.2109,
+   0.2100; wrapped 0.2074, 0.2091, 0.2070; the second seeds alone gave 0.0018, forecast 64 false; forecasts 82, 84
+   true) and 0.2120 − 0.2107 = 0.0013 (108 → 135): about half of gump's 0.0079; the rest is the drift. **In the
    accounting of item 2 (`fx.py account f13:11 g84:w63`) the half that is in the laws is the wrapped face's big steps:**
    ladder prices 0.2283 (hull) against 0.2301 (wrapped), equal to 0.002, but the wrapped law loses 0.0222 to finite
    steps against the hull's 0.0167 — its crash (the predecessor's boom and bust) is one large step.
    The prices of the laws at equal area are close: V = 0.2061/0.2082/0.2096 (hull 63) against 0.2013/0.2059/0.2072
    (wrapped (1,4),(0,21)) over 63→84/84→108/108→135 (second seeds: hull 0.2087, wrapped 0.2053 at 84 → 108; pooled
-   difference 0.0028, forecast 81 true twice); at 84 cells 0.2110/0.2120 against 0.2079/0.2106 ((1,4),(0,28),
+   difference 0.0028, forecast 81 true twice); at 84 cells 0.2110/0.2120 against 0.2075/0.2107 ((1,4),(0,28),
    two seeds of 6,000,000 generations, ln τ 17.48 ± 0.08 and 17.60 ± 0.08; seed scatter of V ± 0.0009). The near equality is a cancellation of two large opposite differences
    (`fx.py chim 11 w63 0.25`): the hull's thin face is far costlier to ruin (thin part of Σθ/A 0.1193 against 0.0945:
    at equal g ≈ 1.21 its thin face is quieter, w = 0.75 against 0.95 at p = 8), its ramp far cheaper (0.0893 against
@@ -134,7 +135,7 @@ the hull apart, the drifts order all three. Why the laws and drifts differ is no
 6. **The tangent estimate is the ladder price with a plateau and a tangent** (0.2245 against the ladder 0.2283 at 84
    cells with λ = 0.59; it misses the finite-step loss and the drift);
    **the sweep price is not in the roots of a tube's law** (at fixed size the tube's law is worth what the wide face's
-   is, 0.2070 against 0.2079, three and two seeds), it shows as the living state's pull weakening with the tube's
+   is, 0.2070 against 0.2075, three seeds each), it shows as the living state's pull weakening with the tube's
    length ("Relations").
 7. **The fall's own exponent is a third to a half of the price and the same on hull and wrapped faces** (section
    "The brief's framing").
@@ -148,7 +149,7 @@ same kind; `fx.py roots`, `ramp`, `vee`). Hull: `f13` (two seeds, 6,000,000 gene
 | x | 0.06 | 0.08 | 0.10 | 0.125 | 0.15 | 0.20 | 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 | ramp | thin | Σθ/A | V (84→108) | gump's slope |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | hull 84 | 0.590 | 0.607 | 0.589 | 0.583 | 0.567 | 0.539 | 0.506 | 0.466 | 0.411 | 0.333 | 0.228 | 0.088 | 0.0914 | 0.1244 | 0.2158 | 0.2116 (0.2110, three seeds) | 0.2166 |
-| wrapped 84 | 0.458 | 0.494 | 0.513 | 0.489 | 0.498 | 0.484 | 0.491 | 0.509 | 0.503 | 0.451 | 0.348 | 0.181 | 0.1146 | 0.1028 | 0.2174 | 0.2079 | 0.2087 |
+| wrapped 84 | 0.458 | 0.494 | 0.513 | 0.489 | 0.498 | 0.484 | 0.491 | 0.509 | 0.503 | 0.451 | 0.348 | 0.181 | 0.1146 | 0.1028 | 0.2174 | 0.2079 (0.2075, three seeds) | 0.2087 |
 | tube 84 | 0.459 | 0.493 | 0.506 | 0.516 | 0.513 | 0.518 | 0.516 | 0.502 | 0.462 | 0.399 | 0.308 | 0.167 | 0.1076 | 0.1062 | 0.2138 | 0.2074 (0.2070, three seeds) | 0.2016 |
 | hull 63 | 0.554 | 0.590 | 0.584 | 0.578 | 0.566 | 0.534 | 0.499 | 0.463 | 0.411 | 0.332 | 0.223 | 0.078 | 0.0893 | 0.1193 | 0.2086 | 0.2082 | 0.2147 |
 | wrapped 63 | 0.383 | 0.458 | 0.469 | 0.474 | 0.476 | 0.468 | 0.477 | 0.514 | 0.533 | 0.500 | 0.400 | 0.224 | 0.1229 | 0.0945 | 0.2174 | 0.2059 | 0.2087 |
@@ -163,16 +164,16 @@ order is the same in all three: on the wrapped faces and the tube the law of one
 
 **The three slopes 84 → 108 split into the fixed law and the drift [measured; the split is an identity]**: slope =
 [L_108(K_84) − L_84(K_84)]/24 (= V) + [(gump_108 − L_108(K_84)) − (gump_84 − L_84(K_84))]/24 (= drift), with the 84-cell
-laws pooled over two or three seeds (`fx.py vee o13:11 g84:w63 k84:w63`; anchors 18.141/23.3392, 17.5387/22.5405 ((6,0),(0,6)),
+laws pooled over three seeds each (`fx.py vee o13:11 z84:w63 r84:w63`; anchors 18.141/23.3392, 17.5387/22.5405 ((6,0),(0,6)),
 17.3175/22.1557):
 
 | vessel | L_84(K_84) | L_108(K_84) | V | drift | slope (gump) |
 |---|---|---|---|---|---|
 | hull (three seeds, `o13`) | 18.081 | 23.144 | 0.2110 | +0.0056 | 0.2166 |
-| wide wrapped (1,4),(0,28) | 17.465 | 22.455 | 0.2079 | +0.0005 | 0.2084 |
+| wide wrapped (1,4),(0,28) (three seeds, `z84`) | 17.441 | 22.420 | 0.2075 | +0.0009 | 0.2084 |
 | tube (1,12),(0,28) (three seeds, `r84`) | 17.200 | 22.168 | 0.2070 | −0.0054 | 0.2016 |
 
-The laws at equal size separate the hull from both wrapped vessels (by 0.0031–0.0036); they do not separate the tube
+The laws at equal size separate the hull from both wrapped vessels (by 0.0035–0.0040); they do not separate the tube
 from the wide face. The drifts separate all three: the hull's law gains with size (the rim leaving the thin face),
 the wide face's barely moves (its thin rows rise, its ramp weakens), the tube's loses (its ramp weakens fastest).
 
@@ -201,7 +202,8 @@ the wide face's barely moves (its thin rows rise, its ramp weakens), the tube's 
   than the wide face's (forecast 58 false). Carried at equal density, the tube's law is worth V = 0.2074/0.2099
   (84→108/108→135; two seeds pooled, `k84`; the seeds alone 0.2111 and 0.2055, forecasts 59 and 80 false; a third
   seed 0.2072, three pooled 0.2070/0.2093, forecast 83 true twice) against
-  0.2079/0.2106 for the wide (1,4),(0,28) face of the same area (two seeds): the same within the seeds' scatter. The
+  0.2079/0.2106 for the wide (1,4),(0,28) face of the same area (two seeds; three: 0.2075/0.2107): the same within
+  the seeds' scatter. The
   fixed law does not separate the tube from the wide face; the lifetimes do (17.3175 against 17.5387; slope 0.2016
   against 0.2087). Two things are left of the sweep: at equal area the tube's ramp (x ≥ 0.3) is the cheaper
   one (Σ_{x≥0.25} θ/A 0.1076 against 0.1146 on the living rows), and rule P with the tube's own living rows and the
@@ -238,7 +240,7 @@ ramp's restoring pull also keeps weakening with size (item 5). The handed-over s
 follows them" holds only if "a deep fall" means a first passage to ≤ 5 cells, i.e. includes the failed regrowth
 (and q(5) itself drifts a little: 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84).
 
-## Scores of blocks 8–25 (successor)
+## Scores of blocks 8–26 (successor)
 
 The predecessor froze blocks 8–9; the successor's blocks 10–20 are in commits 3518698, 3bd7945, dcf843c, 5785532,
 0fb805e, b4de351, 7fb3b6e, 4284b6e, 6901e10, a3b78c1, b9b3f25 (the clock times in their headers run 2–5 minutes
@@ -268,8 +270,9 @@ ahead of the commits; the commits count). Clauses in order; **bold** = the main 
 - Block 23: 81 true (0.2053), true (0.2084 − 0.2056 = 0.0028).
 - Block 24: 82 true (0.2100), true (0.2110 − 0.2079 = 0.0031).
 - Block 25: 83 true (0.2072), true (0.2070 against 0.2079).
+- Block 26: 84 true (0.2070), true (0.2110 − 0.2075 = 0.0035).
 
-Tally of the successor's decided clauses (blocks 10–25): 43 true, 20 false. The forecasts that carry the account
+Tally of the successor's decided clauses (blocks 10–26): 45 true, 20 false. The forecasts that carry the account
 (49, 54, 60, 71) held; those on tubes all failed.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
@@ -480,7 +483,7 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
 
 1. **The 84-cell laws with an independent stepper** (hull: `pk 13 SEED 3000000`, 12–25 min; wrapped (1,4),(0,28):
    `pkw 1 4 28 SEED 6000000`, 9–15 min), and V of each (`fx.py vee NAME:11`, `NAME:w63`): V(hull) − V(wrapped) =
-   0.0031 is the measured part (about 40%) of the rimmed–wrapped gap; the hull's three seeds scatter by ± 0.0013.
+   0.0035 is the measured part (about 45%) of the rimmed–wrapped gap; three seeds each, scatter ± 0.0013 and ± 0.0011.
 2. **Rule P end to end** (`fx.py pred`): its three slopes 0.2150, 0.2138, 0.2160 against 0.2119, 0.2147, 0.2166. The
    rule's choices that were fixed before its values: the floor 6, rows ≤ 5 from 63 cells, p_c = the lowest row with
    ≥ 2,000 counts. Varying the floor (5–8) moves the slope within 0.2097–0.2138 (first seeds).
@@ -492,9 +495,9 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
 
 ## Not checked (successor)
 
-- Seeds: two for the hull at 63, 84 (three if block 24 is scored) and 108 cells, the wrapped (1,4) faces at 63 and 84,
-  the tube at 84; one for 30, 45, the wrapped 48 and every 108-cell wrapped or tube target. Errors of V are the
-  scatter of two seeds (± 0.0003 to ± 0.0028: the tube's two seeds differ most, 0.2111 against 0.2055).
+- Seeds: three at 84 cells (hull, wide wrapped, tube), two for the hull at 63 and 108 cells and the wrapped face at
+  63; one for 30, 45, the wrapped 48 and every 108-cell wrapped or tube target. Errors of V are the scatter of the
+  seeds (± 0.0011 to ± 0.0028; the tube's seeds differ most, 0.2111, 0.2055, 0.2072).
 - The quasi-stationary law by power iteration (`fw.qsd1`) or eigenvectors (`fx.qsd_eig`) agree where both were run
   (63, 84 cells); the chains lose precision above about 160 cells (ln τ ≈ 35), so no V was read beyond 135 cells.
 - Rows p ≤ 5 come from the 63-cell face of the same kind at every size (they drift: q(5) 0.109 → 0.095 from 63 to
