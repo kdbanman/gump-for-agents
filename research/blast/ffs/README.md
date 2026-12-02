@@ -417,6 +417,10 @@ elsewhere; fresh coins; L'(k) = ln(mean P(death at exactly step k) / P(D)), boot
 | all but the face | 3.30 +- 0.46 | 2.98 +- 0.39 | 2.71 +- 0.41 | no success |
 | depths >= 2 | 0.41 +- 0.45 | no success | 1.80 +- 0.53 | no success (resolution about 0.5) |
 
+Re-measured at 45 cells with another seed (`tx45b.txt`, seed 7552, 600 deaths, `data/trig/tx45b.txt`): shares 0.58,
+0.54, 0.47, 0.38 (face), 0.64, 0.63, 0.65, 0.59 (face + layer 1), 0.86, 0.83, 0.87, 0.85 (depths 0-3), -0.06 to 0.02
+(depths >= 2) at k = 4, 6, 8, 10: the same.
+
 **[measured]** The warning is carried from the top: the face's own configuration holds half (45 cells) to two thirds
 (63 cells) of it, the four real layers under the face 83-93%, the deep layers with a typical face and layer 1 nothing.
 The parts are not additive (face alone + all but the face < whole): the face and what lies beneath act together. The
