@@ -35,6 +35,7 @@ from math import gcd
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+WALL = int(os.environ.get('WALL', '3'))     # face held dead on s < WALL (units of s); 3 unless set
 
 
 def splitting(stp, front, x0, Klev, a, M, rng, x1, x2, label, per, tmax=600, ax=0):
@@ -235,7 +236,7 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
     s = ((H * jj - K * ii) // g0) % NB
     order = np.argsort(s, kind='stable'); per = A // NB
     assert (np.bincount(s, minlength=NB) == per).all()
-    wall = np.flatnonzero(s < 3); band = np.flatnonzero(s >= band0)
+    wall = np.flatnonzero(s < WALL); band = np.flatnonzero(s >= band0)
 
     def stp(X):
         Xn = fs.step(X); Xn[wall] = 0
@@ -389,7 +390,7 @@ def run_fast(H, K, D, L, M, Klev, a, seed, thr, x1, x2, band0=45):
     s = ((H * jj - K * ii) // g0) % NB
     order = np.argsort(s, kind='stable'); per = A // NB
     assert (np.bincount(s, minlength=NB) == per).all()
-    wall = np.flatnonzero(s < 3); band = np.flatnonzero(s >= band0)
+    wall = np.flatnonzero(s < WALL); band = np.flatnonzero(s >= band0)
 
     def stp(X):
         Xn = fs.step(X); Xn[wall] = 0
