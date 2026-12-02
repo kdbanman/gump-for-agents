@@ -398,9 +398,20 @@ def chain_rate(rows, M, F, label):
     return lamD, lntau
 
 
+def oracle_tables(lists, tags):
+    """next[x][w] from oracle.step, for the skins built here (the lists' order is Lean's, checked as sets)."""
+    out = {}
+    for tag in tags:
+        real, coin = lists[tag]
+        st = stepper(tag, real, coin)
+        out[tag] = [[st.next(x, w) for w in range(1 << len(coin))] for x in range(1 << len(real))]
+    return out
+
+
 def rates(full, lists):
     out = {}
     specs = [("torus 1 0 1 1", 3), ("torus 1 0 1 2", 3), ("torus 1 0 1 3", 3), ("hull 1 1", 3)]
+    full = oracle_tables(lists, [t for t, _ in specs])   # the oracle's tables, not Lean's
     for tag, F in specs:
         rows = full[tag]
         M = len(lists[tag][1])

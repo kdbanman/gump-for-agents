@@ -87,6 +87,20 @@ def main(files):
                 se = math.sqrt(sum(coins[i]['p'] * (1 - coins[i]['p']) for i in idx) / N)
                 row.append(f'{ex / len(idx):+6.3f}({ex / se:+5.1f})')
             print(f'    dmo {dm:2d} ({len(idx):3d}) ' + ' '.join(row))
+        if 'PU' in E[0]:
+            sums = [[0.0] * 5 for _ in range(KR)]; sq = [[0.0] * 5 for _ in range(KR)]
+            for t in E:
+                kp = t.index('PU')
+                for j in range(KR):
+                    v = [float(x) for x in t[kp + 1 + j].split(',')]
+                    for q in range(5): sums[j][q] += v[q]; sq[j][q] += v[q] * v[q]
+            print('  pushes: H = sum_i (c_i - p_i) e_i (e_i = the coin\'s effect on its readers\' next states; > 0 helps), mean (z) by lag')
+            for q, nm in enumerate(['H depth 2', 'H depth 3', 'H other', 'pivotal', 'harmful']):
+                row = []
+                for j in range(KR):
+                    m = sums[j][q] / N; sd = math.sqrt(max(sq[j][q] / N - m * m, 0)); z = m / (sd / math.sqrt(N)) if sd > 0 else 0
+                    row.append(f'{m:+6.3f}({z:+5.1f})' if q < 3 else f'{m:6.2f}')
+                print(f'    {nm:10s} ' + ' '.join(row) + f'   lags {KR}..1')
         Dlag = []
         for j in range(KR):
             Dlag.append(sum(kl(S[j][i] / N, coins[i]['p']) for i in range(nc)) - nc / (2 * N))

@@ -1,0 +1,6 @@
+torus 1 0 1 1 face chain (F = 3): living 7, classes 2, dominant class 6 states (next class radius 0.000000); residual 8.9e-79, min Perron entry 1.46e-01
+   lambda = 0.597683577498862441271875149383
+   ln tau = 0.910516379330518615002084760689
+torus 1 0 1 2 face chain (F = 3): living 56, classes 18, dominant class 39 states (next class radius 0.000000); residual 3.9e-77, min Perron entry 1.52e-02
+   lambda = 0.545206423219640145719809861744
+   ln tau = 0.787911640379719793595709834690

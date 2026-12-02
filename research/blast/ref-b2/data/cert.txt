@@ -1,0 +1,22 @@
+eps=1/5 z=5/2 f=5: Psi(f)=5.000000 <= f: True; ln z = 0.9163 (claimed 0.916); eps z = 0.5000
+eps=3/20 z=9/2 f=6: Psi(f)=5.975078 <= f: True; ln z = 1.5041 (claimed 1.504); eps z = 0.6750
+eps=1/10 z=79/10 f=8: Psi(f)=7.919962 <= f: True; ln z = 2.0669 (claimed 2.067); eps z = 0.7900
+eps=1/20 z=359/20 f=17: Psi(f)=16.754540 <= f: True; ln z = 2.8876 (claimed 2.888); eps z = 0.8975
+eps=1/50 z=959/20 f=40: Psi(f)=39.929271 <= f: True; ln z = 3.8702 (claimed 3.87); eps z = 0.9590
+eps=1/100 z=1959/20 f=80: Psi(f)=79.899068 <= f: True; ln z = 4.5845 (claimed 4.585); eps z = 0.9795
+Corollary 3 certificate (1/(2eps), 5) at eps=1/5: Psi(5)=5.000000, valid: True
+Corollary 3 certificate (1/(2eps), 5) at eps=199/1000: Psi(5)=4.950249, valid: True
+Corollary 3 certificate (1/(2eps), 5) at eps=201/1000: Psi(5)=5.050251, valid: False
+eps=21/100: certificate found on grid z in [1.001, 4), f in (0, 40): None
+eps=41/200: certificate found on grid z in [1.001, 4), f in (0, 40): (Fraction(41, 200), Fraction(903, 500), Fraction(23, 5))
+(4/5)^(1/3) = 0.928318 (claimed 0.92832)
+ln(5/2) = 0.91629 (claimed 0.9163); ln(1/q) at q=4/5: 0.2231 (claimed 0.2231)
+max over 3<=L<1e5 of ln(1+L/4)+ln(4ln2+2L^2 ln(5/4)) - (3 ln L + 2) = -2.8209 (must be <= 0)
+delta_1 <= (2/5)^3 (1 + 3/4) = 0.1120 (claimed 0.112 <= 1/4)
+equal densities: eps~ = 1/5 at rho = 0.964652 (claimed 0.9647)
+Corollary 7 at N=3: (5/2)^N / (8(1+N/4)) = 1.1161; (2/5)^N(1+N/4) = 0.1120 (needs <= 1/4)
+Corollary 7 at N=6: (5/2)^N / (8(1+N/4)) = 12.2070; (2/5)^N(1+N/4) = 0.0102 (needs <= 1/4)
+Corollary 7 at N=9: (5/2)^N / (8(1+N/4)) = 146.7191; (2/5)^N(1+N/4) = 0.0009 (needs <= 1/4)
+Corollary 7 at N=12: (5/2)^N / (8(1+N/4)) = 1862.6451; (2/5)^N(1+N/4) = 0.0001 (needs <= 1/4)
+Proposition 6: 7 (1/8)(1 - (7/8)^6) = 0.482304 (claimed 0.4823)
+PASS

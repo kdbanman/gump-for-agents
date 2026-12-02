@@ -308,6 +308,48 @@ def peval(p, x):
     return sum(v * x ** i for i, v in enumerate(p))
 
 
+def rhs_num(L, tmax, e):
+    """Lemma 3's RHS evaluated at eps = e (float or Fraction) for t = 1..tmax; same recursion as rhs_poly."""
+    M = L
+    zero = e * 0
+    out = []
+    W = None   # W_{d}, d = t - 2
+    for t in range(1, tmax + 1):
+        d = t - 2
+        if d < 0:
+            W = [zero] * (M + 1)
+        elif d == 0:
+            W = [zero] + [e ** m for m in range(1, M + 1)]
+        else:
+            Q = [zero] + [W[l + 2] if l + 2 <= M else zero for l in range(1, M + 1)]
+            T = [zero] * (M + 1)
+            for n in range(1, M + 1):
+                acc = Q[n]
+                for c in range(3, n):
+                    for l in range(1, n - c):
+                        acc += T[n - c - l] * e ** c * Q[l]
+                T[n] = acc
+            W2 = [zero] * (M + 1)
+            for m in range(1, M + 1):
+                acc = e ** m
+                for c0 in range(0, m):
+                    for cr in range(0, m - c0):
+                        acc += e ** (c0 + cr) * T[m - c0 - cr]
+                W2[m] = acc
+            W = W2
+        Q = [zero] + [W[l + 2] if l + 2 <= L else zero for l in range(1, L + 1)]
+        U = [zero] * (L + 1)
+        U[0] = e ** 0
+        for n in range(1, L + 1):
+            acc = zero
+            for l in range(1, n):
+                for c in range(3, n - l + 1):
+                    acc += U[n - l - c] * Q[l] * e ** c
+            U[n] = acc
+        out.append(e ** L + L * U[L])
+    return out
+
+
 # ---------- enumeration ----------
 def enum(L, t, verbose=True):
     full = (1 << L) - 1

@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""The game of PROOF.md section 2 on a segment of w units of the tube (1,K),(0,L), for ANY coin densities
-(rho1, rho2): the float64 engine of the density scan (PROOF2.md)  [computed, float64; not a proof].
+"""The game of PROOF.md section 2 on a segment of w units of a tube (H,K),(0,L), for ANY coin densities
+(rho1, rho2): the float64 engine of the density scan of PROOF2.md  [computed, float64; not a proof].
 
-a(s,k) = P(B45/S345 fires on k + b), b = Bin(2, rho1) + Bin(1, rho2).  Segment R = units 0..w-1 (3w cells, local
-index 3b + o), outside = the cells not in R with a neighbour in R (five on each side for K = 1).  One step of the
-recursion: V'(x) = max over (left action, right action) of E[V(X') | x, actions]; an action is the vector of
-increments the outside adds to the neighbour counts of the exposed cells of its side (distinct vectors only; the
-two sides act on disjoint sets of cells, so E[V] is bilinear in the two sides' laws).
+a(s,k) = P(B45/S345 fires on k + b), b = Bin(2, rho1) + Bin(1, rho2).  Segment R = units 0..w-1 (3Hw cells, local
+index (b*H + a)*3 + o), outside = the cells not in R with a neighbour in R.  One step of the recursion:
+V'(x) = max over (left action, right action) of E[V(X') | x, actions]; an action is the vector of increments the
+outside adds to the neighbour counts of the exposed cells of its side (distinct vectors only: the max over them is
+the max over all outside patterns); the two sides act on disjoint sets of cells.
 
-    G = Game(w, K, table)          table[s][k], s = 0, 1, k = 0..6 (floats)
-    G.step(V) -> V'                one step of the adversarial recursion (max over actions)
-    G.step_policy(V, aL, aR)       one step with the actions given per state (index arrays)
+    G = Game(w, K, table, H=1)     table[s][k], s = 0, 1, k = 0..6
+    G.step(V) -> V'                one step of the adversarial recursion
+    largest_H(G, T, eps)           the largest set H of half-states with S(w/2, T, H, eps), by deletion
 
-Command line (the scan of PROOF2.md step 1):
-    python3 game2.py scan w K Tmax rho1,rho1,... rho2,rho2,...
-prints, per density and T, three numbers for f0 = 1[some half empty] (halves = units 0..w/2-1 and w/2..w-1):
+    python3 game2.py scan w K Tmax rho1,rho1,... rho2,rho2,... [H]
+prints, per density, for f0 = 1[some half empty] (halves = units 0..w/2-1 and w/2..w-1) and T = 1..Tmax:
     lo  = min over non-empty x of V_T(x)                      (the necessary condition of b2free/README.md)
     nec = min over half-states h != 0 of max over the other half h' of max(V_T(h,h'), V_T(h',h))
           (S(w/2, T, H, eps) for some H forces nec <= eps, because f_H >= f0 and the value is monotone in f)
     hi  = max over x != 0 of V_T(x)                           (S holds with H = all non-empty halves iff hi <= eps)
+    python3 game2.py H w K T eps rho1 rho2 [H]        the largest H by deletion, with its worst value
 """
 import os, sys, itertools
 import numpy as np
@@ -96,14 +96,15 @@ class Game:
         bit, kin = self.bit, self.kin
         self.Lvec = self._side(self.Lcells, self.incL)
         self.Rvec = self._side(self.Rcells, self.incR)
-        nI = len(self.interior)
-        PI = np.ones((self.N, 1 << nI))
-        pat = np.arange(1 << nI)
-        for j, i in enumerate(self.interior):
-            p = AT[bit[i], kin[i]]
-            b = (pat >> j) & 1
-            PI *= np.where(b[None, :] == 1, p[:, None], 1 - p[:, None])
-        self.PI = PI
+        self.p_int = [AT[bit[i], kin[i]] for i in self.interior]       # [interior cell][x]
+
+    def PI(self, a0, a1):
+        """PI[x, pattern] = P(interior cells of X' = pattern | x) for x in a0..a1-1 (bit j = interior cell j)"""
+        P = np.ones((a1 - a0, 1))
+        for p in self.p_int:
+            pp = p[a0:a1, None]
+            P = np.concatenate([P * (1 - pp), P * pp], axis=1)
+        return P
 
     def _side(self, cells, incs):
         AT, bit, kin = self.AT, self.bit, self.kin
@@ -116,13 +117,13 @@ class Game:
                 vec[:, a, :] *= np.where(b[None, :] == 1, p[:, None], 1 - p[:, None])
         return vec
 
-    def table(self, V, ch=1 << 12):
+    def table(self, V, ch=1 << 10):
         """M[x, aR, aL] = E[V(X') | x, actions]"""
         nL, nR = len(self.Lcells), len(self.Rcells)
         Vp = V[self.inv].reshape(-1, (1 << nR) * (1 << nL))         # [interior pattern, (R, L) pattern]
         M = np.empty((self.N, len(self.incR), len(self.incL)))
         for a0 in range(0, self.N, ch):
-            W = (self.PI[a0:a0 + ch] @ Vp).reshape(-1, 1 << nR, 1 << nL)
+            W = (self.PI(a0, min(a0 + ch, self.N)) @ Vp).reshape(-1, 1 << nR, 1 << nL)
             M[a0:a0 + ch] = self.Rvec[a0:a0 + ch] @ W @ self.Lvec[a0:a0 + ch].transpose(0, 2, 1)
         return M
 
@@ -130,18 +131,49 @@ class Game:
         return self.table(V).reshape(self.N, -1).max(1)
 
 
-def halves_view(V, w):
-    h = 3 * (w // 2)
-    return V.reshape(1 << h, 1 << h)            # [right half, left half]
+def scan_quantities(G, V):
+    m = worst_given_half(G, V)
+    return V[1:].min(), m[1:].min(), V[1:].max(), int(np.argmin(m[1:]) + 1)
 
 
-def scan_quantities(V, w):
-    Vh = halves_view(V, w)                       # Vh[hr, hl]
-    lo = V[1:].min()
-    hi = V[1:].max()
-    m = np.maximum(Vh.max(0), Vh.max(1))        # m[h] = max over the other half, h in either position
-    nec = m[1:].min()
-    return lo, nec, hi, int(np.argmin(m[1:]) + 1)
+def half_bits(G):
+    assert G.w % 2 == 0
+    return G.c * (G.w // 2)
+
+
+def f_of(G, Hmask):
+    """f_H(x) = 1[left half not in H or right half not in H]; Hmask: bool array over the 2^(half cells) half-states"""
+    h = half_bits(G)
+    return 1.0 - (Hmask[G.xs & ((1 << h) - 1)] & Hmask[G.xs >> h]).astype(np.float64)
+
+
+def worst_given_half(G, V):
+    """m[h] = max over the other half h' of max(V(h, h'), V(h', h))"""
+    h = half_bits(G)
+    Vh = V.reshape(1 << h, 1 << h)                # [right, left]
+    return np.maximum(Vh.max(0), Vh.max(1))
+
+
+def largest_H(G, T, eps, Hmask=None, verbose=False):
+    """the largest H with S(u, T, H, eps), by deletion (float64): returns (Hmask, V_T^{f_H}, iterations).
+    Deleting every half h with m[h] > eps keeps the largest good set H* inside H (f_H <= f_H* when H* is in H)."""
+    h = half_bits(G)
+    if Hmask is None:
+        Hmask = np.ones(1 << h, dtype=bool); Hmask[0] = False
+    it = 0
+    while True:
+        it += 1
+        V = f_of(G, Hmask)
+        for _ in range(T):
+            V = G.step(V)
+        m = worst_given_half(G, V)
+        bad = Hmask & (m > eps)
+        if verbose:
+            print('  iteration %d: |H| = %d, max over H of m = %.5f, deleting %d' % (
+                it, Hmask.sum(), m[Hmask].max() if Hmask.any() else -1, bad.sum()), flush=True)
+        if not bad.any() or not Hmask.any():
+            return Hmask, V, it
+        Hmask = Hmask & ~bad
 
 
 if __name__ == '__main__':
@@ -149,25 +181,34 @@ if __name__ == '__main__':
         w, K, Tmax = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
         r1s = [float(v) for v in sys.argv[5].split(',')]
         r2s = [float(v) for v in sys.argv[6].split(',')]
+        Hh = int(sys.argv[7]) if len(sys.argv) > 7 else 1
         G = None
         for r1 in r1s:
             for r2 in r2s:
                 tab = alive_table(r1, r2)
                 if G is None:
-                    G = Game(w, K, tab)
+                    G = Game(w, K, tab, H=Hh)
                 else:
                     G.set_table(tab)
-                h = 3 * (w // 2)
-                V = ((G.xs & ((1 << h) - 1)) == 0) | ((G.xs >> h) == 0)
+                hb = half_bits(G)
+                V = ((G.xs & ((1 << hb) - 1)) == 0) | ((G.xs >> hb) == 0)
                 V = V.astype(np.float64)
                 best = (9, 0, 0, 0)
                 rows = []
                 for T in range(1, Tmax + 1):
                     V = G.step(V)
-                    lo, nec, hi, harg = scan_quantities(V, w)
+                    lo, nec, hi, harg = scan_quantities(G, V)
                     rows.append((T, lo, nec, hi, harg))
                     if nec < best[0]:
                         best = (nec, T, lo, hi)
                 print('rho %.3f %.3f | best nec %.5f at T %d (lo %.5f, hi %.5f) | nec by T: %s' % (
                     r1, r2, best[0], best[1], best[2], best[3],
                     ' '.join('%.3f' % r[2] for r in rows)), flush=True)
+    elif sys.argv[1] == 'H':
+        # python3 game2.py H w K T eps rho1 rho2 [Hh]: the largest H by deletion
+        w, K, T, eps, r1, r2 = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7])
+        Hh = int(sys.argv[8]) if len(sys.argv) > 8 else 1
+        G = Game(w, K, alive_table(r1, r2), H=Hh)
+        Hm, V, it = largest_H(G, T, eps, verbose=True)
+        m = worst_given_half(G, V)
+        print('largest H: %d half-states; max over H of the T-step failure %.6f' % (Hm.sum(), m[Hm].max() if Hm.any() else float('nan')))

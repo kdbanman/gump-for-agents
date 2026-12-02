@@ -355,6 +355,9 @@ static int fallsmode(int argc, char **argv) {
     for (int j = 0; j < NCO; j++) { ncd[dep[0][coinc[j]]]++; ecd[dep[0][coinc[j]]] += P16[coinc[j]] / 65536.0; }
     printf("FALLSETUP R %d NC %d face %d D %d real %d coins-read %d FHI %d FLO %d LFATE %d FREC %d NRD %ld KM %d\n", R, NC, nface[0], D, NR, NCO, FHI, FLO, LFATE, FREC, NRD, KM);
     printf("COINDEPTHS"); for (int k = 0; k <= kmax; k++) if (ncd[k]) printf(" %d:%d:%.3f", k, ncd[k], ecd[k]); printf("\n");
+    int ndr = D < 99 ? D : 6; if (ndr > 8) ndr = 8; static int rdep[8][MAXC]; int nrd_[8] = {0}; double uacc[8] = {0}, uexp = 0;
+    for (int j = 0; j < NR; j++) { int k = dep[0][realc[j]]; if (k < ndr) rdep[k][nrd_[k]++] = realc[j]; }
+    printf("REALDEPTHS"); for (int k = 0; k < ndr; k++) printf(" %d:%d", k, nrd_[k]); printf("\n");
     for (int l = 0; l < LANES; l++) { soup(M.S, l); age[l] = 0; fresh[l] = 1; npend[l] = 0; mprev[l] = 999; }
     long t = 0, nfall = 0, nfate = 0, nrd = 0; double expo = 0, dwatch = 0, dany = 0;
     int wjob[W], wstep[W]; u64 wdone[W], wdead[W]; for (int w = 0; w < W; w++) wjob[w] = -1;
@@ -433,6 +436,9 @@ static int fallsmode(int argc, char **argv) {
         memcpy(sring + (size_t)hn * SW, M.S, 8 * SW);
         u64 emp[W], wd[W]; faces(M.S, emp, wd);
         lanecount(M.S, face[0], nface[0], F);
+        { u64 cm[W] = {0}; for (int l = 0; l < LANES; l++) if (age[l] + 1 > 200 + KM + 1 && !((emp[l >> 6] >> (l & 63)) & 1)) cm[l >> 6] |= 1ULL << (l & 63);
+          for (int w = 0; w < W; w++) uexp += __builtin_popcountll(cm[w]);
+          for (int k = 0; k < ndr; k++) for (int i = 0; i < nrd_[k]; i++) for (int w = 0; w < W; w++) uacc[k] += __builtin_popcountll(M.S[W * rdep[k][i] + w] & cm[w]); }
         for (int l = 0; l < LANES; l++) {
             age[l]++; Fh[l][t & 63] = F[l];
             int counted = age[l] > 200; if (counted) expo += 1;
@@ -466,6 +472,9 @@ static int fallsmode(int argc, char **argv) {
                     for (int lag = 1; lag <= KM; lag++) { int cnt[64] = {0}; const u64 *cr = cring + (size_t)((t - lag) % HB) * (NCO + 1) * W;
                         for (int j = 0; j < NCO; j++) cnt[dep[0][coinc[j]]] += (cr[(size_t)j * W + (l >> 6)] >> (l & 63)) & 1;
                         for (int k = 0; k <= kmax; k++) if (ncd[k]) printf(" %d:%d:%d", lag, k, cnt[k]); }
+                    printf(" pop(lag:depth:live)");
+                    for (int lag = 0; lag <= KM; lag++) { const u64 *sr = sring + (size_t)((t - lag) % HB) * SW;
+                        for (int k = 0; k < ndr; k++) { int cc = 0; for (int i = 0; i < nrd_[k]; i++) cc += (sr[W * rdep[k][i] + (l >> 6)] >> (l & 63)) & 1; printf(" %d:%d:%d", lag, k, cc); } }
                     printf("\n");
                     for (int k = 1; k <= KM; k++) {
                         Job J = {0}; J.type = J_REDRAW; J.k = k; J.fid = fid; J.Fa = Fh[l][(t - k) & 63]; J.Fb = F[l];
@@ -495,12 +504,159 @@ static int fallsmode(int argc, char **argv) {
     (void)stb;
     printf("FALLSUM gens %ld expo %.0f watched_deaths %.0f any_deaths %.0f lntau_brute %.4f falls %ld (rate per counted lane-generation %.4e) fates %ld\n",
            t, expo, dwatch, dany, dwatch > 0 ? log(expo / dwatch) : 0.0, nfall, nfall / expo, nfate);
+    printf("UNCOND live real cells by depth per exposure lane-generation:"); for (int k = 0; k < ndr; k++) printf(" %d:%.4f", k, uacc[k] / uexp); printf("\n");
     printf("HIST2 (Fprev Fnow count)");
     for (int a = 0; a <= nface[0]; a++) for (int b = 0; b <= nface[0]; b++) if (hist2[a][b] > 0) printf(" %d:%d:%.0f", a, b, hist2[a][b]);
     printf("\n");
     return 0;
 }
-static int ismode(int argc, char **argv) { (void)argc; (void)argv; return 1; }
+/* ---------- importance sampling over the coins of a window (defensive mixture) ----------
+   rs R is SEED REPS GENS D BIAS G NX T0 T1 WA WB ALPHA TILT [FHI FLO]
+   Main lanes: the plain chain (life protocol as `run`), GENS generations per replication. Every G main generations
+   NX lanes with age > 200 (uniform among them, with replacement) are taken as starting states x. Each x is copied
+   into the 64 lanes of one worker word. Each copy draws, ONCE, a component: Q (probability ALPHA) or P. The coins of
+   the copy's generations g = T0..T1-1 (g = 0 is the first generation from x) are drawn from the TILTED law (coin c
+   alive w.p. Q16_c/65536, Q16_c from TILT by depth under face 0) if the copy chose Q, and from the chain's own law
+   (P16_c/65536) if it chose P; all other generations use the chain's own law. With C the window's coins and
+   L(C) = prod_c (q_c/p_c)^x (1-q_c/1-p_c)^(1-x), the copy's weight is LR = 1/(1 - ALPHA + ALPHA L(C)), the exact
+   likelihood ratio of the chain's law to the mixture proposal. A copy runs until its life ends (any face empty)
+   or WB generations; it scores LR if its life ends at generation T in [WA, WB] (WA >= T1) with the watched face
+   empty. Fall events (F(T-1) >= FHI, F(T) <= FLO, T in [WA, WB], before the life ends) score LR each.
+   Estimates: nu_hat = sum_T S_T (1 - nu_any)^-(T-1) / (N (WB - WA + 1)), S_T = summed LR of deaths at T, N =
+   copies, nu_any = the main lanes' rate of life ends; fall rate = summed fall LR / (N (WB - WA + 1)). */
+static int ismode(int argc, char **argv) {
+    if (argc < 16) { fprintf(stderr, "rs R is SEED REPS GENS D BIAS G NX T0 T1 WA WB ALPHA TILT [FHI FLO]\n"); return 1; }
+    u64 seed = strtoull(argv[3], 0, 10); int reps = atoi(argv[4]); long gens = atol(argv[5]); D = atoi(argv[6]);
+    region(argv[7]);
+    int G = atoi(argv[8]), NX = atoi(argv[9]), T0 = atoi(argv[10]), T1 = atoi(argv[11]), WA = atoi(argv[12]), WB = atoi(argv[13]);
+    double alpha = atof(argv[14]);
+    int FHI = argc > 16 ? atoi(argv[16]) : 999, FLO = argc > 17 ? atoi(argv[17]) : -1;
+    if (WA < T1 || WB < WA || WB > 200 || T0 < 0 || T1 < T0) { fprintf(stderr, "need 0 <= T0 <= T1 <= WA <= WB <= 200\n"); return 2; }
+    /* tilted biases by depth */
+    double qk[64]; for (int k = 0; k < 64; k++) qk[k] = pk[k];
+    { char buf[1024]; strncpy(buf, argv[15], 1023); buf[1023] = 0; double deep = -1; int set[64] = {0};
+      if (strcmp(buf, "-")) for (char *tok = strtok(buf, ","); tok; tok = strtok(0, ",")) { char *c = strchr(tok, ':'); if (!c) return 2; *c = 0;
+          if (tok[0] == '*') deep = atof(c + 1); else { int k = atoi(tok); qk[k] = atof(c + 1); set[k] = 1; } }
+      for (int k = 0; k < 64; k++) if (!set[k] && deep >= 0) qk[k] = deep; }
+    static unsigned Q16[MAXC]; static double la[MAXC], lb[MAXC];
+    /* classes of coin cells with equal (P16, Q16), split into chunks of <= 200 cells (8-bit lane counters) */
+    static int ccls[MAXC][2]; int ncl = 0; static int clcell[MAXC]; static int clstart[MAXC + 1]; static double cla[MAXC], clb[MAXC]; static int cln[MAXC];
+    for (int j = 0; j < NCO; j++) { int c = coinc[j]; Q16[c] = (unsigned)llround(qk[dep[0][c]] * 65536.0);
+        if (Q16[c] == 0 || Q16[c] >= 65536) { fprintf(stderr, "tilt must be in (0,1)\n"); return 2; }
+        la[c] = log((double)Q16[c] / P16[c]); lb[c] = log((65536.0 - Q16[c]) / (65536.0 - P16[c])); }
+    { int used[MAXC] = {0}, pos = 0;
+      for (int j = 0; j < NCO; j++) { if (used[j]) continue; int c = coinc[j]; int cnt = 0;
+          clstart[ncl] = pos; cla[ncl] = la[c]; clb[ncl] = lb[c];
+          for (int i = j; i < NCO; i++) if (!used[i] && P16[coinc[i]] == P16[c] && Q16[coinc[i]] == Q16[c]) {
+              if (cnt == 200) { cln[ncl] = cnt; ncl++; clstart[ncl] = pos; cla[ncl] = la[c]; clb[ncl] = lb[c]; cnt = 0; }
+              clcell[pos++] = coinc[i]; used[i] = 1; cnt++; }
+          cln[ncl] = cnt; ncl++; }
+      clstart[ncl] = pos; }
+    (void)ccls;
+    printf("ISSETUP R %d NC %d face %d D %d real %d coins-read %d seed %llu reps %d gens %ld G %d NX %d window %d..%d score %d..%d alpha %.4f classes %d FHI %d FLO %d\n",
+           R, NC, nface[0], D, NR, NCO, (unsigned long long)seed, reps, gens, G, NX, T0, T1 - 1, WA, WB, alpha, ncl, FHI, FLO);
+    printf("TILT"); for (int k = 0; k <= R; k++) if (qk[k] != pk[k]) printf(" %d:%.5f->%.5f", k, pk[k], qk[k]); printf("\n");
+    Batch M, Wk; binit(&M); binit(&Wk);
+    static int age[LANES], F[LANES], Fprv[LANES];
+    u64 *xst = NULL; long nxq = 0, xcap = 0, xh = 0;
+    u64 *stb = malloc(8 * NRW + 8);
+    double totS = 0, totN = 0;
+    for (int rep = 0; rep < reps; rep++) {
+        seedrng(seed, rep);
+        for (int l = 0; l < LANES; l++) { soup(M.S, l); age[l] = 0; }
+        double expo = 0, dmain = 0, anymain = 0, N = 0, ST[256] = {0}, SF = 0, nQ = 0, dQ = 0, dP = 0, smax = 0, s2 = 0, nfallraw = 0;
+        nxq = 0; xh = 0;
+        clock_t t0 = clock();
+        long g = 0;
+        for (;;) {
+            /* worker: run a batch of up to 8 queued starting states */
+            if (nxq - xh >= W || (g >= gens && nxq > xh)) {
+                int nw = (int)(nxq - xh < W ? nxq - xh : W);
+                for (int w = 0; w < nw; w++) { loadword(Wk.S, w, xst + (size_t)(xh + w) * NRW); }
+                for (int w = nw; w < W; w++) for (int j = 0; j < NR; j++) Wk.S[W * realc[j] + w] = 0;
+                xh += nw;
+                u64 Mq[W], alive[W]; static double llr[LANES]; static int Fc[LANES], Fpc[LANES];
+                for (int w = 0; w < W; w++) { u64 m = 0; for (int b = 0; b < 64; b++) if (u01() < alpha) m |= 1ULL << b; Mq[w] = w < nw ? m : 0; alive[w] = w < nw ? ~0ULL : 0; }
+                for (int l = 0; l < LANES; l++) llr[l] = 0;
+                lanecount(Wk.S, face[0], nface[0], Fc);
+                for (int w = 0; w < nw; w++) for (int b = 0; b < 64; b++) nQ += (Mq[w] >> b) & 1;
+                N += 64.0 * nw;
+                for (int gg = 0; gg < WB; gg++) {
+                    if (gg >= T0 && gg < T1) {
+                        /* mixture coins: P coins for every lane, Q coins merged into the lanes that chose Q */
+                        for (int j = 0; j < NCO; j++) {
+                            int c = coinc[j]; u64 xp[8] = {0}, xq[8] = {0}, r[8];
+                            unsigned p = P16[c], q = Q16[c];
+                            for (int i = __builtin_ctz(p); i < 16; i++) { vnext(r); if ((p >> i) & 1) for (int w = 0; w < 8; w++) xp[w] |= r[w]; else for (int w = 0; w < 8; w++) xp[w] &= r[w]; }
+                            for (int i = __builtin_ctz(q); i < 16; i++) { vnext(r); if ((q >> i) & 1) for (int w = 0; w < 8; w++) xq[w] |= r[w]; else for (int w = 0; w < 8; w++) xq[w] &= r[w]; }
+                            for (int w = 0; w < W; w++) Wk.S[W * c + w] = (xp[w] & ~Mq[w]) | (xq[w] & Mq[w]);
+                        }
+                        /* log L(C) for every lane (the Q density over the P density of the coins actually drawn) */
+                        static int cnt1[LANES];
+                        for (int k = 0; k < ncl; k++) {
+                            lanecount(Wk.S, clcell + clstart[k], cln[k], cnt1);
+                            for (int l = 0; l < LANES; l++) llr[l] += cnt1[l] * cla[k] + (cln[k] - cnt1[l]) * clb[k];
+                        }
+                    } else coins(Wk.S);
+                    step(Wk.S, Wk.T); { u64 *tt = Wk.S; Wk.S = Wk.T; Wk.T = tt; }
+                    int T = gg + 1;
+                    u64 emp[W], wd[W]; faces(Wk.S, emp, wd);
+                    for (int l = 0; l < LANES; l++) Fpc[l] = Fc[l];
+                    lanecount(Wk.S, face[0], nface[0], Fc);
+                    for (int w = 0; w < nw; w++) {
+                        if (!alive[w]) continue;
+                        u64 e = emp[w] & alive[w];
+                        for (int b = 0; b < 64; b++) {
+                            if (!((alive[w] >> b) & 1)) continue;
+                            int l = 64 * w + b;
+                            double LR = -1;
+                            if ((e >> b) & 1) {
+                                if (((wd[w] >> b) & 1) && T >= WA) {
+                                    LR = 1.0 / (1.0 - alpha + alpha * exp(llr[l]));
+                                    ST[T] += LR; s2 += LR * LR; if (LR > smax) smax = LR;
+                                    if ((Mq[w] >> b) & 1) dQ += 1; else dP += 1;
+                                }
+                                continue;
+                            }
+                            if (T >= WA && Fpc[l] >= FHI && Fc[l] <= FLO) { LR = 1.0 / (1.0 - alpha + alpha * exp(llr[l])); SF += LR; nfallraw += 1; }
+                        }
+                        alive[w] &= ~e;
+                    }
+                }
+                continue;
+            }
+            if (g >= gens) break;
+            gen(&M); g++;
+            u64 emp[W], wd[W]; faces(M.S, emp, wd);
+            lanecount(M.S, face[0], nface[0], F);
+            for (int l = 0; l < LANES; l++) {
+                age[l]++; int counted = age[l] > 200; if (counted) expo += 1;
+                if ((emp[l >> 6] >> (l & 63)) & 1) { if (counted) { anymain += 1; if ((wd[l >> 6] >> (l & 63)) & 1) dmain += 1; } soup(M.S, l); age[l] = 0; }
+                Fprv[l] = F[l];
+            }
+            if (g % G == 0) {
+                int cand[LANES], nc = 0; for (int l = 0; l < LANES; l++) if (age[l] > 200) cand[nc++] = l;
+                if (nc) for (int i = 0; i < NX; i++) {
+                    int l = cand[rnd() % nc];
+                    if (nxq >= xcap) { xcap = xcap ? 2 * xcap : 4096; xst = realloc(xst, 8 * (size_t)xcap * NRW); }
+                    extract(M.S, l, xst + (size_t)nxq * NRW); nxq++;
+                }
+            }
+        }
+        double secs = (double)(clock() - t0) / CLOCKS_PER_SEC;
+        double nuany = anymain / expo, S = 0, Sraw = 0;
+        for (int T = WA; T <= WB; T++) { S += ST[T] * pow(1 - nuany, -(T - 1)); Sraw += ST[T]; }
+        double Wn = WB - WA + 1, nu = S / (N * Wn), fr = SF / (N * Wn);
+        printf("ISREP %d N %.0f lntau %.4f nu %.6e falls_rate %.6e fallsraw %.0f deathsQ %.0f deathsP %.0f maxshare %.4f sumLR2 %.6e sumLR %.6e nuany %.4e main_expo %.0f main_deaths %.0f lntau_brute %.4f secs %.1f nQ %.0f\n",
+               rep, N, nu > 0 ? -log(nu) : 0.0, nu, fr, nfallraw, dQ, dP, Sraw > 0 ? smax / Sraw : 0.0, s2, Sraw, nuany, expo, dmain, dmain > 0 ? log(expo / dmain) : 0.0, secs, nQ);
+        printf("ISDT rep %d:", rep); for (int T = WA; T <= WB; T++) printf(" %d:%.4e", T, ST[T]); printf("\n");
+        fflush(stdout);
+        totS += S; totN += N * Wn;
+    }
+    printf("ISPOOLED lntau %.4f\n", totS > 0 ? -log(totS / totN) : 0.0);
+    (void)stb; (void)Fprv;
+    return 0;
+}
 
 int main(int argc, char **argv) {
     if (argc < 3) { fprintf(stderr, "see header\n"); return 1; }

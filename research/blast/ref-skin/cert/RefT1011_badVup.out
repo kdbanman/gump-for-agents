@@ -1,0 +1,3 @@
+/home/user/gump-for-agents/research/blast/ref-skin/cert/RefT1011_badVup.lean:88:2: error: Tactic `decide` proved that the proposition
+  Data.rowsFrom (Data.vecGe 3 (Data.pk 256 Vup) vmin) 0 8 = true
+is false

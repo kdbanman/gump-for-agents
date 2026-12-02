@@ -17,6 +17,7 @@
  * Event lines (one per counted fall F, watched death D, control C = a uniformly drawn counted lane at the same time
  * with p_t > LF):
  *   <F|D|C> seed t lane age P p_{t-KR} .. p_t L1 .. L2 .. L3 .. CO hex(C_{t-KR}) .. hex(C_{t-1}) FA hex(face_{t-KR}) .. hex(face_t)
+ *   ... PU h2,h3,ho,np,nh (lags KR..1): the coins' pushes on their readers (pushes(): H at depth 2, 3, elsewhere; pivotal coins; harmful ones)
  *   L_j = population of the real layer at depth j under the face; hex(C) = the bits of the coin cells listed in the
  *   COIN header lines (coin index i = bit i, bytes little-endian, two hex digits a byte); hex(face) likewise for
  *   face cells 0..A-1 (CELL lines).
@@ -49,7 +50,20 @@ static void hexbits(FILE *f, const u64 *s, const int *cells, int nc, int l) {
   for (int bb = 0; bb < nbyte; bb++) { int v = 0; for (int q = 0; q < 8 && 8 * bb + q < nc; q++) v |= bit(s, cells[8 * bb + q], l) << q; fprintf(f, "%02x", v); }
 }
 static int popof(const u64 *s, const int *cells, int nc, int l) { int p = 0; for (int i = 0; i < nc; i++) p += bit(s, cells[i], l); return p; }
-static int *fcells;
+static int *fcells, *rdr, *nrdr;     /* readers of coin i: the real cells that have it as a neighbour (rdr[12 i + ...]) */
+static int nextstate(int n_, int x) { return x ? (n_ >= 3 && n_ <= 5) : (n_ == 4 || n_ == 5); }
+/* the coin's push on its readers in state S, lane l: e_j = next(j | coin alive) - next(j | coin dead), j a reader;
+   H_g = sum over coins of (c_i - p_i) * sum_{readers j in group g} e_j: positive = the coins helped. Groups: readers at
+   depth 2 and 3 under the watched face, readers elsewhere (under the other faces). Also the number of pivotal coins. */
+static void pushes(const u64 *S, int l, double *H2, double *H3, double *Ho, int *npiv, int *nharmful) {
+  *H2 = *H3 = *Ho = 0; *npiv = 0; *nharmful = 0;
+  for (int i = 0; i < ncoin; i++) { int c = ccell[i], e2 = 0, e3 = 0, eo = 0; double dc = bit(S, c, l) - cbias[dep0[c]];
+    for (int q = 0; q < nrdr[i]; q++) { int j = rdr[12 * i + q], n_ = 0; for (int r = 0; r < 12; r++) { int y = nb[12 * j + r]; if (y != c && y < n) n_ += bit(S, y, l); }
+      int x = bit(S, j, l), e = nextstate(n_ + 1, x) - nextstate(n_, x);
+      if (dep0[j] == 2) e2 += e; else if (dep0[j] == 3) e3 += e; else eo += e; }
+    *H2 += dc * e2; *H3 += dc * e3; *Ho += dc * eo; if (e2 || e3 || eo) (*npiv)++;
+    int et = e2 + e3 + eo; if ((et < 0 && bit(S, c, l)) || (et > 0 && !bit(S, c, l))) (*nharmful)++; }
+}
 static void event_line(char type, u64 seed, long t, int l, long age) {
   const u64 *S[KRMAX + 1];
   for (int k = KR; k >= 1; k--) S[KR - k] = sring_[(t - k) % KR];
@@ -59,6 +73,7 @@ static void event_line(char type, u64 seed, long t, int l, long age) {
   for (int d = 1; d <= 3; d++) { printf(" L%d", d); for (int j = 0; j <= KR; j++) printf(" %d", popof(S[j], lcell[d], nlc[d], l)); }
   printf(" CO"); for (int j = 0; j < KR; j++) hexbits(stdout, S[j], ccell, ncoin, l);
   printf(" FA"); for (int j = 0; j <= KR; j++) hexbits(stdout, S[j], fcells, A, l);
+  printf(" PU"); for (int j = 0; j < KR; j++) { double h2, h3, ho; int np_, nh; pushes(S[j], l, &h2, &h3, &ho, &np_, &nh); printf(" %.3f,%.3f,%.3f,%d,%d", h2, h3, ho, np_, nh); }
   printf("\n");
 }
 
@@ -107,6 +122,8 @@ int main(int argc, char **argv) {
   rcell = malloc(sizeof(int) * n); nreal = 0; for (int i = 0; i < n; i++) if (!isN[i]) rcell[nreal++] = i;
   ccell = malloc(sizeof(int) * nN); ncoin = 0;
   for (int j = 0; j < nN; j++) { int c = Ncell[j], any = 0; for (int q = 0; q < 12; q++) { int x = nb[12 * c + q]; if (x < n && !isN[x]) any = 1; } if (any) { cgrp[ncoin] = dep0[c] >= 6 ? 6 : dep0[c]; ccell[ncoin++] = c; } }
+  rdr = malloc(sizeof(int) * 12 * ncoin); nrdr = calloc(ncoin, sizeof(int));
+  for (int i = 0; i < ncoin; i++) for (int j = 0; j < n; j++) if (!isN[j]) for (int q = 0; q < 12; q++) if (nb[12 * j + q] == ccell[i]) { rdr[12 * i + nrdr[i]++] = j; break; }
   fcells = malloc(sizeof(int) * A); for (int i = 0; i < A; i++) fcells[i] = i;
   for (int d = 1; d <= 3; d++) { lcell[d] = malloc(sizeof(int) * n); nlc[d] = 0; for (int i = 0; i < n; i++) if (dep0[i] == d && !isN[i]) lcell[d][nlc[d]++] = i; }
   printf("GEOM R %d A %d n %d DW %d DO %d nN %d ncoin %d KR %d LF %.2f G0 %ld seed %llu bias", R, A, n, DW, DO, nN, ncoin, KR, LF, G0, (unsigned long long)seed);
