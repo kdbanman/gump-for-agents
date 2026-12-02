@@ -1,2 +1,3 @@
   gen 10000: deaths 1806, 49s
   gen 20000: deaths 3510, 95s
+  gen 30000: deaths 5395, 141s
