@@ -89,37 +89,11 @@ cp._OFFS[1], cp._DELTA[1] = save
 T.say(all(v is not None for v in noticed.values()), f'4  wrong rules are noticed (generation of first difference): {noticed}')
 
 
-class Box:
-    """oracle.step on a rectangular array in which nothing wraps (my own construction)"""
-    def __init__(self, cells, pad=14):
-        pts = np.array(list(cells), np.int64)
-        lo = pts.min(0) - pad; lo -= lo % 2
-        shape = pts.max(0) + pad + 1 - lo; shape += shape % 2
-        self.org = tuple(int(v) for v in lo); self.shape = tuple(int(v) for v in shape)
-        par = np.indices(self.shape) % 2
-        self.m = [(par[a] == 1) & (par.sum(0) == 1) for a in range(3)]       # oracle.masks' formula
-        self.h = np.zeros(self.shape, np.int8)
-        for q in cells:
-            self.set(q)
-
-    def set(self, q):
-        i = tuple(q[a] - self.org[a] for a in range(3))
-        assert (self.m[0] | self.m[1] | self.m[2])[i] and self.h[i] == 0
-        self.h[i] = 1
-
-    def step(self):
-        self.h = oracle.step(self.h, self.m); h = self.h
-        assert not (h[:4].any() or h[-4:].any() or h[:, :4].any() or h[:, -4:].any() or h[:, :, :4].any() or h[:, :, -4:].any()), 'near the seam'
-
-    def cells(self):
-        return arr_cells(self.h, self.org)
-
-
 if __name__ == '__main__':
     wcells, first, last = cp.store(3, 30, 8)
     start = wcells | cp.LINE | frozenset(cp.CALL)
     mine = cp.orbit(start, 110)
-    b = Box(start); bad = []
+    b = cp.Box(start); bad = []
     for t in range(111):
         if b.cells() != mine[t]:
             bad.append(t); break

@@ -191,6 +191,41 @@ def in_tube(q):
     return 1 <= q[0] + q[1] + q[2] <= 5 and -1 <= q[0] - q[1] + q[2] <= 5
 
 
+def _oracle():
+    import sys
+    p = os.path.join(ROOT, 'reference')
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import oracle
+    return oracle
+
+
+class Box:
+    """oracle.step on a rectangular array in which nothing wraps (my own construction)"""
+    def __init__(self, cells, pad=14):
+        pts = np.array(list(cells), np.int64)
+        lo = pts.min(0) - pad; lo -= lo % 2
+        shape = pts.max(0) + pad + 1 - lo; shape += shape % 2
+        self.org = tuple(int(v) for v in lo); self.shape = tuple(int(v) for v in shape)
+        par = np.indices(self.shape) % 2
+        self.m = [(par[a] == 1) & (par.sum(0) == 1) for a in range(3)]       # oracle.masks' formula
+        self.h = np.zeros(self.shape, np.int8)
+        for q in cells:
+            self.set(q)
+
+    def set(self, q):
+        i = tuple(q[a] - self.org[a] for a in range(3))
+        assert (self.m[0] | self.m[1] | self.m[2])[i] and self.h[i] == 0
+        self.h[i] = 1
+
+    def step(self):
+        self.h = _oracle().step(self.h, self.m); h = self.h
+        assert not (h[:4].any() or h[-4:].any() or h[:, :4].any() or h[:, -4:].any() or h[:, :, :4].any() or h[:, :, -4:].any()), 'near the seam'
+
+    def cells(self):
+        return frozenset((int(a) + self.org[0], int(b) + self.org[1], int(c) + self.org[2]) for a, b, c in zip(*np.nonzero(self.h)))
+
+
 class Tally:
     def __init__(self): self.ok = True
     def say(self, ok, text):
