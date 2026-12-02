@@ -172,3 +172,61 @@ sensitive to the start law at ± 0.008 (the size of the gap itself), which a led
 cells (0.192 ± 0.001, where no such dependence remains). "The free front is cheaper to sweep back than the tubes
 are to kill" compares local slopes at different sizes, one of which is still falling; against the longest tubes
 measured the gap is 0.004 ± 0.0025.
+
+## 5. Claim 3: loop² 16, the tube (4,0): reproduced, but the agreement with the tubes is the window [measured]
+
+Mine: the reviewed protocol on (4,0),(0,120), chain L = 5, same coins, 12 cells a unit, seeds 3001–3010, 6.2·10⁸
+starts (`./run.sh c16 4 && ./analyse.sh c16`, `results/c16.txt`, `results/protocols16.txt`).
+
+| x (units) | cells | ln ψ, front open towards larger s (the reviewed one) | ln ψ, front open towards smaller s |
+|---|---|---|---|
+| 1 | 12 | −2.9100 ± 0.0002 | −3.2166 ± 0.0002 |
+| 2 | 24 | −5.9616 ± 0.0012 | −6.2623 ± 0.0016 |
+| 3 | 36 | −8.4754 ± 0.0048 | −8.7644 ± 0.0057 |
+| 4 | 48 | −10.787 ± 0.013 | −11.135 ± 0.016 |
+| 5 | 60 | −13.114 ± 0.051 | −13.536 ± 0.062 |
+| 6 | 72 | −15.47 ± 0.16 | −15.69 ± 0.19 |
+
+- **Their number is reproduced: W over 24–60 cells 0.2065 ± 0.0004** (theirs 0.2053 ± 0.0022).
+- **It is not the slope of the curve.** The curve still bends inside that window: the slope from 24 to 36 cells is
+  0.2095, from 36 to 48 cells 0.1926 ± 0.0012, from 48 to 60 cells 0.194 ± 0.004. Over 36–72 cells
+  **W = 0.1929 ± 0.0013**: the loop² 16 front has the same slope as the loop² 12 front (0.192–0.193 from 30
+  cells). The first unit or two of a front is its ragged fringe (their own remark in §7.7); on a 12-cell unit that
+  takes the bend to 36 cells. The window 24–60 cells puts three quarters of the weight on the bend.
+- So "at loop² 16 the same comparison agrees (0.2053 against 0.2072)" does not stand: read where it is straight,
+  the loop² 16 front is 0.014 ± 0.001 below its tubes' 0.2072, a larger gap than at loop² 12 (0.008), not none.
+  The reading of §7.7, "the conjecture holds at loop² 16 within 0.002 and fails at loop² 12 by 0.006", is a
+  difference of windows, not of girths.
+- **Not in their write-up: this tube has two different fronts [proved for the symmetry, measured for the size].**
+  The symmetries of the chain that keep every layer are the permutations of (i, j, k). The (2,2) tube (loop
+  (2,2,−4), axis s = j − i) is mapped to itself by i ↔ j, which reverses s: its two fronts are mirror images
+  (check: `./run.sh c12m`, the front open towards smaller s; see §8). The (4,0) tube (loop (4,0,−4), axis s = j) is
+  mapped to itself only by i ↔ k, which keeps s: nothing reverses its axis, and the same holds for (1,3). Measured
+  (`./run.sh c16m`, seeds 3101–3110, 6.2·10⁸ starts): the front open towards smaller s dies back 0.74, 0.75,
+  0.71 ± 0.01, 0.66 ± 0.05 times as often at 2 … 5 units, advances faster (0.3025 against 0.2981 units a
+  generation) and flickers less (variance 0.273 against 0.296 at lag 1); its slope over 36–72 cells is
+  0.1975 ± 0.0014 against 0.1929 ± 0.0013 (2.4σ apart). A band on this tube has one front of each kind; SWEEP.md
+  measured one of them. (In gump proper the inversion maps one front of one face to the other front of the other
+  face, so each face still has both.) At the moment of a fresh cut the two edges are alike (ln ψ(2) = −7.367 ± 0.013
+  and −7.349 ± 0.013): the difference grows with the fringe.
+
+**Verdict on claim 3: the number stands (0.2065 ± 0.0004 mine, 0.2053 ± 0.0022 theirs); the comparison does not.**
+
+## 7. Claim 5 (lower priority): the profile and the thinning before a die-back [measured; reproduced]
+
+`./claim5.sh` → `results/claim5.txt` (600 cycles of 512 lanes on the reviewed protocol, seed 9101; 78,751
+one-generation retreats of ≥ 3 units).
+
+- Profile, theirs / mine: face density 0.280 / 0.2798 in the leading unit, 0.479 / 0.4788, 0.5615 / 0.5613 and
+  0.5373 / 0.5369 two and three units behind; bulk 0.5154 / 0.5157. Layer 1: 0.516 / 0.5167 under the leading unit,
+  0.431 / 0.4319 at two units, bulk 0.434 / 0.4340. Mine adds: the overshoot is over by the fifth unit (0.5195,
+  0.5148, 0.5150 at 4, 5, 6 units).
+- Face density of the four units behind the front k generations before a one-generation retreat of ≥ 3 units,
+  theirs / mine: k = 1: 0.156 / 0.1552; 2: 0.302 / 0.3015; 3: 0.412 / 0.4123; 4: 0.469 / 0.4681; 5: 0.496 / 0.4955;
+  6: 0.508 / 0.5083; 7: 0.517 / 0.5166; 8: 0.520 / 0.5193; 10: 0.522 / 0.5226; all generations 0.5241 / 0.5241.
+  Mine reaches the baseline at k = 11 (0.5238 ± 0.0005). "No boom": the share of over-full states (density ≥ 0.65,
+  15.7% of all generations) is never above its baseline before a retreat (15.3–15.6% at k = 7 … 15, falling to
+  2.6% at k = 2). Their reading stands; "about six generations" is where half the deficit is gone, the mean is
+  below the baseline for ten.
+- Not checked: the loop² 13 row of §7.7, the girth-6 row, the compound model, the surrogate, `tubemodel.py`,
+  `crossover.py`.
