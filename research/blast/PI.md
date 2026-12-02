@@ -292,6 +292,17 @@ to about 08:38 (its end wakes me: restart it once, for two hours, and say nothin
 for REPORT.md, lean README, STATEMENTS, block 8 scores; `check.sh --mathlib --long`; a comment on PR 39; the owner.
 Results so far are summarised in my messages to the owner and in the lines above; nothing is in REPORT.md yet.
 
+**11:20 UTC, after the reset (new window, 0.01; standing rule: subagents, no big pushes).** All ten Opus agents
+handed back at 11:05. Final positions are in their READMEs; block 8 is scored in `PREDICTIONS.md`. Running now
+(Opus): integrator a0c74ef03c165fd04 (REPORT entry "The blast of 2026-12-02", short version, index, lean README,
+`check.sh --mathlib` and `--long`, `pi/COMMENT-DRAFT-1202.md`; two hours); ref-rowlife aea3ba264b4c63b9c (the row
+theorems in Lean, 90 minutes); ref-price aae06bf0515e691b3 (the constant's account and "the floor has no leverage",
+two hours). Snapshot loop bmbp0wfns to about 12:40.
+**Owed:** read the integrator's REPORT entry and comment draft; add the two referees' verdicts; post the comment on
+PR 39 (`gh api -X POST repos/kdbanman/gump-for-agents/issues/39/comments -F body=@…`); tell the owner. Withdrawn
+readings of mine that must not survive anywhere: "a fall is made by the coins / the price is a coin fluctuation";
+"four layers" on wrapped faces; "texture is worth nothing"; "the layer leads the face".
+
 Second-phase Lean agents (Opus): lean-thickness a4e16ed4e4f3a8c9b · lean-link a27ca9c827a98f418.
 
 Last-day blast, wave 1 (Opus, started 11:20 UTC 2026-11-24; they run in the background and each wakes this session

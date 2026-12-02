@@ -399,3 +399,25 @@ chain; any skin row above 63 cells; any attempt at the lower bound since the fir
    60%.
 9. An explanation of the cliff between three and four real layers that makes a new prediction confirmed by a
    measurement the same day: 20%.
+
+### Block 8 scored (11:20 UTC 2026-12-02; from the agents' final READMEs and the reviews of that day)
+
+| item | forecast | outcome |
+|---|---|---|
+| 1 | splitting reproduces brute force at 63 cells: 85% | **true**: 13.6590 ± 0.0124 (`ffs`), 13.659 ± 0.020 (`ffs2`) against brute force 13.6566 ± 0.0324 and 13.65 |
+| 2a | six layers within 0.03 of gump at 84 cells: 65% | **true** on the values: brute 18.1617 ± 0.0317, RESTART 18.1455 ± 0.0262 (gump 18.141), though neither error is below 0.03 |
+| 2b | four layers within 0.03 at 84 cells: 50%; more than 0.03 above: 40% | brute 18.1299 ± 0.0367, RESTART 18.1705 ± 0.0137: pooled +0.024 ± 0.014: **within 0.03, barely**; a forward-flux value 18.2217 ± 0.0330 is suspected biased by its own author |
+| 3 | four layers more than 0.05 above gump at 108 cells: 40% | **not decided**: RESTART gives +0.10 for four layers and the same for six, which its author reads as an under-sampled tail of the estimator |
+| 4 | a 135-cell value with error ≤ 0.03: 60% | **false**. Not reached by any route; splitting gains a factor of at most 3 to 8 because a death is decided in the hidden arrangement of a few layers over 15 to 25 generations and clones share their fate |
+| 5 | the 120-cell tube nearer the CPU code's value: 60% | **not measured** |
+| 6 | deaths at 135 cells are lopsided sweeps: 55% | **not measured** |
+| 7 | a lower bound ln τ ≥ c·L for a family of tubes of the dice surrogate, surviving a referee: 10%; faces: 3% | **false as meant**: for six-neighbour tubes only a reduction to a finite game (correct, refereed) and no theorem at any coin density. What was proved, refereed and then checked by Lean's kernel is weaker and nearer gump: rows (two in-layer neighbours) of gump's own rule over coins of density ≥ 0.93 |
+| 8a | kernel-checked two-sided lifetime bounds for a skin of gump's rule with ≥ 9 real cells: 45% | **true** (thin wrapped face, three and four real layers; refereed) |
+| 8b | the skin kernel as the push-forward of `Gump.step` under the coin measure: 60% | **true** (it is the definition, with independence of the coins proved; refereed) |
+| 9 | an explanation of the cliff between three and four layers confirmed by a new prediction the same day: 20% | **false for the lifetime's cliff** (the agent's reading did not survive its referee). True only for the cliff in the face's answer to one flipped cell: it is a count of two-step walks, 36 against 3, and the referee's forecast of the ratio at 63 cells (8) was met (9.3 ± 0.3) |
+
+What I had wrong, beyond the table. I expected the Fable window to last the day and it lasted two hours and a half
+(I estimated the burn at a third of what it was). I read the first hull agent's redraw test as "a fall is made by
+the coins" and told the owner so; both successors measured that the coins before a death are ordinary coins and
+that the warning is in the face's own configuration. And I repeated last week's "four layers" for wrapped faces,
+where it is false (five are needed), from rows whose program lacked a guard against frozen lanes.
