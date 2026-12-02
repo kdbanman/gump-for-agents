@@ -552,7 +552,7 @@ $F routes 7 9 11 w48 w63; $F boom 9 11 w48 w63; $F hroutes 11 13 15 17; $F mv 11
 for q in 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do sh research/blast/price/run_q$q.sh; done
 P=research/blast/price; python3 $P/pool.py fR13 bR13 cR13; python3 $P/pool.py oR13 fR13 nR13; python3 $P/pool.py gR84 xR84 yR84
 python3 $P/pool.py zR84 gR84 sR84; python3 $P/pool.py kR84 uR84 jR84; python3 $P/pool.py rR84 kR84 qR84; python3 $P/pool.py eR15 bR15 dR15
-# iR11 = R11 (order-4 histogram summed to order 3, saved as R11c) + hR11; see PREDICTIONS.md block 21
+python3 $P/pool.py iR11 R11 hR11      # R11's order-4 histogram is summed to order 3
 python3 $P/fx.py vee o13:11 z84:w63 r84:w63 i11 m63; python3 $P/fx.py account o13:11 z84:w63 r84:w63
 python3 $P/fx.py vee 9:11 11 f13:11 w63 g84:w63 u84:w63; python3 $P/fx.py pred 11 f13 11; python3 $P/fx.py pred f13 b15
 python3 $P/fx.py ramp f13 b15 17 g84 w108 u84 t108; python3 $P/fx.py eqd f13 11 0.07 0.13; python3 $P/rimlaw.py

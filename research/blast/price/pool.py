@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """pool.py (successor): pool two pk/pkw runs of the same face into a new name for fw.py / fx.py.
     python3 research/blast/price/pool.py OUT IN1 IN2      e.g.  pool.py eR15 bR15 dR15
-Sums the order-3 histograms h3_IN*.bin (uint64 accumulation, checked to fit uint32) and writes pk_OUT.txt with the
+Sums the order-3 histograms h3_IN*.bin (an order-4 h4_IN.bin is summed down to order 3) (uint64 accumulation, checked to fit uint32) and writes pk_OUT.txt with the
 summed exposure and deaths (other fields from IN1; NK lines summed)."""
 import os, sys
 import numpy as np
 S = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scratch', 'blast', 'price')
 out, a, b = sys.argv[1:4]
-H = np.fromfile(os.path.join(S, f'h3_{a}.bin'), np.uint32).astype(np.uint64) + np.fromfile(os.path.join(S, f'h3_{b}.bin'), np.uint32).astype(np.uint64)
+def h3(nm):
+    f3 = os.path.join(S, f'h3_{nm}.bin')
+    if os.path.exists(f3): return np.fromfile(f3, np.uint32).astype(np.uint64)
+    H4 = np.fromfile(os.path.join(S, f'h4_{nm}.bin'), np.uint32); A1 = int(round(len(H4) ** 0.25))   # order-4 run
+    return H4.reshape(A1, A1, A1, A1).sum(0, dtype=np.uint64).ravel()
+H = h3(a) + h3(b)
 assert H.max() < 2 ** 32
 H.astype(np.uint32).tofile(os.path.join(S, f'h3_{out}.bin'))
 def parse(nm):
