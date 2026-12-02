@@ -242,7 +242,8 @@ how sure we are, and what would settle it. Remove an item when it is settled (an
    under a reader); and whether add, move and an is-it-empty test, with no copy and no subtraction, compute
    anything beyond sums.
    **Since (2026-11-18, the ninth push reviewed; CLAIMS SG38 to SG41):** (x) is done in part: the call stands on
-   the oracle and its law is proved for every count (proof not yet refereed). The reviewer found a call by one
+   the oracle and its law is proved for every count (proof refereed 2026-12-02: it stands; the wire's phase relative to the
+   line is a hypothesis, and one generation out of step nothing is released; `research/audit/REVIEW-call-proof.md`). The reviewer found a call by one
    pulse on the store's own wire (an oscillator at the wall, one arrival timing in three), and a collision that
    takes one off a count and lets a pulse escape exactly when the store was empty. Its analysis: without a
    decrement the stores compute only sums of inputs chosen by which inputs are zero; **a decrement that reports

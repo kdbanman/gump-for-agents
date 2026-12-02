@@ -4399,3 +4399,54 @@ build was not attempted. The lead re-ran `rule_tie.py`, `object_tie.py`, `laws_o
   the Lean half of every comparison with the oracle. Recorded as "read, not built here".
 - **Not checked:** any proof; whether any file compiles; Mathlib statements outside the review's table; the
   surrogate against its Python model; T1 to T6 numerically.
+
+## 2026-12-02: the call law's proof, refereed: it stands, with repairs of exposition; the relative phase of wire and line is a hypothesis; a second proof of the train
+
+The proof that a call releases a stretch of every length (CLAIMS SG38; `research/audit/REVIEW-signals-9.md`,
+section 3) had been read by nobody but its author. A referee read it as an adversary and rebuilt its base with a
+stepper of its own written from the oracle (nothing imported from `research/audit/signals9/` or
+`research/signals/`; only the cells of `call9.json` and the unit conventions reused). Report:
+`research/audit/REVIEW-call-proof.md`; code `research/audit/callproof/`.
+
+- **[proved, refereed] The theorem, exact.** Infinite store wire B at its letter phase with `d` on units 36 to
+  35 + k, `f` on 36 + k, `7` elsewhere (S_k); the 162 cells of the line of `call9.json`; the two cells of the call
+  made live at generation 0. Let V_k be S_k alone with the single cell e1 = (71, 2, −70) made live in the state of
+  generation 29, and Lf the line and call alone. For every k ≥ 1: (a) the whole state is the disjoint union of
+  V_k(t) and Lf(t) at every generation; (b) at every even t ≥ 2k + 34, V_k(t) is plain wire with exactly k pulses
+  `b`, two units apart, the leading one on unit 52 − t/2. The line is at rest from generation 41. Not in the
+  theorem: a finite wire, other seed places, anything about odd generations of the train.
+- **Verdict: stands with repairs; no step fails.** (1) The lemma that the store stands for every k on the infinite
+  wire is used three times and was neither cited nor among the base runs (it is the eighth push's; its base
+  re-derived). (2) The seam after generation 124 was argued at even generations only; one line closes the odd ones
+  (checked to generation 160). (3) The finite runs stand for the infinite wire only if the collar units are plain
+  wire at both phases (checked). (4) The statement left the phase implicit. (5) `proof9.py`'s docstring pointed to
+  the wrong section (corrected). The repaired text is section 7 of the referee's report. The induction's window is
+  non-empty from k = 8 and the proof's switch at k = 18 is the least count that works; no off-by-one found.
+- **[measured] The phase is a real hypothesis.** With the store wire one generation out of step with the line,
+  the same two cells release nothing: the pair passes, e1 is never born (k = 1, 2, 3, 5, 8 to generation 200; k = 3
+  also on the oracle's own step). Outside the theorem, not a counterexample; it halves the timings at which this
+  call works.
+- **[measured] The law by direct runs:** k = 1 to 64, 80, 100, 128, 200, 333 on the referee's stepper ((a) at every
+  generation; (b) exact from 2k + 34 and at no earlier even generation), 19 of them on the oracle's own step, none
+  of which the review had run (13, 14, 15, 17, 18, 19, 21 to 24, 26 to 29, 31, 35, 45, 50, 64).
+- **A second proof of (b), by induction on time.** The other session's Lean file `Gump/CallProof.lean` (read,
+  not built) proves the train from a closed form: a front `f b 9` runs through the stretch one unit per two
+  generations and leaves one pulse for every unit it passes. The referee re-derived that with its own stepper: the
+  closed form is the whole state for k = 1 to 40, and 49 five-unit windows carry the induction. That the 49 are
+  complete for every k is a short argument here, a formal one in the Lean file. It shares no base run with the
+  review's proof and gives more: the state at every even generation from 32.
+- **The Lean statement is the same theorem** (`CallLaw` in `Gump/Call.lean`: same wire, line, call, e1 at 29,
+  phase, (a) with disjointness, (b) for k ≥ 1), by reading. Its proof of (b) is the independent one above; its
+  proof of (a) is the review's argument with different finite checks. Whether it compiles is still unchecked
+  outside the session that wrote it.
+- **The lead's check:** `check_stepper.py` (19 s: the referee's stepper equals `oracle.step` on 27 soups and on
+  three call states at every generation, and notices three wrong rules), `base.py` (8 s, every base fact and the
+  induction step at k = 12 to 40), `direct.py` (16 s), `phase.py` (6 s): ALL PASS, re-run by the lead. `direct.py --orc`,
+  the lead's run: every count k = 1 to 58 on the oracle's own step, equal to the referee's stepper at every
+  generation and the law exact (about a minute a count near k = 57 on a busy machine; stopped there).
+- **Not checked:** the Lean build; the completeness of the 49 windows by machine beyond k = 40; the finite memory
+  cell and its caps (measured to k = 40, as before); other seed places; the other phase beyond five counts.
+
+Reproduce, from `research/audit/callproof/`: `python3 check_stepper.py`, `python3 base.py`, `python3 direct.py`,
+`python3 direct.py --orc`, `python3 phase.py`, `python3 front.py`, `python3 lean_front.py` (the last reads the
+other session's files under `research/scratch/blast-wt3/`, a checkout of its branch at 2acf2af).

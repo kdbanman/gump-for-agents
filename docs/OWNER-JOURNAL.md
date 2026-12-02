@@ -138,8 +138,9 @@ What speaks to it (the lead, same day):
   find; nobody has repeated it). And the count that was written in a dying wire can now be kept. A capped length of
   the third wire absorbs each pulse sent into it and grows a stretch one unit longer per pulse; it holds that
   number for ever; one cell removed gives it back as exactly that many pulses (proved for every count); two
-  pulses on a wire laid across it do the same without a hand (rebuilt by a reviewer and proved for every count,
-  the proof not yet refereed; the pair itself is still made by a hand); and a pair of pulses on another crossing wire reads whether one place is empty without
+  pulses on a wire laid across it do the same without a hand (rebuilt by a reviewer and proved for every count;
+  the proof was refereed on 2026-12-02 and stands, with one thing made explicit: the wire and the line must be in step,
+  and one generation out of step the same pair releases nothing; the pair itself is still made by a hand); and a pair of pulses on another crossing wire reads whether one place is empty without
   changing it. So ordered parts of gump can now speak, keep, add and hand over. What is still missing is the thing
   the note asked about turned round: nothing found lets what is stored decide what is sent next.
   *Later the same day (notebook "the ninth signals push, reviewed"; CLAIMS SG39, SG40):* two exceptions, both on

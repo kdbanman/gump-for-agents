@@ -575,6 +575,14 @@ _Last updated 2026-11-14 by the lead._
   card's figure (0.1977 from the rounded rows). Not on the site yet: the skin, the density control (reviews
   running). A fourth agent is running: a referee of the call-law proof (CLAIMS SG38, "proof not refereed";
   `research/audit/REVIEW-signals-9.md` section 3), due 08:30 UTC, writes `research/audit/REVIEW-call-proof.md`.
+  **05:37 UTC 2026-12-02: the call law's proof is refereed and recorded.** It stands, with repairs of exposition;
+  the wire's phase relative to the line is a hypothesis (one generation out of step the same pair releases
+  nothing); a second proof of the train by induction on time was re-derived; the other session's Lean `CallLaw`
+  states the same theorem (read, not built). `research/audit/REVIEW-call-proof.md`, `research/audit/callproof/`;
+  the lead re-ran its checks and ran k = 1 to 58 on the oracle's own step. Notebook 2026-12-02, CLAIMS SG38 (proof
+  part now A; 219 claims, A 105 of which 59 alone), open problem 13's note, the owner's journal, the site's memory
+  plate (source updated; **the overview is not yet republished with it: Version 21 is owed together with the skin
+  plate**). Still running: the skin rebuild and the strips review, due 08:30 UTC.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
