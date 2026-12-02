@@ -724,7 +724,7 @@ end Chain
 
 /-! ### The root: the step at which every site dies -/
 
-theorem sum_zmod_shift (g : ZMod L → ℝ) (b : ZMod L) : ∑ i, g i = ∑ k ∈ range L, g (b + k) := by
+theorem sum_zmod_shift {M : Type*} [AddCommMonoid M] (g : ZMod L → M) (b : ZMod L) : ∑ i, g i = ∑ k ∈ range L, g (b + k) := by
   symm
   refine Finset.sum_nbij' (fun k => b + (k : ZMod L)) (fun i => (i - b).val) (by simp) (fun i _ => by
       simpa using ZMod.val_lt (i - b)) (fun k hk => ?_) (fun i _ => by simp) (fun k _ => rfl)
@@ -785,8 +785,9 @@ theorem death_le {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hP0 : ∀ x y, 0
         · rw [ind_neg hy, zero_mul]
           exact mul_nonneg hε (sum_nonneg fun b _ => evalS_nonneg live hε y _ _ _)
     _ = ε * ∑ b : ZMod L, ∑ y, (P ^ t) x₀ y * evalS live y (shapesF ε (L - 1) (b + 1) (L - 1)) := by
-        rw [mul_sum, sum_comm]; simp only [mul_sum]
-        refine sum_congr rfl fun b _ => sum_congr rfl fun y _ => by ring
+        simp only [mul_sum]
+        rw [sum_comm]
+        exact sum_congr rfl fun b _ => sum_congr rfl fun y _ => by ring
     _ ≤ ε * ∑ b : ZMod L, Tf ε (Wseq ε t) (L - 1) (L - 1) := by
         refine mul_le_mul_of_nonneg_left (sum_le_sum fun b _ => ?_) hε
         rw [← bndS_shapes ε (Wseq ε t) (L - 1) (b + 1) (L - 1)]
