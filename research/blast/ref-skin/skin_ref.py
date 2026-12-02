@@ -614,8 +614,69 @@ def fw4(lists):
     print(f"   ln tau = {str(-(Decimal(1) - lamD).ln())[:32]}")
 
 
+def dice(lists):
+    """notes section 6: the dice surrogate at d = 1 (each cell's coins private: the product kernel of the skin's
+    one-cell marginals) against the skin, on four faces; ln tau of both (killed at the empty face) and the largest
+    total variation between corresponding rows."""
+    from wrapped_still import layer
+    specs = [("torus", 1, 0, 1), ("hull", 1, 1), ("torus", 1, 0, 2), ("torus", 1, 1, 2)]
+    for sp in specs:
+        if sp[0] == "hull":
+            real, coin = lists["hull 1 1"]
+            st = HullStepper(1, real, coin)
+            rows = [[st.next(x, w) for w in range(1 << len(coin))] for x in range(1 << len(real))]
+        else:
+            H, K, D = sp[1:]
+            real = layer(H, D, 0); coin = layer(H, D, 1) + layer(H, D, 2)
+            st = TorusStepper(H, K, D, 1, real, coin)
+            rows = [batched_row(st, x, len(coin)) for x in range(1 << len(real))]
+        A, M = len(real), len(coin)
+        P, den = kernel_int(rows, M)
+        # one-cell marginals a_i(x) * den
+        Pd = []
+        for x in range(1 << A):
+            a = [sum(v for y, v in P[x].items() if (y >> i) & 1) for i in range(A)]
+            row = {}
+            for y in range(1 << A):
+                v = 1
+                for i in range(A):
+                    v *= a[i] if (y >> i) & 1 else den - a[i]
+                if v:
+                    row[y] = v
+            Pd.append(row)
+        dend = den ** A
+        tv = max(sum(abs(Fraction(P[x].get(y, 0), den) - Fraction(Pd[x].get(y, 0), dend))
+                     for y in range(1 << A)) / 2 for x in range(1 << A))
+        out = []
+        for PP, dd in ((P, den), (Pd, dend)):
+            living = [x for x in range(1 << A) if x]
+            L = set(living)
+            succ = {x: [y for y in PP[x] if y in L] for x in living}
+            best = None
+            for c in sccs(living, succ):
+                if len(c) == 1 and c[0] not in succ[c[0]]:
+                    continue
+                cs = sorted(c)
+                pos = {q: i for i, q in enumerate(cs)}
+                Qf = np.zeros((len(cs), len(cs)))
+                for q in cs:
+                    for y, v in PP[q].items():
+                        if y in pos:
+                            Qf[pos[q], pos[y]] = v / dd
+                r = max(abs(np.linalg.eigvals(Qf)))
+                if best is None or r > best[0]:
+                    best = (r, cs)
+            lam, res, _ = perron_hp(PP, dd, best[1], iters=3)
+            lamD = Decimal(lam.numerator) / Decimal(lam.denominator)
+            out.append(str(-(Decimal(1) - lamD).ln())[:13])
+        print(f"{sp}: skin ln tau {out[0]}, dice ln tau {out[1]}, largest row total variation {float(tv):.4f}")
+
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what == "dice":
+        lists, *_ = parse_eval()
+        dice(lists); return
     if what == "fw4":
         lists, *_ = parse_eval()
         fw4(lists); return
