@@ -20,7 +20,7 @@ Record so far on this problem (the lead's): 13 of 32. These are mine; expect abo
 8. How a large face dies: the fall from 3/4 of the mean population to empty takes less than 1.3 times as many
    generations at 135 cells as at 63 (a flash, not a sweep whose duration grows with the side, 9/6 = 1.5). **55%**.
 
-## Block 2, 2026-12-02 04:57 UTC
+## Block 2, 2026-12-02 04:48 UTC
 
 Seen so far (diagnostic runs, in scratch; nothing below has been looked at): 45 cells d = 4: 9.828 +- 0.011 against
 brute 9.8225 +- 0.0070 of the same basin runs (item 1 held); 63 cells d = 4, 20 replications: 13.54 +- 0.075 (item 2

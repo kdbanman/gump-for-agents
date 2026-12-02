@@ -12,3 +12,6 @@ P4. A droplet of L × L unit cells filled at density 1/2 in an empty layer invad
 P5. ln(failure probability) of the droplet is closer to linear in L² than in L over L = 2…6. Probability 0.60.
 P6. Among outsides {empty, full, product measure p = 0.1…0.9, "dense at the next step"}, the empty outside is not
     the most hostile to a block; one that is dense one generation later is. Probability 0.55.
+
+Scored 04:49 UTC (`python3 peel.py 1 1 3 6`, `python3 peel.py 2 0 2 6`, exact): P1 HIT (12 cells: best one-step set
+certifies 1.5457 = 38.8% of ln τ; 9 cells 1.0810 = 40.1%). P2 HIT, weakly (76.1% at T = 6; 90% not reached by T = 6).

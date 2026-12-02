@@ -169,6 +169,8 @@ static void bands_count(const long *age) {            /* call after step, before
 static int lamA, lam0, dlam, nst, lam[MAXST];
 static double pilot_mu, pilot_sd;
 #define GUARD 840
+#define STUCK 2000
+static long nstuck; static double stuckpop;
 static vec *snap; static long nfrozen;
 #define MOVT 48
 static const char *movie_path; static long movie_max = 4000;
@@ -201,6 +203,9 @@ static double basin(long gens, int mode, pool *P, long *ncross_, long *deaths_, 
       if (dh) { ring[l][g & 63][0] = (short)p; if (p == 0 && age[l] > T0 + 64) { hn++;
         if (mov && hn <= movie_max) { static unsigned char buf[2 * 512]; for (int k = MOVT - 1; k >= 0; k--) { const vec *fr = fring + (size_t)((g - k) % MOVT) * 2 * A; for (int i = 0; i < 2 * A; i++) buf[i] = (fr[i][l >> 6] >> (l & 63)) & 1; fwrite(buf, 1, 2 * A, mov); } } for (int k = 0; k < 64; k++) for (int y = 0; y < Lr; y++) { double v = ring[l][(g - k) & 63][y]; hs[k][y] += v; hq[k][y] += v * v; } } }
       if (counted) { E += 1; s1 += p; s2 += (double)p * p; hist[p]++; }
+      if (mode >= 1) { static int lastp[NL]; static long since[NL];        /* a face unchanged in population for STUCK generations: frozen debris over dead layers, restarted, not a death */
+        if (p != lastp[l] || age[l] <= 1) { lastp[l] = p; since[l] = g; }
+        else if (g - since[l] >= STUCK && p > 0) { nstuck++; stuckpop += p; if (counted) { E -= STUCK; s1 -= (double)STUCK * p; s2 -= (double)STUCK * p * p; hist[p] -= STUCK; } soup(l); age[l] = 0; armed[l] = 0; since[l] = g; continue; } }
       int dead0 = p == 0, dead7 = mode == 0 && p7[l] == 0;
       if (dead0 || dead7) { if (counted) { deaths++; d0 += dead0; d7 += dead7; } soup(l); age[l] = 0; armed[l] = 0; continue; }
       if (mode == 2) {
@@ -216,6 +221,7 @@ static double basin(long gens, int mode, pool *P, long *ncross_, long *deaths_, 
     printf("BASIN mode %d A %d L %d exposure %.6e deaths %ld (layer0 %ld layer7 %ld) pop_mean %.4f pop_sd %.4f", mode, A, Lr, E, deaths, d0, d7, mu, sd);
     if (deaths) printf(" lntau_face %.4f +- %.4f", log((mode == 0 ? 2 : 1) * E / (mode == 0 ? d0 + d7 : deaths)), 1 / sqrt((double)(mode == 0 ? d0 + d7 : deaths)));
     printf("\n");
+    if (mode == 1) printf("STUCK faces restarted (population unchanged for %d generations; their exposure removed) %ld mean_pop %.2f\n", STUCK, nstuck, nstuck ? stuckpop / nstuck : 0.0);
     if (mode == 0) printf("GUARD frozen lanes restarted (state repeats after %d generations) %ld\n", GUARD, nfrozen);
     if (mode == 0) { printf("LAYERS"); for (int y = 0; y < MLAY; y++) printf(" %.5f", LYs[y] / LYn / A); printf("\n"); }
     if (mode == 0 && holes_on) { printf("BANDS v %d %d loop2 %d nbins %d cells_per_bin", bandv[0], bandv[1], bandv[0] * bandv[0] + bandv[0] * bandv[1] + bandv[1] * bandv[1], nbins); for (int q = 0; q < 6 && q < nbins; q++) printf(" %d", bincnt[0][q]);
