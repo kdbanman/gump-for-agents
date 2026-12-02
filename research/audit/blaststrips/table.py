@@ -36,13 +36,18 @@ for line in open(os.path.join(HERE, 'runs.txt')):
 INT = ['D_all', 'E_all', 'D_t3', 'E_t3', 'D_k', 'E_k', 'same', 'walls', 'sealed_before_death_no_wall', 'sealed_periodic',
        'sealed_periodic_no_wall', 'multi', 'young', 'periodic', 'delay_n', 'gens']
 pool = defaultdict(lambda: defaultdict(float))
+poolk = defaultdict(lambda: defaultdict(float))      # for the sealed-set bookings: only runs that searched (pk > 0), if any
 seeds = defaultdict(list)
+searched = {d['vessel'] for d in runs if int(d['pk']) > 0}
 for d in runs:
-    p = pool[d['vessel']]
-    for k in INT:
-        p[k] += int(d[k])
-    p['delay_sum'] += float(d['delay_mean']) * int(d['delay_n'])
-    p['secs'] += float(d['secs']); p['nf'] = int(d['nf']); p['A'] = int(d['A']); p['pk'] = int(d['pk'])
+    tg = [pool[d['vessel']]]
+    if int(d['pk']) > 0 or d['vessel'] not in searched:
+        tg.append(poolk[d['vessel']])
+    for p in tg:
+        for k in INT:
+            p[k] += int(d[k])
+        p['delay_sum'] += float(d['delay_mean']) * int(d['delay_n'])
+        p['secs'] += float(d['secs']); p['nf'] = int(d['nf']); p['A'] = int(d['A']); p['pk'] = max(p['pk'], int(d['pk']))
     seeds[d['vessel']].append(d)
 
 
@@ -117,17 +122,19 @@ for v in names:
     p = pool[v]
     if p['walls'] + p['sealed_before_death_no_wall'] + p['sealed_periodic_no_wall'] == 0:
         continue
-    a, w, k = lt(p, 'all'), lt(p, 't3'), lt(p, 'k')
+    a, w = lt(p, 'all'), lt(p, 't3')
     dl = p['delay_sum'] / p['delay_n'] if p['delay_n'] else float('nan')
     d0 = seeds[v][0]
-    print(f'  {v:11s} A {int(p["A"]):3d}: all {fm(a)}  wall {fm(w)}  k {fm(k) if p["pk"] else "(pk 0) " + fm(k)}  '
-          f'k - wall {k[0] - w[0]:+.4f} (D_k {int(p["D_k"])}, D_wall {int(p["D_t3"])})')
+    print(f'  {v:11s} A {int(p["A"]):3d}: all {fm(a)}  wall {fm(w)}   (all runs of the vessel)')
+    p = poolk[v]; w, k = lt(p, 't3'), lt(p, 'k')         # from here on: the runs that searched for sealed sets, if any
+    print(f'              runs with the search (pk {int(p["pk"])}): wall {fm(w)}  sealed {fm(k)}  sealed - wall {k[0] - w[0]:+.4f} '
+          f'(D_sealed {int(p["D_k"])}, D_wall {int(p["D_t3"])}: {100 * (1 - p["D_k"] / p["D_t3"]):.2f}% of the wall booking\'s deaths had a sealed set before)')
     print(f'              walls {int(p["walls"])}  clean deaths {int(p["D_t3"])}  share {100 * p["walls"] / (p["walls"] + p["D_t3"]):.1f}%  '
           f'same {int(p["same"])}  sealed/no wall before a death {int(p["sealed_before_death_no_wall"])}  '
           f'sealed found in the periodic search {int(p["sealed_periodic"])} (no wall yet: {int(p["sealed_periodic_no_wall"])})  '
           f'delay mean {dl:.0f} (n {int(p["delay_n"])})  periodic {int(p["periodic"])}')
     hd = defaultdict(int); hk = defaultdict(int); hw = defaultdict(int)
-    for d in seeds[v]:
+    for d in [x for x in seeds[v] if int(x['pk']) > 0 or v not in searched]:
         for nm, h in (('delay_log2', hd), ('kdelay_nowall_log2', hk), ('k2wall_log2', hw)):
             for t in d.get(nm, '').strip(',').split(','):
                 if t: h[int(t.split(':')[0])] += int(t.split(':')[1])
