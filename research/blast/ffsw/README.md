@@ -372,7 +372,9 @@ The brief's alternatives, against the findings above:
   towards dense during a breath, carry the likelihood ratio). It is exact; the weight's second moment per tilted
   generation is (1 + δ²/(p(1−p)))^(2A), e.g. 5.6 for δ = 0.05 at 84 cells, so it can pay only if a tilt of a few
   generations raises the breath's frequency by more than that; nobody has measured how dense the coins under a breath
-  are. And path-space samplers of the dice (`research/blast/noisy/`, `split-hull/`), which reached ± 0.010 on the
+  are. One hint against a uniform tilt: at j = +3, where q is already e^3 above the floor, the populations of layers
+  1–4 stand only +0.2 to +0.55 standard deviations above the mean (Result 5, `data/qhidden.txt`), so the breath is
+  an arrangement more than an excess of live cells [conjectured]. And path-space samplers of the dice (`research/blast/noisy/`, `split-hull/`), which reached ± 0.010 on the
   84-cell hull face with about a thousand replications, limited by a heavy-tailed law of single replications.
 
 ## Result 8. The loop² 9 tubes by `dens` measure firewalls, not face deaths [measured; the reading conjectured, then forecast]
