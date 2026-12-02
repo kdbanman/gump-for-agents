@@ -4660,7 +4660,7 @@ checked against the oracle before the author's `strips.c` was opened (`research/
 Reproduce: `sh research/audit/blaststrips/validate_final.sh`; `python3 research/audit/blaststrips/table.py`;
 the headline: `S=research/scratch/audit_strips; python3 research/audit/blaststrips/vessel.py check prism 5 6 2000 >/dev/null; $S/sf $S/prism_5_6.bin life 11 1000 100000000 45 0.4 16`.
 
-## 2026-12-02: kinked walls on wider vessels, the check the strips review left open: the girth-4 slab torus moves by 0.0014, a five-row strip not at all
+## 2026-12-02: kinked walls on wider vessels, the check the strips review left open: the girth-4 slab torus moves by 0.0014 and 0.0003, a five-row strip not at all
 
 The lead's own runs, with the reviewer's program `research/audit/blaststrips/sf.c` (one program; its stepper equals
 the oracle on these vessel kinds, `validate_final.sh`). The review of the corner-free strips found that the wall test
@@ -4672,16 +4672,20 @@ the whole life, the wider vessels on which the lead's own tables rest. Searched 
   set aside 9.9286 ± 0.0016. The two bookings share their lives, so the difference, +0.0014, is far better known than
   either error: it is 616 deaths (0.15%) that had a sealed set and no straight wall in the generation before. 926
   lives met a straight wall.
+- **The next length, h = 5, d = 4 (two faces of 60 cells)** [measured]: 284,314 first face deaths in 500 s.
+  ln τ = 12.4881 ± 0.0019 with straight walls set aside, 12.4884 ± 0.0019 with any sealed set: +0.0003, 80
+  deaths (0.03%). The shift shrinks with length; it does not grow.
 - **Five-row strip, L = 5 (four faces of 75 cells)** [measured]: 2,441 deaths in 300 s, ln τ = 16.896 ± 0.020. No
   straight wall and no sealed set of any kind was found in any life: the three bookings are the same number.
 
-So the tables of tubes and slabs are not touched at their quoted precision at girth 4 (a shift of 0.0014 at one
-size; the row prices there are quoted to ± 0.0008 and are differences between lengths, in which a common shift
-cancels). **Not checked**: other lengths at girth 4, so whether the shift grows with length; girth 5 and more; strips
-of six rows; a second implementation of the sealed-set booking.
+So the tables of tubes and slabs are not touched at their quoted precision at girth 4: the shift is 0.0014 at 48
+cells and 0.0003 at 60, and the row price between those two lengths moves by their difference, 0.0011 over 12
+cells, under 0.0001 a cell. **Not checked**: longer girth-4 vessels (the trend says less still); girth 5 and more;
+strips of six rows; a second implementation of the sealed-set booking.
 
 Reproduce: `S=research/scratch/audit_strips; python3 research/audit/blaststrips/vessel.py prism 9 5;
-$S/sf $S/slab_4_0_4.bin life 23 1000 100000000 60 0.4 16; $S/sf $S/prism_9_5.bin life 23 1000 100000000 300 0.4 16`
-(read `lt_t3`, `lt_k`, `sealed_before_death_no_wall`, `walls`; `slab_4_0_4.bin` is written by
-`python3 research/audit/blaststrips/vessel.py slab 4 0 4`).
+$S/sf $S/slab_4_0_4.bin life 23 1000 100000000 60 0.4 16; $S/sf $S/prism_9_5.bin life 23 1000 100000000 300 0.4 16;
+$S/sf $S/slab_5_0_4.bin life 29 1000 100000000 500 0.4 16`
+(read `lt_t3`, `lt_k`, `sealed_before_death_no_wall`, `walls`; the slab vessels are written by
+`python3 research/audit/blaststrips/vessel.py slab 4 0 4` and `… slab 5 0 4`).
 
