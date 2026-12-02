@@ -36,6 +36,7 @@ HP_NOGUARD=1 ./hp 9 run 4600 400000 dead f45_dead_noguard; HP_DO=4 ./hp 9 run 46
 for f in dead p:0.4157 full p:0.2 p:0.8; do HP_DO=0 HP_WATCH0=1 ./hp 9 run 4700 200000 $f w45_$f; done
 for f in dead p:0.2; do HP_CHK=128 HP_PER=64 HP_DO=0 HP_WATCH0=1 ./hp 9 run 4710 40000 $f w45c_$f; done
 HP_CHK=128 HP_PER=64 ./hp 9 run 4711 40000 dead f45c_dead
+HP_DO=0 HP_WATCH0=1 ./hp 11 run 6710 800000 p:0.4157 w63_p0.4157; HP_CHK=128 HP_PER=64 HP_DO=0 HP_WATCH0=1 ./hp 11 run 6711 40000 dead w63c_dead
 # analysis (reads research/scratch/blast/ref-price/, else data/ here; theirs:H2_xxx = research/blast/price/data/H2_xxx.txt)
 A=research/blast/ref-price/ana.py
 python3 $A ident g30a g45a g63a g63b g84a

@@ -273,7 +273,8 @@ floor's leverage, read literally, is 2–4 nats at 45 cells.
 
 **Verdict.** The numbers of A7 reproduce for ffs2's N (≤ 0.8 σ), and its dead floor does not settle at 45 cells. The
 reading does not: "making everything under four real layers dead … moves ln τ by at most 0.13" is false for the cells
-the words name (2–4 nats, and the dead case settles); it is true for a core of 5–23% of the hull that leaves every
+the words name (2–4 nats at 45 cells, 8–10 for the dead floor at 63, and the dead case settles; gump-density coins
+there give +0.13 ± 0.05 at 63 cells); it is true for a core of 5–23% of the hull that leaves every
 other face's three outer layers real. Nothing in A7 contradicts last week's rows: coins at depth ≥ 4 (same N) change
 nothing because N is small, coins from depth 1 replace most of the hull, and a hull on coins below one real layer is
 a different vessel. "The four-layer shell's own chaos carries about 95%" should read "the hull minus its core (95%,
