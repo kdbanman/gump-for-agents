@@ -163,3 +163,13 @@ R12. The fresh edge of a 90-generation-old living tube (FRESH lines) is harder t
 R13. Surrogate (1,1), all splitting replications pooled: the mean slope over x = 8 … 20 lies within 0.03 of the
      lifetime slope 0.674 (D = 14→16). Probability 0.60. (Not a forecast: 11 of the 12 replications had been
      pooled at 07:03, 0.665 ± 0.022; written down by mistake, kept for the record, not to be counted.)
+
+## 2026-12-02 07:33 UTC (before any run of `ruin.py plain 6 0 …`; four loop² 12 plain runs seen: slope over x = 3…8
+## units 0.1945 ± 0.0031 per cell after three of them)
+
+R14. Girth-6 tube (6,0),(0,110) (loop² 36, 18 cells a unit; as wide as the 108-cell equilateral torus): slope of
+     −ln ψ over x = 1 … 3 units (18–54 cells) per cell lies in [0.197, 0.221] (the wide-face price 0.2087 ± 0.012).
+     Probability 0.45.
+R15. That slope exceeds the loop² 12 slope over 18–48 cells. Probability 0.70.
+Scored now: R12 HIT on the first run with FRESH lines (seed 104): ψ_fresh(2) = 176/20000 = 0.0088 against the free
+front's ψ(2) = 0.0160 (`grep -E "^FRESH |^PSI " …/plain12_104.txt`); to be re-read pooled.
