@@ -74,3 +74,15 @@ density 0.423, not gump's 0.4145, so a 64-generation-old image is denser than th
 | 28 | U3 − U3del64, my three seeds of each pooled | > 0 by ≥ 2 σ | 0.5 |
 | 29 | `U3hi`: coins at the chain's own densities (layer 3 0.42324, layer 4 0.41724) | within 2 σ of my pooled U3del64 | 0.5 |
 | 30 | `U3hi` | below my pooled U3 by ≥ 2 σ | 0.4 |
+
+Block 7, 2026-12-02 06:58 UTC (seen: my only4c +0.0023 ± 0.0040 and only4r +0.0108 ± 0.0041, one seed each: forecasts 14
+and 16 fail on the first seeds; my gump row 9.8190 ± 0.0036). Exact (`fit.py`): at R = 9, 33 of the 42 core cells
+(all of layers 1–3 and 6, six of nine in layers 4 and 5) are at depth 3 under some other face; the far-up readers of
+the six non-central core cells of layer 4 are at depth 2 under the watched face and depth 1 under another face, and
+no cell of the watched face reads them.
+
+| # | row | forecast | P |
+|---|---|---|---:|
+| 31 | `E24c` (layer 2 reads coins at the 3 central core cells of layer 4) against `E24r` (at the other 6) | E24r > E24c | 0.6 |
+| 32 | `E24c` | Δ < +0.010 | 0.6 |
+| 33 | `only6` (coins in layer 3 of the opposite face only) | > 0 by ≥ 2 σ (raised from 0.4 in block 4 after only4r) | 0.5 |
