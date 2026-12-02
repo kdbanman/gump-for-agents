@@ -34,6 +34,12 @@
  *        from C-1; 255 if none down to 0), B_t = the smallest s >= C with one (255 if none up to NS-1).
  *        OUT: header as above with WALL := C, CUT := W, magic 0x53570002; NCYC blocks of (REC+1)*2*512 bytes,
  *        [t][A or B][lane].
+ *        env SW_WAKE=file: per recorded generation and lane one byte, the face population of the 4 units r-4..r-1.
+ *  sw drop H K D L T1 T2 M BURN REC NCYC SEED
+ *        No wall.  Soup, BURN generations, then the face is emptied everywhere except on the M units
+ *        s = (NS-M)/2 .. (NS-M)/2+M-1, and REC generations follow.  Prints one line: trials, how many faces are
+ *        empty at REC ("dead"), how many live ones hold fewer than 3g(M+8)/2 cells ("alive_small": not decided),
+ *        the mean population of the live ones, and the histogram of the generation of death.
  *  sw btrace H K D L T1 T2 C W BURN REC SEED       text; the band protocol traced: lines "B g lane A B bits".
  *  env SW_BREAK=1 (negative control): one neighbour of one cell of layer L-1 (and one of layer 0) is replaced.
  */
@@ -242,6 +248,7 @@ int main(int argc, char **argv) {
     fwrite(hdr, sizeof hdr, 1, f);
     uint8_t *rec = malloc((size_t)(REC + 1) * NLANE);
     const char *pfn = getenv("SW_PROF");
+    FILE *wk = getenv("SW_WAKE") ? fopen(getenv("SW_WAKE"), "wb") : NULL; uint8_t wkb[NLANE];
     long nend = 0;
     for (int cyc = 0; cyc < NCYC; cyc++) {
       if (cyc == 0 || RESOUP) { soup(); for (int t = 0; t < BURN; t++) step(); }
@@ -250,6 +257,15 @@ int main(int argc, char **argv) {
         if (t > 0) step();
         scan_down(cur, NS - 1, WALL, rec + (size_t)t * NLANE);
         if (pfn && t >= 20) prof(rec + (size_t)t * NLANE);
+        if (wk) {                                   /* face population of the 4 units r-4 .. r-1, one byte a lane */
+          const uint8_t *r = rec + (size_t)t * NLANE;
+          for (int lane = 0; lane < NLANE; lane++) {
+            int p = 0, rr = r[lane];
+            for (int k = 1; k <= 4; k++) { int s = rr - k; if (s < 0) s = 0; for (int c = 0; c < CPU; c++) p += bitof(cur, unit[s][c], lane); }
+            wkb[lane] = (uint8_t)p;
+          }
+          fwrite(wkb, NLANE, 1, wk);
+        }
       }
       for (int lane = 0; lane < NLANE; lane++) if (rec[(size_t)REC * NLANE + lane] >= NS - 3) nend++;
       fwrite(rec, (size_t)(REC + 1) * NLANE, 1, f);
@@ -261,6 +277,7 @@ int main(int argc, char **argv) {
       for (int k = 0; k < PK; k++) fprintf(p, "PROF %d %.0f %.0f\n", k, pf_face[k], pf_l1[k]);
       fclose(p);
     }
+    if (wk) fclose(wk);
     fprintf(stderr, "front: done, lanes at the far end at the last generation: %ld\n", nend);
     return 0;
   }
@@ -306,6 +323,36 @@ int main(int argc, char **argv) {
         printf("B %d %d %d %d %s\n", gen, TR[q], ra[TR[q]], rb[TR[q]], buf);
       }
     }
+    return 0;
+  }
+  if (!strcmp(mode, "drop") && argc == 13) {  /* sw drop H K D L T1 T2 M BURN REC NCYC SEED: a living stretch of M units */
+    H = atoi(argv[2]); K = atoi(argv[3]); D = atoi(argv[4]); L = atoi(argv[5]); T1 = atoi(argv[6]); T2 = atoi(argv[7]);
+    int M = atoi(argv[8]), BURN = atoi(argv[9]), REC = atoi(argv[10]), NCYC = atoi(argv[11]); u64 seed = strtoull(argv[12], 0, 10);
+    WALL = 0; CUT = 0;
+    geometry(); seed_all(seed);
+    int s0 = (NS - M) / 2, per = HD * 3;
+    double ntr = 0, ndead = 0, nsmall = 0, tdead[512] = {0}, popsum = 0;
+    int *pop = malloc(sizeof(int) * NLANE);
+    for (int cyc = 0; cyc < NCYC; cyc++) {
+      soup(); for (int t = 0; t < BURN; t++) step();
+      for (int s = 0; s < NS; s++) if (s < s0 || s >= s0 + M) for (int c = 0; c < CPU; c++) cur[unit[s][c]] = (v8){0};
+      v8 dead = (v8){0};
+      for (int t = 0; t <= REC; t++) {
+        if (t > 0) step();
+        v8 any = (v8){0}; for (int i = 0; i < per; i++) any |= cur[i];
+        v8 nw = ~any & ~dead; dead |= ~any;
+        tdead[t] += pc(nw);
+      }
+      memset(pop, 0, sizeof(int) * NLANE);
+      for (int i = 0; i < per; i++) for (int w = 0; w < 8; w++) { u64 m = cur[i][w]; while (m) { int b = __builtin_ctzll(m); m &= m - 1; pop[w * 64 + b]++; } }
+      for (int lane = 0; lane < NLANE; lane++) {
+        ntr++;
+        if (pop[lane] == 0) ndead++; else { popsum += pop[lane]; if (pop[lane] < CPU * (M + 8) / 2) nsmall++; }
+      }
+    }
+    printf("DROP H %d K %d D %d L %d M %d cells %d BURN %d REC %d seed %llu trials %.0f dead %.0f alive_small %.0f mean_pop_alive %.1f tdead:", H, K, D, L, M, M * CPU, BURN, REC, (unsigned long long)seed, ntr, ndead, nsmall, popsum / (ntr - ndead > 0 ? ntr - ndead : 1));
+    for (int t = 0; t <= REC; t++) printf(" %.0f", tdead[t]);
+    printf("\n");
     return 0;
   }
   if (!strcmp(mode, "speed") && argc == 9) {    /* sw speed H K D L T1 T2 GENS : timing only */
