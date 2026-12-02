@@ -9,8 +9,8 @@ is **not proved**. What is proved here, completely, is the reduction
 > x = x(ε) > 1 is explicit; hence ln τ ≥ (ln x / 2u)·L − 3·ln L − C(u, T) for the quasi-stationary lifetime τ.
 
 S is a statement about a finite game (a segment of 2u units, an adversary on the ten cells outside). It is
-**[measured, not proved]** to hold near u = 16–20 (regions of 96–120 cells; §6), against eight heuristic
-adversaries only (two of them one-sided optimal players of a 12-cell game); an exact evaluation needs 2^{6u}
+**[measured, not proved]** to hold near u = 16–20 (regions of 96–120 cells; §6), against nine heuristic
+adversaries only (four of them one-sided optimal players of a 12-cell game); an exact evaluation needs 2^{6u}
 states, which stops near 24 cells. §6 says what stands between, with three exact computations that measure the
 distance. Everything in §§2–5 is **[proved]** (written out below; the combinatorial core, Theorem B, is also
 checked exhaustively on small rings by `verifyB.py`). The only unconditional consequence is **logarithmic**:
@@ -324,59 +324,85 @@ Theorem B and would not change the size at which S becomes true by much.
 
 **S is not proved for any (u, T, H, ε).** What is known:
 
-**(i) [measured] Against heuristic adversaries, S fails at 8–12 units per half and holds with margin at 16–20.**
-`blockmc2.py` (the tube (1,1); H_θ = {score ≥ θ}, the score of a half being Σ a(x_i, k_i) over its core cells,
-units 2 … u − 3, a function of the half alone equal to the expected number of live core cells one generation
-later; outside cells overwritten every generation by one of: dead, alive, coins ½, a copy of the region's edge
-units, or the one of dead/alive/copy that minimises the expected population of the region's edge units; starts:
-the left half drawn from a zoo of coins, blobs, stripes and crowded states, kept if its score is within 1.5–2 of θ;
-right half empty, full or coins). "Worst" = the largest failure frequency over all (start, right half, outside),
-then re-measured with 2000 fresh replicas (the first pass is biased upwards by the selection):
+**(i) [measured] Against heuristic adversaries S fails at 8–12 units per half and holds, with a margin of two,
+at 16.** `blockmc2.py` (tube (1,1); H_θ = {score ≥ θ}, the score of a half being Σ a(x_i, k_i) over its *core*
+cells, units 2 … u − 3 of the half: a function of the half alone, equal to the expected number of live core cells
+one generation later). Outside (two units on each side), overwritten every generation by: dead; alive; coins ½; a
+copy of the region's edge units; "greedy" (per side, whichever of dead/alive/copy minimises the expected population
+of the region's edge units); and four **trained** adversaries, the optimal one-sided players of the exact 12-cell
+game for the objectives "empty the segment" and "minimise its population" (`train.py`), reading the region's four
+edge units. Starts: left half from a zoo (coins of all densities, blobs, blob plus dust, single orientations,
+crowded with holes), kept if θ ≤ score < θ + 1.5; right half empty, full or coins ½. "Worst" = largest failure
+frequency over all (start, right half, outside) at 150 replicas, then **re-measured with 2000 fresh replicas**
+(the first pass is biased upwards by the selection):
 
-| u (region cells) | T | H | starts × scenarios | mean failure | worst, first pass | worst, re-measured |
-|---|---|---|---|---|---|---|
-| 8 (48) | 40 | live count in [5, 20] or [6, 19] (`blockmc.py`) | 24 × 9 | — | 0.21–0.25 | — |
-| 12 (72) | 50 | core score ≥ 5 | 200 × 12 | 0.023 | 0.215 | — |
-| 12 (72) | 60 | whole-half score ≥ 9 | 120 × 15 | 0.027 | 0.413 (crowded start, crowded outside) | — |
-| 16 (96) | 90 | core score ≥ 8 | see README | see README | see README | see README |
-| 20 (120) | 120 | core score ≥ 10 | 100 × 12 (no greedy outside) | 0.0014 | 0.027 | — |
+| u (region cells) | T | θ | outsides | starts | mean failure | worst, first pass | worst, re-measured |
+|---|---|---|---|---|---|---|---|
+| 8 (48) | 40 | live count in [5,20]…[8,20] (`blockmc.py`) | dead, alive, coin | 6 counts × 4 placements | — | 0.21–0.34 | — |
+| 12 (72) | 60 | 6 | dead, greedy, kill-dead, pop-copy | 120 | 0.044 | 0.187 | **0.103 ± 0.007** |
+| 14 (84) | 75 | 7 | the same | 120 | 0.021 | 0.100 | **0.069 ± 0.006** |
+| 16 (96) | 90 | 8 | dead, greedy, four trained | 120 | 0.010 | 0.073 | **0.035 ± 0.004** |
+| 16 (96) | 90 | 8 | dead, alive, coin, copy, greedy | 120 | 0.007 | 0.060 | **0.044 ± 0.005** |
+| 16 (96) | 90 | 8 | dead, kill-dead, pop-copy; the 120 most fragile of 2400 starts | 120 | 0.011 | 0.067 | **0.042 ± 0.005** |
+| 20 (120) | 120 | 10 | dead, alive, coin, copy | 100 | 0.0014 | 0.027 | — |
+| 20 (120) | 120 | 10 | dead, kill-dead, pop-copy | 100 | 0.0025 | 0.047 | **0.011 ± 0.002** |
 
-(The 16-unit row and the commands are in `README.md`, section "Evidence for S".) Two mechanisms set the size:
-the smallest states of H are small clumps, which die out with probability about 0.2 when they are 4–6 cells
-(so θ must grow), and a half must stay above θ at time T (so the half must hold several times θ). Both failure
-probabilities fall with u; they cross 0.09 between 12 and 16 units per half.
+Commands and outputs: `README.md`, "Evidence for S"; raw outputs in `data/`. So the measured worst failure
+crosses φ⁻⁵ = 0.090 between 12 and 14 units per half and is 0.035–0.044 at 16 and 0.011 at 20 (x(0.044) = 12: the theorem would
+then read ln τ ≥ 0.078·L − 3 ln L − C on the tubes L = 32n). Two mechanisms set the size: the smallest members
+of H are clumps of 8–10 live cells near the outer end, which die out with probability 0.03–0.04 (0.2 for the
+4–6-cell clumps that θ = 5 admits); and a half must still be above θ at time T (P(score < 8) = 0.007 per half at
+u = 16, 0.065 at u = 12).
 
-**(ii) What this is not.** The true S quantifies over all 2^{6u} starts and all adaptive adversaries. The zoo
-has a few hundred starts; the five outsides are fixed or one-step greedy. An adversary that crowds and starves in
-turn, or a start outside the zoo, may do much better; the worst cases found so far (a crowded region with a
-crowded outside: mass death, then scattered survivors) were found by widening the zoo, not predicted.
+**(ii) What this is not.** S quantifies over all 2^{6u} starts and all adaptive adversaries. The zoo has a few
+hundred starts and the adversaries are fixed, myopic, or optimal only for a 12-cell one-sided game. The worst
+cases found so far (a crowded region with a crowded outside; a small clump at the outer end against the trained
+players) were found by widening the search, not predicted. How strong a true adversary is, is known exactly only
+on a 12-cell segment [computed, `game.py 4 30`, float64; the "opt" column is also bounded rigorously by
+`gameup.py`]: the optimal adversary empties it at 0.165 per generation, the best myopic one at 0.06, dead outside
+at 0.013 (P(empty at T = 10) from the best start: 0.684 against 0.287 and 0.047). On a 96-cell region the
+adversary reaches only the edges, and the trained players raise the mean failure from 0.010 (dead outside) to
+0.015–0.019, not more; but this is the measured effect of *these* players.
 
-**(iii) What stands between S and a proof.** S at u = 16 is the value of a game with 2^{96} states. The direct
-recursion of §2 is exact and cheap per state (the kernel is a product), and stops near 24 cells (2^{24} states,
-576 actions); the gap is 70 binary orders of magnitude and no symmetry closes it. Blocks small enough to
-enumerate cannot satisfy S at all: a segment of 6–8 units is emptied by its own fluctuations within some tens of
-generations (the 15- and 18-cell tubes have ln τ = 4.4 and 5.1, `rigour/README.md`), and the stability of the
-living tube comes from neighbours reseeding each other, which a worst-case outside forbids. So a proof of S
-must control large blocks without enumerating them. Three routes, none started:
-1. *A one-step comparison with a monotone automaton.* Given the present, disjoint blocks are exactly independent
-   one generation later. If small blocks (2–3 units) are sorted into a few ordered classes so that the law of
-   the next class of a block, minimised over all micro-states in given classes of the block and its two
-   neighbours, dominates a monotone kernel Q, then the class process dominates a genuine monotone automaton with
-   independent updates, and S for *it* is an exact computation on |classes|^{2u/3} states with no adversary
-   (worst outside = bottom class). The obstacle is the worst micro-state inside a class: isolated cells have
-   mean offspring 0.57 < 1 (0.0813 survival + six births at 0.0813), so growth is cooperative and a class must
-   certify a clump, not a count.
-2. *A potential.* A local f ≥ 0 and λ < 1, κ < 1 with E[λ^{f(X′)} | x] ≤ κ·λ^{f(x)} for every state of a block
-   with 0 < f(x) < cap and every outside. For f a sum of window terms the left side is a product of matrices
-   indexed by overlapping windows, and the inequality for all x is a constrained joint-spectral-radius
-   statement with a finite certificate valid for blocks of every length.
-3. *Larger exact games.* A transfer formulation of the game in the long direction does not exist (the adversary
-   couples all generations); nothing here suggests the recursion can pass 30 cells.
+**(iii) What stands between S and a proof.** S at u = 16 is the value of a game with 2^{96} states. The
+recursion of §2 is exact and cheap per state (the kernel is a product); in this directory it runs at 12 cells in
+a second per generation and at 15 cells in 20 s (`game.py`), and with the transfer product of `rigour/qsd.c`
+could reach about 24 cells (2^{24} states × 576 actions). The gap to 84–96 cells is 60–70 binary orders of
+magnitude. And blocks small enough to enumerate cannot satisfy S: a 12-cell segment is emptied by the optimal
+outside at rate 0.165 (Proposition L's table), a 15- or 18-cell tube lives e^{4.4}, e^{5.1} generations even
+unopposed (`rigour/README.md`); the living tube is stable because neighbours reseed each other, which a
+worst-case outside forbids. So a proof of S must control large blocks without enumerating them. Routes:
+1. *A one-step comparison with a monotone automaton* (given the present, disjoint blocks are exactly independent
+   one generation later, so classes of small blocks whose worst-case one-step transition laws dominate a monotone
+   kernel would give a genuine monotone automaton, for which S is an exact computation with no adversary).
+   **[computed, negative at 9 cells]** `python3 onestep.py 3` (4 min): for blocks of 3 units, the largest
+   one-generation persistence "x in H, both neighbours in H ⇒ X′ in H" certified over all micro-states is
+   p(H) = 0.30–0.31 (H = 489 or 442 of the 511 non-empty states, found by pruning from five families of starting
+   sets); no set found reaches 0.5. The reason is visible in the output: neighbours "in H" still show all 32
+   edge patterns, i.e. they are as bad as an adversary, and isolated cells have mean offspring
+   0.0813 + 6·0.0813 = 0.57 < 1, so growth is cooperative and a class has to certify a clump. Blocks of 4 units
+   (2^{22} configurations per evaluation) were not tried; nothing suggests they reach the 0.9 a supercritical
+   comparison needs.
+2. *A potential.* A local f ≥ 0 and λ, κ < 1 with E[λ^{f(X′)} | x] ≤ κ·λ^{f(x)} for every state of a block with
+   0 < f(x) < cap and every outside. For f a sum of window terms the left side is a product of matrices indexed
+   by overlapping windows of x, and "for all x" is a constrained joint-spectral-radius statement with a finite
+   certificate valid for blocks of every length. Not started; the obstacle is that the score used above is *not*
+   such a potential (a sparse pair has score 1.84 and expected next score about 1.1): the potential has to be a
+   reproductive value of clumps.
+3. *Larger exact games.* No transfer formulation of the game in the long direction exists (the adversary couples
+   all generations); nothing here suggests the recursion can pass 30 cells.
 
 ## 7. What was not checked
 
-- No referee has read §§2–5. The proofs of Lemma B2 (d) and of Claim 1 are the places to attack first.
-- `verifyB.py` covers rings up to n = 7 and t ≤ 4 only; it supports Steps 1–3, not the fixed-point Step 4, which
-  is algebra, checked numerically at three (ε, x) by the truncated series only.
-- Lemma 0 (uniqueness of μ) is taken from `THEOREMS.md`/the Lean arm for the Corollary; Theorem R does not use it.
-- S itself: see §6. No exact game was evaluated at any size.
+- No referee has read §§2–5. The places to attack first: Lemma B2 (d) (the removal argument), Step 3 (that the
+  parents of the runs of an eroded set are non-adjacent, so the weights factorise), and Claim 1 (that the closed
+  set of stage t is measurable at time (t + 1)T and Lemma A applies to the blocks of one stage).
+- `verifyB.py` covers rings up to n = 7 and t ≤ 4 only; it supports Steps 1–3. Step 4 is algebra; it is checked
+  numerically at three (ε, x) on the series truncated at ℓ ≤ 14.
+- Lemma 0 (uniqueness of μ) is taken from `THEOREMS.md` and the Lean arm; the Corollary needs only that μ is a
+  quasi-stationary law with λ > 0, and Theorem R does not use it at all.
+- Proposition L's constants: `gameup.py` is integer arithmetic with upward rounding, but the graph bookkeeping it
+  imports from `game.py` is checked only by simulation for two fixed outsides (`gameup.py --mc`) and by brute
+  force over all 1024 outside patterns at 40 random states (`gameup.py --brute`), not by a second program.
+- S itself: see §6. No exact game was evaluated above 15 cells; the Monte Carlo has no adaptive adversary beyond
+  the trained 12-cell players and no systematic search over starts.

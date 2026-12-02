@@ -17,3 +17,14 @@ about 0.3 units per generation on the tube (1,1) and about 0.02 on the girth-one
 - F5 (p = 0.70): at u = 4 (24 cells) no (T, m) brings that frequency below 0.20.
 - F6 (p = 0.60): on a region small enough for the exact game (18 cells), the optimal adversary's failure
   probability exceeds that of the best of the three fixed outsides by a factor above 1.3.
+
+## Scores (2026-12-02 05:35 UTC; the forecasts above were committed in f8d9410 before any of these runs)
+
+- F1 right: 0.11 per unit between L = 16 and 24 (`sim.py life 0 L 400 7 60000`: means 1030, 2483).
+- F2 right: >= 0.07 per unit between L = 32 and 48 (means 4540 and >= 14,300; 8 of 400 runs censored at 60,000).
+- F3 wrong: with H = {live count in a window} the worst failure is 0.21-0.34 at u = 8 (`blockmc.py 8 40 ...`); with
+  score-based H it is 0.103 +- 0.007 at u = 12; the first size below 0.09 is u = 14 (0.069 +- 0.006), score-based.
+- F4 wrong (same runs).
+- F5 right: 0.39-0.72 at u = 4 for T = 10, 25 and four windows (`blockmc.py 4 25 1000 1 3,4,6,8 "2,10;3,10;3,9;4,10"`).
+- F6 right at 12 cells (not 18, which was not run): P(empty at T = 10) from the best start is 0.684 against the
+  optimal adversary, 0.047 against the best fixed outside tried (dead); coins were not evaluated exactly.

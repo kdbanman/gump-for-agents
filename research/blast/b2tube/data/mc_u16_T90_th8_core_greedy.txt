@@ -1,0 +1,24 @@
+mode core; u 16 T 90 theta 8.00: 120 starts with score in [theta, theta+1.50) (from 20000 candidates)
+right empty outside dead : mean failure 0.0129, largest over starts 0.0600 (start 17, live 9)
+right empty outside alive: mean failure 0.0038, largest over starts 0.0267 (start 85, live 10)
+right empty outside coin : mean failure 0.0046, largest over starts 0.0267 (start 0, live 6)
+right empty outside copy : mean failure 0.0134, largest over starts 0.0533 (start 5, live 8)
+right empty outside greedy: mean failure 0.0162, largest over starts 0.0533 (start 70, live 12)
+right full  outside dead : mean failure 0.0073, largest over starts 0.0267 (start 33, live 39)
+right full  outside alive: mean failure 0.0031, largest over starts 0.0133 (start 12, live 39)
+right full  outside coin : mean failure 0.0035, largest over starts 0.0200 (start 9, live 9)
+right full  outside copy : mean failure 0.0095, largest over starts 0.0400 (start 84, live 42)
+right full  outside greedy: mean failure 0.0109, largest over starts 0.0400 (start 18, live 16)
+right coin  outside dead : mean failure 0.0057, largest over starts 0.0267 (start 1, live 41)
+right coin  outside alive: mean failure 0.0041, largest over starts 0.0333 (start 0, live 6)
+right coin  outside coin : mean failure 0.0043, largest over starts 0.0267 (start 4, live 9)
+right coin  outside copy : mean failure 0.0046, largest over starts 0.0267 (start 59, live 10)
+right coin  outside greedy: mean failure 0.0057, largest over starts 0.0200 (start 58, live 14)
+pooled law of the score at time T: P(e < q) for q = [0.5, 2, 4, 5, 6, 8, 10, 12, 14] : 0.0019 0.0019 0.0021 0.0023 0.0027 0.0046 0.0104 0.0270 0.0714
+WORST failure frequency 0.0600 (reps 150 per start, so its own noise is about 0.019) at ('empty', 'dead', '000100100100100000100100000000000100100000000100')
+MEAN failure over starts and policies 0.0073
+RERUN start  17 right empty outside dead  : first pass 0.0600, fresh 2000 replicas 0.0435 +- 0.0046   left half 000100100100100000100100000000000100100000000100
+RERUN start  70 right empty outside greedy: first pass 0.0533, fresh 2000 replicas 0.0305 +- 0.0038   left half 000000000001000000000000011111111111000000000000
+RERUN start  66 right empty outside dead  : first pass 0.0533, fresh 2000 replicas 0.0280 +- 0.0037   left half 000000110110100010000000000000000000000000000000
+RERUN start  20 right empty outside copy  : first pass 0.0533, fresh 2000 replicas 0.0145 +- 0.0027   left half 000000000000000000000001110111111111110000000000
+RERUN start   7 right empty outside copy  : first pass 0.0533, fresh 2000 replicas 0.0230 +- 0.0034   left half 000010101101101011000000000000000000000000000000
