@@ -237,3 +237,4 @@ against the 12.64 seen.
 39. All twenty replications pooled by the ln of the mean rate within two of their errors of gump's 19.7405: **60%**;
     the eight new ones' mean ln τ̂ below 19.90: 55%.
 | 37. 84 cells, 24 replications each: L4 − L5 in [+0.03, +0.13] / L4 − gump above +0.04 / L5 within ± 0.04 of gump | 70% / 75% / 75% | **true** (+0.093 ± 0.038) / **true** (+0.086 ± 0.029) / **true** (−0.007 ± 0.025) |
+| 38. 96 cells: redraw ratio at j = 2 below 0.050 / below 0.12 | 55% / 85% | **true** (0.024) / **true** |

@@ -405,9 +405,11 @@ The brief's alternatives, against the findings above:
 
   On the 84-cell tube (`python3 research/blast/ffsw/qperturb.py 1 12 28 TXT STATES 0.40532,0.43402 0.4153 2048`,
   `data/qperturb_1_12_28.txt`, 150 death paths) the redraw ratios are 0.56, 0.46, **0.050, 0.032** at j = 0 … 3 and
-  the flip-one ratios 0.99, 0.97, 0.91, 0.97 (± 0.05 at j = 3, where q is 0.0018): [measured] the deepest real layer
-  carries more of the death chance on the larger face (a factor 20 at the state that fixes the boom, against 8 at 63
-  cells).
+  the flip-one ratios 0.99, 0.97, 0.91, 0.97 (± 0.05 at j = 3, where q is 0.0018); on the 96-cell tube
+  (`data/qperturb_1_17_32.txt`, 100 paths) 0.55, 0.40, **0.024**, and at j = 3 no clone of 200,000 died (ratio below
+  0.03), flip-one 0.99, 0.95, 0.88, 0.71 ± 0.08. [measured] The deepest real layer carries a growing share of the
+  death chance: at the state that fixes the boom a factor 8, 20, 41 at 63, 84, 96 cells, about e^(0.05 A) — a
+  quarter of the price per cell sits, at that moment, in layer 4 alone.
   [measured; errors about 2% on the flip ratios and 8% on the redraw ratio at j = 3 (counting)] The deepest real
   layer carries a factor 8 of the death chance at the state that fixes the boom and a factor 21 one generation
   earlier; a single flipped cell of it costs 8–18% per branching there. A splitting that perturbed one cell per
