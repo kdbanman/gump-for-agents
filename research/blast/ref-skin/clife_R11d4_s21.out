@@ -3,3 +3,4 @@
   gen 15000: deaths 35, exposure 30303400, 92s
   gen 20000: deaths 50, exposure 40540400, 123s
   gen 25000: deaths 61, exposure 50778390, 150s
+  gen 30000: deaths 69, exposure 61016600, 179s
