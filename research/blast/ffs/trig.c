@@ -13,9 +13,6 @@
  *       TRIG_MIX="3,7,...": transplant variants mixM: in every eligible lane (its own state at t - k), l's real cells of
  *       the depth classes in the bit mask M (bit d = depth d under the watched face, d = 0..3; bit 4 = depth >= 4, the other faces' real
  *       layers) replace the lane's own; fresh coins; TRIG_OWNX batches. mix3 = l's face and layer 1 on other baths; mix31 = all.
- *       TRIG_OTHX=1: oth_own and oth_fresh also run TRIG_OWNX batches (same imposed coins, same bath states, fresh coins
- *       where fresh). With oth_own, the coins of l's last k generations are imposed in every batch: only the lanes'
- *       stochastic futures beyond... none: every coin of the k steps is l's, so the batches of oth_own repeat (use 1).
  *       TRIG_UNTIL=epoch: end the basin run at that time (END line as usual); output is flushed after every replayed fall.
  *       TRIG_MIXC=1: the classes are instead 0 = face and layer 1 at rim distance dmo = 0, 1 = face and layer 1 with
  *       dmo >= 1, 2 = depths 2-3, 3 = deeper (dmo = least depth under the other seven faces).
@@ -131,7 +128,6 @@ int main(int argc, char **argv) {
   if (argc > 8) KR = atoi(argv[8]);
   if (KR < 2 || KR > KRMAX) return 2;
   int NRP = getenv("TRIG_NRP") ? atoi(getenv("TRIG_NRP")) : 0, FSUB = getenv("TRIG_FSUB") ? atoi(getenv("TRIG_FSUB")) : 1, CTRL = getenv("TRIG_CTRL") ? atoi(getenv("TRIG_CTRL")) : 1;
-  int OTHX = getenv("TRIG_OTHX") ? atoi(getenv("TRIG_OTHX")) : 0;
   int OWNX = getenv("TRIG_OWNX") ? atoi(getenv("TRIG_OWNX")) : 1, FULLV = getenv("TRIG_FULLV") ? atoi(getenv("TRIG_FULLV")) : 1;
   if (getenv("TRIG_MIXC")) mixc = atoi(getenv("TRIG_MIXC"));
   int mixv[8], nmix = 0; if (getenv("TRIG_MIX")) { char buf[64]; strncpy(buf, getenv("TRIG_MIX"), 63); buf[63] = 0; for (char *t = strtok(buf, ","); t && nmix < 8; t = strtok(0, ",")) mixv[nmix++] = atoi(t); }
@@ -193,10 +189,8 @@ int main(int argc, char **argv) {
           int s = replay(t, l, k, 1, -1, -1, 0, elig, &ne); printf("RP %llu %ld %d %d own_own %d %d x %d\n", (unsigned long long)seed, t, l, k, s, ne, x); if (s != (x ? ne : 0)) nmis++;
           { int ss = 0, nn = 0; for (int xx = 0; xx < OWNX; xx++) { ss += replay(t, l, k, 1, -1, -1, 1, elig, &ne); nn += ne; }
             printf("RP %llu %ld %d %d own_fresh %d %d\n", (unsigned long long)seed, t, l, k, ss, nn); }
-          { int nb_ = OTHX ? OWNX : 1, s1 = 0, n1 = 0, s0 = 0, n0 = 0;      /* TRIG_OTHX=1: OWNX batches (the imposed coins are the same; the bath states too) */
-            for (int xx = 0; xx < nb_; xx++) { s1 += replay(t, l, k, 0, -1, -1, 0, elig, &ne); n1 += ne; s0 += replay(t, l, k, 0, -1, -1, 1, elig, &ne); n0 += ne; }
-            printf("RP %llu %ld %d %d oth_own %d %d\n", (unsigned long long)seed, t, l, k, s1, n1);
-            printf("RP %llu %ld %d %d oth_fresh %d %d\n", (unsigned long long)seed, t, l, k, s0, n0); }
+          s = replay(t, l, k, 0, -1, -1, 0, elig, &ne); printf("RP %llu %ld %d %d oth_own %d %d\n", (unsigned long long)seed, t, l, k, s, ne);
+          s = replay(t, l, k, 0, -1, -1, 1, elig, &ne); printf("RP %llu %ld %d %d oth_fresh %d %d\n", (unsigned long long)seed, t, l, k, s, ne);
           for (int q = 0; q < nmix; q++) { int ss = 0, nn = 0; mixmask = mixv[q];
             for (int xx = 0; xx < OWNX; xx++) { ss += replay(t, l, k, 0, -1, -1, 1, elig, &ne); nn += ne; }
             mixmask = 0; printf("RP %llu %ld %d %d mix%d %d %d\n", (unsigned long long)seed, t, l, k, mixv[q], ss, nn); }
