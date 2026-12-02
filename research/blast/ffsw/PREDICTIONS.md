@@ -211,3 +211,9 @@ against the 12.64 seen.
 | 35. G0 = 1,000: mean ln τ̂ above by more than 0.10 | 50% | **true**: +0.46 ± 0.06 (ln of mean rate +0.017 ± 0.042) |
 | 26. 96 cells: population and Φ caps ≤ 3.5 / 16-clone death share in [3, 6] / exact committor at e^−8 below 61 | 80% / 75% / 65% | **true** (3.4 ± 0.4) / **true** (4.3 ± 0.4) / **false** (78 ± 18) |
 | 27. 96 cells: median middle generations = 3 / median largest rise ≥ 4.74 / median ln q at j = +2 below −4.70 | 60% / 55% / 55% | **true** (3) / **true** (5.07) / **true** (−5.82) |
+
+## Block 15 (08:09 UTC; second seeds of the q-paths: 84-cell tube seed 214, 150 deaths; 96-cell tube seed 215, 100 deaths)
+
+36. For each of the population/Φ cap, the one-clone and 16-clone bust caps and the 16-clone death-share cap, the second
+    seed's value lies within 1.5 combined (bootstrap or clone-set) errors of the first seed's: **80%** for each row, all
+    rows at both sizes: 40%. Median generations in middle values = 3 for both seeds: 70%.
