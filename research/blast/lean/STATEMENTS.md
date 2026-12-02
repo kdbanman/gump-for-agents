@@ -3043,6 +3043,24 @@ theorem Data.marg_dice {K : Skin} (c : Data) (h : c.tabOK K = true) (x : Fin (2 
 - **Meant to be:** Equal one-cell marginals: the skin at d = 1 and the dice surrogate (brief item 4), in general.
 - **Difference:** For every skin with checked tables and coins of one bias r = n/D and every real cell whose coin neighbours are distinct coins, split in any way as m₁ + m₂: the probability that it is alive next equals the dice surrogate's `aliveProb r r m₁ m₂ k s`. Stated for any depth d, not only d = 1 (the cell's live real neighbours k may then include cells of other real layers). That the joint laws differ is `hull1_ne`, `torus1_ne` (two faces); 'the dice surrogate of the dice arm' is `Face.P` with that cell law, whose identification with the skin's face (cell lists, k and m₁, m₂ per cell) is proved by the kernel only for the hull of radius 1 and the thinnest torus (`hull1_dice`, `torus1_dice`).
 
+### `pd_eq_faceP` (`mathlib/GumpMath/SkinDiceAll.lean`)
+
+```lean
+theorem pd_eq_faceP {K : Skin} (c : Data) (h : c.tabOK K = true) (F : Dice.Face) (hA : K.A = F.A) (hc : dcheck c K.A F = true) (x y : Fin (2 ^ K.A)) : K.Pd c.ρ x y = F.P ((c.n : ℚ) / c.D) ((c.n : ℚ) / c.D) ⟨x, hA ▸ x.2⟩ ⟨y, hA ▸ y.2⟩
+```
+
+- **Meant to be:** The dice surrogate is the product of the skin's one-cell marginals (general form).
+- **Difference:** For a skin with checked tables (coins of one bias r) and a dice face with as many cells, if for every cell the skin's real neighbours are a permutation of the face's in-layer neighbours and its coin neighbours are distinct and as many as the face's m₁ + m₂ (`dcheck`, a Boolean test): `Pd` = `Face.P` at ρ₁ = ρ₂ = r, entry for entry. One bias for both depths: the dice arm's certified runs use ρ₁ = 11/25, ρ₂ = 21/50, which this does not cover.
+
+### `hull3_pd_dice` (`mathlib/GumpMath/SkinDiceAll.lean`)
+
+```lean
+theorem hull3_pd_dice (x y : Fin (2 ^ (ofHull 3 1).A)) : (ofHull 3 1).Pd ρ42 x y = (Dice.hull 3).P (21 / 50) (21 / 50) ⟨x, hull3D.hA ▸ x.2⟩ ⟨y, hull3D.hA ▸ y.2⟩
+```
+
+- **Meant to be:** The same on the dice arm's 9-cell hull triangle.
+- **Difference:** `ofHull 3 1` against `Dice.hull 3` at 21/50 (cells equal as lists, `hull3D.cells`; `dcheck` by the kernel). `torus113_pd_dice`, `torus103_pd_dice`: the tori (1,1),(0,3) and (1,0),(0,3).
+
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 
 ### `tape_run` (`Gump/Tape.lean`)
