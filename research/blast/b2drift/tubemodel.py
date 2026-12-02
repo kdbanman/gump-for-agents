@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Lifetimes of gump's loop^2 12 tubes against forms with a sweep route whose price per cell is fixed in advance.
+
+Data: ln tau_face of the faces whose only loop below 20 has loop^2 12, as pooled by research/audit/wrap_haz_lead.py's
+loader (54-120 cells; the 120-cell value is the card's), plus the 126- and 132-cell tubes of BRIEF-2026-12-02.md;
+A >= AMIN only (shorter faces carry second loops of 21-28).
+
+    python3 tubemodel.py KAPPA_PER_CELL [AMIN]
+
+Forms (A = cells, l = A/6 units of length):
+  LIN    a + c A
+  LNA    a + c A + ln A                                   (ffsw's preferred form)
+  TWO    -ln( exp(-aF - thF A) + (A/6) exp(-aS - KAPPA A) )   flash of the whole ring + nucleate-and-sweep at KAPPA
+         (KAPPA fixed; aF, thF, aS fitted)
+Prints chi2, parameters and the forms' values at 144, 162, 198, 240 cells.
+"""
+import sys
+import numpy as np
+
+KAP = float(sys.argv[1]); AMIN = int(sys.argv[2]) if len(sys.argv) > 2 else 60
+data = [(54, 11.1935, 0.0030), (60, 12.4219, 0.0011), (66, 13.6459, 0.0048), (72, 14.8755, 0.0029),
+        (78, 16.0932, 0.0093), (84, 17.3190, 0.0027), (96, 19.7446, 0.0042), (108, 22.1599, 0.0086),
+        (120, 24.5086, 0.0169), (126, 25.7572, 0.0320), (132, 26.9057, 0.0584)]
+A = np.array([d[0] for d in data if d[0] >= AMIN], float)
+y = np.array([d[1] for d in data if d[0] >= AMIN]); e = np.array([d[2] for d in data if d[0] >= AMIN])
+w = 1 / e ** 2
+
+
+def linfit(X):
+    b = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * y))
+    return b, (((X @ b) - y) ** 2 * w).sum()
+
+
+X = np.vstack([np.ones_like(A), A]).T
+b1, c1 = linfit(X)
+b2, c2 = linfit(X); yl = y - np.log(A)
+b2 = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * yl)); c2 = (((X @ b2) + np.log(A) - y) ** 2 * w).sum()
+
+
+def two(p, AA):
+    aF, thF, aS = p
+    return -np.logaddexp(-aF - thF * AA, np.log(AA / 6) - aS - KAP * AA)
+
+
+best = None
+for thF in np.linspace(KAP + 0.0005, 0.25, 200):
+    for aS in np.linspace(-15, 15, 121):
+        # given thF, aS: best aF by a 1-D scan
+        for aF in np.linspace(-6, 6, 61):
+            c = ((two((aF, thF, aS), A) - y) ** 2 * w).sum()
+            if best is None or c < best[0]:
+                best = (c, aF, thF, aS)
+c3, aF, thF, aS = best
+for _ in range(3):                                          # local refinement
+    for i, (lo, hi) in enumerate(((aF - 0.2, aF + 0.2), (thF - 0.001, thF + 0.001), (aS - 0.5, aS + 0.5))):
+        grid = np.linspace(lo, hi, 81)
+        cs = []
+        for g in grid:
+            p = [aF, thF, aS]; p[i] = g
+            cs.append(((two(p, A) - y) ** 2 * w).sum())
+        g = grid[int(np.argmin(cs))]
+        if i == 0: aF = g
+        elif i == 1: thF = g
+        else: aS = g
+c3 = ((two((aF, thF, aS), A) - y) ** 2 * w).sum()
+n = len(A)
+print('loop^2 12 tubes, %d faces from %d to %d cells' % (n, A.min(), A.max()))
+print('LIN  c = %.5f            chi2 %.2f on %d' % (b1[1], c1, n - 2))
+print('LNA  c = %.5f            chi2 %.2f on %d' % (b2[1], c2, n - 2))
+print('TWO  kappa fixed %.4f: aF %.3f thF %.5f aS %.3f   chi2 %.2f on %d' % (KAP, aF, thF, aS, c3, n - 3))
+for AA in (144, 162, 198, 240, 300):
+    print('  A = %3d: LIN %.3f  LNA %.3f  TWO %.3f   (TWO local slope %.4f; sweep share of the rate %.2f)'
+          % (AA, b1[0] + b1[1] * AA, b2[0] + b2[1] * AA + np.log(AA), two((aF, thF, aS), AA),
+             two((aF, thF, aS), AA + 1) - two((aF, thF, aS), AA),
+             1 / (1 + np.exp((-aF - thF * AA) - (np.log(AA / 6) - aS - KAP * AA)))))
+print('residuals (TWO): ' + ' '.join('%d:%+.1f' % (a_, r_) for a_, r_ in zip(A, (two((aF, thF, aS), A) - y) / e)))
