@@ -270,3 +270,54 @@ if __name__ == "__main__":
         r = run_validate("line" if a[0] == "validate" else "row", int(a[1]), int(a[2]), int(a[3]) if len(a) > 3 else 1)
         sys.exit(1 if r else 0)
     elif a[0] == "open": cmd_open(int(a[1]))
+
+
+def cmd_wall(L):
+    """Is 'every other cell dead' kept by gump's rule itself, or is it a wall that the rule would break?
+    For every lattice cell outside (vessel + its coin cells): the number of its 12 neighbours inside that set
+    (quotient by the single period).  A cell with >= 4 can be born from the model's own cells."""
+    global FAMILY
+    for kind, fam, cellsf, v in (("line", is_line, line_cells, (0, 2 * L, -2 * L)),
+                                 ("row", is_row, row_cells, (L, -L, 0))):
+        if kind == "row" and L % 2: continue
+        FAMILY = fam
+        canon = canon_cyl(v)
+        cells = cellsf(L)
+        roles = classify(cells, L)
+        inside = {canon(p) for p in cells} | {canon(q) for r in roles for kk in ("coin1", "coin2") for q in r[kk]}
+        cnt = {}
+        for p in inside:                                   # candidates: all neighbours of the set
+            for q in nbrs(p):
+                c = canon(q)
+                if c in inside: continue
+                cnt[c] = sum(1 for w in nbrs(q) if canon(w) in inside)
+        by_layer = {}
+        for c, n in cnt.items():
+            s = sum(c)
+            by_layer.setdefault(s, []).append(n)
+        print(f"{kind} L={L}: cells outside (vessel + coins), by layer s (vessel layer is s=1): max number of neighbours inside the set")
+        for s in sorted(by_layer, reverse=True):
+            mx = max(by_layer[s]); n4 = sum(1 for n in by_layer[s] if n >= 4)
+            print(f"    s={s:+d}: {len(by_layer[s]):3d} cells, max {mx}, cells with >= 4 (can be born): {n4}"
+                  + ("   <-- in the vessel's own layer: the model needs a WALL here" if s == 1 and n4 else ""))
+        # one oracle step from 'vessel full, all coins alive' on a torus that realises the vessel
+        k = 2 if (kind == "line" and L == 4) or (kind == "row" and L == 4) else 1
+        H = (2 * L if kind == "line" else L) * k
+        m = oracle.masks(H); ct = canon_torus(H)
+        cl = cellsf(L, L * k); rl = classify(cl, L * k)
+        h = np.zeros((H, H, H), np.int8)
+        for p in cl: h[ct(p)] = 1
+        for r in rl:
+            for kk in ("coin1", "coin2"):
+                for q in r[kk]: h[ct(q)] = 1
+        n1 = oracle.step(h, m)
+        ins = {ct(p) for p in cl} | {ct(q) for r in rl for kk in ("coin1", "coin2") for q in r[kk]}
+        born1 = [c for c in map(tuple, np.argwhere(n1 == 1)) if c not in ins]
+        lay = lambda c: next(s for s in (1, 3, 5, -1, -3, -5, -7, 7) if (sum(c) - s) % H == 0) if H > 8 else None
+        inl = [c for c in born1 if (sum(c) - 1) % H == 0] if H >= 12 else born1
+        print(f"    oracle.step (torus H={H}) from 'vessel full, all coins alive': {len(born1)} cells born outside the set"
+              f", of which in the vessel's layer (s = 1 mod H): {len(inl)}")
+
+
+if __name__ == "__main__" and sys.argv[1] == "wall":
+    cmd_wall(int(sys.argv[2]))
