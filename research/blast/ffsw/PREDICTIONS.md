@@ -244,3 +244,9 @@ against the 12.64 seen.
 ## Block 19 (09:18 UTC; `qperturb.py` on the second 96-cell seed, 215)
 
 40. Redraw ratio at j = 2 in [0.012, 0.05] (seed 213: 0.024): **75%**.
+| 40. second 96-cell seed: redraw ratio at j = 2 in [0.012, 0.05] | 75% | **true**: 0.030 |
+
+## Block 20 (09:19 UTC; eight more 96-cell splitting replications, seed 81, alongside seed 71)
+
+41. All twenty-eight replications pooled by the ln of the mean rate: within two errors of 19.7405: **55%**; within
+    two errors of the chain's plain running 19.675 ± 0.071: **65%**.

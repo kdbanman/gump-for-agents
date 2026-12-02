@@ -410,7 +410,8 @@ The brief's alternatives, against the findings above:
   `data/qperturb_1_12_28.txt`, 150 death paths) the redraw ratios are 0.56, 0.46, **0.050, 0.032** at j = 0 … 3 and
   the flip-one ratios 0.99, 0.97, 0.91, 0.97 (± 0.05 at j = 3, where q is 0.0018); on the 96-cell tube
   (`data/qperturb_1_17_32.txt`, 100 paths) 0.55, 0.40, **0.024**, and at j = 3 no clone of 200,000 died (ratio below
-  0.03), flip-one 0.99, 0.95, 0.88, 0.71 ± 0.08. [measured] The deepest real layer carries a growing share of the
+  0.03), flip-one 0.99, 0.95, 0.88, 0.71 ± 0.08; the second 96-cell seed (`data/qperturb_1_17_32_s215.txt`) 0.53,
+  0.51, **0.030** and again no clone dying at j = 3. [measured] The deepest real layer carries a growing share of the
   death chance: at the state that fixes the boom a factor 8, 20, 41 at 63, 84, 96 cells (one wide face, two tubes),
   about e^(0.05 A) — a quarter of the price per cell sits, at that moment, in layer 4 alone.
   [measured; errors about 2% on the flip ratios and 8% on the redraw ratio at j = 3 (counting)] The deepest real
