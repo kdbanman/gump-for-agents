@@ -96,3 +96,24 @@ functions with V = its slope; the hull's rising slope (0.2119, 0.2147, 0.2166) m
 28. V of the wrapped 63-cell face is BELOW V of the hull face of 63 cells although the wrapped face lives shorter
     (13.16 against 13.63): **35%**. (If V_hull(63) < V_wrapped(63) the hull's longer life at 63 cells is in C and in
     the change of the functions, not in the price.)
+
+## Block 5 (06:14 UTC): 108 cells, written after 84 cells was scored and before any 108-cell row existed
+
+Scored so far (63 and 84 cells seen; wrapped faces and 108, 135 cells not): pure collapse fails (63 → 84: 17.42
+measured kernel, 17.75 Gaussian functions; anchor 18.141); rule H 17.783, H' 17.805 (−0.36, −0.34: forecast 19
+false by 0.06). Found after scoring: below p ≈ 6 the rows are the same at equal POPULATION on 45 and 63 cells
+(E[p'|p] within 2%, P(0|p) within 4%), not at equal density, so H stretched the small-number defect (θ(1) = 0,
+θ(2) = 0.34, θ(3) = 0.50) over too many rows. Transferring the 63-cell rows at equal p below p_c = 11 gives 17.944
+(−0.20; "H2", post hoc, not a forecast); with the 45-cell rows instead 17.651: the thin rows still move with the
+face (g at p = 8: 1.182 at 45 cells, 1.207 at 63).
+
+Rule H4 (fixed now, for 108 and 135 cells): rows p ≤ 5 from the 63-cell face at equal population; rows 6 ≤ p < p_c
+from the 63-cell functions at equal density; rows p ≥ p_c the target's own living-state rows (≥ 2,000 counts);
+Gaussian steps; minus the 63-cell offset (+0.010).
+
+29. H4 at 108 cells within 0.50 of 23.339: **55%**; within 0.20: **20%**; below the anchor: **85%**.
+30. H4's slope between 84 and 108 cells (H4 at 84 computed by the same rule) within 0.010 of gump's 0.2166: **40%**.
+31. θ(x) from living rows at 108 cells agrees with 84 cells within 0.006 at x = 0.25, 0.30, 0.35, 0.40: **65%**
+    (63 against 84: 0.009, 0.002, 0.001, 0.002).
+32. Stationary variance per cell s² at 84, 108, 135 cells (0.519, 0.460, 0.436 at 30, 45, 63; 84: 0.4232 from the
+    PK line): 108 in [0.412, 0.420] **60%**; 135 in [0.405, 0.416] **60%**.
