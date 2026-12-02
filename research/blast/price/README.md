@@ -565,7 +565,7 @@ $F routes 7 9 11 w48 w63; $F boom 9 11 w48 w63; $F hroutes 11 13 15 17; $F mv 11
 # fixed laws, the chimeras, the rim mix
 for q in 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do sh research/blast/price/run_q$q.sh; done
 P=research/blast/price; python3 $P/pool.py fR13 bR13 cR13; python3 $P/pool.py oR13 fR13 nR13; python3 $P/pool.py gR84 xR84 yR84
-python3 $P/pool.py zR84 gR84 sR84; python3 $P/pool.py kR84 uR84 jR84; python3 $P/pool.py rR84 kR84 qR84; python3 $P/pool.py eR15 bR15 dR15
+python3 $P/pool.py zR84 gR84 sR84; python3 $P/pool.py kR84 uR84 jR84; python3 $P/pool.py rR84 kR84 qR84; python3 $P/pool.py eR15 bR15 dR15; python3 $P/pool.py pR108 tR108 lR108
 python3 $P/pool.py iR11 R11 hR11      # R11's order-4 histogram is summed to order 3
 python3 $P/fx.py vee o13:11 z84:w63 r84:w63 i11 m63; python3 $P/fx.py account o13:11 z84:w63 r84:w63
 python3 $P/fx.py seedslopes; python3 $P/rimlaw.py 11 13p; BASE5=w63 python3 $P/fx.py pred r84 p108
