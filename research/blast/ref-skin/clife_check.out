@@ -6,3 +6,5 @@ hull 9 2: A=90 M=108; 150 random (x, w) lanes against oracle.step: 0 differ
 hull 9 2 MUTANT: A=90 M=108; 150 random (x, w) lanes against oracle.step: 18 differ
 hull 9 1: A=45 M=99; 150 random (x, w) lanes against oracle.step: 0 differ
 hull 9 1 MUTANT: A=45 M=99; 150 random (x, w) lanes against oracle.step: 20 differ
+hull 9 1: 150 generations x 3 lanes, lane stepper against oracle.step: 0 differing states; final populations {0: 24, 777: 22, 2047: 30}
+hull 9 3: 150 generations x 3 lanes, lane stepper against oracle.step: 0 differing states; final populations {0: 67, 777: 77, 2047: 67}

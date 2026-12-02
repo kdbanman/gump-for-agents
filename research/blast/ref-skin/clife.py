@@ -158,7 +158,34 @@ def run(R, d, gens, seed, p=0.42):
               f"{dict(sorted(pops.items(), reverse=True))}: {cells}")
 
 
+def trajcheck(R, d, T=150, seed=5):
+    """The run loop's coin writing and stepping against oracle.step along 150-generation trajectories of 3 lanes."""
+    ln = Lanes(R, d)
+    st = HullStepper(R, ln.real, ln.coin)
+    rng = np.random.default_rng(seed)
+    S = np.zeros((ln.A + ln.M + 1, W), np.uint64)
+    X0 = rng.random((ln.A, L)) < 0.35
+    S[:ln.A] = pack(X0)
+    lanes = [0, 777, 2047]
+    xs = {j: sum(1 << i for i in range(ln.A) if X0[i, j]) for j in lanes}
+    bad = 0
+    for g in range(T):
+        Wb = rng.random((ln.M, L)) < 0.42
+        S[ln.A:ln.A + ln.M] = pack(Wb)
+        S[:ln.A] = ln.step(S)
+        Y = unpack(S[:ln.A])
+        for j in lanes:
+            w = sum(1 << i for i in range(ln.M) if Wb[i, j])
+            xs[j] = st.next(xs[j], w)
+            bad += xs[j] != sum(1 << i for i in range(ln.A) if Y[i, j])
+    pops = {j: bin(xs[j]).count("1") for j in lanes}
+    print(f"hull {R} {d}: {T} generations x 3 lanes, lane stepper against oracle.step: {bad} differing states; "
+          f"final populations {pops}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "traj":
+        trajcheck(int(sys.argv[2]), int(sys.argv[3])); sys.exit()
     if sys.argv[1] == "check":
         check(int(sys.argv[2]), int(sys.argv[3]))
     else:
