@@ -7,3 +7,8 @@ R=11 d=2: ofHull real 126, coins 150; of those coins, real in A: 123, real in B:
 R=11 d=3: ofHull real 201, coins 156; of those coins, real in A: 120, real in B: 120; ofHull real cells reading one of them: A 108, B 108; ofHull real cells that are coins in B: 0
 R=11 d=4: ofHull real 276, coins 162; of those coins, real in A: 123, real in B: 144; ofHull real cells reading one of them: A 111, B 132; ofHull real cells that are coins in B: 0
 hull R=5 d=4, 300 lives from a 0.35 soup, coins 0.42: {'death': 297, 'firewall_then_death': 1, 'frozen': 0, 'cap': 2}; mean length of ended lives 50.7
+hull R=7 d=4, 100 lives from a 0.35 soup, coins 0.42: {'death': 100, 'firewall_then_death': 0, 'frozen': 0, 'cap': 0}; mean length of ended lives 650.4
+
+real	5m3.436s
+user	1m33.769s
+sys	0m0.080s

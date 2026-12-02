@@ -440,8 +440,49 @@ def mutant_step(h, m, birth=oracle.BIRTH, survive=oracle.SURVIVE):
     return new
 
 
+def surv_check(lists):
+    """max over living x and t <= 400 of P_x(T > t) / r^t, against the constants of the four rate theorems."""
+    specs = [("torus 1 0 1 1", 3, 45, 0.62), ("torus 1 0 1 2", 3, 59, 0.57), ("torus 1 0 1 3", 3, 217, 0.62),
+             ("hull 1 1", 3, 36, 0.48)]
+    full = oracle_tables(lists, [t for t, *_ in specs])
+    for tag, F, C, r in specs:
+        rows = full[tag]
+        M = len(lists[tag][1])
+        P, den = kernel_int(rows, M)
+        n = len(rows)
+        Q = np.zeros((n, n))
+        for x in range(n):
+            if x % (1 << F):
+                for y, v in P[x].items():
+                    if y % (1 << F):
+                        Q[x, y] = v / den
+        s = np.array([1.0 if x % (1 << F) else 0.0 for x in range(n)])
+        worst = 0.0
+        for t in range(401):
+            worst = max(worst, float((s / r ** t).max()))
+            s = Q @ s
+        print(f"{tag}: max_x,t<=400 P_x(T > t) / {r}^t = {worst:.3f} (Lean's constant {C})")
+
+
+def thin4(lists):
+    """The thin wrapped face at d = 4 (notes, section 6: lambda = 0.9287984539, at the face or at the empty skin)."""
+    tag = "torus 1 0 1 4"
+    full = oracle_tables(lists, [tag])
+    rows = full[tag]
+    M = len(lists[tag][1])
+    A = len(lists[tag][0])
+    chain_rate(rows, M, 3, f"{tag} face chain (F = 3)")
+    chain_rate(rows, M, A, f"{tag} killed at the empty skin (F = A = {A})")
+
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what == "surv":
+        lists, *_ = parse_eval()
+        surv_check(lists); return
+    if what == "thin4":
+        lists, *_ = parse_eval()
+        thin4(lists); return
     lists, full, samp, red = parse_eval()
     if what in ("sets", "all"):
         check_sets(lists)

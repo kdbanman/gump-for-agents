@@ -333,6 +333,35 @@ The brief's alternatives, against the findings above:
   are. And path-space samplers of the dice (`research/blast/noisy/`, `split-hull/`), which reached ± 0.010 on the
   84-cell hull face with about a thousand replications, limited by a heavy-tailed law of single replications.
 
+## The 120-cell tube: what this means for it and what would settle it [arithmetic on the project's numbers]
+
+The question: on (1,18),(0,40) the card reads 24.5086 ± 0.0169 (3,494 deaths, 8 seeds) and its CPU code `fr.c` 24.594 ±
+0.040 (613 deaths, 12 seeds, interim of 2026-11-20): 0.085 ± 0.043 apart, 2.0 errors. The line through the 84-, 96-
+and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 24.550; pooled, 24.521 ± 0.016.
+
+- **Splitting on this chain will not decide it.** Plain running needs e^24.55 face-generations per death (2.3 × 10¹⁰
+  slab-generations); an error of ± 0.02 is about 2,500 deaths, 6 × 10¹³ slab-generations. On one core of this machine
+  that is about 10³ core-hours, so a method would need a variance gain near 10³ to settle it in an hour. The gains
+  available (Result 6) are ≤ 2.8 for the coordinates already built and ≤ 4.3 for a 16-clone ladder at 84 cells, not
+  growing from 63 to 84 cells; even the exact committor's ceiling at a fixed level falls with the face (θ = e^−8:
+  127 → 61; θ = e^−6: 29 → 23, from 63 to 84 cells), because the climb gets steeper per generation [measured at two
+  sizes; the 96-cell row was stopped, see below].
+- **What settles it is exposure on an independent code.** To call the 0.085 real at 3 combined errors (≤ 0.028) with
+  the card's error as it is, the CPU code needs ± 0.022, about 2,000 deaths (1,400 more than it had); at 4 errors,
+  ± 0.013, about 6,000 deaths. `fr.c` runs 1.9 × 10⁷ replica-generations per second per thread at 126 cells on an idle
+  machine (its README), about 3 deaths of the 120-cell tube per thread-hour (half that when the machine is shared):
+  1,400 more deaths are about 450 idle thread-hours (a 64-thread server for 7 hours), 5,400 are about 1,750. The card
+  made 3,494 deaths in 24 card-hours (about 145 an hour); an independent code on the card would reach 2,000 deaths in
+  about 14 card-hours. This program (`ffsw dens`, validated bit for bit on (1,18),(0,40), 1,000 generations) is a third
+  code; at about 1.5 × 10⁷ lane-generations per second per core at 120 cells (interpolated between 63 and 240 cells,
+  not timed) it makes about 2.5 deaths per core-hour: no faster.
+- **A cheaper first check [conjectured useful]:** the codes agree where both are precise (63 cells: 13.1607 ± 0.0017
+  against 13.1622 ± 0.0007; the 84-cell wide face +0.0055 ± 0.0046; the 96-cell tube −0.005 ± 0.008), so a real
+  difference at 120 cells would have to come from something specific to that lattice or size (geometry of the twist
+  K = 18 with D = 40, a counter or buffer width, death bookkeeping on long lives). Each code's stepper against
+  `reference/oracle.py` on (1,18),(0,40) (this program passes) and each code's death-and-exposure bookkeeping on one
+  shared set of recorded lives would rule those out in minutes, leaving chance (2.0 errors) as the explanation.
+
 ## State and next steps (successor, kept current; last update in the commit message)
 
 **Running** (one process each; outputs under `research/scratch/blast/ffsw/out/` and `out2/`, nothing tracked until a

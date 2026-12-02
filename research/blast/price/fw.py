@@ -91,7 +91,7 @@ def interp_rows(L, u):
 
 
 def scale1(K1, A2):
-    A1 = K1.shape[0] - 1; L = np.log(K1); r = A1 / A2; K2 = np.zeros((A2 + 1, A2 + 1)); K2[0, 0] = 1
+    A1 = K1.shape[0] - 1; L = np.log(np.maximum(K1, 1e-300)); r = A1 / A2; K2 = np.zeros((A2 + 1, A2 + 1)); K2[0, 0] = 1
     w = np.arange(A2 + 1) * r; j = np.minimum(np.floor(w).astype(int), A1 - 1); g = w - j
     for p2 in range(1, A2 + 1):
         row = interp_rows(L, p2 * r); col = (1 - g) * row[j] + g * row[j + 1]
@@ -114,7 +114,7 @@ def qsd2(T, iters=6000):
 
 
 def scale2(T1, A2):
-    A1 = T1.shape[0] - 1; L = np.log(T1); r = A1 / A2; T2 = np.zeros((A2 + 1,) * 3)
+    A1 = T1.shape[0] - 1; L = np.log(np.maximum(T1, 1e-300)); r = A1 / A2; T2 = np.zeros((A2 + 1,) * 3)
     w = np.arange(A2 + 1) * r; j = np.clip(np.floor(w).astype(int), 1, A1 - 1); g = w - j     # rows/cols >= 1 (extrapolating below 1)
     j0 = np.minimum(np.floor(w).astype(int), A1 - 1); g0 = w - j0                                # last index: 0 allowed
     for a in range(1, A2 + 1):
@@ -125,9 +125,11 @@ def scale2(T1, A2):
     return T2
 
 
-def minpath(K, pi, lamA):
+def minpath(K, pi, lamA, rel=False):
     """Cheapest path basin (p >= lamA, cost -ln pi) -> 0 through the first-order chain; returns (cost, path, step costs)."""
     A = K.shape[0] - 1; C = -np.log(np.maximum(K, 1e-300)); d = np.full(A + 1, np.inf); prev = np.full(A + 1, -1)
+    pi = np.array(pi, float)
+    if rel: C = C - C.min(1, keepdims=True); pi = pi / pi.max()      # costs relative to each row's most likely transition
     for p in range(lamA, A + 1): d[p] = -math.log(max(pi[p], 1e-300))
     for _ in range(A + 2):
         nd = d[:, None] + C; nd[:, lamA:] = np.inf                      # after leaving the basin never return to it
@@ -202,8 +204,10 @@ def cmd_tab(Rs):
 def cmd_path(Rs):
     for R in Rs:
         D = load(R); A = D['A']; K = kernel1(D['H2']); pi, d = qsd1(K)
-        c, path, steps = minpath(K, pi, D['lamA'])
-        print(f'== R {R} A {A}: ln tau {-math.log(d):.4f} = {-math.log(d) / A:.4f} A; cheapest path cost {c:.4f} = {c / A:.4f} A')
+        c0, path0, steps0 = minpath(K, pi, D['lamA'])
+        print(f'== R {R} A {A}: ln tau {-math.log(d):.4f} = {-math.log(d) / A:.4f} A; cheapest path by -ln K (as forecast 6 defined it): cost {c0:.4f} = {c0 / A:.4f} A, path ' + '-'.join(str(x) for x in path0))
+        c, path, steps = minpath(K, pi, D['lamA'], True)
+        print(f'   cheapest path by cost relative to each row\'s mode (the large-deviation cost): {c:.4f} = {c / A:.4f} A')
         print('   path (population): ' + ' -> '.join(str(x) for x in path))
         print('   path (density):    ' + ' -> '.join(f'{x / A:.3f}' for x in path))
         print('   step costs:        start ' + ', '.join(f'{s:.3f}' for s in steps) + '    per cell: ' + ', '.join(f'{s / A:.4f}' for s in steps))
@@ -237,6 +241,54 @@ def cmd_gauss(R1, A2s):
         print(f'   A2 {A2:4d}: ln tau {-math.log(d):8.4f} ({-math.log(d) / A2:.4f} A2)')
 
 
+def mvfun(mvt):
+    x = mvt[:, 0]
+    def m(xx): xx = np.asarray(xx, float); return np.where(xx < x[0], mvt[0, 1] * xx / x[0], np.interp(xx, x, mvt[:, 1]))
+    def v(xx): xx = np.asarray(xx, float); return np.where(xx < x[0], mvt[0, 2] * xx / x[0], np.interp(xx, x, mvt[:, 2]))
+    return m, v
+
+
+def quasi(mvt, N=1500):
+    """The two prices of the Gaussian density map x' = m(x) + sqrt(v(x)/A) xi:
+    F1 = integral_0^x* 2 (m(x) - x) / v(x) dx  (diffusion form; x* = the fixed point of m);
+    F2 = min over x0 = x*, x1, ..., xn = 0 of sum (x_{i+1} - m(x_i))^2 / (2 v(x_i))  (discrete time, Bellman-Ford on N points).
+    Also lam0 = 2 (g - 1) / w at the lowest rows, the branching price per live cell."""
+    m, v = mvfun(mvt); xs = np.linspace(0, 1, N + 1)[1:]; mm = m(xs); vv = np.maximum(v(xs), 1e-9)
+    dr = mm - xs; pos = np.where((dr[:-1] > 0) & (dr[1:] <= 0))[0]; istar = int(pos[-1]) if len(pos) else int(np.argmax(dr <= 0))
+    lam = 2 * dr / vv; F1 = float(np.sum(np.clip(lam[:istar + 1], None, None)) / N)
+    # Bellman-Ford towards 0: d[j] = cheapest cost from xstar to xs[j]; target x = 0 (node -1)
+    xa = np.concatenate([[0.0], xs]); d = np.full(N + 1, np.inf); d[istar + 1] = 0.0
+    C = (xa[None, :] - mm[:, None]) ** 2 / (2 * vv[:, None])              # from xs[i] (row i) to xa[j]
+    for _ in range(400):
+        nd = (d[1:, None] + C).min(0); nd[istar + 1:] = np.minimum(nd[istar + 1:], d[istar + 1:]); upd = nd < d - 1e-13
+        if not upd.any(): break
+        d = np.where(upd, nd, d)
+    return F1, float(d[0]), float(xs[istar]), lam, xs
+
+
+def cmd_quasi(Rs):
+    for R in Rs:
+        D = load(R); A = D['A']; t = mv(D['H2'], 2000); F1, F2, xstar, lam, xs = quasi(t)
+        lo = [r for r in t if 0.08 <= r[0] <= 0.25]
+        g = np.mean([r[1] / r[0] for r in lo]); w = np.mean([r[2] / r[0] for r in lo])
+        print(f'== R {R} A {A}: fixed point of m at x* = {xstar:.4f}; F1 = integral 2(m-x)/v = {F1:.4f}; F2 (discrete-time cheapest path) = {F2:.4f}; '
+              f'thin face (x in 0.08..0.25): g = {g:.4f}, w = {w:.4f}, 2(g-1)/w = {2 * (g - 1) / w:.4f}; rows from x = {t[0, 0]:.3f}')
+        print('   x: lambda(x) = 2(m-x)/v :  ' + '  '.join(f'{x:.2f}:{np.interp(x, xs, lam):.3f}' for x in (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5)))
+
+
+def cmd_mv(Rs):
+    T = {R: mv(load(R)['H2'], 2000) for R in Rs}
+    print('x      ' + '   '.join(f'm,v,g-1,w,lam (R {R})'.ljust(38) for R in Rs))
+    for x in (0.03, 0.05, 0.08, 0.1, 0.125, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75):
+        s = f'{x:.3f}  '
+        for R in Rs:
+            t = T[R]
+            if x < t[0, 0] or x > t[-1, 0]: s += ' ' * 41; continue
+            m = np.interp(x, t[:, 0], t[:, 1]); v = np.interp(x, t[:, 0], t[:, 2])
+            s += f'{m:.4f} {v:.4f} {m / x - 1:+.4f} {v / x:.4f} {2 * (m - x) / v:+.4f}   '
+        print(s)
+
+
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'tab': cmd_tab([int(x) for x in sys.argv[2:]])
@@ -244,3 +296,5 @@ if __name__ == '__main__':
     elif mode == 'scale': cmd_scale(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])
     elif mode == 'scale2': cmd_scale(int(sys.argv[2]), [int(x) for x in sys.argv[3:]], True)
     elif mode == 'gauss': cmd_gauss(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])
+    elif mode == 'quasi': cmd_quasi([int(x) for x in sys.argv[2:]])
+    elif mode == 'mv': cmd_mv([int(x) for x in sys.argv[2:]])
