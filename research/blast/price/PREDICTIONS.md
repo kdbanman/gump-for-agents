@@ -324,3 +324,8 @@ pooled wrapped 0.2079.
 
 81. V of the second wrapped 63-cell seed's law (`fx.py vee m63`, 84 → 108) within 0.002 of 0.2059: **60%**; with both
     seeds, V(hull 63) − V(wrapped 63) at 84 → 108 (pooled hull 0.2084) between 0.001 and 0.004: **60%**.
+
+## Block 24 (successor, 10:08 UTC): a third seed of the 84-cell hull law (`run_q14.sh`), before it runs
+
+82. V of the third seed's law (`fx.py vee n13:11`, 84 → 108) within 0.002 of the two-seed 0.2116: **65%**; the
+    three-seed hull V minus the two-seed wrapped V (0.2079) between 0.002 and 0.005: **65%**.
