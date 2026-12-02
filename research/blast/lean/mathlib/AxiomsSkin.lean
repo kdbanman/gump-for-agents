@@ -14,6 +14,7 @@ import GumpMath.SkinUniqueSmall
 import GumpMath.SkinTorus1014FwUnique
 import GumpMath.SkinDice
 import GumpMath.SkinDeaf
+import GumpMath.SkinDeafB
 import GumpMath.SkinDepthSmall
 import GumpMath.SkinMarg
 import GumpMath.SkinDiceAll
@@ -137,3 +138,6 @@ open Gump Gump.Skin
 #print axioms Skin.ring_deaf
 #print axioms Skin.hull54_deaf
 #print axioms Skin.hull75_deaf
+#print axioms Skin.next_mod
+#print axioms Skin.deaf_iff_upTo
+#print axioms Skin.deafKillB_eq

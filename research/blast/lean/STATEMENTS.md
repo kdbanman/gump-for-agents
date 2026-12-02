@@ -3135,6 +3135,15 @@ theorem hull5_pd_dice2 (x y : Fin (2 ^ (ofHull 5 1).A)) : (ofHull 5 1).Pd (ρB 1
 - **Meant to be:** The same on larger faces.
 - **Difference:** `ofHull 5 1` (18 cells) against `Dice.hull 5`, `ofHull 7 1` (30 cells) against `Dice.hull 7` (`hull7_pd_dice2`), and `ofTorus 2 0 2 1` (12 cells) against `Dice.torus 2 0 2` (`torus202_pd_dice2`), at ρ₁ = 11/25, ρ₂ = 21/50; kernel checks of the tables only (no sum over states or coin patterns is evaluated).
 
+### `deaf_iff_upTo` (`mathlib/GumpMath/SkinDeafB.lean`)
+
+```lean
+theorem deaf_iff_upTo {x : ℕ} (hx : x < 2 ^ K.A) : K.Deaf x ↔ deafUpTo K (2 ^ K.A + 1) x = true
+```
+
+- **Meant to be:** The next closed set has a checkable test.
+- **Difference:** For a state x < 2^A: `Deaf x` iff the first 2^A + 1 steps of its all-tails orbit are coin-proof for every coin pattern below 2^M (pigeonhole on the orbit; `next_mod`: the next state reads only the coin bits below M). `deafKillB_eq`: the Boolean test "face dead or deafUpTo" equals `deafKill` on the states. The bound 2^A + 1 is what the proof needs, not what a certificate should evaluate (a certificate would supply the orbit's period).
+
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 
 ### `tape_run` (`Gump/Tape.lean`)

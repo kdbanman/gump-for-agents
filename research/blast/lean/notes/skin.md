@@ -231,7 +231,7 @@ Next steps, in the order of what they would buy:
 
 New files: `mathlib/GumpMath/SkinKill.lean`, `SkinKillCert.lean`, `SkinDepth.lean`, `SkinTorus1014Fw.lean` with
 `SkinTorus1014FwData.lean`, `SkinHullFrozen.lean`, `SkinCorner.lean`, `SkinUnique.lean`, `SkinUniqueSmall.lean`,
-`SkinTorus1014FwUnique.lean`, `SkinDice.lean`, `SkinMarg.lean`, `SkinDiceAll.lean`, `SkinMarg2.lean`, `SkinMarg2More.lean`, `SkinDeaf.lean`,
+`SkinTorus1014FwUnique.lean`, `SkinDice.lean`, `SkinMarg.lean`, `SkinDiceAll.lean`, `SkinMarg2.lean`, `SkinMarg2More.lean`, `SkinDeaf.lean`, `SkinDeafB.lean`,
 `SkinDepthSmall.lean`; `skin_fwcert.py`, `skin_frozen.py`, `skin_unique.py`; rows in
 `statements_skin.json` (sections "The chain killed at a closed set …" to "Item 4 …"), theorems in `AxiomsSkin.lean`. Nothing of sections 1 to 8 was changed. Labels as above: **[proved]** = kernel-checked
 Lean theorem (kernel tier only, `decide +kernel`, standard axioms); **[measured]** = exact or floating-point
@@ -346,8 +346,9 @@ it. The natural candidate is D = {x : along the all-tails orbit x = x₀, x₁, 
 deaf), `Layered.deaf_of_band` (dead-band states are deaf), `deafKill_closed` ("face dead or deaf" is closed
 whenever a dead face stays dead), `fw_le_deaf` (it contains the firewall chain's killing set), `vcube_deaf` (the
 vertex cube is deaf, every odd R ≥ 7), `ring_deaf` (the ring of §3, every odd R ≥ 5, d ≥ 4), `hull54_deaf`,
-`hull75_deaf`. `deafKill` uses classical decidability; a kernel-checkable test would
-follow the all-tails orbit until it repeats (finite skin), not written. Whether λ < 1 for that chain on hull
+`hull75_deaf`. `deafKill` uses classical decidability; `SkinDeafB.lean` gives the kernel-checkable test:
+`deaf_iff_upTo` (x < 2^A is deaf iff the first 2^A + 1 all-tails steps are coin-proof for every pattern below
+2^M: the orbit repeats within 2^A + 1 steps) and `deafKillB_eq`. Whether λ < 1 for that chain on hull
 skins is open.
 
 **Other skins for hull faces** [measured, SAT, `skin_frozen.py surround`; not in Lean]. Two other skins under
