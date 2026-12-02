@@ -2035,6 +2035,24 @@ theorem lntau_1_50 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ 
 - **Meant to be:** PROOF.md Theorem 1′: rate 3.870 at ε = 1/50.
 - **Difference:** Same rate (ln 47.95 = 3.8702), certificate (959/20, 199/5), every L ≥ 1, ρ1²ρ2 ≥ 49/50.
 
+### `surv_full_le` (`mathlib/GumpMath/RowLifeET.lean`)
+
+```lean
+theorem surv_full_le (t : ℕ) : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).survival (Pi.single fullL 1) t ≤ (1 - ((((1 - ρ1) ^ 2 * (1 - ρ2)) ^ L : ℚ) : ℝ)) ^ t
+```
+
+- **Meant to be:** (used for E T < ∞) from every non-empty state the line dies next with probability ≥ β^L.
+- **Difference:** P_full(T > t) ≤ (1 − β^L)^t, the survival of the killed chain from the point mass at the full line.
+
+### `ET_full_ge` (`mathlib/GumpMath/RowLifeET.lean`)
+
+```lean
+theorem ET_full_ge {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hL3 : 3 ≤ L) : 1 / (8 * ((2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L * (1 + L / 4))) ≤ ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime (Pi.single fullL 1)
+```
+
+- **Meant to be:** PROOF.md Theorem 1: from the full line … E T ≥ (2ε)^{−L}/(8(1 + L/4)).
+- **Difference:** Same, for every L ≥ 3, 0 ≤ ρ1, ρ2 < 1, ρ1²ρ2 ≥ 4/5; E_full T is the killed chain's `lifetime` of the point mass at the full line (Σ_t P_full(T > t), summable by `surv_full_le`).
+
 ## The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)
 
 ### `row_step_Y` (`mathlib/GumpMath/RowLifeKagome.lean`)

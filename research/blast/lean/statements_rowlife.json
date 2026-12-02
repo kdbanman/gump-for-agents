@@ -216,6 +216,16 @@
     "lntau_1_50",
     "PROOF.md Theorem 1′: rate 3.870 at ε = 1/50.",
     "Same rate (ln 47.95 = 3.8702), certificate (959/20, 199/5), every L ≥ 1, ρ1²ρ2 ≥ 49/50."
+   ],
+   [
+    "surv_full_le",
+    "(used for E T < ∞) from every non-empty state the line dies next with probability ≥ β^L.",
+    "P_full(T > t) ≤ (1 − β^L)^t, the survival of the killed chain from the point mass at the full line."
+   ],
+   [
+    "ET_full_ge",
+    "PROOF.md Theorem 1: from the full line … E T ≥ (2ε)^{−L}/(8(1 + L/4)).",
+    "Same, for every L ≥ 3, 0 ≤ ρ1, ρ2 < 1, ρ1²ρ2 ≥ 4/5; E_full T is the killed chain's `lifetime` of the point mass at the full line (Σ_t P_full(T > t), summable by `surv_full_le`)."
    ]
   ]
  },

@@ -4,7 +4,7 @@ Source: `research/blast/b2free/PROOF.md` (Theorems 1, 1′, 2, agent `b2free`), 
 `research/blast/ref-b2/REVIEW.md` (correct as stated for the closed-form chains; defect F1: L = 4 is not realised in the
 oracle's array torus). Files (all new): `mathlib/GumpMath/RowLifeDef.lean`, `RowLifeUpper.lean`, `RowLifePeierls.lean`,
 `RowLifeMain.lean`, `RowLifeQSD.lean`, `RowLifeRoot.lean`, `RowLifeSharp.lean`, `RowLifeCert.lean`, `RowLifeCor.lean`,
-`RowLifeUnique.lean` (the line); `RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`,
+`RowLifeUnique.lean`, `RowLifeET.lean` (the line); `RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`,
 `RowLifeKagomeQSD.lean`, `RowLifeKagomeUnique.lean` (the row); `RowLifePeriodic.lean`; `mathlib/AxiomsRowLife.lean`, `statements_rowlife.json`,
 this note.
 
@@ -21,7 +21,7 @@ dominant quasi-stationary law, and every quasi-stationary law has
     L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L²·ln(1/q))  ≤  ln τ  ≤  L·ln(1/β),
 
 ε = 1 − q, β = (1 − ρ1)²(1 − ρ2), τ = E_μ T. From the full line P(alive at t, dead at t + 1) ≤ (2ε)^L·(1 + L/4) at
-every t, every L ≥ 1 (`line_peierls2`). For 0 < ρ1, ρ2 the law is unique (`line_qsd_unique`). In the paper's "in
+every t, every L ≥ 1 (`line_peierls2`), and E_full T ≥ (2ε)^{−L}/(8(1 + L/4)) (`ET_full_ge`, `RowLifeET.lean`). For 0 < ρ1, ρ2 the law is unique (`line_qsd_unique`). In the paper's "in
 particular" form: ln τ ≥ L·ln(1/(2ε)) − 3 ln L − 2 (0.916·L − 3 ln L − 2 at ε = 1/5, `lntau_simple`), and for every
 η > 0, ln τ ≥ (ln(1/(2ε)) − η)·L for all large L (`lntau_rate`). **The lifetime grows exponentially in L.**
 
@@ -43,7 +43,7 @@ root bound slightly sharper (ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4)),
 closed form is about (§1, the referee's F1).
 
 Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
-`[propext, Classical.choice, Quot.sound]` for 67 theorems, `[propext, Quot.sound]` for `maxgap_overlap` and
+`[propext, Classical.choice, Quot.sound]` for 70 theorems, `[propext, Quot.sound]` for `maxgap_overlap` and
 `[propext]` for the two periodicity lemmas.
 Labels: **[proved]** = kernel-checked Lean theorem; **[measured]** = computed by a program. Not refereed.
 
@@ -127,7 +127,7 @@ site in `inE y`, `∑ x, P y x * ind (∀ i ∈ S, dry x i) ≤ ε ^ S.card`. Th
 |---|---|---|
 | Cor. 3 / Thm 1: from the full line P(T = t) ≤ (2ε)^L (1 + L/4), every t ≥ 1 | `line_peierls2 : … (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (t : ℕ) : ∑ y, (PL ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L * (1 + L / 4)` | same, every L ≥ 1 |
 | Thm 1′ (iii): 1 − λ ≥ β^L, ln τ ≤ L ln(1/β) | `lifetime_le` (every quasi-stationary law) | same |
-| Thm 1′ (i): P(T ≤ n) ≤ nδ₁ | `dead_le2` (P_full(dead at n), the dead line being absorbing: `dead_stays`) | same |
+| Thm 1′ (i): P(T ≤ n) ≤ nδ₁, E T ≥ 1/(8δ₁) | `dead_le2` (P_full(dead at n), the dead line being absorbing: `dead_stays`); `ET_full_ge` (E_full T ≥ (2ε)^{−L}/(8(1 + L/4)), summable by `surv_full_le`) | same |
 | Lemma 5 (a), (b) | `full_to_all`; `reach_full` (all coins heads for ⌊L/2⌋ generations) | same |
 | §4: unique quasi-stationary law, charging every state | `line_qsd_unique` (0 < ρ1, ρ2 < 1; through `KilledChain.one_class`) | same |
 | Thm 1′ (ii) | `lam_pow_ge`, `lntau_of_dead` (any δ ∈ (0, 1/4] with P_full(dead at n) ≤ nδ) | same |
@@ -175,7 +175,7 @@ the paper's 0.916, 1.504, 2.067, 2.888, 3.870, 4.585 (the same condition up to t
     lake build GumpMath.RowLifeSharp        # the line (RowLifeDef … Sharp; a few minutes, < 2 GB)
     lake build GumpMath.RowLifeKagomeQSD    # the row (RowLifeKagome … KagomeQSD)
     lake build GumpMath.RowLifeCert GumpMath.RowLifeCor GumpMath.RowLifeUnique GumpMath.RowLifeKagomeUnique
-    lake build GumpMath.RowLifePeriodic
+    lake build GumpMath.RowLifePeriodic GumpMath.RowLifeET
     lake env lean AxiomsRowLife.lean
     cd .. && python3 statements.py --check
     sh research/blast/lean/check.sh --mathlib   # from the repository root
