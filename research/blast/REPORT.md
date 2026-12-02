@@ -86,7 +86,7 @@ section).**
   unique on every wrapped face (one price per orientation) and on every hull face. In core Lean: the
   tape theorem, the gun's line, the clock from a single cell (exact period 4N + 2, on its cycle exactly from
   generation N − 2 for N ≥ 6), nine signals, the unzip and call laws, the readers, the beam, the divider. Not proved: the
-  limit of the price per cell and any lower bound.
+  limit of the price per cell and any lower bound (one for one-row faces came on 2026-12-02, below).
 - **Open problem 9 (r), why coins lengthen a face's life** (63 cells; two codes agree within 2σ on every number). Coins at
   each replaced layer's own mean density keep +0.53 of the fair coins' +0.65 to +0.68 at d = 1; coins that copy
   the layer's current state shorten the life (−0.43 to −0.45, −0.17 to −0.18); the gain vanishes at a coin bias of 0.19–0.20. The
@@ -94,10 +94,32 @@ section).**
   not survive the referee. One code, unrefereed: the equivalent coin bias is not a constant (0.16 to 0.385 by
   replacement and size); with every cell not on a face a fresh coin every generation, 0.385 gives gump's life at
   45 and 63 cells but not at 84 (−0.165 ± 0.043), and there the face dies differently. **A skin four layers
-  thick decides the rate**: with every cell from depth 4 down a fresh coin at gump's own density every generation,
+  thick nearly decides a hull face's rate**: with every cell from depth 4 down a fresh coin at gump's own density every generation,
   the 45- and 63-cell faces die at gump's rate (+0.004 ± 0.007, +0.016 ± 0.012; a second code: +0.007 ± 0.004,
   +0.013 ± 0.018) and in gump's way to within 1% (death from one cell the same; dips 0.2–0.5% more frequent and as
-  much less deadly); with three real layers they live 0.17 and 0.30 longer. Not measured beyond 63 cells.
+  much less deadly); with three real layers they live 0.17 and 0.30 longer. **Corrected and extended on 2026-12-02
+  [measured]:** on hull faces four layers leave a small excess, about +0.02 at 63 cells (+0.0216 ± 0.0056 over five
+  codes, 3.9σ), and are consistent with gump within 0.04 at 84 cells (brute force −0.011 ± 0.037; a second code
+  +0.030 ± 0.015); on wrapped faces four layers are not enough (+0.067 ± 0.009 at 63 cells, +0.122 ± 0.022 at 84) and
+  five are.
+
+**What the blast of 2026-12-02 added (details in the entry at the end of this report).**
+
+- **The first lower bound on a lifetime, for rows of cells [proved: on paper and refereed (`ref-b2`), and checked by
+  Lean's kernel (the Lean files not yet refereed)].** Gump's own rule on a ring of L cells along a line, or on a
+  kagome row over shared coins, with fresh coins beneath at density about 0.93 or more (0.96 on the row), lives exponentially long in
+  L: ln τ ≥ L·ln(1/(2ε)) − O(ln L) (0.916 per cell at the threshold ε = 1/5 of the line). Not for any face with six
+  in-layer neighbours per cell, and not at gump's densities, where these rows die in O(1) generations; for tubes of
+  the surrogate only a reduction to a finite game, which no exactly solvable block satisfies at any density scanned.
+- **How a hull face dies, on the four-layer skin chain [measured; unrefereed]: not by its noise.** The coins that
+  enter before a fall or a death are ordinary coins (two codes; at most about 3·10⁻⁴ nats per face cell against the
+  0.21 a death costs per cell), and a fall's own coins replayed on other living states do nothing. The warning is in
+  the face's own configuration: a death is decided over 15 to 25 generations, the size dependence is already in the
+  state ten generations before death, and the four real layers (the face and the three under it) carry 83–93% of the
+  warning (one code). So no tilt of the coins chosen without looking at the state can speed up the sampling [proved
+  bound], and setting every coin beneath the four layers dead, full or random moves ln τ by at most 0.13 at 45 cells
+  (about 0.3 at 63; 0.48 at 84 with every coin at 0.02): about 5% of the price per cell. That a face's death rate is
+  the escape rate of the thin shell's own deterministic chaos is conjectured.
 
 ## Second phase (after the usage reset at 11:00 UTC): additions, newest last
 
@@ -1005,6 +1027,8 @@ since been reproduced by the referee's code (below); the rest is one code.
   with the face), mostly through less deadly dips. Only with the face alone over coins under every face does death
   from one cell change (0.88–0.92). The wrapped face agrees (a new slab stepper, bit-exact against the oracle on a
   covering torus): four real layers +0.003 ± 0.005 (45 cells), +0.029 ± 0.023 (63); three, +0.15 and +0.25.
+  **Corrected 2026-12-02** (that day's entry, "A correction to the entry of 2026-11-24"): the 45-cell wrapped rows
+  counted frozen lanes, and four real layers are not enough on wrapped faces (five are); "the wrapped face agrees" is withdrawn.
 - [conjectured] **The reading.** The rate at which a face of gump dies, and the way it dies, are properties of the
   face and the three layers under it over a memoryless, uncorrelated bath at gump's density: a finite-depth object,
   and a finite Markov chain for each face. That it holds at larger faces is not measured (the excess at three
@@ -1065,3 +1089,286 @@ building): `sh research/blast/lean/check.sh --mathlib`, 193 s from 15:48:40 UTC,
 theorems printed by `#print axioms` in the core package, 221 in the Mathlib package, none beyond `propext`,
 `Classical.choice`, `Quot.sound`; `STATEMENTS.md` current (205 rows, now enforced by the check); the 2012 logs of
 sides 8 to 11 identical; the differential test passed; 1,307 of 1,307 catalogue objects certified. Not a fresh clone.
+
+## The blast of 2026-12-02
+
+**What was asked.** On 2026-12-02, after sharing a formally verified proof of a famous conjecture, the owner wrote to
+the PI (quoted in `PI.md`, "State"): "Explore it to your heart's content! Why I shared: - Empathy. I thought you'd
+like it. - Inspiration. Look at what's possible in the space of pure thought, language, and computation! Perhaps we
+can dare to be so ambitious here.", and allowed the day's usage to be brought to 95% before the reset. The brief
+(`BRIEF-2026-12-02.md`) also quotes the owner's word of 2026-11-18: "I want us to be _ambitious_ with our goals and
+swings". Agents from 04:12 UTC, one angle each: `ffs` and `ffs2` (rare-event splitting on the skin chain of hull
+faces, two independent codes), `ffsw` (wrapped faces and tubes), `four` (why four layers), `b2free`, `b2tube`,
+`b2drift` (the lower bound ln τ ≥ c·A by three routes), the Lean skin chain (`lean/notes/skin.md`) and `rh` (a map of
+the archive the owner shared). From about 05:35 UTC successors continued in the same directories from the READMEs,
+and two new agents started: `price` (where the hull face's constant comes from; a successor after it) and the row
+theorems in Lean (`lean/notes/rowlife.md`). Referees, each with its own code: `ref-b2`, `ref-four`, `ref-skin`; `ref-price` and
+`ref-rowlife` were at work while this entry was written. The PI's forecasts for the day are block 8 of
+`PREDICTIONS.md`, frozen at 04:25 UTC and scored by the PI.
+
+### What now stands
+
+Labels as everywhere in this report; "refereed" means a second agent attacked it with its own code; "[proved, Lean]"
+means checked by Lean's kernel (`sh research/blast/lean/check.sh --mathlib`, results at the end of this entry).
+
+**Proofs and Lean.**
+- [proved, on paper; refereed by `ref-b2`, no counterexample] **Exponential lifetime of a row of cells**
+  (`research/blast/b2free/PROOF.md`). Theorem 1: gump's rule on a ring of L cells of one orientation along a line of
+  a {111} layer, each cell's three cells beneath a fresh coin every generation; if ρ1²ρ2 ≥ 4/5 then
+  L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ ≤ L·ln(1/β) for every L ≥ 3 (ε = 1 − ρ1²ρ2, q = ρ1²ρ2,
+  β = (1 − ρ1)²(1 − ρ2)). Theorem 1′: sharper rates by certificates; the method reaches ε < (√2 − 1)/2 = 0.20711
+  (the referee's remark F-R1). Theorem 2: the same for a kagome row over gump's shared coins (two cells of one cube
+  read one coin), with ε̃ = (1 − 2ρ1²ρ2 + ρ1³ρ2²)^{1/2} ≤ 1/5, i.e. ρ ≥ 0.9647 at equal densities. Corollary 7: a
+  finite-size criterion for any process with block events of probability ≥ 124/125 (met by a real event only
+  trivially, F-R2). Proposition 6: on every face with six in-layer neighbours per cell, the one-step comparison that
+  certifies its own dead neighbours dies in O(ln A) generations at every coin density. The referee's three defects of
+  scope and wording: F1, the line of L = 4 cells is not realised in the oracle's torus (33,974 of 65,536 one-step
+  comparisons fail; the theorems hold for every L in the quotient by (0, 2L, −2L)); F2, "the line's threshold is
+  between 0.66 and 0.70" is conjecture, not measurement; F3, Corollary 7's independence is over the families
+  {O(·, n)}. Also: the kagome row is not a hull face's edge row (F-R4). Checks: `research/blast/b2free/README.md`;
+  the referee's, `research/blast/ref-b2/` (`geom.py`, `gen.py`, `exact.py`, `cert.py`).
+- [proved, Lean; the Lean files not yet refereed] **Theorems 1, 1′ and 2 machine-checked against `Gump.step`**
+  (`lean/mathlib/GumpMath/RowLife*.lean`, 18 modules; `lean/notes/rowlife.md`): `lntau_paper`, `line_peierls2`,
+  `lntau_row`, `lntau_cert` with instances at every rate of the paper's list, `lntau_wide` (ρ1²ρ2 ≥ 0.793 still gives
+  ln τ ≥ L·ln 2 − O(ln L)), `lntau_simple` and `lntau_rate` (ln τ ≥ (ln(1/(2ε)) − η)·L for large L), uniqueness of
+  the quasi-stationary law (`line_qsd_unique`, `row_qsd_unique`), and Corollary 7's comparison process for any row law
+  (`osp_peierls`, `osp_cor7`). The formalisation found no hole in the paper's proofs. Not formalised: Corollary 7's
+  domination of an arbitrary process, Proposition 6, the oracle's array torus. These are the first lower bounds on a
+  lifetime in the repository that the kernel has checked; they are about one-row faces at coin densities near 0.93
+  and above, where gump's 0.42–0.44 gives these rows ln τ = 0.42 and 0.49, flat in L (`b2free`, claim 6 [measured]).
+- [proved, on paper; refereed] **The tube: a reduction, not a theorem** (`research/blast/b2tube/PROOF.md`,
+  `PROOF2.md`; dice surrogate on tubes (1,1),(0,L)). Theorem R: if a finite block statement S(u, T, H, ε) holds with
+  ε ≤ (v − 1)/(v²(v + 1)) (at most φ⁻⁵ = 0.09017), then ln τ ≥ (ln v²/2u)·L − 3 ln L − C. Theorem B (oriented
+  percolation with only P(a set closed) ≤ ε^size known) and its sharpening B* (threshold 1/9), Lemma A, Lemma P,
+  Lemma M (good sets are closed under union, so the largest is found by deletion and nec ≤ ε*), Proposition L
+  (unconditional and only logarithmic: alive at time about 5.5·ln L with probability ½): all found correct by `ref-b2`.
+  Theorem B** (threshold 0.135 with a computer certificate, `python3 verifyB2.py exact 27/200 2 200`) is not refereed.
+  [computed, unrefereed beyond nec at 12 cells] **No exactly solvable block satisfies S at any coin density scanned**
+  (12 cells over 128 densities; 18 cells at four densities on (1,1) and 121 on the girth-one tube (1,0); 24 cells of
+  (1,0) at its best density, in integer arithmetic rounded up, so not a proof, where the deletion empties every
+  candidate set and every remaining state fails at ≥ 0.594). So there is no unconditional tube theorem at any coin
+  density. [measured] Monte Carlo lower bounds on the game's failure under trained adversaries: 0.1225 ± 0.0073 at
+  u = 12, 0.069 at u = 14 with the 12-cell players (`blockmc2.py`).
+- [proved, on paper; refereed] **Three no-go theorems for wrapped faces** (`research/blast/b2drift/PROOF.md`): a return
+  set with look-ahead T certifies at most O(T·√A) on wide faces (N1); frequency sets have no margin (N2); product
+  test functions give at most C·√A (N3). The reduction R to a block statement holds given a quoted planar fact, with a
+  threshold 10^(−12321) of no use in practice, as its author says.
+- [proved, Lean; refereed by `ref-skin`] **The skin chain is gump's rule** (`lean/mathlib/GumpMath/Skin*.lean`, 31
+  modules; `lean/notes/skin.md`): d real layers stepped by `Gump.step` over fresh independent coins; the referee
+  compared every (state, coin pattern) pair of the four certified skins and 120 random pairs on each of twelve larger
+  skins with `reference/oracle.py` (38,880 pairs, 0 differences; a mutant differs on 10,914). Four certified rates at coin bias 21/50 (thin wrapped face, d = 1, 2, 3: ln τ in
+  (0.9105163793, …94), (0.7879116403, …04), (0.9068830454, …55); hull face R = 1: (0.5991114581, …82)); the firewall
+  chain on the thin wrapped face at d = 4, ln τ in (2.6422407461, 2.6422407462); every certified digit inside the
+  referee's own 30-digit values. On every hull face of odd R ≥ 5 the dominant λ is exactly 1 from depth four on: a
+  hexagon ring in the face over three dead layers is fixed by every coin pattern for every d ≥ 4 (`ofHull_lambda_one`),
+  and so is the cube at the hull's vertex with the layer under the face alive, which keeps even the chain killed at
+  "face dead or band dead" at λ = 1 (`ofHull4_fw_lambda_one`, d = 4; found independently by the referee, D2, checked
+  by it exhaustively on the oracle for R = 5 … 17, and reached from soups). A set of real layers below the face that stays dead whatever the coins exists
+  iff d ≥ 4, on every wrapped face and every hull face of odd R ≥ 5 (`ofTorus_firewall_iff`, `ofHull_firewall_iff`,
+  `ofHull_firewall_iff5`): a structural fact that says nothing about rates. Uniqueness of the quasi-stationary law for
+  every chain with one returning class and for the five certified chains. The dice arm's certified 9-cell chains are
+  exactly the product of the one-cell marginals of gump's one-layer skin (`pd_eq_faceP2`); the skin's own joint law
+  differs. Referee's defects: **D1, `ofHull R d` is not the hull chain that was measured** (its rim is coins and it
+  has no other face; it lives like gump at d = 4, −0.021 ± 0.011 at 45 cells, and unlike every measured chain at
+  d ≤ 3); D3, D4 minor; D6 is a defect of a measuring code, below. Rows in `lean/README.md`, "Added on 2026-12-02".
+
+**How a face dies** (the skin chain with four real layers; `ffs` on `nzd.c`, `ffs2` on its own `rs.c`, each validated
+bit for bit against the oracle; unrefereed; `ffs2/README.md` A8 compares the two codes item by item).
+- [measured, two codes] **The coins before a fall or a death are ordinary coins.** At every lag, depth and distance
+  from the rim the mean coin equals its bias to the resolution (a weak signal in the 1,874 deaths at 63 cells is not
+  excluded, worth at most 0.05 nats); the relative entropy of the conditioned coin
+  marginals is 0.0000 ± 0.0003 nats (falls, 63 cells), 0.0013 ± 0.0035 (deaths, 45 cells), 0.011 ± 0.018 (1,874
+  deaths, 63 cells), −0.03 ± 0.08 (464 deaths, 84 cells): at most about 3·10⁻⁴ nats per face cell against the 0.217
+  a death costs. A fall's own coins imposed on other living states make them fall as often as fresh coins do
+  (`ffs`: enrichment 1.0 at 45 and 63 cells, 0.8–1.1 at 84 and 108; `ffs2`: 1.01 ± 0.04, 0.95 ± 0.07, 1.09 ± 0.19 at
+  45, 63, 84). (`ffs/README.md`, "The anatomy of a fall", `trig.c`, `anat.py`, `warn.py`, tables in `ffs/data/trig/`;
+  `ffs2/README.md` A3–A4, `rs R falls …`, `falls.py`.)
+- [measured, two codes] **The state warns.** From a fall's own state k generations before, with fresh coins, the face
+  falls at exactly that step with mean probability 0.51, 0.18, 0.048 at k = 3, 4, 5 (63 cells; a typical state 0.0036;
+  `ffs`), 0.501 ± 0.006, 0.176 ± 0.003, 0.048 ± 0.001 on the second code with the same definition, and 41 to 105 times
+  the unconditional rate at lag 4 with the second code's own definition (45, 63, 84 cells).
+- [measured, one code: the `ffs` successor] **A death is decided over 15 to 25 generations, and the size dependence is
+  paid more than ten generations before it.** From the dying state k generations back (4,096 or 16,384 copies with
+  fresh coins) the logarithm of the death's enrichment over a typical state falls from 9.78 at k = 2 to 0.22 at k = 20
+  (45 cells, ln τ = 9.80) and from 13.69 to 1.61 (63 cells, ln τ = 13.71); the last ten generations cost nearly the same at 45, 63 and 84 cells
+  (6.10 ± 0.05, 6.33 ± 0.12, 6.58 ± 0.10 nats), and the lifetimes' differences are already in the state ten
+  generations before death. Transplants: the face's own configuration carries 37–57%, 64–73%, 78–86% of the state's
+  information (45, 63, 84 cells), the four real layers 83–93%, deep layers under a typical face nothing; populations
+  and pairwise features explain little, and one flipped cell changes the death probability by about half.
+- [proved, `ffs`; inputs measured; unrefereed] **No coin tilt can help.** For any product law of the coins chosen
+  without looking at the state, the gain of importance sampling over brute force is at most about e^{D_prod}, D_prod the
+  relative entropy above: at most 1.01 for a death at 45 cells and 1.05 at 63; any open-loop coin law, at most about
+  1.08 for a fall and 1.3 for a death. Tilted runs are unbiased and gain 0.08–0.28 (`ffs`, `isd.c`) or at most 1
+  (`ffs2` A6).
+- [measured, `ffs2` A7] **The coin law has almost no leverage.** With every coin beneath four layers at one bias b,
+  from 0 (a dead floor: the chain is deterministic) to 1, ln τ moves by at most 0.13 at 45 cells; the extreme floors
+  cost 0.23–0.28 at 63 cells, and coins at 0.02 cost 0.48 at 84 (`rs 9 run 4700 200000 1 4 "*:b" -`,
+  `ffs2/data/is/leverage.sum`): the floor is worth about 0.010 of the 0.21 per cell. [conjectured, both successors] A
+  face's law is the escape rate of a deterministic chaotic transient of the thin shell (a chaotic saddle, a
+  "supertransient"), not a large deviation of its noise.
+- [measured, two codes] q(L), the chance that a first passage to ≤ L live cells ends in death, is the same at 45 and
+  63 cells for L ≤ 5 (q(5) = 0.117 ± 0.002 and 0.114 ± 0.005) and drifts beyond (ln q(45) − ln q(63) = 0.12 … 0.52 at
+  L = 6 … 12); 1/τ = ν(L)q(L) at every L [proved as a counting identity; checked].
+- [measured, `ffsw`, one code] **On wrapped faces the death is the boom and bust, paid in the hidden layers.** Along
+  real death paths the chance that a clone dies too climbs from the floor in the one or two generations before the
+  over-full face is fixed, while every population looks ordinary; redrawing layer 4 at that moment divides the death
+  chance by 8, 20, 41 at 63, 84, 96 cells (`ffsw/README.md`, Results 5–7; `qpath.py`, `qfeat.py`).
+
+**How deep the skin must be** (Δ = ln τ of the chain with d real layers over fresh coins at gump's densities, minus
+gump's).
+- [measured] **Hull faces: four layers leave a small excess at 63 cells; at 84 cells it is within the errors.** 45 cells: −0.001 ± 0.006
+  (`ffs2`, brute force), −0.0007 ± 0.0033 (`ref-four`), +0.0046 ± 0.0028 (`four`). 63 cells: +0.0235 ± 0.0090 (the
+  referee's own row) and **+0.0216 ± 0.0056 over five codes** (3.9σ; `ref-four/data/scale_final.txt`). 84 cells:
+  brute force **−0.011 ± 0.037** (743 deaths, `ffs`, `python3 research/blast/ffs/brute84.py …`, `ffs/data/trig/brute84/`)
+  and RESTART **+0.030 ± 0.015** (`ffs2`, two seeds, `ffs2/data/rows/r84_d4_both.sum`); six layers +0.021 ± 0.032
+  (brute, 995 deaths) and +0.005 ± 0.026 (RESTART): consistent with gump within 0.04. The splitting row of `ffs` at 84
+  cells (+0.081 ± 0.033) is suspected by its own author of a heavy-tail bias (below). 108 cells, RESTART: four layers
+  +0.102 ± 0.042, six layers +0.115 ± 0.063; since the depth makes no difference the excess is not the skin's, and its
+  author conjectures an under-sampled tail of the estimator.
+- [measured, `ffsw`, one code] **Wrapped faces need five layers.** Four: +0.067 ± 0.009 at 63 cells (13,800 deaths by
+  plain running, `ffsw 1 4 21 brute …`, `python3 research/blast/ffsw/summary.py`) and +0.122 ± 0.022 at 84 (splitting,
+  48 replications); five: −0.006 ± 0.013 and −0.016 ± 0.021; six: −0.006 ± 0.013 at 63. Plain running of the
+  five-layer chain on the 96-cell tube gives 19.675 ± 0.071 against gump's 19.7405. The four-layer excess grows with
+  the face (2.3 errors).
+- [measured, `ref-four`; counts proved] **The cliff in the face's answer to one flipped cell is a count of walks.** At
+  the first generation a flip can arrive, 36 two-step walks lead from the face into the core of layer 3 and 3 into
+  layer 4's: ratio 12, measured 11.4 (referee) and 11.7 (`four`); at 63 cells 72 : 9 = 8, measured 9.3 ± 0.3 (forecast
+  first). The coin costs at layer 4 do not follow that cone; per private coin read, layer 3's reads cost 3.4 to 3.9
+  times layer 4's, which decomposes the lifetime's cliff (three reads against one) without explaining why a far read
+  is cheap.
+- [measured, `four` and `ref-four`] What gump's layers 1–3 give a face that coins do not: their memory is worth
+  nothing, their in-plane structure about a tenth of the coins' excess (`U3rnd` +0.179 ± 0.004 against coins
+  +0.203 ± 0.003); a coin layer under the opposite face costs the watched face +0.009 ± 0.004 (`four`: +0.014 ± 0.005).
+
+**The constant** (`research/blast/price/`, the first agent then its successor; one code family; unrefereed, the
+referee `ref-price` at work).
+- [identity proved; numbers measured] **A face's lifetime is that of its population chain**: ln τ(A) =
+  −ln Σ_p π(p)K_A(0|p), exact at the face's own size. The price per cell of the 84-cell hull face's one-generation
+  law, carried to other sizes, is **V = 0.2110 ± 0.0007** (three seeds; `fx.py vee`), = a ramp 0.0914 (x ≥ 0.25,
+  converged with size) + a thin part 0.1362 − a finite-step loss 0.0167 (`fx.py account o13:11`); gump's slope from 84
+  to 108 cells, 0.2166, is V plus a drift of 0.0056. The laws of the 45-, 63-, 84-, 108-cell faces are worth 0.2046,
+  0.2100, 0.2120, 0.2137.
+- [measured; rule frozen before its values] **Rule P, with no lifetime in it** (the next smaller face's thin rows,
+  the target's own living rows): slope (P108 − P84)/24 = 0.2132 against gump's 0.2166 at first, 0.2143 ± 0.0016 over the
+  36 single-seed choices of its ingredients; 0.2150, 0.2147, 0.2156 against gump's 0.2119, 0.2147, 0.2166 for 45→63,
+  63→84, 84→108; low in level by one size step's drift (0.13–0.15). On wrapped faces 0.2021 (gump 0.2087): rule P is
+  right to 0.001–0.003 on the hull's slope and low by about 0.006 on wrapped faces (`fx.py pred`, `fx.py seedslopes`).
+- [measured] **Where the size dependence sits**: in the thin rows (x < 0.25), which still move with the face; on the
+  hull from 45 to 63 cells all of that drift is the rim leaving the thin face (the rim mix reproduces it), from 63 to
+  84 the rim mix predicts +0.023 for +0.018 measured. Rimmed against wrapped at equal size: V = 0.2110 against 0.2075,
+  0.0035 ± 0.0011 of gump's 0.0079; the rest is in opposite drifts. [conjectured] The price of an infinite hull face's
+  law is about 0.215–0.217.
+
+**The tube's sweep price** (`research/blast/b2drift/SWEEP.md` and README "Second task", the successor; unrefereed).
+- [measured] The Cramér–Lundberg exponent of a free front of gump's loop² 12 tube (2,2), read from its ruin curve
+  over 18–48 cells (five real layers over coins, fourteen runs): **0.1956 ± 0.0014 per cell**, against the tubes'
+  0.2016–0.2020 at 84–108 cells: close, but 4.5σ apart. Loop² 16: 0.2053 ± 0.0022 against 0.2072, equal within 1σ.
+  Loop² 13: 0.1935 ± 0.0039 against 0.2060, 3σ low. On the surrogate the front's exponent matches the tubes (1,1) and
+  (2,0) with nothing fitted (0.670 ± 0.021 against 0.674; 1.564 ± 0.046 against 1.51–1.60) and fails on (3,0), a
+  tube that dies by a flash (3.94 ± 0.08 against 2.22–2.34). (`python3 compound.py …`, `ruinsum.py …` in
+  `research/blast/b2drift/`; data `data_plain.txt`, `data_ruin_dice.txt`.)
+- [measured] The measured tubes die by flash (boom and bust of the whole ring); from measured parts the sweep carries
+  about 3% of the death rate at 84 cells and 8% at 132 (within a factor e^{±2}). [conjectured, argued not proved] The
+  front's exponent bounds the long-tube price from above, so long loop² 12 tubes must fall towards about 0.195 per
+  cell if the front's curve keeps its slope beyond 54 cells (not measured).
+
+**The archive map** (`research/blast/rh/README.md`, `CORE.md`). A reading map of the Lean archive the owner shared:
+how it is put together and where its top statements lead. It was not built and nothing in it was run, so it says
+nothing about whether that proof is correct. Section 5 of its README names three practices for this repository's Lean
+work: claims as `Prop`s in a file that imports nothing of ours, with a final file of one-liners; the open problem as a
+record of named hypotheses, with the summit theorem proved now, conditionally; a stated budget on every declaration.
+
+### What was claimed during the day and withdrawn
+
+| claim | made by | withdrawn or refuted by | how |
+|---|---|---|---|
+| "A state 4 generations before a fall carries no warning": redrawing the coins from 4 back reproduces the fall once in 380 tries, the unconditional 1/ν being 283 | `ffs`, first agent (hand-back of 05:40) | its successor; independently the `ffs2` successor | 1/380 is attempts per accepted clone, a harmonic mean over states; the arithmetic mean is 0.18 at 4 back, 50 times the unconditional rate; the second code gets 0.176 ± 0.003 with the same definition |
+| A death starts with a one-generation fall made by the coins drawn 3–4 generations earlier | `ffs`, first agent; repeated by the PI (`PI.md`, hand-backs of 05:35–05:45) | both successors | the coins before falls and deaths are ordinary (≤ 3·10⁻⁴ nats per face cell); a fall's coins do nothing to other states; a death is decided over 15–25 generations; the face's configuration carries the warning |
+| **The PI's reading**: a fall is made by the coins, and the price of a death is the relative entropy of a coin fluctuation (items 3–4 of the `ffs` successor's brief); told to the owner | the PI | the `ffs` successor, with the `ffs2` successor | D_prod per face cell 0.00003 ± 0.00008 (45 cells) and 0.0003 ± 0.0015 (63) against 0.217; the proved bound (no coin tilt gains more than e^{D_prod}); tilted runs gain nothing; the coin law has almost no leverage. The PI's own account: `PREDICTIONS.md`, block 8 scored |
+| P(death \| fall) hardly depends on size; the size dependence is in how often deep falls happen | `ffs`, first agent | narrowed by the `ffs2` successor (A5) | true for falls to ≤ 5 cells, which are nearly deaths; beyond, q drifts with size (4–20 se); counted in time the size dependence is acquired 10–25 generations before death |
+| Four real layers on a wrapped face give gump's rate (+0.003 ± 0.005 at 45 cells, +0.029 ± 0.023 at 63) | `density`, third task (entry of 2026-11-24); repeated by the PI in this report and in `BRIEF-2026-12-02.md` | `ffsw` (both agents); `ref-skin`, D6 | four layers: +0.067 ± 0.009 at 63 cells, +0.122 ± 0.022 at 84, five layers needed; the 45-cell slab rows counted frozen lanes (corrected +0.075) |
+| "Four layers suffice by a near-cancellation" (+0.0046 at 45 cells) | `four` | `ref-four` | `E24` is a different perturbation, not a term of the chain; four layers fail at 63 cells: +0.0216 ± 0.0056 over five codes (3.9σ) |
+| "Texture is worth nothing; only being in step counts" | `four` | `ref-four` | a snapshot of gump's own layers from a random past time costs +0.179 ± 0.004 against coins' +0.203 ± 0.003 (5.1σ): in-plane structure is worth about a tenth of the coins' excess |
+| The factor 12–16 between layers 3 and 4 in the face's answer is unexplained beyond the 3.3 of a product of mean answers; "the cause is reading [proved]" | `four` | `ref-four` | the factor is a count of two-step walks, 36 against 3 (12; measured 11.4–11.7), 8 at 63 cells (measured 9.3 ± 0.3, forecast first); the label "[proved]" covers the layer facts, not the reading; the coin costs at layer 4 do not follow the cone |
+| Being "in step" explains why three layers are not enough and four are | `four` | `ref-four` | "in step" (δ > 0) is the ordinary equal-time correlation and is the same at every depth: layer 4 is as in step with layer 2 (0.00740) as layer 3 with layer 1 (0.00744) |
+| Kill the skin chain at "face dead or the three real layers above the coins dead"; then λ < 1 is the right conjecture (`lean/notes/skin.md` §8) | `leanskin` | `ref-skin`, D2; the `leanskin` successor | the vertex cube, with the layer under the face alive, is fixed by every coin pattern at d ≥ 4; the firewall chain has λ = 1 on every hull face at d = 4 [proved, Lean] |
+| "The line's threshold for equal densities is between 0.66 and 0.70 [measured, exact]" | `b2free` | `ref-b2`, F2 | over L ≤ 13 the per-cell step of ln τ is still falling at every density from 0.66 to 0.70: conjecture |
+| Theorem 1 realised in the oracle's torus for every L ≥ 3; the kagome row "runs along a hull face's edge" | `b2free` | `ref-b2`, F1 and F-R4 | at L = 4 a coin feeds two line cells (33,974 mismatches); the theorems hold in the one-period quotient, which Lean uses. On a hull, two of an edge row's cells beneath are live cells of the adjacent face |
+| "κ* is at most every local price" (reason 2 of `SWEEP.md` §2) | `b2drift`, first agent | its successor | the surrogate's (3,0) tube: front 3.94 ± 0.08 against the tube's 2.22–2.34; a ring dies by a flash, a stretch with living bulk beside it is refilled |
+| 84 cells, four layers, by splitting: 18.2217 ± 0.0330 (+0.081) | `ffs` successor | itself | 1.9 combined errors above the brute count of the same chain, 18.1299 ± 0.0367; the splitting value is heavy-tailed and suspected biased high; the brute count is the one to use |
+| The 96- and 108-cell tubes by splitting: 20.173 ± 0.131 and 22.455 ± 0.178 | `ffsw`, first agent's queue | its successor | a replication holding few deaths' worth reads ln τ̂ high by about half its variance (+0.46 at one death's worth, 400 replications at 63 cells); 28 replications at 96 cells by the ln of the mean rate: 19.835 ± 0.048, still +0.094 ± 0.048 above gump, unresolved |
+| The population-chain formula "fails as a prediction of the hull's slope, cleanly" | `price`, first agent | its successor | true for the 63-cell functions held fixed at every size; rule P, with the next smaller face's thin rows and the target's own living rows, gives the slopes to 0.001–0.003 |
+
+### A correction to the entry of 2026-11-24
+
+- **The wrapped-face skin rows at 45 cells were wrong** (`ref-skin/REVIEW.md`, D6). The slab stepper
+  `research/blast/density/slab.c` has no guard against a lane that never dies (the hull code `nzd.c` has one), and on
+  the 45-cell wrapped face with d ≥ 4 a dead band under a one-layer still life is absorbing (`still_of_firewall`), so
+  the rows counted the exposure of frozen lanes and their τ grew with the run's length. With the hull code's face
+  guard, skin − gump at 45 cells is **+0.245 with three real layers (reported +0.150), +0.075 with four (reported
+  +0.003), +0.025 with five (reported −0.016)**; without the settled exposure, +0.235, +0.065, +0.020. The 45-cell
+  wrapped anchor itself moves from 9.3524 to about 9.26 under the guard, which moves the one-layer p* = 0.3550 by
+  about −0.003 [derived by the referee, not run]. The 63-cell rows hold no frozen lane and stand. Reproduce:
+  `research/blast/ref-skin/slab_diag.py`, `slab_rows.sh`, outputs `slab_diag_*.txt` and `slab_runlength.out`
+  there. A one-line note now stands in that entry.
+- **"Four layers"**: the entry's sentence "the wrapped face agrees" is withdrawn: four real layers are not enough on
+  wrapped faces at 63 and 84 cells and five are (`ffsw`, above). On hull faces the entry's four-layer rows stand as
+  measured, but the excess at 63 cells is not zero (+0.0216 ± 0.0056 over five codes) and at 84 cells it is within the
+  errors (−0.011 ± 0.037 by brute force, +0.030 ± 0.015 by RESTART). The entry's conjectured reading ("the face and the
+  three layers under it over a memoryless bath") fails on wrapped faces, where the face and four layers under it are
+  needed. The short version is corrected accordingly.
+
+### What was not reached
+
+- **The 135-cell hull face.** No route reached it. Splitting on the skin chain gains a factor 0.4 to 8 in variance at
+  45–84 cells, and no coordinate tried does better, because a death is decided in the arrangement of a few layers
+  over 15 to 25 generations and clones share their fate (`ffs`, `ffs2`, `ffsw`). Brute force on the `ffs` basin costs
+  about 250 cpu-hours per death at 135 cells [conjectured by scaling]. What is left: a coordinate computed by
+  simulation (a short-rollout estimate of the death probability), or a committor learnt from configurations.
+- **The 120-cell tube** (the card's 24.5086 ± 0.0169 against its CPU code's 24.594 ± 0.040). Splitting on the chain
+  cannot decide it (variance gains capped at about 4–10 at 120 cells by extrapolation, against the 10³ needed;
+  `ffsw`, "The 120-cell tube"). What would settle it: about 2,000 deaths on an independent code (1,400 more than the
+  CPU code had: about 450 idle thread-hours with `fr.c`), after a cheap first check that each code's stepper matches the oracle on (1,18),(0,40)
+  (`ffsw`'s does) and that each code's death bookkeeping agrees on one shared set of recorded lives.
+- **An unconditional tube theorem** at any coin density: the reduction stands, and no exactly solvable block
+  satisfies its finite statement.
+- **A lower bound for any face with six in-layer neighbours per cell**, of gump or of the surrogate, on paper or in
+  Lean.
+
+### What was not checked
+
+- **Lean.** The proofs are the kernel's. The RowLife files have no referee's report yet (`ref-rowlife` was reading
+  their statements); the paper they formalise is refereed. `ref-skin` did not check D1 at 63 cells for d ≤ 3 or at
+  other sizes, coin-proof oscillators, a kernel proof of D2 beyond R = 5 (`SkinCorner` has d = 4), the proofs of
+  `SkinMarg` and `SkinDeaf` (statements read only), or that `red` is the quotient in general. Two rows of
+  `lean/statements_skin.json` the referee asked to correct (the ring row's "E T = ∞", the word "upstream" in the
+  OneClass rows) were not corrected by the time of this entry.
+- **The proofs on paper** (`ref-b2`, "Not checked"): b2free's kernels beyond L = 12, Lemma 2 exhaustively beyond
+  L = 8; b2tube's integer rounding in `gameup.py`, its Monte Carlo, the 15-cell game, the 128-density scan, the 18-cell
+  and girth-one tables (only nec at 12 cells was rerun); b2drift's planar fact (quoted), its cloned front exponents.
+  Theorem B** and everything written after the review are unrefereed.
+- **How a face dies.** Unrefereed; the two codes agree item by item where both measured. The death-decision curve,
+  the transplants and the flips are one code (`ffs`); D_prod's errors are null (chi-square) errors, not
+  bootstrapped; the obstruction is proved for state-independent tilts only; the coins were examined over the last 6
+  (falls) or 24 (deaths) generations only. `ffsw`'s committor study is 300 deaths at 63 cells and 100–150 per seed at
+  84 and 96; its bound on splitting assumes crossings independent and Poisson.
+- **Skin depth.** The 108-cell RESTART rows are heavy-tailed (single replications scatter by 0.36–0.39); the `ffs`
+  and `ffs2` 84-cell rows differ in method and were not pooled here; the wrapped-face results are one code; five
+  layers on wrapped faces were not tested beyond 96 cells.
+- **The constant and the sweep.** Both unrefereed and one code family. `price`: three seeds at 84 cells, two at 63 and
+  108, one elsewhere; rule P's floor and depth were fixed before its values and varied afterwards (slope
+  0.2097–0.2138); the asymptotic price is an extrapolation of four laws, the last partly borrowed. `b2drift`: the
+  front's curve measured only to 54 cells; the two fronts of a real band treated as independent replicas; the upper
+  bound is an argument, not a proof.
+- **This entry** was written by an integrator from the READMEs, notes and reviews named in it; no number in it was
+  recomputed here except the `check.sh` runs below.
+
+**The check, run for this entry** (2026-12-02, in the shared tree with every module already built and no other build
+running): `sh research/blast/lean/check.sh --mathlib`, 60 s from 11:08:39 UTC, then `sh research/blast/lean/check.sh
+--long`, 330 s from 11:09:48 UTC (differential test 183 s, census 73 s). Both end `lean: all checks passed`. 57 core
+and 124 Mathlib modules; 214 headline theorems printed by `#print axioms` in the core package and 437 in the Mathlib
+package (120 from `AxiomsSkin.lean`, 77 from `AxiomsRowLife.lean`), none beyond `propext`, `Classical.choice`,
+`Quot.sound`; `STATEMENTS.md` current (381 rows); the 2012 logs of sides 8 to 11 identical; three soups equal to the
+oracle; the differential test passed with every mutant caught; 1,307 of 1,307 catalogue objects certified. A
+referee's one-file `lake env lean` probe overlapped the start of the `--long` run (it builds nothing). Not a fresh
+clone.
