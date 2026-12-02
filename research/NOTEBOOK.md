@@ -4859,6 +4859,16 @@ The lead's program, 205,550 deaths and 17.8·10⁶ falls on other seeds: before 
 +12.4 ± 3.6 at lag 4, the reviewer's two; **at lag 2, −5.2 ± 3.6 against the reviewer's +6.2 ± 0.8, 3.1 errors
 apart** (the two runs at shifted biases read +11.3 and +7.0, ± 5). The sign at lag 2 before a death is not
 confirmed by the third program; two more runs are going and will be added here.
+*Added 22:42 UTC, the two further runs (seeds 25 and 26; `lead_pool_out.txt`):* with four runs and 411,978 deaths
+the lead's program reads +2.3 ± 2.6, −21.8 ± 2.6, +12.5 ± 2.6 at lags 2, 3, 4, and in the two new runs, which print
+the three central coins of depth 4 apart from the six nearer the other faces, the central three read +20.8 ± 6.3
+at lag 2 (the reviewer: about +18 in each of those three and nothing in the six) and the outer six −35.2 ± 4.4 at
+lag 3 (the reviewer: −23 to −29 each). So the lag-2 signal is where the reviewer says it is, the first two runs'
+−5.2 was a fluctuation, and the sign is no longer open. Before a fall, 35.6·10⁶ falls: −4.7, +36.1, −37.2, +5.8
+(± 0.3) at lags 2 to 5, each within 2.3 errors of the reviewer's and together a little more scattered than counting
+allows (χ² 10.4 on 4); size and shape agree to 3%. The chain's ln τ on five runs of the lead's program is
+9.8196 ± 0.0015, 1.7 errors below the reviewer's; the dead core then costs 0.113 ± 0.004 (2.2 errors from
+0.122 ± 0.002) and the six cells held alive 0.092 ± 0.005.
 
 **What the coins are short of is the leverage** [proved by the reviewer, the proof read by the lead; measured].
 Shift every bias by δ. The derivative of the logarithm of the probability of any event in δ is the conditional mean

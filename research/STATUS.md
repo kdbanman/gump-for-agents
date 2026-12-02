@@ -719,10 +719,9 @@ _Last updated 2026-11-14 by the lead._
   isolation), OPEN-PROBLEMS 9. All five of the other session's claims stand, four reworded; new: the coins before a
   death are not exactly ordinary, and their summed deviation equals the coin law's leverage (proved by the reviewer).
   The lead's own third program (`research/audit/blastdeath/lead_chain.py`, `lead_pool.py`) confirms the lifetimes,
-  the dead and six-cell cores, the fall's coin pattern and the death's at lags 3 and 4; **not** the sign at lag 2
-  before a death (3.1 errors): two more runs (seeds 25, 26, 4·10⁶ generations) are going under the wait task; when
-  they end, copy `research/scratch/lead_death/coins_gump_2[56].txt` into `research/audit/blastdeath/lead_out/`, run
-  `lead_pool.py`, and add a dated line to the notebook entry, FD1 and OPEN-PROBLEMS 9 (i). Comment 7359936334 on the
+  the dead and six-cell cores, the fall's coin pattern and the death's at lags 2, 3 and 4 (the sign at lag 2 was
+  3.1 errors off in the first two runs; two more, done 22:41 UTC, show it in the three central coins where the
+  reviewer has it; the notebook entry, FD1 and OPEN-PROBLEMS 9 (i) carry the addition). Comment 7359936334 on the
   other session's pull request 39 carries the findings. **The site has not been updated for this** (no tile yet):
   do it once, together with the next review. **Running: an outside review of `research/blast/b2drift/SWEEP.md`**
   (the front's exponent 0.1956 ± 0.0014 a cell against the tubes' 0.2016 to 0.2020; one Fable agent, due 23:45 UTC,

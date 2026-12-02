@@ -157,8 +157,9 @@ how sure we are, and what would settle it. Remove an item when it is settled (an
    would decide it). A sampler for faces beyond brute force exists, is exact at 45, 63 and 84 cells, and its error at
    108 cells is not trustworthy until it also moves the initial state (X6). **From the review of how a face dies
    (notebook 2026-12-02; CLAIMS FD1 to FD5):** (i) the coins before a death deviate in an alternating pattern two
-   to five generations before (depth 4: +, −, + at lags 2, 3, 4), and the third program does not confirm the sign at
-   lag 2 (−5.2 ± 3.6 against +6.2 ± 0.8 in units of 10⁻⁴); why the pattern alternates is not explained; (ii) the
+   to five generations before (depth 4: +, −, + at lags 2, 3, 4; at lag 2 only in the three central coins, at lag 3
+   mostly in the six nearer the other faces; confirmed by the third program); why the pattern alternates, and why it
+   sits where it does, is not explained; (ii) the
    score identity (coins' summed deviation = −d ln τ/dδ) is checked for a common shift at 45 cells only: depth by
    depth, for falls, and at 63 cells it is untested; (iii) six central cells held alive cost a face 0.097 while
    twenty-seven held alive cost 0.004; (iv) the core's leverage grows with the face (0.12 at 45 cells, 0.32 to 0.34
