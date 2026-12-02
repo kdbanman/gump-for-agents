@@ -274,3 +274,25 @@ if 'slab_4_0_4' in pool:
     m = lt(pool['slab_4_0_4'], 't3')
     print(f'  A6 closed 4x4 against the lead\'s 9.9324 ± 0.0020: theirs 9.9235 ± 0.0041 ({9.9235 - 9.9324:+.4f}), mine {fm(m)} ({m[0] - 9.9324:+.4f})')
 print('  A5 wall shares: see section C (forecast: (4,4) < 2%, (4,6) < 10%, (3,6) > 50%)')
+
+print('\n== H. the hull face as a stack of rows (arithmetic on anchors; a hull row of k units set beside a strip loop of k units)')
+# ln tau_face of the octahedron face of k rows, 3k(k+1)/2 cells: 30 cells (theirs), 45, 63, 84, 108 (NOTEBOOK 2026-11-14, CLAIMS CN5)
+HULL = {4: (6.8046, 0.0018), 5: (9.819, 0.003), 6: (13.6347, 0.0011), 7: (18.141, 0.005), 8: (23.3392, 0.0099)}
+pts = []
+for L in (3, 4, 5, 6):
+    t = comb([(1, S(5, L, 'pooled')), (-1, S(4, L, 'pooled'))], 3 * L)
+    if t: pts.append((L, t[0], t[1]))
+if len(pts) == 4:
+    a, ea, b, c = fit(pts, lambda L: 1 / L ** 2)
+    print(f'  strip law from rows 4->5, pooled: p(L) = {a:.4f} - {b:.3f} / L^2  (chi2 {c:.1f} on 2)')
+    for k in range(5, 9):
+        q = (HULL[k][0] - HULL[k - 1][0]) / (3 * k); eq = math.hypot(HULL[k][1], HULL[k - 1][1]) / (3 * k)
+        s45 = comb([(1, S(5, k, 'pooled')), (-1, S(4, k, 'pooled'))], 3 * k) if k <= 6 else None
+        s56 = comb([(1, S(6, k, 'pooled')), (-1, S(5, k, 'pooled'))], 3 * k) if k <= 5 else None
+        print(f'    k = {k}: hull, first difference per added cell {q:.4f} ± {eq:.4f} | strip law {a - b / k ** 2:.4f} | strip rows 4->5 {fm(s45) if s45 else "--"} | strip rows 5->6 {fm(s56) if s56 else "--"}')
+    d8 = HULL[8][0] - HULL[7][0]; d7 = HULL[7][0] - HULL[6][0]; d6 = HULL[6][0] - HULL[5][0]
+    print(f'  hull second differences per cell: {(d7 - d6) / 3:.4f}, {(d8 - d7) / 3:.4f}; the strip law gives p_inf + b / (k (k - 1)) = {a + b / 42:.4f}, {a + b / 56:.4f}; '
+          f'with p_inf = 0.2087 and the same b: {0.2087 + b / 42:.4f}, {0.2087 + b / 56:.4f}')
+    f9 = HULL[8][0] + 27 * (a - b / 81); f10 = f9 + 30 * (a - b / 100)
+    r9 = HULL[8][0] + d8 + (d8 - d7); r10 = r9 + d8 + 2 * (d8 - d7)
+    print(f'  faces of 135 and 165 cells: strip law {f9:.3f}, {f10:.3f} | the second difference repeats {r9:.3f}, {r10:.3f} | strips/README 29.20 ± 0.03, 35.72 ± 0.07')
