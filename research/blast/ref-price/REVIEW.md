@@ -24,6 +24,7 @@ FAILS at generation 0. `data/validate.txt`; command: `python3 research/blast/ref
 | A2 V(hull 63) 84→108 | 0.2082 / 0.2087 (seeds), 0.2084 pooled | 0.2086 (two seeds pooled) | +0.0002 | reproduces |
 | A3 P63 from 45 cells (rows ≤ 5 from the 63-cell face) | 13.507 | 13.517 (my rows, two target seeds 13.5156/13.5191) | +0.010 (≈ 1.5 σ of my base-seed scatter 0.006) | reproduces |
 | A3 P63, no row of the target below p_c | — | **13.429 ± 0.006** against gump 13.633 | −0.20 | the rule is low by one size step's worth at 63 too |
+| A3 rule P with my own rows at 84 and 108 | P84 17.974 (frozen), 18.012; slope 0.2132 (frozen), 0.2143 ± 0.0016 | P84 18.040; P108 23.199–23.295; slope 0.2149 (p_c 21), 0.2168 (p_c 18, the rule's choice), 0.2190 (p_c 16) | +0.0017 at equal p_c (1.1 σ) | reproduces; p_c moves it by 0.004 |
 | A3 freeze | block 10, 3518698 | fx.py in that tree = the rule as used; the version 2.5 min earlier (2e758d2) gives P84 17.957, P108 23.064, slope 0.2128 | 0.0004 in slope | **freeze real** (one pre-freeze change, immaterial) |
 | A3 "no lifetime" | none of the target | the base faces' lifetimes carry 0.1857 of the 0.2132 slope (87%) | — | **not a fair summary** (see A3) |
 | A4 rimmed vs wrapped (evaluation) | Pw84 17.250, Pw108 22.102, V 0.2075/0.2070 | 17.2497, 22.1022, 0.2072/0.2070 on their rows | ≤ 0.0003 | evaluation reproduces; measurement not checked; the laws/drift split depends on the map |
@@ -116,6 +117,14 @@ stepper (+0.0002); the 84-cell measurement PENDING_V84_VERDICT. Its error should
 
 ## Claim A3: rule P, "the prediction with no lifetime in it"
 
+**With every ingredient mine [measured]** (`python3 $ANA ruleP g63a+g63b g84a 11`; `python3 $ANA ruleP g84a g108a PC
+g63a+g63b`; 84-cell law `g84a`, seed 8401, 6,000,000 generations, 319 deaths; 108-cell living rows `g108a`, seed 15001,
+1,000,000 generations, no death): P84 = **18.040** (theirs 17.974 frozen, 18.006–18.016 later; gump 18.141); P108 = 23.295,
+**23.244**, 23.199 for p_c = 16, 18 (the rule's own choice: lowest row with ≥ 2,000 counts), 21 (gump 23.339); slope
+0.2190, **0.2168**, 0.2149 against gump's 0.2166 and their 0.2132 (frozen, p_c = 21) / 0.2143 ± 0.0016 (seeds). At equal
+p_c = 21 mine − theirs = +0.0017 (1.1 σ of their seed scatter): reproduces. Moving p_c by five rows moves the slope by
+0.004, more than the claimed agreement.
+
 **Freeze [measured].** Commit 3518698 (06:53:46) adds only `PREDICTIONS.md` block 10; `fx.py` entered the tree in the
 PI's snapshots 2e758d2 (06:51:19, fractional base row p_b) and 70aa144 (06:52:26, p_b rounded — the rule block 10
 describes). The tree at 3518698 holds the rounded version; `fw.py` is unchanged since. Their frozen values
@@ -175,7 +184,7 @@ ends. With rows ≤ 5 from each base (no row of any face ≥ the target): P45 = 
 "Within 0.003 everywhere" holds only with the 63-cell face's death rows inside the 45 → 63 step.
 
 **Verdict.** The numbers reproduce (frozen values exactly; P63 within 0.010 with my own rows; my own 84-cell rows:
-PENDING_P84). "The slope is predicted within 0.003 with no lifetime used" is **not a fair summary**: (i) "no lifetime"
+P84 18.040, slope 0.2149–0.2190 by p_c). "The slope is predicted within 0.003 with no lifetime used" is **not a fair summary**: (i) "no lifetime"
 holds only for the 108-cell target; the 84-cell target's rows cost about ten of its deaths, the 45 → 63 step uses the
 63-cell face's own death rows, and the smaller faces' lifetimes enter through their thin rows and carry 87% of the
 84 → 108 slope; (ii) "within 0.003" holds for the README's best ingredients (frozen 84 → 108: 0.0034); with every
@@ -295,7 +304,8 @@ are.
 ## Not checked
 
 - Wrapped faces and tubes: no slab stepper of mine; every wrapped or tube number above is my evaluation of their rows.
-- The 108-cell law and the 108-cell hull lifetime (one 108-cell living-rows run of mine: PENDING_108); 135 cells.
+- The 108-cell law below p_c and the 108-cell lifetime (my one 108-cell run: 1,000,000 generations of living rows, no
+  death); 135 cells.
 - The rim mix (`pkr2.c`, `rimlaw.py`), the falls table, the tangent estimate, the "sweep" section.
 - rule P's seed scan (`fx.py seedslopes`, 0.2143 ± 0.0016) was not re-run; its ingredients' evaluation was.
 - My 63-cell gump runs sit at 13.650 ± 0.006, 2.6 σ above the anchor 13.633 ± 0.001 (their CPU runs 13.631–13.639,
