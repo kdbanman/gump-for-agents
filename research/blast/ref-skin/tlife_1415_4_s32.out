@@ -2,3 +2,4 @@
   gen 20000: deaths 3578, 90s
   gen 30000: deaths 5386, 131s
   gen 40000: deaths 7205, 173s
+  gen 50000: deaths 8983, 216s
