@@ -28,13 +28,13 @@ The PI's test: is a tube's price per unit length the Cramér–Lundberg root κ*
      `python3 ruinsum.py 6 6 16 …/ruin_d20_*.txt` (data: `data_ruin_dice.txt`).
    - Gump, splitting: collapses to one ancestor by level 4–8 (ffsw's obstruction); not usable
      (`data_ruin_gump_split.txt`). R1–R4, R6 not scorable as posed.
-   - Gump, plain counting [measured, interim: eleven runs of 20000 free fronts × 140 generations, 1.8·10⁷ starts;
+   - Gump, plain counting [measured: fourteen runs of 20000 free fronts × 140 generations, 2.3·10⁷ starts;
      `run_plain*.sh`; `python3 compound.py 3 3 ../../scratch/blast/b2drift/s2/plain12_*.txt`; SWEEP.md §7.4 is
-     generated from the runs by `./compose.sh`]: slope of −ln ψ over x = 3…8 units (18–48 cells) **κ_R = 1.173 ±
-     0.009 per unit of s = 0.1956 ± 0.0015 per cell**; local slopes 0.267 (6–18 cells), 0.236, then 0.196, 0.196,
-     0.195, 0.195 ± 0.009 (18–48 cells): flat. **Below the lifetime slope 0.2016–0.2020 by 0.006 per cell (4σ)** and
-     below the compound κ* 0.2008. Band of two independent fronts: same exponent, approached from above. A fresh edge
-     of old living tube is pushed back half as often at 1–2 units (0.49 ± 0.01, 0.56 ± 0.02), ~0.7 at 3–5.
+     generated from the runs by `./compose.sh`]: slope of −ln ψ over x = 3…8 units (18–48 cells) **κ_R = 1.174 ±
+     0.008 per unit of s = 0.1956 ± 0.0014 per cell**; local slopes 0.267 (6–18 cells), 0.236, then 0.196, 0.196,
+     0.195, 0.195 ± 0.009 (18–48 cells): flat. **Below the lifetime slope 0.2016–0.2020 by 0.006 per cell (4.5σ)** and
+     below the compound κ* of the same runs, 0.2028 ± 0.0006 (`lundberg.py 3 …/plain12_1*.txt`). Band of two independent fronts: same exponent, approached from above. A fresh edge
+     of old living tube is pushed back half as often at 1–2 units (0.49 ± 0.01, 0.58 ± 0.01), 0.8 at 3–6: a factor, not an exponent.
      The face 2–3 units behind the free front is over-full (0.5615, 0.5373 against bulk 0.5154), but die-backs are
      preceded by thinning (density of the 4 units behind the front 0.156, 0.303, 0.411, 0.468, 0.495, 0.509 at 1…6
      generations before a retreat ≥ 3 units, against 0.524), not by a boom: the front retreats by thinning, a ring
@@ -44,6 +44,8 @@ The PI's test: is a tube's price per unit length the Cramér–Lundberg root κ*
      a flash of the whole ring (ffsw's boom and bust), not by a sweep. [conjectured, argued] The front bounds the
      long-tube price from above, so the loop² 12 price must keep falling towards ≈ 0.195 (the card's 108→120 chord
      0.1957 ± 0.0016 is already there).
+   - Second girth, loop² 16 (`run_plain2.sh`, interim, one run; `X1=2 X2=5 python3 compound.py 2 3 …/plain16_*.txt`):
+     slope over 24–60 cells 0.195 ± 0.007 per cell, the same as loop² 12, against its lifetime price 0.2072 (54–84 cells).
    - Lifetimes (`tubemodel.py`): ten loop² 12 tubes (60–132 cells) fit "flash of the ring + nucleate-and-sweep at a
      fixed price κ" with χ² 6.1 on 7 at κ = 0.180 (Δχ² = 1: 0.168–0.191), but only because of the card's 120-cell
      value; without it, or with the CPU code's, every κ from 0.17 to 0.20 fits (χ² 1.7–3.5). Lifetimes alone do not
