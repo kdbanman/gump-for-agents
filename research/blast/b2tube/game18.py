@@ -25,7 +25,7 @@ lib.step.restype = ctypes.c_int
 
 class CGame:
     def __init__(self, w, K, table, H=1):
-        self.G = G = game2.Game(w, K, None, H=H)
+        self.G = G = game2.Game(w, K, None, H=H, light=True)
         self.w, self.c, self.n, self.N, self.xs = w, G.c, G.n, G.N, G.xs
         self.Lc = np.array(G.Lcells, dtype=np.int32); self.Rc = np.array(G.Rcells, dtype=np.int32)
         self.Ic = np.array(G.interior, dtype=np.int32)

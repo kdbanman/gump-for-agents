@@ -46,7 +46,7 @@ def alive_table(r1, r2):
 
 
 class Game:
-    def __init__(self, w, K, table, OFF=4, H=1):
+    def __init__(self, w, K, table, OFF=4, H=1, light=False):
         """segment of w units of the tube (H,K),(0,L) (3H cells per unit, local index (b*H + a)*3 + o)"""
         self.w, self.K, self.H = w, K, H
         c = self.c = 3 * H
@@ -74,6 +74,8 @@ class Game:
         self.incL, self.mapL = self._actions(outL, Lc)
         self.incR, self.mapR = self._actions(outR, Rc)
         xs = self.xs = np.arange(N, dtype=np.int64)
+        if light:                                    # geometry only (for the C engine on large segments)
+            return
         bit = self.bit = np.array([(xs >> i) & 1 for i in range(n)])
         self.kin = np.array([sum(bit[j] for j in inn[i]) for i in range(n)])
         ordr = Lc + Rc + Ic

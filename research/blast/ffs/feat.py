@@ -9,7 +9,8 @@ Feature sets, each fitted by least squares over the replayed events (R^2 in-samp
   look   + the face and layer 1 at t - k + 1 (functions of the real cells at t - k when d = 4: no coin reaches them)
   holes  + from the face's own bits at t - k (in-face adjacency = the face's 6 in-layer neighbours): dead cells with all
          six in-face neighbours dead, the largest dead and live clusters, the number of live clusters, the population
-         of the outer row (cells with an in-face neighbour count < 6) and of the inner rows
+         of the outer row (cells with an in-face neighbour count < 6), and the counts of face cells by (state, number of
+         live in-face neighbours 0..6)
 Bootstrap errors of the ln-mean enrichment profile are printed too (deaths: P(D) from the END line).
 """
 import math, random, sys
@@ -71,7 +72,10 @@ def features(key, k):
     deep = sum(1 for i in range(A) if not b[i] and all(not b[v] for v in nbr[i]))
     dc = clusters(b, 0); lc = clusters(b, 1)
     hol = [deep, max(dc) if dc else 0, max(lc) if lc else 0, len(lc), sum(b[i] for i in range(A) if outer[i])]
-    return base, look, hol
+    loc = [0] * 14         # face cells by (alive, number of live in-face neighbours 0..6)
+    for i in range(A):
+        loc[7 * b[i] + sum(b[v] for v in nbr[i])] += 1
+    return base, look, hol + loc
 
 def lstsq(X, y):
     n = len(X[0]); M = [[sum(r[i] * r[j] for r in X) + (1e-9 if i == j else 0) for j in range(n)] for i in range(n)]; v = [sum(r[i] * w for r, w in zip(X, y)) for i in range(n)]

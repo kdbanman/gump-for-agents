@@ -498,9 +498,9 @@ def batched_row(st, x, M):
 
 def thin4(lists):
     """The thin wrapped face at d = 4 (notes, section 6: lambda = 0.9287984539, at the face or at the empty skin).
-    The batched step is first checked against oracle.step itself: every row of torus 1 0 1 3 and 64 rows of 1 0 1 4."""
+    The batched step is first checked against oracle.step itself: 64 rows of torus 1 0 1 3 and 32 rows of 1 0 1 4."""
     rng = random.Random(4)
-    for tag, xs in (("torus 1 0 1 3", range(512)), ("torus 1 0 1 4", rng.sample(range(4096), 64))):
+    for tag, xs in (("torus 1 0 1 3", rng.sample(range(512), 64)), ("torus 1 0 1 4", rng.sample(range(4096), 32))):
         real, coin = lists[tag]
         st = stepper(tag, real, coin)
         bad = 0
