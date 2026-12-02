@@ -10,7 +10,7 @@
                                                                      equal population, rows >= 6 Cramer-scaled), ln tau
                                                                      and slopes; Cramer-root sums (ladder price)
     python3 research/blast/ref-price/ana.py floors NAME [NAME ...]   ln tau of face 0, settled-lane statistics
-NAME = a prefix under research/scratch/blast/ref-price (hp.c output: NAME.txt, NAME_H.txt), or theirs:H2_xxx (a
+NAME = a prefix under research/scratch/blast/ref-price (hp.c output: NAME.txt, NAME_H.txt; else data/ here), or theirs:H2_xxx (a
 research/blast/price/data/H2_xxx.txt pair histogram; then no header). Pooled 8-face law unless NAME ends in /0.
 
 Chain: K(p'|p) = H[p][p'] / sum_p' H[p][p'] (no fill; a row never visited is absorbing at 0, counted and printed).
@@ -33,11 +33,12 @@ def load(name):
     if name.startswith('theirs:'):
         H = np.loadtxt(os.path.join(PD, name[7:] + '.txt')); return dict(H=H, A=H.shape[0] - 1, hdr={}, name=name)
     face0 = name.endswith('/0'); nm = name[:-2] if face0 else name
-    txt = open(os.path.join(SC, nm + '.txt')).read().split('\n')
+    sc = SC if os.path.exists(os.path.join(SC, nm + '.txt')) else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+    txt = open(os.path.join(sc, nm + '.txt')).read().split('\n')
     t = txt[0].split(); hdr = {t[i]: t[i + 1] for i in range(0, len(t) - 1, 2)}
     rows = {l.split()[0]: np.array([float(v) for v in l.split()[1:]]) for l in txt[1:] if l and l.split()[0] in
             ('DEATHS', 'START', 'CENS', 'START0', 'CENS0')}
-    H = np.loadtxt(os.path.join(SC, nm + ('_H0.txt' if face0 else '_H.txt')))
+    H = np.loadtxt(os.path.join(sc, nm + ('_H0.txt' if face0 else '_H.txt')))
     return dict(H=H, A=H.shape[0] - 1, hdr=hdr, rows=rows, face0=face0, name=name)
 
 
