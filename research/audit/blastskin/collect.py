@@ -76,7 +76,7 @@ def chi2(p, all8):
     return c
 
 
-gump = {p['R']: p for p in pool.values() if p['DW'] == 0 and p['M'] == 0 and p['tag'].startswith('gump')}
+gump = {p['R']: p for p in pool.values() if p['tag'] == 'gump_R' + p['R']}
 print('tag                 R       DW DO key   |N|  seeds  gens(M)  deaths   ln tau          Delta            chi2 seeds  '
       'dln dips  dln deadl  P1      P1c     pop    young settled frozen')
 for t in tags:

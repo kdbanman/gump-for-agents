@@ -39,6 +39,7 @@
  *       AGE lower_edge exposure d0 d0+...+d7        the same by the age of the hull
  *     env SK_ONLY0=1: only the watched face is looked at (a life ends when it is empty); cells of the other faces
  *         may then be in N.  Used for "the face and d - 1 layers over a bath": N = every cell at depth >= d.
+ *     env SK_NOGUARD=1: settled and frozen hulls are not replaced (to show what that does on a wrapped face).
  *     env SK_NF=2: only faces 0 and 1 are looked at (a slab vessel: its two faces).
  *     env SK_RELEVANT=1: coins are drawn only for the cells of N that have a real neighbour (the others are never
  *         read by a real cell, so the law of the real cells is the same; they are left as they are).
@@ -246,6 +247,7 @@ int main(int argc, char **argv) {
   if (argc > 8) soup = atof(argv[8]);
   int H = argc > 9 ? atoi(argv[9]) : 0; if (H <= 0) H = (A + 1) / 4;
   int dens = getenv("SK_DENS") ? atoi(getenv("SK_DENS")) : 0;
+  int noguard = getenv("SK_NOGUARD") ? atoi(getenv("SK_NOGUARD")) : 0;   /* 1: settled and frozen hulls are left running */
   FILE *dump = getenv("SK_DUMP") ? fopen(getenv("SK_DUMP"), "wb") : NULL;
   u64 *dcnt = calloc(n, sizeof(u64)), dden = 0;
   static u64 born[NREP], qg[NREP]; static int ql[NREP]; int qh = 0, qt = 0, qn = 0;   /* activation queue (FIFO) */
@@ -310,7 +312,7 @@ int main(int argc, char **argv) {
     /* settled (no coins): the whole hull identical to itself 840 generations before.
        frozen (coins): the watched face identical to itself 840, or 792, generations before (every period up to 12
        divides one of the two): a face cut off from the coins by dead layers.  Replaced by a soup, not a death. */
-    for (int pass = 0; pass < (nN ? 2 : 1); pass++) {
+    for (int pass = 0; pass < (noguard ? 0 : nN ? 2 : 1); pass++) {
       u64 per = pass ? 792 : 840; v8 *sp = pass ? snap2 : snap;
       if (g % per) continue;
       v8 df = (v8){0};
@@ -337,7 +339,7 @@ int main(int argc, char **argv) {
              (unsigned long long)ties, (unsigned long long)young, (unsigned long long)settled, (unsigned long long)frozen,
              (unsigned long long)dips, (unsigned long long)cdip, (unsigned long long)nhit1, (unsigned long long)chit1,
              (unsigned long long)popsum, H);
-      if (only0 || relevant || nfw != 8) printf("OPT only0 %d relevant %d coins_drawn %d nf %d\n", only0, relevant, nN, nfw);
+      if (only0 || relevant || nfw != 8 || noguard) printf("OPT only0 %d relevant %d coins_drawn %d nf %d noguard %d\n", only0, relevant, nN, nfw, noguard);
       u64 tE[NAB]; memcpy(tE, aE, sizeof(tE));
       for (int r = 0; r < NREP; r++) age_exposure(tE, g - born[r], burn);
       for (int k = 0; k < NAB; k++) if (tE[k]) printf("AGE %llu %llu %llu %llu\n", (unsigned long long)aedge[k],

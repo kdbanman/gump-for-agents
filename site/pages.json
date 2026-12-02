@@ -37,7 +37,7 @@
   {"id": "meetings", "k": "When signals meet", "v": "Nine signals ride the stream; opposite ones never pass", "stc": "st-proved", "st": "proved for ever + oracle"},
   {"id": "ends", "k": "Nothing listens", "v": "No end listens; a store does. Missing: a source for the calling pair, copy, subtract, compare", "stc": "st-meas", "st": "two or three codes"},
   {"id": "register", "k": "A line that keeps a count", "v": "An echo and n holes turn a running line into a register holding n", "stc": "st-proved", "st": "exact runs, two codes"},
-  {"id": "memory", "k": "A memory cell", "v": "Pulses write a count; a call gives it back as k pulses, proved for every k; live", "stc": "st-meas", "st": "two codes on the oracle; proof not refereed"},
+  {"id": "memory", "k": "A memory cell", "v": "Pulses write a count; a call gives it back as k pulses, proved for every k; live", "stc": "st-meas", "st": "two codes on the oracle; proof refereed"},
   {"id": "statespace", "k": "How much a seed sees", "v": "States seen = lifetime: 2^0.30·A of nearly 2^A", "stc": "st-proved", "st": "proved + measured"}
 ]},
 {"slug": "relatives", "label": "Relatives", "title": "Gump and Its Relatives", "blurb": "Gump among 960 rules, a flat cousin on a square grid, the rule the 2012 code meant to run, the family of sealed half-spaces, and where the exponent lives.", "connects": "How all of this is checked, and what is open, is the last page.", "plates": [
