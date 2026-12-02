@@ -15,7 +15,8 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    it) is the unconditional one. Neither glut nor drought: there is no "triggering class" of coins.
 2. **[measured] Coins alone do nothing.** A fall's own coin sequence (lags 1..k) imposed on about 400 independent
    living states makes them fall at exactly step k as often as fresh coins do: enrichment 1.0 (k = 3, 4, 5; 45 and 63
-   cells); the information the coins carry about the fall, D(P(C|F)||P(C)), is 0.00-0.08 nats of its 4.5-5.6.
+   cells; 0.8-1.1 at 84 and 108 cells); the information the coins carry about the fall, D(P(C|F)||P(C)), is 0.00-0.08
+   nats of its 4.5-5.6 (45, 63 cells). The coins before falls are ordinary at 84 and 108 cells too.
 3. **[measured] The warning sits in the state; the predecessor's "no warning 4 generations before" is wrong.** From
    the fall's own state at t - k with fresh coins, the face falls at exactly step k with mean probability 0.51, 0.18,
    0.048 (k = 3, 4, 5; 63 cells) against 0.0036 for a typical state (45 cells: 0.61, 0.26, 0.087 against 0.011).
@@ -272,6 +273,15 @@ over-full face (the predecessor's carriers, a selected subset, did crash from 33
 within 2.2 s.e. of zero (largest 0.028 cells per event), every rim class too; D_prod = -0.0003 +- 0.0003 nats (bias-
 corrected: sum over coins and lags of D(p'||p) minus #terms/2N). 45 cells (`anat_f45.txt`): the same.
 
+**84 and 108 cells** (`runC.sh`: `TRIG_NRP=1000 TRIG_KS=3,4,5 trig 13 4 3 $B13 7701 20000 23 6`, falls to <= 23 of
+84, 10,264 falls; `TRIG_NRP=600 ... trig 15 4 3 $B15 7801 20000 29 6`, <= 29 of 108, 1,666 falls; `anat_f84.txt`,
+`anat_f108.txt`, `warn_f84.txt`, `warn_f108.txt`): coins before falls ordinary (largest |z| 1.9 and 2.3; D_prod =
+0.004 +- 0.002 and 0.018 +- 0.020 nats); the fall's coins on independent states: enrichment 0.9, 0.9, 1.1 (84 cells)
+and 0.8, 1.0, 0.8 (108 cells) for k = 3, 4, 5 (the expected number of successes is about 400 and 35, so +- 0.05 and
++- 0.17; the D(P(C|F)||P(C)) column of `anat.py` is meaningless here, phi = 0 for most falls); own state 4 generations
+back with fresh coins: 0.13 (84) and 0.088 (108), i.e. ln of the mean enrichment 4.71 and 6.41 (P(F_4) = 0.0011 and
+0.00014). Mean P(fall at exactly step 4 | own state), falls at 0.27 A: 0.26, 0.18, 0.13, 0.088 at 45, 63, 84, 108 cells.
+
 **Coins alone, state alone** (2,000 replayed falls at each size; `data/trig/warn_*.txt`):
 
 | | k = 3 | k = 4 | k = 5 |
@@ -380,6 +390,9 @@ measured. 6, 7, 8, 10, 12, 14: not measured. 9 **false** (± 0.068 with 30 repli
 Successor's block 4: 19 true (13.6505 +- 0.0112). 20 open (60 replications: +0.013 +- 0.058, error not yet <= 0.05).
 21 true. 22 **false** (neither glut nor drought: every excess within noise). 23 **false** in its main branch (enrichment
 1.0; the "below 3" branch, 25%). 24 true (the product part is ~0 of 5.6 nats). 25 **false** (D_prod / A ~ 0.00003).
+Block 5: 26 **false** as stated (every |z| < 3.5 held, but D_prod = 0.004 +- 0.002 and 0.018 +- 0.020 are not below
+0.002; both are consistent with zero: the threshold was tighter than the samples could resolve). 27 true (0.8-1.1).
+28 **false** (0.13 at 84 cells, 0.088 at 108); its second part true (0.26, 0.18, 0.13, 0.088).
 
 ## State and next steps (successor; written at 06:05 UTC)
 
