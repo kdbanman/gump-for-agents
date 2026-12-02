@@ -68,3 +68,17 @@ P12 MISS: no root of the cloned Λ below 2.9 on (3,0) (Λ(2.9) = −0.25 ± 0.05
 the estimator cannot see die-backs at the flash rate; the forecast assumed it could.
 P13 (again): the girth-one tube's own slope is 0.062 ± 0.003 at D = 40→56 and still falling: void test, not a hit.
 Record of the day: 6 hits (P1–P4, P8 weakly, P11), 6 misses (P6, P7, P9, P10 by 0.02, P12, P13), 1 undecided (P5).
+
+## 2026-12-02 05:55 UTC (before any run of `skin.py`; the PI's test on gump)
+
+Object: the front of an empty band of the face on gump's loop² 12 tube (2,2),(0,D), on the skin chain with five
+real layers (coins 0.40527, 0.43408 beneath, gump's own densities of those layers on (1,12),(0,28)); cloned root κ*
+of Λ(κ) = lim (1/t) ln E exp(−κ(r_t − r_0)), r in units of the axial coordinate s = j − i (6 face cells a unit).
+What the theory says before the run: for a band in a long living tube the stationary tail of the band's width has
+the same exponent as the front's root (Kingman/Cramér–Lundberg for a reflected walk; two fronts give the same root),
+so κ* per cell should equal agent ffsw's static price of an empty band, 0.2130 ± 0.0003, not the lifetime slope
+0.2018; the lifetime slope would then be κ* − (prefactor)/A at these lengths.
+G1. Cloned κ* per cell (mean of three replications) is within 0.01 of 0.2018. Probability 0.25.
+G2. It is within 0.01 of 0.2130. Probability 0.45.
+G3. It is above 0.223 (the estimator is biased upward by unsampled die-backs). Probability 0.30.
+G4. The three replications scatter by more than 0.01 per cell (standard deviation). Probability 0.50.
