@@ -42,7 +42,12 @@ def parse(line):
 
 
 def load(path=os.path.join(HERE, 'rows.txt')):
-    rows = [parse(l) for l in open(path) if l.startswith('ROW')]
+    rows = []
+    for l in open(path):                     # a run recorded twice (same tag, seed, generations) counts once
+        if l.startswith('ROW'):
+            r = parse(l)
+            if not any((q['tag'], q['seed'], q['gens']) == (r['tag'], r['seed'], r['gens']) for q in rows):
+                rows.append(r)
     tags = []
     for r in rows:
         if r['tag'] not in tags:
