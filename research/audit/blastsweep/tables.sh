@@ -20,7 +20,10 @@ WIN="2-5 3-5 3-6" XS="2 3 4 5" python3 summary.py 12 \
   "front A (towards larger s), reviewed::$H/c16.a3" "front B (towards smaller s)::$H/c16m.a3" \
   "A no barrier::$H/c16.a0h100" "B no barrier::$H/c16m.a0h100" "A a=1::$H/c16.a1h100" \
   "A ladder starts::$H/c16.a3ladder" "B ladder starts::$H/c16m.a3ladder" "A fresh cut::$H/c16.fresh3" \
-  "B fresh cut::$H/c16m.fresh3" "A pairs (A+A)::$H/c16.pair3" "B pairs (B+B)::$H/c16m.pair3" > results/protocols16.txt
+  "B fresh cut::$H/c16m.fresh3" "A pairs (A+A)::$H/c16.pair3" "B pairs (B+B)::$H/c16m.pair3" \
+  "gump: front A::$H/g16.a3" "gump: front B::$H/g16m.a3" "gump: A no barrier::$H/g16.a0h100" \
+  "gump: B no barrier::$H/g16m.a0h100" "chain + gump: front A::$H/[cg]16.a3" "chain + gump: front B::$H/[cg]16m.a3" \
+  > results/protocols16.txt
 WIN="3-8 5-10 6-10" XS="5 8 10" python3 summary.py 6 \
   "chain: band, two real fronts (b12)::$H/b12.band3" "chain: independent pairs (c12+c12L)::$H/c12.pair3,$H/c12L_*.pair3" \
   "gump: band, two real fronts (bg12)::$H/bg12.band3" "gump: independent pairs (g12+g12L)::$H/g12.pair3,$H/g12L_*.pair3" \

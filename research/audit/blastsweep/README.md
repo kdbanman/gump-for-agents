@@ -35,6 +35,7 @@ below and the seeds in `run.sh`, or refitted from the counts kept under `results
 | `b12`, `bg12` | a band with two real fronts in a ring (2,2),(0,240): chain, gump | 4001–4012; 4101–4108 |
 | `n12` | the nucleus: a band of 3 units cut into a ring of 60 | 4501–4504 |
 | `c16`, `c16m` | loop² 16, tube (4,0),(0,120): the reviewed front, the other front | 3001–3010; 3101–3110 |
+| `g16`, `g16m` | the same two fronts in gump itself | 3201–3206; 3301–3306 |
 | `c13`, `c13m` | loop² 13, tube (1,3),(0,248), wall 12, barrier 6 units: the reviewed front, the other front | 9401–9406; 9501–9506 |
 | `drop.sh 5` | isolated stretches of 3 … 9 units | 6011–6091 |
 | `claim5.sh` | profile and wake | 9101 |
