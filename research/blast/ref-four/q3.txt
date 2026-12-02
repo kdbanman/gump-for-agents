@@ -1,4 +1,4 @@
-# 09:20 UTC: which part of gump's law makes an out-of-step image cheaper than coins (forecasts block 9); then the
+# 09:10 UTC: which part of gump's law makes an out-of-step image cheaper than coins (forecasts block 9); then the
 # d = 4 chain at 63 cells (A4R11_s42005 was stopped after 1.5 x 10^6 generations to run these first; its partial
 # output is research/scratch/blast/ref-four/rows/A4R11_s42005_stopped.txt, not used). A4R11_s43005 is stopped by the
 # clock at 10:45 UTC and its last checkpoint is the result.
