@@ -231,7 +231,7 @@ Next steps, in the order of what they would buy:
 
 New files: `mathlib/GumpMath/SkinKill.lean`, `SkinKillCert.lean`, `SkinDepth.lean`, `SkinTorus1014Fw.lean` with
 `SkinTorus1014FwData.lean`, `SkinHullFrozen.lean`, `SkinCorner.lean`, `SkinUnique.lean`, `SkinUniqueSmall.lean`,
-`SkinTorus1014FwUnique.lean`, `SkinDice.lean`, `SkinMarg.lean`, `SkinDiceAll.lean`, `SkinDeaf.lean`,
+`SkinTorus1014FwUnique.lean`, `SkinDice.lean`, `SkinMarg.lean`, `SkinDiceAll.lean`, `SkinMarg2.lean`, `SkinDeaf.lean`,
 `SkinDepthSmall.lean`; `skin_fwcert.py`, `skin_frozen.py`, `skin_unique.py`; rows in
 `statements_skin.json` (sections "The chain killed at a closed set …" to "Item 4 …"), theorems in `AxiomsSkin.lean`. Nothing of sections 1 to 8 was changed. Labels as above: **[proved]** = kernel-checked
 Lean theorem (kernel tier only, `decide +kernel`, standard axioms); **[measured]** = exact or floating-point
@@ -422,8 +422,12 @@ cell laws**, for every skin with checked tables whose cells see distinct coins. 
 tables passes (`dcheck`: per cell, real neighbours a permutation of the face's in-layer neighbours, distinct coins
 as many as m₁ + m₂), and the kernel passes it on the dice arm's 9-cell faces: `hull3_pd_dice` (hull triangle of
 radius 3), `torus113_pd_dice`, `torus103_pd_dice` (cells equal as lists). So **on those faces the dice surrogate
-at one bias is exactly the product of the skin's one-cell marginals**. One bias only: the dice arm's certified
-numbers use ρ₁ = 11/25, ρ₂ = 21/50 (the lemma would need a depth-dependent bias). In general it needs a binomial lemma for
+at one bias is exactly the product of the skin's one-cell marginals**. With two densities (`SkinMarg2.lean`:
+`sum_heads2`, `Data.marg_two`, `pd_eq_faceP2`): `hull3_pd_dice2`, `torus113_pd_dice2`, `torus103_pd_dice2`, at the
+dice arm's own ρ₁ = 11/25 (one layer down) and ρ₂ = 21/50 (two layers down). **So the chain whose lifetime the
+dice arm certified on the 9-cell hull triangle (`hull3_tau`, ln τ ∈ (2.4837157463, 2.4837157464)) is exactly the
+product of the one-cell marginals of gump's own skin of one real layer over coins of those densities**; the skin's
+kernel itself is a different matrix (shown on the 3-cell faces, `hull1_ne`, `torus1_ne`). In general it needs a binomial lemma for
 the heads among distinct coins and Vandermonde for the two depths at one bias, and the two definitions' in-layer
 counts to agree (on the thinnest wrapped face each cell is its own neighbour twice; there the kernel check shows
 they do).
@@ -438,8 +442,8 @@ they do).
   plain face chain: no coin-proof state with a live face was found there (R = 9 … 13, d = 4, 5).
 - Whether the rates of the face chain and of the firewall chain coincide beyond the thin face (they do there to
   15 digits, numpy).
-- `Pd` = `Face.P` with two biases (the dice arm's ρ₁ = 11/25, ρ₂ = 21/50), and on faces above 9 cells (only the
-  `dcheck` instance is missing: tables and a kernel run).
+- `Pd` = `Face.P` on faces above 9 cells (only the `dcheck2` instance is missing: tables and a kernel run); the
+  skin's own rate on a 9-cell face at d = 1 (2^15 coin patterns per state read; §5).
 - The firewall certificate's λ has 12 digits (float eigenvector; exact refinement not done); its survival constant
   (1.5·10²³) is useless as a number.
 - Kernel cost, as facts (load 12 to 16 on 4 cores): `SkinTorus1014Fw` 10.2 min CPU, 37 min wall (3,577 states ×

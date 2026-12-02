@@ -446,6 +446,21 @@
     "hull3_pd_dice",
     "The same on the dice arm's 9-cell hull triangle.",
     "`ofHull 3 1` against `Dice.hull 3` at 21/50 (cells equal as lists, `hull3D.cells`; `dcheck` by the kernel). `torus113_pd_dice`, `torus103_pd_dice`: the tori (1,1),(0,3) and (1,0),(0,3)."
+   ],
+   [
+    "sum_heads2",
+    "(lemma) Heads among two disjoint sets of coins of two biases are independent binomials.",
+    "Σ_ω weight_ρ(ω) g(heads in S₁, heads in S₂) = Σ_a C(|S₁|, a) r₁^a (1 − r₁)^(|S₁| − a) Σ_b C(|S₂|, b) r₂^b (1 − r₂)^(|S₂| − b) g(a, b), for ρ = r₁ on S₁ and r₂ on S₂ (any values elsewhere)."
+   ],
+   [
+    "Data.marg_two",
+    "The skin's one-cell law with two coin densities is the dice surrogate's cell law.",
+    "Coins below index B of bias r₁, the others of bias r₂: a real cell with distinct coin neighbours has the one-cell law `aliveProb r₁ r₂ m₁ m₂ k s`, m₁ and m₂ its coin neighbours below and from B. For a one-layer skin the coin list is the layer one down then the layer two down, so B separates the depths."
+   ],
+   [
+    "hull3_pd_dice2",
+    "The dice arm's certified surrogate is the product of gump's skin's one-cell marginals.",
+    "`(ofHull 3 1).Pd (ρB 9 ρ₁ ρ₂)` = `(Dice.hull 3).P ρ₁ ρ₂` entry for entry at the dice arm's own densities ρ₁ = 11/25, ρ₂ = 21/50 (kernel test `dcheck2`, through `pd_eq_faceP2`). So the chain whose lifetime `hull3_tau` certifies (ln τ ∈ (2.4837157463, 2.4837157464)) is the product chain of the skin with coins of those densities; the skin's own kernel is a different matrix (`hull1_ne`, `torus1_ne` show the difference on 3-cell faces; not computed on 9 cells). `torus113_pd_dice2`, `torus103_pd_dice2`: the two 9-cell tori."
    ]
   ]
  }

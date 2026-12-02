@@ -17,6 +17,7 @@ import GumpMath.SkinDeaf
 import GumpMath.SkinDepthSmall
 import GumpMath.SkinMarg
 import GumpMath.SkinDiceAll
+import GumpMath.SkinMarg2
 open Gump Gump.Skin
 #print axioms Skin.weight_cylinder
 #print axioms Skin.P_eq_filter
@@ -123,3 +124,9 @@ open Gump Gump.Skin
 #print axioms Skin.hull3_pd_dice
 #print axioms Skin.torus113_pd_dice
 #print axioms Skin.torus103_pd_dice
+#print axioms Skin.sum_heads2
+#print axioms Skin.Data.marg_two
+#print axioms Skin.pd_eq_faceP2
+#print axioms Skin.hull3_pd_dice2
+#print axioms Skin.torus113_pd_dice2
+#print axioms Skin.torus103_pd_dice2
