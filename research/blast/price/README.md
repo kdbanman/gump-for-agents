@@ -85,13 +85,23 @@ follows ("The predecessor's account"), its numbers unchanged.
   size of the hull's drift term (item 4). Hull against wrapped at 63 cells, each with its own λ, ρ, s² (0.548, 0.4961,
   0.436 and 0.471, 0.5172, 0.388): 0.2064 against 0.2006: the hull's higher plateau outweighs its lower density (the
   predecessor's "wrong sign" used one λ for both).
-- **Sweep price [proved as algebra; the tube's rows pending].** If the population moves only by two fronts (a band in a
-  tube), p' − p does not depend on p and the Cramér root is the same at every p: θ = κ*/ρ per live cell lost, κ* the
-  front's adjustment coefficient per cell, and (1/A)Σθ = κ*. b2drift's κ* = 0.201 ± 0.005 per cell (SWEEP.md §5) is
-  then θ ≈ 0.39 at every density, below the hull's fading roots everywhere under x ≈ 0.38 (0.46 at 0.3, 0.55 at
-  0.15–0.25) and below the wide wrapped face's thin plateau 0.47: a band is the cheaper way to lose live cells when a
-  short loop lets one form. Rule P and V are the general case (θ depending on x: a fading, branching face); the sweep
-  price is the case θ constant. Test frozen in block 12 (`uR84`).
+- **Sweep price [the algebra proved; on gump's tube it is refuted as a fixed-law statement, measured].** If the
+  population moved only by two fronts (a band in a tube), p' − p would not depend on p and the Cramér root would be
+  the same at every p: θ = κ*/ρ per live cell lost, κ* the front's adjustment coefficient per cell, and (1/A)Σθ = κ*;
+  b2drift's κ* = 0.201 ± 0.005 (SWEEP.md §5) would be θ ≈ 0.39 everywhere. **The long tube run says otherwise**
+  ((1,12),(0,28), 84 cells, 6,000,000 generations, 176 deaths, ln τ 17.368 ± 0.075 against 17.3175; `fx.py roots u84`):
+  the tube's θ is flat at 0.51–0.52 for 0.10 ≤ x ≤ 0.27 — above the wide wrapped face's 0.47–0.49 (forecast 57,
+  "below by 0.04", false) — and falls above (0.455 at x = 0.36 against the wide face's 0.53); its range is not smaller
+  than the wide face's (forecast 58 false). Carried at equal density, the tube's law is worth V = 0.2111/0.2121
+  (84→108/108→135) against 0.2074/0.2091 for the wide (1,4),(0,28) face of the same area (forecast 59 false twice):
+  the fixed law ranks the tube ABOVE the wide face, while the lifetimes have it below (17.3175 against 17.5387; slope
+  0.2016 against 0.2087). Two things are left of the sweep: at equal area the tube's ramp (x ≥ 0.3) is the cheaper
+  one (Σ_{x≥0.25} θ/A 0.1076 against 0.1146 on the living rows), and rule P with the tube's own living rows and the
+  wide 63-cell thin rows gives the tube's discount at 84 cells, Pt84 − Pw84 = −0.194 against gump's −0.221; and the
+  tube's law loses worth with length (L_108 of the 84-cell tube law 22.306 against gump's 22.156), the opposite of the
+  hull's drift. So the sweep price, if right, is in how a tube's law changes with its length (bands can start
+  anywhere: an entropy the population chain carried at equal density does not hold), not in the roots of one law.
+  Rule P on the 108-cell tube: block 15, pending.
 
 ## The brief's framing: "the exponent is the exponent of how deep a fall goes" (successor) [measured]
 
@@ -124,7 +134,8 @@ down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055)
 (17.974, −0.167), true, true; 47 false (22.879), true, true; 48 **true** (23.091, −0.248), true, true; 49 **true**
 (0.2132), false (0.2044); 50 false (17.250, −0.289), true; 51 true (+0.014), false. Block 11: 52 true (22.102 < 22.5405), false (−0.439); 53 **true** (0.2021, −0.0066); 54 **true** (0.0111 > 0), **true**
 (|0.0111 − 0.0079| = 0.0032); 55 true (+0.024 over 6 ≤ p ≤ 10; rows 6, 7 below 2,000 counts, read from rule P's rows); 56 false (rows reach p = 16), **true** (+0.009 at x = 0.15–0.19); 60 **true** (23.214, −0.126), true.
-Block 15: 65 false (Pt84 = 17.056, −0.262), true; the formula's tube discount at 84 cells, Pt84 − Pw84 = −0.194, against
+Block 12: 57 false (θ of the tube above the wide face's, +0.04 to +0.05 at 0.12 ≤ x ≤ 0.24), 58 false, 59 false
+(0.2121), false. Block 15: 65 false (Pt84 = 17.056, −0.262), true; the formula's tube discount at 84 cells, Pt84 − Pw84 = −0.194, against
 gump's 17.3175 − 17.5387 = −0.221 (not forecast). 66, 67 pending.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
