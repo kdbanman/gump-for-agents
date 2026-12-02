@@ -19,8 +19,8 @@ at 63, 84, 96 cells**; clone look-aheads see the hidden climb and their caps gro
 **≤ 3.9 (one clone) and ≤ 2.4 (16 clones) at 96 cells**, about 10 and 6 at 120 by extrapolation, against the 10³ the
 120-cell question needs. Perturbing real cells at the branch point biases the rate by a factor 0.56–0.72 (63 cells); a uniform
 coin tilt finds nothing (0.018 nats). None of the open numbers was reached; they need exposure on an independent code
-(section "The 120-cell tube"). Measured on the way: four real layers are not enough on a wrapped face (+0.067 ± 0.009 at
-63 cells, +0.086 ± 0.029 at 84), five are (−0.006 ± 0.013, −0.007 ± 0.025; plain running at 96 cells 19.675 ± 0.071
+(section "The 120-cell tube"). Measured on the way: four real layers are not enough on a wrapped face, and the more so the larger the face (+0.067 ± 0.009 at 63 cells, +0.115 ± 0.025 at 84,
+36 replications), five are (−0.006 ± 0.013, −0.016 ± 0.024; plain running at 96 cells 19.675 ± 0.071
 against 19.74); splitting rows whose replications hold few deaths' worth read high by half their variance (+0.46 at
 one death's worth, 400 replications), which explains the 96- and 108-cell rows (28 replications at 96 cells pool to
 19.835 ± 0.048 by the ln of the mean rate, gump 19.7405); the loop² 9 tube rows measure
@@ -206,12 +206,14 @@ pooled by `summary.py`); anchor 13.1622 ± 0.0007:
 0.41582,0.40564 2000000 100000 9 6 0.75` and `… ffsphi 22 12 5 0.40564,0.43455 …`; rows `data/ffsphi_1_4_28_L*.txt`;
 anchor 17.5387 ± 0.0031): four layers 17.6157 ± 0.0361, **+0.077 ± 0.036**; five layers 17.5355 ± 0.0366, **−0.003 ±
 0.037**; four minus five +0.080 ± 0.051. A second batch of twelve each (seeds 23 and 24, `data/ffsphi_1_4_28_L*_s2[34]
-_phi6.txt`): 17.634 ± 0.047 and 17.528 ± 0.035. **Pooled, 24 replications each: four layers 17.625 ± 0.029 (+0.086 ±
-0.029), five layers 17.532 ± 0.025 (−0.007 ± 0.025), four minus five +0.093 ± 0.038**; by the ln of the mean rate
-17.616 ± 0.028 and 17.525 ± 0.025 (each replication holds about 25 deaths' worth, so the Jensen excess is under
-0.01). [measured] So five layers are gump at 84 cells too (to ± 0.025), and the four-layer excess at 84 cells, +0.077
-to +0.086 ± 0.029, lies between "constant" (+0.067, the 63-cell value) and "in proportion to A" (+0.089): not decided;
-telling the two apart at two errors needs ± 0.011 at 84 cells, about 7 times these 24 four-layer replications.
+_phi6.txt`): 17.634 ± 0.047 and 17.528 ± 0.035; a third (seeds 25 and 26): 17.711 ± 0.047 and 17.504 ± 0.051.
+**Pooled, 36 replications each: four layers 17.654 ± 0.025 (+0.115 ± 0.025), five layers 17.523 ± 0.024 (−0.016 ±
+0.024), four minus five +0.131 ± 0.035**; by the ln of the mean rate 17.643 ± 0.025 (+0.104) and 17.513 ± 0.023
+(−0.026), difference +0.130 ± 0.034 (each replication holds about 25 deaths' worth, so the Jensen excess is about
+0.01). [measured] Five layers are gump at 84 cells (to ± 0.025). The four-layer excess is +0.10 to +0.12 ± 0.025 at 84
+cells against +0.067 ± 0.009 at 63 (four minus five: +0.13 ± 0.035 against +0.073 ± 0.016): it grows with the face,
+at 1.5 to 1.9 errors — "in proportion to A" (+0.089 at 84) fits within one error, "constant" does not [weak]. So on
+wrapped faces the skin a face needs thickens as the face grows, at least from four layers to five.
 
 The density agent's +0.029 ± 0.023 for four layers was a first sight of the same excess. With five layers the
 face at t+2 is still a function of the real layers alone, which may be why the fifth layer matters (the report's
@@ -520,9 +522,7 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 
 ## State and next steps (successor, kept current; last update in the commit message)
 
-**Running** (two processes, deadline 11:05 UTC): a third batch of the 84-cell L-test, `ffsw 1 4 28 ffsphi 25 12 4
-0.41582,0.40564 2000000 100000 9 6 0.75` and `… ffsphi 26 12 5 0.40564,0.43455 …` (forecast 42; outputs in
-`research/scratch/blast/ffsw/out2/`). Everything else has finished and is folded in.
+**Running:** nothing (10:20 UTC); every job has finished and is folded in.
 
 **Done since the stop of 06:00 UTC:** the 96-cell q-paths (two seeds), the second 84-cell seed, the coins under death
 paths, the perturbation tables at 84 and 96 cells, the few-deaths bias test, the 84-cell L-test's second batch.
@@ -584,7 +584,8 @@ below that, so the floor is a resolution, not a value.
 - The perturbing-splitting bias (0.56–0.72 in the rate) is a product of per-branching ratios at 63 cells, not a run.
 - The coin-tilt idea is closed only for a uniform tilt; a tilt conditioned on the real layers was not considered.
 - The 96-cell splitting rows' remaining +0.094 ± 0.048 over gump (28 replications, Result 1) is not resolved.
-- 45 cells; L = 6 beyond 63 cells; whether the four-layer excess grows with the face (Result 2).
+- 45 cells; L = 6 beyond 63 cells; the growth of the four-layer excess is a 1.5–1.9 error effect (Result 2); whether
+  five layers stay enough beyond 96 cells.
 - The loop² 9 reading (firewalls) rests on another code's firewall counts and lifetimes on other lattices of the same
   girth; `dens` was not given a firewall test.
 - The band-hole spectrum is one lattice, two seeds; its rise beyond 75 cells (2 σ) and its girth dependence are open.

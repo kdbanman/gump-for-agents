@@ -257,3 +257,8 @@ against the 12.64 seen.
 
 42. Pooled over 36 replications each: four layers minus gump's 17.5387 in [+0.05, +0.12]: **75%**; five layers within
     ± 0.03 of it: **75%**.
+| 42. 36 replications each: four layers minus gump in [+0.05, +0.12] / five layers within ± 0.03 | 75% / 75% | **true** (+0.115 ± 0.025; +0.104 by the ln of the mean rate) / **true** (−0.016 ± 0.024) |
+
+Record of this session (blocks 7–21 and the predecessor's items it scored): 52 statements true, 14 false, forecast 19
+void. The misses that mattered: I expected the fate to be sealed early (16), the exact committor's cap to fall with
+the face (26), and the first 96-cell row's excess to vanish on rerun (32, partly).
