@@ -24,6 +24,12 @@ slab (2,2),(0,20) L=8 SGN=1 torus N=20: 4000 steps compared over 4 lanes, 4004 f
 VALIDATION PASSED
 slab (4,0),(0,12) L=8 SGN=1 torus N=12: 4000 steps compared over 4 lanes, 4004 fronts; face density at the end 0.380; mismatches 0; first None
 VALIDATION PASSED
+coin layer 5: share 0.40597 against 0.40527 (+0.94 sigma, 432720 coins)
+coin layer 6: share 0.43461 against 0.43408 (+0.70 sigma, 432720 coins)
+slab (2,2),(0,30) L=5 SGN=1 torus N=30: 2400 steps compared over 4 lanes, 2404 fronts; face density at the end 0.457; mismatches 0; first None
+VALIDATION PASSED
+slab (2,2),(0,30) L=8 SGN=1 torus N=30: 2400 steps compared over 4 lanes, 2404 fronts; face density at the end 0.526; mismatches 0; first None
+VALIDATION PASSED
 coin layer 5: share 0.41025 against 0.40527 (+1.73 sigma, 29280 coins)
 coin layer 6: share 0.43572 against 0.43408 (+0.57 sigma, 29280 coins)
 slab (2,2),(0,20) L=5 SGN=1 torus N=20: 240 steps compared over 4 lanes, 244 fronts; face density at the end 0.421; mismatches 39; first ('step', 3, 0, 1)

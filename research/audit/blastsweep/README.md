@@ -53,5 +53,7 @@ below and the seeds in `run.sh`, or refitted from the counts kept under `results
     python3 fit.py 6 5 10 < results/hist/c12.a3      # any other window: CPU X1 X2 (units of s) on the kept counts
 
 `validate.sh` compiles `sw.c` over the binary the runs use: do not start it while runs are going.
+The long runs' counts are pooled in `results/hist/c12L_all.*` and `g12L_all.*`; `pipe.sh` writes one set of files a
+seed beside them, so before running a seed again remove the pooled files (or the seed would be counted twice).
 One front file of set `c12` (2000 cycles of 512 lanes, 201 recorded generations) takes about 80 s on one core and
 206 MB. The rule is 4.6 million lane-generations a second on the 960-cell-a-layer tube.
