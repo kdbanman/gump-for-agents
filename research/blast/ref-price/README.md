@@ -27,6 +27,7 @@ HP_DO=0 python3 research/blast/ref-price/validate.py ./hp 9 200 dead
 ./hp 7 run 3001 200000 gump g30a; ./hp 9 run 4501 400000 gump g45a
 ./hp 11 run 6301 2500000 gump g63a; ./hp 11 run 6302 2500000 gump g63b
 ./hp 13 run 8401 6000000 gump g84a; ./hp 13 run 8402 6000000 gump g84b; ./hp 13 run 8403 5000000 gump g84c
+./hp 13 run 8404 6000000 gump g84d; ./hp 13 run 8405 6000000 gump g84e
 ./hp 15 run 15001 1000000 gump g108a
 # floors: ffs2's N (default), the literal floor (HP_DO=0 HP_WATCH0=1), tight settle guard (HP_CHK=128 HP_PER=64)
 for f in dead full p:0.2 p:0.4157 p:0.6 p:0.8; do ./hp 9 run 4600 400000 $f f45_$f; done
@@ -41,9 +42,9 @@ HP_DO=0 HP_WATCH0=1 ./hp 11 run 6710 800000 p:0.4157 w63_p0.4157; HP_CHK=128 HP_
 A=research/blast/ref-price/ana.py
 python3 $A ident g30a g45a g63a g63b g84a
 python3 $A ruleP g45a g63b 11; python3 $A ruleP g45a g63b 11 g63b; python3 $A ruleP g63a+g63b g84a 11
-python3 $A ruleP g84a g108a 18 g63a+g63b; python3 $A ruleP theirs:H2_R11 theirs:H2_R13 11
+python3 $A ruleP g84a+g84b+g84c+g84d+g84e g108a 18 g63a+g63b; python3 $A ruleP theirs:H2_R11 theirs:H2_R13 11
 python3 $A ruleP theirs:H2_bR13 theirs:H2_R15 21 theirs:H2_R11; python3 $A ruleP theirs:H2_R7 theirs:H2_R9 9
-python3 $A vee 'g84a+g84b+g84c|g63a+g63b' 84 108 135; python3 $A vee 'theirs:H2_oR13|theirs:H2_R11' 84 108 135
+python3 $A vee 'g84a+g84b+g84c+g84d+g84e|g63a+g63b' 84 108 135; python3 $A vee 'theirs:H2_oR13|theirs:H2_R11' 84 108 135
 FLOORP=8 SMALLMAX=7 python3 $A vee 'theirs:H2_zR84|theirs:H2_wR63' 84 108
 python3 $A floors f45_dead f45_full f63_dead w45_dead w45c_dead
 ```
