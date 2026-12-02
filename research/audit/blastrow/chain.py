@@ -323,3 +323,44 @@ def cmd_scan(n=3000, seed=7):
 
 if __name__ == "__main__" and sys.argv[1] == "scan":
     sys.exit(1 if cmd_scan() else 0)
+
+
+def kernel_pair_perc(L, e2):
+    """The extreme case of the 'dependent sites' remark (section 3 of the text): the two sites of a pair (m-1, m),
+    m even, are closed TOGETHER with probability e2 = eps~^2 and open together otherwise; a cell is alive next iff
+    its site is open and its closed neighbourhood has a live cell.  P(all of S closed) <= eps~^|S| holds."""
+    assert L % 2 == 0
+    s, _ = svec(L)
+    M = np.ones((1 << L, 1)); cols = np.zeros(1, np.int64)
+    for m in range(0, L, 2):
+        i1, i2 = (m - 1) % L, m
+        a1 = (s[:, i1] >= 1).astype(float); a2 = (s[:, i2] >= 1).astype(float)
+        blocks = []; newcols = []
+        for v1 in (0, 1):
+            for v2 in (0, 1):
+                closed = e2 * (1.0 if (v1 == 0 and v2 == 0) else 0.0)
+                opened = (1 - e2) * (a1 if v1 else 1 - a1) * (a2 if v2 else 1 - a2)
+                blocks.append(M * (closed + opened)[:, None]); newcols.append(cols + (v1 << i1) + (v2 << i2))
+        M = np.concatenate(blocks, axis=1); cols = np.concatenate(newcols)
+    return M[:, np.argsort(cols)]
+
+
+def cmd_pperc():
+    print("# pair-closed percolation chain (extreme case of the dependent-sites remark used by Theorem 2 and Corollary 7)")
+    print("# eps~    L   max_t P_full(T=t)  at t   delta_1(eps~) (Cor. 3)   ratio   ln E_full T >= ln 1/(8 delta_1)")
+    bad = 0
+    for et in (0.2, 0.1, 0.05, 0.02):
+        for L in range(4, 13, 2):
+            M = kernel_pair_perc(L, et * et)
+            assert abs(M.sum(1) - 1).max() < 1e-12
+            p = pfull_T(M, 80); mx = max(p); tt = p.index(mx) + 1
+            d1, _ = delta1_cor3(L, et)
+            mu, oml, it = qsd(M); lnE = ln_E_full(M, mu, oml)
+            ok = mx <= d1 and lnE >= -math.log(8 * d1); bad += (not ok)
+            print(f"  {et:5.3f}  {L:2d}   {mx:.6e}   {tt:2d}   {d1:.6e}   {mx / d1:.4f}   {lnE:8.3f} >= {-math.log(8 * d1):7.3f}   {'ok' if ok else 'VIOLATED'}")
+    print(f"# violations: {bad}")
+    return bad
+
+
+if __name__ == "__main__" and sys.argv[1] == "pperc":
+    sys.exit(1 if cmd_pperc() else 0)
