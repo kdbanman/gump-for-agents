@@ -1,6 +1,6 @@
 # research/blast/price: where the hull face's constant comes from (agent `price` 05:48–06:37 UTC; successor 06:38–11:05 UTC, 2026-12-02)
 
-Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (11 blocks, each committed before
+Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (16 blocks, each committed before
 its numbers) and their scores: `PREDICTIONS.md`, scores also below. Bulk output: `research/scratch/blast/price/`; what
 the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`, `pkr_*.txt`), so
 `fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
@@ -96,9 +96,9 @@ A one-generation fall from at least the living mean to at most yA cells (`fw.py`
 Per added cell (63 → 84 → 108): to 0.305 A 0.052, 0.072 (hull) and 0.049, 0.071 (wrapped); to 0.25 A 0.113, 0.097 and
 0.108, 0.098. So the fall's own exponent is a third to a half of the price (0.06–0.10 of 0.2166), it is **the same on
 both vessels** (the wrapped face only falls e^0.5–e^1 more often at equal area), and at equal density it is part of
-the ramp rows, which have converged. The rest of the price, and all of the size dependence beyond 63 cells and all of
-the hull–wrapped difference of the slopes, is in what follows the fall: the ruin of the regrowth of a thin face (rows
-6 ≤ p ≤ 0.2 A). The handed-over statement "all the dependence on size is in how often deep falls happen, not in what
+the ramp rows, which have converged on the hull. The rest of the price, and the hull's size dependence beyond 63
+cells, is in what follows the fall: the ruin of the regrowth of a thin face (rows 6 ≤ p ≤ 0.2 A); on wrapped faces the
+ramp's restoring pull also keeps weakening with size (item 5). The handed-over statement "all the dependence on size is in how often deep falls happen, not in what
 follows them" holds only if "a deep fall" means a first passage to ≤ 5 cells, i.e. includes the failed regrowth
 (and q(5) itself drifts a little: 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84).
 

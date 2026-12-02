@@ -1,5 +1,5 @@
-/* gamecup.c: the engine of gamec.c in INTEGER arithmetic with upward rounding (generated from gamec.c by the
- * translation in game18.py's docstring; same walk, same caches).  A number v in [0, 1] is carried as an int64
+/* gamecup.c: the engine of gamec.c in INTEGER arithmetic with upward rounding (generated from gamec.c by a mechanical
+ * translation, double -> int64 with upward rounding; same walk, same caches).  A number v in [0, 1] is carried as an int64
  * V >= v * 2^28; p = a(s,k) and q = 1 - a(s,k) are given as ceil(p 2^28), ceil(q 2^28); every product of two
  * carried numbers is rounded UP after the shift; sums are exact (__int128 accumulators where more than two terms
  * are added); the max over actions is exact; values above 2^28 are cut to 2^28.  Every operation is monotone and

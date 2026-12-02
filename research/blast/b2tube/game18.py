@@ -27,6 +27,17 @@ lib.step.argtypes = [ctypes.c_int] * 4 + [I, I, I, I, ctypes.c_int, I, ctypes.c_
 lib.step.restype = ctypes.c_int
 
 
+SOU = os.path.join(HERE, '__pycache__', 'gamecup.so')
+if not os.path.exists(SOU) or os.path.getmtime(SOU) < os.path.getmtime(os.path.join(HERE, 'gamecup.c')):
+    subprocess.check_call(['cc', '-O3', '-march=native', '-shared', '-fPIC', '-o', SOU, os.path.join(HERE, 'gamecup.c')])
+libu = ctypes.CDLL(SOU)
+J = np.ctypeslib.ndpointer(dtype=np.int64, flags='C_CONTIGUOUS')
+libu.step.argtypes = [ctypes.c_int] * 4 + [I, I, I, I, ctypes.c_int, I, ctypes.c_int, I, J, J, J, J]
+libu.step.restype = ctypes.c_int
+SH = 28
+ONE = 1 << SH
+
+
 class CGame:
     def __init__(self, w, K, table, H=1):
         self.G = G = game2.Game(w, K, None, H=H, light=True)
@@ -56,8 +67,57 @@ class CGame:
         return out
 
 
+class CGameUp(CGame):
+    """the same game in integer arithmetic rounded up (gamecup.c): table = exact Fractions; values int64 at 2^-28"""
+    def set_table(self, table):
+        from fractions import Fraction as Fr
+        flat = [Fr(v) for row in table for v in row]
+        assert len(flat) == 14 and all(0 <= v <= 1 for v in flat)
+        self.P = np.array([-((-v.numerator * ONE) // v.denominator) for v in flat], dtype=np.int64)
+        self.Q = np.array([-((-(v.denominator - v.numerator) * ONE) // v.denominator) for v in flat], dtype=np.int64)
+
+    def step(self, V):
+        out = np.empty(self.N, dtype=np.int64)
+        r = libu.step(self.n, len(self.Lc), len(self.Rc), len(self.Ic), self.Lc, self.Rc, self.Ic, self.inn,
+                      len(self.G.incL), self.incL, len(self.G.incR), self.incR, self.P, self.Q,
+                      np.ascontiguousarray(V, dtype=np.int64), out)
+        assert r == 0
+        return out
+
+
+def certify_S(w, K, T, eps, r1, r2, Hlist, Hh=1):
+    """rigorous upper bound on max over x with a half in H of V_T^{f_H}(x); True iff it is <= eps (Fractions)"""
+    from fractions import Fraction as Fr
+    eps, r1, r2 = Fr(eps), Fr(r1), Fr(r2)
+    C = CGameUp(w, K, game2.alive_table(r1, r2), H=Hh)
+    hb = game2.half_bits(C.G)
+    Hm = np.zeros(1 << hb, dtype=bool); Hm[Hlist] = True
+    assert not Hm[0]
+    V = (1 - (Hm[C.xs & ((1 << hb) - 1)] & Hm[C.xs >> hb]).astype(np.int64)) * ONE
+    for t in range(T):
+        V = C.step(V)
+    starts = Hm[C.xs & ((1 << hb) - 1)] | Hm[C.xs >> hb]
+    worst = int(V[starts].max())
+    return worst * eps.denominator <= eps.numerator * ONE, worst / ONE
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'checkup':
+        # the integer engine against certify.py's numpy integer engine and against the float engine (12 cells)
+        import certify
+        from fractions import Fraction as Fr
+        for (K, r1, r2) in [(1, Fr(11, 25), Fr(21, 50)), (0, Fr(3, 5), Fr(7, 10))]:
+            tab = game2.alive_table(r1, r2)
+            A = CGameUp(4, K, tab); B = certify.IntGame(game2.Game(4, K, [[float(v) for v in r] for r in tab]), tab)
+            F = CGame(4, K, tab)
+            hb = game2.half_bits(A.G)
+            f = (((A.xs & ((1 << hb) - 1)) == 0) | ((A.xs >> hb) == 0)).astype(np.int64)
+            Va = f * ONE; Vb = f * ONE; Vf = f.astype(np.float64)
+            for T in range(8):
+                Va = A.step(Va); Vb = B.step(Vb); Vf = F.step(Vf)
+            print('tube (1,%d) rho (%s, %s), 8 steps: gamecup - float in [%.2e, %.2e]; certify.py - float in [%.2e, %.2e]'
+                  % (K, r1, r2, (Va / ONE - Vf).min(), (Va / ONE - Vf).max(), (Vb / ONE - Vf).min(), (Vb / ONE - Vf).max()))
     if cmd == 'check':
         worst = 0
         for (K, r1, r2) in [(1, 0.44, 0.42), (1, 0.8, 0.3), (0, 0.7, 0.6)]:
