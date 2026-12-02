@@ -728,6 +728,19 @@ _Last updated 2026-11-14 by the lead._
   writes `research/audit/REVIEW-blast-sweep.md` and `research/audit/blastsweep/`). After it: `price`, then whether
   the REPORT entry quotes its sources correctly. The other session's branch has not moved since 12:29 UTC.
   22:00 UTC: pull request 46 merged after CI (main 1ab1fd4); pull request 47 is open for what follows.
+  **23:05 UTC 2026-12-02: the outside review of the other session's front-sweep exponent is recorded, and the
+  overview is at Version 23.** Report `research/audit/REVIEW-blast-sweep.md`; notebook entry of 2026-12-02 (the
+  front-sweep exponent refereed from outside); CLAIMS FS1 to FS4 (ledger 238: A 121, B 103, C 13, D 1);
+  OPEN-PROBLEMS 9 (q) (a candidate floor near 0.19 a cell for the long 12-tubes' price, with a forecast that can
+  fail); comment 7361427495 on the other session's pull request 39. The front of an empty band on a 12-tube is
+  pushed back at 0.1936 ± 0.0002 a cell in the session's window (theirs 0.1956 ± 0.0014) and 0.192 ± 0.001 from 30
+  cells on, in the chain and in gump alike; its "bound from above" stays a conjecture; its agreement at loop² 16 was
+  a window effect. The lead re-ran the reviewer's validation and program on fresh seeds and refitted every window
+  with its own fit (`research/audit/blastsweep/lead_fit.py`, `lead_fit_out.txt`); the lead did not write its own
+  stepper for the tube. The site carries both reviews of this evening (`beneath`: one tile, one list item; `wrap`:
+  one list item; `site/collect/REFRESHES.md`). **No agent is running.** Next, one at a time: `price`, then whether
+  the REPORT entry quotes its sources correctly, then the 108-cell RESTART rows. The other session's branch has not
+  moved since 12:29 UTC. The owner's say is still owed on building the Lean proofs.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
