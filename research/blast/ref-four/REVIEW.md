@@ -66,7 +66,36 @@ cells that cannot answer at t = 2. No defect found in the code for the rows I re
 Δ = ln τ − gump's, 45-cell face; mine against gump 9.8192 ± 0.0020 (my 3 × 10⁶-generation row pooled with rd.c's
 three R = 9 rows, which rf reproduces bit for bit); theirs against their 9.8173 ± 0.0020 (the two references differ
 by 0.0019 ± 0.0028, which moves every "diff/σ" below by about −0.3). Errors 1/√deaths, reference included.
-TABLE
+```
+gump reference: pooled 9.8192 ± 0.0020 (239973 deaths); rd.c's three rows 9.8193 ± 0.0025; my row(s) 9.8190 ± 0.0036 (3M gen.)
+row                 theirs             mine  diff/σ  gens   ln τ
+only1      +0.3640 ± 0.0050  +0.3436 ± 0.0077   -2.22   1.0M 10.1629 ± 0.0074  (1 seed)
+only2      +0.2270 ± 0.0050  +0.2286 ± 0.0073   +0.18   1.0M 10.0478 ± 0.0070  (1 seed)
+only3      +0.1850 ± 0.0050  +0.1764 ± 0.0040   -1.35   4.0M 9.9956 ± 0.0034  (1 seed)
+only4      +0.0114 ± 0.0028  +0.0072 ± 0.0037   -0.91   4.0M 9.8264 ± 0.0031  (1 seed)
+only5      +0.0030 ± 0.0050  +0.0002 ± 0.0049   -0.40   2.0M 9.8195 ± 0.0044  (1 seed)
+only6      +0.0140 ± 0.0050  +0.0086 ± 0.0042   -0.82   3.0M 9.8279 ± 0.0036  (1 seed)
+A4         +0.0046 ± 0.0028  +0.0044 ± 0.0041   -0.04   3.0M 9.8236 ± 0.0036  (1 seed)
+E24        +0.0271 ± 0.0028  +0.0237 ± 0.0042   -0.68   3.0M 9.8429 ± 0.0037  (1 seed)
+U3         +0.1970 ± 0.0050  +0.2065 ± 0.0060   +1.22   1.5M 10.0257 ± 0.0056  (1 seed)
+U3del1     +0.2850 ± 0.0050  +0.2761 ± 0.0062   -1.11   1.5M 10.0954 ± 0.0058  (1 seed)
+U3del2     +0.1410 ± 0.0050  +0.1378 ± 0.0058   -0.41   1.5M 9.9571 ± 0.0055  (1 seed)
+U3del64    +0.1920 ± 0.0050  +0.1783 ± 0.0059   -1.77   1.5M 9.9975 ± 0.0056  (1 seed)
+E13        +0.0950 ± 0.0050  +0.0917 ± 0.0057   -0.43   1.5M 9.9109 ± 0.0053  (1 seed)
+E23        +0.1680 ± 0.0050  +0.1593 ± 0.0059   -1.12   1.5M 9.9786 ± 0.0055  (1 seed)
+only4c                   —  +0.0023 ± 0.0037    +nan   4.0M 9.8215 ± 0.0031  (1 seed)
+only4r                   —  +0.0108 ± 0.0037    +nan   4.0M 9.8300 ± 0.0031  (1 seed)
+
+E24 − A4: mine +0.0193 ± 0.0051 (+3.8 σ from 0); theirs +0.0225 ± 0.004
+E24 − only4: mine +0.0165 ± 0.0048 (+3.4 σ from 0); theirs +0.0157 ± 0.004
+only4 − A4: mine +0.0028 ± 0.0048 (+0.6 σ from 0); theirs +0.0068 ± 0.004
+U3del1 − U3: mine +0.0696 ± 0.0081 (+8.6 σ from 0); theirs +0.088 ± 0.007
+U3 − U3del2: mine +0.0687 ± 0.0079 (+8.7 σ from 0); theirs +0.056 ± 0.007
+U3 − U3del64: mine +0.0282 ± 0.0079 (+3.6 σ from 0); theirs +0.005 ± 0.007
+only3 − only4: mine +0.1692 ± 0.0046 (+36.5 σ from 0); theirs +0.174 ± 0.006
+only4c − only4r: mine -0.0085 ± 0.0044 (-1.9 σ from 0); theirs —
+only3 / only4 = 24.6 (1σ range 15.8 .. 52.8); theirs 16 ± 4
+```
 
 ## Defects, ranked (each with the command that shows it)
 
