@@ -543,6 +543,27 @@ _Last updated 2026-11-14 by the lead._
   density control (coins at the replaced layer's density; its forecast is frozen in `noisy/PREDICTIONS.md` block
   4), the Lean pass, a review of `strips/`.
 
+  **04:50 UTC 2026-12-02: the deferred reviews of the other session's work of 24 November are running; the
+  Lean one is back.** Review target: its branch at 2acf2af (read-only checkout `research/scratch/blast-wt3`); none
+  of that work is in main. (1) Lean, a reading audit, DONE and recorded (`research/audit/REVIEW-blast-lean.md`,
+  scripts in `research/audit/blastlean/` re-run by the lead, notebook 2026-12-02 "the other session's Lean proofs,
+  read from outside and not built", findings posted on pull request 39). Read, not built: the first brief, which
+  had an agent install the Lean toolchain here, was refused by the harness; do not retry an install without the
+  owner's word. (2) Skin (a face and its top layers over fresh coins: four layers suffice at 45 and 63 cells) and
+  the density control, an outside rebuild with the first 84-cell rows: agent running, due 08:30 UTC, writes
+  `research/audit/REVIEW-blast-skin.md`, `research/audit/blastskin/`. (3) `strips/`: agent running, due 08:30 UTC,
+  writes `research/audit/REVIEW-blast-strips.md`, `research/audit/blaststrips/`. Also recorded today: the card's
+  final long-tube rows and the scoring of W14 to W16 (notebook 2026-12-02, WL11, open problem 9 (q)); the card's
+  chains were stopped on 21 November at the owner's request. **Owed when (2) and (3) report:** the lead's own
+  check of each, notebook entries, CLAIMS rows (skin, density control, strips, Lean, a pointer from SG38 to the
+  Lean `call_law`), open problem 9 (r) (the density control answers it: independence, not density), findings on
+  pull request 39, then the other session's reviewed commit merged into the lead's branch, `research/check.sh`,
+  pull request 43 merged. Then the site and the overview page (Version 19 still shows the 120-cell drop as found
+  and has none of the noisy hull, the skin or Lean). The other session is running a new set of agents today
+  (splitting on the skin chain to 135 cells, lower-bound attempts, why four layers, the skin chain in Lean); its
+  results will come to pull request 39 before 11:00 UTC and are to be reviewed after that. **Usage:** this session
+  cannot read it; the other session's notes say both windows read 3% at 03:51 UTC, the weekly window resets at
+  11:00 UTC 2026-12-02, and that it stops at 95%. After the reset: moderate again, no big pushes.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
