@@ -117,3 +117,13 @@ Gaussian steps; minus the 63-cell offset (+0.010).
     (63 against 84: 0.009, 0.002, 0.001, 0.002).
 32. Stationary variance per cell s² at 84, 108, 135 cells (0.519, 0.460, 0.436 at 30, 45, 63; 84: 0.4232 from the
     PK line): 108 in [0.412, 0.420] **60%**; 135 in [0.405, 0.416] **60%**.
+
+## Block 6 (06:17 UTC): rule H5 (measured rows, no Gaussian), before any 108-cell or wrapped row was read
+
+Rule H5: the target's own living-state rows for p ≥ p_c; the base face's measured rows at equal population for p ≤ 5;
+the base kernel Cramér-scaled at equal density for 6 ≤ p < p_c. Calibrations already seen (not forecasts):
+30 → 45 (p_c 6) 9.630 against 9.801 (−0.17); 45 → 63 (p_c 8) 13.467 against 13.630 (−0.16); 63 → 84 (p_c 11) 17.905
+against 18.141 (−0.24); 45 → 84: 17.451 (−0.69). So one size step of the thin rows costs about 0.2.
+
+33. H5 at 108 cells from the 63-cell base lies in [22.74, 23.04] (0.3 to 0.6 below the anchor): **55%**.
+34. "H5 + 0.2 per size step between base and target" (+0.4 here) within 0.20 of 23.339: **45%**.
