@@ -143,5 +143,60 @@
     "**Same statement**, for every quasi-stationary law of the line killed at its death, with ρ1, ρ2 < 1 (β > 0; the paper takes 0 < ρ < 1), plus existence of a dominant law. τ = E_μ T. The realisation is the one-period quotient (see `line_step`)."
    ]
   ]
+ },
+ {
+  "section": "The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)",
+  "rows": [
+   [
+    "row_step_Y",
+    "PROOF.md §1, the row: Lemma 1 holds verbatim (k ≤ 2, b ≤ 3) with b_m = the number of live cells among the three beneath p_m, two cells of one cube sharing one cell beneath.",
+    "Proved against `Gump.step` for the y-oriented cells r_{2k} of the row r_m = (m, 1 − m, 0), every N ≥ 1 (L = 2N), in the one-period quotient by (2N, −2N, 0) (`redR`); the row is the paper's shifted by one cell, so the sharing pairs are (r_{2k}, r_{2k+1}). Coins 5k + r, r = 0 shared."
+   ],
+   [
+    "row_step_X",
+    "The same for the x-oriented cells.",
+    "r_{2k+1}: coins 5k + 3, 5k, 5k + 4."
+   ],
+   [
+    "coinR_inj",
+    "PROOF.md §1: 2.5·L distinct cells beneath; only one cell per pair shared.",
+    "The 5N coins (2.5·L) are distinct cells; that each is beneath exactly the cells the formula says is `row_step_Y`/`row_step_X` (every one of the twelve neighbours computed)."
+   ],
+   [
+    "rowR_open",
+    "PROOF.md §1 (O) for the row.",
+    "Same (headsR = all three coins of the cell heads)."
+   ],
+   [
+    "blocks",
+    "PROOF.md §1: the b_{m,t} are independent for different cubes.",
+    "E[Π_k G_k(block k)] = Π_k E[G_k] for functions of the five coins of each pair, under the skin's product weights."
+   ],
+   [
+    "block_E",
+    "PROOF.md (0): P(both closed) = 1 − 2q + ρ1³ρ2², P(one given site closed) = ε.",
+    "Same: the expectation of the product of (1 − heads) over the cells of one pair that lie in S is 1, 1 − ρ1²ρ2 or 1 − 2ρ1²ρ2 + ρ1³ρ2²."
+   ],
+   [
+    "rowR_dead_le",
+    "PROOF.md (0) and the remark on dependent sites: P(all of S closed) ≤ ε̃^|S|.",
+    "P(every cell of S dead next) ≤ Π_k E_k(S), for every S whose cells have a live cell in their closed neighbourhood."
+   ],
+   [
+    "prod_Ek_le",
+    "PROOF.md (0): hence P(all of S closed) ≤ ε̃^|S| (ε ≤ ε̃).",
+    "Same, with ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²)."
+   ],
+   [
+    "row_hyps",
+    "PROOF.md §6, proof of Theorem 2: Lemma 1, (D), (O), §2 and §3 do not involve the law of the coins; with (0), Proposition 2 holds with ε̃.",
+    "(D) and (H) with ε̃ for the row's kernel `PR` read on ℤ/2N."
+   ],
+   [
+    "row_peierls2",
+    "PROOF.md Theorem 2: if ε̃ ≤ 1/5 then from the full row P(T = t) ≤ (2ε̃)^L (1 + L/4) for every t ≥ 1, every even L ≥ 4.",
+    "Same, for every L = 2N ≥ 2, with ρ1²ρ2 < 1 (so ε̃ > 0). The ln τ bounds of Theorem 2 are not formalised (the line's are, `lntau_paper`; the same argument needs Lemma 5 for the row)."
+   ]
+  ]
  }
 ]
