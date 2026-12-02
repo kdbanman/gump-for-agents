@@ -28,3 +28,14 @@ about 0.3 units per generation on the tube (1,1) and about 0.02 on the girth-one
 - F5 right: 0.39-0.72 at u = 4 for T = 10, 25 and four windows (`blockmc.py 4 25 1000 1 3,4,6,8 "2,10;3,10;3,9;4,10"`).
 - F6 right at 12 cells (not 18, which was not run): P(empty at T = 10) from the best start is 0.684 against the
   optimal adversary, 0.047 against the best fixed outside tried (dead); coins were not evaluated exactly.
+
+## Second agent (successor of b2tube), forecasts frozen 2026-12-02 05:50 UTC before the density scan
+
+Scan: `python3 game2.py scan 4 1 Tmax rho1,... rho2,...` (12-cell game, u = 2, f0 = 1[some half empty]);
+"nec" = min over half-states h of max over the other half of the T-step value (necessary for S(2, T, H, eps), any H).
+- G1 (p = 0.35): on the grid {0, 0.05, …, 1}² and T ≤ 30, nec < 0.09017 somewhere.
+- G2 (p = 0.25): S(2, T, H, eps ≤ 0.09017) holds in floats (largest H by deletion non-empty) at some density with
+  both rho in [0.02, 0.98].
+- G3 (p = 0.75): wherever nec < 0.09017, at least one of rho1, rho2 is within 0.15 of 0 or 1 (not near gump's
+  (0.44, 0.42)).
+- G4 (p = 0.85): at gump's densities nec > 0.3 for every T ≤ 30.
