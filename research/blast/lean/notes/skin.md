@@ -337,7 +337,8 @@ remedy is a different skin: under a hull face, real and coin cells only in the p
 (the deep cells of the other faces left out or made coins), which is what a face's own chaos sees; not defined
 here. **For the measurements** [measured, read from the rows]: the simulations are not this chain. In
 `density/nzd.c` and `ref-density/rd.c` the vessel is the whole hull under gump's rule, the coins replace only the
-cells deep under the watched face, and a life ends when ANY face is empty; the cells near the hull's vertices and
+cells deep under the watched face, and (as `ref-density/REVIEW.md` states the protocol) a life ends when any face
+is empty; the cells near the hull's vertices and
 edges belong to the neighbouring faces' own chaos there, where `ofHull R d` makes them real cells over truncated
 coins with everything beyond dead. All 117 rows in `density/data` and `ref-density/data` print `settled 0`
 (`grep -rho "settled [0-9]*" research/blast/density/data research/blast/ref-density/data | sort | uniq -c`;
