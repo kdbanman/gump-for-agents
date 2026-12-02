@@ -27,20 +27,21 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 | d = 1 | +0.564 ± 0.009 / +1.186 ± 0.037 | +0.5640 ± 0.0034 / (not run) | **stands** |
 | d = 2 | +0.342 ± 0.008 / +0.694 ± 0.029 | +0.3433 ± 0.0030 / (not run) | **stands** |
 | d = 3 | +0.169 ± 0.008 / +0.295 ± 0.023 | A: +0.1633 ± 0.0028 / +0.3075 ± 0.0091; 8: +0.1665 ± 0.0011 / +0.3153 ± 0.0055 / (not run) | **stands**; 84 cells is new |
-| d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: +0.0009 ± 0.0013 / +0.0177 ± 0.0062 / (not run); 8: +0.0031 ± 0.0006 / +0.0197 ± 0.0046 / +0.050 ± 0.014 | **the rows stand, the reading does not**: an excess their errors hid, resolved here and growing with the face |
-| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | A: (not run) / (not run); 8: (not run) / (not run) | not resolved from zero at 63 or 84 cells |
+| d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: +0.0009 ± 0.0013 / +0.0177 ± 0.0062 / -0.022 ± 0.038; 8: +0.0031 ± 0.0006 / +0.0197 ± 0.0046 / +0.050 ± 0.014 | **the rows stand, the reading does not**: an excess their errors hid, resolved here and growing with the face |
+| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | A: (not run) / (not run); 8: (not run) / +0.028 ± 0.018 | not resolved from zero at 63 or 84 cells |
 | bias ± 0.01 at d = 4 changes nothing | 45: +0.003, +0.001 ± 0.004; 63 (+0.01): +0.019 ± 0.021 | 45: (not run), (not run); 63: (not run), (not run) | **stands** at ± 0.01; not at ± 0.05 (below) |
 | death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | 0.7718 ± 0.0005 / 0.7683 ± 0.0019 against 0.7717 ± 0.0004 / 0.7745 ± 0.0037 | **stands** to ± 0.005 |
 | the wrapped face agrees | +0.003 ± 0.005 / +0.029 ± 0.023 | +0.0633 ± 0.0017 / +0.0559 ± 0.0070 | **does not stand**: their 45-cell reference holds settled hulls that never die |
 | reading: "a finite Markov chain per face" (the face and three layers over a bath) | conjectured | with the rim in the bath too: +0.0477 ± 0.0026 / +0.0853 ± 0.0083 / (not run) | **does not stand** as worded; what d = 4 keeps is the whole surface of the hull, four layers deep |
-| density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | (not run) / (not run) | see section 8 |
+| density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | +0.675 ± 0.017 / +0.532 ± 0.016 | **stands** |
 
 **The answer to "threshold or slow decay": a decay, steep in depth and growing with the face** [measured]. With
 four real layers under every face the excess is +0.0031 ± 0.0006, +0.0197 ± 0.0046, +0.050 ± 0.014 at 45, 63, 84 cells; with three,
-+0.1665 ± 0.0011, +0.3153 ± 0.0055, (not run). One more real layer divides the excess by 15 to 55; one size step multiplies
-it by about 6 and then by about 2.5 at four layers (by 1.9 and then 1.3 at three). At 84 cells four layers are not
-enough at the 0.05 level (+0.050 ± 0.014; against controls independent of the other session +0.065 ± 0.019); five are
-enough to ± 0.02 ((not run)).
++0.1665 ± 0.0011, +0.3153 ± 0.0055, (not run). The fourth real layer divides the excess by 53 ± 10, 16 ± 4
+and (not run) at the three sizes; at four layers one size step multiplies it by 6 ± 2 and then by
+2.5 ± 0.9 (at three layers by 1.9 ± 0.0 and (not run)). At 84 cells four layers leave
++0.050 ± 0.014 (against controls independent of the other session: +0.065 ± 0.019); five leave +0.028 ± 0.018
+(+0.043 ± 0.022).
 
 ## What was claimed
 
@@ -80,7 +81,7 @@ a small excess at d = 4 that grows is not excluded.
 - **Settled and frozen hulls**: a hull identical to itself 840 generations before (no coins), or whose watched face is
   identical to itself 840 or 792 generations before (coins; every period up to 12 divides one of the two), is replaced
   by a soup and is not a death. **On the hull this never fired**: `settled` and `frozen` are 0 in every hull row
-  (2.5 × 10¹¹ hull-generations in all). On wrapped faces it decides the answer (section 7).
+  (3.4 × 10¹¹ hull-generations in all). On wrapped faces it decides the answer (section 7).
 
 **Validation** [measured; `sh research/audit/blastskin/run.sh check`, output in `blastskin/validate_out.txt`; then
 `validate.py darts`, `validate.py slab`]. (1) Coins off: `sk` = `reference/oracle.py` on every cell, 4 hulls × 1,200
@@ -137,13 +138,13 @@ below, with the Δ against the independent control beside it where it matters. S
 
 | row | region (cells replaced of 1,386) | deaths | ln τ | Δ against the anchor | Δ against the independent control |
 |---|---|---:|---|---|---|
-| 8, d = 3 [S13_d3] | 258 | (not run) | (not run) | (not run) | (not run) |
+| 8, d = 3 [S13_d3] | 264 | (not run) | (not run) | (not run) | (not run) |
 | **8, d = 4** [B13_d4] | 114 | 6,199 | 18.189 ± 0.013 | **+0.050 ± 0.014** | +0.065 ± 0.019 |
-| 8, d = 5 [B13_d5] | 36 | (not run) | (not run) | (not run) | (not run) |
-| **A, d = 4** [A13_d4] | 234 | (not run) | (not run) | **(not run)** | (not run) |
+| 8, d = 5 [B13_d5] | 36 | 3,168 | 18.167 ± 0.018 | +0.028 ± 0.018 | +0.043 ± 0.022 |
+| **A, d = 4** [A13_d4] | 234 | 694 | 18.117 ± 0.038 | **-0.022 ± 0.038** | -0.007 ± 0.040 |
 | A, d = 5 [A13_d5] | 204 | (not run) | (not run) | (not run) | (not run) |
 
-Seeds: B13_d4 χ² 0.2 on 1, B13_d5 (not run), A13_d4 (not run). Hazard by the hull's age, B13_d4 (bins
+Seeds: B13_d4 χ² 0.2 on 1, B13_d5 0.0 on 0, A13_d4 0.0 on 0. Hazard by the hull's age, B13_d4 (bins
 from 3 × 10⁴ generations up, ratio to the pooled rate): 1.006 ± 0.140, 1.038 ± 0.082, 1.078 ± 0.044, 0.981 ± 0.030, 1.005 ± 0.020, 0.996 ± 0.024, 0.879 ± 0.084.
 
 **Reading of the three sizes** [measured]:
@@ -152,18 +153,20 @@ from 3 × 10⁴ generations up, ratio to the pooled rate): 1.006 ± 0.140, 1.038
 |---|---|---|---|
 | 3 | +0.1665 ± 0.0011 | +0.3153 ± 0.0055 | (not run) |
 | 4 | +0.0031 ± 0.0006 | +0.0197 ± 0.0046 | +0.050 ± 0.014 |
-| 5 | (no cell left) | (not run) | (not run) |
-| cells replaced at 3 / 4 / 5 layers | 36 / 6 / 0 | 114 / 36 / 6 | 258 / 114 / 36 |
+| 5 | (no cell left) | (not run) | +0.028 ± 0.018 |
+| cells replaced at 3 / 4 / 5 layers | 36 / 6 / 0 | 114 / 36 / 6 | 264 / 114 / 36 |
 
-- **Four layers are not a threshold.** The excess at four layers is resolved at each size and grows with the face
-  (by about 6 from 45 to 63 cells and about 2.5 from 63 to 84). **A growing excess is seen.**
-- **It is a steep decay in depth**: one more real layer divides the excess by about 55 (45 cells), 16 (63), 8 (84:
-  three to four layers). Five layers at 84 cells: (not run), not resolved from zero; at the rate of the row above it
-  would be about +0.006 [conjectured], below this error.
-- In the eight-face rows at four layers the excess per replaced cell is the same at the three sizes to within its
-  errors: 5.2, 5.5 and 4.4 × 10⁻⁴ (6, 36, 114 cells) [measured; that it continues is conjectured: it would put a
-  four-layer skin +0.13 off at 108 cells and +0.25 at 135].
-- Column A at 84 cells ((not run)) has an eighth of the deaths; it agrees with the eight-face row and does not by
+- **Four layers are not a threshold.** The excess at four layers is resolved at each size and grows with the face:
+  by a factor 6 ± 2 from 45 to 63 cells and 2.5 ± 0.9 from 63 to 84. **A growing excess is
+  seen.**
+- **It is a steep decay in depth, and less steep on the larger face**: the fourth real layer divides the excess by
+  53 ± 10 (45 cells), 16 ± 4 (63), (not run) (84).
+- In the eight-face rows at four layers and more the excess per replaced cell is the same to within its errors:
+  5.2 ± 1.0, 5.5 ± 1.3 and 4.4 ± 1.2 × 10⁻⁴ at four layers (6, 36, 114 cells replaced), (not run) and
+  7.7 ± 5.1 × 10⁻⁴ at five (6, 36 cells) [measured]. At three layers it is ten times that and not constant
+  (46.2 ± 0.3, 27.7 ± 0.5, (not run) × 10⁻⁴). [Conjectured: if 5 × 10⁻⁴ a cell continued, a four-layer skin
+  would be +0.13 off at 108 cells (264 cells replaced) and +0.25 at 135 (510).]
+- Column A at 84 cells (-0.022 ± 0.038) has an eighth of the deaths; it agrees with the eight-face row and does not by
   itself separate the excess from zero.
 
 ## 4. The coins' bias at d = 4 [measured]
@@ -211,7 +214,7 @@ this directory's short gump row only (79 deaths of face 0) and says nothing.
    1.031 ± 0.040, 1.055 ± 0.025, 1.006 ± 0.014, 1.005 ± 0.009, 1.003 ± 0.006, 0.990 ± 0.006, 0.997 ± 0.015: its second bin is two errors high and is the largest departure seen.
 3. **The other seven faces** [measured]. In column A they keep three real layers, live longer, and end fewer lives.
    The eight-face rows remove the asymmetry and give the same Δ (63 cells: +0.0177 ± 0.0062 against +0.0197 ± 0.0046; 84 cells:
-   (not run) against +0.050 ± 0.014). A death of another face cuts short 0.8% of the watched face's descents to one cell
+   -0.022 ± 0.038 against +0.050 ± 0.014). A death of another face cuts short 0.8% of the watched face's descents to one cell
    in 45-cell gump (0.05% at 63 cells), which bounds what the censoring can move (0.002 at 45 cells).
 4. **Settled or periodic states** [measured]. None on any hull, with or without coins (section "The chain"), and no
    hull row shows a deficit of deaths at old ages. On wrapped faces: section 7.
@@ -295,10 +298,14 @@ others, 63 cells, Δ against this directory's gump:
 
 | coins | here | theirs | their referee |
 |---|---|---|---|
-| fair [D11_fair] | (not run) ((not run) deaths) | +0.678 ± 0.016 | +0.653 ± 0.020 |
-| at each replaced layer's mean density [D11_mean] | (not run) ((not run) deaths) | +0.532 ± 0.011 | +0.535 ± 0.026 |
+| fair [D11_fair] | +0.675 ± 0.017 (3,736 deaths) | +0.678 ± 0.016 | +0.653 ± 0.020 |
+| at each replaced layer's mean density [D11_mean] | +0.532 ± 0.016 (4,309 deaths) | +0.532 ± 0.011 | +0.535 ± 0.026 |
 
-@@DENSITYVERDICT@@
+**Both rows are reproduced within their errors: the claim stands** [measured]. Fair coins minus coins at the layers'
+mean density: +0.143 ± 0.022 here (theirs +0.146 ± 0.019, their referee's +0.118 ± 0.033). Matching the
+density of the darts' coins removes a fifth of the excess; four fifths of it is not the density. One seed each; the
+darts mode is validated against the slow reference (`validate.py darts`) but its ε was not varied, and the "matched"
+biases are this directory's densities (0.4301, 0.4094, 0.4149, … by depth under the watched face), not theirs.
 
 ## What weakens the reading, in one place
 

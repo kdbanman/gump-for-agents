@@ -33,7 +33,7 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 | death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | {P1:A9_d4} / {P1:A11_d4} against {P1:gump_R9} / {P1:gump_R11} | **stands** to ± 0.005 |
 | the wrapped face agrees | +0.003 ± 0.005 / +0.029 ± 0.023 | {D:T45_L4} / {D:T63_L4} | **does not stand**: their 45-cell reference holds settled hulls that never die |
 | reading: "a finite Markov chain per face" (the face and three layers over a bath) | conjectured | with the rim in the bath too: {D:F9_d4} / {D:F11_d4} / {D:F13_d4} | **does not stand** as worded; what d = 4 keeps is the whole surface of the hull, four layers deep |
-| density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | {D:D11_fair} / {D:D11_mean} | see section 8 |
+| density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | {D:D11_fair} / {D:D11_mean} | **stands** |
 
 **The answer to "threshold or slow decay": a decay, steep in depth and growing with the face** [measured]. With
 four real layers under every face the excess is {D8:B9_d4}, {D8:B11_d4}, {D8:B13_d4} at 45, 63, 84 cells; with three,
@@ -301,7 +301,11 @@ others, 63 cells, Δ against this directory's gump:
 | fair [D11_fair] | {D:D11_fair} ({N:D11_fair} deaths) | +0.678 ± 0.016 | +0.653 ± 0.020 |
 | at each replaced layer's mean density [D11_mean] | {D:D11_mean} ({N:D11_mean} deaths) | +0.532 ± 0.011 | +0.535 ± 0.026 |
 
-@@DENSITYVERDICT@@
+**Both rows are reproduced within their errors: the claim stands** [measured]. Fair coins minus coins at the layers'
+mean density: {DD:D11_fair|D11_mean} here (theirs +0.146 ± 0.019, their referee's +0.118 ± 0.033). Matching the
+density of the darts' coins removes a fifth of the excess; four fifths of it is not the density. One seed each; the
+darts mode is validated against the slow reference (`validate.py darts`) but its ε was not varied, and the "matched"
+biases are this directory's densities (0.4301, 0.4094, 0.4149, … by depth under the watched face), not theirs.
 
 ## What weakens the reading, in one place
 
