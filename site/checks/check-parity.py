@@ -33,6 +33,7 @@ EDITS = [
 # Plates added since OLD_REV, and old plates whose HTML was rewritten on purpose (each with where it comes from); the data
 # keys whose content may differ from the old page's. Anything not named here must still be as it was.
 NEW = {
+    "beneath": "2026-12-02: What lies beneath a face (NB the noisy hull, rebuilt from outside; the noisy hull, second round; CLAIMS X4-X7)",
     "twoways": "2026-11-18: Two ways to die (NB how a face dies, audited from outside; CLAIMS DY16-DY21; research/audit/blast/data/)",
     "register": "2026-11-18: A line that keeps a count (NB three more signals results in one night; CLAIMS SG35, SG36)",
     "memory": "2026-11-18: A memory cell, live (NB the eighth signals push, reviewed; the ninth signals push, reviewed; CLAIMS SG33, SG34, "
@@ -40,7 +41,8 @@ NEW = {
     "wrap": "phase 2 (2026-11-15 afternoon): What a short way round costs (NB the wrapping law tested; CLAIMS WL1-WL3); rewritten the "
             "evening of 2026-11-15 around the density law (NB why a tube is cheaper; CLAIMS WL4-WL6, W13); 2026-11-16: W13 measured, the "
             "long tubes below their line, kappa 3.0 on them (NB the card's tube and wrapped faces; CLAIMS WL7, WL8); "
-            "2026-11-18: eight seeds, loop² 13 and 16, the 120-cell tube, the loop-21 face on two codes (CLAIMS WL9-WL11)",
+            "2026-11-18: eight seeds, loop² 13 and 16, the 120-cell tube, the loop-21 face on two codes (CLAIMS WL9-WL11); "
+            "2026-12-02: the drop at 120 cells withdrawn, the final rows to 132 cells, W14-W16 scored (NB 2026-11-20, 2026-12-02; CLAIMS WL11)",
     "gun": "phase 2: A gun (NB the fourth signals push, reviewed; CLAIMS SG16-SG18)",
     "divider": "phase 2: A clock that edits the message (CLAIMS SG19, SG22)",
     "echo": "evening 2026-11-15: An echo, live (NB the fifth signals push reviewed; CLAIMS SG26; research/audit/signals5/end_echo.json); "
@@ -53,6 +55,7 @@ NEW = {
             "2026-11-18: what now listens and what is missing (CLAIMS SG33-SG41; OPEN-PROBLEMS 13 (v), (y), (aa)-(ae))",
 }
 CHANGED = {
+    "checked": "2026-12-02: a note that the other session's Lean proofs were read and not built (NB the other session's Lean proofs, read from outside and not built)",
     "stairs": "2026-11-18: the eyebrow says these are hull faces of a box (beside Two ways to die)",
     "death": "2026-11-18: the eyebrow, heading and first caption say these are hull faces of a box and point to Two ways to die",
     "dying": "2026-11-18: the two eyebrows say these are hull faces (the 'new' marks of 2026-11-14 removed)",
@@ -60,11 +63,12 @@ CHANGED = {
     "constant": "phase 2: nine wrapped faces in place of five (NB the nine wrapped faces reviewed; CLAIMS GL3); evening 2026-11-15: one "
                 "sentence on the price with no loop, if the density law holds (CLAIMS WL5); 2026-11-16: rewritten around the answer no, the "
                 "prices by kind of face, the two negatives (NB the hull face of 108 cells; a living hull face …; the card's tube and wrapped "
-                "faces; CLAIMS CN2-CN4, WL7, WL8); 2026-11-18: two ways of dying behind the prices, the long tubes on eight seeds and to 120 cells (CLAIMS DY16-DY21, WL10, WL11)",
+                "faces; CLAIMS CN2-CN4, WL7, WL8); 2026-11-18: two ways of dying behind the prices, the long tubes on eight seeds and to 120 cells (CLAIMS DY16-DY21, WL10, WL11); "
+                "2026-12-02: the long tubes' final rows, the drop at 120 cells withdrawn (NB 2026-12-02; CLAIMS WL11)",
     "next": "phase 2: Open now, from docs/WHAT-I-SEE.md 'What I would look at next' and OPEN-PROBLEMS 9 and 13; evening 2026-11-15: the echo "
             "and the sixth push, the loop of 21 queued (W13), the price with no loop (NB why a tube is cheaper; STATUS 20:27 UTC); night 2026-11-15: "
             "the sixth push done, OPEN-PROBLEMS 13 (q)-(t) open (NB the sixth signals push reviewed); 2026-11-16: how each kind of face "
-            "dies, the long tubes and the loop of 21 (OPEN-PROBLEMS 9 (k)-(m)); 2026-11-18: items 1, 3, 4 rewritten (OPEN-PROBLEMS 9 (l)-(q), 13 (aa)-(ae))",
+            "dies, the long tubes and the loop of 21 (OPEN-PROBLEMS 9 (k)-(m)); 2026-11-18: items 1, 3, 4 rewritten (OPEN-PROBLEMS 9 (l)-(q), 13 (aa)-(ae)); 2026-12-02: items 3 and 4 (OPEN-PROBLEMS 9 (q), (r); NB 2026-11-20, 2026-12-02)",
 }
 CHANGED_DATA = {
     "tori": "nine faces, recomputed from research/data/gpu_local_eqtorus (CLAIMS GL3)",
