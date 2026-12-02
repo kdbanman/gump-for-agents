@@ -18,7 +18,7 @@ order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is i
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
 (its crash: boom and bust); the rest is in opposite drifts. Why the laws differ is not explained.
 
-## In brief (successor; state at 10:00 UTC; a second tube seed pending)
+## In brief (successor; state at 10:10 UTC; a second wrapped 63-cell seed pending)
 
 1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
    ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
@@ -125,8 +125,8 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    whether the two laws meet at infinite size** (the ramps extrapolate to 0.091 and ≈ 0.10; conjectured).
 6. **The tangent estimate is the ladder price with a plateau and a tangent** (0.2245 against the ladder 0.2283 at 84
    cells with λ = 0.59; it misses the finite-step loss and the drift);
-   **the sweep price is not in the roots of a tube's law** (the tube's law at fixed size is worth more than the wide
-   face's), it shows as the living state's pull weakening with the tube's length (section "Relations").
+   **the sweep price is not in the roots of a tube's law** (at fixed size the tube's law is worth what the wide face's
+   is, 0.2074 against 0.2079), it shows as the living state's pull weakening with the tube's length ("Relations").
 7. **The fall's own exponent is a third to a half of the price and the same on hull and wrapped faces** (section
    "The brief's framing").
 
@@ -134,20 +134,20 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
 
 Cramér root θ per live cell lost, by density x = p/A (interpolated between rows; rows ≤ 5 from the 63-cell face of the
 same kind; `fx.py roots`, `ramp`, `vee`). Hull: `f13` (two seeds, 6,000,000 generations, 313 deaths); wrapped (1,4),(0,28):
-`g84` (two seeds, 12,000,000, 297 deaths); tube (1,12),(0,28): `u84` (6,000,000, 176 deaths).
+`g84` (two seeds, 12,000,000, 297 deaths); tube (1,12),(0,28): `k84` (two seeds, 12,000,000, 371 deaths).
 
 | x | 0.06 | 0.08 | 0.10 | 0.125 | 0.15 | 0.20 | 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 | ramp | thin | Σθ/A | V (84→108) | gump's slope |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | hull 84 | 0.590 | 0.607 | 0.589 | 0.583 | 0.567 | 0.539 | 0.506 | 0.466 | 0.411 | 0.333 | 0.228 | 0.088 | 0.0914 | 0.1244 | 0.2158 | 0.2116 | 0.2166 |
 | wrapped 84 | 0.458 | 0.494 | 0.513 | 0.489 | 0.498 | 0.484 | 0.491 | 0.509 | 0.503 | 0.451 | 0.348 | 0.181 | 0.1146 | 0.1028 | 0.2174 | 0.2079 | 0.2087 |
-| tube 84 | 0.460 | 0.509 | 0.516 | 0.511 | 0.515 | 0.519 | 0.516 | 0.502 | 0.462 | 0.399 | 0.308 | 0.167 | 0.1076 | 0.1069 | 0.2145 | 0.2111 | 0.2016 |
+| tube 84 | 0.459 | 0.493 | 0.506 | 0.516 | 0.513 | 0.518 | 0.516 | 0.502 | 0.462 | 0.399 | 0.308 | 0.167 | 0.1076 | 0.1062 | 0.2138 | 0.2074 | 0.2016 |
 | hull 63 | 0.554 | 0.590 | 0.584 | 0.578 | 0.566 | 0.534 | 0.499 | 0.463 | 0.411 | 0.332 | 0.223 | 0.078 | 0.0893 | 0.1193 | 0.2086 | 0.2082 | 0.2147 |
 | wrapped 63 | 0.383 | 0.458 | 0.469 | 0.474 | 0.476 | 0.468 | 0.477 | 0.514 | 0.533 | 0.500 | 0.400 | 0.224 | 0.1229 | 0.0945 | 0.2174 | 0.2059 | 0.2087 |
 
 The hull's root falls steadily from the thin face to the living state (a multiplying thin face that crowds
 gradually); the wrapped and tube roots are flat at 0.47–0.52 up to x ≈ 0.35 and fall late (they multiply freely and
 crash). Σθ/A ranks wrapped ≥ hull ≥ tube; V (after the finite-step loss of item 2's accounting, `fx.py account`:
-0.0167 hull, 0.0222 wrapped — its crash is one big step —, 0.0238 tube) ranks hull > tube > wrapped; the lifetimes'
+0.0167 hull, 0.0222 wrapped — its crash is one big step —, 0.0223 tube) ranks hull > wrapped ≈ tube; the lifetimes'
 slopes rank hull > wrapped > tube. Only the hull's
 order is the same in all three: on the wrapped faces and the tube the law of one size does not carry to the next
 (item 5; "Relations").
@@ -174,10 +174,11 @@ order is the same in all three: on the wrapped faces and the tube the law of one
   ((1,12),(0,28), 84 cells, 6,000,000 generations, 176 deaths, ln τ 17.368 ± 0.075 against 17.3175; `fx.py roots u84`):
   the tube's θ is flat at 0.51–0.52 for 0.10 ≤ x ≤ 0.27 — above the wide wrapped face's 0.47–0.49 (forecast 57,
   "below by 0.04", false) — and falls above (0.455 at x = 0.36 against the wide face's 0.53); its range is not smaller
-  than the wide face's (forecast 58 false). Carried at equal density, the tube's law is worth V = 0.2111/0.2121
-  (84→108/108→135) against 0.2074/0.2091 for the wide (1,4),(0,28) face of the same area (forecast 59 false twice):
-  the fixed law ranks the tube ABOVE the wide face, while the lifetimes have it below (17.3175 against 17.5387; slope
-  0.2016 against 0.2087). Two things are left of the sweep: at equal area the tube's ramp (x ≥ 0.3) is the cheaper
+  than the wide face's (forecast 58 false). Carried at equal density, the tube's law is worth V = 0.2074/0.2099
+  (84→108/108→135; two seeds pooled, `k84`; the seeds alone 0.2111 and 0.2055, forecasts 59 and 80 false) against
+  0.2079/0.2106 for the wide (1,4),(0,28) face of the same area (two seeds): the same within the seeds' scatter. The
+  fixed law does not separate the tube from the wide face; the lifetimes do (17.3175 against 17.5387; slope 0.2016
+  against 0.2087). Two things are left of the sweep: at equal area the tube's ramp (x ≥ 0.3) is the cheaper
   one (Σ_{x≥0.25} θ/A 0.1076 against 0.1146 on the living rows), and rule P with the tube's own living rows and the
   wide 63-cell thin rows gives the tube's discount at 84 cells, Pt84 − Pw84 = −0.194 against gump's −0.221; and the
   tube's law loses worth with length (L_108 of the 84-cell tube law 22.306 against gump's 22.156), the opposite of the
@@ -238,9 +239,10 @@ ahead of the commits; the commits count). Clauses in order; **bold** = the main 
 - Block 19: 75 true (0.1080), true; 76 true (by 0.097).
 - Block 20: 77 true (row by row 0.0094 with the two 84-cell runs pooled), true (rise +0.018 against +0.023).
 - Block 21: 78 true (18.015), true (0.2156); 79 true (0.2087).
-- Block 22: pending (second tube seed).
+- Block 22: 80 false (pooled tube 0.2074 below 0.2079), false (second seed 0.2055).
+- Block 23: pending (second wrapped 63-cell seed).
 
-Tally of the successor's decided clauses (blocks 10–21): 37 true, 18 false. The forecasts that carry the account
+Tally of the successor's decided clauses (blocks 10–22): 37 true, 20 false. The forecasts that carry the account
 (49, 54, 60, 71) held; those on tubes all failed.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
