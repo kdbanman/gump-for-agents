@@ -106,6 +106,41 @@
     "line_lifetime",
     "PROOF.md Theorem 1: both bounds, and 0 < ln(1/(2ε)) ≤ liminf ln τ/L ≤ limsup ln τ/L ≤ ln(1/β): the lifetime is exponential in the size of the face.",
     "Both bounds for every quasi-stationary law, with existence of a dominant one (`IsDominantQSD`). The liminf/limsup statement is not written as a limit; it follows from the two bounds."
+   ],
+   [
+    "root2_le",
+    "PROOF.md Lemma 3, the root: P(T = t) ≤ ε^L + L·Σ_{r ≥ 1} Σ Π ε^{c_i} W(ℓ_i + 2) (no parent, or a chosen first parent read from the start of its interior).",
+    "Same reading of the ring: from a state y with a live cell, the ring is read from the start a of a run of inE y; the parent (a − 1, ℓ + 2) is a maximal gap of y, the three sites after the run and the three before a are own sites, and the L − ℓ − 6 sites between are a segment for `pal`. Bounds P(all dead next) by ε^L + Σ_a Σ_{i < L−3} (value of `rootTerms ε a i` in y). Sharper than the paper's sum in one respect: the last parent is followed by at least three own sites by construction, and the length of the part after the first parent is fixed (not summed over)."
+   ],
+   [
+    "death2_le",
+    "PROOF.md Lemma 3 with the root, every t.",
+    "P(alive at t, dead at t + 1) ≤ ε^L + L·Σ_{i < L−3} W_t(i + 3)·rootW_t(i) (abstract ring process with (D), (H))."
+   ],
+   [
+    "death2_gf",
+    "PROOF.md Proposition 2: the coefficient of z^L is at most z^{−L} times the value of the series.",
+    "(Σ_{i < L−3} W_t(i + 3)·rootW_t(i))·z^L ≤ (f/z²)·max(u³, u⁶(1 + f)) under the certificate; at (1/(2ε), 5) this is 20ε²/8 (the paper's κf/(1 − κf) = 5ε²/(1 − 5ε²) is larger)."
+   ],
+   [
+    "line_peierls2",
+    "PROOF.md Corollary 3 / Theorem 1: from the full line P(T = t) ≤ (2ε)^L (1 + L/4) for every t ≥ 1, if ρ1²ρ2 ≥ 4/5.",
+    "Same, for every L ≥ 1 (P(alive at t, dead at t + 1) with the line kernel's powers; 4/5 ≤ ρ1²ρ2 < 1). The proof gives the stronger ε^L + (5/2)ε²·L·(2ε)^L."
+   ],
+   [
+    "dead_le2",
+    "PROOF.md Theorem 1′ (i): P(T ≤ n) ≤ nδ₁.",
+    "P_full(dead at n) ≤ n·(2ε)^L·(1 + L/4)."
+   ],
+   [
+    "lntau_of_dead",
+    "PROOF.md Theorem 1′ (ii): if δ₁ ≤ 1/4 then ln τ ≥ ln(1/δ₁) − ln(4 ln 2 + 4 s₀ L ln(1/q)).",
+    "Same, for any δ ∈ (0, 1/4] with P_full(dead at n) ≤ nδ for all n, every quasi-stationary law (ρ1, ρ2 < 1, q > 0)."
+   ],
+   [
+    "lntau_paper",
+    "PROOF.md Theorem 1: if ρ1²ρ2 ≥ 4/5 then for every L ≥ 3, L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(Λ_L) ≤ L·ln(1/β).",
+    "**Same statement**, for every quasi-stationary law of the line killed at its death, with ρ1, ρ2 < 1 (β > 0; the paper takes 0 < ρ < 1), plus existence of a dominant law. τ = E_μ T. The realisation is the one-period quotient (see `line_step`)."
    ]
   ]
  }
