@@ -10,7 +10,7 @@ follows ("The predecessor's account"), its numbers unchanged.
 
 The hull face's price per cell is the price of its one-generation population law, V = ramp + thin − finite steps,
 plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.1369 − 0.0167 = 0.2116 ± 0.0008, drift
-0.005, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63 cells) gives
+0.005, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63 cells, at 108 cells rows 6–12 from 84) gives
 18.090 at 84 cells and 23.262 at 108 against 18.141 and 23.339. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
 living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2138/0.2160 and is low in level by one size step's
 drift (0.14). The drift on the hull is the rim leaving the thin face (shown 45 → 63). Rimmed against wrapped: the
@@ -78,7 +78,11 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    distribution of r given p, gives 2(g − 1)/w = 0.566, 0.564, 0.552, 0.547, 0.537 for p = 6 … 10 against the
    63-cell 0.565, 0.557, 0.547, 0.542, 0.539, while the 45-cell values are 0.534, 0.528, 0.514, 0.506, 0.493. (The
    (p, r) rows themselves are not size-independent: the 63-cell means are higher by 0.04–0.39 cells, forecast 68
-   false; g and w separately are not reproduced, their ratio is.)
+   false; g and w separately are not reproduced, their ratio is.) From 63 to 84 cells (`rimlaw.py 11 13`, one 84-cell
+   run of 150 deaths, thin rows ± 0.02): the rim share of a thin face falls to 0.449 at p = 8 (forecast 74 true), the
+   63-cell (p, r) rows reweighted give g within 0.006 (forecast 69 true) and a rise of the root of +0.024 against
+   +0.018 measured (+0.016 in the two long runs); row by row they miss by 0.018 on average (forecast 73 false). So
+   the rim mix carries most of the hull's drift over both steps, within the noise of the 84-cell thin rows.
    But a wrapped face's thin rows drift as much (48 → 63: +0.03–0.046; 63 → 84: +0.016–0.024, forecast 55 true; at
    equal p, 63 → 84: +0.01 to +0.045 on the wrapped face, +0.01 to +0.035 on the hull), so the rim is not the only
    cause; on a wrapped face the finite periodic size (a thin face's clusters near their own images across the short
@@ -216,8 +220,8 @@ Block 12: 57 false (θ of the tube above the wide face's, +0.04 to +0.05 at 0.12
 gump's 17.3175 − 17.5387 = −0.221 (not forecast). 66 false (21.622, −0.534); 67 false (0.1903, −0.0113), true.
 Block 14: 62 **true** (V = 0.2109 for seed 13003, 0.2125 for 13002), **true** (+0.011 against +0.014); 63 **true**
 (0.2091 against 0.2074); 64 false (0.0018 against 0.0051).
-Block 16: 68 false (largest difference of (p, r) means 0.326 cells), not run at 84 cells (pkr2 at 84 is block 18); 69
-not run.
+Block 16: 68 false (largest difference of (p, r) means 0.326 cells), not decidable at 84 cells (no (p, r) row with
+20,000 counts); 69 **true** (mean |Δg| 0.006). Block 18: 73 false (mean |Δθ| 0.018; signed +0.006), 74 **true** (0.449).
 Block 13: 61 is a forecast for a future 135-cell measurement (none here). Block 17: 70 false (rows reach p = 13);
 71 **true** (23.262, −0.077), true; 72 **true** (0.2137 > 0.2129), **true** (within 0.0008 of 0.2145).
 

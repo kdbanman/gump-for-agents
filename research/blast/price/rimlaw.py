@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """rimlaw.py (successor): is a thin hull face's one-generation law a function of (p, r) alone (p live cells, r of them
 on the rim)?  Reads data/pkr2_R{9,11}.txt (pkr2.c's "Q p r n mean var" rows).
-    python3 research/blast/price/rimlaw.py
+    python3 research/blast/price/rimlaw.py          (45 -> 63 cells)
+    python3 research/blast/price/rimlaw.py 11 13    (63 -> 84 cells; data/pkr2_R13.txt)
 Prints, for 6 <= p <= 10: the (p, r) means and variances at 45 and 63 cells side by side, and the 63-cell g(p), w(p)
 predicted from the 45-cell (p, r) rows reweighted by the 63-cell distribution of r given p (law of total variance),
 against the measured ones; and theta = 2(g - 1)/w for both."""
@@ -14,10 +15,13 @@ def read(R):
         if l.startswith('Q '):
             _, p, r, n, m, v = l.split(); Q[(int(p), int(r))] = (float(n), float(m), float(v))
     return Q
-a, b = read(9), read(11)
+import sys
+ra, rb = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (9, 11)
+a, b = read(ra), read(rb)
+AOF = {7: 30, 9: 45, 11: 63, 13: 84}
 worst = 0
 for p in range(6, 11):
-    print(f'p = {p}:  r   n45   mean45  var45  |  n63   mean63  var63   diff of means')
+    print(f'p = {p}:  r   n, mean, var (R {ra})  |  n, mean, var (R {rb})   diff of means')
     for r in range(0, p + 1):
         if (p, r) in a and (p, r) in b:
             na, ma, va = a[(p, r)]; nb, mb, vb = b[(p, r)]
@@ -31,6 +35,7 @@ for p in range(6, 11):
     rs45 = [r for r in range(p + 1) if (p, r) in a]; w45 = np.array([a[(p, r)][0] for r in rs45]); w45 /= w45.sum()
     m45 = sum(w * a[(p, r)][1] for w, r in zip(w45, rs45)); v45 = sum(w * (a[(p, r)][2] + a[(p, r)][1] ** 2) for w, r in zip(w45, rs45)) - m45 ** 2
     th = lambda m, v: 2 * (m / p - 1) / (v / p)
-    print(f'   g, w, 2(g-1)/w:  45 measured {m45 / p:.4f} {v45 / p:.4f} {th(m45, v45):.4f};  63 measured {m63 / p:.4f} {v63 / p:.4f} {th(m63, v63):.4f};'
-          f'  63 predicted from 45 by the r-mix {mp / p:.4f} {vp / p:.4f} {th(mp, vp):.4f};  mean rim share 45 {sum(w * r for w, r in zip(w45, rs45)) / p:.3f}, 63 {sum(w * r for w, r in zip(w63, rs)) / p:.3f}')
+    na_, nb_ = AOF[ra], AOF[rb]
+    print(f'   g, w, 2(g-1)/w:  {na_} measured {m45 / p:.4f} {v45 / p:.4f} {th(m45, v45):.4f};  {nb_} measured {m63 / p:.4f} {v63 / p:.4f} {th(m63, v63):.4f};'
+          f'  {nb_} predicted from {na_} by the r-mix {mp / p:.4f} {vp / p:.4f} {th(mp, vp):.4f};  mean rim share {na_} {sum(w * r for w, r in zip(w45, rs45)) / p:.3f}, {nb_} {sum(w * r for w, r in zip(w63, rs)) / p:.3f}')
 print(f'largest |difference of (p, r) means| with >= 20,000 counts at both sizes: {worst:.3f}')
