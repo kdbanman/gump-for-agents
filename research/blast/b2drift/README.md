@@ -201,6 +201,14 @@ enters only through a quantity that can be bounded (none found).
 stepper counts = graph with a negative control, dense kernel = `rigour/dense.py` to 1e-15, ln τ = 2.6946266059 and
 3.9818365883), `peel.py`, `n1check.py`, `checks.py`, `percheck.py`, `front.py`, `run_drop.sh`, `droptab.py`,
 `PROOF.md`, `PREDICTIONS.md`, `data_*.txt`.
+Second task: `SWEEP.md`; `skin.py` (numpy skin chain, `validate`, `clone`, `tail`), `slabgeom.py`, `lundberg.py`
+(compound model), `run_skin.sh`, `run_skin2.sh`, `run_rep.sh` (predecessor); `ruin.py` (`FastSkin`, `fastvalidate`,
+`validate`, `plain`, `fast`, `dice`, `gump`), `compound.py` (measured ruin curves, windows, fresh edges, profiles, the
+compound model's curve), `ruinsum.py` (splitting replications), `tubemodel.py`, `crossover.py`, `fill74.py` and
+`compose.sh` (generate SWEEP.md §7.4–8), `run_ruin.sh`, `run_ruin2.sh`, `run_plain.sh`, `run_plain2.sh`,
+`run_plain3.sh`, `run_plain4.sh` (its loop² 13 runs aborted), `run_dice_wide.sh`, `run_last.sh`, `run_last2.sh`,
+`run_final.sh`; data `data_plain.txt`, `data_ruin_dice.txt`, `data_ruin_gump_split.txt`, `data_ruin_validate.txt`,
+`data_tail12.txt`, `data_tail16.txt`, `data_skin_*.txt`, `data_clone_rep.txt`.
 
 ## Not checked
 
@@ -213,3 +221,4 @@ stepper counts = graph with a negative control, dense kernel = `rigour/dense.py`
   heavy-tail bias; the die-back tail of (3,0) was not measured; wide fronts were not cloned; nothing on gump.
 - The stepper is validated against `rigour/geom.py` and `rigour/dense.py` (the surrogate's own references), not
   against `reference/oracle.py`: the surrogate is not gump.
+- Second task: SWEEP.md §8.
