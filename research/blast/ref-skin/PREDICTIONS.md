@@ -46,3 +46,9 @@ under the other faces; +0.004 +- 0.007 against gump's 9.8177 +- 0.0036) at the r
   seeds 21 and 22 (`clife_R11d4_s21.out`, `_s22.out`): 13.5879 (218 deaths) and 13.7685 (182); pooled exposure
   347,260,786 over 400 deaths: ln tau = 13.674 +- 0.050 (Poisson), +0.041 +- 0.050 from gump's 13.633:
   **within +-0.10 (70%): true.**
+
+## 6. 2026-12-02 07:38 UTC, before the wrapped-face run (`tlife.py run 1 4 15 4 120000 31 0.3779 0.3728`)
+
+The Lean wrapped skin `ofTorus 1 4 15 4` with the slab rows' coin biases (layers 4, 5: 0.3779, 0.3728) should be the
+chain of `density/README.md`'s wrapped-face row "45 cells, L = 4: +0.003 +- 0.005" over gump's 9.3524 +- 0.0024.
+- F7: ln tau within +-0.03 of 9.355: **85%**.
