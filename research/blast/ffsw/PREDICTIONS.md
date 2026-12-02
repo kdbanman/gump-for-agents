@@ -54,3 +54,13 @@ frequency of an empty band of n cells; marginal cost = −d ln ρ / dn.
     **70%**.
 15. The same fit on the lifetimes of the loop² 12 tubes (78 … 132 cells, the project's anchors) cannot tell α = 0
     from α = 1 (|Δχ²| < 4): 75%.
+
+## Block 5 (05:25 UTC): the commitment curve and the gain (before `data/commit_*.txt` and the 96/108-cell rows exist)
+
+p(k) = the chance that a clone of the state k generations before a real death, on fresh coins, also dies within k + 20.
+
+16. 63 cells, L = 5: mean p(k) ≥ 0.5 for every k ≤ 4 and ≤ 0.05 for every k ≥ 9: **60%**. The share of deaths with
+    p(6) ≥ 0.9 exceeds 30%: 55%.
+17. The variance gain of the cluster-coordinate splitting over plain running (1 at 63 cells, 3–6 at 84) is above 8 at
+    96 cells and above 15 at 108: **45%**; it is below 100 at 108: 85%.
+18. L-test at 84 cells (wide torus (1,4),(0,28), 12 replications each): L = 4 above L = 5 by more than 0.04: 60%.
