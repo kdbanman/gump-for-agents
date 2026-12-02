@@ -345,5 +345,9 @@ if all(S(w, L, 'pooled') for w, L in [(4, 6), (5, 6), (6, 5), (5, 5), (4, 5)]):
         ls = [comb([(1, S(4, L + 1, x)), (-1, S(4, L, x))], 12) for L in (3, 4, 5, 6)]
         print(f'  4-row length price, {x}: ' + ', '.join(fm(t) for t in ls) + '; steps ' + ', '.join(f'{ls[i + 1][0] - ls[i][0]:+.4f}' for i in range(3))
               + f' (last ± {math.hypot(ls[3][1], ls[2][1]):.4f})')
+    ls = [comb([(1, S(4, L + 1, 'pooled')), (-1, S(4, L, 'pooled'))], 12)[0] for L in (3, 4, 5, 6)]
+    rr = (ls[3] - ls[2]) / (ls[2] - ls[1])
+    print(f'  4-row length price, pooled: last step / the step before = {rr:.2f} (the one before: {(ls[2] - ls[1]) / (ls[1] - ls[0]):.2f}); '
+          f'a geometric continuation ends at {ls[3] + (ls[3] - ls[2]) * rr / (1 - rr):.4f}')
     d65 = pool['prism_11_5']['D_t3'] + 927; d55 = pool['prism_9_5']['D_t3'] + 10768
     print(f'  deaths in hand: (6, 5) {int(d65)}, (5, 5) {int(d55)}; for ± 0.010 and ± 0.005: 10000 and 40000')

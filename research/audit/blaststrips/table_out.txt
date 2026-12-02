@@ -364,4 +364,5 @@ slab_7_0_3     63 12.1845 ± 0.0044   51136  12.1799 ± 0.0050  +0.0046  +0.7 | 
   4-row length price, pooled: 0.2453 ± 0.0001, 0.2298 ± 0.0003, 0.2209 ± 0.0007, 0.2156 ± 0.0013; steps -0.0155, -0.0089, -0.0053 (last ± 0.0015)
   4-row length price, mine: 0.2453 ± 0.0002, 0.2297 ± 0.0005, 0.2207 ± 0.0010, 0.2144 ± 0.0018; steps -0.0156, -0.0090, -0.0063 (last ± 0.0021)
   4-row length price, theirs: 0.2450 ± 0.0003, 0.2301 ± 0.0005, 0.2210 ± 0.0009, 0.2177 ± 0.0021; steps -0.0149, -0.0091, -0.0033 (last ± 0.0023)
+  4-row length price, pooled: last step / the step before = 0.59 (the one before: 0.57); a geometric continuation ends at 0.2080
   deaths in hand: (6, 5) 2501, (5, 5) 18299; for ± 0.010 and ± 0.005: 10000 and 40000

@@ -74,6 +74,7 @@ CHANGED_DATA = {
     "tori": "nine faces, recomputed from research/data/gpu_local_eqtorus (CLAIMS GL3)",
     "project": "the ledger's counts (197 claims since 2026-11-16), the git timeline and the footer's date follow the repository",
     "forecasts": "three forecasts scored on 2026-11-16 added (NB the hull face of 108 cells; research/wrap/PREDICTIONS.md, H1-H5 and W9-W13 scored)",
+    "c52": "2026-12-02: how the 37 unrecognised settled states divide, after the audit (14 finite, 3 finite beside a still line, 19 lines, 1 sheet; CLAIMS Z13; NB 2026-12-02)",
     "corrections": "four corrections of 2026-11-15 afternoon added; two more in the evening (CLAIMS WL2/WL4; NB the fifth signals push reviewed); three at night (NB the sixth signals push reviewed); two on 2026-11-16 (CLAIMS CN2; NB the card's tube and wrapped faces)",
 }
 bad = []

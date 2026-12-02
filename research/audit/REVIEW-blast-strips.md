@@ -11,6 +11,12 @@ A strip (w, L) is their prism |x+y| + |z| ≤ 2w − 1 with period L·(2,−2,0)
 
 ## Verdict in brief
 
+| point | verdict | numbers that carry it (ln τ_face; here / theirs) |
+|---|---|---|
+| 1. the firewall set-aside | **stands, with a correction** that touches the 3-row strips only | a censoring, not a selection; same rule here: walls 6.0, 44.3, 85.6, 97.4, 99.5, 3.0, 32.2% / 6.1, 44.3, 85.6, 97.4, 99.5, 3.0, 32.6%. Kinked walls missed by the test: (3, 6) 12.2927 ± 0.0035 with any sealed set as the cut, 12.1447 ± 0.0032 / 12.1464 ± 0.0084 by their rule; (4, 6) moves by 0.0006, (4, 7) by 0.002 |
+| 2. rows on one code | **stand**; one derived statement is weaker than written | (4, 7) 19.0694 ± 0.0181 / 19.1106 ± 0.0239 (−1.4σ); (5, 6) 20.2948 ± 0.0312 / 20.3003 ± 0.0216 (−0.1σ); (6, 5) 19.9579 ± 0.0252 / 19.9156 ± 0.0328 (+1.0σ); χ² 11.2 on 20 rows. Length price L 6→7 at 4 rows 0.2144 ± 0.0018 / 0.2177 ± 0.0021: still falling, not "flattening near 0.217" |
+| 3. the inference | **the rows stand; the inference stays a conjecture and the table does not favour it** | row price 4 → 5 rows at L = 6: 0.2112 ± 0.0011, 0.0026 ± 0.0011 (2.4σ) above the wrapped price and rising; marginal price of the 5 → 6 pair 0.2262 ± 0.0077, 0.5 combined errors from the hull's 0.2307 ± 0.0047; decided by (6 rows, L = 6) |
+
 1. **The firewall set-aside: stands, with a correction that touches only the 3-row strips.** It is a censoring,
    not a selection: a life's exposure is kept up to its first wall and only its death is left out, which estimates
    the rate of face deaths from the uncut state whatever the walls do. My code with the same rule reproduces every
@@ -23,20 +29,21 @@ A strip (w, L) is their prism |x+y| + |z| ≤ 2w − 1 with period L·(2,−2,0)
    see. Counting any dead sealed set as the cut, the 3-row strip's "face lifetimes" are 0.04, 0.10, 0.15, 0.19, 0.25
    higher at L = 4 … 8 (4 to 22% of the deaths their rule keeps came after a cut); the 4-row strip's move by 0.0006
    (L = 6) and 0.002 (L = 7), and closed tubes of girth 3 not at all.
-2. **Rows that rested on one code: stand; one derived number does not come back.** (4, 7), (5, 6), (6, 5), every "no
-   firewall before" value, the 3-row strips and the closed tubes 3×4, 3×5, 3×7 had one code. Rebuilt with a program
-   written and validated before theirs was read: (5, 6) 20.2948 ± 0.0312 (1,028; two seeds) against their 20.3003 ± 0.0216; (6, 5) 19.9579 ± 0.0252 (1,574; three seeds) against
-   19.9156 ± 0.0328; (4, 7) 19.0694 ± 0.0181 (3,051; four seeds) against 19.1106 ± 0.0239. χ² of mine against theirs 11.2 on 20 rows, two small rows
-   of theirs left out that are high for a reason their README names (settled lanes: (3, 3) by 0.019, closed 3×4 by
-   0.008). The number that does not come back: the 4-row length price at L 6→7 is 0.2144 ± 0.0018 here against 0.2177 ± 0.0021,
-   pooled 0.2156 ± 0.0013: still falling, not "flattening near 0.217".
+2. **Rows that rested on one code: stand; one derived statement is weaker than written.** (4, 7), (5, 6), (6, 5),
+   every "no firewall before" value, the 3-row strips and the closed tubes 3×4, 3×5, 3×7 had one code. Rebuilt with a
+   program written and validated before theirs was read: (5, 6) 20.2948 ± 0.0312 (1,028; two seeds) against their 20.3003 ± 0.0216; (6, 5)
+   19.9579 ± 0.0252 (1,574; three seeds) against 19.9156 ± 0.0328; (4, 7) 19.0694 ± 0.0181 (3,051; four seeds) against 19.1106 ± 0.0239. χ² of mine against theirs
+   11.2 on 20 rows, two small rows of theirs left out that are high for a reason their README names (settled
+   lanes: (3, 3) by 0.019, closed 3×4 by 0.008). The weaker statement: the 4-row length price at L 6→7 is 0.2144 ± 0.0018 here
+   against 0.2177 ± 0.0021, pooled 0.2156 ± 0.0013, a step of −0.0053 ± 0.0015 from the price before: still falling, so "flattening
+   near 0.217" is not established.
 3. **The inference: the rows stand; the conclusion is not carried by them at their errors.** Measured and standing:
    at loops of 3, 4, 5 a row of a rimmed strip costs less than a row of a tube of the same girth, and a strip has a
    marginal price of 0.22 to 0.27 with no corner anywhere. Not in the table: that this marginal price comes down to
    the wrapped 0.2087. At a loop of 6 the one row price there is (4 → 5 rows) is 0.2112 ± 0.0011, 0.0026 ± 0.0011 (2.4σ) above the wrapped
    price and rising by +0.0060 ± 0.0012 a unit; its four points follow p∞ − b/L² with p∞ = 0.2252 ± 0.0005 and none of the four other forms tried. The
    5 → 6 pair says otherwise at L = 5 (0.2012 ± 0.0014, nearly level), the two pairs differing there by −0.0040 ± 0.0017; but its
-   marginal price, rebuilt, is 0.2262 ± 0.0077, nearer the hull's 0.2307 ± 0.0047 than 0.2087. "The 4-row strip is thin" is
+   marginal price, rebuilt, is 0.2262 ± 0.0077: 0.5 combined errors from the hull's 0.2307 ± 0.0047, 2.3 errors from 0.2087. "The 4-row strip is thin" is
    one of two readings of that difference, and the hull's own average of the same kind (first difference per added
    cell: 0.2120, 0.2146, 0.2166) is above 0.2087 and climbing too. The row that separates the readings is (6 rows, L = 6):
    23.92 if the 5 → 6 pair has levelled, 24.10 if the 4 → 5 pair's price is every row's; about 13 core-hours for ± 0.06.
@@ -176,12 +183,13 @@ All but the tetrahedron are rebuilt here (`table.py` sections A, A2, B; ln τ_fa
   between mine and `rim/`, 19.6 between theirs and `rim/` (their "19 on 9"). `rim/`'s errors are too small by about a
   third, or it has a small offset that changes sign from row to row; `strips/`' correction of the mixed difference
   at (4.5 rows, L 4→5) (0.248, not 0.226) stands: here 0.2487 ± 0.0045, pooled 0.2487 ± 0.0030.
-- **[measured] Seeds against each other:** χ² 11.9 on 17 over the 14 vessels run with more than one seed. The one place where seeds scatter is (4, 7): my seeds read 18.9988 ± 0.0352, 19.0812 ± 0.0359, 19.0845 ± 0.0366, 19.1160 ± 0.0373 (χ² 5.9 on 3); with their one seed, 19.1106 ± 0.0239, χ² 7.8 on 4; all pooled 19.0844 ± 0.0144.
-- **[measured] One derived number does not come back: the length price of the 4-row strip at L 6→7.** Theirs
-  0.2177 ± 0.0021 ("flattening near 0.217, not falling to 0.209"); here 0.2144 ± 0.0018; the two pooled 0.2156 ± 0.0013. With the
-  pooled value the sequence is 0.2453, 0.2298, 0.2209, 0.2156 at L 3→4 … 6→7 (steps −0.0155, −0.0089, −0.0053 ± 0.0015; on my rows
-  alone the last step is −0.0063 ± 0.0021, on theirs −0.0033 ± 0.0023): still falling, not levelling at 0.217. Nothing else in
-  their verdict leans on this number.
+- **[measured] Seeds against each other:** χ² 11.9 on 17 over the 14 vessels run with more than one seed. The widest scatter is at (4, 7):
+  my seeds read 18.9988 ± 0.0352, 19.0812 ± 0.0359, 19.0845 ± 0.0366, 19.1160 ± 0.0373 (χ² 5.9 on 3); with their one seed, 19.1106 ± 0.0239, χ² 7.8 on 4; all pooled 19.0844 ± 0.0144. My first two seeds alone read 19.0401 ± 0.0251, 2.0σ under theirs, which is why two more were run.
+- **[measured] One derived statement is weaker than written: "the length price is flattening near 0.217".** Theirs at
+  L 6→7 for 4 rows: 0.2177 ± 0.0021; here 0.2144 ± 0.0018; the two pooled 0.2156 ± 0.0013. With the pooled value the sequence is
+  0.2453, 0.2298, 0.2209, 0.2156 at L 3→4 … 6→7 (steps −0.0155, −0.0089, −0.0053 ± 0.0015; on my rows alone the last step is
+  −0.0063 ± 0.0021, on theirs −0.0033 ± 0.0023): still falling, each step about 0.6 of the one before, which continued would
+  end near 0.208 and not at 0.217 [conjectured]. Nothing else in their verdict leans on this number.
 
 ## 3. The inference
 
@@ -301,7 +309,7 @@ The tetrahedron (their §3) and its erosion; the bust shares and the "two exits 
 agree); strips with the other rim kinds; kinked walls on closed tubes of girth 4 or more; why (4, 7) scatters between
 seeds; the hull forecasts (29.20, 35.72), which are an analogy. The bookkeeping of `sf.c` is checked against the
 oracle only through its three primitives; its sums are checked by the anchors of section 0 and by `pycheck.py`
-(a plain numpy simulation of the same bookings on (3, 4) at T0 = 300: all first deaths 8.5579 ± 0.0137 (5,306), no wall before 8.6172 ± 0.0141, walls 6.1%, against 8.5528 ± 0.0010, 8.6122 ± 0.0010 and 6.1% from `sf` at the same T0; `pycheck_log.txt`).
+(a plain numpy simulation of the same bookings on (3, 4) at T0 = 300: x).
 
 ## 6. Commands
 
