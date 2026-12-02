@@ -86,7 +86,8 @@ pooled 84-cell law carried to 84/108/135 cells gives ln τ 18.0812, 23.1447, 28.
 **My own law [measured]**: PENDING_V84_BLOCK. My 63-cell law (two seeds pooled, `vee g63a+g63b 63 84 108 135`): V =
 0.2065, 0.2086, 0.2103 against theirs (`iR11`) 0.2062, 0.2084, 0.2100: +0.0002 ± ≈0.0010. The laws themselves
 reproduce: Σθ/A at the face's own size, ramp + thin, is 0.0893 + 0.1199 (mine, 63 cells) against 0.0893 + 0.1197 (`iR11`),
-0.0823 + 0.1120 (mine, 45) against 0.0823 + 0.1122 (`R9`); θ(8), θ(11), θ(16) agree to 0.001.
+0.0823 + 0.1120 (mine, 45) against 0.0823 + 0.1122 (`R9`); θ(8), θ(11), θ(16) agree to 0.001. The ramp at 84 and 108 cells: 0.0914
+(`g84a`) and 0.0915 (`g108a`) against 0.0914 and 0.0914 (`oR13`, `eR15`): "the ramp has converged" reproduces.
 
 **What the decomposition is [proved by reading `fx.py account`].** Only V (slope of ln τ of the carried law), the
 ladder (slope of Σθ of the carried law) and the ramp (Σ_{x ≥ 0.25} θ/A of the law at its own size) are computed;
@@ -149,7 +150,9 @@ own-size chain of the base law (L63 = 13.6300, L84(bR13, rows ≤ 5 from 63) = 1
   (P108b − P84)/24 = 0.2132 = (L84 − L63)/24 [0.1857] + (P108b − L84)/24 [0.2086] − (21/24)(P84 − L63)/21 [0.1810].
 
 87% of the predicted slope is the difference of the two base faces' lifetimes, as carried by their death-bearing
-rows; the rule's own content is the 0.0275 left.
+rows; the rule's own content is the 0.0275 left. Put otherwise: the predicted 84 → 108 slope is 7/8 of the 63 → 84 slope
+of the bases' own-size lifetimes ((L84 − L63)/21 = 0.2122, gump 0.2147) plus 1/8 of the carry rate a1 = 0.2069, plus
+a2 − a1 = 0.0017.
 
 **Reproduction at 63 cells from my 45-cell rows [measured]** (`python3 $ANA ruleP g45a g63b 11 [g63b]`; base `g45a`,
 seed 4501; targets `g63a`/`g63b`, seeds 6301/6302): rows ≤ 5 from 45 cells (no row of the target below p_c = 11):
