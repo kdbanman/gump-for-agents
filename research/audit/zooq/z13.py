@@ -170,7 +170,7 @@ def window_lift(ph, T, R0, free, cap=400):
         X = [frozenset(r for r in R if T.canon(r) in ph[t]) for t in range(P)]
         bad = set()
         for t in range(P):
-            bad |= free.step(X[t]) ^ X[(t + 1) % P]
+            bad |= free.step(free.state(X[t])) ^ free.state(X[(t + 1) % P])
         if not bad:
             return 'exact', R, X
         add = set()
@@ -224,7 +224,7 @@ def placement_search(ph, T, comps, start, free, max_comps=8, max_nodes=4000):
             return None
         bad = []
         for t in range(P):
-            for q in free.step(X[t]) ^ X[(t + 1) % P]:
+            for q in free.step(free.state(X[t])) ^ free.state(X[(t + 1) % P]):
                 bad.append((q, t))
         if not bad:
             return pl, X
@@ -319,7 +319,7 @@ def analyse(n, st):
                     part['placement'] = dict(pieces=len(pl), cells=len(set().union(*X)), period=own_period(X),
                                              projection=sorted(set().union(*[T.state(x) for x in X])))
                     cov_extra = part['placement']['projection']
-            part['exact_free_orbit'] = all(free.step(q[t]) == q[(t + 1) % P] for t in range(P))
+            part['exact_free_orbit'] = all(free.step(free.state(q[t])) == free.state(q[(t + 1) % P]) for t in range(P))
             part['projection_one_to_one'] = all(len(T.state(x)) == len(x) for x in q)
         elif r == 1:
             v = cube[0]; part['kind'] = 'wire'; part['v'] = v
@@ -343,15 +343,27 @@ def analyse(n, st):
     return rec, ph, T
 
 
-def mirror_check(ph, T):
-    mir = lambda st: T.state((p[2], p[1], p[0]) for p in st)
-    P = len(ph)
-    shifts = [k for k in range(P) if all(mir(ph[t]) == ph[(t + k) % P] for t in range(P))]
-    gens_ok = all(T.canon(g) == T.canon((0, 0, 0)) for g in [(g[2], g[1], g[0]) for g in torus_gens(*(1, 4, 12))[:2]])
+def mirror_check(ph, T, L):
+    """Symmetries g(p) = m(p) + tau of the torus orbit with m the mirror (x, y, z) -> (z, y, x) and tau one of the
+    a*b in-plane cube translations of the torus: shifts k with g(phase t) = phase t+k for all t.  Reports whether g is
+    an involution of the torus (m(tau) + tau in the lattice: a mirror, possibly about a shifted plane) and which cells
+    it fixes."""
+    a, k_, b = L; P = len(ph); res = []
     U = frozenset().union(*ph)
-    cp = [own_period([c in x for x in ph]) for c in sorted(U)]
-    return dict(mirror_shifts=shifts, mirror_preserves_lattice=gens_ok,
-                cell_periods={str(k): cp.count(k) for k in sorted(set(cp))})
+    cp = {c: own_period([c in x for x in ph]) for c in U}
+    lat_ok = all(T.canon((g[2], g[1], g[0])) == T.canon((0, 0, 0)) for g in torus_gens(*L)[:2])
+    for x in range(a):
+        for y in range(b):
+            tau = (2 * x, 2 * y, -2 * x - 2 * y)
+            g = lambda p: T.canon((p[2] + tau[0], p[1] + tau[1], p[0] + tau[2]))
+            shifts = [k for k in range(P) if all(frozenset(map(g, ph[t])) == ph[(t + k) % P] for t in range(P))]
+            if shifts:
+                inv = T.canon((tau[2] + tau[0], 2 * tau[1], tau[0] + tau[2])) == T.canon((0, 0, 0))
+                fixed = sorted(c for c in U if g(c) == c)
+                res.append(dict(tau_cube=(x, y, -x - y), shifts=shifts, involution=inv, fixed_cells=len(fixed),
+                                fixed_cell_periods=sorted(cp[c] for c in fixed)))
+    return dict(mirror_preserves_lattice=lat_ok, symmetries=res,
+                cell_periods={str(p): list(cp.values()).count(p) for p in sorted(set(cp.values()))})
 
 
 def main():
@@ -360,7 +372,7 @@ def main():
     for n, st in enumerate(states):
         rec, ph, T = analyse(n, st)
         if n == 27:
-            rec['mirror'] = mirror_check(ph, T)
+            rec['mirror'] = mirror_check(ph, T, st['L'])
         out.append(rec)
         print('%2d %-16s P%-3d per %-3s walls-irrel %s oracle(H=%d) %s | ' % (
             n, rec['src'], rec['file_period'], rec['period'], rec['walls_irrelevant'], rec['oracle_H'],

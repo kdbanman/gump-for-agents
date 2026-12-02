@@ -1480,8 +1480,8 @@
 "window_cover": 12,
 "class": "sheet",
 "mirror": {
-"mirror_shifts": [],
 "mirror_preserves_lattice": true,
+"symmetries": [],
 "cell_periods": {
 "1": 19,
 "24": 3,
