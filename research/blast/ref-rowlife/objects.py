@@ -375,3 +375,36 @@ def outside(kind, n, samples=None, seed=5):
 
 if __name__ == '__main__' and sys.argv[1] == 'outside':
     outside(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else None)
+
+
+def potential(kind, n):
+    """For every cell q NOT in the vessel (one period window, layers s0-6..s0+6): the number of its 12 neighbours that
+    are real cells or coin cells (through the period).  A dead cell with at most 3 such neighbours can never be born
+    from any (x, coins); one with >= 4 can.  Reported by layer offset and kind of cell."""
+    if kind == 'line':
+        real, v = line_obj(n); coin = line_coins(n); red = lambda p: red_line(n, p)
+    else:
+        real, v = row_obj(n); coin = row_coins(n); red = lambda p: red_row(n, p)
+    live = set(red(p) for p in real) | set(coin)
+    s0 = LAYER(real[0])
+    from collections import defaultdict
+    best = defaultdict(int)
+    nborn = defaultdict(int)
+    seen = set()
+    for p in list(live):
+        for q in nbrs(p):
+            r = red(q)
+            if r in live or r in seen:
+                continue
+            seen.add(r)
+            c = sum(1 for u in nbrs(r) if red(u) in live)
+            d = LAYER(r) - s0
+            best[d] = max(best[d], c)
+            if c >= 4:
+                nborn[d] += 1
+    print(f"{kind} n={n}: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin "
+          f"neighbours {dict(sorted(best.items()))}; cells with >= 4 (can be born) {dict(sorted(nborn.items()))}")
+
+
+if __name__ == '__main__' and sys.argv[1] == 'potential':
+    potential(sys.argv[2], int(sys.argv[3]))

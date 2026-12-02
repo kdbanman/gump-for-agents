@@ -6,7 +6,7 @@
     python3 research/blast/ref-price/ana.py ruleP BASE TARGET PC [BASE5]   rule P re-implemented: rows >= PC from TARGET,
                                                                      rows <= 5 from BASE5 (default BASE) at equal
                                                                      population, rows 6..PC-1 from BASE at equal density
-    python3 research/blast/ref-price/ana.py vee LAW[:SMALL] B1 B2 ... the law carried to B cells (rows <= 5 from SMALL at
+    python3 research/blast/ref-price/ana.py vee LAW[|SMALL] B1 B2 ... the law carried to B cells (rows <= 5 from SMALL at
                                                                      equal population, rows >= 6 Cramer-scaled), ln tau
                                                                      and slopes; Cramer-root sums (ladder price)
     python3 research/blast/ref-price/ana.py floors NAME [NAME ...]   ln tau of face 0, settled-lane statistics
@@ -140,7 +140,7 @@ def croot(row, p):
 
 
 def vee(spec, Bs):
-    if ':' in spec: lg, sm = spec.split(':'); Kb = kernel(load(lg)['H'])[0]; K5 = kernel(load(sm)['H'])[0]
+    if '|' in spec: lg, sm = spec.split('|'); Kb = kernel(load(lg)['H'])[0]; K5 = kernel(load(sm)['H'])[0]
     else: Kb = kernel(load(spec)['H'])[0]; K5 = None
     out = []
     for B in Bs:
