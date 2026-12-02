@@ -16,7 +16,7 @@ estimator that counts crossings of a level and estimates their death chance is a
 paths] (proved under stated hypotheses); for the population and cluster-score coordinates that cap is **2.3, 2.8, 3.4
 at 63, 84, 96 cells**; clone look-aheads see the hidden climb and their caps grow, but per step computed they stay at
 **≤ 3.9 (one clone) and ≤ 2.6 (16 clones) at 96 cells**, about 10 and 6 at 120 by extrapolation, against the 10³ the
-120-cell question needs. Perturbing real cells at the branch point biases by a factor 0.6–0.7 in the rate; a uniform
+120-cell question needs. Perturbing real cells at the branch point biases the rate by a factor 0.56–0.72 (63 cells); a uniform
 coin tilt finds nothing (0.018 nats). None of the open numbers was reached; they need exposure on an independent code
 (section "The 120-cell tube"). Measured on the way: four real layers are not enough on a wrapped face (+0.067 ± 0.009 at
 63 cells, +0.077 ± 0.036 at 84), five are (−0.006 ± 0.013, −0.003 ± 0.037; plain running at 96 cells 19.62 ± 0.10
@@ -499,24 +499,14 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 
 ## State and next steps (successor, kept current; last update in the commit message)
 
-**Running** (on the PI's orders: one process from this directory until 07:00 UTC, two from then; deadline 11:05
-UTC): the predecessor's queue (PID 27891, `research/scratch/blast/ffsw/queue_final.sh`, one job at a time, outputs in
-`research/scratch/blast/ffsw/out/`; the commitment tables, the loop² 9 tubes and the death movies are done and folded
-into Results 5, 8, 9): the splitting rows of the 96- and 108-cell tubes (`ffsphi_1_17_32_L5_s41_phi9.txt`,
-`ffsphi_1_16_36_L5_s42_phi10.txt`, forecast 17; its first three replications read 22.81, 22.53, 22.52 against gump's
-22.1557). After it, a detached shell runs one at a time (log `research/scratch/blast/ffsw/out2/chain3.log`; outputs in
-`out2/`): `ffsw 1 4 21 cpath 221 4000000 5 0.40564,0.43454 1000 …` (the coins under 1,000 death paths; forecast 30);
-the 84-cell tube by `ffsphi` with the 96/108-cell settings (`ffsw 1 12 28 ffsphi 61 8 5 0.40533,0.43402 2000000 200000
-12 9 0.75`, forecast 34); the 96-cell row again (seed 51, eight replications, forecast 32); `qperturb.py` on the 84-cell
-tube (forecast 33).
+**Running** (two processes from this directory, the PI's limit from 07:00 UTC; deadline 11:05 UTC; outputs in
+`research/scratch/blast/ffsw/out2/`): (A) second seeds of the q-paths, `ffsw 1 12 28 qpath 214 30000000 5
+0.40532,0.43402 150 20 32768 40 …` then `ffsw 1 17 32 qpath 215 150000000 5 0.40532,0.43402 100 20 32768 40 …` (log
+`slotA.log`; forecast 36); (B) the 96-cell splitting row again (`ffsw 1 17 32 ffsphi 51 8 5 0.40533,0.43402 4000000
+200000 12 9 0.75`, forecast 32), then `qperturb.py` on the 84-cell tube (forecast 33) (log `chain3.log`). The
+predecessor's queue has finished and is folded in.
 
-**Stopped at 06:00 UTC on the PI's order** (machine at load 24): the 96-cell q-paths, after about 7 minutes of its
-basin run (nothing kept). A detached shell reruns it from 07:00 UTC, when the PI allows two processes
-(`out2/start96.log` gets the start and end times; about 50 minutes on a free core; then `qfeat.py`, `qbound.py`,
-`qlook.py` as for 84 cells). The command, should it need restarting:
-`S=research/scratch/blast/ffsw; $S/ffsw_q 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 20 32768 40
-$S/out2/qpath_1_17_32_L5.bin > $S/out2/qpath_1_17_32_L5.txt` (`ffsw_q` = `gcc -O3 -march=native -o $S/ffsw_q
-research/blast/ffsw/ffsw.c -lm`).
+**Done since the stop of 06:00 UTC:** the 96-cell q-paths ran from 07:00 to 07:55 (Results 5, 6).
 
 **To fold in the queue's outputs when they exist:** copy each finished file into `data/`; `python3
 research/blast/ffsw/summary.py` prints the commitment tables and the splitting rows with their variance gains (compare
