@@ -9,7 +9,7 @@ hull unless said otherwise; Δ = ln τ − gump's on the same program and estima
 deaths; density's 9.8177 ± 0.0036, the referee's 9.8190 ± 0.0026). Errors are 1/√deaths, the reference's included.
 Every row is one seed unless two are listed; the table is `python3 research/blast/four/collect.py`.
 
-## In brief (06:10 UTC; the deadline was moved up, so several queued rows were not run: see "State and next steps")
+## In brief (05:50 UTC; the deadline was moved from 08:45 to 06:20, so several queued rows were not run: see "State and next steps")
 
 **The mechanism in one paragraph [the numbers measured, the reading conjectured].** What gump's layers 1 to 3 give a
 face that coins do not is that they are *in step* with it. A real cell is tied, generation by generation, to the
@@ -19,25 +19,33 @@ tie within two generations and nothing else carries it: a layer's own past, its 
 another hull cost exactly what coins cost (+0.193 ± 0.003 against +0.197; section 3). A coin stands under a thin
 spot as often as anywhere, so the cells that read it are propped up when gump would let them go, and the face above,
 which leans on what is under it mostly while it is low (three fifths of layer 3's effect falls in the 9% of the time
-the face has ≤ 15 of its 45 cells; section 5), is harder to kill. What a coin costs is set by how much the STATE of
-its cell matters to the face, and that is set by reading: the face reads layers 1 and 2 and nothing else [proved];
-beyond them a cell reaches it only through further links, each passing on about a fifth with the sign reversed,
-because the rule's mean answer to one more live neighbour is weak (−0.08) [measured]. With no fitted number that
-gives 1.4 : 1 : 0.21 : 0.04 : 0.02 for layers 1 … 5 against a measured cost per coin cell of 1.6 : 1 : 0.27 : 0.017
-: < 0.01 (section 7). **Why layer 4 gives almost nothing:** it reaches the cells the face reads through one link
+the face has ≤ 15 of its 45 cells; section 5), is harder to kill. What a coin costs goes with how strongly the face answers the STATE of its cell,
+and that answer has the cliff in it [measured, `NZD_DAMAGE`, section 9c]: at the first generation a flip can
+arrive, the face's population answers one cell of layer 1, 2, 3, 4 by 0.106, 0.085, 0.033, 0.0028 (all time) and by
+0.25, 0.08, 0.044, 0.0015 (face low), against a cost per coin cell of 0.121, 0.076, 0.021, 0.0013. The cause is
+reading [proved]: the face reads layers 1 and 2 and nothing else; layers 3 and 4 both need two generations, but
+layer 3 arrives by four shortest walks through both layers the face reads and layer 4 by ONE walk of two corner
+links (the tip of the cone), and every link passes on only the rule's weak mean answer to one more live neighbour
+(−0.08 [measured]). The product of mean answers explains a factor 3.3 of the measured 12 between layers 3 and 4
+(and with it the first three layers to 25%); the rest is not explained. For the 2D relative the same product sum,
+computed from its own law before any of its coin rows, put the cliff one row deeper, and it is there (section 9a).
+**Why layer 4 gives almost nothing:** it reaches the cells the face reads through one link
 only, layer 2's corner link, the one link that closes no triangle [proved]; that is worth +0.027 for nine cells,
 and in the chain it is given back, because layer 3, propped by the coins beneath it, comes 6–13% more tightly into
 step with layers 1–2: the chain's +0.0046 ± 0.0028 is a near-cancellation, not a zero (section 8). **Why three:**
 the face reads two layers; the rule's answer to a neighbour is weak enough that one link beyond what the face reads
-still counts (a fifth to a quarter) and two links do not (a few percent). Layer 3 is also the last layer that both
-layers of the support read.
+still counts (the face answers layer 3 at 0.4 of layer 2) and two links do not (0.03). Layer 3 is the last layer
+that both layers of the support read, layer 4 the last that either reads, and only by the link that closes no
+triangle.
 
 **What is proved, what is measured, what is conjecture.** Proved (Lean, section 1): the layer facts. Measured: every
-Δ, δ and answer coefficient here (45 cells, mostly one seed). Conjectured: that the cost of a coin goes with the
-importance sum (it gives the first three layers to 25% and layer 4 only within a factor 2.4); that the four-layer
-chain's excess grows with the face (+0.0005 per core cell of layer 4). Not explained: why layer 3 → 4 falls by 16
-and not 5; why a far cell one generation late costs 1.8 times a coin; why coins in layers 4–6 together cost less
-than in layer 4 alone beyond what section 8 accounts for.
+Δ, δ and answer coefficient here (45 cells, mostly one seed). Conjectured: that the cost of a coin cell is proportional to the
+face's answer to that cell (four layers compared, no test beyond them); that the four-layer chain's excess grows
+with the face (+0.0005 per core cell of layer 4). Refuted here: that a neighbour's answer to its reader's own
+state (the closed walk c → q → c) is what counts (forecast 8); the product of mean answers as a quantitative rule
+at two links (it has the wrong sign for layers 3 and 4 while the face is low, forecasts 33–34) and for stale reads
+one generation late (forecasts 25, 26). Not explained: the factor 12–16 between layers 3 and 4 beyond 3.3; why a
+far cell one generation late costs 1.8 times a coin.
 
 ## Files
 
@@ -71,7 +79,10 @@ than in layer 4 alone beyond what section 8 accounts for.
 - In law: "every reader sees a coin at depth ≥ d of the core" is density's column A. `A3` = +0.164 ± 0.005 against
   the published +0.169 ± 0.008 (referee +0.169 ± 0.005); dips and deadliness agree to the third decimal.
 - Binaries: rows of batch 1 ran on the source at commit 6639e84, batch 2 on 815b5c7 and later; later sources only
-  add options and diagnostics, and each new binary was checked to print the same lines on a row without them.
+  add options and diagnostics, each new binary was checked to print the same lines on a row without them, and the
+  three validators were re-run on the final source (05:43 UTC, all passed). The batch files hold the rows as last
+  queued; rows run from earlier versions of them (`W15lo`, `E12`, `D312`, the `jt*` rows …) are specified by the
+  `EDGE` line of their output files and by `git log -p research/blast/four/batch*.txt`.
 
 ## 1. Structure, exactly [proved]
 
@@ -263,7 +274,10 @@ of the STATE of a layer-k cell for the face is, relative to layer 2:
 | measured: cost of a coin read per unit δ, by the reader's layer (section 6) | 1.5 | 1 | 0.21 | | | |
 
 Two layers are read by the face; every further layer is one more link away, and a link passes on |A| × (number of
-links) ≈ a fifth, with the sign reversed. No parameter is fitted. The sum gives the 1.4–1.6 : 1 : 0.2–0.3 of the
+links) ≈ a fifth. No parameter is fitted. **The signs of this sum are not to be trusted**: measured directly
+(section 9c), the face answers a live cell of layer 3 or 4 POSITIVELY while it is low, where the sum says
+negatively, and the sum's layer-4 size is 2.5 times the measured one; it is a product of mean answers and ignores
+how successive answers along a walk depend on each other. The sum gives the 1.4–1.6 : 1 : 0.2–0.3 of the
 first three layers; from layer 3 to layer 4 it gives a factor 5 where the coin rows show 16 ± 4, so the linear sum
 explains a cliff but not all of this one (not explained: the rest of that factor, and why coins in layers 4, 5 and
 6 together, +0.0046, cost less than coins in layer 4 alone, +0.0114).
@@ -314,9 +328,30 @@ less than coins in the first of them alone (+0.100 against +0.110; +0.0665 again
 **(b) Gump's link costs from δ** (forecasts 16, 17 and section 6): `E12` predicted +0.096, measured +0.122 ± 0.004;
 δ(2←3) in the chain where layer 3 cannot hear layer 2: 0.50 of gump's (forecast: between 0.3 and 0.75).
 
-**(c) The face's answer to one cell** (`NZD_DAMAGE`; forecasts 33, 34): DMG_PLACEHOLDER
+**(c) The face's answer to one cell** (`NZD_DAMAGE`; forecasts 33, 34): the mean signed change of the watched face's population t generations
+after ONE core cell of layer k is made alive rather than dead, over all counted lanes and over those whose face had
+≤ 15 cells; the run itself is not disturbed (`python3 research/blast/four/damage.py`; `dmg1` … `dmg4`):
 
-**(d) Forcing a layer's cells** (`NZD_PROP`; forecasts 27–30): PROP_PLACEHOLDER
+| layer | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| first generation the flip can arrive (S3) | 1 | 1 | 2 | 2 |
+| all time, measured | −0.1061 ± 0.0006 | −0.0848 ± 0.0004 | **+0.0328 ± 0.0002** | **+0.0028 ± 0.0001** |
+| all time, product of mean answers along the shortest walks (committed, block 11) | −0.1055 | −0.0849 | +0.0237 | +0.0072 |
+| face ≤ 15 cells, measured | +0.2518 ± 0.0018 | +0.0815 ± 0.0012 | +0.0442 ± 0.0008 | +0.0015 ± 0.0002 |
+| face ≤ 15 cells, product | +0.2503 | +0.0815 | −0.0200 | −0.0062 |
+| face ≤ 15 cells, summed over the first 8 generations | +1.97 ± 0.03 | +0.67 ± 0.03 | +0.144 ± 0.011 | +0.039 ± 0.008 |
+| cost of one coin cell (section 2) | 0.121 | 0.076 | 0.021 | 0.0013 |
+
+At one link the product is an identity and holds to three digits. At two links it fails: +39% at layer 3, −61% at
+layer 4, and the wrong sign at both while the face is low. **The face's own answer has the cliff: layer 3 : layer 4
+= 12 (all time), 29 (face low), 3.7 (summed over 8 generations, where the flip has begun to spread as any flip does
+in chaos); the coin rows: 16 ± 4.** Before the first arrival the answer is exactly zero (layer 3 at t = 1: 0.00000),
+as S3 says.
+
+**(d) Forcing a layer's cells** (`NZD_PROP`: each core cell set alive with probability 0.02 per generation; forecasts
+27–30; only two of ten rows ran, 10⁶ generations): layer 1 (3 cells) **+0.0435 ± 0.0067**, layer 3 (9 cells) +0.0029 ±
+0.0066. Per forced cell layer 3 is below a tenth of layer 1 (1 σ). The forecast that a live layer-3 cell SHORTENS
+the life (29) is not supported, and by (c) its premise is wrong.
 
 ## What `Four.lean` asserts, in words [proved; kernel-checked, no `sorry`]
 
@@ -345,7 +380,9 @@ Times written in the blocks run a few minutes ahead of the clock; the order of t
 |---|---|
 | **Confirmed** | 1 (the cliff is layer 3's own: +0.364, +0.227, +0.185, then +0.011, +0.003, +0.014); 2 (it is what layers 0–2 see there: +0.199); 5 (random-time, shifted and other-hull images all equal coins); 6 (layer 2's far read of layer 4 is real: +0.026 on the repeat); 10 (62% of the effect in the 9% of time the face is low); 14 (δ > 0 on every link); 16 (`E12` from δ and `E13`: predicted +0.096, measured +0.122 ± 0.004); 17 (δ(2←3) falls to 0.50 where layer 3 cannot hear layer 2); 18 except its last clause (pooled stale curve: r₁ −0.34, r₂ +0.33 against the rows' −0.45, +0.28); 25b, 26c (two generations late, per link: +0.047 and +0.133 predicted, +0.0615 and +0.128 measured) |
 | **Contradicted** | 4 (I gave 20% to "texture is what coins lack" and 60% to a monotone loss with the lag: texture is worth nothing and the loss is not monotone); 8 (the "echo" reading: cutting the walk c → q → c from the other side should cost the same; it costs +0.0275 where the first side costs +0.095, and +0.091 where it costs +0.168); 12 (layer 3 deaf to both layers above: +0.0925, I expected ≥ 0.10); 15 (δ does not separate far from edge-sharing links as the costs do: 1.36 against 3.1); 19 (a layer 3 that hears only the support costs MORE, +0.142, than one that hears all but the support); 25a, 26a, 26b (one generation late, per link: the far cell costs 1.8 times a coin, predicted 1.0; the edge-sharing cell 1.3, predicted 1.6); 3b, 7, 9a, 13a (sizes and signs of smaller things) |
-| not run or not finished | SCORES_PENDING |
+| **Confirmed, the 2D relative (blocks 8, 8b)** | 22b (row 3 : row 4 = 1.47, window 1.2–4, sum 1.7); 24, 24b (row 5 = 0.17 of row 4); 23, 32 (four real rows keep 66% of the three-row excess); 21 as far as run (d = 3: +0.100) |
+| **Contradicted, later blocks** | 22 as first written (window 2.5–9, from counting links; the ratio is 1.47); 31 (row 1 costs MORE than row 2); 33, 34 (the product of mean answers at two links: wrong sign while the face is low, +39% and −61% over all time, ratio 12 where it says 3.3); 29 (a live layer-3 cell does not shorten the life: +0.003 ± 0.007) |
+| not run (deadline) | 10c (`W10lo`), 11b (`E01`, `E02`), 20 (63 cells), 27, 28, 30 (eight of the ten forcing rows) |
 
 ## State and next steps (for a successor; the deadline moved from 08:45 to 06:20 UTC)
 
@@ -354,19 +391,23 @@ Where it stands: the measured facts of sections 2–6 and 8 are solid at the sta
 2.4 at layer 4; sections 4 and 6 hold two results the reading did not predict (`G3`; stale reads one generation
 late). Everything runs from the batch files; rows already present are skipped.
 
-1. **Rows prepared and not run** (deadline): the forcing rows for layers 2, 4, 5 and the second seeds of 1 and 3
-   (`NZD_PROP=j:0.02:mode`, forecasts 27–30); the face's answer to one cell at layer 5 and longer runs at layers 3, 4
-   (`NZD_DAMAGE=k:16:32`, forecasts 33–34); `E01`, `E02` ("0-0:1-1", "0-0:2-2": the face's own reads, needed to
-   close the accounting of section 8); `W10lo`, `W10hi` (`NZD_EPOP=0-10`, `11-99`); the 63-cell pair `R11_U3`,
-   `R11_U3del64` (forecast 20; R = 11, bias string `1:0.4301,2:0.4094,3:0.4149,4:0.4166,5:0.4157,6:0.4157,7:0.4165,8:0.4150`);
-   the relative's rows `row6`, `d6plus` and a second edge length.
+1. **Rows prepared and not run** (deadline; the specifications are in git history of `batch5.txt` … `batch7.txt`
+   and in `PREDICTIONS.md`): the forcing rows `NZD_PROP=j:0.02:mode` for layers 2, 4, 5 and the set-dead mode at
+   every layer (forecasts 27–30; only `propA1`, `propA3` ran); the face's answer at layer 5 and longer runs at
+   layers 3, 4 (`NZD_DAMAGE=k:16:32`); `E01`, `E02` ("0-0:1-1", "0-0:2-2": the face's own reads, needed to close the
+   accounting of section 8); `W10lo`, `W10hi` (`NZD_EPOP=0-10`, `11-99`); the 63-cell pair `R11_U3`, `R11_U3del64`
+   (forecast 20; R = 11, bias `1:0.4301,2:0.4094,3:0.4149,4:0.4166,5:0.4157,6:0.4157,7:0.4165,8:0.4150`); in the
+   relative the chains with rows ≥ 1, 2, 5 coins (slow: the coins of 14 rows dominate the cost), `row6`, a second
+   edge length, and its own answer-to-one-cell measurement (not written).
 2. **Does the four-layer chain drift from gump as the face grows?** Section 8 says its excess is a difference of two
    terms that both grow with the face. Measure `A4` at 63 and 84 cells to ± 0.005 (forecast: +0.009 at 63 cells) and
    δ(2←3), δ(1←3) in those chains. This is the question the PI listed as not known.
-3. **The factor 16.** The importance sum gives 5 between layers 3 and 4. Candidates not tested: the far link's
-   smaller δ (0.74 of an edge-sharing link's) on layer 4's only route; second-order terms (correlations between
-   successive answers along a walk), which `NZD_DAMAGE` at layers 3 and 4 measures directly against the products
-   printed by `answer.py`.
+3. **The factor 12–16.** The face's measured answer falls by 12 from layer 3 to layer 4 (29 while it is low);
+   products of mean answers give 3.3. The single walk from layer 4 (two corner links) carries 0.39 of its product,
+   the four walks from layer 3 carry 1.39 of theirs. Wanted: the joint law of two successive answers along a walk
+   (is a cell that has just been tipped by its far cell less likely to tip the cell that reads it by its far
+   link?), which is one more histogram in `NZD_JT`; and the same measurement in the relative, where the product
+   sum did find the cliff.
 4. **One generation late.** Why is a far cell read one generation late 1.8 times as costly as a coin? A two-step
    version of δ (the reader's state at t + 2 given the same stale value twice) is the obvious next measure.
 5. **A theorem worth trying**: with coins from depth 5 down, no cell the face reads reads a coin (S2), so the pair
@@ -390,8 +431,8 @@ late). Everything runs from the batch files; rows already present are skipped.
 - Most rows are one seed (the three pairs of seeds that exist agree to 0.005); everything is the 45-cell face and
   the core cells under its middle; nothing on wrapped faces; 63 cells not run here.
 - `NZD_XC`, `NZD_JT`, `NZD_DAMAGE` are checked by identities (coins give δ = 0, frozen cells autocorrelation 1, the
-  run is not disturbed by the damage measurement), not recounted in Python. `NZD_PROP` and the last additions are
-  covered by `validate_edge.py` only as far as its output file says (VALID_PLACEHOLDER).
+  run is not disturbed by the damage measurement), not recounted in Python. `NZD_PROP` is checked in `validate_edge.py`
+  (part 5). All three validators were re-run on the final source at 05:43 UTC and passed (`data/validate_*.txt`).
 - The importance sum is a linear, mean-field object: products of mean answers along walks, correlations between
   successive answers ignored; its inputs come from one 400,000-generation run.
 - `only6` reads +0.014 ± 0.005 although layer 6 is the third layer under the OPPOSITE face: not understood (2.8 σ).
@@ -410,6 +451,7 @@ python3 research/blast/four/collect.py --pool 9 U3del3 U3del4 U3del5 U3del6 U3de
 python3 research/blast/four/links.py research/blast/four/data/rows/jtgump_s4301.txt        # δ and link correlations in gump
 python3 research/blast/four/links.py research/blast/four/data/rows/jtgump_s4301.txt research/blast/four/data/rows/jtA4_s4306.txt
 python3 research/blast/four/theory.py; python3 research/blast/four/answer.py               # stale reads; answers and importance
+python3 research/blast/four/damage.py                    # the face's measured answer to one cell, by layer
 python3 research/blast/four/toyrun.py research/blast/four/toybatch1.txt; python3 research/blast/four/toycollect.py
 python3 research/blast/four/toyanswer.py research/blast/four/data/toy_jt_nocoins_s77.txt   # the relative's importance profile
 ```

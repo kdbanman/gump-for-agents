@@ -182,3 +182,43 @@ all time: −0.106, −0.085, **+0.0237**, **+0.0072** for k = 1 … 4; face ≤
 33. All eight signs as predicted (layers 1–4, both regimes): **70%**.
 34. Layer 3 over all time within ± 30% of +0.0237: **55%**; layer 4 within ± 40% of +0.0072: **50%**; their ratio
     (prediction 3.3) in [2, 5.5]: **60%**.
+
+## Scores (05:45 UTC; the rows are in `README.md`; times written in the blocks run a few minutes ahead of the clock,
+the order of the commits is the record)
+
+| item | forecast | outcome |
+|---|---|---|
+| 1 | 70% | **true**: +0.364, +0.227, +0.185; +0.011, +0.003, +0.014 |
+| 2 | 65% | **true**: +0.199 |
+| 3a, 3b | 55%, 80% | **true** (+0.168 against +0.095); **false** (+0.027 ± 0.003) |
+| 4a, 4b, 4c | 65%, 20%, 60% | **false** by 0.6 σ (+0.192 against +0.197: equal); **false**; **false** (+0.285, +0.141, +0.202: not monotone) |
+| 5 | 50% | **true** |
+| 6 | 60% | **true**: +0.026 ± 0.002 on the repeat |
+| 7a, 7b | 45%, 40% | **false** (+0.016 ± 0.003); **false** |
+| 8 | 60%, 25%; 55%, 25%; 55% | **false**, **true** (+0.0275); **false**, **false** (+0.091); **true** (+0.224) |
+| 9a, 9b | 60%, 75% | **false** (+0.202 against +0.197); **true** |
+| 10a, 10b, 10c | 55%, 65%, 50% | **true** (+0.1245); **true** (+0.083 in the other window); not run |
+| 11a, 11b | 60%, 75% | **true** (+0.122); not run |
+| 12 | 50% | **false**: +0.0925 |
+| 13a, 13b | 60%, 70% | **false** (edge-sharing +0.018 … +0.035, far NEGATIVE, −0.02 … −0.03); **true** |
+| 14 | 75% | **true** |
+| 15 | 50% | **false**: 1.36 |
+| 16 | 45% | **true**: +0.122 against +0.096 |
+| 17 | 55% | **true**: 0.50 |
+| 18 | 80%, 50%, 50%, 60% | **true**, **true** (−0.34), **true** (+0.33), **false** (r₃ = 0.11); but see 25, 26: per link the measure fails at a lag of one |
+| 19 | 60%, 55% | **false**, **false**: +0.142 against +0.0925 |
+| 20 | | not run |
+| 21 | 80% | true at d = 3 (+0.100); d = 1, 2 not run |
+| 22 | 60% / 25% / 15% | the 15% branch: the ratio is 1.47 |
+| 22b | 60% | **true** |
+| 23, 32 | 60%, 55% | **true**, **true**: 66% |
+| 24, 24b | 60%, 55% | **true**, **true**: row 5 = 0.17 of row 4 |
+| 25a, 25b | 60%, 50% | **false** (+0.173 against +0.098); **true** (+0.0615 against +0.048) |
+| 26a, 26b, 26c | 50%, 75%, 50% | **false** (+0.2175 against +0.263); **false** by 0.001 (+0.049 above its coin value); **true** (+0.128 against +0.133) |
+| 27, 28, 30 | | not run (two of ten rows) |
+| 29 | 55% | **false** as far as run: set alive at layer 1 +0.0435 ± 0.0067 (as forecast), at layer 3 +0.003 ± 0.007 (forecast: shortens) |
+| 31 | 60% | **false**: row 1 costs 1.33 of row 2 |
+| 33 | 70% | **false**: both signs wrong while the face is low (+0.044, +0.0015 against −0.020, −0.006) |
+| 34a, 34b, 34c | 55%, 50%, 60% | **false** (+0.0328, 39% above); **false** (+0.0028, 61% below); **false** (ratio 11.7) |
+
+Of the clauses scored in bold: 25 true, 25 false.
