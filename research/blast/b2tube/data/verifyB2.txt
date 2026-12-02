@@ -36,3 +36,10 @@ eps 0.1750: no certificate
 eps 0.1775: no certificate
 eps 0.1800: no certificate
 eps 0.1825: no certificate
+eps 0.1850: no certificate
+eps 0.1875: no certificate
+eps 0.1900: no certificate
+eps 0.1925: no certificate
+eps 0.1950: no certificate
+eps 0.1975: no certificate
+largest certified eps on the grid: 27/200
