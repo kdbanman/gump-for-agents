@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 B=../../scratch/audit_sweep/bin; S=../../scratch/audit_sweep; mkdir -p results/hist
 set=$1
 full() { # complete files of a set only
-  for f in $S/${set}_*.bin; do python3 - "$f" <<'PY'
+  for f in $S/${set}_*.bin; do [ -e "$f" ] || continue; python3 - "$f" <<'PY'
 import sys, os, struct
 f = sys.argv[1]; h = struct.unpack("16i", open(f, "rb").read(64))
 n = 64 + h[11] * (h[10] + 1) * 512 * (2 if h[0] == 0x53570002 else 1)
