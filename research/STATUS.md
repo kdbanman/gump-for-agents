@@ -628,7 +628,7 @@ _Last updated 2026-11-14 by the lead._
   A 114, B 99, C 13, D 1. Owed next: pull request 43 merged once CI passes; the site's skin tiles and Version 21
   of the overview; the other session's results of 2026-12-02 when it names a commit (one agent at a time).
 
-  **11:45 UTC 2026-12-02: pull request 43 merged (main is c41b6fd); the overview is at Version 21.** Main now holds the day's
+  **11:44 UTC 2026-12-02: pull request 43 merged (main is c41b6fd); the overview is at Version 21.** Main now holds the day's
   reviews (signals SG36/SG41/SG27, Z13/Q4, the other session's skin and strips, the Lean reading), the ledger at 227 claims
   and the other session's commit 2acf2af under `research/blast/`. The site's plate "What lies beneath a face" has two new
   tiles and a new "Open" line (four layers are not a threshold; independence, not density; `site/collect/REFRESHES.md`,
@@ -638,7 +638,7 @@ _Last updated 2026-11-14 by the lead._
   2026-12-02 when it names a commit (one agent at a time); a second program on the 84-cell rows with five and six real
   layers (CLAIMS X8, the B− part); the owner told of the Fable window running out at about 07:30 UTC.
 
-  **In flight since 11:48 UTC 2026-12-02 (one agent, due 14:00 UTC):** a second program on the 84-cell hull with five and
+  **In flight since 11:45 UTC 2026-12-02 (one agent, due 14:00 UTC):** a second program on the 84-cell hull with five and
   six real layers under every face, using the other session's own chain (`research/blast/density/nzd.c`) or its referee's
   (`research/blast/ref-density/rd.c`), which the outside review did not run. It writes `research/audit/REVIEW-skin-84.md`
   and `research/audit/blastskin84/`. When it reports: the lead's own check of one row, then CLAIMS X8 (its B− part), the
