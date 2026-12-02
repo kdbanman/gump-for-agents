@@ -13,6 +13,7 @@
  *       TRIG_MIX="3,7,...": transplant variants mixM: in every eligible lane (its own state at t - k), l's real cells of
  *       the depth classes in the bit mask M (bit d = depth d under the watched face, d = 0..3; bit 4 = depth >= 4, the other faces' real
  *       layers) replace the lane's own; fresh coins; TRIG_OWNX batches. mix3 = l's face and layer 1 on other baths; mix31 = all.
+ *       TRIG_UNTIL=epoch: end the basin run at that time (END line as usual); output is flushed after every replayed fall.
  *       TRIG_MIXC=1: the classes are instead 0 = face and layer 1 at rim distance dmo = 0, 1 = face and layer 1 with
  *       dmo >= 1, 2 = depths 2-3, 3 = deeper (dmo = least depth under the other seven faces).
  *
@@ -153,7 +154,9 @@ int main(int argc, char **argv) {
   for (int l = 0; l < NL; l++) { lane_soup(l); age[l] = 0; armed[l] = 0; }
   lamA = 1e9; clock_t c0 = clock();
   int fl[NL], nfl;
+  long until = getenv("TRIG_UNTIL") ? atol(getenv("TRIG_UNTIL")) : 0;     /* stop the basin at this epoch second (checked every 1024 generations) */
   for (long g = 0; g < G0; g++) {
+    if (until && (g & 1023) == 0 && time(0) >= until) { printf("STOPPED at generation %ld (TRIG_UNTIL)\n", g); break; }
     noise_full(); memcpy(sring_[g % KR], a, (size_t)(n + 1) * W * 8);
     for (int l = 0; l < NL; l++) armh[g % KR][l] = (uint8_t)armed[l];
     step(); observe();
@@ -195,7 +198,7 @@ int main(int argc, char **argv) {
           for (int J = 1; J <= k; J++) { s = replay(t, l, k, 1, J, -1, 0, elig, &ne); printf("RP %llu %ld %d %d own_lag%d %d %d\n", (unsigned long long)seed, t, l, k, J, s, ne); }
           for (int D = 4; D <= 6; D++) { s = replay(t, l, k, 1, -1, D, 0, elig, &ne); printf("RP %llu %ld %d %d own_d%d %d %d\n", (unsigned long long)seed, t, l, k, D, s, ne); }
         } }
-      memcpy(a, save, (size_t)(n + 1) * W * 8);
+      memcpy(a, save, (size_t)(n + 1) * W * 8); fflush(stdout);
     }
   }
   printf("END seed %llu exposure %.6e falls %ld written %ld deaths %ld lntau_brute %.4f nu_fall %.6e replays %ld own_own_mismatch %ld sec %.1f\n", (unsigned long long)seed, E, nfall, nfallw, ndeath,

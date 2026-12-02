@@ -101,3 +101,9 @@ Transplant of the dying state's face and layer 1, split by the rim: the outer ba
 30. The outer band's L' exceeds the interior's at both sizes and all three k: **45%**.
 31. Per cell (L' divided by the number of transplanted cells), the outer band carries more than the interior at both
     sizes: **55%**.
+
+## Block 8, 2026-12-02 06:16 UTC (before the 84-cell brute-force deaths, `runF.sh`)
+
+32. 84 cells, deaths replayed from their own states: the endgame L(2) - L(10) lies within 0.5 nats of 6.2 (45 cells:
+    6.10 +- 0.05; 63 cells: 6.33 +- 0.12): **55%**.
+33. 84 cells: the face-only transplant keeps between 0.65 and 0.85 of L(6): **50%**.

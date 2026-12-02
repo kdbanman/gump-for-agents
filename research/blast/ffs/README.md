@@ -378,6 +378,15 @@ size dependence sits in the face itself: the face-only L' grows by 4.06, 3.88, 3
 Local face statistics (counts of face cells by state and number of live in-face neighbours, holes, clusters) do not
 capture it: `feat.py` cross-validated R^2 <= 0.30 (45 cells) and <= 0.41 (63 cells) at k = 8-10, nothing at k = 4-6.
 
+**The rim's part** (`TRIG_MIXC=1`, classes: face and layer 1 at rim distance 0 = the outer band, 42 of 90 cells at
+45 and 51 of 126 at 63; the rest of face and layer 1 = the interior; `runE.sh`, `tx.py rx45.txt rim`; `data/trig/rx45.txt`,
+`rx63.txt`; 800 and 346 deaths): L' of the outer band alone 2.29, 1.14, 0.61 (45 cells, k = 4, 6, 8) and 3.17, 2.31,
+0.23 (63); of the interior alone 3.11, 2.21, 1.52 and 5.64, 4.77, 3.69; of both together 5.82, 4.45, 3.35 and 9.58,
+8.16, 6.98 (errors 0.05-0.45). **[measured]** The interior carries more than the rim band, also per cell (63 cells,
+k = 4: 0.075 against 0.062 nats per transplanted cell), and the two together carry far more than the sum of their
+parts: the warning is spread over the whole face and is not localised at the rim or at a patch (the face's four
+sub-triangles' densities add nothing to a regression either: `feat.py`, set "regions").
+
 **The crash inside a death** (brute deaths; `d63p_D.txt`, `dr63.txt`, `d45p.txt`; largest one-generation drop of the
 face in the last 24 generations): 63 cells, median 17 (quartiles 13-21; 352 deaths) and 16 (396), about 8-9
 generations before death, from a face of 37 (above the mean, 31); control windows: 11 (9-13) from 38. 45 cells: 12
@@ -441,6 +450,7 @@ Successor's block 4: 19 true (13.6505 +- 0.0112). 20 open (60 replications: +0.0
 Block 5: 26 **false** as stated (every |z| < 3.5 held, but D_prod = 0.004 +- 0.002 and 0.018 +- 0.020 are not below
 0.002; both are consistent with zero: the threshold was tighter than the samples could resolve). 27 true (0.8-1.1).
 28 **false** (0.13 at 84 cells, 0.088 at 108); its second part true (0.26, 0.18, 0.13, 0.088).
+Block 7: 30 **false**, 31 **false** (the interior carries more, also per cell).
 Block 6: 29 true in all three parts (face + layer 1: 0.63-0.66 of L; depths 0-3: 0.83-0.87; depths >= 2: ~0).
 
 ## State and next steps (successor; written at 06:05 UTC)
