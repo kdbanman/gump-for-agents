@@ -161,4 +161,5 @@ R11. Loop² 12, all plain runs pooled (at least ten): weighted slope of −ln ψ
 R12. The fresh edge of a 90-generation-old living tube (FRESH lines) is harder to push back than the free front:
      ψ_fresh(2) < ψ(2) (pooled). Probability 0.75.
 R13. Surrogate (1,1), all splitting replications pooled: the mean slope over x = 8 … 20 lies within 0.03 of the
-     lifetime slope 0.674 (D = 14→16). Probability 0.60.
+     lifetime slope 0.674 (D = 14→16). Probability 0.60. (Not a forecast: 11 of the 12 replications had been
+     pooled at 07:03, 0.665 ± 0.022; written down by mistake, kept for the record, not to be counted.)
