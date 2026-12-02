@@ -25,21 +25,21 @@ A strip (w, L) is their prism |x+y| + |z| ≤ 2w − 1 with period L·(2,−2,0)
    (L = 6) and 0.002 (L = 7), and closed tubes of girth 3 not at all.
 2. **Rows that rested on one code: stand; one derived number does not come back.** (4, 7), (5, 6), (6, 5), every "no
    firewall before" value, the 3-row strips and the closed tubes 3×4, 3×5, 3×7 had one code. Rebuilt with a program
-   written and validated before theirs was read: (5, 6) XX56 against their 20.3003 ± 0.0216; (6, 5) XX65 against
-   19.9156 ± 0.0328; (4, 7) XX47 against 19.1106 ± 0.0239. χ² of mine against theirs XXCHIW2 on XXN3 rows, two small rows
+   written and validated before theirs was read: (5, 6) 20.3424 ± 0.0452 (489; one seed) against their 20.3003 ± 0.0216; (6, 5) 19.9569 ± 0.0285 (1,231; two seeds) against
+   19.9156 ± 0.0328; (4, 7) 19.0401 ± 0.0251 (1,586; two seeds) against 19.1106 ± 0.0239. χ² of mine against theirs 14.0 on 20 rows, two small rows
    of theirs left out that are high for a reason their README names (settled lanes: (3, 3) by 0.019, closed 3×4 by
-   0.008). The number that does not come back: the 4-row length price at L 6→7 is XXLP here against 0.2177 ± 0.0021,
-   pooled XXLPP: still falling, not "flattening near 0.217".
+   0.008). The number that does not come back: the 4-row length price at L 6→7 is 0.2120 ± 0.0023 here against 0.2177 ± 0.0021,
+   pooled 0.2150 ± 0.0016: still falling, not "flattening near 0.217".
 3. **The inference: the rows stand; the conclusion is not carried by them at their errors.** Measured and standing:
    at loops of 3, 4, 5 a row of a rimmed strip costs less than a row of a tube of the same girth, and a strip has a
    marginal price of 0.22 to 0.27 with no corner anywhere. Not in the table: that this marginal price comes down to
-   the wrapped 0.2087. At a loop of 6 the one row price there is (4 → 5 rows) is XXP6, XXP6W above the wrapped
-   price and rising by XXS6 a unit; its four points follow p∞ − b/L² with p∞ = XXPINF and no other simple form. The
-   5 → 6 pair says otherwise at L = 5 (XXT5, nearly level), the two pairs differing there by XXD5; but its
-   marginal price, rebuilt, is XXN45, nearer the hull's 0.2307 ± 0.0047 than 0.2087. "The 4-row strip is thin" is
+   the wrapped 0.2087. At a loop of 6 the one row price there is (4 → 5 rows) is 0.2117 ± 0.0012, 0.0031 ± 0.0012 (2.7σ) above the wrapped
+   price and rising by +0.0065 ± 0.0013 a unit; its four points follow p∞ − b/L² with p∞ = 0.2253 ± 0.0005 and no other simple form. The
+   5 → 6 pair says otherwise at L = 5 (0.2010 ± 0.0015, nearly level), the two pairs differing there by −0.0042 ± 0.0018; but its
+   marginal price, rebuilt, is 0.2252 ± 0.0082, nearer the hull's 0.2307 ± 0.0047 than 0.2087. "The 4-row strip is thin" is
    one of two readings of that difference, and the hull's own average of the same kind (first difference per added
    cell: 0.2120, 0.2146, 0.2166) is above 0.2087 and climbing too. The row that separates the readings is (6 rows, L = 6):
-   XXC66 if the 5 → 6 pair has levelled, XXB66 if the 4 → 5 pair's price is every row's; about 13 core-hours for ± 0.06.
+   23.93 if the 5 → 6 pair has levelled, 24.12 if the 4 → 5 pair's price is every row's; about 13 core-hours for ± 0.06.
 
 ## 0. What was rebuilt and how it is anchored
 
@@ -115,7 +115,7 @@ counted). Lives are therefore not thrown out: they are censored at the wall.
 | (3, 7) | 10.1606 ± 0.0013 / 10.1553 ± 0.0032 | 13.7906 ± 0.0079 / 13.8044 ± 0.0198 | 97.4 / 97.4 | 13.9845 ± 0.0087 | 17.8% |
 | (3, 8) | 10.0445 ± 0.0009 / 10.0451 ± 0.0032 | 15.3973 ± 0.0137 / 15.3496 ± 0.0455 | 99.5 / 99.5 | 15.6471 ± 0.0155 | 22.3% |
 | (4, 6) | 16.4657 ± 0.0110 / 16.4680 ± 0.0091 | 16.4960 ± 0.0112 / 16.4981 ± 0.0093 | 3.0 / 3.0 | 16.4966 ± 0.0112 | 0.06% (5 of 7,968) |
-XXROW47
+| (4, 7) | 18.6602 ± 0.0208 / 18.7164 ± 0.0196 | 19.0401 ± 0.0251 / 19.1106 ± 0.0239 | 31.6 / 32.6 | 19.0420 ± 0.0251 (seeds 11 and 12, where "no wall before" is 19.0401 ± 0.0251) | 0.19% (3 of 1,586) |
 | closed 3×5 | 9.2503 ± 0.0015 / 9.2467 ± 0.0032 | 9.2710 ± 0.0015 / 9.2672 ± 0.0032 | 2.1 / 2.2 | 9.2728 ± 0.0015 | 0.18% |
 | closed 3×7 | 12.1845 ± 0.0044 / 12.1799 ± 0.0050 | 12.8553 ± 0.0062 / 12.8519 ± 0.0071 | 49.5 / 49.6 | 12.8554 ± 0.0062 | 0.01% (3 of 25,742) |
 
@@ -160,27 +160,27 @@ All but the tetrahedron are rebuilt here (`table.py` sections A, A2, B; ln τ_fa
 
 | row | theirs | here | difference |
 |---|---|---|---|
-| (4, 7) | 19.1106 ± 0.0239 (1,753; one seed) | XX47 | XX47d |
-| (5, 6) | 20.3003 ± 0.0216 (2,142; three seeds) | XX56 | XX56d |
-| (6, 5) | 19.9156 ± 0.0328 (927; one seed) | XX65 | XX65d |
+| (4, 7) | 19.1106 ± 0.0239 (1,753; one seed) | 19.0401 ± 0.0251 (1,586; two seeds) | −2.0σ |
+| (5, 6) | 20.3003 ± 0.0216 (2,142; three seeds) | 20.3424 ± 0.0452 (489; one seed) | +0.8σ |
+| (6, 5) | 19.9156 ± 0.0328 (927; one seed) | 19.9569 ± 0.0285 (1,231; two seeds) | +1.0σ |
 | (4, 6) | 16.4981 ± 0.0093 (11,644) | 16.4960 ± 0.0112 (7,968; two seeds) | −0.1σ |
 | (5, 5) | 16.9241 ± 0.0096 (10,768; two seeds); `rim/` 16.8863 ± 0.0203 | 16.9251 ± 0.0115 (7,531; two seeds) | +0.1σ; `rim/` is the one that is off |
 | 3 rows, L = 4 … 8; closed 3×5, 3×7 | section 1 | section 1 | +0.9, +0.3, −0.2, −0.6, +1.0; +1.1, +0.4σ |
 
-- **[measured] Every row agrees with theirs within XXMAX, bar the two small ones of section 1.** χ² of mine against
-  theirs over all XXN rows measured by both: XXCHI (all first deaths) and XXCHIW (no wall before), of which the two
-  rows with settled lanes are XXCHIS; without them XXCHI2 on XXN2 and XXCHIW2 on XXN3. Mine reads the higher on XXOFFN
-  rows, by XXOFF in the weighted mean (soup 0.4 against 0.5, T0 1,000 against 200 to 1,000; not followed up); a
+- **[measured] Every row agrees with theirs within 2.0 combined errors, bar the two small ones of section 1.** χ² of mine against
+  theirs over all 23 rows measured by both: 45.5 (all first deaths) and 40.0 on 22 (no wall before), of which the two
+  rows with settled lanes are 29.3 and 26.0; without them 16.2 on 21 and 14.0 on 20. Mine reads the higher on 16 of 21
+  rows, by 0.0017 ± 0.0009 in the weighted mean (soup 0.4 against 0.5, T0 1,000 against 200 to 1,000; not followed up); a
   common offset cancels in every price below.
 - **[measured] On `rim/`'s nine strips a third code sides with `strips/`:** χ² 4.1 on 9 between mine and theirs, 16.5
   between mine and `rim/`, 19.6 between theirs and `rim/` (their "19 on 9"). `rim/`'s errors are too small by about a
   third, or it has a small offset that changes sign from row to row; `strips/`' correction of the mixed difference
-  at (4.5 rows, L 4→5) (0.248, not 0.226) stands: here XXM45m.
-- **[measured] Seeds against each other:** XXSEED. The one place where seeds scatter is (4, 7): XX47S.
+  at (4.5 rows, L 4→5) (0.248, not 0.226) stands: here 0.2487 ± 0.0045, pooled 0.2487 ± 0.0030.
+- **[measured] Seeds against each other:** χ² 6.4 on 12 over the 12 vessels run with more than one seed. The one place where seeds scatter is (4, 7): my seeds read 18.9988 ± 0.0352, 19.0812 ± 0.0359 (χ² 2.7 on 1); with their one seed, 19.1106 ± 0.0239, χ² 6.9 on 2; all pooled 19.0771 ± 0.0173.
 - **[measured] One derived number does not come back: the length price of the 4-row strip at L 6→7.** Theirs
-  0.2177 ± 0.0021 ("flattening near 0.217, not falling to 0.209"); here XXLP; the two pooled XXLPP. With the
-  pooled value the sequence is 0.2453, 0.2298, 0.2209, XXLPP0 at L 3→4 … 6→7 (steps −0.0155, −0.0089, XXLPS; on my rows
-  alone the last step is XXLPSm, on theirs −0.0033 ± 0.0023): still falling, not levelling at 0.217. Nothing else in
+  0.2177 ± 0.0021 ("flattening near 0.217, not falling to 0.209"); here 0.2120 ± 0.0023; the two pooled 0.2150 ± 0.0016. With the
+  pooled value the sequence is 0.2453, 0.2298, 0.2209, 0.2150 at L 3→4 … 6→7 (steps −0.0155, −0.0089, −0.0059 ± 0.0017; on my rows
+  alone the last step is −0.0087 ± 0.0025, on theirs −0.0033 ± 0.0023): still falling, not levelling at 0.217. Nothing else in
   their verdict leans on this number.
 
 ## 3. The inference
@@ -193,45 +193,45 @@ theirs pooled; `table.py` sections E, F):
 
 | | L = 3 | 4 | 5 | 6 |
 |---|---|---|---|---|
-| row price, 4 → 5 rows | 0.1700 ± 0.0001 | 0.1943 ± 0.0003 | 0.2052 ± 0.0005 | XXP6 |
-| row price, 5 → 6 rows | 0.1719 ± 0.0003 | 0.1949 ± 0.0007 | XXT5 | |
-| the second minus the first | +0.0019 ± 0.0003 | +0.0006 ± 0.0009 | XXD5 | |
+| row price, 4 → 5 rows | 0.1700 ± 0.0001 | 0.1943 ± 0.0003 | 0.2052 ± 0.0005 | 0.2117 ± 0.0012 |
+| row price, 5 → 6 rows | 0.1719 ± 0.0003 | 0.1949 ± 0.0007 | 0.2010 ± 0.0015 | |
+| the second minus the first | +0.0019 ± 0.0003 | +0.0006 ± 0.0009 | −0.0042 ± 0.0018 | |
 | closed tube of that girth, row price (the lead's table, lengths 5 → 6) | 0.196 to 0.209 (lengths 4 → 8) | 0.2070 ± 0.0002 | 0.2083 ± 0.0008 | 0.2101 ± 0.0024 |
-| mixed difference, 4 → 5 rows, L → L+1 | XXM34 | XXM45 | XXM56 | |
-| mixed difference, 5 → 6 rows, L → L+1 | XXN34 | XXN45 | | |
+| mixed difference, 4 → 5 rows, L → L+1 | 0.2670 ± 0.0013 | 0.2487 ± 0.0030 | 0.2444 ± 0.0074 | |
+| mixed difference, 5 → 6 rows, L → L+1 | 0.2639 ± 0.0031 | 0.2252 ± 0.0082 | | |
 | closed faces, mixed difference (the lead's table; 4→5 by 4→5, 4→5 by 5→6) | | 0.2069 ± 0.0012 | 0.2134 ± 0.0039 | |
 
 **What the table supports at its errors.**
 - [measured] **At loops of 3, 4 and 5 a row of a rimmed strip costs less than a row of a closed tube of the same
-  girth**, for both pairs of widths, by 0.024 or more, 0.012, and 0.003 ± 0.001 (4 → 5 rows) or XXTW (5 → 6 rows). Stands.
-- [measured] **At a loop of 6 the statement is "the same", not "no more":** XXP6 from 4 → 5 rows only. That is
-  XXP6T from the same-girth tube's row at lengths 5 → 6, XXP6U from its row at lengths 4 → 5 (0.2120 ± 0.0006), and XXP6W
+  girth**, for both pairs of widths, by 0.024 or more, 0.012, and 0.003 ± 0.001 (4 → 5 rows) or 0.0073 ± 0.0017 (5 → 6 rows). Stands.
+- [measured] **At a loop of 6 the statement is "the same", not "no more":** 0.2117 ± 0.0012 from 4 → 5 rows only. That is
+  +0.0016 ± 0.0026 from the same-girth tube's row at lengths 5 → 6, −0.0002 ± 0.0013 from its row at lengths 4 → 5 (0.2120 ± 0.0006), and 0.0031 ± 0.0012 (2.7σ)
   above 0.2086 ± 0.0001, the price of wrapped faces with no short loop. The strip's row price is the one still
-  moving: +0.0243, +0.0109, XXS6 per unit of loop, where the tube's has stopped.
+  moving: +0.0243, +0.0109, +0.0065 ± 0.0013 per unit of loop, where the tube's has stopped.
 - [measured] **A strip has a marginal price far above its row price with no corner anywhere** (0.22 to 0.27 against
-  0.17 to 0.21). Against a closed face's mixed difference at the same sizes it is XXCM1 and XXCM2 higher for the
-  4 → 5 pair and XXCM3 for the 5 → 6 pair. Stands, and it is the one thing here that looks like the hull's excess.
+  0.17 to 0.21). Against a closed face's mixed difference at the same sizes it is 0.042 ± 0.003 and 0.031 ± 0.008 higher for the
+  4 → 5 pair and 0.012 ± 0.009 for the 5 → 6 pair. Stands, and it is the one thing here that looks like the hull's excess.
 - **That the marginal price comes down to the wrapped price is not in the table.** The two pairs of widths disagree
   about where the row price goes. The 4 → 5 pair shows no levelling: of the two-parameter forms p∞ − b·f(L) through its
-  four points only f = 1/L² fits (χ² XXF2 on 2; 1/L, 1/L³, e^−L, e^−L/2 give XXFO), and it ends at **p∞ = XXPINF**, between
+  four points only f = 1/L² fits (χ² 0.3 on 2; 1/L, 1/L³, e^−L, e^−L/2 give 40, 22, 22, 38), and it ends at **p∞ = 0.2253 ± 0.0005**, between
   the wrapped 0.2086 and the hull's 0.2307 ± 0.0047 and nearer the hull [the form is a conjecture; with the last three
-  points only, anything from 0.212 to 0.248 fits]. The 5 → 6 pair has nearly stopped at L = 5: XXT5, which is XXTW
-  below the tube and XXT2 below what the 1/L² form through its own first two points gives (0.2056). Their answer is
+  points only, anything from 0.212 to 0.248 fits]. The 5 → 6 pair has nearly stopped at L = 5: 0.2010 ± 0.0015, which is 0.0073 ± 0.0017
+  below the tube and 0.0046 ± 0.0015 below what the 1/L² form through its own first two points gives (0.2056). Their answer is
   that the 4-row strip is "thin" from L = 5 on, so that the first pair is inflated; that reading rests on (6, 5)
-  alone. Rebuilt here that row is XX65 (theirs 19.9156 ± 0.0328), so the two pairs differ at L = 5 by XXD5 on two
+  alone. Rebuilt here that row is 19.9569 ± 0.0285 (1,231; two seeds) (theirs 19.9156 ± 0.0328), so the two pairs differ at L = 5 by −0.0042 ± 0.0018 on two
   codes. At L = 3 the difference has the other sign (+0.0019 ± 0.0003, 6σ: the deeper row is the dearer one), so
   "thin strips die early" is not a rule that holds at every loop.
 - [conjectured] So the table allows a row price for long rimmed rows anywhere from about 0.200 (the thick pair has
   levelled, below the wrapped price) to 0.225 (rows cost the same at every depth and the thin pair's curve is the
-  curve). The marginal price of the thick pair has one step, 0.264 → XXN45 (theirs alone 0.218 ± 0.012, mine alone
-  XXN45m): XXN45h from the hull's 0.2307 ± 0.0047 and XXN45w from 0.2087. "0.231 is a marginal price" is supported
+  curve). The marginal price of the thick pair has one step, 0.264 → 0.2252 ± 0.0082 (theirs alone 0.218 ± 0.012, mine alone
+  0.2302 ± 0.0110): 0.6 combined errors from the hull's 0.2307 ± 0.0047 and 2.0 from 0.2087. "0.231 is a marginal price" is supported
   as a description (a marginal price of that size exists without corners) and not as a forecast (that it falls to
   0.209 once the strip is thick). Their README gives its own reading 0.65 against 0.35 for "a marginal price near
   0.23"; on the rebuilt rows I would not put it above even.
 
 **What else would explain the same rows.**
 1. [conjectured] *A rimmed row costs p(L) = 0.225 − 0.50/L² whether it is two or three rows deep.* Fits all four
-   points of the 4 → 5 pair and the first two of the 5 → 6 pair; needs (6, 5) to be XXA65 (it is XXA65m: XXA65s).
+   points of the 4 → 5 pair and the first two of the 5 → 6 pair; needs (6, 5) to be 20.005 (it is 19.9391 ± 0.0215: −2.9σ; on my rows alone −1.6σ).
    Then rimmed rows do end dearer than wrapped ones, by 0.016, and the hull's 0.231 is that price approached from
    above.
 2. [conjectured] *Rows cost less the deeper they lie once the loop is long (and more when it is short).* Then there
@@ -241,40 +241,52 @@ theirs pooled; `table.py` sections E, F):
    too.* The report's algebra makes 0.231 a marginal price that sits above an average still climbing towards 0.2087.
    The hull's average of that kind, its first difference per added cell, is 0.2010, 0.2120, 0.2146, 0.2166 (± 0.0002 to
    0.0005) for added rows of 5, 6, 7, 8 units (faces of 45 to 108 cells): past 0.2087 from the row of 6 units on and
-   still climbing. The strip's row price at the same loop: XXH5 at 5 (4 → 5 rows; XXT5 from 5 → 6), XXP6 at 6; the
-   thin pair's law p∞ − b/L² continues XXH678 at 6, 7, 8. [conjectured] If an open row of k units is priced like a
+   still climbing. The strip's row price at the same loop: 0.2052 ± 0.0005 at 5 (4 → 5 rows; 0.2010 ± 0.0015 from 5 → 6), 0.2117 ± 0.0012 at 6; the
+   thin pair's law p∞ − b/L² continues 0.2115, 0.2151, 0.2175 at 6, 7, 8. [conjectured] If an open row of k units is priced like a
    loop of k units, which is what the README's own reading of the hull assumes, the strips say as easily that the
    hull's first differences are row prices on their way to about 0.225 as that 0.231 is on its way down to 0.209:
-   the 135- and 165-cell faces are then XXH135 and XXH165, against 29.229 and 35.811 if the second difference
+   the 135- and 165-cell faces are then 29.26 and 35.87, against 29.229 and 35.811 if the second difference
    repeats and their 29.20 ± 0.03 and 35.72 ± 0.07. It is not a derivation either way: the width price is a
    difference at fixed rims, blind to rim rows and corners, and in a triangle of side 6 to 8 no cell is more than
    two rows from a rim.
 
 **What would separate the readings.**
-- **(6 rows, L = 6).** It gives the 5 → 6 row price at a loop of 6, which nobody has. XXC66 if that price has levelled at
-  its L = 5 value, XXE66 if the depth difference of L = 5 carries over, XXB66 if the 4 → 5 pair's price is every row's
-  (0.2087 a cell would be XXW66). To ± 0.06 (the row price to ± 0.0035): about 280 deaths, 13 core-hours of plain running
+- **(6 rows, L = 6).** It gives the 5 → 6 row price at a loop of 6, which nobody has. 23.93 if that price has levelled at
+  its L = 5 value, 24.04 if the depth difference of L = 5 carries over, 24.12 if the 4 → 5 pair's price is every row's
+  (0.2087 a cell would be 24.06). To ± 0.06 (the row price to ± 0.0035): about 280 deaths, 13 core-hours of plain running
   with this stepper (N = 1,296, 164 s a death on one core), no splitting sampler needed. That tells the first from
   the third; telling the second from either needs ± 0.02 (about 115 core-hours, or the sampler).
-- **(6, 5) to ± 0.010 and (5, 5) to ± 0.005** (XXMORE more deaths, about XXHOURS core-hours) would put the depth difference at
-  L = 5, now XXD5, to ± 0.001: real or gone.
+- **(6, 5) to ± 0.010 and (5, 5) to ± 0.005** (7,800 and 21,700 more deaths, about 6 core-hours) would put the depth difference at
+  L = 5, now −0.0042 ± 0.0018, to ± 0.001: real or gone.
 - (7 rows, L = 5), 22.9 to 23.0: whether the curve in w at L = 5 has one low point (4 rows) or goes on bending; 19
   core-hours for ± 0.03.
-- The hull face of 165 cells: 35.72 ± 0.07 (theirs) against 35.81 to XXH165. The 135-cell face does not separate
-  them (29.20 against 29.23 to XXH135), as the report says.
+- The hull face of 165 cells: 35.72 ± 0.07 (theirs) against 35.81 to 35.87. The 135-cell face does not separate
+  them (29.20 against 29.23 to 29.26), as the report says.
 
 ## 4. `strips/PREDICTIONS.md` scored against the rows
 
 Their own scoring (`README.md` §5) is fair item by item; I found no forecast scored kindly. Rescored with the rows
 of this review pooled in (`table.py` section G; misses in units of the forecast's own band):
 
-XXGTABLE
+| forecast | theirs (miss in bands) | mine and theirs pooled | score on the pooled value |
+|---|---|---|---|
+| A2 (4, 7) = 18.97 ± 0.10, no wall before | 19.111 (+1.4) | 19.077 ± 0.017 (+1.1) | missed |
+| A2 length price 6→7 = 0.208 ± 0.008, no wall before | 0.2177 (+1.2) | 0.2150 ± 0.0016 (+0.9) | held |
+| A2 the same by all first deaths ("the rod begins to die as a rod" was given 0.20, and is what happened) | 0.1874 (−2.6) | 0.1852 ± 0.0013 (−2.8) | missed |
+| A3 (5, 6) = 20.15 ± 0.12 | 20.300 (+1.3) | 20.308 ± 0.019 (+1.3) | missed |
+| A3 width price at L = 6 = 0.2045 ± 0.006 | 0.2112 (+1.1) | 0.2117 ± 0.0012 (+1.2) | missed |
+| A3 mixed difference (4→5 rows, L 5→6) = 0.218 ± 0.03 | 0.2415 (+0.8) | 0.2444 ± 0.0074 (+0.9) | held |
+| A5 wall shares: (4, 4) < 2%, (4, 6) < 10%, (3, 6) > 50% | 0.0, 3.0, 85.6 | 0.0, 3.0, 85.6 (mine) | held |
+| A6 closed 3×4, 3×5, 3×7 = 7.39 ± 0.03, 9.27 ± 0.05, 12.85 ± 0.15 | 7.396, 9.267, 12.852 | 7.388, 9.271, 12.855 (mine) | held |
+| B1 (6, 5) = 20.00 ± 0.06 | 19.916 (−1.4) | 19.939 ± 0.022 (−1.0) | at the edge of the band |
+| B1 width price 5 → 6 rows at L = 5 = 0.205 ± 0.004 | 0.1994 (−1.4) | 0.2010 ± 0.0015 (−1.0) | at the edge of the band |
+| B2 mixed difference (5→6 rows, L 4→5) = 0.246 ± 0.015 | 0.218 (−1.9) | 0.2252 ± 0.0082 (−1.4) | missed |
 
 A1 (reproduce `rim/`), A6 (closed 4×4 … 5×5 against the lead's table), A7 and A8 (tetrahedron) were not rebuilt.
 Two things the item-by-item scores do not say. (i) The direction: every forecast for the 4 → 5 pair, made on the
 expectation that both prices close on 0.205 to 0.209, came out high ((4, 7), (5, 6), both prices), and the one for
 the thicker pair came out low. (ii) The PI's block 6, item 5 ("the length price at L 6→7 is below 0.2177: 75%; it is
-0.209 to 0.216: 55%") was scored missed on 0.2177 ± 0.0021; on the pooled XXLPP it holds on both parts.
+0.209 to 0.216: 55%") was scored missed on 0.2177 ± 0.0021; on the pooled 0.2150 ± 0.0016 it holds on both parts.
 
 ## 5. Not checked
 
@@ -283,7 +295,7 @@ The tetrahedron (their §3) and its erosion; the bust shares and the "two exits 
 agree); strips with the other rim kinds; kinked walls on closed tubes of girth 4 or more; why (4, 7) scatters between
 seeds; the hull forecasts (29.20, 35.72), which are an analogy. The bookkeeping of `sf.c` is checked against the
 oracle only through its three primitives; its sums are checked by the anchors of section 0 and by `pycheck.py`
-(a plain numpy simulation of the same bookings on (3, 4) at T0 = 300: XXPY).
+(a plain numpy simulation of the same bookings on (3, 4) at T0 = 300: (not yet run)).
 
 ## 6. Commands
 
