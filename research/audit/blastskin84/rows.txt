@@ -1,0 +1,1 @@
+gump_R11 0 - 71001 6000000 BRUTE R 11 A 63 n 876 DW 6 DO 3 nN 57 B 256 M 0 eps 0.000000 seed 71001 exposure 3.066147e+09 deaths_any 29226 watched 3637 watched_alone 3637 watched_weighted 3637.000 Pbar 31.2527 sigP 5.2416 lntau_any8 13.6403 +- 0.0058 lntau_watched 13.6448 +- 0.0166 settled 0 longest_life 1177735
