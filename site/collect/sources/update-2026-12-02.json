@@ -1,0 +1,542 @@
+{
+ "about": "Refresh of 2026-12-02: the 120-cell tube's drop withdrawn and the long tubes' final rows (NB 2026-11-20, 2026-12-02; CLAIMS WL11); coins under a hull face (NB 2026-11-18 and 2026-11-19, the noisy hull; CLAIMS X4-X7); the other session's Lean proofs, read and not built (NB 2026-12-02). Every item is checked by collect.py against research/NOTEBOOK.md or research/CLAIMS.md; collect.py parses the depth table from its quote and recomputes the chords and the distances below the line from the quoted rows.",
+ "tubes": {
+  "rows": {
+   "value": [
+    108,
+    22.1599,
+    0.0086,
+    22.1565,
+    0.0153,
+    4259,
+    120,
+    24.5291,
+    0.012,
+    6893,
+    24.597,
+    0.037,
+    0.068,
+    0.039,
+    1.7,
+    126,
+    25.7691,
+    0.0303,
+    132,
+    26.9057,
+    0.0584,
+    293
+   ],
+   "quote": "| 108 | 22.1599 ± 0.0086 | 22.1565 ± 0.0153 (4,259 deaths) | | 120 | 24.5291 ± 0.0120 (sixteen seeds, 6,893 deaths) | 24.597 ± 0.037 (0.068 ± 0.039 above, 1.7 errors) | | 126 | 25.7691 ± 0.0303 (nine seeds) | none | | 132 | 26.9057 ± 0.0584 (eight seeds, 293 deaths) | none |",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card (its table)",
+   "how": "quoted; the card's rows are not in git (the runs' json files), so nothing is recomputed from files"
+  },
+  "seeds": {
+   "words": [
+    "sixteen seeds",
+    "nine seeds",
+    "eight seeds"
+   ],
+   "quote": "| 120 | 24.5291 ± 0.0120 (sixteen seeds, 6,893 deaths) | 24.597 ± 0.037 (0.068 ± 0.039 above, 1.7 errors) | | 126 | 25.7691 ± 0.0303 (nine seeds) | none | | 132 | 26.9057 ± 0.0584 (eight seeds, 293 deaths) | none |",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card (its table)",
+   "how": "quoted; the seed counts 16, 9, 8 typed from these words"
+  },
+  "lowdraw": {
+   "value": [
+    24.5086,
+    0.0169,
+    1.7,
+    24.55,
+    0.017
+   ],
+   "quote": "The card's first eight seeds at 120 cells (24.5086 ± 0.0169) were a low draw of about 1.7 errors; its next eight read 24.550 ± 0.017. The codes agree at 108 cells, so no difference between them grows with the face.",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted"
+  },
+  "chords": {
+   "value": [
+    0.2023,
+    0.0004,
+    0.2013,
+    0.0008,
+    0.1974,
+    0.0012,
+    0.207,
+    0.005,
+    0.189,
+    0.011,
+    0.1978,
+    0.0025
+   ],
+   "quote": "Chords: 0.2023 ± 0.0004 (84 to 96 cells), 0.2013 ± 0.0008 (96 to 108), 0.1974 ± 0.0012 (108 to 120), 0.207 ± 0.005 (120 to 126), 0.189 ± 0.011 (126 to 132); 0.1978 ± 0.0025 from 108 to 132.",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted; collect.py recomputes the last four chords from the quoted rows and asserts them equal to the quote's rounding"
+  },
+  "line": {
+   "value": [
+    0.06,
+    0.016,
+    0.032,
+    0.033,
+    0.107,
+    0.06
+   ],
+   "quote": "The straight line through 84, 96 and 108 cells is 0.060 ± 0.016, 0.032 ± 0.033 and 0.107 ± 0.060 above the three long tubes. Nothing sharper than that is supported.",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted; collect.py recomputes the three distances from the quoted rows and the line's 24.5893 at 120 cells (update-2026-11-18.json, wrap18.chords) at 0.20198 per cell (CLAIMS WL10)"
+  },
+  "gentle": {
+   "words": [
+    "falls gently"
+   ],
+   "quote": "The price per cell falls gently with length.",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted"
+  },
+  "disp": {
+   "value": [
+    27.9,
+    15,
+    21.4,
+    8,
+    12.0,
+    7,
+    17.6,
+    11,
+    18.7,
+    97.6,
+    52
+   ],
+   "quote": "χ² of the seeds about their mean: the card 27.9 on 15 at 120 cells, 21.4 on 8 at 126, 12.0 on 7 at 132; `fr.c` 17.6 on 11 at 120 and 18.7 on 11 at 108; together 97.6 on 52",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted"
+  },
+  "disp2": {
+   "value": [
+    10.0,
+    7,
+    6.8,
+    6.0,
+    9
+   ],
+   "quote": "Faces up to 108 cells on the card do not show it (10.0 on 7, 6.8 on 7, 6.0 on 9). Deaths are not bunched in time within a run.",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted"
+  },
+  "disp3": {
+   "value": [
+    120,
+    1.4
+   ],
+   "quote": "Until understood, errors on tubes of 120 cells and more should be read as about 1.4 times larger.",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted"
+  },
+  "p": {
+   "words": [
+    "p about 10⁻⁴"
+   ],
+   "quote": "together 97.6 on 52 (p about 10⁻⁴)",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted"
+  },
+  "W": {
+   "value": [
+    0.064,
+    0.026,
+    0.032,
+    0.033
+   ],
+   "quote": "W14 (126 cells within 0.05 of 25.705) **missed, high** by 0.064; W15 (132 cells within 0.07 of 26.88) **held** (+0.026); W16 (both more than 0.04 below the straight line) **missed** (126 cells is 0.032 ± 0.033 below it); \"if W14 fails, it fails low\" **missed**. One of four: the forecasts leaned on a low draw.",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted"
+  },
+  "withdrawn": {
+   "words": [
+    "four errors below the straight line",
+    "all nine forecasts for the 120-cell tube were high"
+   ],
+   "quote": "the statements built on it are withdrawn until chain 5 reports: \"four errors below the straight line\", \"below 0.2004\", and \"all nine forecasts for the 120-cell tube were high\"",
+   "src": "NB 2026-11-20, correction: the 120-cell tube's drop below the straight line is not confirmed",
+   "how": "quoted"
+  },
+  "fall": {
+   "words": [
+    "falls gently"
+   ],
+   "quote": "**What survives:** the 12-tube's price per cell falls gently with length.",
+   "src": "NB 2026-11-20, correction: the 120-cell tube's drop below the straight line is not confirmed",
+   "how": "quoted"
+  },
+  "grade": {
+   "words": [
+    "read by the lead and not recomputed"
+   ],
+   "quote": "C (the card's GPU code, one lattice; arithmetic recomputed twice); 2026-11-20: the size of the drop is not reproduced by the second code, and the correction's numbers are the card session's, read by the lead and not recomputed (C)",
+   "src": "CLAIMS WL11, level column",
+   "how": "quoted"
+  },
+  "notrows": {
+   "words": [
+    "not recomputed from the rows"
+   ],
+   "quote": "Read by the lead, not recomputed from the rows (the runs' json files are not in git).",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted"
+  }
+ },
+ "hull": {
+  "depth": {
+   "words": [
+    "+0.670 ± 0.011"
+   ],
+   "quote": "| 6 | −0.005 ± 0.012 | +0.010 ± 0.012 | +0.015 ± 0.017 | +0.003 ± 0.008 | | 5 | +0.019 ± 0.012 | +0.028 ± 0.012 | +0.010 ± 0.017 | +0.023 ± 0.008 | | 4 | +0.054 ± 0.012 | +0.026 ± 0.012 | −0.028 ± 0.017 | +0.040 ± 0.008 | | 3 | +0.101 ± 0.012 | +0.123 ± 0.012 | +0.022 ± 0.017 | +0.112 ± 0.009 | | 2 | +0.304 ± 0.014 | +0.326 ± 0.014 | +0.023 ± 0.019 | +0.315 ± 0.010 | | 1 | +0.674 ± 0.016 | +0.667 ± 0.016 | −0.007 ± 0.023 | +0.670 ± 0.011 |",
+   "src": "NB 2026-11-19, the noisy hull, second round (its table: d, the author's nz.c, the rebuild's nb.c, difference, pooled)",
+   "how": "quoted; collect.py parses the rows of this quote (minus signs included) and asserts the pooled column equal to CLAIMS X7's list"
+  },
+  "x7": {
+   "value": [
+    0.67,
+    0.011,
+    0.315,
+    0.01,
+    0.112,
+    0.009,
+    0.04,
+    0.008,
+    0.023,
+    0.003
+   ],
+   "quote": "ln τ minus gump +0.670 ± 0.011, +0.315 ± 0.010, +0.112 ± 0.009, +0.040 ± 0.008, +0.023 ± 0.008, +0.003 ± 0.008 for d = 1 … 6 (pooled over two codes)",
+   "src": "CLAIMS X7",
+   "how": "quoted"
+  },
+  "setup": {
+   "value": [
+    0.22,
+    3,
+    12000000,
+    512,
+    13.633,
+    0.001
+   ],
+   "quote": "Coins at ε = 1/4 (each cell of the region is redrawn as a fair coin with probability 0.22 a generation) at depth ≥ d under the watched face and ≥ 3 under the other seven; 12,000,000 generations of 512 hulls a row; the watched face's ln τ minus gump's (13.633 ± 0.001):",
+   "src": "NB 2026-11-19, the noisy hull, second round",
+   "how": "quoted"
+  },
+  "agree": {
+   "value": [
+    7.1,
+    6
+   ],
+   "quote": "The two codes agree row by row (χ² 7.1 on 6).",
+   "src": "NB 2026-11-19, the noisy hull, second round",
+   "how": "quoted"
+  },
+  "layers": {
+   "value": [
+    0.355,
+    0.015,
+    0.203,
+    0.013,
+    0.072,
+    0.012,
+    0.017,
+    0.02,
+    0.003,
+    0.008,
+    1.95
+   ],
+   "quote": "Letting the coins into the first layer under the face adds +0.355 ± 0.015 to ln τ, the second +0.203 ± 0.013, the third +0.072 ± 0.012, the fourth +0.017 ± 0.012, the fifth +0.020 ± 0.012; with the coins six layers down nothing is left (+0.003 ± 0.008). The first two layers carry five sixths of the effect. Coins directly under a face nearly double its life (e^0.670 = 1.95).",
+   "src": "NB 2026-11-19, the noisy hull, second round",
+   "how": "quoted"
+  },
+  "never": {
+   "words": [
+    "never shorten it",
+    "Why is not known."
+   ],
+   "quote": "Coins under a face lengthen its life at every depth and never shorten it.** Why is not known.",
+   "src": "NB 2026-11-19, the noisy hull, second round",
+   "how": "quoted"
+  },
+  "iso": {
+   "value": [
+    63,
+    0.4,
+    1.3,
+    45,
+    0.1,
+    0.3,
+    84,
+    2.7,
+    3.8
+   ],
+   "quote": "at 63 cells full noise six layers down changes the lifetime by −0.4 ± 1.3%, at 45 cells +0.1 ± 0.3%, at 84 cells a quarter noise +2.7 ± 3.8%.",
+   "src": "NB 2026-11-18, the noisy hull, rebuilt from outside",
+   "how": "quoted; the signs typed from the quote (−, +, +)"
+  },
+  "fifth": {
+   "words": [
+    "up to a fifth longer"
+   ],
+   "quote": "A face with noise close under it lives up to a fifth longer.",
+   "src": "NB 2026-11-18, the noisy hull, rebuilt from outside",
+   "how": "quoted"
+  },
+  "seven": {
+   "value": [
+    0.127,
+    0.016,
+    84
+   ],
+   "quote": "+0.127 ± 0.016 at 84 cells, ε = 1/4",
+   "src": "CLAIMS X5",
+   "how": "quoted"
+  },
+  "region": {
+   "value": [
+    57,
+    78,
+    96,
+    114,
+    123,
+    132
+   ],
+   "quote": "(57, 78, 96, 114, 123, 132 cells)",
+   "src": "NB 2026-11-19, the noisy hull, second round",
+   "how": "quoted"
+  },
+  "sampler": {
+   "words": [
+    "exact for the mean rate"
+   ],
+   "quote": "The sampler is exact for the mean rate where brute force can check it.",
+   "src": "NB 2026-11-18, the noisy hull, rebuilt from outside",
+   "how": "quoted"
+  },
+  "s108": {
+   "words": [
+    "not to be trusted"
+   ],
+   "quote": "At 108 cells its error bar is not to be trusted.",
+   "src": "NB 2026-11-18, the noisy hull, rebuilt from outside",
+   "how": "quoted"
+  },
+  "gradeX4": {
+   "words": [
+    "A (the rebuild's chain"
+   ],
+   "quote": "A (the rebuild's chain `nb.c`, written from the README, by brute force against the author's `nz.c`",
+   "src": "CLAIMS X4, level column",
+   "how": "quoted"
+  },
+  "gradeX5": {
+   "words": [
+    "B− (one code"
+   ],
+   "quote": "B− (one code, `nb.c`, validated against the oracle and a slow reference;",
+   "src": "CLAIMS X5, level column",
+   "how": "quoted"
+  },
+  "gradeX7": {
+   "words": [
+    "one seed a code a depth"
+   ],
+   "quote": "A (the author's `nz.c` and the rebuild's `nb.c` on other seeds agree row by row, χ² 7.1 on 6; the lead ran the second); one seed a code a depth; ε = 1/4 and 63 cells only;",
+   "src": "CLAIMS X7, level column",
+   "how": "quoted"
+  }
+ },
+ "lean": {
+  "nothing": {
+   "words": [
+    "Nothing was compiled"
+   ],
+   "quote": "**Nothing was compiled**: there is no Lean in the lead's container",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "object": {
+   "words": [
+    "The object is gump's rule."
+   ],
+   "quote": "**[measured, by test] The object is gump's rule.**",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "tie": {
+   "value": [
+    24576,
+    490
+   ],
+   "quote": "a hand transliteration agrees with `reference/oracle.py` on all 3 × 2¹³ = 24,576 states of a cell and its neighbours and on 490 soup generations",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "test": {
+   "words": [
+    "a test, not a proof"
+   ],
+   "quote": "The other session's own tie is likewise a test, not a proof",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "statements": {
+   "words": [
+    "none is vacuous"
+   ],
+   "quote": "**[read] The statements match the prose; none is vacuous.**",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "corrections": {
+   "words": [
+    "Corrections to the short description"
+   ],
+   "quote": "Corrections to the short description: T5 is in the Mathlib package",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "laws": {
+   "words": [
+    "The unzip and call laws are the ledger's."
+   ],
+   "quote": "**[read] The unzip and call laws are the ledger's.**",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "first": {
+   "words": [
+    "If the build is confirmed"
+   ],
+   "quote": "If the build is confirmed, it is the first check of the call law's proof by anything other than its author.",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "surrogate": {
+   "words": [
+    "about a surrogate"
+   ],
+   "quote": "**[read] The Mathlib package is about a surrogate and says so.**",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "rests": {
+   "words": [
+    "Rests on the other session's build alone"
+   ],
+   "quote": "**Rests on the other session's build alone:** every theorem of both packages",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "recorded": {
+   "words": [
+    "read, not built here"
+   ],
+   "quote": "Recorded as \"read, not built here\".",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "where": {
+   "words": [
+    "pull request 39"
+   ],
+   "quote": "`research/blast/lean/` on pull request 39 at 2acf2af",
+   "src": "NB 2026-12-02, the other session's Lean proofs, read from outside and not built",
+   "how": "quoted"
+  },
+  "notmain": {
+   "words": [
+    "are not in `main`"
+   ],
+   "quote": "`research/blast/lean/` and `research/blast/strips/` on the same pull request are not reviewed and are not in `main`.",
+   "src": "NB 2026-11-18, the noisy hull, rebuilt from outside",
+   "how": "quoted"
+  }
+ },
+ "forecasts": [
+  {
+   "words": [
+    "**missed, high** by 0.064"
+   ],
+   "quote": "W14 (126 cells within 0.05 of 25.705) **missed, high** by 0.064; W15 (132 cells within 0.07 of 26.88) **held** (+0.026); W16 (both more than 0.04 below the straight line) **missed**",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted",
+   "line": "W14: the 126-cell tube within 0.05 of 25.705 (the lead, frozen on the low 120-cell value)",
+   "result": "missed, high by 0.064"
+  },
+  {
+   "words": [
+    "**held**"
+   ],
+   "quote": "W15 (132 cells within 0.07 of 26.88) **held** (+0.026)",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted",
+   "line": "W15: the 132-cell tube within 0.07 of 26.88 (the lead)",
+   "result": "hit (+0.026)"
+  },
+  {
+   "words": [
+    "**missed**"
+   ],
+   "quote": "W16 (both more than 0.04 below the straight line) **missed** (126 cells is 0.032 ± 0.033 below it)",
+   "src": "NB 2026-12-02, the long tubes, final rows from the card",
+   "how": "quoted",
+   "line": "W16: both long tubes more than 0.04 below the straight line (the lead)",
+   "result": "missed: 126 cells is 0.032 ± 0.033 below it"
+  }
+ ],
+ "corrections": [
+  {
+   "words": [
+    "Not confirmed (2026-11-20)"
+   ],
+   "quote": "**Not confirmed (2026-11-20):** the CPU second code reads 24.594 ± 0.040 at 120 cells (interim, 613 deaths), 1.9 errors above the card and on the straight line",
+   "src": "CLAIMS WL11 (Not confirmed)",
+   "how": "quoted",
+   "said": "The 120-cell tube lies four errors below the straight line: a long tube's price per cell is still falling at 120 cells, and every forecast on file was high",
+   "now": "Not confirmed: the second code puts the 120-cell tube on the line, and the card's first eight seeds were a low draw. Final rows: 24.5291 ± 0.0120 (sixteen seeds); the price per cell falls gently (0.1978 ± 0.0025 from 108 to 132 cells), nothing sharper is supported; seeds at 120 cells and more scatter more than counting allows, unexplained",
+   "by": "the card session's own second code and longer runs, read by the lead",
+   "line": "the area law"
+  }
+ ],
+ "audits": [
+  {
+   "label": "Rebuild of the noisy hull",
+   "line": "A chain and sampler written from the README, checked against the oracle: coins six layers under a hull face leave its lifetime alone, coins nearer lengthen it; the sampler exact where brute force reaches, its error at 108 cells not to be trusted.",
+   "file": "research/audit/REVIEW-blast-noisy.md"
+  },
+  {
+   "label": "Reading of the other session's Lean proofs",
+   "line": "Read, not built: the object is gump's rule (tested against the oracle), the statements say what they claim with corrections; every proof rests on the other session's build.",
+   "file": "research/audit/REVIEW-blast-lean.md"
+  }
+ ],
+ "milestones": [
+  {
+   "date": "2026-11-18T19:52Z",
+   "text": "Coins six layers under a hull face leave its lifetime alone; coins nearer lengthen it",
+   "src": "git a5f7cc1"
+  },
+  {
+   "date": "2026-11-19T08:54Z",
+   "text": "How deep a face's death is decided, on two codes: coins directly under a face nearly double its life",
+   "src": "git 0f3d3e0"
+  },
+  {
+   "date": "2026-11-20T12:39Z",
+   "text": "Correction: the 120-cell tube's drop below the straight line is not confirmed",
+   "src": "git fa201ce"
+  },
+  {
+   "date": "2026-12-02T04:16Z",
+   "text": "The long tubes' final rows: a gentle fall, nothing sharper; seeds at 120 cells and more scatter more than counting allows",
+   "src": "git c5e0f73"
+  },
+  {
+   "date": "2026-12-02T04:40Z",
+   "text": "The other session's Lean proofs read from outside, not built",
+   "src": "git cd6b885"
+  }
+ ]
+}
