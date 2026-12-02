@@ -78,3 +78,21 @@ multiplied by the ratios (target / 63 cells) found at x_c.
 21. Slope of H between 84 and 108 cells within 0.01 of 0.2166: **35%**.
 22. H' is closer than H at both sizes: **40%**.
 23. Pure collapse (`gauss 11 84 108`, the 63-cell functions at every x) is worse than H at 84 cells: **65%**.
+
+## Block 4 (06:12 UTC): the price V of the two-function chain; written with 30 and 45 cells seen, nothing else
+
+Seen: for FIXED functions m, v (those of 45 cells) the Gaussian chain's ln τ is a straight line in A from 45 to 165
+cells (slopes 0.1828, 0.1834, 0.1846, 0.1841, 0.1843), slope = V = the discrete-time cheapest path (0.1848), no
+power of A in the prefactor. V = 0.156 (30 cells), 0.185 (45 cells). The chain's q(k) at 45 cells is within
+0.95–1.18 of the measured one. So: a straight line (wrapped faces: 0.20866 from 63 to 126 cells) means size-independent
+functions with V = its slope; the hull's rising slope (0.2119, 0.2147, 0.2166) means its functions still change.
+
+24. Wrapped face of 63 cells, (1,4),(0,21): V of its own functions within 0.010 of 0.2087: **40%**; within 0.020: **65%**.
+25. Wrapped faces of 48 and 63 cells: their V differ by less than 0.006: **45%** (48 cells has loops² 16).
+26. Hull face of 63 cells: V in [0.193, 0.203]: **45%** (the anchors read as 0.2307·A − 0.339·k + 1.13 would want
+    0.198 if the constant C stayed 1.6); V(63) > V(45) = 0.185: **90%**.
+27. Hull, living-state rows only: at x = 0.30 and x = 0.40 the local price θ(x) = 2(m − x)/v at 84 cells is above
+    that at 63 cells: **65%**; they agree within 3%: **50%**.
+28. V of the wrapped 63-cell face is BELOW V of the hull face of 63 cells although the wrapped face lives shorter
+    (13.16 against 13.63): **35%**. (If V_hull(63) < V_wrapped(63) the hull's longer life at 63 cells is in C and in
+    the change of the functions, not in the price.)
