@@ -1,0 +1,14 @@
+== g16m reviewed protocol: a=3, horizon 60, starts 20..100, window 24-60 cells: 6 files, 373248000 starts, censored 29269, lanes skipped 0, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -3.2261 0.0004   14822693   0.2617 +- 0.0001
+   2   24   -6.2802 0.0022     699097   0.2315 +- 0.0003
+   3   36   -8.7825 0.0082      57252   0.2025 +- 0.0010
+   4   48  -11.1393 0.0253       5423   0.1929 +- 0.0030
+   5   60  -13.4116 0.0752        559   0.1877 +- 0.0072
+   6   72  -15.6434 0.1877         60   0.1676 +- 0.0206
+   7   84  -17.4352 0.4898         10   0.1706 +- 27.8821
+   8   96  -19.7378 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2063 +- 0.0007   U 0.1979 +- 0.0020   C 0.1981 +- 0.0021
+  W slope file by file: mean 0.2062, sd 0.0016, error of the mean 0.0007 (6 files)
+  slope of -ln psi per cell over x = 3..6 (36-72 cells): W 0.1950 +- 0.0020   U 0.1905 +- 0.0048   C 0.1906 +- 0.0051
+  W slope file by file: mean 0.1951, sd 0.0068, error of the mean 0.0028 (6 files)
