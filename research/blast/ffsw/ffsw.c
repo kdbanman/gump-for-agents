@@ -418,6 +418,21 @@ static void qpath_mode(long gens, int ndeath, int win, long cmax, long smin, con
     printf("Q %d %d %ld %ld\n", d, k, died, run); fflush(stdout); }
 }
 
+/* ---- cpath: the coins under real death paths. Plain running as in qpath, but each stored state holds the real layers
+ * AND the coin layers drawn with it (layers 0 .. min(Lr+2, 8)-1: the coins the next step will read); no clones.
+ * OUTFILE: header int32 {A, Lr, nbits, nw, KB2, ndeath}, then per death per k = 0 .. KB2-1 the nw words. ---- */
+static void cpath_mode(long gens, int ndeath, const char *outp) {
+  int nl = Lr + 2 < MLAY ? Lr + 2 : MLAY, nbits = nl * A, nw = (nbits + 63) / 64, nd = 0; size_t nr = (size_t)nl * A;
+  vec *ring = aligned_alloc(64, (size_t)KB2 * nr * 64); u64 *cfg = malloc((size_t)ndeath * KB2 * nw * 8); static long age[NL];
+  for (int l = 0; l < NL; l++) { soup(l); age[l] = 0; } coins(); long g;
+  for (g = 0; g < gens + T0 && nd < ndeath; g++) {
+    step(); coins(); memcpy(ring + (size_t)(g % KB2) * nr, a, nr * 64); popcount(0);
+    for (int l = 0; l < NL; l++) { int p = lanepop(l); age[l]++;
+      if (p == 0) { if (age[l] > T0 + KB2 && nd < ndeath) { for (int k = 0; k < KB2; k++) lane_store(ring + (size_t)((g - k) % KB2) * nr, l, cfg + ((size_t)nd * KB2 + k) * nw, nbits); nd++; } soup(l); age[l] = 0; } } }
+  printf("CPATH A %d L %d deaths %d after %ld generations x 512 lanes; stored layers 0..%d\n", A, Lr, nd, g, nl - 1);
+  FILE *f = fopen(outp, "wb"); int hd[6] = {A, Lr, nbits, nw, KB2, nd}; fwrite(hd, 4, 6, f); fwrite(cfg, 8, (size_t)nd * KB2 * nw, f); fclose(f);
+}
+
 static void parse_bias(const char *s) { char buf[256]; strncpy(buf, s, 255); buf[255] = 0; int l = Lr;
   for (char *t = strtok(buf, ","); t && l < MLAY; t = strtok(0, ","), l++) cth[l] = (unsigned)floor(atof(t) * (1 << CB) + 0.5); }
 
@@ -474,6 +489,8 @@ int main(int argc, char **argv) {
     Lr = atoi(argv[7]); parse_bias(argv[8]); seed_all(seed); commit_mode(atol(argv[6]), atoi(argv[9]), atoi(argv[10])); return 0; }
   if (!strcmp(argv[4], "qpath") && argc >= 13) {      /* ffsw H K D qpath SEED GENS L BIASES NDEATH WIN CMAX SMIN [OUTFILE] */
     Lr = atoi(argv[7]); parse_bias(argv[8]); seed_all(seed); qpath_mode(atol(argv[6]), atoi(argv[9]), atoi(argv[10]), atol(argv[11]), atol(argv[12]), argc > 13 ? argv[13] : 0); return 0; }
+  if (!strcmp(argv[4], "cpath") && argc >= 11) {      /* ffsw H K D cpath SEED GENS L BIASES NDEATH OUTFILE */
+    Lr = atoi(argv[7]); parse_bias(argv[8]); seed_all(seed); cpath_mode(atol(argv[6]), atoi(argv[9]), argv[10]); return 0; }
   fprintf(stderr, "bad mode\n"); return 2;
 }
 #endif

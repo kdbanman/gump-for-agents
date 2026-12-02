@@ -8,7 +8,7 @@
 cd "$(dirname "$0")/../../.." || exit 1
 S=research/scratch/blast/ffs2; D=research/blast/ffs2/data; mkdir -p $D/rows $S/rows
 TAG=$1; R=$2; DD=$3; T=$4; SEED=$5; GENS=$6; REPS=$7; PG=${8:-20000}; PR=${9:-8}
-B="$(cat $D/bias_R$R.txt)"
+B="${RS_BIAS:-$(cat $D/bias_R$R.txt)}"   # RS_BIAS overrides the bias string
 BIN=${RSBIN:-$S/rs}
 nice -n 10 $BIN $R pilot $((SEED + 500000)) $PG $PR $DD $B $T > $S/rows/${TAG}_pilot.txt || exit 1
 RL=$(grep '^PILOT' $S/rows/${TAG}_pilot.txt | tail -1 | sed 's/.* r //')
