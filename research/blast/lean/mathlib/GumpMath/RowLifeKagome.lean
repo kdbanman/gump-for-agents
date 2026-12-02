@@ -52,6 +52,9 @@ def row (N : ℕ) : Skin where
 /-- The coin biases: ρ2 for the two coins two layers in (r = 2, 4), ρ1 for the three one layer in. -/
 def biasR (ρ1 ρ2 : ℚ) (j : ℕ) : ℚ := if j % 5 = 2 ∨ j % 5 = 4 then ρ2 else ρ1
 
+theorem pt_ext {a b c d e f : ℤ} (h1 : a = d) (h2 : b = e) (h3 : c = f) :
+    (⟨a, b, c⟩ : Pt) = ⟨d, e, f⟩ := by subst h1 h2 h3; rfl
+
 @[simp] theorem redR_z (N : ℕ) (p : Pt) : (redR N p).z = p.z := rfl
 
 @[simp] theorem lay_redR (N : ℕ) (p : Pt) : lay (redR N p) = lay p := by
@@ -61,7 +64,8 @@ theorem redR_x_parity (N : ℕ) (p : Pt) : (redR N p).x % 2 = p.x % 2 :=
   Int.emod_emod_of_dvd p.x (dvd_mul_right 2 _)
 
 theorem redR_rc (N : ℕ) (hN : 0 < N) (j : ℤ) : redR N (rc j) = rc (j % (2 * N : ℕ)) := by
-  simp only [redR, rc, Pt.mk.injEq]; push_cast; refine ⟨rfl, by ring, rfl⟩
+  unfold redR rc
+  apply pt_ext <;> push_cast <;> ring
 
 theorem rc_inj {i j : ℤ} (h : rc i = rc j) : i = j := by
   simp only [rc, Pt.mk.injEq] at h; omega
@@ -102,9 +106,6 @@ theorem coinR_inj (N : ℕ) (hN : 0 < N) {j j' : ℕ} (hj : j < 5 * N) (hj' : j'
     | omega
     | (have := emod_inj hL' hx (by rw [abs_lt]; constructor <;> omega); omega)
 
-theorem pt_ext {a b c d e f : ℤ} (h1 : a = d) (h2 : b = e) (h3 : c = f) :
-    (⟨a, b, c⟩ : Pt) = ⟨d, e, f⟩ := by subst h1 h2 h3; rfl
-
 section Cfg
 variable {N : ℕ} (hN : 0 < N) (x ω : ℕ)
 include hN
@@ -142,7 +143,7 @@ theorem cfgR_raw (k : ℕ) (hk : k < N) (r : ℕ) (hr : r < 5) :
   have hm' : (5 * k + r) % 5 = r := by omega
   have hpt : coinR N (5 * k + r) = redR N (raw k r) := by simp only [coinR, hm, hm']
   simp only [Skin.cfg, row]
-  rw [on_map_eq (k := 5 * k + r) (by omega) hpt
+  rw [on_map_eq (f := coinR N) (n := 5 * N) (k := 5 * k + r) (by omega) hpt
     (fun m hm5 h => coinR_inj N hN hm5 (by omega) (h.trans hpt.symm))]
   have : on ((List.range (2 * N)).map fun m : ℕ => rc (m : ℤ)) x (redR N (raw k r)) = false := by
     refine on_map_false fun j _ he => ?_
@@ -225,10 +226,16 @@ theorem row_step_Y {N : ℕ} (hN : 0 < N) (x ω : ℕ) {k : ℕ} (hk : k < N) :
     simp only [count, hnb, List.countP_map, offsets]
     simp only [List.countP_cons, List.countP_nil, Function.comp_apply, e1, e2, e3, e4, e5, e6, e7, e8, e9,
       e10, e11, e12, bit]
-    split_ifs <;> simp_all <;> omega
+    clear dead e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e0 hnb hax
+    generalize x.testBit ((2 * k + 2 * N - 1) % (2 * N)) = a1
+    generalize x.testBit ((2 * k + 1) % (2 * N)) = a2
+    generalize ω.testBit (5 * k + 1) = a3
+    generalize ω.testBit (5 * k) = a4
+    generalize ω.testBit (5 * k + 2) = a5
+    cases a1 <;> cases a2 <;> cases a3 <;> cases a4 <;> cases a5 <;> simp
   simp only [step, rc_isCell, Bool.true_and, e0, hcount]
   rw [rule_le_five]
-  · simp only [bit]; congr 1; split_ifs <;> simp_all <;> omega
+  · simp only [bit]; congr 1; apply propext; constructor <;> intro h <;> omega
   · have := bit_le_one x ((2 * k + 2 * N - 1) % (2 * N)); have := bit_le_one x ((2 * k + 1) % (2 * N))
     have := bit_le_one ω (5 * k); have := bit_le_one ω (5 * k + 1); have := bit_le_one ω (5 * k + 2)
     omega
@@ -286,10 +293,16 @@ theorem row_step_X {N : ℕ} (hN : 0 < N) (x ω : ℕ) {k : ℕ} (hk : k < N) :
     simp only [count, hnb, List.countP_map, offsets]
     simp only [List.countP_cons, List.countP_nil, Function.comp_apply, e1, e2, e3, e4, e5, e6, e7, e8, e9,
       e10, e11, e12, bit]
-    split_ifs <;> simp_all <;> omega
+    clear dead e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e0 hnb hax
+    generalize x.testBit (2 * k) = a1
+    generalize x.testBit ((2 * k + 2) % (2 * N)) = a2
+    generalize ω.testBit (5 * k + 3) = a3
+    generalize ω.testBit (5 * k) = a4
+    generalize ω.testBit (5 * k + 4) = a5
+    cases a1 <;> cases a2 <;> cases a3 <;> cases a4 <;> cases a5 <;> simp
   simp only [step, rc_isCell, Bool.true_and, e0, hcount]
   rw [rule_le_five]
-  · simp only [bit]; congr 1; split_ifs <;> simp_all <;> omega
+  · simp only [bit]; congr 1; apply propext; constructor <;> intro h <;> omega
   · have := bit_le_one x (2 * k); have := bit_le_one x ((2 * k + 2) % (2 * N))
     have := bit_le_one ω (5 * k); have := bit_le_one ω (5 * k + 3); have := bit_le_one ω (5 * k + 4)
     omega
