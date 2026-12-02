@@ -83,6 +83,7 @@ print('   booking "all": every first face death.  "wall": life censored at the f
 print(f'{"vessel":11s} {"cells":>5s} {"mine all":>16s} {"deaths":>7s} {"theirs all":>16s} {"diff":>8s} {"sig":>5s} | '
       f'{"mine wall":>16s} {"deaths":>7s} {"theirs nofw":>16s} {"diff":>8s} {"sig":>5s} | walls% mine theirs')
 chi = {'all': [0, 0], 'wall': [0, 0]}
+chiex = {'all': [0, 0], 'wall': [0, 0]}
 for v in names:
     p = pool[v]; a, w = lt(p, 'all'), lt(p, 't3'); th = THEIRS.get(v)
     share = 100 * p['walls'] / (p['walls'] + p['D_t3']) if p['D_t3'] else float('nan')
@@ -92,14 +93,32 @@ for v in names:
         chi['all'][0] += (da / ea) ** 2; chi['all'][1] += 1
         if v.startswith('prism') or v.startswith('slab'):
             chi['wall'][0] += (dw / ew) ** 2; chi['wall'][1] += 1
+        if v in ('prism_5_3', 'slab_4_0_3'):
+            chiex['all'][0] += (da / ea) ** 2; chiex['all'][1] += 1
+            chiex['wall'][0] += (dw / ew) ** 2; chiex['wall'][1] += 1
         s += (f'{th[0]:8.4f} ± {th[1]:.4f} {da:+8.4f} {da / ea:+5.1f} | {fm(w):>16s} {int(p["D_t3"]):7d} '
               f'{th[2]:8.4f} ± {th[3]:.4f} {dw:+8.4f} {dw / ew:+5.1f} | {share:6.1f} {th[4]:6.1f}')
     else:
         s += f'{"--":>16s} {"":>8s} {"":>5s} | {fm(w):>16s} {int(p["D_t3"]):7d} {"--":>16s} {"":>8s} {"":>5s} | {share:6.1f}'
     print(s)
 for b in chi:
-    print(f'   chi2 mine against theirs, booking {b}: {chi[b][0]:.1f} on {chi[b][1]} rows')
+    print(f'   chi2 mine against theirs, booking {b}: {chi[b][0]:.1f} on {chi[b][1]} rows; without prism_5_3 and slab_4_0_3 '
+          f'(theirs high by settled lanes, review section 1): {chi[b][0] - chiex[b][0]:.1f} on {chi[b][1] - chiex[b][1]}')
 print('   (the two bookings of a row share most of their deaths: the two chi2 are not independent)')
+
+# agent rim's nine strips (all first deaths), as quoted in strips/table.py
+RIM = {'prism_7_3': (8.1447, 0.0015), 'prism_7_4': (11.0912, 0.0032), 'prism_7_5': (13.8608, 0.0082), 'prism_7_6': (16.4735, 0.0264),
+       'prism_9_3': (9.6694, 0.0026), 'prism_9_4': (13.4383, 0.0076), 'prism_9_5': (16.8863, 0.0203), 'prism_11_3': (11.2277, 0.0037),
+       'prism_11_4': (15.7736, 0.0247)}
+print('\n== A2. three codes on rim\'s nine strips (all first deaths): mine - theirs, mine - rim, theirs - rim, in combined errors')
+c = [0, 0, 0]
+for v in sorted(RIM, key=order):
+    if v not in pool: continue
+    m, t, r = lt(pool[v], 'all'), THEIRS[v][:2], RIM[v]
+    z = [(m[0] - t[0]) / math.hypot(m[1], t[1]), (m[0] - r[0]) / math.hypot(m[1], r[1]), (t[0] - r[0]) / math.hypot(t[1], r[1])]
+    for i in range(3): c[i] += z[i] ** 2
+    print(f'  {v:11s} mine {fm(m)}  theirs {t[0]:.4f} ± {t[1]:.4f}  rim {r[0]:.4f} ± {r[1]:.4f}   {z[0]:+.1f}  {z[1]:+.1f}  {z[2]:+.1f}')
+print(f'   chi2 on these rows: mine - theirs {c[0]:.1f}, mine - rim {c[1]:.1f}, theirs - rim {c[2]:.1f}')
 
 print('\n== B. seeds against each other (booking "wall")')
 c2 = n2 = 0
