@@ -4,6 +4,10 @@ from ingredients that need no death of that face, and its lifetime.
 
     python3 research/blast/price/fx.py pred BASE TARGET [PC]     ln tau of TARGET by rule P (BASE, TARGET: fw.py names)
     python3 research/blast/price/fx.py roots NAME [NAME ...]     Cramer roots theta(p) of the measured rows
+    python3 research/blast/price/fx.py vee NAME [NAME ...]       V of a face's law: ln tau of the chain whose law is that
+                                                                 face's, held fixed, at 63 ... 135 cells, and the slopes
+    NAME for vee: a face with all rows measured (9, 11, w48, w63), or LONG:SMALL (e.g. b13:11) = rows >= 6 from the long
+    run LONG, rows <= 5 from SMALL at equal population.
 
 Rule P (frozen in PREDICTIONS.md block 10 before any 84- or 108-cell value of it was computed):
   rows p >= p_c : the target's own measured rows (fw.kernel1 of its living-state run; p_c = lowest row with >= 2,000
@@ -78,6 +82,35 @@ def cmd_pred(base, target, pc=None):
     return -math.log(d)
 
 
+def law(name):
+    if ':' in name:
+        lg, sm = name.split(':'); return build(fw.tok(sm), fw.tok(lg), 6)[0]
+    return fw.kernel1(fw.load(fw.tok(name))['H2'])
+
+
+def qsd_eig(K):
+    M = K[1:, 1:]; w, v = np.linalg.eig(M.T); i = int(np.argmax(w.real)); pi = np.abs(v[:, i].real); pi /= pi.sum()
+    return pi, float(pi @ K[1:, 0])
+
+
+def fixed_chain(Kb, AT):
+    """The law Kb held fixed, carried to AT cells: rows <= 5 at equal population, rows >= 6 at equal density (rule P's map)."""
+    Ab = Kb.shape[0] - 1; L = np.log(np.maximum(Kb, 1e-300)); K = np.zeros((AT + 1, AT + 1)); K[0, 0] = 1
+    for p in range(1, AT + 1):
+        if p <= 5: K[p, :min(Ab, AT) + 1] = Kb[p, :min(Ab, AT) + 1]; K[p] /= K[p].sum()
+        else:
+            pb = int(round(max(p * Ab / AT, FLOOR))); K[p] = scaled_row(L, pb, p / pb, AT, p)
+    return -math.log(qsd_eig(K)[1])
+
+
+def cmd_vee(names, Ats=(63, 84, 108, 135)):
+    for nm in names:
+        Kb = law(nm); v = [fixed_chain(Kb, a) for a in Ats]
+        print(f'law of {nm} (A {Kb.shape[0] - 1}): ln tau at ' + ', '.join(f'{a}: {x:.3f}' for a, x in zip(Ats, v)) +
+              ';  slopes ' + ', '.join(f'{Ats[i]}-{Ats[i + 1]}: {(v[i + 1] - v[i]) / (Ats[i + 1] - Ats[i]):.4f}' for i in range(len(Ats) - 1)), flush=True)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'vee': cmd_vee(sys.argv[2:])
 if __name__ == '__main__':
     if sys.argv[1] == 'pred': cmd_pred(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else None)
     elif sys.argv[1] == 'roots':
