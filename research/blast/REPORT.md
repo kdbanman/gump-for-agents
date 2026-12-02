@@ -1185,7 +1185,8 @@ means checked by Lean's kernel (`sh research/blast/lean/check.sh --mathlib`, res
   d ≤ 3); D3, D4 minor; D6 is a defect of a measuring code, below. Rows in `lean/README.md`, "Added on 2026-12-02".
 
 **How a face dies** (the skin chain with four real layers; `ffs` on `nzd.c`, `ffs2` on its own `rs.c`, each validated
-bit for bit against the oracle; unrefereed; `ffs2/README.md` A8 compares the two codes item by item).
+bit for bit against the oracle; unrefereed except `ffs2` A7, which `ref-price` re-measured; `ffs2/README.md` A8
+compares the two codes item by item).
 - [measured, two codes] **The coins before a fall or a death are ordinary coins.** At every lag, depth and distance
   from the rim the mean coin equals its bias to the resolution (a weak signal in the 1,874 deaths at 63 cells is not
   excluded, worth at most 0.05 nats); the relative entropy of the conditioned coin
