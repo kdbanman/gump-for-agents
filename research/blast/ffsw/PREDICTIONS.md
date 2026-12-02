@@ -267,3 +267,4 @@ the face (26), and the first 96-cell row's excess to vanish on rerun (32, partly
 
 43. Pooled with the 36 replications each: four layers minus gump in [+0.07, +0.14]: **70%**; four minus five above
     +0.073 (the 63-cell difference) by more than one error: **50%**.
+| 43. 48 replications each: four layers minus gump in [+0.07, +0.14] / four minus five above +0.073 by more than one error | 70% / 50% | **true** (+0.122 ± 0.022) / **true** (+0.138 ± 0.030, 1.9 errors above) |
