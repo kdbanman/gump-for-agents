@@ -9,8 +9,8 @@ exact recursion carried out in float64 (relative rounding error below 1e-11; not
 ## 0. Status
 
 **The target (an unconditional theorem: S certified by an exact game at some coin density, then Theorem R) is not
-reached, and the exact-game route is closed at every size an exact game can reach (12 and 18 cells on the tube
-(1,1); 12, 18 and 24 cells on the girth-one tube (1,0)).** What this part establishes:
+reached, and the exact-game route fails at every size tried (12 and 18 cells on the tube (1,1); 12, 18 and 24
+cells on the girth-one tube (1,0), the last at one density and one T).** What this part establishes:
 
 1. **[computed] No coin density makes a 12-cell block (u = 2) or an 18-cell block (u = 3) of the tube (1,1)
    satisfy S with any useful ε.** The necessary value nec (§2, Lemma M (d)) is ≥ 0.328 on 128 densities of
@@ -204,6 +204,9 @@ leave the set with probability > 0.9 within T. So ε*(2, T) > 0.8 where nec is s
 min nec 0.420 at (0.7, 0.6), T = 4 (0.796, 0.551, 0.467 at T = 1, 2, 3). Only five cells are exposed, but a half is
 refilled slowly (range 1: the far unit of the other half is two generations away).
 
+**12 cells, girth-one tube**: ε*(2, T) at (0.6, 0.7) = 0.795 (T = 5), 0.747 (T = 8) (`python3 game18.py star 4 0 T
+0.2 0.99 7 0.6 0.7`; `data/star18_K0.txt`). So on this tube ε* goes 0.75 → 0.49 → (> 0.135) at 12 → 18 → 24 cells.
+
 **18 cells, girth-one tube (1,0) (u = 3)**: the cheapest large game (five exposed cells, under 1 s per generation
 with `gamec.c`). nec at 18 cells, 121 densities (`python3 game18.py scan 6 0 16 …`, `data/scan18_K0.txt`): min
 **0.184 at (0.6, 0.7), T = 8** (0.184 at (0.7, 0.6); 12 cells: 0.419). From the best start the optimal outside
@@ -263,6 +266,11 @@ threshold 0.135 of Theorem B** and the predecessor's score-based H and four outs
 0.31 ± 0.01 (`data/mc_u8_trained.txt`); u = 10 (60 cells, T = 50, θ = 5): **0.185 ± 0.009**
 (`data/mc_u10_trained.txt`); u = 12: 0.103 ± 0.007 (`data/mc_u12_trained.txt`). So S with these H is refuted at
 u ≤ 10 and not excluded at u = 12; the target block size for any certificate is u ≈ 12 (72 cells), not 14–16.
+Against stronger players — the one-sided optimal adversaries of the 18-cell game (`train18.py`, through
+`game18.step_onesided`; from the best 18-cell start they empty the segment within 12 generations with probability
+0.065) — the worst re-measured failure at u = 12 rises to **0.1225 ± 0.0073** (`data/mc_u12_tr18.txt`): below 0.135
+by 1.7σ. The margin at u = 12 is thin and shrinks as the adversary gets stronger; the true optimal adversary of the
+72-cell game is stronger still.
 
 **The reduction on the girth-one tube [proved].** `PROOF.md` §5 uses the graph only through translation invariance
 and its range (Remark (1) there). On (1,0),(0,L) the range is 1 (N(X_b) = X_{b±1}, Y_b twice, Z_b, Z_{b+1};
@@ -271,7 +279,8 @@ so Lemma A holds for segments of ≤ L − 2 units and Theorem R (with B**) hold
 the (1,0) segment game with ε ≤ 0.135 would give P(T_ext ≤ tT) ≤ t(n+1)x⁻ⁿ there. Lemma P's path works verbatim
 for L ≥ 3 with "all X alive" as the hub (there every X has k = 2, every Y has k = 2 from X_b twice, every Z has
 k = 2 from X_{b−1}, X_b; a lone Y_b or Z_b gives X_b a count of 2 or 1; a run of X cells grows by one at each end
-per generation), so the Corollary on τ follows as well. Not checked by a script.
+per generation), so the Corollary on τ follows as well. `python3 verifyP0.py 3 4 5` (`data/verifyP0.txt`): exhaustive
+over 2⁹, 2¹², 2¹⁵ states, "all X" is reached from every state with a living successor within 2, 3, 3 generations.
 
 ## 5. The alternatives named in the brief
 
@@ -304,6 +313,15 @@ Not attempted as a computation; two structural facts decide its shape:
   by a core several units from each end. That pushes the block size up to where the Monte Carlo already puts it
   (u ≈ 12–16), and the certificate becomes a joint-spectral-radius computation on windows of 6–8 units with an
   adversary at both ends. This is the remaining route; I did not start it.
+
+**The predecessor's first route-2 experiment [computed]** (`python3 additive.py 10 0.44 0.42`, `data/additive.txt`):
+on 18 cells of (1,1) at gump's densities, with f = 1[segment empty] and the optimal two-sided adversary over
+T = 10, for a left clump a (units 0–1) and a right clump b (units 4–5) with two empty units between them,
+r = ln V(a ∪ b)/ln(V(a)V(b)) has median 0.93 and 10–90% range 0.60–1.13 over the 3969 pairs (extremes 0.36 and
+2.51); with the clumps adjacent (units 1–2 and 3–4) median 0.72, range 0.45–1.37. So −ln V, the adversarial
+"reproductive value", is additive over separated clumps to within a factor of about 1.5 for most pairs, but not
+uniformly: a window-sum potential would have to absorb factors of 2–3 at the extremes. A potential is not ruled
+out, nor made easy.
 
 ## 7. Distance to gump
 

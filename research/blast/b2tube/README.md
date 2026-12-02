@@ -59,7 +59,9 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    score-based H and four outsides: worst re-measured failure 0.31 ± 0.01 at u = 8, **0.185 ± 0.009 at u = 10**
    (S refuted there for these H), 0.103 ± 0.007 at u = 12 (not excluded). `python3 blockmc2.py 10 50 5 1.5 120 150
    41 core dead,greedy,tr:kill-dead,tr:pop-copy`; `… 8 40 4 1.5 120 150 42 …` (`data/mc_u10_trained.txt`,
-   `data/mc_u8_trained.txt`). Lower bounds on the game value only.
+   `data/mc_u8_trained.txt`). With the 18-cell one-sided optimal players added (`python3 train18.py`; policies
+   `tr18:kill-dead`, `tr18:pop-dead` in `blockmc2.py`), u = 12 rises to **0.1225 ± 0.0073** (`data/mc_u12_tr18.txt`):
+   below 0.135 by 1.7σ only. Lower bounds on the game value only.
 
 ## Results (first part, `PROOF.md`)
 
@@ -129,7 +131,8 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
   adversaries only.
 - **The girth-one tube (1,0) is where exact games come closest** (5 exposed cells; 18 cells cost under 1 s per
   generation, 24 cells 3–4 min): ε* = 0.49 at 18 cells, bound by lone live cells; at 24 cells no good set at
-  ε = 0.135 (result 8b). Exact games are closed on every tube at every size they reach.
+  ε = 0.135 at T = 14, ρ = (0.6, 0.7) (result 8b; one density and one T, the best of the 18-cell scan). Exact games
+  fail on both tubes at every size tried; 24 cells on (1,1) were not run (8–10× the girth-one cost).
 - **So the next step is a method that certifies large blocks without enumerating them:** route 2 of `PROOF.md`
   §6, reshaped by `PROOF2.md` §6: a potential that vanishes within a few units of the block's ends (the outside can
   empty anything there), H defined by a core, the drift condition checked as a max-plus / joint-spectral-radius
