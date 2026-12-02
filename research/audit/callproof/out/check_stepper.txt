@@ -1,0 +1,2 @@
+PASS  1  the 12 offsets of each axis equal oracle.offsets
+PASS  2  torus soups: 18 runs x 60 generations, cp (torus mode) = oracle.step at every generation; final populations 614..2243 (so the runs were not empty: 18 of 18 alive); bad: []
