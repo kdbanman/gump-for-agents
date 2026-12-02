@@ -143,6 +143,16 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
   the earlier 84-cell tube rows the splitting estimates there pool to 17.378 ± 0.031 (+0.061 ± 0.032), while plain
   running of the same chain on that tube gives 17.326 ± 0.081 (153 deaths, Result 9): [measured] at most a small
   excess at 84 cells.
+- **[measured] Why: a replication that holds few deaths' worth of exposure reads ln τ too high, though its rate is
+  unbiased.** 400 replications each at 63 cells (`ffsw 1 4 21 ffsphi 401 400 5 0.40564,0.43454 5000 20000 7 4 0.5`
+  and seed 501 with G0 = 1000; `data/ffsphi_1_4_21_G*.txt`) against the chain's plain running 13.1564 ± 0.0130: with a
+  basin of about 5 deaths' worth (G0 = 5,000) the mean of ln τ̂ is 13.247 ± 0.021 (+0.091) and the ln of the mean rate
+  13.172 ± 0.018 (+0.015); with about 1 death's worth (G0 = 1,000) 13.614 ± 0.057 (+0.46) and 13.173 ± 0.040 (+0.017).
+  The scatter of one replication is 0.41 and 1.15, and the excess of the mean of ln τ̂ is about half its square (Jensen).
+  The 96- and 108-cell replications hold about 5.5 and 1 deaths' worth (2.0 × 10⁹ and 4.1 × 10⁹ lane-generations
+  against τ ≈ 3.7 × 10⁸ and 4.2 × 10⁹), so their mean ln τ̂ is expected about 0.1 and 0.4 high, and four replications
+  also underestimate the scatter (0.26 and 0.36 seen, about 0.4 and 1.1 expected). Rule for any splitting row: size the
+  basin to tens of deaths' worth, or report the ln of the mean rate over many replications.
 - **[measured] The chain is gump at 96 cells; the splitting row is not.** Plain running of the same chain on the 96-cell
   tube (the basin of the 96-cell q-paths, `ffsw 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 …`: 100 deaths in
   64,867,143 generations × 512 lanes, exposure counted as 512 × (generations − 232)) gives ln τ = 19.62 ± 0.10 against

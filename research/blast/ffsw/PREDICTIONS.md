@@ -207,3 +207,5 @@ against the 12.64 seen.
     13.1564 ± 0.0130. With G0 = 5,000 (a replication's basin ≈ 5 deaths' worth, like the 96-cell row): mean ln τ̂ minus
     13.156 in [−0.05, +0.10]: **70%**; ln of the mean rate within ± 0.05 of it: **80%**. With G0 = 1,000 (≈ 1 death's
     worth, like the 108-cell row): mean ln τ̂ above 13.156 by more than 0.10: **50%**.
+| 35. G0 = 5,000: mean ln τ̂ − 13.156 in [−0.05, +0.10] / ln of mean rate within ± 0.05 | 70% / 80% | **true** (+0.091 ± 0.024, at the edge) / **true** (+0.015 ± 0.022) |
+| 35. G0 = 1,000: mean ln τ̂ above by more than 0.10 | 50% | **true**: +0.46 ± 0.06 (ln of mean rate +0.017 ± 0.042) |
