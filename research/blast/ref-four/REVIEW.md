@@ -119,3 +119,42 @@ only3 / only4 = 24.6 (1σ range 15.8 .. 52.8); theirs 16 ± 4
    research/blast/ref-four/data/rows/jt_s41021.txt research/blast/ref-four/data/rows/jt_s41022.txt`.
 6. **Labels** [read]: README "In brief": "The cause is reading [proved]"; section 7's sum is called "a model, no
    fitted number" and its failure at two links is then explained by the conjectured mechanism.
+
+## The reading (item 3)
+
+**Is "in step" measured or an interpretation?** The sign and size of δ are measured and reproduce [measured; mine
+from my own joint counts, two seeds of 1.5 × 10⁵ generations, against theirs from `jtgump`]: face ← layer 1 0.01418
+(theirs 0.01418), face ← layer 2 0.00885 (0.00884), 1 ← 3 0.00744 (0.00746), 2 ← 3 0.01000 (0.01003), 2 ← 4 0.00740
+(0.00740); positive on every link and in all three parts (birth, survival, crowding). δ is, exactly, −Cov(x_q,
+f(x_c,S+1) − f(x_c,S)) [proved: algebra], and on every bulk link δ = (0.093–0.101) × Corr(x_q, S) [measured]. So the
+measured content of "in step" is that a cell is positively correlated (Corr 0.077–0.11) with the other eleven
+neighbours of each of its readers, at equal time, uniformly in depth. "Layers 1 to 3 are in step with the face, coins
+are not" is therefore true of every layer: layer 4 with layer 2 (δ 0.00740) exactly as layer 3 with layer 1 (0.00744).
+What makes three special cannot be δ; it is in how many short walks lead from a layer to the face, which the next
+paragraphs make exact.
+
+**Is "four layers" exact, a cancellation, or a small number that grows with the face?** At 45 cells my d = 4 chain is
+−0.0007 ± 0.0033 (two seeds; theirs +0.0046 ± 0.0028): four layers are indistinguishable from gump there. But
+measured per layer-4 coin cell that is the tip of a face cell's cone (3 at 45 cells, 9 at 63, all 63 on the wrapped
+face), the excess is constant within errors: 45-cell hull −0.0002 ± 0.0011 (mine) or +0.0015 ± 0.0009 (theirs),
+63-cell hull +0.0023 ± 0.0008 (four codes pooled), 63-cell wrapped +0.00106 ± 0.00014 (χ² 3.6 and 2.4 on 2;
+`data/scale_mine.txt`, `data/scale_theirs.txt`). Per core cell instead (the agent's measure) the 45-cell value is
+2.9 σ off with my rows. So the data fit "a small number, about 0.001 per tip cell, that grows with the number of
+layer-4 cells the face can see in two generations" [conjectured; 3 points]; the agent's +0.0005 per core cell misses
+the wrapped face by 3.9 σ. Nothing in the rows requires a cancellation: `E24` (+0.025 ± 0.003) is a private coin read
+by layer 2 only, a perturbation that also puts layers 2 and 3 out of agreement about layer 4, and is not a term of
+`A4`; the README's −0.026 "given back" is δ-shifts charged at coin-row prices, a model.
+
+**A simpler account by links.** For the face's answer at first arrival (claim 4) it is exact: the answer of a cell
+is the number of its shortest walks to the face times a value per walk that depends on the walk's length and
+hardly on its links: one link 0.053 (edge) or 0.085 (far); two links 0.00825 (edge·far, far·edge) and 0.0087 (far·far)
+at 45 cells, 0.0079 and 0.0068 at 63 cells. Summed over a layer's core this gives 36 : 3 = 12 at 45 cells
+(measured 11.7) and 72 : 9 = 8 at 63 cells (measured 9.3 ± 0.3, `data/dmg_R11.txt`); on an infinite face 4. Under
+that account the factor 12 is not anomalous: it is the walk count of a 45-cell hull, and the cliff in the answer
+softens with the face. The account as the brief states it (2, 2, 3, 4 links for layers 2–5, one factor per link)
+fails: it makes layers 2 and 3 equal per cell (measured 2.6× apart in claim 4, 3.7× in claim 1; worst misfit ×2–2.8,
+`data/fit.txt`); with shortest-walk lengths alone (1, 1, 2, 2) layers 3 and 4 should be equal. **For the coin costs
+(claim 1) the walk account fails** [measured]: per two-step walk a layer-3 coin costs 0.176 / 36 = 0.0049, so the
+three tips of layer 4 should cost +0.015; they cost +0.002 ± 0.004 (first seed), while the six cells with no short
+walk cost +0.011 ± 0.004. The cost of layer 4 at 45 cells does not follow the face's answer; the agent's conjecture
+"the cost of a coin cell is proportional to the face's answer to that cell" fails at the tip cells by about 3 σ.
