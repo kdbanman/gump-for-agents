@@ -48,6 +48,9 @@ follows ("The predecessor's account"), its numbers unchanged.
    (frozen, block 11): Pw84 = 17.250 (gump 17.5387: −0.289), Pw108 = 22.102 ((6,0),(0,6); gump 22.5405: −0.439);
    **the formula's slopes are hull 0.2132 against wrapped 0.2021, difference 0.0111 against gump's 0.2166 − 0.2087 =
    0.0079 (forecast 54: positive, true; within 0.005, true; forecast 53: wrapped slope within 0.01, true, −0.0066)**.
+   With the long runs' living rows (hull: P84' 17.997, P108c 23.214; wrapped: Pw84' = 17.293 from `xR84`'s rows ≥ 12)
+   the slopes are 0.2174 and 0.2004, a difference of 0.017: the sign is robust, the size is not (it rides on the
+   drifts, which rule P leaves out and which differ: item 4 and below).
    The prices of the laws at equal area are close: V = 0.2061/0.2082/0.2096 (hull 63) against 0.2013/0.2059/0.2072
    (wrapped (1,4),(0,21)) over 63→84/84→108/108→135; at 84 cells 0.2125/0.2129 against 0.2074/0.2091 ((1,4),(0,28),
    6,000,000 generations, ln τ 17.48 ± 0.08). The near equality is a cancellation of two large opposite differences
