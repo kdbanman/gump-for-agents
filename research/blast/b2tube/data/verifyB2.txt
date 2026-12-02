@@ -44,3 +44,11 @@ eps 0.1950: no certificate
 eps 0.1975: no certificate
 largest certified eps on the grid: 27/200
 # python3 verifyB2.py check
+(i) DP against brute-force subset sums (eps = 0.12, s <= 4, l <= 7 - s): largest difference 3.5e-18
+(ii) G'^(s)_l non-decreasing in s for s < 60, l < 300 - s: True
+(iii) eps 0.12, y 1.5, s  5: y g_(s+1) = 0.079291510214, Psi(g_s) - eps y - y G_1 = 0.079291510214
+(iii) eps 0.12, y 1.5, s 20: y g_(s+1) = 0.086121682193, Psi(g_s) - eps y - y G_1 = 0.086121682193
+(iii) eps 0.12, y 1.5, s 59: y g_(s+1) = 0.086282151290, Psi(g_s) - eps y - y G_1 = 0.086282151290
+(iii) eps 0.12, y 2.5, s  5: y g_(s+1) = 0.314222169070, Psi(g_s) - eps y - y G_1 = 0.314222169070
+(iii) eps 0.12, y 2.5, s 20: y g_(s+1) = 0.376565781029, Psi(g_s) - eps y - y G_1 = 0.376565781029
+(iii) eps 0.12, y 2.5, s 59: y g_(s+1) = 0.380037993901, Psi(g_s) - eps y - y G_1 = 0.380037993901

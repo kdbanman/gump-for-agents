@@ -142,7 +142,9 @@ the grid up to ε = 0.135; largest x on a 0.05 grid: 4.40 at 0.10, 3.05 at 0.12,
 scalar part (h_s, g′, the inequality at g′) is exact rational arithmetic with h rounded up to 2⁻⁴⁰; lb_s is
 float64 at a float ε′ ≤ ε (G′ increases with ε), multiplied by 1 − 10⁻⁶: every operation is a sum or product of
 non-negative numbers, at most ~2·10⁵ roundings deep (s₀ = 200 levels of a dynamic programme over ≤ 205 sites), so
-the relative error is below 3·10⁻¹¹. **[computed]** The recursion G′ itself converges at ε = 0.135
+the relative error is below 3·10⁻¹¹. `python3 verifyB2.py check` (same file): the dynamic programme equals
+`verifyBstar.py`'s brute-force subset sums to 4·10⁻¹⁸; G′^{(s)} is non-decreasing in s (s < 60); and (∗) holds
+to 12 digits at ε = 0.12, y = 1.5 and 2.5, s = 5, 20, 59. **[computed]** The recursion G′ itself converges at ε = 0.135
 (G′^{(s)}_1 = 0.04032, 0.04035, 0.04035 at s = 100, 200, 400) and diverges at 0.1375 (G′^{(400)}_1 overflows):
 0.135–0.1375 is the end of this union bound; going further needs a different count, and nothing with Theorem B's
 hypothesis can pass ε_c ≈ 0.2945 (below).
