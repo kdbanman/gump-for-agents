@@ -93,3 +93,24 @@ r_3 = −0.03, r_4 = +0.03.
 20. 63 cells (R = 11), layers 0–2 see the core of layers ≥ 3 as coins, and as it really was 64 generations ago
     (8 × 10⁶ generations each, against gump's 13.633): the two Δ differ by less than 0.05: **80%**; both lie in
     [+0.25, +0.45] (column A's d = 3 there is +0.295 ± 0.023 and +0.311 ± 0.024): **70%**.
+
+## Block 8 (written 05:16 UTC): the 2D relative, before any of its coin rows (seen: one reference run, 200,000
+generations, no coins: ln τ 9.154 ± 0.010 at edge length 20, row densities 0.576, 0.507, 0.453, 0.467, 0.474, 0.471)
+
+Seen in gump so far: one coin layer costs +0.364, +0.227, +0.185, +0.0114, +0.003 at depths 1 … 5; a coin's cost goes
+with the reads of it BY the cells the face reads (layers 1, 2) and with how much it hears them; the first-order measure
+δ is nearly the same on every link (0.010 edge-sharing, 0.007 corner), so what falls off with depth is not the links
+but the number of them that end on the face's support: three for a cell of layer 3 (one to layer 1, two to layer 2),
+one for layer 4, none for layer 5. Reading ("second order in the links to the support"): the cost of a coin cell goes
+like (Σ over its links into the support of the importance of the cell at the other end)²: gump (I₁ + 2 I₂)² : I₂²
+with I₁ / I₂ ≈ 1.6, i.e. 13 : 1 (measured 16 ± 4).
+
+The relative (B34/S234 on the range-2 cross): an edge cell reads one cell of row 1 and one of row 2; a cell of row 3
+has TWO links into the support (rows 1 and 2), a cell of row 4 ONE (row 2), row 5 none; all its vertical links lie in
+triangles. The same reading gives (I₁ + I₂)² : I₂², about 4 : 1 if the two rows matter alike.
+
+21. Coins lengthen the relative's edge life at d = 1, 2, 3 (rows ≥ d coins at their own mean density): **80%**.
+22. One coin row: cost(row 3) / cost(row 4) in [2.5, 9]: **60%**; above 9 (as sharp as gump's 16 or sharper: the
+    reading fails): **25%**; below 2.5: **15%**.
+23. The chain: Δ(rows ≥ 4 coins) ≥ 8% of Δ(rows ≥ 3 coins) (gump: 2.8%, +0.0046 of +0.164): **60%**.
+24. Row 5 alone costs less than a quarter of row 4 alone: **60%**.
