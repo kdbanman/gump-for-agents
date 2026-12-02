@@ -1311,6 +1311,28 @@ nothing about whether that proof is correct. Section 5 of its README names three
 work: claims as `Prop`s in a file that imports nothing of ours, with a final file of one-liners; the open problem as a
 record of named hypotheses, with the summit theorem proved now, conditionally; a stated budget on every declaration.
 
+**Added after this entry was written: the two last referees' final verdicts** (PI, 2026-12-02, from their final
+reports; `ref-price/REVIEW.md` commit 5575d4f, `ref-rowlife/REVIEW.md` commit 1c437c3).
+- `ref-price`, final. A1: the "identity" is false [proved]; the exact relation between the chain's death rate and the
+  face's has a term from a face being censored when another face dies, and the measured gap is −0.160, −0.020,
+  −0.001, 0.000 at 30, 45, 63, 84 cells. A2: V(84) = 0.2130 ± 0.0007 on the referee's five seeds against the agent's
+  0.2110 ± 0.0007 (2σ; 0.2121 ± 0.0005 on all eight seeds); two of its three terms and the drift are defined by
+  subtraction and are not findings. A3: the freeze was real and the frozen values reproduce, but "no lifetime in
+  it" is not a fair summary (the base faces' lifetimes make up 87% of the 84 → 108 slope; taking every ingredient
+  from smaller faces puts the 45 → 63 slope off by +0.013; simply continuing the previous step's slope does as well
+  and is better in level). A4: "45% of the rimmed–wrapped gap is in the laws" is 13% to 104% depending on the
+  carrying map. B: `ffs2`'s floor numbers reproduce within 0.8σ and its dead-floor chain is chaotic (no settled
+  lanes), but that floor is 27 of the 510 cells at 45 cells (5%; 11, 17, 23% at 63, 84, 108), not "everything under
+  four real layers" (312 cells), whose death makes the layers settle within about 100 generations and moves ln τ by
+  0.8 to 4.6. Two offsets unresolved: the referee's 63-cell gump runs give 13.650 ± 0.006 against the anchor 13.633
+  (2.6σ), and 6.786 against 6.797 at 30 cells.
+- `ref-rowlife`, final. Not broken; τ is E_μ T with T the first generation the whole ring is dead; uniqueness is
+  absolute; no inequality violated at L ≤ 12 and 15 rational densities; the bounds are loose (at q = 4/5, L = 12:
+  5.4 ≤ ln τ ≤ 108 against a true 69.3). D2: **the kagome row of Theorem 2 is a clamped object**: gump's rule would
+  light 5.58 of the 6 third cube faces a generation at ρ = 0.965, and with them free ln τ falls from 52.51 to 5.09
+  at 2N = 8; the line of Theorem 1 holds nothing dead that gump would light. D1: rational densities only. The rows
+  were corrected the same day (`lean/statements_rowlife.json`, `statements_skin.json`; `check.sh --mathlib` passes).
+
 ### What was claimed during the day and withdrawn
 
 | claim | made by | withdrawn or refuted by | how |
