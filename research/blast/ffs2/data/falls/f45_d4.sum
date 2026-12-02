@@ -41,3 +41,7 @@ q(L) = P(watched death before return to >= FREC | first passage to <= L); copies
   L 8: passages 89195 (rate 1.887e-03); q 2.8656e-02 +- 4.3e-04 (other 1.3e-02, open 0.0e+00); NAT 2558/89187 = 0.0287; nu*q 5.406e-05 vs brute 5.444e-05; one-generation falls from >= FHI among them 805, their q 1.0582e-01 +- 9.4e-03
   L 10: passages 215729 (rate 4.563e-03); q 1.1809e-02 +- 1.6e-04 (other 1.1e-02, open 0.0e+00); NAT 2560/215710 = 0.0119; nu*q 5.388e-05 vs brute 5.444e-05; one-generation falls from >= FHI among them 7226, their q 3.7380e-02 +- 1.7e-03
   L 12: passages 488971 (rate 1.034e-02); q 5.2269e-03 +- 6.7e-05 (other 8.1e-03, open 0.0e+00); NAT 2559/488925 = 0.0052; nu*q 5.406e-05 vs brute 5.444e-05; one-generation falls from >= FHI among them 46842, their q 1.3439e-02 +- 3.8e-04
+  L 14: passages 488971 (rate 1.034e-02); q 5.2269e-03 +- 6.7e-05 (other 8.1e-03, open 0.0e+00); NAT 2559/488925 = 0.0052; nu*q 5.406e-05 vs brute 5.444e-05; one-generation falls from >= FHI among them 46842, their q 1.3439e-02 +- 3.8e-04
+deaths with a fall in the last 25 generations: 1121/2531 = 0.443 +- 0.010; generations from that (last) fall to death: mean 7.60, median 6; F 26.1 -> 11.8
+  largest one-generation drop in the last 25: mean 12.24 cells, from 25.9 to 13.7, mean 10.0 generations before death
+  mean F at lag 0..40 before death: 0.0 1.6 3.7 6.6 9.3 11.3 13.3 14.8 16.2 17.4 18.1 18.8 19.3 19.8 20.3 20.4 20.5 20.7 20.9 21.0 21.0 21.1 21.2 21.4 21.4 21.5 21.5 21.6 21.6 21.6 21.5 21.6 21.6 21.5 21.5 21.5 21.7 21.4 21.5 21.5 21.5
