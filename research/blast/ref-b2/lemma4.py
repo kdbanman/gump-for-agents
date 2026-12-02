@@ -31,3 +31,19 @@ if __name__ == '__main__':
     F = F_values(e, z, dmax, M)
     print(f'eps={e} z={z} f={f} M={M}: F_d for d = 0..{dmax}: ' + ' '.join(f'{v:.4f}' for v in F[::max(1, dmax // 10)]))
     print('PASS (F_d <= f for all d)' if max(F) <= f else f'FAIL: max F_d = {max(F):.4f}')
+
+
+def scan(e, dmax=60, M=400):
+    """largest z on a grid for which the truncated F_d(z) stays bounded in d and Q_d u^3/(1-u) < 1 (numerical)"""
+    best = None
+    for z in np.arange(1.05, 1 / e, 0.05):
+        u = e * z
+        with np.errstate(all='ignore'):
+            F = F_values(e, z, dmax, M)
+        if not all(np.isfinite(F)) or F[-1] > 1e6 or F[-1] - F[-2] > 1e-6 * max(1, F[-1]):
+            break
+        Qinf = (F[-1] - e * z - 0) / z ** 2     # upper bound for Q (drops only m <= 2 terms partly)
+        if Qinf * u ** 3 / (1 - u) >= 1:
+            break
+        best = (z, F[-1])
+    return best
