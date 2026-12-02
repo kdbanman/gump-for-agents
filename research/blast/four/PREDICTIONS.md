@@ -154,3 +154,18 @@ is negative over all time (a live support cell crowds the face) and positive whi
 29. Signs of the forcing rows: set alive at layer 1 lengthens the life, set alive at layer 3 SHORTENS it, and set
     dead does the reverse at both (four signs; the low-face regime decides the lifetime): **55%**.
 30. Per cell, |Δ| of layer 4 is below a quarter of layer 3's (both modes averaged): **65%**.
+
+## Block 8b (written 05:27 UTC, still before any coin row of the 2D relative; block 8 stands as written and is
+scored as written)
+
+The importance sum of the addendum to block 10, computed for the relative from its own joint law without coins
+(`TOY_JT=1 toy4 20 16 77 150000 -`, `python3 research/blast/four/toyanswer.py data/toy_jt_nocoins_s77.txt`):
+relative to row 2, rows 1 … 6:  +0.73 : 1 : −0.129 : −0.075 : +0.016 : +0.005  (gump: +1.38 : 1 : −0.21 : −0.041 :
++0.017 : +0.001; gump's measured cost of one coin layer per cell: 1.60 : 1 : 0.27 : 0.017 : 0.004 ± 0.007).
+If a coin row costs in proportion to |importance|, the relative has NO cliff between rows 3 and 4 (1.7 : 1) and
+has it between rows 4 and 5 (4.7 : 1), one row deeper than gump; and its row 2 matters more than its row 1.
+
+22b. cost(row 3) / cost(row 4) in [1.2, 4]: **60%**.
+24b. cost(row 4) / cost(row 5) ≥ 3: **55%**.
+31. Row 2 alone costs more than row 1 alone (gump: layer 1 costs 1.6 times layer 2): **60%**.
+32. Δ(rows ≥ 4 coins) ≥ 25% of Δ(rows ≥ 3 coins): **55%**.

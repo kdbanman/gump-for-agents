@@ -15,6 +15,10 @@
  * ln tau of the watched edge = ln(exposure / watched deaths).
  * Output: TOY line (counts), ROW lines (density of each row over the counted lane-generations), POP (the watched
  * row's population histogram), REC (descents of the watched row from >= H to <= k and how many end in its death).
+ * Env TOY_JT=1: also, for the cells c of rows 0 .. 7 and each kind of link (row+-1, row+-2, up1, up2, down1, down2; "down" =
+ * away from the watched edge), the joint law of (x_c, S, x_q), S = c's live neighbours other than q, as TJT lines: A = the
+ * rule's mean answer of c to one more live neighbour, delta = the change in c's chance to be alive next generation if q
+ * were an independent coin of its density, self = P(c has exactly 2 live neighbours).
  * -DLIB: the stepper and the coins for validate_toy.py.
  */
 #define _GNU_SOURCE
@@ -97,6 +101,8 @@ int main(int argc, char **argv) {
   #define KR 12
   static uint32_t arm[NL], pend[NL]; long NK[KR] = {0}, DK[KR] = {0};
   double E = 0, rowsum[MAXY] = {0}, pophist[65] = {0}, ncmrows = 0; long dtop = 0, dbot = 0, cuts = 0, settled = 0, maxage = 0;
+  int jt = getenv("TOY_JT") ? atoi(getenv("TOY_JT")) : 0;      /* joint law of (x_c, S, x_q) per row of c and link type, every 4th generation */
+  static double JT[8][6][2][8][2];
   for (int l = 0; l < NL; l++) { lane_soup(l); age[l] = 0; }
   for (long g = 0; g < gens + T0; g++) {
     step(); coins();
@@ -130,6 +136,20 @@ int main(int argc, char **argv) {
     for (int w = 0; w < W; w++) ncmrows += __builtin_popcountll(cm[w]);
     for (int y = 0; y < Y; y++) { double s = 0; for (int x = 0; x < X; x++) { const u64 *p = CELL(a, x, y); for (int w = 0; w < W; w++) s += __builtin_popcountll(p[w] & cm[w]); } rowsum[y] += s; }
     rpos = (rpos + 1) % 12;
+    if (jt && (g & 3) == 0) for (int y = 0; y < 8 && y < Y; y++) for (int x = 0; x < X; x++) {
+      vec v[8], me; static const int typ[8] = {0, 1, 0, 1, 2, 3, 4, 5};
+      memcpy(&v[0], CELL(a, (x + X - 1) % X, y), 64); memcpy(&v[1], CELL(a, (x + X - 2) % X, y), 64); memcpy(&v[2], CELL(a, (x + 1) % X, y), 64); memcpy(&v[3], CELL(a, (x + 2) % X, y), 64);
+      memcpy(&v[4], CELL(a, x, y - 1), 64); memcpy(&v[5], CELL(a, x, y - 2), 64); memcpy(&v[6], CELL(a, x, y + 1), 64); memcpy(&v[7], CELL(a, x, y + 2), 64);
+      memcpy(&me, CELL(a, x, y), 64); u64 M[W]; memcpy(M, &me, 64);
+      for (int t = 0; t < 8; t++) { if ((t == 4 && y < 1) || (t == 5 && y < 2)) continue;
+        vec u[8], s0, c0, s1, c1, s2, c2, b0, c3, tt, d0, b1, d1, b2; for (int k = 0; k < 8; k++) u[k] = v[k]; u[t] = (vec){0};
+        FA(s0, c0, u[0], u[1], u[2]); FA(s1, c1, u[3], u[4], u[5]); s2 = u[6] ^ u[7]; c2 = u[6] & u[7];
+        FA(b0, c3, s0, s1, s2); FA(tt, d0, c0, c1, c2); b1 = tt ^ c3; d1 = tt & c3; b2 = d0 ^ d1;
+        u64 B0[W], B1[W], B2[W], Q[W]; memcpy(B0, &b0, 64); memcpy(B1, &b1, 64); memcpy(B2, &b2, 64); memcpy(Q, &v[t], 64);
+        for (int S = 0; S <= 7; S++) for (int w = 0; w < W; w++) { u64 m = cm[w] & ((S & 1) ? B0[w] : ~B0[w]) & ((S & 2) ? B1[w] : ~B1[w]) & ((S & 4) ? B2[w] : ~B2[w]);
+          if (!m) continue;
+          JT[y][typ[t]][0][S][0] += __builtin_popcountll(m & ~M[w] & ~Q[w]); JT[y][typ[t]][0][S][1] += __builtin_popcountll(m & ~M[w] & Q[w]);
+          JT[y][typ[t]][1][S][0] += __builtin_popcountll(m & M[w] & ~Q[w]); JT[y][typ[t]][1][S][1] += __builtin_popcountll(m & M[w] & Q[w]); } } }
   }
   double ncm = 0; for (int p = 1; p <= 64; p++) ncm += pophist[p];
   printf("TOY X %d Y %d seed %llu gens %ld rows %s exposure %.6e watched %ld other_edge %ld cuts %ld settled %ld longest_life %ld", X, Y, (unsigned long long)seed, gens, argv[5], E, dtop, dbot, cuts, settled, maxage);
@@ -139,6 +159,15 @@ int main(int argc, char **argv) {
   printf("\nCOIN bias:"); for (int y = 0; y < Y; y++) if (iscoin[y]) printf(" %d:%.5f", y, cthr[y] / 65536.0);
   double mp = 0; for (int p = 1; p <= 64; p++) mp += p * pophist[p];
   printf("\nPOP mean %.4f :", mp / ncm); for (int p = 1; p <= X; p++) printf(" %d:%.3e", p, pophist[p] / ncm);
+  if (jt) { static const char *tn[6] = {"row+-1", "row+-2", "up1", "up2", "down1", "down2"};
+    /* B34/S234: one more live neighbour gives a birth at S = 2 (c dead), lets c survive at S = 1, kills at S = 4; c's own state matters iff it has exactly 2 live neighbours */
+    for (int y = 0; y < 8 && y < Y; y++) for (int t = 0; t < 6; t++) { double (*J)[8][2] = JT[y][t]; double N_ = 0, nq = 0;
+      for (int x = 0; x < 2; x++) for (int S = 0; S < 8; S++) { N_ += J[x][S][0] + J[x][S][1]; nq += J[x][S][1]; }
+      if (!N_) continue; double rho = nq / N_;
+      double A = (J[0][2][0] + J[0][2][1] + J[1][1][0] + J[1][1][1] - J[0][4][0] - J[0][4][1] - J[1][4][0] - J[1][4][1]) / N_;
+      double dl = ((rho * (J[0][2][0] + J[0][2][1]) - J[0][2][1]) + (rho * (J[1][1][0] + J[1][1][1]) - J[1][1][1]) - (rho * (J[0][4][0] + J[0][4][1] + J[1][4][0] + J[1][4][1]) - J[0][4][1] - J[1][4][1])) / N_;
+      double sp = (J[0][2][0] + J[0][1][1] + J[1][2][0] + J[1][1][1]) / N_;
+      printf("\nTJT row %d link %s samples %.3e dens_q %.5f A %+.5f delta %+.5f self %.5f", y, tn[t], N_, rho, A, dl, sp); } }
   printf("\nREC H %d :", H); for (int k = 0; k < KR; k++) printf(" %d:%ld/%ld", k, NK[k], DK[k]); printf("\n");
   return 0;
 }
