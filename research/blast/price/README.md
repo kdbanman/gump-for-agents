@@ -347,7 +347,7 @@ rule P, with the next smaller face's thin rows and the target's own living rows 
   anchor 9.9251), 13.1623 ± 0.0092 ((1,4),(0,21), anchor 13.1622).
 - `fw.py`: everything else (header = the definitions). `run_hull.sh`, `run_wrap.sh`, `run_big.sh`, `run_tube.sh`: the rows.
 - Successor: `fx.py` (rule P, `pred`; Cramér roots, `roots`; the price of a fixed law, `vee`; `account`, `chim`,
-  `eqd`, `ramp`, `falls`), `pool.py` (sums two runs), `pkr2.c` + `rimlaw.py` (the rim mix), `run_q2.sh` … `run_q16.sh`
+  `eqd`, `ramp`, `falls`), `pool.py` (sums two runs), `pkr2.c` + `rimlaw.py` (the rim mix), `run_q2.sh` … `run_q17.sh`
   (the queued rows, one process at a time). Validations re-run by the successor on the final sources:
   `validate_nzd.py 1200` → VALIDATION PASSED (`research/scratch/blast/price/validate_nzd_1200_succ.txt`);
   `validate_ffsw.py 1000 1,4,21 4,0,4:1` → VALIDATION PASSED (`…/validate_ffsw_1000_succ.txt`; the predecessor's own
@@ -563,7 +563,7 @@ $F gauss 11 63 84 108; $F scale 11 84 108; $F scale2 11 84; $F hybrid 11 13 15 1
 $F routes 7 9 11 w48 w63; $F boom 9 11 w48 w63; $F hroutes 11 13 15 17; $F mv 11 13      # all run from data/ alone
 # successor: the long rows (one process at a time; about three hours in all at a third of a core), then rule P, the
 # fixed laws, the chimeras, the rim mix
-for q in 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do sh research/blast/price/run_q$q.sh; done
+for q in 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17; do sh research/blast/price/run_q$q.sh; done
 P=research/blast/price; python3 $P/pool.py fR13 bR13 cR13; python3 $P/pool.py oR13 fR13 nR13; python3 $P/pool.py gR84 xR84 yR84
 python3 $P/pool.py zR84 gR84 sR84; python3 $P/pool.py kR84 uR84 jR84; python3 $P/pool.py rR84 kR84 qR84; python3 $P/pool.py eR15 bR15 dR15; python3 $P/pool.py pR108 tR108 lR108
 python3 $P/pool.py iR11 R11 hR11      # R11's order-4 histogram is summed to order 3
