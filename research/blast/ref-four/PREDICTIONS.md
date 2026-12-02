@@ -43,3 +43,12 @@ ones +0.0084 to +0.0094 ± 0.0012; layer-3 cells +0.027 to +0.039 ± 0.0026). Ro
 | 18 | per central (tip) cell of layer 4 at t = 2, all time: within 2 σ of +0.0084 (= their published +0.00281 × 9/3) | 0.85 |
 | 19 | mean over the nine core cells of layer 3 at t = 2: within 2 σ of their +0.0328 | 0.85 |
 | 20 | per two-step walk, layer 3 (mean / 4) and the layer-4 tip agree within 15% | 0.65 |
+
+Block 4, 2026-12-02 06:13 UTC (nothing new seen). At R = 9 a cell at depth k under the watched face is at depth 9 − k
+under the opposite face, so `only6` puts coins in layer 3 of the OPPOSITE face (theirs: +0.014 ± 0.005, "not
+understood"). Row `only6_s41033`, 3 × 10⁶ generations.
+
+| # | forecast | P |
+|---|---|---:|
+| 21 | my `only6` > 0 by ≥ 2 σ | 0.4 |
+| 22 | my `only6` agrees with their +0.014 ± 0.005 | 0.7 |
