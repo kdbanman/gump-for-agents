@@ -127,6 +127,39 @@ theorem dead_iff (x : St L) : (x : ℕ) % 2 ^ L = 0 ↔ ∀ i, dry liveL x i := 
     obtain ⟨i, hi⟩ := this.mp hne
     have := h i; simp [dry, hi] at this
 
+/-! ### Lemma 5 (b): from every living state the full line is reached -/
+
+/-- The coin pattern with every coin heads. -/
+def allHeads (L : ℕ) : ℕ := 2 ^ (line L).M - 1
+
+theorem weight_allHeads : (line L).weight (bias ρ1 ρ2) (allHeads L) = (ρ1 ^ 2 * ρ2) ^ L := by
+  simp only [Skin.weight, allHeads, Nat.testBit_two_pow_sub_one]
+  rw [prod_congr rfl (fun j hj => by rw [if_pos (by simpa using hj)]), line_M, prod_range_three,
+    show (ρ1 ^ 2 * ρ2) ^ L = ∏ i ∈ range L, (ρ1 ^ 2 * ρ2) by simp]
+  refine prod_congr rfl fun i _ => ?_
+  obtain ⟨a, b, c⟩ := bias_three ρ1 ρ2 i
+  rw [a, b, c]; ring
+
+/-- One generation with every coin heads: the live set grows by one site on each side. -/
+def dil (y : St L) : St L := ⟨(line L).next y (allHeads L), (line L).next_lt _ _⟩
+
+theorem nbLive_iff (y : St L) (i : ZMod L) :
+    nbLive L y i.val ↔ liveL y (i - 1) = true ∨ liveL y i = true ∨ liveL y (i + 1) = true := by
+  simp only [nbLive, liveL, val_sub_one, val_add_one]
+
+theorem dil_live (y : St L) (i : ZMod L) :
+    liveL (dil y) i = true ↔ liveL y (i - 1) = true ∨ liveL y i = true ∨ liveL y (i + 1) = true := by
+  rw [← nbLive_iff]
+  have hL : 0 < L := NeZero.pos L
+  have hi := ZMod.val_lt i
+  have hM : ∀ k < 3, (allHeads L).testBit (3 * i.val + k) = true := fun k hk => by
+    simp only [allHeads, Nat.testBit_two_pow_sub_one, line_M, decide_eq_true_eq]; omega
+  have hM0 : (allHeads L).testBit (3 * i.val) = true := hM 0 (by norm_num)
+  simp only [liveL, dil, line_next_testBit hL _ _ hi, bit, hM0, hM 1 (by norm_num),
+    hM 2 (by norm_num), ite_true, decide_eq_true_eq, nbLive]
+  cases (y : ℕ).testBit ((i.val + L - 1) % L) <;> cases (y : ℕ).testBit i.val <;>
+    cases (y : ℕ).testBit ((i.val + 1) % L) <;> simp
+
 section Killed
 variable {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1)
 include h1 h1' h2 h2'
@@ -158,44 +191,6 @@ theorem killed_pow : ∀ (n : ℕ) (x y : (line L).Living L),
       rw [h0, add_zero]
       rfl
 
-/-! ### Lemma 5 (b): from every living state the full line is reached -/
-
-/-- The coin pattern with every coin heads. -/
-def allHeads (L : ℕ) : ℕ := 2 ^ (line L).M - 1
-
-theorem weight_allHeads : (line L).weight (bias ρ1 ρ2) (allHeads L) = (ρ1 ^ 2 * ρ2) ^ L := by
-  simp only [Skin.weight, allHeads, Nat.testBit_two_pow_sub_one]
-  rw [prod_congr rfl (fun j hj => by rw [if_pos (by simpa using hj)]), line_M, prod_range_three,
-    show (ρ1 ^ 2 * ρ2) ^ L = ∏ i ∈ range L, (ρ1 ^ 2 * ρ2) by simp]
-  refine prod_congr rfl fun i _ => ?_
-  obtain ⟨a, b, c⟩ := bias_three ρ1 ρ2 i
-  rw [a, b, c]; ring
-
-/-- One generation with every coin heads: the live set grows by one site on each side. -/
-def dil (y : St L) : St L := ⟨(line L).next y (allHeads L), (line L).next_lt _ _⟩
-
-theorem nbLive_iff (y : St L) (i : ZMod L) :
-    nbLive L y i.val ↔ liveL y (i - 1) = true ∨ liveL y i = true ∨ liveL y (i + 1) = true := by
-  simp only [nbLive, liveL, val_sub_one, val_add_one]
-
-theorem dil_live (y : St L) (i : ZMod L) :
-    liveL (dil y) i = true ↔ liveL y (i - 1) = true ∨ liveL y i = true ∨ liveL y (i + 1) = true := by
-  rw [← nbLive_iff]
-  have hL : 0 < L := NeZero.pos L
-  have hi := ZMod.val_lt i
-  have hM : ∀ k < 3, (allHeads L).testBit (3 * i.val + k) = true := fun k hk => by
-    simp only [allHeads, Nat.testBit_two_pow_sub_one, line_M, decide_eq_true_eq]; omega
-  simp only [liveL, dil, line_next_testBit hL _ _ hi, bit, hM 0 (by norm_num), hM 1 (by norm_num),
-    hM 2 (by norm_num), ite_true, decide_eq_true_eq, nbLive]
-  rw [show 3 * i.val + 0 = 3 * i.val from rfl] at *
-  constructor
-  · intro h
-    by_contra hn; push Not at hn
-    obtain ⟨a, b, c⟩ := hn
-    simp only [Bool.not_eq_true] at a b c
-    simp [a, b, c] at h
-  · rintro (h | h | h) <;> simp only [h, ite_true] <;> split_ifs <;> omega
-
 theorem P_dil (y : St L) : ((((ρ1 ^ 2 * ρ2) ^ L : ℚ)) : ℝ) ≤ PL ρ1 ρ2 y (dil y) := by
   simp only [PL]
   rw [← weight_allHeads h1 h1' h2 h2']
@@ -213,7 +208,8 @@ theorem pow_dil : ∀ (k : ℕ) (y : St L),
   | 0, y => by simp
   | k + 1, y => by
       obtain ⟨hP0, -, -⟩ := line_hyps (L := L) h1 h1' h2 h2'
-      rw [pow_succ', pow_succ', Matrix.mul_apply, Function.iterate_succ_apply]
+      rw [pow_succ' ((((ρ1 ^ 2 * ρ2) ^ L : ℚ)) : ℝ) k, pow_succ' (PL ρ1 ρ2) k, Matrix.mul_apply,
+        Function.iterate_succ_apply]
       refine le_trans ?_ (single_le_sum (fun w _ => mul_nonneg (hP0 y w)
         (pow_entry_nonneg _ hP0 k w _)) (mem_univ (dil y)))
       exact mul_le_mul (P_dil h1 h1' h2 h2' y) (pow_dil k (dil y)) (by positivity) (hP0 _ _)
