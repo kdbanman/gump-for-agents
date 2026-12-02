@@ -447,8 +447,9 @@ into Results 5, 8, 9): the splitting rows of the 96- and 108-cell tubes (`ffsphi
 `ffsphi_1_16_36_L5_s42_phi10.txt`, forecast 17).
 
 **Stopped at 06:00 UTC on the PI's order** (machine at load 24): the 96-cell q-paths, after about 7 minutes of its
-basin run (nothing kept). A detached shell reruns it from 07:00 UTC (the PI allows two processes from then) (`out2/start96.log` gets the start and end times; about 50 minutes on a free core; then `qfeat.py`,
-`qbound.py`, `qlook.py` as for 84 cells). The command, should it need restarting:
+basin run (nothing kept). A detached shell reruns it from 07:00 UTC, when the PI allows two processes
+(`out2/start96.log` gets the start and end times; about 50 minutes on a free core; then `qfeat.py`, `qbound.py`,
+`qlook.py` as for 84 cells). The command, should it need restarting:
 `S=research/scratch/blast/ffsw; $S/ffsw_q 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 20 32768 40
 $S/out2/qpath_1_17_32_L5.bin > $S/out2/qpath_1_17_32_L5.txt` (`ffsw_q` = `gcc -O3 -march=native -o $S/ffsw_q
 research/blast/ffsw/ffsw.c -lm`).
@@ -459,8 +460,8 @@ with Result 6's bounds); ln τ_face of each loop² 9 tube is on its `BASIN` line
 research/blast/ffsw/dying.py research/scratch/blast/ffsw/movie_84tube.bin 7`; score forecasts 16–19 in `PREDICTIONS.md`.
 
 **What is validated.** Stepper and chain: bit-exact against the oracle with negative controls, on the first source
-(`data/validate_1000.txt`) and on the final one (`data/validate_final_1000.txt`; the `qpath` mode added since is outside
-the validated `-DLIB` part, which is unchanged). Estimator: against plain running of the same chain at 63 cells (five
+(`data/validate_1000.txt`) and on the final one (`data/validate_final_1000.txt`; the modes added since, `qpath`, `cpath`
+and the clone-share option of `ffslook`, lie outside the validated `-DLIB` part, which is unchanged). Estimator: against plain running of the same chain at 63 cells (five
 versions, Result 1) and against gump at 84 cells (the tube, 17.352 ± 0.043 against 17.3175; the wide face, five layers,
 −0.003 ± 0.037). The bound of Result 6 against the measured gains (Result 6, first bullet). Not validated: 45 cells, any
 face above 84 cells, L = 4 or 6 inside the estimator.
