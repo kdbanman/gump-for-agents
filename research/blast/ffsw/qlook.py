@@ -50,17 +50,18 @@ def cap(X, arm, cross):
             if arm(X[i, k]): armed = True
             elif armed and cross(X[i, k]): last = k; armed = False
         if last is not None: qs.append(q[i, last])
-    return 1 / np.mean(qs), len(qs)
+    qs = np.array(qs); bs = np.random.default_rng(9).integers(0, len(qs), (400, len(qs)))
+    return 1 / np.mean(qs), len(qs), (1 / qs[bs].mean(1)).std()
 
 
 if M == 1:
     Gs = [cap(clone_min(1000 + s, 1)[0], lambda u: u >= LA, lambda u: u <= L0) for s in range(NS)]
-    G = np.array([g for g, _ in Gs])
-    print(f'({H},{K}),(0,{D}) look-ahead LK = {LK}, arm U >= {LA}, cross U <= {L0}: paths with a crossing {np.mean([m for _, m in Gs]):.0f} of {nd}; G = 1/E_d[q] = {G.mean():.2f} (spread over {NS} clone sets {G.std():.2f}); per step computed <= {G.mean() / (1 + LK):.2f}')
+    G = np.array([g for g, _, _ in Gs]); bsd = np.mean([e for _, _, e in Gs])
+    print(f'({H},{K}),(0,{D}) look-ahead LK = {LK}, arm U >= {LA}, cross U <= {L0}: paths with a crossing {np.mean([m for _, m, _ in Gs]):.0f} of {nd}; G = 1/E_d[q] = {G.mean():.2f} (spread over {NS} clone sets {G.std():.2f}; bootstrap over deaths {bsd:.2f}); per step computed <= {G.mean() / (1 + LK):.2f}')
 else:
     for s in range(NS):
         share = (clone_min(2000 + s, M) <= L0).mean(0)
         row = []
         for t in (1, 2, 4, 8):
-            g, m = cap(share, lambda x: x == 0, lambda x, t=t: x >= t / M - 1e-9); row.append(f'share >= {t}/{M}: G {g:.2f} ({m} paths)')
+            g, m, e = cap(share, lambda x: x == 0, lambda x, t=t: x >= t / M - 1e-9); row.append(f'share >= {t}/{M}: G {g:.1f} +- {e:.1f} ({m} paths)')
         print(f'({H},{K}),(0,{D}) {M} clones, bust = face <= {L0} within {LK}: ' + '; '.join(row) + f'; per step computed: G / {1 + M * LK}')
