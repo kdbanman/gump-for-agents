@@ -246,6 +246,7 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
         return np.where(occ.any(0), NB - 1 - np.argmax(occ[::-1], axis=0), -10 ** 4)
 
     Rs = []
+    prof = np.zeros((L, 60)); profn = np.zeros((L, 60))
     for c0 in range(0, M, chunk):
         m = min(chunk, M - c0)
         X = (rng.random((W, m)) < 0.35).astype(np.uint8)
@@ -257,6 +258,14 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
         R = np.empty((T + 1, m), np.int32); R[0] = front(X)
         for t in range(1, T + 1):
             X = stp(X); R[t] = front(X)
+            if t in (T // 2, T):                       # density of each real layer at distance d behind the front
+                r = R[t]
+                for lay in range(L):
+                    occ = X[lay * A:(lay + 1) * A][order].reshape(NB, per, m).mean(1)     # (NB, m)
+                    for d in range(0, 60):
+                        sd = r - d
+                        ok = sd >= 3
+                        prof[lay, d] += occ[np.clip(sd, 0, NB - 1), np.arange(m)][ok].sum(); profn[lay, d] += ok.sum()
         Rs.append(R)
     R = np.concatenate(Rs, axis=1).astype(np.int64)
     assert R.max() < NB - 4 and R.min() > 3, 'front reached the end or the wall: enlarge D'
@@ -299,6 +308,9 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
     for g in range(ngroups):
         dd2 = depth2[:, g2 == g]
         print('PSI2G %d: %d %d ' % (g, dd2.size, int((~stopped2[:, g2 == g]).sum())) + ' '.join(str(int((dd2 >= x).sum())) for x in range(1, Xmax + 1)))
+    pr = prof / np.maximum(profn, 1)
+    for lay in range(L):
+        print('PROFILE layer %d, density at d = 0..59 units behind the front (times T/2 and T): ' % lay + ' '.join('%.4f' % v_ for v_ in pr[lay]))
     # one-generation retreats by size, and the largest multi-generation drawdown below the running maximum
     run_max = np.maximum.accumulate(R, axis=0)
     dd = (run_max - R)[20:].ravel()
