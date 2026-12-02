@@ -337,6 +337,8 @@ theorem lam_pow_geR {μ : (row N).Living (2 * N) → ℝ} {lam : ℝ}
           (fun z _ => mul_nonneg (hQ _ x z) (sum_nonneg fun y _ => hQ n z y)) (mem_univ _)
 
 
+end QSD
+
 /-! ### The upper bound: all coins tails -/
 
 theorem next_zeroR (x : ℕ) : (row N).next x 0 = 0 := by
@@ -433,12 +435,12 @@ theorem lntau_of_deadR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 
       rw [← h, zero_pow (by omega)] at hlam
       linarith
   have hhaz := hazard_geR h1 h1'.le h2 h2'.le hμ
-  have hβ : 0 < ((((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ)) : ℝ) ^ L := by
-    have : (0 : ℚ) < (1 - ρ1) ^ 2 * (1 - ρ2) := by
+  have hβ : 0 < ((((1 - ρ1) ^ 3 * (1 - ρ2) ^ 2) ^ N : ℚ) : ℝ) := by
+    have : (0 : ℚ) < ((1 - ρ1) ^ 3 * (1 - ρ2) ^ 2) ^ N := by
       have : 0 < 1 - ρ1 := by linarith
       have : 0 < 1 - ρ2 := by linarith
       positivity
-    positivity
+    exact_mod_cast this
   have hlam1 : lam < 1 := by have := hμ.lam_eq; linarith
   set C : ℝ := Real.log 2 + s0 * N * Real.log (1 / q)
   have hlogq : 0 ≤ Real.log (1 / q) := Real.log_nonneg (by rw [le_div_iff₀ hq0]; linarith)
