@@ -83,6 +83,25 @@ follows ("The predecessor's account"), its numbers unchanged.
   short loop lets one form. Rule P and V are the general case (θ depending on x: a fading, branching face); the sweep
   price is the case θ constant. Test frozen in block 12 (`uR84`).
 
+## The brief's framing: "the exponent is the exponent of how deep a fall goes" (successor) [measured]
+
+A one-generation fall from at least the living mean to at most yA cells (`fw.py`-style count on the pair histograms;
+`python3 research/blast/price/fx.py falls 9 11 b13 15 17 w48 w63 x84 w108`): −ln(rate per face-generation) =
+
+| y | 45 | 63 | 84 | 108 | 135 | wrapped 48 | 63 | 84 | 108 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.305 | 5.358 | 6.915 | 8.002 | 9.722 | 11.456 | 5.038 | 6.448 | 7.487 | 9.185 |
+| 0.25 | 7.804 | 9.189 | 11.568 | 13.893 | 16.193 (76 falls) | 6.800 | 8.272 | 10.531 | 12.870 |
+
+Per added cell (63 → 84 → 108): to 0.305 A 0.052, 0.072 (hull) and 0.049, 0.071 (wrapped); to 0.25 A 0.113, 0.097 and
+0.108, 0.098. So the fall's own exponent is a third to a half of the price (0.06–0.10 of 0.2166), it is **the same on
+both vessels** (the wrapped face only falls e^0.5–e^1 more often at equal area), and at equal density it is part of
+the ramp rows, which have converged. The rest of the price, and all of the size dependence beyond 63 cells and all of
+the hull–wrapped difference of the slopes, is in what follows the fall: the ruin of the regrowth of a thin face (rows
+6 ≤ p ≤ 0.2 A). The handed-over statement "all the dependence on size is in how often deep falls happen, not in what
+follows them" holds only if "a deep fall" means a first passage to ≤ 5 cells, i.e. includes the failed regrowth
+(and q(5) itself drifts a little: 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84).
+
 ## Scores of blocks 8–13 (successor)
 
 Commits 3518698, 3bd7945, dcf843c, 5785532 carry blocks 10–13; the clock times in their headers run 2–5 minutes ahead

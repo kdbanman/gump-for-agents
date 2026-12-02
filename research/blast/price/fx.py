@@ -8,6 +8,7 @@ from ingredients that need no death of that face, and its lifetime.
                                                                  face's, held fixed, at 63 ... 135 cells, and the slopes
     python3 research/blast/price/fx.py chim A B XS               chimeras: rows x < XS of law A with rows x >= XS of law
                                                                  B (both of the same area), and the reverse; their V
+    python3 research/blast/price/fx.py falls NAME [NAME ...]     -ln(rate) of one-generation falls from >= lamA to <= y A
     NAME for vee: a face with all rows measured (9, 11, w48, w63), or LONG:SMALL (e.g. b13:11) = rows >= 6 from the long
     run LONG, rows <= 5 from SMALL at equal population.
 
@@ -128,6 +129,16 @@ def cmd_chim(a, b, xs, Ats=(63, 84, 108, 135)):
               f';  sum theta/A below {xs}: {sum(t for p, t in enumerate(th, 1) if p / A < xs) / A:.4f}, above: {sum(t for p, t in enumerate(th, 1) if p / A >= xs) / A:.4f}', flush=True)
 
 
+def cmd_falls(names):
+    for nm in names:
+        D = fw.load(fw.tok(nm)); H2 = D['H2']; A = D['A']; E = H2.sum(); lam = D['lamA']; out = []
+        for y in (0.305, 0.25):
+            L1 = int(math.floor(y * A + 0.5)); n = H2[lam:, :L1 + 1].sum()
+            out.append(f'y {y}: {int(n)} falls, -ln rate {-math.log(n / E) if n > 0 else float("nan"):.3f}')
+        print(f'{nm} (A {A}): ' + ';  '.join(out))
+
+
+if __name__ == '__main__' and sys.argv[1] == 'falls': cmd_falls(sys.argv[2:])
 if __name__ == '__main__' and sys.argv[1] == 'chim': cmd_chim(sys.argv[2], sys.argv[3], float(sys.argv[4]))
 if __name__ == '__main__':
     if sys.argv[1] == 'pred': cmd_pred(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else None)
