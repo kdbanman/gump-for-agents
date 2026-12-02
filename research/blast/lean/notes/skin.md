@@ -335,11 +335,15 @@ it. The natural candidate is D = {x : along the all-tails orbit x = x₀, x₁, 
 chain to certify is the one killed at "face dead or deaf". Whether λ < 1 for it on hull skins is open. A different
 remedy is a different skin: under a hull face, real and coin cells only in the prism under the face triangle
 (the deep cells of the other faces left out or made coins), which is what a face's own chaos sees; not defined
-here. **For the measurements**: on a hull skin with d ≥ 4 such frozen debris is reachable (it is a finite
-configuration that the chaotic class can produce with positive probability), so P(T = ∞) > 0 from chaotic states
-and E T = ∞ for the face chain; a simulated lifetime is then the time to death conditioned on not being absorbed
-in debris, and it agrees with gump only if absorption is rare on the measured scale. Not checked: whether any
-run of `density/nzd.c` or `ref-density/rd.c` at d = 4 on a hull face was capped or ended in debris.
+here. **For the measurements** [measured, read from the rows]: the simulations are not this chain. In
+`density/nzd.c` and `ref-density/rd.c` the vessel is the whole hull under gump's rule, the coins replace only the
+cells deep under the watched face, and a life ends when ANY face is empty; the cells near the hull's vertices and
+edges belong to the neighbouring faces' own chaos there, where `ofHull R d` makes them real cells over truncated
+coins with everything beyond dead. All 117 rows in `density/data` and `ref-density/data` print `settled 0`
+(`grep -rho "settled [0-9]*" research/blast/density/data research/blast/ref-density/data | sort | uniq -c`;
+nzd.c's guard resets a lane whose population stands still for 4,096 generations): no simulated life got stuck.
+So the λ = 1 of this section is a defect of the Lean object `ofHull R d` as a model of a hull face (its
+truncation at the hull's boundary), not a statement about gump's faces.
 
 ### 9.4 Uniqueness of the quasi-stationary law (brief item 4, first half) [proved]
 
