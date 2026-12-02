@@ -15,6 +15,7 @@ import GumpMath.SkinTorus1014FwUnique
 import GumpMath.SkinDice
 import GumpMath.SkinDeaf
 import GumpMath.SkinDepthSmall
+import GumpMath.SkinMarg
 open Gump Gump.Skin
 #print axioms Skin.weight_cylinder
 #print axioms Skin.P_eq_filter
@@ -113,3 +114,5 @@ open Gump Gump.Skin
 #print axioms Skin.ofHull_firewall_iff5
 #print axioms Skin.torus1_dice
 #print axioms Skin.torus1_ne
+#print axioms Skin.sum_heads
+#print axioms Skin.Data.marg_binom

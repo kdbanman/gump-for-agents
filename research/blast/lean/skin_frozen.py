@@ -5,6 +5,7 @@ alive: the firewall chain of a hull skin still has lambda = 1 (`notes/skin.md`, 
     python3 research/blast/lean/skin_frozen.py search 5 4 [7 5 ...]   # SAT: least such states (needs python-sat)
     python3 research/blast/lean/skin_frozen.py lean                  # writes GumpMath/SkinHullFrozen.lean
     python3 research/blast/lean/skin_frozen.py torus                 # wrapped faces: no such state (SAT, a minute)
+    python3 research/blast/lean/skin_frozen.py surround              # the "surround" hull skin: none (SAT, minutes)
 
 A state x is *frozen* when every coin pattern sends it to itself. Cell by cell (the coins of a hull skin are
 distinct cells): with r live real neighbours and c coin neighbours, a dead cell stays dead for every coin pattern
@@ -279,6 +280,37 @@ def torus():
                   f'coin-proof period-2 pair {"FOUND" if r[1] else "none"}', flush=True)
 
 
+def surround_skin(R, d, kind='surround'):
+    """Two other skins under the hull face x+y+z = R (not in Lean). Real cells: the face's own pyramid, the hull
+    cells with x, y, z >= 0 in layers 0..d-1. 'pyramid': coins only in the pyramid's layers d, d+1, everything else
+    dead. 'surround': every other hull cell of layers 0..d+1 is a coin as well (the neighbouring faces' cells,
+    whose own chaos the coins stand for)."""
+    rng = range(-R, R + 1)
+    oc = [(x, y, z) for x in rng for y in rng for z in rng if sl.is_cell((x, y, z)) and abs(x) + abs(y) + abs(z) <= R]
+    lay = lambda p: (R - sum(p)) // 2
+    pyr = lambda p: min(p) >= 0
+    real = [p for k in range(d) for p in oc if lay(p) == k and pyr(p)]
+    if kind == 'pyramid':
+        coin = [p for k in (d, d + 1) for p in oc if lay(p) == k and pyr(p)]
+    else:
+        coin = [p for k in range(d + 2) for p in oc if lay(p) == k and (k >= d or not pyr(p))]
+    return real, coin, (lambda q: q)
+
+
+def surround():
+    for kind in ('pyramid', 'surround'):
+        for d in (4, 5, 6):
+            for R in (7, 9, 11, 13):
+                real, coin, red = surround_skin(R, d, kind)
+                F = sum(1 for p in real if sum(p) == R)
+                band = [i for i, p in enumerate(real) if sum(p) <= R - 2 * (d - 3)]
+                r1 = coin_proof_cycle(real, coin, red, F, band, 1)
+                r2 = coin_proof_cycle(real, coin, red, F, band, 2) if kind == 'surround' and R <= 11 else None
+                print(f'{kind} R={R} d={d} (real {len(real)}, coins {len(coin)}): coin-proof fixed state with live '
+                      f'face and band {"FOUND" if r1 else "none"}' +
+                      ('' if r2 is None else f', period-2 pair {"FOUND" if r2 else "none"}'), flush=True)
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'search':
         a = [int(t) for t in sys.argv[2:]]
@@ -288,5 +320,7 @@ if __name__ == '__main__':
             print(R, d, len(cells), 'frozen' if ok else 'NOT FROZEN', cells, flush=True)
     elif sys.argv[1] == 'torus':
         torus()
+    elif sys.argv[1] == 'surround':
+        surround()
     else:
         lean()

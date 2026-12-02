@@ -210,5 +210,79 @@ theorem lntau_wide {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ 
   rw [hu, hQ, h1f] at this
   exact this
 
+/-- δ ≤ 1/4 for every L ≥ 1 from two linear conditions (Bernoulli: z^L ≥ 1 + L(z − 1)). -/
+theorem delta_le {u c z : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) (hc : 0 ≤ c) (hz : 1 ≤ z)
+    (h1 : 4 * u + 4 * c ≤ z) (h2 : 4 * c ≤ z - 1) {L : ℕ} (hL : 1 ≤ L) : (u ^ L + L * c) / z ^ L ≤ 1 / 4 := by
+  have hpow : u ^ L ≤ u := pow_le_of_le_one hu0 hu1 (by omega)
+  have hbern : 1 + (L : ℝ) * (z - 1) ≤ z ^ L := by
+    have := one_add_mul_le_pow (show (-2 : ℝ) ≤ z - 1 by linarith) L
+    rw [show (1 : ℝ) + (z - 1) = z by ring] at this
+    linarith
+  have hL1 : (1 : ℝ) ≤ L := by exact_mod_cast hL
+  rw [div_le_iff₀ (by positivity)]
+  nlinarith
+
+/-- **Theorem 1′ with a numerical certificate**: the hypotheses of `lntau_cert` reduced to checks on numbers. -/
+theorem lntau_inst {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1)
+    (hq : 0 < ρ1 ^ 2 * ρ2) {ε₀ z f : ℝ} (hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ ε₀) (hε₀ : 0 ≤ ε₀) (hz : 1 ≤ z)
+    (hf : 0 ≤ f) (hu₀ : ε₀ * z ≤ 1)
+    (hden : 0 < 1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3)
+    (hcert : 1 + f / z ^ 2 * (1 + ε₀ * z + (ε₀ * z) ^ 2) ≤ (1 + f) * (1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3))
+    (hc1 : 4 * (ε₀ * z) + 4 * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f))) ≤ z)
+    (hc2 : 4 * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f))) ≤ z - 1)
+    {μ : (line L).Living L → ℝ} {lam : ℝ}
+    (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) :
+    L * Real.log z - Real.log ((ε₀ * z) ^ L + L * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f)))) -
+        Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤
+      Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) := by
+  have hz0 : 0 < z := by linarith
+  have hu0 : 0 ≤ ε₀ * z := mul_nonneg hε₀ hz0.le
+  have hc0 : 0 ≤ f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f)) :=
+    mul_nonneg (by positivity) (le_trans (pow_nonneg hu0 3) (le_max_left _ _))
+  exact lntau_cert h1 h1' h2 h2' hq hz0 hf hu₀ hden hcert hε
+    (delta_le hu0 hu₀ hc0 hz hc1 hc2 NeZero.one_le) hμ
+
+/-- **Theorem 1′ at ε = 3/20** (rate ln 4.5 = 1.504, the paper's 1.504): certificate (9/2, 289/50). -/
+theorem lntau_3_20 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1)
+    (hq : 17 / 20 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ}
+    (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) :
+    L * Real.log (9 / 2) - Real.log ((3 / 20 * (9 / 2) : ℝ) ^ L + L * ((289 / 50) / (9 / 2) ^ 2 *
+          max ((3 / 20 * (9 / 2)) ^ 3) ((3 / 20 * (9 / 2)) ^ 6 * (1 + 289 / 50)))) -
+        Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤
+      Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) := by
+  have hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ 3 / 20 := by
+    rw [show (3 / 20 : ℝ) = ((3 / 20 : ℚ) : ℝ) by norm_num]
+    exact_mod_cast (by linarith : 1 - ρ1 ^ 2 * ρ2 ≤ (3 : ℚ) / 20)
+  exact lntau_inst h1 h1' h2 h2' (by linarith) hε (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) hμ
+
+/-- **Theorem 1′ at ε = 1/20** (rate ln 17.9 = 2.885, the paper's 2.888): certificate (179/10, 721/50). -/
+theorem lntau_1_20 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1)
+    (hq : 19 / 20 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ}
+    (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) :
+    L * Real.log (179 / 10) - Real.log ((1 / 20 * (179 / 10) : ℝ) ^ L + L * ((721 / 50) / (179 / 10) ^ 2 *
+          max ((1 / 20 * (179 / 10)) ^ 3) ((1 / 20 * (179 / 10)) ^ 6 * (1 + 721 / 50)))) -
+        Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤
+      Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) := by
+  have hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ 1 / 20 := by
+    rw [show (1 / 20 : ℝ) = ((1 / 20 : ℚ) : ℝ) by norm_num]
+    exact_mod_cast (by linarith : 1 - ρ1 ^ 2 * ρ2 ≤ (1 : ℚ) / 20)
+  exact lntau_inst h1 h1' h2 h2' (by linarith) hε (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) hμ
+
+/-- **Theorem 1′ at ε = 1/100** (rate ln 97 = 4.575, the paper's 4.585): certificate (97, 747/20). -/
+theorem lntau_1_100 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1)
+    (hq : 99 / 100 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ}
+    (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) :
+    L * Real.log 97 - Real.log ((1 / 100 * 97 : ℝ) ^ L + L * ((747 / 20) / 97 ^ 2 *
+          max ((1 / 100 * 97) ^ 3) ((1 / 100 * 97) ^ 6 * (1 + 747 / 20)))) -
+        Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤
+      Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) := by
+  have hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ 1 / 100 := by
+    rw [show (1 / 100 : ℝ) = ((1 / 100 : ℚ) : ℝ) by norm_num]
+    exact_mod_cast (by linarith : 1 - ρ1 ^ 2 * ρ2 ≤ (1 : ℚ) / 100)
+  exact lntau_inst h1 h1' h2 h2' (by linarith) hε (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) hμ
+
 end RowLife
 end Gump

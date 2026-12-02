@@ -231,10 +231,13 @@ Next steps, in the order of what they would buy:
 
 New files: `mathlib/GumpMath/SkinKill.lean`, `SkinKillCert.lean`, `SkinDepth.lean`, `SkinTorus1014Fw.lean` with
 `SkinTorus1014FwData.lean`, `SkinHullFrozen.lean`, `SkinCorner.lean`, `SkinUnique.lean`, `SkinUniqueSmall.lean`,
-`SkinTorus1014FwUnique.lean`, `SkinDice.lean`; `skin_fwcert.py`, `skin_frozen.py`, `skin_unique.py`; rows in
+`SkinTorus1014FwUnique.lean`, `SkinDice.lean`, `SkinMarg.lean`, `SkinDeaf.lean`, `SkinDepthSmall.lean`; `skin_fwcert.py`, `skin_frozen.py`, `skin_unique.py`; rows in
 `statements_skin.json` (sections "The chain killed at a closed set …" to "Item 4 …"), theorems in `AxiomsSkin.lean`. Nothing of sections 1 to 8 was changed. Labels as above: **[proved]** = kernel-checked
 Lean theorem (kernel tier only, `decide +kernel`, standard axioms); **[measured]** = exact or floating-point
 computation by a program, not checked by Lean; **[argument]** = a proof written here, not formalised.
+`sh research/blast/lean/check.sh --mathlib` passed at 09:45 UTC on 2026-12-02 with all of these files built ("mathlib
+package: 403 theorems, no sorry, no axiom beyond the standard three", "lean: all checks passed", 170 s); every new
+theorem named in this section is printed by `mathlib/AxiomsSkin.lean`.
 
 ### 9.1 The chain killed at a closed set (`SkinKill.lean`) [proved]
 
@@ -340,7 +343,19 @@ deaf), `Layered.deaf_of_band` (dead-band states are deaf), `deafKill_closed` ("f
 whenever a dead face stays dead), `fw_le_deaf` (it contains the firewall chain's killing set), `vcube_deaf` (the
 vertex cube is deaf, every odd R ≥ 7). `deafKill` uses classical decidability; a kernel-checkable test would
 follow the all-tails orbit until it repeats (finite skin), not written. Whether λ < 1 for that chain on hull
-skins is open. A different
+skins is open.
+
+**A better skin for hull faces** [measured, SAT, `skin_frozen.py surround`; not in Lean]. Two other skins under
+the hull face x + y + z = R, both with real cells only in the face's own pyramid (hull cells with x, y, z ≥ 0 in
+layers 0 … d − 1): "pyramid" (coins only in the pyramid's layers d, d + 1, everything else dead) is worse,
+coin-proof states with a live face and band at every (R, d) tried; "surround" (every other hull cell of layers
+0 … d + 1 is a coin too, standing for the neighbouring faces' own chaos) has **none**: no coin-proof fixed state
+with a live face and a live band for R = 7 … 13, d = 4, 5, 6, and no coin-proof period-2 pair for R = 7 … 11,
+d = 4, 5, 6 (the same encoding finds the hull skin's states, `skin_frozen.py torus`'s control). So the surround skin is the
+candidate for "the right object" on hull faces: the firewall chain there has no debris of periods 1 and 2. Its
+firewall theorems follow from `SkinDepth`'s `Layered` machinery once it is defined in Lean (its coins are not all
+below a level, so `Layered` does not apply as stated: the coins beside the face's top layers would need T2's
+count on the side half-spaces too); not done. A different
 remedy is a different skin: under a hull face, real and coin cells only in the prism under the face triangle
 (the deep cells of the other faces left out or made coins), which is what a face's own chaos sees; not defined
 here. **For the measurements** [measured, read from the rows]: the simulations are not this chain. In
@@ -395,7 +410,11 @@ in the dice surrogate (`hull1_ne`). The same on the thinnest wrapped face (1,0),
 `Pd` = `Face.P (torus 1 0 1)`; `torus1_ne`: from the state with one live cell, the face is empty next with
 probability 2198936629/15625000000 ≈ 0.1407 in the skin against 9125184567461/122070312500000 ≈ 0.0748 in the dice
 surrogate). [measured] the largest total variation between a row of the two kernels is 0.2458 on the hull face
-and 0.1735 on the torus (§6). Not proved: `Pd` = `Face.P` on any other face. In general it needs a binomial lemma for
+and 0.1735 on the torus (§6). [proved, in general, `SkinMarg.lean`] `sum_heads`: the heads among any set of coins of
+one bias are binomial; `Data.marg_binom`: for every skin (tables checked) with coins of one bias r, a real cell
+whose coin neighbours are m distinct coins has the one-cell law Σ_h C(m, h) r^h (1 − r)^(m − h) [B45/S345 at
+k + h] of a cell with m private coins, which is the dice surrogate's cell law at ρ₁ = ρ₂ = r (by Vandermonde's
+identity, not written). Not proved: `Pd` = `Face.P` on any other face as a matrix identity. In general it needs a binomial lemma for
 the heads among distinct coins and Vandermonde for the two depths at one bias, and the two definitions' in-layer
 counts to agree (on the thinnest wrapped face each cell is its own neighbour twice; there the kernel check shows
 they do).
@@ -415,7 +434,7 @@ they do).
   (1.5·10²³) is useless as a number.
 - Kernel cost, as facts (load 12 to 16 on 4 cores): `SkinTorus1014Fw` 10.2 min CPU, 37 min wall (3,577 states ×
   64 coin patterns, both vectors in one pass); `SkinHullFrozen` 3.2 min CPU (`tabOK` for 78 and 168 real cells);
-  `SkinUniqueSmall` 1.2 min CPU; `SkinTorus1014FwUnique` FWUCPU. A module that fails at its last theorem loses its
+  `SkinUniqueSmall` 1.2 min CPU; `SkinTorus1014FwUnique` about 10 min CPU, 32 min wall. A module that fails at its last theorem loses its
   whole kernel time: test a generated module with its chunk proofs replaced by `sorry` in a scratch copy first
   (`lake env lean scratch.lean`), as was done here for the rate module after one loss.
 - No referee has read sections 9.1 to 9.5. New definitions to read first: `killedBy`, `ClosedBy`, `bandDead`,

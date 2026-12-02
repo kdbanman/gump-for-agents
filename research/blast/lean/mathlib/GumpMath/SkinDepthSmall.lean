@@ -16,6 +16,7 @@ set_option maxRecDepth 100000
 
 namespace Gump
 namespace Skin
+open Gump.Dice
 
 /-- `ofHull_no_firewall` from its two witnesses. -/
 theorem ofHull_no_firewall_of {R d : ℕ} (hd2 : 2 ≤ d) (hd3 : d ≤ 3)

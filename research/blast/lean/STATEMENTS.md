@@ -2836,6 +2836,24 @@ theorem torus1_ne : (ofTorus 1 0 1 1).P ρ42 ⟨1, by rw [hAt]; norm_num⟩ ⟨0
 - **Meant to be:** Different joint laws there.
 - **Difference:** From the state with only cell 0 alive: P(face empty next) = 2198936629/15625000000 ≈ 0.1407 in the skin, 9125184567461/122070312500000 ≈ 0.0748 in the dice surrogate (kernel, exact).
 
+### `sum_heads` (`mathlib/GumpMath/SkinMarg.lean`)
+
+```lean
+theorem sum_heads (r : ℚ) : ∀ (M : ℕ) (S : Finset ℕ), S ⊆ range M → ∀ g : ℕ → ℚ, ∑ ω ∈ range (2 ^ M), wM r M ω * g (heads S ω) = ∑ h ∈ range (S.card + 1), Dice.bin S.card r h * g h
+```
+
+- **Meant to be:** (lemma) The number of heads among a set of independent coins of one bias is binomial.
+- **Difference:** For coins of one bias r on bit masks of M coins and any S ⊆ {0, …, M − 1}: Σ_ω weight(ω) g(heads of ω in S) = Σ_h C(|S|, h) r^h (1 − r)^(|S| − h) g(h), every g.
+
+### `Data.marg_binom` (`mathlib/GumpMath/SkinMarg.lean`)
+
+```lean
+theorem Data.marg_binom {K : Skin} (c : Data) (h : c.tabOK K = true) (x : Fin (2 ^ K.A)) {i : ℕ} (hi : i < K.A) (hcell : c.C.getD i false = true) (hnd : (c.N.getD i ([], [])).2.Nodup) : K.marg c.ρ x i = ∑ hh ∈ range ((c.N.getD i ([], [])).2.length + 1), Dice.bin (c.N.getD i ([], [])).2.length ((c.n : ℚ) / c.D) hh * (if rule ((x : ℕ).testBit i) (cnt x (c.N.getD i ([], [])).1 + hh) then 1 else 0)
+```
+
+- **Meant to be:** Equal one-cell marginals, in general: a skin cell's one-cell law is the dice surrogate's.
+- **Difference:** For every skin with checked tables and coins of one bias r = n/D, and every real cell whose coin neighbours are distinct coins (m of them): the probability that it is alive next is Σ_h C(m, h) r^h (1 − r)^(m − h) [B45/S345 at k + h], k its live real neighbours: the law of a cell with m private coins. The dice arm's `aliveProb ρ₁ ρ₂ m₁ m₂ k s` at ρ₁ = ρ₂ = r and m₁ + m₂ = m equals that by Vandermonde's identity, which is not written; the tables must be supplied (`tabOK`) for each skin.
+
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 
 ### `tape_run` (`Gump/Tape.lean`)

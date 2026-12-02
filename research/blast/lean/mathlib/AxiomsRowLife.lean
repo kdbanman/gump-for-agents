@@ -70,3 +70,8 @@ open Gump Gump.RowLife Gump.RowLife.Peierls
 #print axioms RowLife.lntau_wide
 #print axioms RowLife.line_cfg_periodic
 #print axioms RowLife.row_cfg_periodic
+#print axioms RowLife.delta_le
+#print axioms RowLife.lntau_inst
+#print axioms RowLife.lntau_3_20
+#print axioms RowLife.lntau_1_20
+#print axioms RowLife.lntau_1_100
