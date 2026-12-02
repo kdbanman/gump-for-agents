@@ -12,13 +12,13 @@ The hull face's price per cell is the price of its one-generation population law
 plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.1369 − 0.0167 = 0.2116 ± 0.0008, drift
 0.005, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63 cells, at 108 cells rows 6–12 from 84) gives
 18.090 at 84 cells and 23.262 at 108 against 18.141 and 23.339. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
-living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2138/0.2160 and is low in level by one size step's
+living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2138/0.2156 and is low in level by one size step's
 drift (0.14). The drift on the hull is the rim leaving the thin face (all of it from 45 to 63 cells; from 63 to 84 it predicts +0.023 for +0.018 measured). Rimmed against wrapped: the
 order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is in the laws at equal size, whose
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
 (its crash: boom and bust); the rest is in opposite drifts. Why the laws differ is not explained.
 
-## In brief (successor; state at 09:55 UTC; a second 63-cell seed pending)
+## In brief (successor; state at 10:00 UTC; a second tube seed pending)
 
 1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
    ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
@@ -52,7 +52,9 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    cells: 23.038, −0.30), and **the slope comes out to 0.001**; the level is low by one step's drift. With the two
    84-cell seeds pooled (`pool.py fR13 bR13 cR13`): P84' = 18.006 (−0.135), P108 = 23.189 (−0.150), **slope 0.2160
    against 0.2166 (−0.0006)**; the second seed alone: P84' = 18.016, P108 = 23.167, slope 0.2146; the first alone
-   17.997, 23.214, 0.2174. The seed scatter of the slope is ± 0.0014. With the
+   17.997, 23.214, 0.2174. The seed scatter of the slope is ± 0.0014. With a second 63-cell seed pooled into the base
+   (`iR11`; block 21): P84'' = 18.015 (−0.126), **slope 0.2156 against 0.2166**; the 63-cell law's V = 0.2082 and
+   0.2087 for the two seeds (forecasts 78, 79 true). With the
    calibration P63 = 13.507 (from 45 cells, p_c = 11; seen before block 10) and P45 = 9.637 (from 30) the rule's
    slopes are 0.2150, 0.2138, 0.2174 against gump's 0.2119, 0.2147, 0.2166 (45→63, 63→84, 84→108): within 0.003
    everywhere, the first step (from the all-rim 30-cell face) the worst.
@@ -234,9 +236,10 @@ ahead of the commits; the commits count). Clauses in order; **bold** = the main 
 - Block 18: 73 false (row by row 0.018), 74 true (0.449).
 - Block 19: 75 true (0.1080), true; 76 true (by 0.097).
 - Block 20: 77 true (row by row 0.0094 with the two 84-cell runs pooled), true (rise +0.018 against +0.023).
-- Block 21: pending (second 63-cell seed).
+- Block 21: 78 true (18.015), true (0.2156); 79 true (0.2087).
+- Block 22: pending (second tube seed).
 
-Tally of the successor's decided clauses (blocks 10–20): 34 true, 18 false. The forecasts that carry the account
+Tally of the successor's decided clauses (blocks 10–21): 37 true, 18 false. The forecasts that carry the account
 (49, 54, 60, 71) held; those on tubes all failed.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)

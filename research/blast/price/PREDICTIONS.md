@@ -311,3 +311,11 @@ f13 11` (rule P, base the pooled 63-cell law, the 84-cell long runs' rows ≥ 11
 
 78. P84'' within 0.03 of P84' = 18.006: **70%**; the slope (23.189 − P84'')/24 within 0.002 of 0.2160: **70%**.
 79. V of the second 63-cell seed's law alone (`fx.py vee h11`, slope 84 → 108) within 0.002 of 0.2082: **60%**.
+
+## Block 22 (successor, 10:00 UTC): a second seed of the 84-cell tube (`run_q12.sh`), before it runs
+
+k84 := `pool.py kR84 uR84 jR84`. Seen: block 21's results; the first tube seed's V = 0.2111 (84 → 108) against the
+pooled wrapped 0.2079.
+
+80. V of the pooled tube law (`fx.py vee k84:w63`, 84 → 108) above the pooled wide wrapped law's 0.2079: **70%**; the
+    second tube seed's V alone within 0.002 of 0.2111: **55%**.
