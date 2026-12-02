@@ -1,2 +1,0 @@
-ok   gump R=9 seed 101: 3 soups x 1200 generations equal oracle.step 
-ok   gump R=9 seed 202: 3 soups x 1200 generations equal oracle.step 
