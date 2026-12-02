@@ -506,8 +506,10 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 `research/scratch/blast/ffsw/out2/`): (A) second seeds of the q-paths, `ffsw 1 12 28 qpath 214 30000000 5
 0.40532,0.43402 150 20 32768 40 …` then `ffsw 1 17 32 qpath 215 150000000 5 0.40532,0.43402 100 20 32768 40 …` (log
 `slotA.log`; forecast 36); (B) the 96-cell splitting row again (`ffsw 1 17 32 ffsphi 51 8 5 0.40533,0.43402 4000000
-200000 12 9 0.75`, forecast 32), then `qperturb.py` on the 84-cell tube (forecast 33) (log `chain3.log`). The
-predecessor's queue has finished and is folded in.
+200000 12 9 0.75`, forecast 32), then `qperturb.py` on the 84-cell tube (forecast 33) (log `chain3.log`), then
+twelve more replications each of the 84-cell L-test (`ffsw 1 4 28 ffsphi 23 12 4 0.41582,0.40564 2000000 100000 9 6
+0.75` and `… ffsphi 24 12 5 0.40564,0.43455 …`, forecast 37; log `chain4.log`). The predecessor's queue has finished
+and is folded in.
 
 **Done since the stop of 06:00 UTC:** the 96-cell q-paths ran from 07:00 to 07:55 (Results 5, 6).
 
