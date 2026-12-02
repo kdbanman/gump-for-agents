@@ -7,8 +7,10 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
 
 1. **[measured] The coins that enter the skin before a fall or a death are ordinary coins.** 53,985 falls at 63 cells
    (first entries to <= 17 of 63 since the face was last at its mean), 145,629 at 45 cells (<= 12), 5,082 deaths at 45
-   cells, 352 at 63: at every lag (1-6 before a fall, 1-24 before a death), at every depth (4, 5, deeper) and every
-   distance from the rim, the mean coin equals its bias (330 tests: largest |z| 3.2, 9 beyond 2 where chance gives 15). The
+   cells, 352 + 1,874 at 63, 464 at 84: at every lag (1-6 before a fall, 1-24 before a death), at every depth (4, 5,
+   deeper) and every distance from the rim, the mean coin equals its bias to the resolution (the first 330 tests:
+   largest |z| 3.2, 9 beyond 2 where chance gives 15; the 1,874 deaths at 63 cells: 15 of 144 beyond 2, 2 beyond 3,
+   largest 3.8, a weak signal not excluded but worth at most 0.05 nats). The
    relative entropy of the product of the conditioned coin marginals is D_prod = 0.0000 +- 0.0003 nats (falls, 63 cells,
    6 lags), 0.0013 +- 0.0035 (deaths, 45 cells, 24 lags), 0.011 +- 0.018 (deaths, 63 cells, 1,874), -0.03 +- 0.08
    (deaths, 84 cells, 464, 12 lags), against the 9.8, 13.65 and 18.1
@@ -25,7 +27,7 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    pays >= 59 attempts per accepted clone: a harmonic mean, which is what the predecessor's "380 at K = 4" measured.
    The populations of the face and layers 1-3 and their last changes explain none of it (R^2 = 0.004): the warning
    is in the configuration, not in the counts.
-4. **[measured] A death is decided over 15-25 generations, and the size dependence is paid more than 10 generations
+4. **[measured] A death is decided over 15-25 generations, and the size dependence is paid 10-20 generations
    before it.** From the dying lane's own state k generations before, with fresh coins (4,096 copies), the face dies
    at exactly step k with mean probability enriched over a typical state by ln 9.78, 9.57, 8.97, 6.88, 4.95, 3.68,
    2.25, 1.20, 0.22 (k = 2, 3, 4, 6, 8, 10, 13, 16, 20; 45 cells, 1,500 deaths, ln tau = 9.80) and 13.69, 13.39,
