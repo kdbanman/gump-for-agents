@@ -1,0 +1,12 @@
+# python3 game18.py star w K T lo hi iters rho1 rho2, in this order: 4 1 1 0.2 0.8 6 0.1 0.6; 4 1 2 0.3 0.9 6 0.6 0.5; 4 1 1 0.3 0.9 6 0.44 0.42; 6 1 4 0.2 0.7 5 0.6 0.5; 6 1 2 0.25 0.8 5 0.44 0.42
+tube (1,1), 12 cells, u = 2, T = 1, rho = (0.1, 0.6): bisection for eps*
+no H at eps = 0.8: eps* > 0.8
+tube (1,1), 12 cells, u = 2, T = 2, rho = (0.6, 0.5): bisection for eps*
+no H at eps = 0.9: eps* > 0.9
+tube (1,1), 12 cells, u = 2, T = 1, rho = (0.44, 0.42): bisection for eps*
+no H at eps = 0.9: eps* > 0.9
+tube (1,1), 18 cells, u = 3, T = 4, rho = (0.6, 0.5): bisection for eps*
+no H at eps = 0.7: eps* > 0.7
+tube (1,1), 18 cells, u = 3, T = 2, rho = (0.44, 0.42): bisection for eps*
+no H at eps = 0.8: eps* > 0.8
+# sanity check of the deletion (scratchpad sanity.py, recorded here): grow-only rule a(0,k>=1)=a(1,k)=1, a(0,0)=0, 12 cells: |H*| = 52, 63, 63 of 63 at T = 1, 2, 3 with eps = 1e-9 (m = 0 on H*); gump densities, T = 1, eps = 0.9: iteration 1 deletes 17 of 63, iteration 2 the remaining 46 (each has m = 1.00000 to 5 digits)

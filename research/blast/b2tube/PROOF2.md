@@ -14,7 +14,7 @@ reached, and the exact-game route is closed at every size an exact game can reac
 1. **[computed] No coin density makes a 12-cell block (u = 2) or an 18-cell block (u = 3) of the tube (1,1)
    satisfy S with any useful ε.** The necessary value nec (§2, Lemma M (d)) is ≥ 0.328 on 128 densities of
    [0,1]² for T ≤ 8 (≥ 0.497 for T ≥ 2), and the least ε for which ANY good set exists, ε*, exceeds 0.8 at the
-   three best (density, T) pairs at 12 cells. At 18 cells nec ≥ 0.218 at the four densities tried (0.218 at
+   three best (density, T) pairs at 12 cells, and exceeds 0.7 at the best 18-cell pair. At 18 cells nec ≥ 0.218 at the four densities tried (0.218 at
    (0.8, 0.3), T = 1; 0.233 at (0.6, 0.5), T = 4). The girth-one tube (1,0) is worse (nec ≥ 0.420 at 12 cells).
    Tables in §4.
 2. **[proved] Lemma M**: S is monotone in the terminal function, good sets are closed under union, the largest good
@@ -161,7 +161,10 @@ refilled slowly (range 1: the far unit of the other half is two generations away
 
 and from the best start the optimal outside empties some half within T with probability lo = 0.053, 0.115, 0.165,
 0.199 at T = 3, 4, 5, 6 ((0.6, 0.5)): even the best 18-cell state cannot be kept for four generations with
-probability 0.9. ε*(3, 4) at (0.6, 0.5): §4a below.
+probability 0.9. **ε* at 18 cells** (`data/star.txt`): no good set for ε = 0.7 at (0.6, 0.5), T = 4, nor for
+ε = 0.8 at (0.44, 0.42), T = 2. So **ε*(3, T) > 0.7** where nec is smallest: an 18-cell block is as far from S as a
+12-cell one. (Sanity check of the deletion, same file: for a rule in which nothing dies and any live neighbour
+gives birth, it keeps 52, 63, 63 of the 63 non-empty half-states at ε = 10⁻⁹, T = 1, 2, 3, as it must.)
 
 **Other girths.** The 120° rotation of the face lattice maps E1 ↦ E2 − E1, E2 ↦ −E1, so (a, b) ↦ (−a−b, a): it sends
 the circumference (1,1) to (−2, 1), so (2,−1),(0,L) is the tube (1,1),(0,2L) with units paired (its 12-cell game
@@ -213,7 +216,7 @@ every density.
 - The scans are on grids (step 0.1, with gump's values added), not on all densities; nec could dip between grid
   points, by an amount bounded by the Lipschitz constant of a T-step polynomial, which I did not compute. The
   girth-one scan covers ρ1 ≥ 0.7 only.
-- ε* only at three (density, T) pairs at 12 cells and one at 18 cells; floats throughout (the decisive margins,
+- ε* only at three (density, T) pairs at 12 cells and two at 18 cells; floats throughout (the decisive margins,
   0.33–0.9 against 0.11, are far larger than the rounding).
 - p_c^{site} ≈ 0.7055 is a numerical literature value, not a rigorous bound; the ceiling statement depends on it.
 - Theorem B*'s checks are on the same small rings as `verifyB.py` (n ≤ 7); Steps 4′–5′ are algebra, checked at
