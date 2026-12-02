@@ -72,3 +72,10 @@ PROOF.md §6; worst re-measured with 2000 fresh replicas).
 - G11 (p = 0.4), frozen 07:26 UTC: with the 18-cell one-sided optimal players of `train18.py` ('tr18:kill-dead',
   'tr18:pop-dead') added to the outsides of `blockmc2.py 12 60 6 1.5 120 150 …`, the worst re-measured failure at
   u = 12 exceeds 0.135.
+
+### Scores of G8-G10 (09:45 UTC)
+- G8 not scored (nec at 24 cells was not computed separately; the first deletion pass deleted 609 of 4095 states,
+  i.e. at least 609 states have failure > 0.135).
+- G9 right (p = 0.15 that some block <= 24 cells on (1,0) satisfies S at 0.135): none found (18 cells: eps* = 0.49;
+  24 cells at T = 14, (0.6, 0.7): H emptied in two passes).
+- G10 right: the 24-cell deletion at eps = 0.135 emptied H (`data/H24_K0.txt`).

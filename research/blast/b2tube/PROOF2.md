@@ -9,7 +9,8 @@ exact recursion carried out in float64 (relative rounding error below 1e-11; not
 ## 0. Status
 
 **The target (an unconditional theorem: S certified by an exact game at some coin density, then Theorem R) is not
-reached, and the exact-game route is closed at every size an exact game can reach.** What this part establishes:
+reached, and the exact-game route is closed at every size an exact game can reach (12 and 18 cells on the tube
+(1,1); 12, 18 and 24 cells on the girth-one tube (1,0)).** What this part establishes:
 
 1. **[computed] No coin density makes a 12-cell block (u = 2) or an 18-cell block (u = 3) of the tube (1,1)
    satisfy S with any useful ε.** The necessary value nec (§2, Lemma M (d)) is ≥ 0.328 on 128 densities of
@@ -17,7 +18,8 @@ reached, and the exact-game route is closed at every size an exact game can reac
    three best (density, T) pairs at 12 cells, and exceeds 0.7 at the best 18-cell pair. At 18 cells nec ≥ 0.218
    at the four densities tried (0.218 at (0.8, 0.3), T = 1; 0.233 at (0.6, 0.5), T = 4). The girth-one tube (1,0),
    the cheapest to compute and the hardest for the outside to kill, does better but not nearly enough: nec ≥ 0.419
-   at 12 cells, ≥ 0.184 at 18 cells (121 densities), and ε* = 0.49 at its best (T = 14). Tables in §4.
+   at 12 cells, ≥ 0.184 at 18 cells (121 densities), ε* = 0.49 at its best (T = 14), and at 24 cells (the largest
+   exact game, 2²⁴ states) the deletion at ε = 0.135, T = 14 empties H in two passes. Tables in §4.
 2. **[proved] Lemma M**: S is monotone in the terminal function, good sets are closed under union, the largest good
    set is found by deletion, and nec ≤ ε* — so the scan's negative answer covers every good set H, not only the
    ones tried.
@@ -225,7 +227,11 @@ lemma.
 deletion of Lemma M (c) carried out in integer arithmetic rounded up (`gamecup.c`): if it stopped at a non-empty H,
 the last pass would itself prove S(4, 14, H, 0.135), hence (Theorem R on the girth-one tube, Theorem B**) an
 exponential lifetime on (1,0),(0,8n) at ρ = (3/5, 7/10). Pass 1 (H = all 4095 non-empty half-states): 609 deleted
-(the float run deleted the same 609). Later passes: see `data/H24_K0.txt` and the README.
+(the float run deleted the same 609). **Pass 2: every one of the remaining 3486 half-states fails (upper bounds up to
+0.648, none ≤ 0.135); H is empty.** So no good set exists at ε = 0.135, T = 14 on the largest exact game of the
+most favourable tube [computed: the deletion ran on upper bounds, which agree with floats to 10⁻⁶; a rigorous
+"no" would need lower bounds]. With pass 1's deletions counted as failures, even the best remaining half-state has
+a failure above 0.135.
 
 **18 cells, tube (1,1) (u = 3)** (`python3 game18.py nec 6 1 12 ρ1 ρ2`; `data/nec18.txt`):
 

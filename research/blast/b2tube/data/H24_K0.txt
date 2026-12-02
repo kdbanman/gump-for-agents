@@ -3,3 +3,5 @@
   iteration 1: |H| = 4095, max over H of m = 1.00000, deleting 609
 # integer run (certified deletion), started 07:59 UTC: python3 game18.py Hup 8 0 14 27/200 3/5 7/10 <scratch>/H24_K0_up.npy
 pass 1 (3313 s): |H| = 4095, max over H of the upper bound 1.000000, deleting 609
+pass 2 (2800 s): |H| = 3486, max over H of the upper bound 0.648199, deleting 3486
+H emptied: no good set at eps = 27/200 (upper bounds; floats would agree to 1e-6)
