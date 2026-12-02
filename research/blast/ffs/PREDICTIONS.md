@@ -128,3 +128,4 @@ Transplant of the dying state's face and layer 1, split by the rim: the outer ba
 39. The brute-force count of the d = 4 chain at 84 cells (`dr84`, about 400 deaths) lies above gump's 18.141 by more
     than 0.03: **50%**.
 40. skin(6) - skin(4) at 84 cells (brute counts) is below -0.03: **35%**; within +-0.05: **55%**.
+    (Not blind for 39: before writing it I had seen `dr84`'s first 101 deaths, 18.20 +- 0.10.)
