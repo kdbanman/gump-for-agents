@@ -485,3 +485,13 @@ Later the same day: the 84-cell figures on that plate's first new tile now come 
 rows on two programs and four controls" (`hull.skin84` replaces `hull.deep84`): +0.049 at four layers, +0.016 at
 five, +0.004 at six; the earlier 3 to 4% at five and six layers is withdrawn and the tile says so.
 
+## 2026-12-02 (evening): two outside reviews of the other session's work of 2026-12-02
+
+- Sources: `update-2026-12-02.json`, block `hull` gains `coins`, `score`, `warn`, `median`, `core` (CLAIMS FD1 to FD4; notebook
+  entry "How a face dies" refereed from outside); block `tubes` gains `front18`, `front30`, `frontgap` (CLAIMS FS1; notebook
+  entry on the front-sweep exponent).
+- `collect.py`: `out["beneath"]` and `out["wrap"]["w2"]` carry them.
+- Plates: `beneath.js` one new tile (the leverage and the coins' shortfall are one number) and one list item (how a face
+  dies, refereed); `wrap.js` one list item (a candidate floor for the long tubes' price).
+- The claim counts come from the tally: 238 claims.
+
