@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Writes research/audit/REVIEW-blast-skin.md from review.tmpl.md, filling every {X:tag} with the number that
+collect.py computes from rows.txt, so that the review's numbers are the rows'.  A tag without a row gives "(not run)".
+
+  python3 research/audit/blastskin/fill.py
+
+  {L:tag} {L8:tag}     ln tau of the watched face / of all faces, +- its counting error
+  {N:tag} {N8:tag}     the deaths behind it
+  {D:tag} {D8:tag}     ln tau minus gump's on the same vessel (84 cells: minus the anchor), errors in quadrature
+  {DI:tag} {DI8:tag}   84 cells: minus the independent control only (this directory's gump rows and the lead's)
+  {P1:tag} {P1C:tag}   death from one cell (cut descents kept / left out);  {DIPS:tag} {DEADL:tag} d ln against gump
+  {POP:tag} {CHI:tag} {CHI8:tag} {GEN:tag} {FRZ:tag} {SET:tag} {HAZ:tag}
+  {ANCHOR} {ANCHORI} {HULLEXP}
+"""
+import math, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import collect as C  # noqa: E402
+tags, pool = C.load()
+
+
+def pm(v, e, sign=False):
+    nd = 4 if e < 0.00995 else 3
+    return f'{v:{"+" if sign else ""}.{nd}f} ± {e:.{nd}f}'
+
+
+def tok(m):
+    x, t = m.group(1), m.group(2)
+    p = pool.get(t)
+    if p is None:
+        return '(not run)'
+    a8 = x.endswith('8')
+    if x in ('L', 'L8'):
+        v, e, dd = C.lt(p, a8); return pm(v, e)
+    if x in ('N', 'N8'):
+        return f'{C.lt(p, a8)[2]:,}'
+    if x in ('D', 'D8', 'DI', 'DI8'):
+        d = C.delta(pool, p, a8, x.startswith('DI'))
+        return pm(d[0], d[1], True) if d else '(no control)'
+    if x in ('P1', 'P1C'):
+        h = p['hit1'] - (p['chit1'] if x == 'P1C' else 0)
+        q = p['d'][0] / h
+        return f'{q:.4f} ± {math.sqrt(q * (1 - q) / h):.4f}'
+    if x in ('DIPS', 'DEADL'):
+        g = pool.get('gump_R' + p['R'])
+        if x == 'DIPS':
+            return f'{math.log(p["dips"] / p["E"] / (g["dips"] / g["E"])):+.4f}'
+        return f'{math.log(p["d"][0] / p["dips"] / (g["d"][0] / g["dips"])):+.4f}'
+    if x == 'POP':
+        return f'{p["popsum"] / p["E"]:.2f}'
+    if x in ('CHI', 'CHI8'):
+        return f'{C.chi2(p, a8):.1f} on {p["n"] - 1}'
+    if x == 'GEN':
+        return f'{p["gens"] / 1e6:.0f} M'
+    if x == 'FRZ':
+        return f'{p["frozen"]:,}'
+    if x == 'SET':
+        return f'{p["settled"]:,}'
+    if x == 'HAZ':
+        s = C.sym(p); tot = (sum(p['d'][:p['nf']]) if s else p['d'][0]) / p['E']; out = []
+        for a in sorted(p['age']):
+            E, d0, da = p['age'][a]; dd = da if s else d0
+            if dd >= 20:
+                out.append(f'{dd / E / tot:.3f} ± {1 / math.sqrt(dd):.3f}')
+        return ', '.join(out)
+    return m.group(0)
+
+
+def glob(m):
+    k = m.group(1)
+    if k == 'ANCHOR':
+        return pm(*C.control(pool, '13'))
+    if k == 'ANCHORI':
+        return pm(*C.control(pool, '13', True))
+    if k == 'HULLEXP':
+        E = sum(p['E'] for p in pool.values() if not p['R'].startswith('s'))
+        return f'{E / 1e11:.1f} × 10¹¹'
+    return m.group(0)
+
+
+s = open(os.path.join(HERE, 'review.tmpl.md')).read()
+s = re.sub(r'\{([A-Z0-9]+):([A-Za-z0-9_\-]+)\}', tok, s)
+s = re.sub(r'\{(ANCHOR|ANCHORI|HULLEXP)\}', glob, s)
+out = os.path.join(HERE, '..', 'REVIEW-blast-skin.md')
+open(out, 'w').write(s)
+left = re.findall(r'\(not run\)', s)
+print(f'wrote {os.path.normpath(out)}: {len(s.splitlines())} lines, {len(left)} numbers not run yet')
