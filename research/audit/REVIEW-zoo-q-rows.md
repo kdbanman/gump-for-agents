@@ -123,7 +123,7 @@ C for the negative.
 
 ## Q4
 
-**What is claimed** (NB 2026-11-11 phase study, line 260; `docs/WHAT-I-SEE.md` line 22): with survival 345, the rules
+**What is claimed** (NB 2026-11-12 "the chaotic state as a phase", line 260; `docs/WHAT-I-SEE.md` line 22): with survival 345, the rules
 B3, B34, B35, B345 sustain chaos on tori and "invade vacuum across {111} planes too (a 24-cube vacuum gap filled
 within 40 gens). No confinement, no octahedra." It is contrasted with T2: for min B ≥ 4 a {111} half-space that is dead
 stays dead, so a finite pattern stays in its diagonal hull.
