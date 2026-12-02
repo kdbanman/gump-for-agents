@@ -152,7 +152,8 @@ static inline double vpop(vec x) { long t = 0; for (int w = 0; w < W; w++) t += 
 static void bands_count(const long *age) {            /* call after step, before the lane loop */
   static vec *occ, *pocc, *E, *PE; static int first = 1;
   if (!occ) { occ = aligned_alloc(64, (size_t)2 * nbins * 64); pocc = aligned_alloc(64, (size_t)2 * nbins * 64); E = aligned_alloc(64, (size_t)nbins * 64); PE = aligned_alloc(64, (size_t)nbins * 64); }
-  vec cnt = (vec){0}; long nc = 0; for (int l = 0; l < NL; l++) if (age[l] + 1 > T0 + 1) { cnt[l >> 6] |= 1ULL << (l & 63); nc++; }
+  vec cnt = (vec){0}; long nc = 0; popcount(3); vec lo3 = lt_const(A / 10); popcount(4); vec lo4 = lt_const(A / 10);      /* lanes whose mid-slab is nearly dead are left out */
+  for (int l = 0; l < NL; l++) if (age[l] + 1 > T0 + 1 && !(((lo3[l >> 6] & lo4[l >> 6]) >> (l & 63)) & 1)) { cnt[l >> 6] |= 1ULL << (l & 63); nc++; }
   for (int f = 0; f < 2; f++) { vec *oc = occ + (size_t)f * nbins, *po = pocc + (size_t)f * nbins; const vec *x = a + (size_t)(f ? MLAY - 1 : 0) * A;
     memcpy(po, oc, (size_t)nbins * 64); memset(oc, 0, (size_t)nbins * 64);
     for (int c = 0; c < A; c++) oc[binof[f][c]] |= x[c];
@@ -167,6 +168,8 @@ static void bands_count(const long *age) {            /* call after step, before
 }
 static int lamA, lam0, dlam, nst, lam[MAXST];
 static double pilot_mu, pilot_sd;
+#define GUARD 840
+static vec *snap; static long nfrozen;
 #define MOVT 48
 static const char *movie_path; static long movie_max = 4000;
 
@@ -183,6 +186,11 @@ static double basin(long gens, int mode, pool *P, long *ncross_, long *deaths_, 
   for (long g = 0; g < gens + T0; g++) {
     step(); coins();
     if (mode == 0 && holes_on && g >= T0) bands_count(age);
+    if (mode == 0 && g % GUARD == 0) {                /* a lane whose whole state repeats after GUARD generations is frozen debris: restarted, not a death */
+      if (!snap) { snap = aligned_alloc(64, (size_t)n * 64); memset(snap, 0, (size_t)n * 64); }
+      vec df = (vec){0}; for (int i = 0; i < n; i++) { df |= a[i] ^ snap[i]; snap[i] = a[i]; }
+      if (g > 0) for (int l = 0; l < NL; l++) if (!((df[l >> 6] >> (l & 63)) & 1) && age[l] > GUARD) { nfrozen++; soup(l); age[l] = 0; armed[l] = 0; }
+    }
     if (mode == 0) { popcount(7); for (int l = 0; l < NL; l++) p7[l] = lanepop(l);
       if (g >= T0 && (g & 7) == 0) { for (int y = 0; y < MLAY; y++) { popcount(y); for (int l = 0; l < NL; l++) if (age[l] + 1 > T0) LYs[y] += lanepop(l); } for (int l = 0; l < NL; l++) if (age[l] + 1 > T0) LYn += 1; } }
     if (dh && mov) memcpy(fring + (size_t)(g % MOVT) * 2 * A, a, (size_t)2 * A * 64);
@@ -208,6 +216,7 @@ static double basin(long gens, int mode, pool *P, long *ncross_, long *deaths_, 
     printf("BASIN mode %d A %d L %d exposure %.6e deaths %ld (layer0 %ld layer7 %ld) pop_mean %.4f pop_sd %.4f", mode, A, Lr, E, deaths, d0, d7, mu, sd);
     if (deaths) printf(" lntau_face %.4f +- %.4f", log((mode == 0 ? 2 : 1) * E / (mode == 0 ? d0 + d7 : deaths)), 1 / sqrt((double)(mode == 0 ? d0 + d7 : deaths)));
     printf("\n");
+    if (mode == 0) printf("GUARD frozen lanes restarted (state repeats after %d generations) %ld\n", GUARD, nfrozen);
     if (mode == 0) { printf("LAYERS"); for (int y = 0; y < MLAY; y++) printf(" %.5f", LYs[y] / LYn / A); printf("\n"); }
     if (mode == 0 && holes_on) { printf("BANDS v %d %d loop2 %d nbins %d cells_per_bin", bandv[0], bandv[1], bandv[0] * bandv[0] + bandv[0] * bandv[1] + bandv[1] * bandv[1], nbins); for (int q = 0; q < 6 && q < nbins; q++) printf(" %d", bincnt[0][q]);
       printf(" lane_generations %.6e (x2 faces x nbins positions)\n", Nsamp);
