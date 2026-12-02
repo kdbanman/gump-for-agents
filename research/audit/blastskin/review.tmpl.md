@@ -136,16 +136,23 @@ below, with the Δ against the independent control beside it where it matters. S
 
 ## 3. 84 cells [measured; new]
 
-| row | region (cells replaced of 1,386) | deaths | ln τ | Δ against the anchor | Δ against the independent control |
-|---|---|---:|---|---|---|
+| row | cells replaced (of 1,386) | deaths | ln τ | Δ against the anchor | Δ against the independent control |
+|---|---:|---:|---|---|---|
+| gump, this directory [gump_R13] | 0 | {N8:gump_R13} | {L8:gump_R13} | | |
 | 8, d = 3 [S13_d3] | 264 | {N8:S13_d3} | {L8:S13_d3} | {D8:S13_d3} | {DI8:S13_d3} |
 | **8, d = 4** [B13_d4] | 114 | {N8:B13_d4} | {L8:B13_d4} | **{D8:B13_d4}** | {DI8:B13_d4} |
-| 8, d = 5 [B13_d5] | 36 | {N8:B13_d5} | {L8:B13_d5} | {D8:B13_d5} | {DI8:B13_d5} |
+| **8, d = 5** [B13_d5] | 36 | {N8:B13_d5} | {L8:B13_d5} | **{D8:B13_d5}** | {DI8:B13_d5} |
+| 8, d = 6 [B13_d6] | 6 | {N8:B13_d6} | {L8:B13_d6} | {D8:B13_d6} | {DI8:B13_d6} |
 | **A, d = 4** [A13_d4] | 234 | {N:A13_d4} | {L:A13_d4} | **{D:A13_d4}** | {DI:A13_d4} |
-| A, d = 5 [A13_d5] | 204 | {N:A13_d5} | {L:A13_d5} | {D:A13_d5} | {DI:A13_d5} |
+| the face and three layers over a bath, F [F13_d4] | 1,020 | {N:F13_d4} | {L:F13_d4} | {D:F13_d4} | {DI:F13_d4} |
 
-Seeds: B13_d4 χ² {CHI8:B13_d4}, B13_d5 {CHI8:B13_d5}, A13_d4 {CHI:A13_d4}. Hazard by the hull's age, B13_d4 (bins
-from 3 × 10⁴ generations up, ratio to the pooled rate): {HAZ:B13_d4}.
+Seeds: B13_d4 χ² {CHI8:B13_d4}, B13_d5 {CHI8:B13_d5}, A13_d4 {CHI:A13_d4}, gump {CHI8:gump_R13}. Hazard by the hull's age
+(bins from 3 × 10⁴ generations up, ratio to the pooled rate), B13_d4: {HAZ:B13_d4}; B13_d5: {HAZ:B13_d5}. No control
+enters the differences between coin rows: four layers minus six {DD8:B13_d4|B13_d6}, five minus six
+{DD8:B13_d5|B13_d6}, four minus five {DD8:B13_d4|B13_d5}; and the six-cell row is itself a control run through the
+coin code: against this directory's gump rows alone it reads {DD8:B13_d6|gump_R13}.
+
+@@READ84@@
 
 **Reading of the three sizes** [measured]:
 
