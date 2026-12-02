@@ -226,3 +226,8 @@ against the 12.64 seen.
     minus gump's 17.5387 above +0.04: **75%**; five layers within ± 0.04 of 17.5387: **75%**.
 | 32. 96-cell rerun within 2 own errors of 19.7405 / above 19.90 / pooled excess below 0.15 | 70% / 25% / 65% | **true** (19.872 ± 0.102) / **false** / **false** (+0.19 ± 0.08 by the ln of the mean rate, +0.23 by mean ln τ̂) |
 | 33. 84 cells: redraw ratio at j = 3 below 0.048 / flip-one ratio at j = 3 below 0.82 | 60% / 55% | **true** (0.032) / **false** (0.97 ± 0.05) |
+
+## Block 17 (08:28 UTC; before `qperturb.py` on the 96-cell tube's 100 death paths, layer-4 bias 0.4153)
+
+38. Redraw ratio at j = 2 (the state that fixes the boom) below its 84-cell value 0.050: **55%**; below the 63-cell
+    0.12: **85%**.
