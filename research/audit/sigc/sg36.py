@@ -9,7 +9,7 @@
     python3 sg36.py list LIST.json       own dedup key on a list of gun caps (the output of the review's enum7.py)
     python3 sg36.py all LIST.json [G] [SIGNALS]
                                          every distinct gun of the list, each signal (default E,N1,EE,U), classified
-                                         at generations G-12..G (default G = 600); writes all_G.json to the scratch
+                                         at generations G-12..G (default G = 600); writes all_G_SIGNALS.json to the scratch
     python3 sg36.py late LIST.json G2    the guns that `all` left unsettled under E, run to generation G2
     python3 sg36.py clock [N ...]        the line gun 723 + N units + end 70 with E alone: least period of the whole
                                          array and its onset (states compared); default: every even N from 80 to 120
@@ -268,14 +268,14 @@ def classify_all(listfile, G, sigs, only=None, tag=None):
         rows.append(r)
         if len(rows) % 100 == 0:
             print(f'   {len(rows)} guns, {time.time() - t0_:.0f} s', flush=True)
-    out = os.path.join(SCR, tag or f'all_{G}.json')
+    out = os.path.join(SCR, tag or f'all_{G}_{"-".join(sigs)}.json')
     json.dump(dict(list=listfile, G=G, ulo=ulo, rows=rows), open(out, 'w'))
     print(f'{len(rows)} guns x {sigs} at generations {G - 12}..{G} (train cut at unit {ulo}; units >= -76 exact); {time.time() - t0_:.0f} s; {out}')
     report(rows, sigs)
     return rows
 
 
-def late(listfile, G2, sig='E', src='all_600.json'):
+def late(listfile, G2, sig='E', src='all_600_E.json'):
     """The guns whose row in `src` is not settled (gun region or the units below it not periodic), run to G2."""
     guns, ids34 = distinct(listfile, False)
     rows = json.load(open(os.path.join(SCR, src)))['rows']
@@ -297,7 +297,7 @@ def late(listfile, G2, sig='E', src='all_600.json'):
     print('   periods over 12:', dict(sorted(Counter(r['period'] for r in out if r['period'] and r['period'] > 12).items())))
 
 
-def c37(listfile, src='all_600.json'):
+def c37(listfile, src='all_600_E.json'):
     guns, ids34 = distinct(listfile, False)
     d = json.load(open(os.path.join(SCR, src))); rows = d['rows']
     small = [r for r in rows if CMIN[r['n']] <= 37]
