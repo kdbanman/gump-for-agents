@@ -548,6 +548,8 @@ From the statements in `LT/ChCore.lean`, `LT/ChBalance.lean`, `LT/ChTop.lean`,
 
 ⟦I⟧ Items 1–13 are finite Fourier analysis and bookkeeping of sizes; nothing in them is specific to automorphic
 forms. All of the arithmetic is in item 15's hypotheses.
+⟦I⟧ The one-line descriptions of items 3, 7, 12 and 18 are taken from the names and from how the proofs I read
+use them, not from their statements, which I did not open.
 
 ## 9. The lattices, and where "divisibility ≤ size" is an inequality between a covolume and a norm
 
@@ -601,7 +603,7 @@ is a "signal" prime); `gain_g` says gains vanish at the two level primes. With
 (:218–222), and `QuotientSlopeBoundsWith` (`SWB/QuotientSlopeBoundsWith.lean:19`) is
 muM + Ga + Fo − Ee − Lo ≤ muN. The prime sum itself is there too: `vonMangoldtClassSum j t p =
 Σ_{i odd} max(0, a_t/p^i − wPart j t p i)` (:240), and `MAIN u = Σ_t (m·(phF(a_t) − a_t·logOm) − a_t·log T_u)`
-(:232), which is the right side of `DIV`. The heights a_t are integers `aT t` tied by `top_u` (:81) to the first
+(:232), which is the right side of `DIV`. The heights a_t are integers `aT t` tied by `top_u` (:85) to the first
 entry of a parameter `(hc τ).u` shifted by (k − 1)/2.
 ⟦I⟧ So "divisibility at inert primes" is, formally: the lattice Nu u is larger than the reference lattice M at
 the inert places by local exponents `gain j w`, one family per lift, so its covolume is smaller and its slope
