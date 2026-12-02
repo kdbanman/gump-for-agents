@@ -283,6 +283,15 @@ Theorem R, B, Lemma A, Proposition L and the successor's B* (threshold 1/9) corr
 (R given a quoted planar fact). The kagome row is not a hull face's edge row. A background loop (bntvwri32)
 snapshots and pushes every 20 s until about 07:55. Machine overloaded at 06:00 (load 24): agents told to cut back.
 
+**06:40 UTC: FABLE AT 0.94, all-model 0.53. I GO QUIET UNTIL THE RESET (11:00 UTC).** `b2drift` and `price` (the
+last Fable agents) stopped with TaskStop at 06:37; Opus successors continue in their directories. Every Opus agent
+is told to work until 11:05 and NOT to hand back before (each hand-back costs a Fable turn of mine): ffs-s, ffs2-s,
+ffsw-s, leanskin-s, ref-skin, b2tube-s, leanrow, ref-four, b2drift-s, price-s. Snapshot-and-push loop bhtplkze6 runs
+to about 08:38 (its end wakes me: restart it once, for two hours, and say nothing else).
+**After 11:00 UTC (new window; the standing rule returns: no big pushes):** read the hand-backs; one Opus integrator
+for REPORT.md, lean README, STATEMENTS, block 8 scores; `check.sh --mathlib --long`; a comment on PR 39; the owner.
+Results so far are summarised in my messages to the owner and in the lines above; nothing is in REPORT.md yet.
+
 Second-phase Lean agents (Opus): lean-thickness a4e16ed4e4f3a8c9b · lean-link a27ca9c827a98f418.
 
 Last-day blast, wave 1 (Opus, started 11:20 UTC 2026-11-24; they run in the background and each wakes this session
