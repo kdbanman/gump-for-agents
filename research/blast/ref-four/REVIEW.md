@@ -12,11 +12,15 @@ Referee `ref-four`, 2026-12-02. Program `rf.c` written from `reference/oracle.py
    (−0.1056, −0.0847, +0.0330, +0.0029) and δ on every link (to 1%). My Δ's run 0.8 σ below theirs on average over
    14 rows (the two gump references differ by 0.0019 ± 0.0028, i.e. 0.3 σ, and enter every row alike); `only1` is 2.5 σ below theirs on two seeds (raw ln τ
    10.1659 ± 0.0043 against their 10.1817 ± 0.0053: not resolved; their row is one seed).
-2. **Claim 2 does not reproduce: texture is worth something** [measured, 3 seeds each]: layers 0–2 reading the core
-   of layers ≥ 3 as it was 64 generations ago cost +0.185 ± 0.003, coins +0.203 ± 0.003: difference +0.017 ± 0.004
-   (4.9 σ; theirs +0.005 ± 0.007, 1.6 σ from mine). Coins at the chain's own density (0.423 instead of 0.4145) cost
-   the same as coins (+0.199 ± 0.005), so density is not the reason. Their own `U3cell` (memory, no spatial law,
-   +0.201) against `U3rnd` (spatial law, no memory, +0.188) points the same way.
+2. **Claim 2 does not reproduce: gump's spatial law is worth something, its memory nothing** [measured]: layers 0–2
+   reading the core of layers ≥ 3 as it was 64 generations ago cost +0.185 ± 0.003, coins +0.203 ± 0.003 (three
+   seeds each; difference +0.017 ± 0.004, 4.9 σ; theirs +0.005 ± 0.007). Split: a snapshot from a random past time,
+   the same for all cells (spatial law, no continuity), +0.179 ± 0.004, 5.1 σ below coins; each cell its own past at
+   its own delay (memory, no spatial law) +0.211 ± 0.005, at or slightly above coins; the two differ by
+   +0.032 ± 0.006 (5.7 σ; forecasts 36–38, committed first). Coins at the chain's own density (0.423, not 0.4145) cost
+   as coins do (+0.199 ± 0.005): density is not the reason. Their own rows show the same order with half the size
+   (`U3rnd` +0.188, `U3cell` +0.201); "neither memory nor in-plane structure nor density" should read "not memory,
+   not density; in-plane structure is worth about a tenth of the coins' excess".
 3. **The cliff in the face's answer (claim 4) is a count of two-step walks, and it softens with the face**
    [proved: counts and zeros; measured: values]. At R = 9 only 3 of the 9 core cells of layer 4 are at the tip of any
    face cell's two-generation cone; the other 6 answer exactly 0 at t = 2. Walks from the face: 36 into the core of
@@ -100,6 +104,8 @@ only4r                   —  +0.0123 ± 0.0030    +nan   8.0M 9.8315 ± 0.0022 
 E24c                     —  +0.0065 ± 0.0033    +nan   6.0M 9.8257 ± 0.0026  (2 seeds)
 E24r                     —  +0.0190 ± 0.0033    +nan   6.0M 9.8383 ± 0.0026  (2 seeds)
 U3hi                     —  +0.1991 ± 0.0045    +nan   3.0M 10.0183 ± 0.0040  (1 seed)
+U3rnd      +0.1880 ± 0.0050  +0.1790 ± 0.0044   -1.35   3.0M 9.9982 ± 0.0039  (1 seed)
+U3cell     +0.2010 ± 0.0050  +0.2111 ± 0.0045   +1.50   3.0M 10.0303 ± 0.0040  (1 seed)
 
 E24 − A4: mine +0.0254 ± 0.0036 (+7.0 σ from 0); theirs +0.0225 ± 0.004
 E24 − only4: mine +0.0188 ± 0.0034 (+5.5 σ from 0); theirs +0.0157 ± 0.004
@@ -112,6 +118,9 @@ only4c − only4r: mine -0.0075 ± 0.0031 (-2.4 σ from 0); theirs —
 E24c − E24r: mine -0.0125 ± 0.0036 (-3.4 σ from 0); theirs —
 U3hi − U3del64: mine +0.0138 ± 0.0047 (+2.9 σ from 0); theirs —
 U3 − U3hi: mine +0.0036 ± 0.0047 (+0.8 σ from 0); theirs —
+U3 − U3rnd: mine +0.0237 ± 0.0047 (+5.1 σ from 0); theirs +0.009 ± 0.007
+U3 − U3cell: mine -0.0084 ± 0.0047 (-1.8 σ from 0); theirs −0.004 ± 0.007
+U3cell − U3rnd: mine +0.0321 ± 0.0056 (+5.7 σ from 0); theirs +0.013 ± 0.007
 only3 / only4 = 29.4 (1σ range 19.2 .. 61.0); theirs 16 ± 4
 ```
 
@@ -128,8 +137,9 @@ only3 / only4 = 29.4 (1σ range 19.2 .. 61.0); theirs 16 ± 4
    face does not read** [measured; exact counts]: `collect.py` rows `only4c`, `only4r`, `only6`, `E24c`, `E24r`. With 36 of 42 core cells in another face's layer 3
    (`python3 -c "import sys; sys.path.insert(0,'research/blast/ref-four'); import fit; c,d,n,k=fit.hull(); print(sum(1 for p in k if min(d[p][1:])==3), len(k))"`),
    the single-layer costs at layers 4–6 (+0.006, +0.000, +0.009 mine) do not isolate the watched face's reading.
-3. **Claim 2 ("texture is worth nothing") is refuted at 4.9 σ** [measured]. `collect.py`: rows `U3` (3 seeds),
-   `U3del64` (3 seeds), `U3hi`. The README's test pooled eleven images against one coin row of ± 0.005.
+3. **Claim 2 ("texture is worth nothing") is refuted at 4.9–5.7 σ** [measured]. `collect.py`: rows `U3` (3 seeds),
+   `U3del64` (3 seeds), `U3hi`, `U3rnd`, `U3cell`. The README's test pooled eleven images of two kinds (with and
+   without the spatial law) against one coin row of ± 0.005; separated, the two kinds differ by 5.7 σ in my rows.
 4. **"Near-cancellation" reads a difference between two different perturbations** [measured + arithmetic]:
    `python3 research/blast/ref-four/scale.py -0.0007 0.0033` (mine) and without arguments (theirs).
 5. **"In step" is a uniform equal-time correlation** [measured]: `python3 research/blast/ref-four/delta.py
@@ -232,16 +242,17 @@ the 45-cell hull the tip p + 2·far is a coin of the d = 4 chain for only 3 of t
 | 33 | `only6` > 0 by ≥ 2 σ (0.5) | yes, barely (2.05 σ) |
 | 34 | two seeds: E24r − E24c > 0 by ≥ 2 σ (0.6) | yes (3.4 σ) |
 | 35 | two seeds: E24c within 2 σ of 0 (0.75) | yes, barely (1.97 σ) |
-| 36 | `U3rnd` below my pooled `U3` by ≥ 2 σ (0.6) | pending (row running) |
-| 37 | `U3cell` within 2 σ of my pooled `U3` (0.55) | pending (row running) |
-| 38 | `U3rnd` < `U3cell` (0.65) | pending (row running) |
+| 36 | `U3rnd` below my pooled `U3` by ≥ 2 σ (0.6) | yes (5.1 σ) |
+| 37 | `U3cell` within 2 σ of my pooled `U3` (0.55) | yes (−1.8 σ: slightly above coins) |
+| 38 | `U3rnd` < `U3cell` (0.65) | yes (5.7 σ) |
 
 ## Not checked
 
 - Claim 3 (62% of layer 3's effect in the 9.2% of time with ≤ 15 face cells; `NZD_EPOP`) and section 4 (`D31`,
   `D32`, `D312`, `G3`, `UD33`): not re-run.
-- Claim 2's other images (`U3del3`–`U3del128` except 64, `U3rnd`, `U3cell`, `U3twin`): only the 64-generation delay and
-  coins were re-run; the stale-read curves r_g and section 6's predictions from them.
+- Claim 2's other images (`U3del3`–`U3del128` except 64, `U3twin`; my `U3rnd`, `U3cell` use delays 64–127, theirs
+  up to 191): not re-run; nor the stale-read curves r_g and section 6's predictions from them. One seed each for
+  `U3del1`, `U3del2`, `U3hi`, `U3rnd`, `U3cell`.
 - The face-low regime of the answers beyond what `RF_DMG` prints (t ≤ 3); summed answers over 8–16 generations.
 - The 2D relative (`toy4.c`, section 9a) and the forcing rows (`NZD_PROP`).
 - Wrapped faces; 84 cells. The 63-cell hull: only the answer per cell and one d = 4 row.
