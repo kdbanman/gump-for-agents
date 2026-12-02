@@ -3126,6 +3126,15 @@ theorem hull3_pd_dice2 (x y : Fin (2 ^ (ofHull 3 1).A)) : (ofHull 3 1).Pd (ρB 9
 - **Meant to be:** The dice arm's certified surrogate is the product of gump's skin's one-cell marginals.
 - **Difference:** `(ofHull 3 1).Pd (ρB 9 ρ₁ ρ₂)` = `(Dice.hull 3).P ρ₁ ρ₂` entry for entry at the dice arm's own densities ρ₁ = 11/25, ρ₂ = 21/50 (kernel test `dcheck2`, through `pd_eq_faceP2`). So the chain whose lifetime `hull3_tau` certifies (ln τ ∈ (2.4837157463, 2.4837157464)) is the product chain of the skin with coins of those densities; the skin's own kernel is a different matrix (`hull1_ne`, `torus1_ne` show the difference on 3-cell faces; not computed on 9 cells). `torus113_pd_dice2`, `torus103_pd_dice2`: the two 9-cell tori.
 
+### `hull5_pd_dice2` (`mathlib/GumpMath/SkinMarg2More.lean`)
+
+```lean
+theorem hull5_pd_dice2 (x y : Fin (2 ^ (ofHull 5 1).A)) : (ofHull 5 1).Pd (ρB 18 Dice.ρ1 Dice.ρ2) x y = (Dice.hull 5).P Dice.ρ1 Dice.ρ2 ⟨x, hull5D.hA ▸ x.2⟩ ⟨y, hull5D.hA ▸ y.2⟩
+```
+
+- **Meant to be:** The same on larger faces.
+- **Difference:** `ofHull 5 1` (18 cells) against `Dice.hull 5`, `ofHull 7 1` (30 cells) against `Dice.hull 7` (`hull7_pd_dice2`), and `ofTorus 2 0 2 1` (12 cells) against `Dice.torus 2 0 2` (`torus202_pd_dice2`), at ρ₁ = 11/25, ρ₂ = 21/50; kernel checks of the tables only (no sum over states or coin patterns is evaluated).
+
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 
 ### `tape_run` (`Gump/Tape.lean`)
