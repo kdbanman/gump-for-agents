@@ -240,3 +240,7 @@ against the 12.64 seen.
 | 38. 96 cells: redraw ratio at j = 2 below 0.050 / below 0.12 | 55% / 85% | **true** (0.024) / **true** |
 | 36. 96 cells, second seed within 1.5 combined errors, row by row | 80% each | population/Φ 3.5 vs 3.4, one clone 32 vs 27, death share 4.3 vs 4.3, 16-clone bust 390 ± 200 vs 235 ± 108, exact e^−8 70 vs 78: **all true** |
 | 36. all rows at both sizes | 40% | **true**, with the 84-cell bust row exactly at the edge (1.50) |
+
+## Block 19 (09:18 UTC; `qperturb.py` on the second 96-cell seed, 215)
+
+40. Redraw ratio at j = 2 in [0.012, 0.05] (seed 213: 0.024): **75%**.
