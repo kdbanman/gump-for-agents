@@ -516,13 +516,12 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 ## State and next steps (successor, kept current; last update in the commit message)
 
 **Running** (two processes from this directory, the PI's limit from 07:00 UTC; deadline 11:05 UTC; outputs in
-`research/scratch/blast/ffsw/out2/`): (A) the second seed of the 96-cell q-paths, `ffsw 1 17 32 qpath 215 150000000 5
-0.40532,0.43402 100 20 32768 40 …` (log `slotA.log`; forecast 36); (B) the L-test's second batch at 84 cells (`ffsw 1
-4 28 ffsphi 24 12 5 0.40564,0.43455 2000000 100000 9 6 0.75`; the four-layer batch, seed 23, is done; forecast 37; log
-`chain4.log`), then `qperturb.py` on the 96-cell tube (forecast 38) and eight more 96-cell splitting replications
-(`ffsw 1 17 32 ffsphi 71 8 5 0.40533,0.43402 4000000 200000 12 9 0.75`, forecast 39; log `chain5.log`).
+`research/scratch/blast/ffsw/out2/`): sixteen more replications of the 96-cell splitting row, seeds 71 and 81, eight
+each (`ffsw 1 17 32 ffsphi 71 8 5 0.40533,0.43402 4000000 200000 12 9 0.75`, and 81; forecasts 39 and 41). When they
+end: pool all 28 replications by the ln of the mean rate (Result 1).
 
-**Done since the stop of 06:00 UTC:** the 96-cell q-paths ran from 07:00 to 07:55 (Results 5, 6).
+**Done since the stop of 06:00 UTC:** the 96-cell q-paths (two seeds), the second 84-cell seed, the coins under death
+paths, the perturbation tables at 84 and 96 cells, the few-deaths bias test, the 84-cell L-test's second batch.
 
 **To fold in what is running:** copy each finished output into `data/`; q-paths: `qpath.py`, `qfeat.py`, `qbound.py`,
 `qlook.py` as in "Reproduce" (second seeds: compare row by row with the first, then pool the deaths); the 96-cell
@@ -569,8 +568,7 @@ below that, so the floor is a resolution, not a value.
 
 - None of the brief's open numbers (120, 126, 132 cells, long tubes, wide faces beyond 126). Splitting above 84
   cells only on the 96- and 108-cell tubes, where its rows are biased as Result 1 explains; q-paths only up to 96 cells.
-- The q-paths are 300 deaths at 63 cells, 2 × 150 at 84, 100 (+ a second seed of 100, see "Running") at 96, one tube
-  lattice per size above 63; the window k + 20 stands for "before returning to the living state"; the caps of clone
+- The q-paths are 300 deaths at 63 cells, 2 × 150 at 84, 2 × 100 at 96, one tube lattice per size above 63; the window k + 20 stands for "before returning to the living state"; the caps of clone
   ladders come from clones drawn on the stored death-path states, not from runs of those ladders (the 16-clone bust
   ladder was implemented, `ffslook … LM LB`, but not run: one replication holding ten deaths' worth at 84 cells costs
   about 40 core-minutes, and its cap per step computed is about 2).
