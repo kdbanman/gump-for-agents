@@ -180,8 +180,8 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
   a level the living face exceeds 0.09% of the time), it stood at 33 one generation earlier and at 14 one generation
   later, and the face is empty 6 generations (median) after the peak (`dying.py` on the movie of
   `ffsw 1 4 21 brute 31 1000000 4 0.41573,0.40575 hist MOVIE`); so the whole descent takes about as long as a clone
-  needs to diverge, and the rare part (the over-full generation) comes in one step from an ordinary face.
-  The commitment table below says how early the death is decided.
+  needs to diverge, and the over-full generation comes in one step from an ordinary-looking face. Results 5–7 refine
+  this: the rarity is paid in the two generations before the over-full face is fixed, in the hidden layers.
 - The point of no return read from the stages (63 cells, λ_0 = 11 run): a first descent to ≤ 5, ≤ 3, ≤ 1 cells ends in
   death with probability 0.21, 0.46, 0.86.
 
