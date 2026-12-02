@@ -1,0 +1,4 @@
+hull 9 4: A=198 M=114; 150 random (x, w) lanes against oracle.step: 0 differ
+hull 9 4 MUTANT: A=198 M=114; 150 random (x, w) lanes against oracle.step: 14 differ
+hull 9 3: A=144 M=111; 150 random (x, w) lanes against oracle.step: 0 differ
+hull 9 3 MUTANT: A=144 M=111; 150 random (x, w) lanes against oracle.step: 20 differ

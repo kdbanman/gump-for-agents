@@ -49,6 +49,7 @@ def check(n, tmax, gen=None):
     viol = {}
     nbad = 0
     maxratio = 0.0
+    cases = {'E': 0, 'N': 0, 'N, a component reaches level 0': 0}
     for (W0, Call) in (gen if gen is not None else instances_exhaustive(n, tmax)):
         if True:
             W = evolve(n, W0, Call, tmax)
@@ -130,17 +131,21 @@ def check(n, tmax, gen=None):
                     viol['no holes'] = viol.get('no holes', 0) + 1
                 sumk += kA
             anyreach0 = any(any(r == 0 for (j, r) in A) for A in As)
+            cases[case] += 1
+            if case == 'N' and anyreach0:
+                cases['N, a component reaches level 0'] += 1
             if (case == 'E' or not anyreach0 or tmax == 8 * n) and sumk < min(len(D), n / 2):
                 viol['sum k_A >= min(|D|, n/2)'] = viol.get('sum k_A >= min(|D|, n/2)', 0) + 1
     print(f'n={n} tmax={tmax}: {nbad} bad (W_0, closure) instances checked; violations {viol or "none"}; '
-          f'largest l_A/k_A (cases where 14 k_A is claimed) = {maxratio:.2f}')
+          f'largest l_A/k_A (cases where 14 k_A is claimed) = {maxratio:.2f}; cases {cases}')
     return sum(viol.values())
 
 
 if __name__ == '__main__':
     if sys.argv[1] == 'rand':     # lemmaP.py rand n N seed : t = 8n levels (the s_1 of Lemma P), random closures
         n, N, seed = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
-        v = check(n, 8 * n, instances_random(n, 8 * n, N, [0.3, 0.45, 0.6], seed))
+        qs = [float(a) for a in sys.argv[5].split(',')] if len(sys.argv) > 5 else [0.3, 0.45, 0.6]
+        v = check(n, 8 * n, instances_random(n, 8 * n, N, qs, seed))
     else:
         v = check(int(sys.argv[1]), int(sys.argv[2]))
     print('PASS' if v == 0 else 'FAIL')

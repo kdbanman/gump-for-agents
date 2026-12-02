@@ -62,8 +62,8 @@ claim 6). Over L ≤ 13 the per-cell step of ln τ is still falling at every den
 √B = 1/(z(1−u)), this is z(1 − u) ≥ 1 + u², i.e. **ε ≤ u(1 − u)/(1 + u²)**, u = εz (and then κf = √(κA) < 1 at the
 double root). The maximum over u is at u² + 2u − 1 = 0, u = √2 − 1, value **(√2 − 1)/2 = 0.207107**. At given ε the
 best rate is ln z*, z* = u*/ε, u* = (1 + √(1 − 4ε(1+ε)))/(2(1+ε)): ε = 1/5 gives z* = 5/2 (the author's); ε = 1/10
-gives ln z* = 2.0728 (author 2.0669). Checks: bisection over a (z, f) grid of 3000 × 1500 points puts the last
-certified ε at 0.2071063; in exact rationals ε = 41/200 has the certificate (z, f) = (903/500, 23/5) and
+gives ln z* = 2.0728 (author 2.0669). Checks: `python3 cert.py range` (65 s; `data/cert_range.txt`): bisection over a
+(z, f) grid of 3000 × 1500 points puts the last certified ε at 0.2071063; in exact rationals ε = 41/200 has the certificate (z, f) = (903/500, 23/5) and
 (1/(2ε), 5) is valid at 199/1000, invalid at 201/1000 (`python3 cert.py`, `data/cert.txt`). So Theorem 1′ gives an
 exponential lifetime for ε < 0.20711; the author's "no certificate for ε ≥ 0.21" is right.
 
@@ -150,7 +150,7 @@ so no computation described decides it. The author says so.
 **T-R3. What S would give.** If S held at u = 16, T = 90 with ε = 0.044: x(0.044) = 12.80 (§6 says 12), rate
 ln x/32 = 0.0797 per unit of length (against the measured 0.67–0.69), and the Corollary's bound
 n ln x − ln 4(n+1) + ln T − ln(ln 2 + 3L(⌈L/2⌉ + 5) ln(1/α)) is −2.68, −1.18, 0.60, 2.53 at L = 64, 96, 128, 160
-units: vacuous below 128 units (384 cells) (one-liner with `vB.xof`, in this report's command list below).
+units: vacuous below 128 units (384 cells) (command in the list at the end).
 
 ---
 
@@ -189,8 +189,8 @@ Not checked: (PF) itself (quoted from Kesten); the circuit count 2·3^ℓ (the s
 
 ## Commands for numbers quoted only in the text
 
-- F-R1 bisection: in `cert.py`'s directory, the one-liner `python3 -c "…"` of this review's history is not kept;
-  `python3 cert.py` holds the exact-rational witnesses (41/200; 199/1000; 201/1000).
+- F-R1: `python3 cert.py range` (analytic maximum, grid bisection, best rates); `python3 cert.py` (exact-rational
+  witnesses 41/200, 199/1000, 201/1000).
 - T-R3: `python3 -c "import math, vB; x=vB.xof(0.044); print(x, [round(n*math.log(x)-math.log(4*(n+1))+math.log(90)-math.log(math.log(2)+3*32*n*(16*n+5)*math.log(31250/2541)),2) for n in range(2,6)])"`.
 
 ## Not checked (all three)
