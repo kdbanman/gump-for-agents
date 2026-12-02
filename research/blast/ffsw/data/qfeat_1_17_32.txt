@@ -1,0 +1,22 @@
+(1,17),(0,32) A = 96: 2900 states (k >= 3, face alive two generations ahead); ln q: sd 3.987; residual sd 1.102; R^2 0.924
+  fitted ln q in [-12, -8):  2247 states, mean measured ln q  -10.93, residual sd 0.93
+  fitted ln q in [-8, -6):    63 states, mean measured ln q   -5.51, residual sd 2.31
+  fitted ln q in [-6, -4):    67 states, mean measured ln q   -3.89, residual sd 2.26
+  fitted ln q in [-4, -2):   125 states, mean measured ln q   -2.63, residual sd 1.69
+  fitted ln q in [-2, -1):   122 states, mean measured ln q   -1.35, residual sd 1.12
+  fitted ln q in [-1, 0.5):   256 states, mean measured ln q   -0.51, residual sd 0.68
+features: 1, n0, n1, n2, n3, n4, n0+, n1+, n2+, n0++, phi+, big+, phi++, big++, squares of the first nine (all populations / A)
+coef = {3.69469, -5.7729, 11.3779, 1.78558, -2.68934, 4.86075, 8.99849, -15.3886, -18.9201, -32.0344, 7.3239, -1.72965, -41.2816, 1.20395, 5.1942, -13.5941, -2.85408, 4.15404, -5.81004, -9.99524, 18.3339, 23.8465, 58.5058}
+  corr(ln q, n0    ) = -0.636
+  corr(ln q, n1    ) = -0.392
+  corr(ln q, n2    ) = -0.189
+  corr(ln q, n3    ) = -0.081
+  corr(ln q, n4    ) = -0.008
+  corr(ln q, n0+   ) = -0.740
+  corr(ln q, n1+   ) = -0.441
+  corr(ln q, n2+   ) = -0.185
+  corr(ln q, n0++  ) = -0.836
+  corr(ln q, phi+  ) = -0.745
+  corr(ln q, big+  ) = -0.690
+  corr(ln q, phi++ ) = -0.836
+  corr(ln q, big++ ) = -0.783
