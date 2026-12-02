@@ -441,6 +441,13 @@ The brief's alternatives, against the findings above:
   boom — a period-two swing that grows into the over-full face. And path-space samplers of the dice (`research/blast/noisy/`, `split-hull/`), which reached ± 0.010 on the
   84-cell hull face with about a thousand replications, limited by a heavy-tailed law of single replications.
 
+**Bearing on the owner's note about isolation (`docs/OWNER-JOURNAL.md`, 2026-11-15) [measured].** The lifetime of a
+wrapped face does not care whether layers 5 and below are rule or coins (five real layers are gump to ± 0.025 at 84
+cells), yet a given death cares enormously about the exact arrangement of layer 4 at the moment the boom is fixed:
+replacing that one layer by coins of the same density divides the death chance by 8, 20, 41 at 63, 84, 96 cells.
+"Different trajectory, same statistics" made into numbers: the deep layers are interchangeable in law and decisive
+in the instance.
+
 ## Result 8. The loop² 9 tubes by `dens` measure firewalls, not face deaths [measured; the reading conjectured, then forecast]
 
 Gump on the slab (3,0),(0,D), D = 7, 8, 9, 10 (63, 72, 81, 90 cells; shortest loop² 9), `ffsw 3 0 D dens SEED GENS`
