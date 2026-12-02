@@ -3,6 +3,9 @@
 
     python3 sg41.py orc        the review's three scenarios: my stepper against reference/oracle.py at EVERY generation
                                (a box where nothing wraps), then the same statements the review prints
+    python3 sg41.py inside [k j [pad]]
+                               an inside placement in which the line's cells outlive the CALL (default d^5 f, reader
+                               on the last d), on the oracle at every generation to 402
     python3 sg41.py reader | stand | seq | write | lineread
                                the review's five tables with my stepper, printed in the format of
                                research/audit/signals9/out/coexist_*.txt so that `diff` is the comparison
@@ -238,11 +241,11 @@ def cmd_lineread():
     print(f'# {len(table)} runs ({len(rg) + len(lg)} words x (the empty wire + 17 offsets of d^3 f)); store and line restored in {nrest}; the line differs from the free line in 0/0 cells in {nz} of those')
 
 
-def play_both(name, start, ops, T_):
+def play_both(name, start, ops, T_, pad=12):
     """My stepper and oracle.step in lockstep, compared at every generation; ops {t: (keys removed, keys made)}."""
     t0 = time.time()
     reach = [q for r, m in ops.values() for q in list(S.dec(r)) + list(S.dec(m))]
-    bx = S.Box(list(S.dec(start)), reach=reach); K = start; out = {}; same = True
+    bx = S.Box(list(S.dec(start)), reach=reach, pad=pad); K = start; out = {}; same = True
     for g in range(T_ + 1):
         if g in ops:
             r, m = ops[g]
@@ -291,6 +294,17 @@ def cmd_orc():
     U = w - 6; fixed = S.union(LINE, reader(U)); K, dis = disjoint_union(wire(W(4)), LINE, reader(U)); assert dis
     st = play_both('(c) d^4 f armed, reader at w-6 (left of the line): a CALL', K, {0: (e, CALL)}, 120)
     print(f'      t = 120: {len(st[120])} cells (start {len(K)}); line {"ok" if S.has(st[120], LINE) else "changed"}; reader {"ok" if S.has(st[120], reader(U)) else "changed"}')
+
+
+def cmd_inside():
+    """One of the three inside placements in which the line outlives the CALL, on the oracle: d^5 f, the reader on the
+    last d (w + 4), CALL at 0; my stepper against oracle.step at every generation to 402."""
+    e = S.enc([]); k, j = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (5, 4)
+    U = w + j; K, dis = disjoint_union(wire(W(k)), LINE, reader(U)); assert dis and stands(K)
+    st = play_both(f'd^{k} f armed, reader at w+{j}, a CALL', K, {0: (e, CALL)}, 402, pad=int(sys.argv[4]) if len(sys.argv) > 4 else 30)
+    for t in (400, 402):
+        print(f'      t = {t}: {len(st[t])} cells (start {len(K)}); all 162 cells of the line present: {S.has(st[t], LINE)}; reader present: {S.has(st[t], reader(U))}; '
+              f'store wire\'s letters: {rle(letters(st[t]))}')
 
 
 if __name__ == '__main__':
