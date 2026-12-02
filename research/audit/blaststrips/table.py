@@ -105,6 +105,10 @@ for b in chi:
     print(f'   chi2 mine against theirs, booking {b}: {chi[b][0]:.1f} on {chi[b][1]} rows; without prism_5_3 and slab_4_0_3 '
           f'(theirs high by settled lanes, review section 1): {chi[b][0] - chiex[b][0]:.1f} on {chi[b][1] - chiex[b][1]}')
 print('   (the two bookings of a row share most of their deaths: the two chi2 are not independent)')
+off = [(lt(pool[v], 't3')[0] - THEIRS[v][2], lt(pool[v], 't3')[1] ** 2 + THEIRS[v][3] ** 2) for v in names
+       if v in THEIRS and v not in ('prism_5_3', 'slab_4_0_3')]
+print(f'   common offset, booking wall, without those two rows: mine - theirs = {sum(d / e for d, e in off) / sum(1 / e for d, e in off):+.4f} ± '
+      f'{1 / math.sqrt(sum(1 / e for d, e in off)):.4f} (weighted mean); mine is the higher on {sum(d > 0 for d, e in off)} of {len(off)} rows')
 
 # agent rim's nine strips (all first deaths), as quoted in strips/table.py
 RIM = {'prism_7_3': (8.1447, 0.0015), 'prism_7_4': (11.0912, 0.0032), 'prism_7_5': (13.8608, 0.0082), 'prism_7_6': (16.4735, 0.0264),
@@ -239,6 +243,20 @@ print('  closed tubes of the same girth, row price (lead\'s table): '
       + '; '.join(f'girth {g}, {a}->{a + 1}: {(LEAD[tuple(sorted((g, a + 1)))][0] - LEAD[tuple(sorted((g, a)))][0]) / (3 * g):.4f} ± '
                   f'{math.hypot(LEAD[tuple(sorted((g, a + 1)))][1], LEAD[tuple(sorted((g, a)))][1]) / (3 * g):.4f}'
                   for g, a in [(4, 4), (4, 5), (4, 6), (5, 5), (5, 6), (6, 6)]))
+
+def closedmix(a, b):
+    """mixed difference of closed faces (a -> a+1, b -> b+1) / 3 from the lead's table, with its error"""
+    co = {}
+    for c, k in [(1, (a + 1, b + 1)), (-1, (a + 1, b)), (-1, (a, b + 1)), (1, (a, b))]:
+        k = tuple(sorted(k)); co[k] = co.get(k, 0) + c
+    return sum(c * LEAD[k][0] for k, c in co.items()) / 3, math.sqrt(sum((c * LEAD[k][1]) ** 2 for k, c in co.items())) / 3
+
+
+print('  closed faces, mixed difference (lead\'s table): ' + '; '.join(f'({a}->{a + 1}, {b}->{b + 1}): {fm(closedmix(a, b))}' for a, b in [(4, 4), (4, 5), (5, 5)]))
+for (w, L), (a, b) in [((4, 4), (4, 4)), ((4, 5), (4, 5)), ((5, 4), (4, 5))]:
+    t = comb([(1, S(w + 1, L + 1, 'pooled')), (-1, S(w + 1, L, 'pooled')), (-1, S(w, L + 1, 'pooled')), (1, S(w, L, 'pooled'))], 3)
+    c = closedmix(a, b)
+    if t: print(f'    strip (rows {w}->{w + 1}, L {L}->{L + 1}) minus closed ({a}->{a + 1}, {b}->{b + 1}): {t[0] - c[0]:+.4f} ± {math.hypot(t[1], c[1]):.4f}')
 
 print('\n== G. strips/PREDICTIONS.md (blocks A and B) against the rows: forecast | theirs | mine | pooled; miss in units of the forecast band')
 

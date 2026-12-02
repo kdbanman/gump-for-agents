@@ -26,9 +26,9 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 | the chain; gump's density by depth | 0.4301, 0.4094, 0.4149, 0.4166, 0.4157 | 0.4301, 0.4094, 0.4149, 0.4166, 0.4157 | **stands** [measured] |
 | d = 1 | +0.564 ± 0.009 / +1.186 ± 0.037 | +0.5640 ± 0.0034 / (not run) | **stands** |
 | d = 2 | +0.342 ± 0.008 / +0.694 ± 0.029 | +0.3433 ± 0.0030 / (not run) | **stands** |
-| d = 3 | +0.169 ± 0.008 / +0.295 ± 0.023 | A: +0.1633 ± 0.0028 / +0.3075 ± 0.0091; 8: +0.1665 ± 0.0011 / +0.3153 ± 0.0055 / +0.460 ± 0.027 | **stands**; 84 cells is new |
-| d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: +0.0009 ± 0.0013 / +0.0177 ± 0.0062 / +0.002 ± 0.028; 8: +0.0031 ± 0.0006 / +0.0197 ± 0.0046 / +0.050 ± 0.014 | **the rows stand, the reading does not**: an excess their errors hid, resolved here and growing with the face |
-| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | 63 cells: (not run) (A), +0.0006 ± 0.0046 (8); 84 cells: +0.033 ± 0.013 (8) | not resolved from zero at 63 or 84 cells |
+| d = 3 | +0.169 ± 0.008 / +0.295 ± 0.023 | A: +0.1633 ± 0.0028 / +0.3075 ± 0.0091; 8: +0.1665 ± 0.0011 / +0.3153 ± 0.0055 / +0.461 ± 0.027 | **stands**; 84 cells is new |
+| d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: +0.0009 ± 0.0013 / +0.0177 ± 0.0062 / +0.017 ± 0.023; 8: +0.0031 ± 0.0006 / +0.0197 ± 0.0046 / +0.051 ± 0.013 | **the rows stand, the reading does not**: an excess their errors hid, resolved here and growing with the face |
+| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | 63 cells: (not run) (A), +0.0006 ± 0.0046 (8); 84 cells: +0.035 ± 0.013 (8) | not resolved from zero at 63 or 84 cells |
 | bias ± 0.01 at d = 4 changes nothing | 45: +0.003, +0.001 ± 0.004; 63 (+0.01): +0.019 ± 0.021 | 45: (not run), (not run); 63: not run | **stands** at ± 0.01; not at ± 0.05 (below) |
 | death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | 0.7718 ± 0.0005 / 0.7683 ± 0.0019 against 0.7717 ± 0.0004 / 0.7745 ± 0.0037 | **stands** to ± 0.005 |
 | the wrapped face agrees | +0.003 ± 0.005 / +0.029 ± 0.023 | +0.0633 ± 0.0017 / +0.0559 ± 0.0070 | **does not stand**: their 45-cell reference holds settled hulls that never die |
@@ -36,12 +36,12 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 | density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | +0.675 ± 0.017 / +0.532 ± 0.016 | **stands** |
 
 **The answer to "threshold or slow decay": a decay, steep in depth and growing with the face** [measured]. With
-four real layers under every face the excess is +0.0031 ± 0.0006, +0.0197 ± 0.0046, +0.050 ± 0.014 at 45, 63, 84 cells; with three,
-+0.1665 ± 0.0011, +0.3153 ± 0.0055, +0.460 ± 0.027. The fourth real layer divides the excess by 53 ± 10, 16 ± 4
-and 9 ± 3 at the three sizes; at four layers one size step multiplies it by 6 ± 2 and then by
-2.5 ± 0.9 (at three layers by 1.9 ± 0.0 and 1.5 ± 0.1). At 84 cells four layers leave
-+0.050 ± 0.014 (against controls independent of the other session: +0.065 ± 0.019); five leave +0.033 ± 0.013
-(+0.048 ± 0.018).
+four real layers under every face the excess is +0.0031 ± 0.0006, +0.0197 ± 0.0046, +0.051 ± 0.013 at 45, 63, 84 cells; with three,
++0.1665 ± 0.0011, +0.3153 ± 0.0055, +0.461 ± 0.027. The fourth real layer divides the excess by 53 ± 10, 16 ± 4
+and 9 ± 2 at the three sizes; at four layers one size step multiplies it by 6 ± 2 and then by
+2.6 ± 0.9 (at three layers by 1.9 ± 0.0 and 1.5 ± 0.1). At 84 cells four layers leave
++0.051 ± 0.013 (against controls independent of the other session: +0.068 ± 0.017); five leave +0.035 ± 0.013
+(+0.051 ± 0.017).
 
 ## What was claimed
 
@@ -81,7 +81,7 @@ a small excess at d = 4 that grows is not excluded.
 - **Settled and frozen hulls**: a hull identical to itself 840 generations before (no coins), or whose watched face is
   identical to itself 840 or 792 generations before (coins; every period up to 12 divides one of the two), is replaced
   by a soup and is not a death. **On the hull this never fired**: `settled` and `frozen` are 0 in every hull row
-  (4.9 × 10¹¹ hull-generations in all). On wrapped faces it decides the answer (section 7).
+  (8.1 × 10¹¹ hull-generations in all). On wrapped faces it decides the answer (section 7).
 
 **Validation** [measured; `sh research/audit/blastskin/run.sh check`, output in `blastskin/validate_out.txt`; then
 `validate.py darts`, `validate.py slab`]. (1) Coins off: `sk` = `reference/oracle.py` on every cell, 4 hulls × 1,200
@@ -103,11 +103,11 @@ counter equals the per-cell counts. (5) The darts mode and the wrapped-face vess
 |---|---|---:|---|
 | 45-cell hull [gump_R9] | 9.8202 ± 0.0004 | 6,121,470 | 9.8177 ± 0.0036; referee 9.8190 ± 0.0026 |
 | 63-cell hull [gump_R11] | 13.6365 ± 0.0036 | 78,234 | 13.633 ± 0.001 (the project's) |
-| 84-cell hull [gump_R13] | 18.137 ± 0.043 | 544 | 18.141 ± 0.005 (the project's) |
+| 84-cell hull [gump_R13] | 18.119 ± 0.017 | 3,324 | 18.141 ± 0.005 (the project's) |
 
 At 84 cells the lead's rows of 2026-11-18 (another program, `research/audit/blastnoisy/data/brute/b13_M0_s130{0,4}.txt`,
-4,968 deaths) pooled with this directory's give 18.124 ± 0.013 ("independent control": nothing in it comes from the other
-session); its weighted mean with the quoted 18.141 ± 0.005 is **18.1389 ± 0.0047**, the control used for every 84-cell Δ
+4,968 deaths) pooled with this directory's give 18.121 ± 0.011 ("independent control": nothing in it comes from the other
+session); its weighted mean with the quoted 18.141 ± 0.005 is **18.1375 ± 0.0046**, the control used for every 84-cell Δ
 below, with the Δ against the independent control beside it where it matters. Seeds: χ² 2.3 on 2 (45 cells),
 0.0 on 0 (63).
 
@@ -139,18 +139,18 @@ below, with the Δ against the independent control beside it where it matters. S
 
 | row | cells replaced (of 1,386) | deaths | ln τ | Δ against the anchor | Δ against the independent control |
 |---|---:|---:|---|---|---|
-| gump, this directory [gump_R13] | 0 | 544 | 18.137 ± 0.043 | | |
-| 8, d = 3 [S13_d3] | 264 | 1,371 | 18.599 ± 0.027 | +0.460 ± 0.027 | +0.475 ± 0.030 |
-| **8, d = 4** [B13_d4] | 114 | 6,199 | 18.189 ± 0.013 | **+0.050 ± 0.014** | +0.065 ± 0.019 |
-| **8, d = 5** [B13_d5] | 36 | 6,302 | 18.172 ± 0.013 | **+0.033 ± 0.013** | +0.048 ± 0.018 |
-| 8, d = 6 [B13_d6] | 6 | 3,155 | 18.171 ± 0.018 | +0.032 ± 0.018 | +0.047 ± 0.022 |
-| **A, d = 4** [A13_d4] | 234 | 1,355 | 18.141 ± 0.027 | **+0.002 ± 0.028** | +0.017 ± 0.030 |
+| gump, this directory [gump_R13] | 0 | 3,324 | 18.119 ± 0.017 | | |
+| 8, d = 3 [S13_d3] | 264 | 1,371 | 18.599 ± 0.027 | +0.461 ± 0.027 | +0.478 ± 0.029 |
+| **8, d = 4** [B13_d4] | 114 | 6,199 | 18.189 ± 0.013 | **+0.051 ± 0.013** | +0.068 ± 0.017 |
+| **8, d = 5** [B13_d5] | 36 | 6,302 | 18.172 ± 0.013 | **+0.035 ± 0.013** | +0.051 ± 0.017 |
+| 8, d = 6 [B13_d6] | 6 | 3,155 | 18.171 ± 0.018 | +0.033 ± 0.018 | +0.050 ± 0.021 |
+| **A, d = 4** [A13_d4] | 234 | 2,004 | 18.155 ± 0.022 | **+0.017 ± 0.023** | +0.034 ± 0.025 |
 
-Seeds: B13_d4 χ² 0.2 on 1, B13_d5 0.2 on 1, A13_d4 0.8 on 1, gump 0.0 on 0. Hazard by the hull's age
+Seeds: B13_d4 χ² 0.2 on 1, B13_d5 0.2 on 1, A13_d4 1.6 on 2, gump 0.2 on 1. Hazard by the hull's age
 (bins from 3 × 10⁴ generations up, ratio to the pooled rate), B13_d4: 1.006 ± 0.140, 1.038 ± 0.082, 1.078 ± 0.044, 0.981 ± 0.030, 1.005 ± 0.020, 0.996 ± 0.024, 0.879 ± 0.084; B13_d5: 1.055 ± 0.135, 0.933 ± 0.085, 0.955 ± 0.046, 1.018 ± 0.029, 0.990 ± 0.020, 1.013 ± 0.024, 1.061 ± 0.085. No control
 enters the differences between coin rows: four layers minus six +0.018 ± 0.022, five minus six
 +0.001 ± 0.022, four minus five +0.016 ± 0.018; and the six-cell row is itself a control run through the
-coin code: against this directory's gump rows alone it reads +0.034 ± 0.046.
+coin code: against this directory's gump rows alone it reads +0.052 ± 0.025.
 
 @@READ84@@
 
@@ -158,22 +158,22 @@ coin code: against this directory's gump rows alone it reads +0.034 ± 0.046.
 
 | real layers under every face | 45 cells | 63 cells | 84 cells |
 |---|---|---|---|
-| 3 | +0.1665 ± 0.0011 | +0.3153 ± 0.0055 | +0.460 ± 0.027 |
-| 4 | +0.0031 ± 0.0006 | +0.0197 ± 0.0046 | +0.050 ± 0.014 |
-| 5 | (no cell left) | +0.0006 ± 0.0046 | +0.033 ± 0.013 |
+| 3 | +0.1665 ± 0.0011 | +0.3153 ± 0.0055 | +0.461 ± 0.027 |
+| 4 | +0.0031 ± 0.0006 | +0.0197 ± 0.0046 | +0.051 ± 0.013 |
+| 5 | (no cell left) | +0.0006 ± 0.0046 | +0.035 ± 0.013 |
 | cells replaced at 3 / 4 / 5 layers | 36 / 6 / 0 | 114 / 36 / 6 | 264 / 114 / 36 |
 
 - **Four layers are not a threshold.** The excess at four layers is resolved at each size and grows with the face:
-  by a factor 6 ± 2 from 45 to 63 cells and 2.5 ± 0.9 from 63 to 84. **A growing excess is
+  by a factor 6 ± 2 from 45 to 63 cells and 2.6 ± 0.9 from 63 to 84. **A growing excess is
   seen.**
 - **It is a steep decay in depth, and less steep on the larger face**: the fourth real layer divides the excess by
-  53 ± 10 (45 cells), 16 ± 4 (63), 9 ± 3 (84).
+  53 ± 10 (45 cells), 16 ± 4 (63), 9 ± 2 (84).
 - In the eight-face rows at four layers and more the excess per replaced cell is the same to within its errors:
-  5.2 ± 1.0, 5.5 ± 1.3 and 4.4 ± 1.2 × 10⁻⁴ at four layers (6, 36, 114 cells replaced), 1.0 ± 7.7 and
-  9.2 ± 3.7 × 10⁻⁴ at five (6, 36 cells) [measured]. At three layers it is ten times that and not constant
-  (46.2 ± 0.3, 27.7 ± 0.5, 17.4 ± 1.0 × 10⁻⁴). [Conjectured: if 5 × 10⁻⁴ a cell continued, a four-layer skin
+  5.2 ± 1.0, 5.5 ± 1.3 and 4.5 ± 1.2 × 10⁻⁴ at four layers (6, 36, 114 cells replaced), 1.0 ± 7.7 and
+  9.6 ± 3.7 × 10⁻⁴ at five (6, 36 cells) [measured]. At three layers it is ten times that and not constant
+  (46.2 ± 0.3, 27.7 ± 0.5, 17.5 ± 1.0 × 10⁻⁴). [Conjectured: if 5 × 10⁻⁴ a cell continued, a four-layer skin
   would be +0.13 off at 108 cells (264 cells replaced) and +0.25 at 135 (510).]
-- Column A at 84 cells (+0.002 ± 0.028) has an eighth of the deaths; it agrees with the eight-face row and does not by
+- Column A at 84 cells (+0.017 ± 0.023) has an eighth of the deaths; it agrees with the eight-face row and does not by
   itself separate the excess from zero.
 
 ## 4. The coins' bias at d = 4 [measured]
@@ -202,7 +202,7 @@ reproduces their 0.7717; with those left out gump reads 0.7774 ± 0.0004 at 45 c
 | 45 cells, 8, d = 4 (face 0) | 0.7716 ± 0.0004 | | +0.0018 | -0.0038 |
 | 63 cells, A, d = 4 | 0.7683 ± 0.0019 | 0.7745 ± 0.0037 | +0.0012 | -0.0195 |
 | 63 cells, 8, d = 4 (face 0) | 0.7651 ± 0.0031 | | +0.0008 | -0.0216 |
-| 84 cells, 8, d = 4 (face 0) | 0.7843 ± 0.0132 | 0.7248 ± 0.0428 | -0.0012 | -0.2107 |
+| 84 cells, 8, d = 4 (face 0) | 0.7843 ± 0.0132 | 0.7961 ± 0.0170 | -0.0007 | -0.1480 |
 
 "Death from one cell is gump's" stands to ± 0.005. The referee's finding (dips 0.46% more frequent at 45 cells, each
 less deadly) is reproduced (+0.0044, -0.0043). At 63 cells the excess of section 2 sits in the deadliness
@@ -220,13 +220,13 @@ this directory's short gump row only (79 deaths of face 0) and says nothing.
    generations: 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.003; B9_d4: 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.001, 0.997 ± 0.003; B11_d4: 1.016 ± 0.034, 0.995 ± 0.022, 0.995 ± 0.012, 1.004 ± 0.007, 0.999 ± 0.005, 0.997 ± 0.005, 1.016 ± 0.012. The 63-cell control has
    1.031 ± 0.040, 1.055 ± 0.025, 1.006 ± 0.014, 1.005 ± 0.009, 1.003 ± 0.006, 0.990 ± 0.006, 0.997 ± 0.015: its second bin is two errors high and is the largest departure seen.
 3. **The other seven faces** [measured]. In column A they keep three real layers, live longer and end fewer lives:
-   each of them ends 0.879, 0.786, 0.675 lives for one ended by the watched face (45, 63, 84
+   each of them ends 0.879, 0.786, 0.677 lives for one ended by the watched face (45, 63, 84
    cells; 1.000 in gump). A life ended by another face cuts short 0.74% of the watched face's descents to one
    cell in 45-cell gump, 0.64% in column A at d = 4 and 0.71% in the eight-face row; a cut descent is a
    death that was not counted (78% of the uncut ones end in death), so column A's Δ at 45 cells carries a bias of
    about −0.0007 from the protocol alone [estimated from these counts]; at 63 cells the cut share is 0.06%
    and the bias nil. The eight-face rows have gump's protocol exactly, every face equivalent, and are the cleaner
-   test. Column A minus the eight-face row at d = 4: -0.0022 ± 0.0013, -0.0020 ± 0.0059, -0.048 ± 0.030 (45, 63, 84
+   test. Column A minus the eight-face row at d = 4: -0.0022 ± 0.0013, -0.0020 ± 0.0059, -0.034 ± 0.026 (45, 63, 84
    cells): column A, which replaces more cells, never reads higher. Not explained here; no difference reaches two
    errors.
 4. **Settled or periodic states** [measured]. None on any hull, with or without coins (section "The chain"), and no

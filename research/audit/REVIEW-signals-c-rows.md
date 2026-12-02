@@ -12,7 +12,7 @@ machine. No file outside this review and `research/audit/sigc/` was changed.
 | **SG36**, the 34 guns | **stands** | **A** | own stepper, own tests: the same 34 of the 867 and no other; each stands and fires the stream S at every generation from 141 at the latest to 1,000 (234 rakes, each with its hole), and is an exact orbit of period 4 on `reference/oracle.py` itself |
 | SG36, "867" and "67" | stands | A for what E does to them; the list itself is the review's enumerator re-run (B for this audit, already twice enumerated before) | own dedup key: 873 entries, 867 guns, 67 of them at C ≤ 37; none of the 67 is restored or left firing |
 | SG36, the clock | **stands with a correction of wording** | **A** | 4N − 12 at every N tried, 40 to 300, odd N included; "−16, −20" is the same law, period = 4 × (units of train) + 4, for ends one and two units longer, and was run at N = 80 only |
-| **SG41** | **stands with one correction** | **A** | the three scenarios equal to the oracle at every generation; the five tables identical line for line. "A call then destroys reader, line and wire" holds in 7 of the 10 inside placements; in 3 the line's cells are all still there |
+| **SG41** | **stands with one correction** | **A** | the three scenarios equal to the oracle at every generation; the five tables identical line for line. "A call then destroys reader, line and wire" holds in 7 of the 10 inside placements; in 3 the line's cells are all still there (oracle) |
 | **SG27**, the divider | **stands** | **A** | 71 standing placements, 1,034 gap runs, 1,021 heal, 13 destroy the oscillator: the same numbers with own stepper and code |
 | SG27, the catalogue sample | **stands as a sample, with a note on the count** | **A** for the counts; the negative stays a negative from sampling | the producer's two samples replayed placement for placement with own stepper: every tally equal (31,144 gap runs, 0 listeners). They are 27,754 different runs: for odd periods the two gaps are one hole. A second sample, other placements, 86,821 gap runs: 0 listeners |
 
@@ -223,7 +223,10 @@ from the wall; `write`: j = −12..30):
   and 505 cells, reader and store wire gone, and **all 162 cells of the line present** at generations 400, 402 and
   800 after the CALL (the rest is not yet periodic at 800, so what finally stands was not seen). At (4, 3), the
   same place for k = 4, the line is destroyed. The three rows are in the review's own committed table ("line ok;
-  reader changed"); its prose and the ledger row generalise from the oracle scenario (5, 3).
+  reader changed"); its prose and the ledger row generalise from the oracle scenario (5, 3). All three were then
+  put to the oracle: `python3 sg41.py inside 5 4`, `inside 6 5`, `inside 7 6` (57, 62, 56 s; array 216 × 146 × 216,
+  margins dead): my stepper = `oracle.step` at every generation 0..402, and at 400 and 402 all 162 cells of the
+  line are present, the reader is not, and no unit of the store wire is a unit of the family.
 - *13 or more units right of the wall it survives set, add, add, call and answers the same for counts 1, 3 and 0*:
   j = 13..30, 18 of 18: every step leaves the exact word, and the three reads are echo, echo, echo. At j = 3..12
   and −12..−3 the set destroys the reader; at −2..2 reader and line do not stand together. Beyond 30 was not run.
