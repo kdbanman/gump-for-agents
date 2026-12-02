@@ -108,19 +108,25 @@ static void walk(int l, int64_t lo, int64_t hi) {
 }
 
 /* one-sided play: fL, fR >= 0 fix that side's action index; arg (or NULL) receives the free side's maximiser */
-int step(int n_, int nL_, int nR_, int nI_, const int *Lc_, const int *Rc_, const int *Ic_, const int *inn_,
+static int step_impl(int n_, int nL_, int nR_, int nI_, const int *Lc_, const int *Rc_, const int *Ic_, const int *inn_,
          int nAL_, const int *incL_, int nAR_, const int *incR_, const double *tab14, const double *V, double *Vo);
+/* (internal calls go to step_impl: a call to "step" would bind to glibc's legacy regexp step()) */
 int step1(int n_, int nL_, int nR_, int nI_, const int *Lc_, const int *Rc_, const int *Ic_, const int *inn_,
           int nAL_, const int *incL_, int nAR_, const int *incR_, const double *tab14, const double *V, double *Vo,
           int fL, int fR, int *arg) {
     fixL = fL; fixR = fR; argOut = arg;
-    int r = step(n_, nL_, nR_, nI_, Lc_, Rc_, Ic_, inn_, nAL_, incL_, nAR_, incR_, tab14, V, Vo);
+    int r = step_impl(n_, nL_, nR_, nI_, Lc_, Rc_, Ic_, inn_, nAL_, incL_, nAR_, incR_, tab14, V, Vo);
     fixL = -1; fixR = -1; argOut = NULL;
     return r;
 }
 
-/* tab14[7 s + k] = a(s, k) for k = 0..6; increments never push k above 6 (asserted in Python) */
 int step(int n_, int nL_, int nR_, int nI_, const int *Lc_, const int *Rc_, const int *Ic_, const int *inn_,
+         int nAL_, const int *incL_, int nAR_, const int *incR_, const double *tab14, const double *V, double *Vo) {
+    return step_impl(n_, nL_, nR_, nI_, Lc_, Rc_, Ic_, inn_, nAL_, incL_, nAR_, incR_, tab14, V, Vo);
+}
+
+/* tab14[7 s + k] = a(s, k) for k = 0..6; increments never push k above 6 (asserted in Python) */
+static int step_impl(int n_, int nL_, int nR_, int nI_, const int *Lc_, const int *Rc_, const int *Ic_, const int *inn_,
          int nAL_, const int *incL_, int nAR_, const int *incR_, const double *tab14, const double *V, double *Vo) {
     n = n_; nL = nL_; nR = nR_; nI = nI_; Lc = Lc_; Rc = Rc_; Ic = Ic_; inn = inn_;
     nAL = nAL_; incL = incL_; nAR = nAR_; incR = incR_; tab = tab14; Vout = Vo;
