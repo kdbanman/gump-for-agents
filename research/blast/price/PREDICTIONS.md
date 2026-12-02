@@ -344,3 +344,11 @@ decided clauses (blocks 10–26): 45 true, 20 false; 61 (a 135-cell measurement)
 
 84. V of the third wrapped seed's law (`fx.py vee s84:w63`, 84 → 108) within 0.002 of the two-seed 0.2079: **60%**;
     the three-seed hull-minus-wrapped difference (hull 0.2110) between 0.002 and 0.005: **70%**.
+
+## Block 27 (successor, 10:37 UTC): a second seed of the 108-cell tube's living rows (`run_q17.sh`), before it runs
+
+Seen: rule P on the tube with the three-seed 84-cell tube law and the first 108-cell living rows, `BASE5=w63 fx.py pred
+r84 t108` = 21.489 (gump 22.1557).
+
+85. With the two 108-cell tube runs pooled (`pool.py pR108 tR108 lR108`), `BASE5=w63 fx.py pred r84 p108` lies within
+    0.10 of 21.489: **70%**, and stays more than 0.4 below 22.1557: **85%**.
