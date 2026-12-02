@@ -53,14 +53,19 @@ three above. As the text says.
 **It is gump's rule there [checked].** `python3 geom.py validate L 1500`, L = 3, 5, 6, 7, 8, 11 (torus H = 2L), and
 `rowvalidate L 1500`, L = 6, 8, 12, and L = 4 with two periods: the configuration (vessel state, coins on the cells
 beneath, everything else dead) put through one call of `oracle.step` agrees with the closed form at every vessel
-cell in every one of 1500 random generations; a wrong-neighbour control fails (`out_geom_validate.txt`). Exactly, for
-L = 3: the whole 8 × 8 kernel summed over all 4096 (state, coin pattern) pairs through `oracle.step` equals the
-closed-form kernel to 5·10⁻¹⁵ (`python3 sim.py kernel 3 0.7 0.6`). Over many generations: the line of 5 cells
-driven literally by `oracle.step` (torus rebuilt every generation) dies after 247.1 ± 6.3 generations on average
-from the full line, 1500 deaths, against the exact 264.05 (z = −2.7; a second run is recorded in
-`out_sim_oracle_seed11.txt`, see §5); the closed form simulated directly gives 263.89 ± 0.57 over 200,000 deaths.
+cell in every one of 1500 random generations; a wrong-neighbour control fails (`out_geom_validate.txt`). Exactly:
+the whole kernel summed over **all** (state, coin pattern) pairs through `oracle.step` equals the closed-form kernel,
+to 5·10⁻¹⁵ at L = 3 (4096 pairs, torus H = 6; `python3 sim.py kernel 3 0.7 0.6`) and to 1.5·10⁻¹³ at L = 5
+(1,048,576 pairs, torus H = 10; `python3 sim.py kernel 5 0.7 0.7`, 12 min; `out_sim_kernel_L5.txt`). Over many
+generations: the line of 5 cells at ρ = (0.7, 0.7) driven literally by `oracle.step` (torus rebuilt every
+generation; `python3 sim.py oracle 5 0.7 0.7 N seed`) dies from the full line after 247.1 ± 6.3 generations on
+average in one run of 1500 deaths (z = −2.7 against the exact E_full T = 264.05) and after 262.7 ± 4.8 in a second
+of 3000 (z = −0.3); pooled 257.5 ± 3.8, z = −1.7. The first run alone would be a warning; the exact kernel at
+L = 5 settles it as a fluctuation. The closed form simulated directly gives 263.89 ± 0.57 over 200,000 deaths
+(`python3 sim.py fast 5 0.7 0.7 200000`).
 
-**What "everything else dead" costs [checked: `python3 geom.py wall 12`, `geom.py open 8`; `out_wall.txt`].**
+**What "everything else dead" costs [checked: `python3 geom.py wall L`, L = 3…16, `geom.py open 8`; `out_wall.txt`,
+`out_wall_summary.txt`].**
 - *Line.* Every cell outside (line ∪ its 3L coin cells) has at most 2 of its 12 neighbours in that set, in every
   layer. So gump's rule itself never makes another cell alive: **the line needs no wall in its own layer or above.**
   The chain is exactly: gump on the half-space x + y + z ≥ 1 (periodic), started on the line, with the half-space
@@ -75,9 +80,11 @@ from the full line, 1500 deaths, against the exact 264.05 (z = −2.7; a second 
   an in-layer neighbour of both row cells. **Theorem 2's chain is gump's rule at the row's cells with a wall of L/2
   cells in the row's own layer held dead against the rule.** (Found by the session's Lean referee `ref-rowlife`, D2;
   confirmed here independently; `ref-b2` did not see it.)
-- *Not the hull's edge row [proved here].* On the hull |x| + |y| + |z| ≤ R the cells beneath an edge-row cell at
-  offsets (−1, 0, −1)-type and (0, −2, −2)-type have the same value of x + y − z as the cell: they lie in the
-  surface layer of the adjacent face (`ref-b2` F-R4; agreed).
+- *Not the hull's edge row [proved here].* On the hull |x| + |y| + |z| ≤ R, for a cell of the edge row z = 0 of the
+  face x + y + z = R, the two cells beneath whose offsets have a negative z-component ((−1, 0, −1) and (0, −2, −2)
+  for a cell of normal x; (0, −1, −1) and (−2, 0, −2) for normal y) leave x + y − z unchanged: they lie in the
+  surface layer of the adjacent face x + y − z = R, where they are live cells of that face, not coins (`ref-b2`
+  F-R4; agreed).
 
 ## 2. My own reading, then the session's referee
 
@@ -144,7 +151,8 @@ No step is wrong. The passage from one step to a lifetime is (i) + (ii) and cost
 
 **Theorem 1′ [proved in §5 of the text; re-derived].** The statement that is proved is the one in §5 (certificate,
 δ₁ ≤ 1/4, then (i)–(iii)). The condition Ψ(f) ≤ f, κf < 1 is a quadratic inequality in f; it is solvable for some
-z > 1 iff ε ≤ (√2 − 1)/2. The session's six certificates are valid in exact rationals and give δ₁ ≤ 1/4 from L = 3.
+z > 1 iff ε ≤ (√2 − 1)/2 = 0.207107 [checked: float search over the closed-form roots, `out_cert.txt`; `ref-b2`
+gives the algebra]. The session's six certificates are valid in exact rationals and give δ₁ ≤ 1/4 from L = 3.
 Repairs to §0: add the hypothesis; round the rates down (§2, item 2).
 
 **Theorem 2 [proved in the text for the chain; re-derived].** (0): both open = shared coin and four private ones,
@@ -309,5 +317,5 @@ held dead (a wall gump's rule would break)".
   theorem; `ref-b2` F2 calls the second a conjecture and I agree with its reasoning without recomputing).
 - "the line is the set of X cells of the girth-one tube (1,0),(0,L) of `rigour/geom.py`": not checked.
 - Exact chains beyond L = 12; Lemma 2–3 exhaustively beyond the sizes listed; rings with free ends.
-- The exact kernel through the oracle was summed in full only at L = 3; for other L the identification rests on the
-  role analysis of §1 (a proof) and on random one-step comparisons.
+- The exact kernel through the oracle was summed in full only at L = 3 and L = 5 (line); for other L and for the
+  row the identification rests on the role analysis of §1 (a proof) and on random one-step comparisons.
