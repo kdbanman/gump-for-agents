@@ -239,3 +239,12 @@ row with ≥ 2,000 counts).
 61. For a future measurement of the 135-cell hull face (not made here): ln τ = 29.20 ± 0.08 (the 135-cell chain
     with the law's drift continued geometrically, ratio 0.5: 28.933 + 0.319 (0.53 + 0.53²) ≈ 29.19, plus 0.0–0.1
     for the small rows' drift); P(ln τ > 29.163) = **70%**; P(|ln τ − 29.20| < 0.08) = **50%**.
+
+## Block 14 (successor, 07:12 UTC): second seeds of the 84-cell laws (`run_q5.sh`), before they run
+
+62. Hull 84 cells, seed 13003 (`c13`): V of its law (`fx.py vee c13:11`, slope 84 → 108) within 0.002 of the first
+    seed's 0.2125: **60%**; its equal-density excess over the 63-cell face at x ∈ [0.07, 0.13] within 0.008 of the
+    first seed's +0.014: **65%**.
+63. Wrapped 84 cells, seed 84003 (`y84`): V (`fx.py vee y84:w63`, slope 84 → 108) within 0.002 of 0.2074: **60%**.
+64. The hull-minus-wrapped difference of the 84-cell laws' V (84 → 108), from the second seeds, within 0.002 of the
+    first seeds' 0.0051: **50%**.
