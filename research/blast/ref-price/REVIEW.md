@@ -260,6 +260,13 @@ only when face 0 is empty):
 |---|---|---|---|---|---|
 | ln τ of face 0 | chaos ends in ~10² generations (mean life 140): 70,715 of 146,024 lives settle, about 75,000 end by face 0's death before age 200, 98% of exposure is in settled lanes; with the cycling exposure removed 5.2–6.9 (`HP_CHK=128 HP_PER=64`, `w45c_dead`) | 7.59 (frozen real cells in most lanes; an upper bound) | **9.793 ± 0.013** | 9.005 ± 0.009 | 7.245 ± 0.004 |
 
+At 63 cells (floor = 600 cells, real = 276): dead, mean life 194 generations, 50% of lives settle, 95.5% of exposure in
+settled lanes, ln τ with the cycling exposure removed 3.8–5.6 (`HP_CHK=128 HP_PER=64 HP_DO=0 HP_WATCH0=1 ./hp 11 run 6711
+40000 dead w63c_dead`); coins at 0.4157, **13.781 ± 0.049** against my gump 13.650 ± 0.006: **+0.13 ± 0.05 (2.7 σ)**
+(`HP_DO=0 HP_WATCH0=1 ./hp 11 run 6710 800000 p:0.4157 w63_p0.4157`; 424 deaths). With ffs2's N the same coins give
++0.012 ± 0.033 (mine) and +0.016 ± 0.012 (last week): the literal four-layer skin over gump-density coins is not yet
+gump at 63 cells.
+
 So the four layers alone over a dead floor are not a long-lived chaotic system: they settle into a cycle long before
 a face would die in gump; what keeps them alive is coins at gump's density (−0.026 ± 0.016 against gump; the known d = 4 result). The
 floor's leverage, read literally, is 2–4 nats at 45 cells.
@@ -294,7 +301,7 @@ link, not tested].
    (p_b rounded) between two snapshots 67 seconds apart; immaterial (0.0004 in slope). `git diff 2e758d2 70aa144 --
    research/blast/price/fx.py`.
 
-## Forecasts scored (`PREDICTIONS.md`, blocks 1–3, commits 4d30365, 4e11b00, ee46bd2)
+## Forecasts scored (`PREDICTIONS.md`, blocks 1–4, commits 4d30365, 4e11b00, ee46bd2, 1c1fad3)
 
 | # | forecast (probability) | outcome | score |
 |---|---|---|---|
@@ -314,9 +321,12 @@ link, not tested].
 | 13 | my three-seed V(84) within 0.002 of 0.2110 (65%); above it (60%) | 0.21304 | **false** (by 0.00004); true |
 | 14 | sd of my three single-seed V below 0.002 (60%) | 0.0009 | true |
 | 15 | my pooled 84-cell ln τ within 0.05 of 18.141 (80%) | 18.140 ± 0.033 | true |
+| 16 | 63 cells, literal floor, coins 0.4157 within 0.05 of 13.650 (55%); below it (65%) | 13.781 ± 0.049 | **false**; **false** |
+| 17 | 63 cells, literal floor, dead: mean life < 1,000 and most exposure settled (80%) | 194; 95.5% | true |
 
-Tally: 28 true, 2 false of 30 clauses. Most forecasts were safe ones, conservative in probability; the misses: (9) rule P's 84-cell rows are
-cheaper than I thought (≈ 10 deaths, not ≥ 20); (13) my V(84) is higher than theirs by just over 0.002.
+Tally: 29 true, 4 false of 33 clauses. Most forecasts were safe ones, conservative in probability; the misses: (9) rule P's 84-cell rows are
+cheaper than I thought (≈ 10 deaths, not ≥ 20); (13) my V(84) is higher than theirs by just over 0.002; (16) the
+literal four-layer skin over gump-density coins lives longer than gump at 63 cells.
 
 ## Not checked
 
