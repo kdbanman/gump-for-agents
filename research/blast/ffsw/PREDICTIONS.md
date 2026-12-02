@@ -200,3 +200,10 @@ against the 12.64 seen.
 | 4. (block 1) the 108-cell tube anchor within 0.03 | 55% | **false**: +0.299 ± 0.178 |
 | 30. coin layers: largest \|mean z\| below 0.5 / information below 0.5 nats | 60% / 70% | **true / true**: 0.099 (error 0.032); 0.018 nats (noise 0.009) |
 | 34. 84-cell tube with the 96-cell settings within 2 errors of 17.3175 | 75% | **true**, at the edge: 17.408 ± 0.046 (+1.96 errors) |
+
+## Block 14 (07:59 UTC; is the splitting estimator biased when a replication holds few deaths' worth of exposure?)
+
+35. 63 cells, `ffsphi` PHIA 7, PHI0 4, DPHI 0.5, M 20,000, 400 replications, against the chain's plain running
+    13.1564 ± 0.0130. With G0 = 5,000 (a replication's basin ≈ 5 deaths' worth, like the 96-cell row): mean ln τ̂ minus
+    13.156 in [−0.05, +0.10]: **70%**; ln of the mean rate within ± 0.05 of it: **80%**. With G0 = 1,000 (≈ 1 death's
+    worth, like the 108-cell row): mean ln τ̂ above 13.156 by more than 0.10: **50%**.
