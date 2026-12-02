@@ -345,24 +345,23 @@ vertex cube is deaf, every odd R ≥ 7). `deafKill` uses classical decidability;
 follow the all-tails orbit until it repeats (finite skin), not written. Whether λ < 1 for that chain on hull
 skins is open.
 
-**A better skin for hull faces** [measured, SAT, `skin_frozen.py surround`; not in Lean]. Two other skins under
+**Other skins for hull faces** [measured, SAT, `skin_frozen.py surround`; not in Lean]. Two other skins under
 the hull face x + y + z = R, both with real cells only in the face's own pyramid (hull cells with x, y, z ≥ 0 in
 layers 0 … d − 1): "pyramid" (coins only in the pyramid's layers d, d + 1, everything else dead) is worse,
 coin-proof states with a live face and band at every (R, d) tried; "surround" (every other hull cell of layers
 0 … d + 1 is a coin too, standing for the neighbouring faces' own chaos) has **none**: no coin-proof fixed state
 with a live face and a live band for R = 7 … 13, d = 4, 5, 6, and no coin-proof period-2 pair for R = 7 … 11,
-d = 4, 5, 6 (the same encoding finds the hull skin's states, `skin_frozen.py torus`'s control). So the surround skin is the
-candidate for "the right object" on hull faces: the firewall chain there has no debris of periods 1 and 2. Its
-firewall theorems follow from `SkinDepth`'s `Layered` machinery once it is defined in Lean (its coins are not all
-below a level, so `Layered` does not apply as stated: the coins beside the face's top layers would need T2's
-count on the side half-spaces too); not done. A different
-remedy is a different skin: under a hull face, real and coin cells only in the prism under the face triangle
-(the deep cells of the other faces left out or made coins), which is what a face's own chaos sees; not defined
-here. **For the measurements** [measured, read from the rows]: the simulations are not this chain. In
+d = 4, 5, 6 (the same encoding finds the hull skin's states, `skin_frozen.py torus`'s control). Caveats [argument]:
+in the surround skin coins sit beside the band, so a dead band is NOT closed there (a band cell next to the
+pyramid's side sees side coins) and `Layered` does not apply; and a coin-proof still life over a locally dead band
+far from the sides (the predecessor's ring in the middle of the face, §3) is presumably still there. So for the
+surround skin too the killing set to certify is "face dead or deaf" (`SkinDeaf.lean`), and what the SAT result
+says is only that its coin-proof states of periods 1 and 2 with a live face have a dead band. Not defined in Lean.
+
+**For the measurements** [measured, read from the rows]: the simulations are not this chain. In
 `density/nzd.c` and `ref-density/rd.c` the vessel is the whole hull under gump's rule, the coins replace only the
 cells deep under the watched face, and (as `ref-density/REVIEW.md` states the protocol) a life ends when any face
-is empty; the cells near the hull's vertices and
-edges belong to the neighbouring faces' own chaos there, where `ofHull R d` makes them real cells over truncated
+is empty; the cells near the hull's vertices and edges belong to the neighbouring faces' own chaos there, where `ofHull R d` makes them real cells over truncated
 coins with everything beyond dead. All 117 rows in `density/data` and `ref-density/data` print `settled 0`
 (`grep -rho "settled [0-9]*" research/blast/density/data research/blast/ref-density/data | sort | uniq -c`;
 nzd.c's guard resets a lane whose population stands still for 4,096 generations): no simulated life got stuck.
@@ -427,8 +426,8 @@ they do).
   must exclude: coin-proof cycles of every period with a live face and band, and closed classes in which coins
   keep acting but never reach the face; SAT excludes periods 1 and 2 on ten small tori, §9.3).
 - λ < 1 for the chain killed at `deafKill` on any hull skin (`ofHull 5 4` has 78 real cells: beyond enumeration;
-  `ofHull 3 4` has no coin at all). The better next object for hull faces may be a different skin: real and coin
-  cells only in the prism under the face triangle.
+  `ofHull 3 4` has no coin at all). For hull faces the next object may be the "surround" skin (§9.3), killed at
+  "face dead or deaf".
 - Whether the rates of the face chain and of the firewall chain coincide beyond the thin face (they do there to
   15 digits, numpy).
 - `Pd` = `Face.P` beyond the hull of radius 1.
