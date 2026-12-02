@@ -141,3 +141,15 @@ significant: 0.2030 > 0.2008 (difference 0.0022 ± 0.0065). Record of the block 
 
 R7. Surrogate tube (2,0): κ*_R per unit (slope of −ln ψ̂ over x = 6 … 16 units, 36–96 cells, mean of the
     replications) within 0.15 of 1.55 (cloned 1.552 ± 0.042; slopes of ln τ 1.51–1.60). Probability 0.55.
+
+## 2026-12-02 07:03 UTC (before any run of `ruin.py plain 4 0 …`; one loop² 12 plain run seen: local slopes of −ln ψ
+## 0.210, 0.213, 0.218, 0.206 per cell over x = 3…5 … 6…8 units, the one-generation tail rate θ = 0.216 per cell)
+
+The splitting read-out of R1–R4 (slope over x = 10 … 20 units) is not obtainable: on gump the splitting collapses
+to one ancestor by level 4–8 (README, SWEEP.md §7). R1–R4 and R6 will be reported as not scorable as posed; the
+plain-counting ruin curve (x ≤ 9 units) is reported instead, with no re-scoring.
+R8. Loop² 16 tube (4,0),(0,120): pooled plain-counting slope of −ln ψ over x = 2 … 5 units (24–60 cells) per cell
+    lies in [0.211, 0.231] (= the loop² 16 lifetime price 0.2072 plus 1/A at A ≈ 72, ± 0.01). Probability 0.50.
+R9. That slope exceeds the loop² 12 pooled slope over x = 3 … 8 units (18–48 cells). Probability 0.60.
+R10. Loop² 12, ten runs pooled: the slope of −ln ψ over x = 3 … 8 units exceeds the compound model's κ* (pre-registered
+    G0 = 3, same pooled runs) by more than 0.004 per cell. Probability 0.65.
