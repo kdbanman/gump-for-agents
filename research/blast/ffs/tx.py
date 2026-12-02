@@ -33,7 +33,7 @@ for k in ks:
         for _ in range(200):
             mm = sum(P[random.randrange(n)] for _ in range(n)) / n
             if mm > 0: bs.append(math.log(mm / rate))
-        mb = sum(bs) / len(bs); sb = math.sqrt(sum((x - mb) ** 2 for x in bs) / (len(bs) - 1)) if len(bs) > 1 else float('nan')
+        mb = sum(bs) / len(bs) if bs else 0.0; sb = math.sqrt(sum((x - mb) ** 2 for x in bs) / (len(bs) - 1)) if len(bs) > 1 else float("nan")
         L[v] = (math.log(m / rate) if m > 0 else float('-inf'), sb, m)
     lo = L['own_fresh'][0]
     print(f'k {k} ({len(keys)} deaths): ' + '; '.join(f'{v if v == "own_fresh" else names[int(v[3:])]}: {L[v][0]:.2f} +- {L[v][1]:.2f} ({L[v][0] / lo:.2f})' for v in vs))
