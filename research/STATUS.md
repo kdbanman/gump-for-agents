@@ -663,6 +663,11 @@ _Last updated 2026-11-14 by the lead._
   `Skin*` files) **none has been reviewed from outside yet**; that review is owed, one agent at a time, starting
   after the lead's 84-cell rows finish (about 15:50 UTC). `CLAUDE.md` now says what `research/blast/` is.
 
+  **14:52 UTC 2026-12-02: pull request 44 merged (main is b9cdd84); pull request 39 shows as merged**, because its
+  head is now in main. The other session was told there (how merging works from now on; start the next work from
+  main in a new pull request). The lead's next pull request will carry the 84-cell record (X8 reworded, the tile,
+  Version 22). No pull request is open for the lead's branch until its next push of new work.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
