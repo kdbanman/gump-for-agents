@@ -46,13 +46,14 @@ def G1_lower(eps, s0):
     return lb
 
 
-def certify(eps, x, s0, verbose=False):
+def certify(eps, x, s0, verbose=False, lb=None):
     a = eps * x
     if a >= 1:
         return None
     c = a / (1 - a); ch2 = 1 / (1 - a) ** 2; c2 = a * a / (1 - a)
     Psi = lambda g: c + ch2 * g / (1 - c2 * g)
-    lb = G1_lower(eps, s0)
+    if lb is None:
+        lb = G1_lower(eps, s0)
     h = 0.0
     for s in range(s0):
         if c2 * h >= 1:
@@ -86,8 +87,9 @@ if __name__ == '__main__':
         best = None
         for e in np.arange(0.100, 0.200, 0.0025):
             ok = None
+            lb = G1_lower(float(e), s0)
             for x in np.arange(1.05, 6.0, 0.05):
-                r = certify(float(e), float(x), s0)
+                r = certify(float(e), float(x), s0, lb=lb)
                 if r is not None and r[1] <= 10:
                     ok = (float(x), r)
             print('eps %.4f: %s' % (e, 'certified, largest x on grid %.2f (K = %.3f)' % (ok[0], ok[1][1]) if ok else 'no certificate'), flush=True)
