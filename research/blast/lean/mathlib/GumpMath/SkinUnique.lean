@@ -300,12 +300,12 @@ section Cert
 variable {K : Skin} (c : Data) (kl : ℕ → Bool)
 
 theorem chainK_pos (h : c.tabOK K = true) (hρ : c.ρ = bias) {x y : K.LivingBy kl} {ω : ℕ} (hω : ω < 2 ^ K.M)
-    (hn : K.next x.1 ω = y.1) : 0 < (K.killedBy bias kl bias_nonneg bias_le_one).Q x y := by
+    (hn : K.next x.1 ω = (y.1 : ℕ)) : 0 < (K.killedBy bias kl bias_nonneg bias_le_one).Q x y := by
   show 0 < ((K.P bias x.1 y.1 : ℚ) : ℝ)
   exact_mod_cast K.P_pos_of_next bias_pos bias_lt_one hω hn
 
 theorem chainK_pos_next (h : c.tabOK K = true) {x y : K.LivingBy kl}
-    (hQ : 0 < (K.killedBy bias kl bias_nonneg bias_le_one).Q x y) : ∃ ω < 2 ^ K.M, K.next x.1 ω = y.1 := by
+    (hQ : 0 < (K.killedBy bias kl bias_nonneg bias_le_one).Q x y) : ∃ ω < 2 ^ K.M, K.next x.1 ω = (y.1 : ℕ) := by
   have hP : K.P bias x.1 y.1 ≠ 0 := by
     intro e
     have : (K.killedBy bias kl bias_nonneg bias_le_one).Q x y = 0 := by
@@ -316,7 +316,7 @@ theorem chainK_pos_next (h : c.tabOK K = true) {x y : K.LivingBy kl}
   obtain ⟨ω, hω, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hP
   refine ⟨ω, mem_range.mp hω, ?_⟩
   by_contra hc
-  exact hne (by simp [show (K.next x.1 ω = y.1) = False from propext ⟨hc, False.elim⟩])
+  exact hne (if_neg hc)
 
 /-- **From the kernel checks to `OneClass`** for the skin chain killed on entering `kl`, coins of bias 21/50. -/
 theorem Data.oneClass_of (h : c.tabOK K = true) (hρ : c.ρ = bias) (cl dn : ℕ → Bool) (r dt df pr nt nf : ℕ → ℕ)
@@ -346,7 +346,7 @@ theorem Data.oneClass_of (h : c.tabOK K = true) (hρ : c.ρ = bias) (cl dn : ℕ
       intro x hx hcx
       have := htree x hx
       simp only [Data.treeOK, hcx, Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.not_eq_true',
-        Bool.or_eq_true, beq_iff_eq, Nat.blt_eq] at this
+        Bool.or_eq_true, beq_iff_eq, Nat.blt_eq, and_assoc] at this
       exact this
     set U : {x // p x} := ⟨u, hu⟩
     have hto : ∀ n, ∀ a : {x // p x}, dt a.1.1 = n → ∃ k, 0 < (C.block p ^ k) a U := by
@@ -364,7 +364,7 @@ theorem Data.oneClass_of (h : c.tabOK K = true) (hρ : c.ρ = bias) (cl dn : ℕ
           have hyl : kl y = false := (ht y hyA h2).1
           set b : {x // p x} := ⟨⟨⟨y, hyA⟩, hyl⟩, h2⟩
           have hab : 0 < C.block p a b :=
-            chainK_pos c kl h hρ (x := a.1) (y := b.1) h1 (by rw [hnext])
+            chainK_pos c kl h hρ (x := a.1) (y := b.1) h1 ((hnext _ _).trans rfl)
           obtain ⟨k, hk⟩ := ih _ (ha ▸ h3) b rfl
           exact ⟨k + 1, pow_pos_step_left C p hab hk⟩
     have hfrom : ∀ n, ∀ b : {x // p x}, df b.1.1 = n → ∃ k, 0 < (C.block p ^ k) U b := by
@@ -380,7 +380,7 @@ theorem Data.oneClass_of (h : c.tabOK K = true) (hρ : c.ρ = bias) (cl dn : ℕ
         · have hpl : kl (pr b.1.1) = false := (ht _ h5 h6).1
           set a : {x // p x} := ⟨⟨⟨pr b.1.1, h5⟩, hpl⟩, h6⟩
           have hab : 0 < C.block p a b :=
-            chainK_pos c kl h hρ (x := a.1) (y := b.1) h4 (by rw [hnext]; exact h7)
+            chainK_pos c kl h hρ (x := a.1) (y := b.1) h4 ((hnext _ _).trans h7)
           obtain ⟨k, hk⟩ := ih _ (hb ▸ h8) a rfl
           exact ⟨k + 1, pow_pos_step_right C p hk hab⟩
     exact irreducible_of_root C p U (fun a => hto _ a rfl) (fun b => hfrom _ b rfl)
