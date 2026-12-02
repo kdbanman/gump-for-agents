@@ -2053,6 +2053,69 @@ theorem ET_full_ge {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ 
 - **Meant to be:** PROOF.md Theorem 1: from the full line … E T ≥ (2ε)^{−L}/(8(1 + L/4)).
 - **Difference:** Same, for every L ≥ 3, 0 ≤ ρ1, ρ2 < 1, ρ1²ρ2 ≥ 4/5; E_full T is the killed chain's `lifetime` of the point mass at the full line (Σ_t P_full(T > t), summable by `surv_full_le`).
 
+### `line_next_testBit` (`mathlib/GumpMath/RowLifeDef.lean`)
+
+```lean
+theorem line_next_testBit {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) : ((line L).next x ω).testBit i = decide (4 ≤ bit x ((i + L - 1) % L) + bit x i + bit x ((i + 1) % L) + (bit ω (3 * i) + bit ω (3 * i + 1) + bit ω (3 * i + 2)))
+```
+
+- **Meant to be:** PROOF.md Lemma 1, for the chain's next state.
+- **Difference:** `line_step` read through `Skin.next` (bit i of the next state).
+
+### `P_empty_ge` (`mathlib/GumpMath/RowLifeUpper.lean`)
+
+```lean
+theorem P_empty_ge {L : ℕ} (hL : 0 < L) {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (x : Fin (2 ^ (line L).A)) : ((1 - ρ1) ^ 2 * (1 - ρ2)) ^ L ≤ (line L).P (bias ρ1 ρ2) x ⟨0, by positivity⟩
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (iii): whatever the state, a cell is dead next when b = 0, so P(x, ∅) ≥ β^L.
+- **Difference:** Same: P(x, ∅) ≥ ((1 − ρ1)²(1 − ρ2))^L from every state (the all-tails coin pattern).
+
+### `Wseq_le` (`mathlib/GumpMath/RowLifePeierls.lean`)
+
+```lean
+theorem Wseq_le {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f) (hden : 0 < 1 - ε * z - f / z ^ 2 * (ε * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε * z + (ε * z) ^ 2) ≤ (1 + f) * (1 - ε * z - f / z ^ 2 * (ε * z) ^ 3)) (s m : ℕ) : Wseq ε s (m + 1) * z ^ (m + 1) ≤ f
+```
+
+- **Meant to be:** PROOF.md Lemma 4 consequence: W_d(m) ≤ f z^{−m}.
+- **Difference:** W_s(m + 1)·z^{m+1} ≤ f for every s, m, under the certificate.
+
+### `line_death_le` (`mathlib/GumpMath/RowLifeMain.lean`)
+
+```lean
+theorem line_death_le {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (t : ℕ) : ∑ y, (PL (L := L) ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) * L * Wseq ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) (t + 1) (L - 1)
+```
+
+- **Meant to be:** PROOF.md Proposition 2 for the line, before the certificate.
+- **Difference:** P(alive at t, dead at t + 1) ≤ ε·L·W_{t+1}(L − 1) (the first, crude root).
+
+### `log_terms_le` (`mathlib/GumpMath/RowLifeCor.lean`)
+
+```lean
+theorem log_terms_le {q : ℝ} (hq : 4 / 5 ≤ q) (hq1 : q ≤ 1) {L : ℝ} (hL : 3 ≤ L) : Real.log (1 + L / 4) + Real.log (4 * Real.log 2 + 2 * L ^ 2 * Real.log (1 / q)) ≤ 3 * Real.log L + 2
+```
+
+- **Meant to be:** PROOF.md §5: ln(1 + L/4) + ln(2.78 + 0.447 L²) ≤ 3 ln L + 2 for L ≥ 3.
+- **Difference:** Same inequality with ln(1/q) ≤ 1/4 (q ≥ 4/5) in place of 0.2231: (1 + L/4)(4 ln 2 + 2L² ln(1/q)) ≤ e²L³.
+
+### `delta_le` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem delta_le {u c z : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) (hc : 0 ≤ c) (hz : 1 ≤ z) (h1 : 4 * u + 4 * c ≤ z) (h2 : 4 * c ≤ z - 1) {L : ℕ} (hL : 1 ≤ L) : (u ^ L + L * c) / z ^ L ≤ 1 / 4
+```
+
+- **Meant to be:** (arithmetic for Theorem 1′) δ₁ ≤ 1/4.
+- **Difference:** (u^L + L c)/z^L ≤ 1/4 for every L ≥ 1 when 4u + 4c ≤ z and 4c ≤ z − 1 (Bernoulli).
+
+### `surv_full_eq` (`mathlib/GumpMath/RowLifeET.lean`)
+
+```lean
+theorem surv_full_eq (t : ℕ) : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).survival (Pi.single fullL 1) t = 1 - deadP (L := L) ρ1 ρ2 t
+```
+
+- **Meant to be:** (definitions) P_full(T > t) = 1 − P_full(T ≤ t).
+- **Difference:** The killed chain's survival from the point mass at the full line is 1 − P_full(dead at t).
+
 ## The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)
 
 ### `row_step_Y` (`mathlib/GumpMath/RowLifeKagome.lean`)
@@ -2198,6 +2261,51 @@ theorem row_qsd_unique {ρ1 ρ2 : ℚ} (h1 : 0 < ρ1) (h1' : ρ1 < 1) (h2 : 0 < 
 
 - **Meant to be:** PROOF.md §4 and §6: the quasi-stationary law of the row is unique.
 - **Difference:** Same, for 0 < ρ1, ρ2 < 1, positive on every living state.
+
+### `rowR_next` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem rowR_next {N : ℕ} (hN : 0 < N) (x ω : ℕ) {m : ℕ} (hm : m < 2 * N) : ((row N).next x ω).testBit m = decide (4 ≤ bit x ((m + 2 * N - 1) % (2 * N)) + bit x m + bit x ((m + 1) % (2 * N)) + bR ω m)
+```
+
+- **Meant to be:** PROOF.md Lemma 1 for the row, for the chain's next state.
+- **Difference:** `row_step_Y`/`row_step_X` read through `Skin.next`, one formula for every cell (b_m = `bR`).
+
+### `rowR_dry` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem rowR_dry {N : ℕ} (hN : 0 < N) (x ω : ℕ) {m : ℕ} (hm : m < 2 * N) (h : ¬ nbLiveR N x m) : ((row N).next x ω).testBit m = false
+```
+
+- **Meant to be:** PROOF.md (D) for the row.
+- **Difference:** Same, for every coin pattern.
+
+### `dead_leR` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem dead_leR (hq1 : ρ1 ^ 2 * ρ2 < 1) (hε : epsT ρ1 ρ2 ≤ 1 / 5) (n : ℕ) : deadPR (N := N) ρ1 ρ2 n ≤ n * ((2 * epsT ρ1 ρ2) ^ (2 * N) * (1 + ((2 * N : ℕ) : ℝ) / 4))
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (i) for the row.
+- **Difference:** P_full(dead at n) ≤ n·(2ε̃)^L(1 + L/4), L = 2N.
+
+### `lam_pow_geR` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem lam_pow_geR {μ : (row N).Living (2 * N) → ℝ} {lam : ℝ} (hμ : ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1' h2')).IsQSD μ lam) (n : ℕ) : ((((ρ1 ^ 3 * ρ2 ^ 2) ^ N : ℚ)) : ℝ) ^ (N) * (1 - deadPR (N := N) ρ1 ρ2 n) ≤ lam ^ (N + n)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (ii), first display, for the row.
+- **Difference:** λ^(N + n) ≥ (ρ1³ρ2²)^(N·N)·(1 − P_full(dead at n)) for every quasi-stationary law.
+
+### `row_cfg_periodic` (`mathlib/GumpMath/RowLifePeriodic.lean`)
+
+```lean
+theorem row_cfg_periodic (N x ω : ℕ) (p : Pt) : (Row.row N).cfg x ω (p + ⟨2 * N, -(2 * N), 0⟩) = (Row.row N).cfg x ω p
+```
+
+- **Meant to be:** ref-b2 F1 repair for the row: the quotient by (L, −L, 0).
+- **Difference:** The row skin's configuration repeats under (2N, −2N, 0) at every point.
 
 ## The skin chain: gump's own rule over fresh coins (BRIEF-2026-12-02 item 1; mathlib/GumpMath/SkinDef.lean, SkinChain.lean, SkinRate.lean)
 
