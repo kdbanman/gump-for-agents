@@ -39,7 +39,8 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    of Lemma M in integer arithmetic rounded up at ε = 27/200, T = 14, ρ = (3/5, 7/10) (`python3 game18.py Hup 8 0 14
    27/200 3/5 7/10 <file.npy>`; 47–55 min per pass) deletes 609 of the 4095 non-empty half-states in pass 1 and all
    remaining 3486 in pass 2 (upper bounds up to 0.648): no good set (`data/H24_K0.txt`; upper bounds, so a "no"
-   at the 10⁻⁶ level, not a proof). Had it stopped at a non-empty H, that pass would have proved S(4, 14, H, 0.135)
+   at the 10⁻⁶ level, not a proof). The necessary value there is already small (nec = 0.078 at T = 12,
+   `data/nec24_K0.txt`): what fails is closure of the good set, not survival. Had it stopped at a non-empty H, that pass would have proved S(4, 14, H, 0.135)
    and an exponential lifetime on (1,0),(0,8n). The same machinery certifies S(3, 14, H, 1/2) at 18 cells
    (`data/cert18_K0.txt`, a test: 1/2 is above every threshold).
 8c. **[computed] The route-2 additivity test the predecessor proposed:** on 18 cells of (1,1) at gump's densities,
@@ -168,7 +169,7 @@ F3 wrong (no count-based H at u ≤ 12 came below 0.09: 0.21–0.34 at u = 8; wi
 F4 wrong. F5 right (0.39–0.72 at u = 4). F6 right at 12 cells, not 18 as written (factor 14 over the best fixed
 outside at T = 10; the 18-cell game was not run). 4 of 6. Second part: G1 wrong (no density near 0.09: 0.328),
 G2 wrong, G3 not scorable, G4 right for T ≤ 8; G5 wrong (u = 10: 0.185, forecast below 0.135 at p = 0.55), G6
-right (u = 8: 0.31 > 0.135), G7 wrong (narrowly), G9 right, G10 right, G11 wrong, G12 wrong. 4 of 10 scored.
+right (u = 8: 0.31 > 0.135), G7 wrong (narrowly), G8 right, G9 right, G10 right, G11 wrong, G12 wrong. 5 of 11.
 
 ## Files
 

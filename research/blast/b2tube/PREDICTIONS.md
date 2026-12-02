@@ -87,3 +87,5 @@ PROOF.md §6; worst re-measured with 2000 fresh replicas).
 
 Second agent's record: G1 wrong, G2 wrong, G3 not scorable, G4 right, G5 wrong, G6 right, G7 wrong (narrowly),
 G8 not scored, G9 right, G10 right, G11 wrong, G12 wrong: 4 right of 10 scored.
+- G8 right (scored 10:37 UTC): nec at 24 cells on (1,0), (0.6, 0.7) is 0.078 at T = 12 (`data/nec24_K0.txt`),
+  below 0.12. Second agent's record: 5 right of 11 scored.

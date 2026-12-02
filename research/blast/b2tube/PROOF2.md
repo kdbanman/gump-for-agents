@@ -249,7 +249,11 @@ exponential lifetime on (1,0),(0,8n) at ρ = (3/5, 7/10). Pass 1 (H = all 4095 n
 0.648, none ≤ 0.135); H is empty.** So no good set exists at ε = 0.135, T = 14 on the largest exact game of the
 most favourable tube [computed: the deletion ran on upper bounds, which agree with floats to 10⁻⁶; a rigorous
 "no" would need lower bounds]. With pass 1's deletions counted as failures, even the best remaining half-state has
-a failure above 0.135.
+a failure above 0.135. Yet the necessary value is small there: nec(4, T) = 0.423, 0.237, 0.169, 0.134, 0.117,
+0.102, 0.093, 0.087, 0.083, 0.080, 0.078 at T = 2…12 (`python3 game18.py nec 8 0 12 0.6 0.7`, `data/nec24_K0.txt`;
+lo = 0.066 at T = 12). On this tube nec goes 0.42 → 0.18 → 0.08 at 12 → 18 → 24 cells while ε* goes 0.75 → 0.49 →
+> 0.135: the obstruction is not that halves get emptied but that no set of half-states is closed under the game —
+from any candidate set, some member with some partner leaves it too often.
 
 **18 cells, tube (1,1) (u = 3)** (`python3 game18.py nec 6 1 12 ρ1 ρ2`; `data/nec18.txt`):
 
