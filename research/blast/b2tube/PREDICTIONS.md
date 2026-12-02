@@ -83,3 +83,7 @@ PROOF.md §6; worst re-measured with 2000 fresh replicas).
   0.1225 +- 0.0073 (`data/mc_u12_tr18.txt`), up from 0.103 but below 0.135.
 - G12 (p = 0.5), frozen 10:00 UTC: at u = 12 with the 'weak' start selection (the 120 most fragile of 2400 band
   starts) and the six outsides incl. the 18-cell players, the worst re-measured failure exceeds 0.135.
+- G12 wrong: worst re-measured 0.1175 +- 0.0072 (`data/mc_u12_tr18_weak.txt`), below 0.135.
+
+Second agent's record: G1 wrong, G2 wrong, G3 not scorable, G4 right, G5 wrong, G6 right, G7 wrong (narrowly),
+G8 not scored, G9 right, G10 right, G11 wrong, G12 wrong: 4 right of 10 scored.

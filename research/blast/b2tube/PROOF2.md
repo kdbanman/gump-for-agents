@@ -277,10 +277,12 @@ u ≤ 10 and not excluded at u = 12; the target block size for any certificate i
 Against stronger players — the one-sided optimal adversaries of the 18-cell game (`train18.py`, through
 `game18.step_onesided`; from the best 18-cell start they empty the segment within 12 generations with probability
 0.065) — the worst re-measured failure at u = 12 rises to **0.1225 ± 0.0073** (`data/mc_u12_tr18.txt`): below 0.135
-by 1.7σ (a second seed, 61: 0.111 ± 0.007, `data/mc_u12_tr18_seed61.txt`). At u = 11 (66 cells, T = 55,
+by 1.7σ (a second seed, 61: 0.111 ± 0.007, `data/mc_u12_tr18_seed61.txt`; the 120 most fragile of 2400 starts,
+seed 71: 0.1175 ± 0.0072, `data/mc_u12_tr18_weak.txt`). At u = 11 (66 cells, T = 55,
 θ = 5.5, same six outsides, seed 51): **0.131 ± 0.0075**
-(`data/mc_u11_tr18.txt`). The margin at u = 11–12 is thin and shrinks as the adversary gets stronger; the true
-optimal adversary of the 66–72-cell game is stronger still.
+(`data/mc_u11_tr18.txt`). The margin at u = 11–12 is thin (0.12 against 0.135) and shrinks as the adversary gets stronger;
+the true optimal adversary of the 66–72-cell game is stronger still. With the predecessor's 12-cell players u = 14
+gave 0.069: a certificate would be safer aimed at u = 14 (84 cells) than at u = 12.
 
 **The reduction on the girth-one tube [proved].** `PROOF.md` §5 uses the graph only through translation invariance
 and its range (Remark (1) there). On (1,0),(0,L) the range is 1 (N(X_b) = X_{b±1}, Y_b twice, Z_b, Z_{b+1};

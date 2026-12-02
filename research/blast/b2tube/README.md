@@ -67,8 +67,9 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    41 core dead,greedy,tr:kill-dead,tr:pop-copy`; `… 8 40 4 1.5 120 150 42 …` (`data/mc_u10_trained.txt`,
    `data/mc_u8_trained.txt`). With the 18-cell one-sided optimal players added (`python3 train18.py`; policies
    `tr18:kill-dead`, `tr18:pop-dead` in `blockmc2.py`), u = 12 rises to **0.1225 ± 0.0073** (`data/mc_u12_tr18.txt`):
-   below 0.135 by 1.7σ only (second seed: 0.111 ± 0.007, `data/mc_u12_tr18_seed61.txt`); u = 11 with the same six
-   outsides: 0.131 ± 0.0075 (`data/mc_u11_tr18.txt`). Lower bounds on the game value only.
+   below 0.135 by 1.7σ only (second seed: 0.111 ± 0.007; fragile starts: 0.1175 ± 0.0072; `data/mc_u12_tr18_*.txt`);
+   u = 11 with the same six outsides: 0.131 ± 0.0075 (`data/mc_u11_tr18.txt`). Lower bounds on the game value only:
+   the margin at u = 12 is thin; u = 14 (0.069 with 12-cell players) is the safer target for a certificate.
 
 ## Results (first part, `PROOF.md`)
 
