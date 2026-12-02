@@ -366,3 +366,5 @@ slab_7_0_3     63 12.1845 ± 0.0044   51136  12.1799 ± 0.0050  +0.0046  +0.7 | 
   4-row length price, theirs: 0.2450 ± 0.0003, 0.2301 ± 0.0005, 0.2210 ± 0.0009, 0.2177 ± 0.0021; steps -0.0149, -0.0091, -0.0033 (last ± 0.0023)
   4-row length price, pooled: last step / the step before = 0.59 (the one before: 0.57); a geometric continuation ends at 0.2080
   deaths in hand: (6, 5) 2501, (5, 5) 18299; for ± 0.010 and ± 0.005: 10000 and 40000
+  3-row strip, any dead sealed set as the cut: 8.653, 10.529, 12.293, 13.984, 15.647 at L = 4 ... 8; length prices 0.2084, 0.1960, 0.1880, 0.1847; by their rule (theirs) 0.2025, 0.1905, 0.1842, 0.1717
+  3-row strip minus the line through 4 and 5 rows (pooled): sealed booking -0.11, -0.24, -0.40; their rule, theirs -0.14, -0.34, -0.55
