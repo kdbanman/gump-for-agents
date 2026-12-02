@@ -250,3 +250,5 @@ against the 12.64 seen.
 
 41. All twenty-eight replications pooled by the ln of the mean rate: within two errors of 19.7405: **55%**; within
     two errors of the chain's plain running 19.675 ± 0.071: **65%**.
+| 39. twenty replications (seeds 41, 51, 71) within two errors of 19.7405 / seed 71's mean ln τ̂ below 19.90 | 60% / 55% | **true** (19.828 ± 0.058, 1.5 errors) / **true** (19.706) |
+| 41. 28 replications within two errors of 19.7405 / of the chain's 19.675 ± 0.071 | 55% / 65% | **true** at the edge (+0.094 ± 0.048, 1.96) / **true** (+0.16 ± 0.09, 1.9) |

@@ -134,6 +134,7 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
 | 84-cell tube with the 96-cell settings (`ffsw 1 12 28 ffsphi 61 8 5 0.40533,0.43402 2000000 200000 12 9 0.75`) | clusters Φ, 9 | 8 | 17.408 ± 0.046 | 2.1 | 114,261 → 344 |
 | 96-cell tube (1,17),(0,32) (the queue; coin biases of the 84-cell tube) | clusters Φ, 9 | 4 | 20.173 ± 0.131 | 4.1 | 33,111 → 142 |
 | 96-cell tube again, seed 51 (`ffsw 1 17 32 ffsphi 51 8 5 …`, same settings) | clusters Φ, 9 | 8 | 19.872 ± 0.102 | 2.5 (cap 3.4 ± 0.4) | 33,276 → 167 |
+| 96-cell tube, seeds 71 and 81 (eight each) | clusters Φ, 9 | 16 | 19.706 ± 0.065, 19.880 ± 0.090 | 5.2, 3.2 | |
 | 108-cell tube (1,16),(0,36) (the queue; same biases) | clusters Φ, 10 | 4 | 22.455 ± 0.178 | 10.9 | 20,259 → 74 |
 
 - **The estimator is unbiased in practice**: at 63 cells its five versions agree with plain running of the same chain,
@@ -158,11 +159,12 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
     96- and 108-cell replications hold about 5.5 and 1 deaths' worth (2.0 × 10⁹ and 4.1 × 10⁹ lane-generations against
     τ ≈ 3.7 × 10⁸ and 4.2 × 10⁹), so their mean ln τ̂ is expected about 0.1 and 0.4 high. Rule for any splitting row:
     size the basin to tens of deaths' worth, or report the ln of the mean rate over many replications.
-  - *The 96-cell rerun* (seed 51, eight replications; `data/ffsphi_1_17_32_L5_s51_phi9.txt`): 19.82, 19.67, 19.80,
-    20.52, 19.69, 19.84, 20.02, 19.61, mean 19.872 ± 0.102. All twelve pooled by the ln of the mean rate: **19.932 ±
-    0.080**, +0.19 ± 0.08 above gump and +0.31 ± 0.13 above the chain's plain running. In the same regime at 63 cells
-    blocks of twelve replications are unbiased this way (+0.005 ± 0.016, scatter 0.093), so the remainder is a
-    2.4-error excursion or something specific to 96 cells [not resolved].
+  - *The 96-cell reruns* (seeds 51, 71, 81, eight replications each; `data/ffsphi_1_17_32_L5_s*_phi9.txt`): 19.872 ±
+    0.102, 19.706 ± 0.065, 19.880 ± 0.090. **All 28 replications pooled by the ln of the mean rate: 19.835 ± 0.048**,
+    +0.094 ± 0.048 above gump (2.0 errors) and +0.16 ± 0.09 above the chain's plain running (19.675 ± 0.071); without
+    the first four, 19.791 ± 0.047. In the same regime at 63 cells blocks of twelve replications are unbiased this
+    way (+0.005 ± 0.016, scatter 0.093). [measured] So the first row's +0.43 was mostly a fluctuation of four
+    replications on top of the Jensen excess of the mean of ln τ̂; what remains is two errors, not resolved.
   - *Not the settings:* the 84-cell tube with the 96-cell settings (PHIA 12, PHI0 9, M 200,000, eight replications)
     reads 17.408 ± 0.046 (+0.091 ± 0.046; forecast 34 true at 1.96 errors).
   - *Not the spread of the crossing states:* with the runs' own basins (Φ ≥ PHIA) the spread of q among crossing states
@@ -515,10 +517,7 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 
 ## State and next steps (successor, kept current; last update in the commit message)
 
-**Running** (two processes from this directory, the PI's limit from 07:00 UTC; deadline 11:05 UTC; outputs in
-`research/scratch/blast/ffsw/out2/`): sixteen more replications of the 96-cell splitting row, seeds 71 and 81, eight
-each (`ffsw 1 17 32 ffsphi 71 8 5 0.40533,0.43402 4000000 200000 12 9 0.75`, and 81; forecasts 39 and 41). When they
-end: pool all 28 replications by the ln of the mean rate (Result 1).
+**Running:** nothing (09:45 UTC). Everything above has finished and is folded in.
 
 **Done since the stop of 06:00 UTC:** the 96-cell q-paths (two seeds), the second 84-cell seed, the coins under death
 paths, the perturbation tables at 84 and 96 cells, the few-deaths bias test, the 84-cell L-test's second batch.
@@ -576,7 +575,7 @@ below that, so the floor is a resolution, not a value.
   measured gains.
 - The perturbing-splitting bias (0.56–0.72 in the rate) is a product of per-branching ratios at 63 cells, not a run.
 - The coin-tilt idea is closed only for a uniform tilt; a tilt conditioned on the real layers was not considered.
-- The 96-cell splitting rows' remaining +0.19 ± 0.08 (Result 1) is unexplained.
+- The 96-cell splitting rows' remaining +0.094 ± 0.048 over gump (28 replications, Result 1) is not resolved.
 - 45 cells; L = 6 beyond 63 cells; whether the four-layer excess grows with the face (Result 2).
 - The loop² 9 reading (firewalls) rests on another code's firewall counts and lifetimes on other lattices of the same
   girth; `dens` was not given a firewall test.
