@@ -34,7 +34,7 @@ section Ring
 variable {σ : Type*} (live : σ → ZMod L → Bool)
 
 theorem own_after (y : σ) (p : ZMod L) (hr : ¬ inE live y p) (hlive : ¬ dry live y (p + 1)) :
-    ∀ k < 3, ¬ inE live y (p + k) := by
+    ∀ k : ℕ, k < 3 → ¬ inE live y (p + (k : ZMod L)) := by
   intro k hk
   interval_cases k
   · simpa using hr
@@ -44,7 +44,7 @@ theorem own_after (y : σ) (p : ZMod L) (hr : ¬ inE live y p) (hlive : ¬ dry l
     rwa [show p + ((2 : ℕ) : ZMod L) - 1 = p + 1 by push_cast; ring] at this
 
 theorem own_before (y : σ) (a : ZMod L) (ha : inE live y a) (hl : ¬ inE live y (a - 1)) :
-    ∀ k < 3, ¬ inE live y (a - 1 - k) := by
+    ∀ k : ℕ, k < 3 → ¬ inE live y (a - 1 - (k : ZMod L)) := by
   have hd2 : ¬ dry live y (a - 1 - 1) := fun h => hl ⟨h, ha.1, by simpa using ha.2.1⟩
   intro k hk
   interval_cases k
