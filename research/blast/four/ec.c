@@ -15,6 +15,9 @@
  *       generation, no continuity in time).
  *   NZD_ESRC=3  cell number k of the image cells reads its own real state NZD_DELAY + (k * NZD_STRIDE mod NZD_SPAN)
  *       generations ago (each cell's own history, the cells shifted against one another).
+ *   NZD_EPOP=lo-hi  (any source) the image is used only in the lanes whose watched face had lo..hi live cells at the
+ *       last observation (the population the step about to be made starts from); in the other lanes the image is the
+ *       real state, i.e. gump.
  *   NZD_ESRC=4  the image is the real state NZD_DELAY generations ago of the SAME cell in another lane (lane + 1 within
  *       the 64-lane word, i.e. a rotation by one bit): gump's own space-time law, from an independent hull.
  * With "0-99:d-99" and ESRC 0 the law of every cell outside N = {depth >= d, >= DO under the others} is that of
@@ -103,6 +106,7 @@ static int fullrep = 0; static u64 clthr = 0;   /* NZD_CLUST=c (full replacement
 static unsigned char *esel; static u64 *cimg; static int edge_on = 0, ncc = 0, *cclist, *ccidx; static u64 *ccthr;
 static int esrc = 0, ehold = 1, edelay = 0, espan = 1, estride = 1; static long egen = 0; static u64 *ehist; static int ehpos = 0;
 static double *cellbias;
+static int pop[NL]; static int epop_on = 0, epop_lo = 0, epop_hi = 1 << 20;   /* NZD_EPOP=lo-hi: the image is used only in lanes whose watched face had lo..hi live cells at the last observation; elsewhere the image is the real state */
 static void edge_alloc(void) {
   esel = calloc((size_t)12 * n, 1); cimg = aligned_alloc(64, (size_t)(n + 1) * W * 8); memset(cimg, 0, (size_t)(n + 1) * W * 8);
   cclist = malloc(sizeof(int) * n); ccidx = malloc(sizeof(int) * n); for (int i = 0; i < n; i++) ccidx[i] = -1; ccthr = malloc(sizeof(u64) * n); ncc = 0; edge_on = 0;
@@ -120,11 +124,18 @@ void edge_finish(void) {     /* thresholds of the coin images; history */
     ccthr[k] = cellbias ? (u64)floor(cellbias[c] * 65536.0 + 0.5) : (ckind[d] == 1 ? cthr[d] : 32768); }
   if (esrc) { ehist = aligned_alloc(64, (size_t)HG * (ncc + 1) * W * 8); memset(ehist, 0, (size_t)HG * (ncc + 1) * W * 8); }
 }
+static void epop_mix(void) {
+  if (!epop_on) return;
+  u64 m[W]; for (int w = 0; w < W; w++) m[w] = 0;
+  for (int l = 0; l < NL; l++) if (pop[l] >= epop_lo && pop[l] <= epop_hi) m[l >> 6] |= 1ULL << (l & 63);
+  for (int k = 0; k < ncc; k++) { u64 *x = cimg + (size_t)cclist[k] * W; const u64 *r = a + (size_t)cclist[k] * W;
+    for (int w = 0; w < W; w++) x[w] = (x[w] & m[w]) | (r[w] & ~m[w]); }
+}
 static void edge_image(void) {      /* before step(): the images this step reads, from the current real state a */
   if (!edge_on) return;
   if (esrc == 0) { if (egen++ % ehold) return;
     for (int k = 0; k < ncc; k++) { u64 *x = cimg + (size_t)cclist[k] * W; for (int w = 0; w < W; w++) x[w] = bword(ccthr[k]); }
-    return; }
+    epop_mix(); return; }
   ehpos = (ehpos + 1) & (HG - 1);
   for (int k = 0; k < ncc; k++) memcpy(ehist + ((size_t)ehpos * ncc + k) * W, a + (size_t)cclist[k] * W, W * 8);
   int g0 = edelay;
@@ -132,6 +143,7 @@ static void edge_image(void) {      /* before step(): the images this step reads
   for (int k = 0; k < ncc; k++) { int g = esrc == 3 ? edelay + (int)(((long)k * estride) % espan) : g0;
     const u64 *h = ehist + ((size_t)((ehpos - g) & (HG - 1)) * ncc + k) * W; u64 *x = cimg + (size_t)cclist[k] * W;
     if (esrc == 4) for (int w = 0; w < W; w++) x[w] = (h[w] << 1) | (h[w] >> 63); else memcpy(x, h, W * 8); }
+  epop_mix();
 }
 
 int geom_init(int R_, int dw, int dov) {
@@ -520,6 +532,8 @@ void v_dmo(int *out) { memcpy(out, dmo, sizeof(int) * n); }
 void v_get_img(int lane, uint8_t *cells) { for (int i = 0; i < n; i++) cells[i] = (cimg[(size_t)i * W + (lane >> 6)] >> (lane & 63)) & 1; }
 void v_set_img(int lane, const uint8_t *cells) { for (int i = 0; i < n; i++) { u64 *p = cimg + (size_t)i * W + (lane >> 6); *p = (*p & ~(1ULL << (lane & 63))) | ((u64)(cells[i] & 1) << (lane & 63)); } }
 void v_step_only(void) { step(); }
+void v_epop(int on, int lo, int hi) { epop_on = on; epop_lo = lo; epop_hi = hi; }
+void v_set_pop(int lane, int p) { pop[lane] = p; }
 void v_set_cellbias(const double *p) { cellbias = malloc(sizeof(double) * n); memcpy(cellbias, p, sizeof(double) * n); }
 int v_nb(int i, int j) { return nb[12 * i + j]; }
 #else
@@ -565,6 +579,7 @@ int main(int argc, char **argv) {
   if (getenv("NZD_DELAY")) edelay = atoi(getenv("NZD_DELAY"));
   if (getenv("NZD_SPAN")) espan = atoi(getenv("NZD_SPAN"));
   if (getenv("NZD_STRIDE")) estride = atoi(getenv("NZD_STRIDE"));
+  if (getenv("NZD_EPOP")) { if (sscanf(getenv("NZD_EPOP"), "%d-%d", &epop_lo, &epop_hi) != 2 || ehold != 1) { fprintf(stderr, "NZD_EPOP=lo-hi (not with NZD_HOLD)\n"); return 2; } epop_on = 1; }
   if (edelay + espan >= HG) { fprintf(stderr, "delay + span must be < %d\n", HG); return 2; }
   if (getenv("NZD_EDGE")) { char buf[1024]; strncpy(buf, getenv("NZD_EDGE"), 1023); buf[1023] = 0;
     for (char *tok = strtok(buf, ","); tok; tok = strtok(0, ",")) { int ra, rb, ca, cb_, j = DO, jr = 0;
@@ -619,7 +634,7 @@ int main(int argc, char **argv) {
     if (ckind[d] == 2) printf(" %d(%d):s", d, any); else if (ckind[d] == 4) printf(" %d(%d):c%.4f/%.4f/%.4f", d, any, ccb[d][0], ccb[d][1], ccb[d][2]); else printf(" %d(%d):%.5f", d, any, cbias[d]); }
   printf("\n");
   { int ne = 0; for (int i = 0; i < 12 * n; i++) ne += esel[i];
-    printf("EDGE spec %s src %d hold %d delay %d span %d stride %d cellbias %d : %d reads of %d image cells;", getenv("NZD_EDGE") ? getenv("NZD_EDGE") : "-", esrc, ehold, edelay, espan, estride, cellbias ? 1 : 0, ne, ncc);
+    printf("EDGE spec %s src %d hold %d delay %d span %d stride %d cellbias %d epop %d-%d : %d reads of %d image cells;", getenv("NZD_EDGE") ? getenv("NZD_EDGE") : "-", esrc, ehold, edelay, espan, estride, cellbias ? 1 : 0, epop_on ? epop_lo : -1, epop_on ? epop_hi : -1, ne, ncc);
     int cnt[MAXD] = {0}; double sb[MAXD] = {0}; for (int k = 0; k < ncc; k++) { cnt[dep0[cclist[k]]]++; sb[dep0[cclist[k]]] += ccthr[k] / 65536.0; }
     for (int d = 0; d < MAXD; d++) if (cnt[d]) printf(" %d(%d):%.5f", d, cnt[d], sb[d] / cnt[d]); printf("\n"); }
   printf("REC H %d :", H); for (int k = 0; k < KR; k++) printf(" %d:%ld/%ld/%ld", k, NK[k], DK[k], CK[k]); printf("\n");

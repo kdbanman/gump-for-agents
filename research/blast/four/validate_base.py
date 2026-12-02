@@ -25,10 +25,10 @@ sys.path.insert(0, os.path.join(ROOT, 'reference'))
 import oracle
 
 GENS = int(sys.argv[1]) if len(sys.argv) > 1 else 1200
-S = os.path.join(ROOT, 'research', 'scratch', 'blast', 'density'); os.makedirs(S, exist_ok=True)
-so = os.path.join(S, 'libnzd.so'); exe = os.path.join(S, 'nzd_val'); nzexe = os.path.join(S, 'nz_val')
-subprocess.check_call(['gcc', '-O3', '-march=native', '-shared', '-fPIC', '-DLIB', '-o', so, os.path.join(HERE, 'nzd.c'), '-lm'])
-subprocess.check_call(['gcc', '-O3', '-march=native', '-o', exe, os.path.join(HERE, 'nzd.c'), '-lm'])
+S = os.path.join(ROOT, 'research', 'scratch', 'blast', 'four'); os.makedirs(S, exist_ok=True)
+so = os.path.join(S, 'libec.so'); exe = os.path.join(S, 'ec_val'); nzexe = os.path.join(S, 'nz_val')
+subprocess.check_call(['gcc', '-O3', '-march=native', '-shared', '-fPIC', '-DLIB', '-o', so, os.path.join(HERE, 'ec.c'), '-lm'])
+subprocess.check_call(['gcc', '-O3', '-march=native', '-o', exe, os.path.join(HERE, 'ec.c'), '-lm'])
 subprocess.check_call(['gcc', '-O3', '-march=native', '-o', nzexe, os.path.join(ROOT, 'research', 'blast', 'noisy', 'nz.c'), '-lm'])
 SIG = [np.array((1 - 2 * (f & 1), 1 - 2 * ((f >> 1) & 1), 1 - 2 * ((f >> 2) & 1))) for f in range(8)]
 EXPECT = {9: 45, 11: 63, 13: 84, 15: 108}
