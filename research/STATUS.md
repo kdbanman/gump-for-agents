@@ -738,8 +738,12 @@ _Last updated 2026-11-14 by the lead._
   a window effect. The lead re-ran the reviewer's validation and program on fresh seeds and refitted every window
   with its own fit (`research/audit/blastsweep/lead_fit.py`, `lead_fit_out.txt`); the lead did not write its own
   stepper for the tube. The site carries both reviews of this evening (`beneath`: one tile, one list item; `wrap`:
-  one list item; `site/collect/REFRESHES.md`). **No agent is running.** Next, one at a time: `price`, then whether
-  the REPORT entry quotes its sources correctly, then the 108-cell RESTART rows. The other session's branch has not
+  one list item; `site/collect/REFRESHES.md`). 23:08 UTC: pull request 47 merged after CI (main 7e14dbe). **Running
+  since 23:10 UTC: an audit of whether the other session's REPORT entry of 2026-12-02 quotes its sources correctly**
+  (one Opus agent, clerical, due 01:30 UTC on 2026-12-03; writes `research/audit/REVIEW-blast-report-quotes.md`).
+  When it reports: spot-check a handful of its mismatches against the sources, a short notebook entry, a ledger row
+  only if something of substance is wrong, a comment on pull request 39. After it, one at a time: `price` (already
+  refereed inside that session by `ref-price`), then the 108-cell RESTART rows. The other session's branch has not
   moved since 12:29 UTC. The owner's say is still owed on building the Lean proofs.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
