@@ -58,6 +58,32 @@ but far from certifiable.** Everything is in `PROOF.md`; this file lists results
    (`python3 front.py speed 80 12 6 100 200 1`: occupied columns 12.8 → 56.3 between t = 10 and 100, two fronts).
    A full block in a full layer is dead in one step (last row of the raw file): S needs a good set, not a density.
 
+## The sweep price: a parameter-free forecast of a tube's price [conjectured; measured test]
+
+N1–N3 leave one shape of certificate, w = 1 − exp(−κ·area of the living phase) (PROOF.md §5). At a boundary between
+the living and the empty phase it is a supermartingale iff κ ≤ κ*, the positive root of
+Λ(κ) = lim (1/t) ln E exp(−κ(r_t − r_0)), r_t the position of the boundary: the Cramér–Lundberg exponent of the
+front. **Conjecture: the price per unit of length of a long tube is κ* of its front** (death = a hole whose two
+fronts are pushed back round the tube; κ* is at most any other local price, since a front can retreat by that route),
+with ln τ ≈ κ*·length − ln(length) + C if holes start anywhere. κ* is measured in runs of 160 generations by cloning,
+with no lifetime observed. `sh run_sweep.sh` (25 min), outputs under `research/scratch/blast/b2drift/`:
+
+| tube | cells per unit of length | root if increments were independent (lag 1) | cloned κ* | slope of ln τ per unit of length, rigour's largest sizes (`rigour/data/mc.csv`) |
+|---|---|---|---|---|
+| (1,1),(0,D) | 3 | 0.624 | 0.699 ± 0.026 | 0.694, 0.680, 0.674 at D = 12→13, 13→14, 14→16 (falling); "starve" branch 0.585 |
+| (1,0),(0,D) | 3 | 0.127 | 0.059 ± 0.004 | 0.25, 0.22, 0.17 at D = 7→8, 8→10, 10→12 (falling); own long tubes: PENDING10 |
+| (2,0),(0,D) | 6 | 1.56 | PENDING20 | 1.60, 1.67, 1.58, 1.51 ± 0.03, 1.21 ± 0.13 at D = 3→4 … 7→8 |
+| (3,0),(0,D) | 9 | 3.0 | PENDING30 | 2.22 ± 0.02, 2.34 ± 0.07 at D = 3→4, 4→5 |
+
+Errors of the cloned roots are from blocks of 20 generations; the weights exp(κ·die-back) are heavy-tailed near the
+root, so the roots may be biased upward by die-backs too rare to be sampled.
+
+Front of the tube (1,1) (`python3 sweep.py tube 1 1 420 300 3000 2`): speed 0.354 units of length a generation,
+variance 0.396; the Gaussian value 2v/D = 1.78 is three times too large because the front dies back in jumps:
+one-generation retreats of g units have probability about 0.0032·0.45^(g−3), g = 3…12 (rate 0.80 per unit, close
+to rigour's "bust" price 0.87). Wide fronts (2, 3, 4, 8, 16 unit cells; `sweep.py front`): speed 0.19, 0.22, 0.23,
+0.24, 0.24 unit cells a generation.
+
 ## What stands between S and a certificate (PROOF.md §7)
 
 S quantifies over all 2^(3L²((2m+1)²−1)) outsides and over every block state called good; the chain is not attractive,
@@ -66,6 +92,32 @@ at T = 8L. By N1 any set-based certificate needs T ∝ L, and bounded-difference
 in the exponent: the concentration route cannot deliver S. A proof needs either an analytic handle on the motion
 of the boundary between the living and the empty phase in the worst case, or a comparison in which the outside
 enters only through a quantity that can be bounded (none found).
+
+## State and next steps (for a successor with only the repository)
+
+**Target:** ln τ ≥ c·A − C on wrapped faces of the surrogate. **Not proved.** What exists:
+1. Three theorems saying what a proof cannot be (N1, N2, N3: PROOF.md §2–4, complete proofs; referee them first).
+   Consequence: do not look for an invariant set, a frequency polytope, an LP over local patterns, or a product
+   test function with bounded look-ahead. Any certificate needs look-ahead T ≥ cH/5.02 or a test function that is
+   flat in the living bulk.
+2. A reduction (Theorem R, §6): S(L,T,H,ε) with ε ≤ 10^(−9(4m+1)²) ⟹ area law. Complete except for the quoted
+   planar fact (PF). Its margin is hopeless: measured failure about exp(1.5 − 0.5L²) for typical starts (L = 3…5)
+   against ln ε_0 = −28370 at T = 8L, and S quantifies over all outsides and all "good" block states.
+3. What would close it, in order of promise:
+   (a) **A Lyapunov proof with w = 1 − exp(−κ·(number of good blocks, holes filled))** in place of Peierls: it needs
+   moment inequalities E exp(−κΔ) ≤ 1 at block scale instead of ε ≤ 10^(−12321); overlapping light cones cost a
+   Hölder power on κ (the constant c), not on ε. The finite statements it needs are of the same kind as S (a good
+   block persists; a hole bordered by good blocks shrinks more often than it grows, by a factor), still for every
+   microstate called good. Not started.
+   (b) **A definition of "good block" under which every good state is viable against every outside**, checkable
+   by enumeration: nobody has one; "density ≥ ¼" is false (a full quarter dies). The enumeration is a game on the
+   block against the outside's rim values; for 27 cells with 18 rim cells it is 2^27 states × 2^18 actions: too
+   large as it stands; a relaxation that bounds the outside's effect per rim cell is the missing lemma.
+   (c) For tubes, the same with blocks spanning the girth (agent `b2tube`).
+4. The sweep-price conjecture (above) is the quantitative guide: it says c = κ* and what the supermartingale is.
+   Next measurement: κ* of the front on gump's own tube (the d = 4 skin chain, `blast/density/nzd.c`) by cloning,
+   against 0.2016–0.2020 per cell; and κ* of fronts 6–12 unit cells wide on the surrogate (cloning with weights on
+   the summed position) against the wide-face price 0.2524 per cell.
 
 ## Bearing on the owner's journal and on the other arms
 
