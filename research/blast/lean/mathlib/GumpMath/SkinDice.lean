@@ -11,9 +11,10 @@ coin cells themselves, each coin seen by every face cell next to it.
   `hull1_dice` for the hull face of radius 1 (three face cells, three coin cells, each coin seen by two face cells)
               at the bias 21/50 of every certificate: `Pd` IS the dice surrogate `Face.P (hull 1)` with
               ρ₁ = ρ₂ = 21/50, entry for entry (by the kernel), so the skin and the dice surrogate have the same
-              one-cell marginals; and the skin's kernel differs from the dice surrogate's (`hull1_ne`: from the full
-              face, the probability that the face is empty next is 81289/312500 in the skin against
-              28561/156250... as computed by the kernel; the statement gives the two numbers).
+              one-cell marginals;
+  `hull1_ne`  and their joint laws differ: from the full face the probability that the face is empty one
+              generation later is 24389/125000 = (29/50)³ ≈ 0.1951 in the skin (all three coins tails) and
+              594823321/15625000000 ≈ 0.0381 in the dice surrogate.
 -/
 import GumpMath.SkinKill
 import GumpMath.DiceDef
@@ -81,17 +82,22 @@ theorem Pd_rows (x : Fin (2 ^ K.A)) : ∑ y, K.Pd ρ x y = 1 := by
 /-- The bias of every certificate. -/
 def ρ42 : ℕ → ℚ := fun _ => 21 / 50
 
+theorem hA11 : (ofHull 1 1).A = 3 := by decide +kernel
+theorem hA1 : (Dice.hull 1).A = 3 := by decide +kernel
+
 /-- **For the hull face of radius 1, at d = 1, the product of the skin's one-cell marginals is the dice
 surrogate** of the dice arm on the same face, with both coin densities 21/50, entry for entry (by the kernel;
 the cells are listed in the same order). -/
-theorem hull1_dice : ∀ x y : Fin 8, ((ofHull 1 1).Pd ρ42 ⟨x, by decide +kernel⟩ ⟨y, by decide +kernel⟩) =
-    (Dice.hull 1).P (21 / 50) (21 / 50) ⟨x, by decide +kernel⟩ ⟨y, by decide +kernel⟩ := by
+theorem hull1_dice : ∀ x y : Fin 8,
+    (ofHull 1 1).Pd ρ42 ⟨x.1, by rw [hA11]; exact x.2⟩ ⟨y.1, by rw [hA11]; exact y.2⟩ =
+      (Dice.hull 1).P (21 / 50) (21 / 50) ⟨x.1, by rw [hA1]; exact x.2⟩ ⟨y.1, by rw [hA1]; exact y.2⟩ := by
   decide +kernel
 
-/-- **The joint laws differ**: from the full face, the probability that the face is empty one generation later
-is 2,248,091/6,250,000... in the skin, as computed below, and something else in the dice surrogate. -/
-theorem hull1_ne : (ofHull 1 1).P ρ42 ⟨7, by decide +kernel⟩ ⟨0, by decide +kernel⟩ ≠
-    (Dice.hull 1).P (21 / 50) (21 / 50) ⟨7, by decide +kernel⟩ ⟨0, by decide +kernel⟩ := by
+/-- **The joint laws differ**: from the full face (state 7), the probability that the face is empty one
+generation later is (29/50)³ in the skin and 594823321/15625000000 in the dice surrogate. -/
+theorem hull1_ne : (ofHull 1 1).P ρ42 ⟨7, by rw [hA11]; norm_num⟩ ⟨0, by rw [hA11]; norm_num⟩ = 24389 / 125000 ∧
+    (Dice.hull 1).P (21 / 50) (21 / 50) ⟨7, by rw [hA1]; norm_num⟩ ⟨0, by rw [hA1]; norm_num⟩ =
+      594823321 / 15625000000 := by
   decide +kernel
 
 end Skin
