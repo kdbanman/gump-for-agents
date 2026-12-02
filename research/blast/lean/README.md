@@ -460,8 +460,8 @@ smaller goal; where a tool is missing from Lean's libraries, building it is part
    **State on 2026-12-02:** gump's own rule is now in the lifetime theorems. The skin chain (d real layers of
    `Gump.step` over fresh coins) is defined, refereed as gump's rule, and has four certified rates and the d = 4
    firewall rate on small skins; on hull skins its dominant λ is 1 from depth four on (a ring, the vertex cube). The
-   first lower bounds are kernel-checked, for one-row faces at coin densities near 0.93 and above (`lntau_paper`,
-   `lntau_row`). The obstacle to the next step, a face with six in-layer neighbours per cell, is stated in "What is not
+   first lower bounds are kernel-checked, for one-row faces at rational coin densities near 0.93 and above
+   (`lntau_paper`, `lntau_row`; refereed by `ref-rowlife`). The obstacle to the next step, a face with six in-layer neighbours per cell, is stated in "What is not
    proved" as facts proved on paper: one-step comparisons are subcritical there at every density, and the tube's bound
    reduces to a finite game that no exactly solvable block satisfies at any density scanned.
 7. **The summit.** The face law for gump with its constant, and why a hull face and a wrapped face pay different
