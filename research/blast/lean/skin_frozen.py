@@ -306,9 +306,13 @@ def surround():
                 band = [i for i, p in enumerate(real) if sum(p) <= R - 2 * (d - 3)]
                 r1 = coin_proof_cycle(real, coin, red, F, band, 1)
                 r2 = coin_proof_cycle(real, coin, red, F, band, 2) if kind == 'surround' and R <= 11 else None
+                r3 = (coin_proof_cycle(real, coin, red, F, list(range(len(real))), 1)
+                      if kind == 'surround' and d <= 5 and R >= 9 else None)
                 print(f'{kind} R={R} d={d} (real {len(real)}, coins {len(coin)}): coin-proof fixed state with live '
                       f'face and band {"FOUND" if r1 else "none"}' +
-                      ('' if r2 is None else f', period-2 pair {"FOUND" if r2 else "none"}'), flush=True)
+                      ('' if r2 is None else f', period-2 pair {"FOUND" if r2 else "none"}') +
+                      ('' if r3 is None else f', coin-proof fixed state with a live face at all '
+                       f'{"FOUND" if r3 else "none"}'), flush=True)
 
 
 if __name__ == '__main__':

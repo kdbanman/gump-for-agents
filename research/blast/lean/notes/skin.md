@@ -353,10 +353,12 @@ coin-proof states with a live face and band at every (R, d) tried; "surround" (e
 with a live face and a live band for R = 7 … 13, d = 4, 5, 6, and no coin-proof period-2 pair for R = 7 … 11,
 d = 4, 5, 6 (the same encoding finds the hull skin's states, `skin_frozen.py torus`'s control). Caveats [argument]:
 in the surround skin coins sit beside the band, so a dead band is NOT closed there (a band cell next to the
-pyramid's side sees side coins) and `Layered` does not apply; and a coin-proof still life over a locally dead band
-far from the sides (the predecessor's ring in the middle of the face, §3) is presumably still there. So for the
-surround skin too the killing set to certify is "face dead or deaf" (`SkinDeaf.lean`), and what the SAT result
-says is only that its coin-proof states of periods 1 and 2 with a live face have a dead band. Not defined in Lean.
+pyramid's side sees side coins) and `Layered` does not apply. But [measured, same script] for R = 9, 11, 13 at
+d = 4, 5 the surround skin has no coin-proof fixed state with a live face AT ALL (band alive or not): coins sit
+in every real layer at the pyramid's sides, so no part of the skin is shielded by a fully dead band, and the
+predecessor's ring argument (§3) does not apply there. So the surround skin's plain face chain (killed at the
+face's death, closed by T2's count since nothing lies above the face) is the candidate whose λ < 1 is plausible
+on hull faces; nothing in Lean.
 
 **For the measurements** [measured, read from the rows]: the simulations are not this chain. In
 `density/nzd.c` and `ref-density/rd.c` the vessel is the whole hull under gump's rule, the coins replace only the
@@ -426,8 +428,8 @@ they do).
   must exclude: coin-proof cycles of every period with a live face and band, and closed classes in which coins
   keep acting but never reach the face; SAT excludes periods 1 and 2 on ten small tori, §9.3).
 - λ < 1 for the chain killed at `deafKill` on any hull skin (`ofHull 5 4` has 78 real cells: beyond enumeration;
-  `ofHull 3 4` has no coin at all). For hull faces the next object may be the "surround" skin (§9.3), killed at
-  "face dead or deaf".
+  `ofHull 3 4` has no coin at all). For hull faces the next object may be the "surround" skin (§9.3) with its
+  plain face chain: no coin-proof state with a live face was found there (R = 9 … 13, d = 4, 5).
 - Whether the rates of the face chain and of the firewall chain coincide beyond the thin face (they do there to
   15 digits, numpy).
 - `Pd` = `Face.P` beyond the hull of radius 1.
