@@ -99,11 +99,14 @@ def run(R, d, gens, seed, p=0.42):
     grp = np.arange(L) * 8 // L
     last_change = np.zeros(L, np.int64)
     t0 = time.time()
+    HL = 80
+    hist = np.zeros((HL, ln.A, W), np.uint64)
     for g in range(1, gens + 1):
         S[ln.A:ln.A + ln.M] = pack(rng.random((ln.M, L)) < p)
         new = ln.step(S)
         changed = unpack(np.bitwise_or.reduce(new ^ S[:ln.A], axis=0)[None, :])[0]
         S[:ln.A] = new
+        hist[g % HL] = new
         age += 1
         last_change[changed] = g
         facealive = unpack(np.bitwise_or.reduce(new[:ln.F], axis=0)[None, :])[0]
@@ -126,7 +129,26 @@ def run(R, d, gens, seed, p=0.42):
     print(f"hull {R} d={d} p={p} seed {seed}: {gens} generations x {L} lanes, deaths {deaths.sum()}, exposure "
           f"{expo.sum()}; ln tau = {lt:.4f} +- {err:.4f} (8 groups); lanes unchanged for the last 1000 generations "
           f"(frozen): {frozen}; oldest lane {age.max()}")
+    # lanes whose real state has repeated with a period k <= 12 over the last 64 generations (debris-like)
+    per = np.zeros(L, np.int64)
+    for k in range(12, 0, -1):
+        ok = np.ones(L, bool)
+        for i in range(64):
+            a, b = hist[(gens - i) % HL], hist[(gens - i - k) % HL]
+            ok &= ~unpack(np.bitwise_or.reduce(a ^ b, axis=0)[None, :])[0]
+        per[ok & (age >= 1000)] = k
+    ages = np.sort(age)[::-1]
+    print(f"  lanes with age >= 1000 periodic over the last 64 generations: {int((per > 0).sum())} "
+          f"(periods {sorted(set(per[per > 0].tolist()))}); ages of the 10 oldest lanes {ages[:10].tolist()}; "
+          f"lanes older than 2 tau: {int((age > 2 * expo.sum() / deaths.sum()).sum())}")
     X = unpack(S[:ln.A])
+    for j in np.nonzero(per > 0)[0][:5]:
+        cells = [ln.real[i] for i in range(ln.A) if X[i, j]]
+        pops = {}
+        for c in cells:
+            pops[sum(c)] = pops.get(sum(c), 0) + 1
+        print(f"  periodic lane {j} (period {per[j]}): age {age[j]}, live cells by layer "
+              f"{dict(sorted(pops.items(), reverse=True))}: {cells[:40]}")
     for j in np.nonzero((gens - last_change) >= 1000)[0]:
         cells = [ln.real[i] for i in range(ln.A) if X[i, j]]
         pops = {}
