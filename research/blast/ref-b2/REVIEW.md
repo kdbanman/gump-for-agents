@@ -3,7 +3,7 @@
 Referee `ref-b2`, 2026-12-02. Objects: `research/blast/b2free/PROOF.md` at 3994c78 (Theorems 1, 1′, 2, Corollary 7,
 Proposition 6); `b2tube/PROOF.md` (Theorems B, R, Lemma A, Proposition L, Lemma P, Corollary) and `b2drift/PROOF.md`
 (Lemma C, N1, N2, N3, Theorem R, Lemma P) as committed at the time of reading (b2tube af67e46 and the PI snapshots
-after it; b2drift b195537). All scripts here are written from `reference/oracle.py` and the definitions in the
+after it, and `PROOF2.md` at 2bdc41b by b2tube's successor; b2drift b195537). All scripts here are written from `reference/oracle.py` and the definitions in the
 proofs, not from the authors' code. Commands run from `research/blast/ref-b2/`; outputs in `data/`.
 
 ## Summary of verdicts
@@ -78,13 +78,6 @@ O(J, n) = "site open", (O′) is (O) and (I) holds with ε̃ = ε directly; the 
 (124/125 instead of 4/5). The conclusion is 1.116 at N = 3 (empty), 12.2 at N = 6, 146.7 at N = 9 (`python3 cert.py`).
 For a face with ≥ 3 in-layer neighbours no block event with "whatever the rest of the state" is exhibited anywhere.
 
-**F-R4. The row is not the hull's edge row.** README and §0 call R_L "the row that runs along an edge of a hull
-face". On the octahedral hull |x| + |y| + |z| ≤ R, the edge row of the face x + y + z = R (cells with z = 0) has two of
-its three cells beneath (the ones at z = −1 and z = −2, among them every shared one) on the adjacent face's own
-layer x + y − z = R (R = 9: `(1,8,0)` → `(1,6,−2)`, `(0,8,−1)`; `(2,7,0)`, `(3,6,0)` share `(2,6,−1)`; command in
-the list at the end). On a hull they are live cells of the other face, not coins. Theorem 2 is about fresh coins;
-the phrase is description, not a claim of the theorem, but it should not be read as one.
-
 **F-R3. Where the bounds are tight.** For gump's line and row chains the "every t" bound is extremely loose:
 max_t P_full(T = t) / ((2ε)^L(1 + L/4)) ≤ 1.3·10⁻⁷ over L = 3…12 at the four threshold densities
 ρ1 = ρ2 = (4/5)^{1/3}; (0.9, 80/81); (0.99, 0.8162); and ≤ 1.9·10⁻¹⁰ for the row at ε̃ = 1/5, L = 4…12
@@ -93,6 +86,13 @@ upper bound's tightest ratio exact/bound is 0.795 (ρ = 0.9655, L = 4) over 83 (
 (`data/tau.txt`). The method itself is sharp: for the percolation chain (the extreme process with (D) and (O))
 Lemma 3's right-hand side equals P(T = 1) and is reached to 0.9999 at t = 2 (L = 3, ε = 0.05) and 0.9911 at L = 8;
 never exceeded over ε ∈ {0.05, 0.2, 0.3, 0.5, 0.7, 0.9}, L ∈ {3, 4, 6, 8, 10}, t ≤ 40 (`data/l3_perc.txt`).
+
+**F-R4. The row is not the hull's edge row.** README and §0 call R_L "the row that runs along an edge of a hull
+face". On the octahedral hull |x| + |y| + |z| ≤ R, the edge row of the face x + y + z = R (cells with z = 0) has two of
+its three cells beneath (the ones at z = −1 and z = −2, among them every shared one) on the adjacent face's own
+layer x + y − z = R (R = 9: `(1,8,0)` → `(1,6,−2)`, `(0,8,−1)`; `(2,7,0)`, `(3,6,0)` share `(2,6,−1)`; command in
+the list at the end). On a hull they are live cells of the other face, not coins. Theorem 2 is about fresh coins;
+the phrase is description, not a claim of the theorem, but it should not be read as one.
 
 ### What was checked (b2free)
 
@@ -212,9 +212,8 @@ supported (the Monte Carlo is a lower bound on the game value). The successor's 
 
 | check | command | result |
 |---|---|---|
-| Lemma P deterministic part, exhaustive: minimal K′, (c1), no holes, K′ ∩ A determined by A, ℓ_A ≤ 10k_A + 6d_0 − 2\|A∩D\| + 2, ℓ_A ≤ 14k_A, Σk_A ≥ min(\|D\|, n/2) | `python3 lemmaP.py n t`, (n, t) = (3, 2), (3, 4), (3, 6), (4, 2), (4, 3), (4, 4), (5, 2), (5, 3), (6, 2) | 37,573 bad instances in all, 0 violations; largest ℓ_A/k_A = 6.0 (`data/lemmaP.txt`) |
+| Lemma P deterministic part, exhaustive: minimal K′, (c1), no holes, K′ ∩ A determined by A, ℓ_A ≤ 10k_A + 6d_0 − 2\|A∩D\| + 2, ℓ_A ≤ 14k_A, Σk_A ≥ min(\|D\|, n/2) | `python3 lemmaP.py n t`, (n, t) = (3, 2), (3, 4), (3, 6), (4, 2), (4, 3), (4, 4), (5, 2), (5, 3), (6, 2) | 38,373 bad instances in all, 0 violations; largest ℓ_A/k_A = 6.0 (`data/lemmaP.txt`) |
 | the same at the lemma's s_1 = 8n (all three cases, ℓ_A ≤ 14k_A claimed for every A) | `python3 lemmaP.py rand n N seed` (closures i.i.d. at wet sites), n = 4, 6, 8, 10; `python3 lemmaP.py wall n N seed` (a block of columns closed at every wet site), n = 6, 8, 10, 12 | 35,328 bad instances: 30,453 case E, 4,875 case N, 2,142 of them with a component reaching level 0; 0 violations; largest ℓ_A/k_A = 6.0 (`data/lemmaP_rand.txt`) |
-
 | §2 table: ln τ and the best return-set certificate, 9 and 12 cells (exact) | `python3 facecheck.py 1 1 3 6`; `python3 facecheck.py 2 0 2 3` (face graph from `oracle.offsets`, peeling) | ln τ = 2.6946 and 3.9818; certified 1.081, 1.626, 1.791, 1.948, 2.052, 2.131 (9 cells, T = 1…6) and 1.546, 2.163, 2.488 (12 cells, T = 1…3): identical to the table (`data/facecheck.txt`) |
 
 Not checked: (PF) itself (quoted from Kesten); the circuit count 2·3^ℓ (the standard non-reversing-walk bound is
@@ -234,6 +233,7 @@ Not checked: (PF) itself (quoted from Kesten); the circuit count 2·3^ℓ (the s
 - b2free: L > 12 for the kernels; Lemma 2 exhaustively beyond L = 8 (t ≤ 3) and L = 6 (t ≤ 4); the sandwich
   measurement (§7, one size, one code); the "exact ln τ" near the threshold (`line_tau_crit.txt`).
 - b2tube: `gameup.py`'s integer rounding (only the float values reproduced); the Monte Carlo of §6 (not rerun);
-  the 15-cell game; Lemma 0 (quoted from the Lean arm).
+  the 15-cell game; Lemma 0 (quoted from the Lean arm). `PROOF2.md`: the 128-density scan, ε*, the 18-cell and
+  girth-one tables (only nec at 12 cells and gump's densities rerun); §6's first bullet (a sketch, as labelled).
 - b2drift: (PF); the cloned front exponents; `run_drop.sh`.
 - No result was checked in Lean.
