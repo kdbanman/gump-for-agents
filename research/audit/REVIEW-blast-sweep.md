@@ -15,6 +15,7 @@ standard error.
 | 3 | loop² 16: front 0.2053 ± 0.0022 over 24–60 cells "agrees" with the tubes' 0.2072 | **the number stands, the agreement does not** | 0.2053 ± 0.0022 | 0.2065 ± 0.0004 over 24–60 cells, a window with a bend in it; **0.1929 ± 0.0013 over 36–72 cells**; and this tube has a second, different front (0.1975 ± 0.0014) (§5) |
 | 4 | "the front's exponent bounds the long-tube price from above" | **not decided: a conjecture, as they label it** | argued | two hypotheses tested and passed (two real fronts = two independent fronts within 0.002 per cell; chain = gump); the one that carries it (die-backs of every length at the marginal price seen at 24–78 cells) is untested. The data support "a different number", not "a bound" (§6) |
 | 5 | profile of the front; thinning before a die-back, no boom | **stands** | | reproduced to three digits (§7) |
+| 5′ | loop² 13 row of §7.7: front 0.1935 ± 0.0039 over 18–42 cells, 0.012 below its tubes | **stands** | 0.1935 ± 0.0039 | 0.1965 ± 0.0005 over 18–42 cells, 0.1932 ± 0.0019 over 30–60 cells; the tube's other front 0.1876 ± 0.0014 (§5.1) |
 
 
 ## 1. Definitions fixed, and the ambiguities settled
@@ -224,6 +225,33 @@ starts (`./run.sh c16 4 && ./analyse.sh c16`, `results/c16.txt`, `results/protoc
 
 **Verdict on claim 3: the number stands (0.2065 ± 0.0004 mine, 0.2053 ± 0.0022 theirs); the comparison does not.**
 
+**5.1 The loop² 13 row of §7.7 (lower priority) [measured; reproduced].** Their protocol (`run_last2.sh`: tube
+(1,3),(0,320), s = j − 3i, 3 cells a unit, wall 12 units, cut at 45, a = 6 units, horizon 60, starts 20 … 80); mine
+the same on (1,3),(0,248), chain L = 5, seeds 9401–9406 and 9501–9506, 3.75·10⁸ starts a front
+(`./run.sh c13 2 && ./analyse.sh c13`, `./run.sh c13m 2 && ./analyse.sh c13m`; `results/c13.txt`, `results/c13m.txt`).
+
+| | theirs | mine: front open towards larger s (the reviewed one) | mine: front open towards smaller s |
+|---|---|---|---|
+| W over 18–42 cells | 0.1935 ± 0.0039 | **0.1965 ± 0.0005** | 0.1958 ± 0.0004 |
+| W over 18–48 cells | 0.1940 ± 0.0042 | 0.1964 ± 0.0005 | 0.1954 ± 0.0004 |
+| W over 30–60 cells | | **0.1932 ± 0.0019** | **0.1876 ± 0.0014** |
+| W over 36–66 cells | | 0.1927 ± 0.0031 | 0.1874 ± 0.0026 |
+| ln ψ at 6, 18, 30, 42, 60 cells | | −3.1152, −6.0999, −8.470, −10.798, −14.17 ± 0.10 | −2.8563, −5.9180, −8.288, −10.557, −13.84 ± 0.10 |
+| speed (units a generation); variance at lag 1 | | 1.0816; 2.304 | 1.0694; 2.584 |
+
+- Their number is reproduced (0.8 of its errors below mine), and so is their reading that this front is about 0.01
+  below its tubes' 0.2060 (57–75 cells): 0.0095 by their window, 0.013 ± 0.002 at 30–60 cells.
+- The curve is not straight below 30 cells (local slope 0.2017, 0.1934, 0.2013, 0.2017 at 18, 21, 24, 27 cells, then
+  0.192–0.196 from 30 to 48 cells), so the reviewed window again reads a little high; no barrier and ladder starts
+  give the same 0.193 at 30–60 cells.
+- **The two fronts of this tube differ too** (§5; nothing reverses the axis of (1,3)): the one they did not measure
+  is pushed back 1.14 to 1.4 times as often at every depth, advances more slowly and has the lower slope at 30–60
+  cells (0.1876 ± 0.0014 against 0.1932 ± 0.0019, 2.4σ apart; on (4,0) the unmeasured front was the dearer one).
+  A band on (1,3) has one of each, so its exponent lies between the two.
+- Their sentence "the fronts' exponents: loop² 12 and 13 alike, loop² 16 higher" is a statement about windows. From
+  30–36 cells on, the five fronts I measured read 0.192 (loop² 12, both), 0.193 and 0.188 (loop² 13), 0.193 and
+  0.1975 (loop² 16): no ordering by girth, and as much difference between the two ends of one tube as between tubes.
+
 ## 6. Claim 4: "the front's exponent bounds the long-tube price from above", read as a referee
 
 **6.1 What the argument is and what it needs.** For a ring of ℓ units: death rate ≥ ν · ℓ · q_ℓ, with ν the rate
@@ -340,8 +368,8 @@ one-generation retreats of ≥ 3 units).
   15.7% of all generations) is never above its baseline before a retreat (15.3–15.6% at k = 7 … 15, falling to
   2.6% at k = 2). Their reading stands; "about six generations" is where half the deficit is gone, the mean is
   below the baseline for ten.
-- Not checked: the loop² 13 row of §7.7, the girth-6 row, the compound model, the surrogate, `tubemodel.py`,
-  `crossover.py`.
+- The loop² 13 row of §7.7 is in §5.1. Not checked: the girth-6 row, the compound model, the surrogate,
+  `tubemodel.py`, `crossover.py`.
 
 ## 8. Found here and not in their write-up
 
@@ -367,7 +395,10 @@ one-generation retreats of ≥ 3 units).
    per cell (and is 2–4% less likely to widen than two independent fresh edges when it is 3 units wide).
 9. [measured] An isolated living stretch of 4–9 units dies at 0.1960 ± 0.0010 per cell.
 10. [measured] A tube that has run for tens of thousands of generations gives the same front as one 70 generations
-    from a soup: OLDTEXT
+    from a soup: with no new soup between cycles (`./run.sh o12 2 5001 5004`; every lane is one history of 2000
+    cuts over 400,000 generations; 3.3·10⁸ starts) W is 0.1934 ± 0.0004 over 18–48 cells and 0.1925 ± 0.0006 over
+    24–54 cells, the start-law rows repeat, and the fresh cut gives 0.1972 ± 0.0019 over 18–42 cells
+    (`results/o12.txt`). The 70 generations of burn-in are enough.
 11. Their column "local slope (x−1…x+1)" in §7.4 is a count-weighted three-point fit, not the central difference of
     the column beside it; and the comparison in §7.5 uses the tubes' chord at 84–108 cells where the notebook now
     has 0.1974 ± 0.0012 (108–120) and 0.1978 ± 0.0025 (108–132).
@@ -401,10 +432,11 @@ one-generation retreats of ≥ 3 units).
 - The stepper on the long tubes themselves (validated on D = 12–30 of the same families; the long tubes use the same
   geometry code, and every shallow statistic agrees with theirs to 3–4 digits).
 - Their files and programs were not run; their compound model (`lundberg.py`), cloning, splitting, the surrogate
-  (§4, §7.3), `tubemodel.py` and `crossover.py` (§7.6), the girth-6 and loop² 13 rows of §7.7 were not examined.
+  (§4, §7.3), `tubemodel.py` and `crossover.py` (§7.6) and the girth-6 row of §7.7 were not examined.
 - The lifetimes are taken from the notebook and the ledger as they stand; I measured no tube lifetime.
-- Loop² 16: chain only (no gump run), no real band (one front of each kind) and no long runs; the statement about
-  the band's exponent on that tube is an inference from the two fronts.
+- Loop² 16 and loop² 13: chain only (no gump run), no real band (one front of each kind) and no long runs; the
+  statement about the band's exponent on those tubes is an inference from the two fronts. The two fronts of a tube
+  differ at 2.4σ in slope on each of the two tubes (the difference in ψ itself and in speed is beyond doubt).
 - Narrow bands that arise by themselves in a living tube (as opposed to bands cut by hand): their surroundings are
   not typical, and neither their rate nor their chance of widening was measured. The band program follows the
   empty stretch that touches the band's centre; a band that drifts off its centre is counted as closed (this can
@@ -430,6 +462,8 @@ one-generation retreats of ≥ 3 units).
     ./drop.sh 5 3 small && python3 dropfit.py results/drop_5.txt 6 4 9      # isolated stretch: seeds 6011-6091
     ./claim5.sh                                      # profile and wake: seed 9101 -> results/claim5.txt
     ./run.sh c12m 2 1101 1110; ./run.sh o12 2 5001 5004     # mirror front; old tube (then ./analyse.sh c12m, o12)
+    ./run.sh c13 2 && ./analyse.sh c13               # loop^2 13, the reviewed front: seeds 9401-9406 -> results/c13.txt
+    ./run.sh c13m 2 && ./analyse.sh c13m             # loop^2 13, the other front: seeds 9501-9506 -> results/c13m.txt
 
 The tables `results/protocols12.txt`, `protocols12_gump.txt`, `protocols16.txt`, `bands12.txt`, `deep12.txt`,
 `mirror12.txt` are `summary.py` over `results/hist/` (the command lines are in `tables.sh`). The HIST files under
