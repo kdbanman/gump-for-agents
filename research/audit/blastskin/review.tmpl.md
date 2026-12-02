@@ -138,7 +138,7 @@ below, with the Δ against the independent control beside it where it matters. S
 
 | row | region (cells replaced of 1,386) | deaths | ln τ | Δ against the anchor | Δ against the independent control |
 |---|---|---:|---|---|---|
-| 8, d = 3 [S13_d3] | 258 | {N8:S13_d3} | {L8:S13_d3} | {D8:S13_d3} | {DI8:S13_d3} |
+| 8, d = 3 [S13_d3] | 264 | {N8:S13_d3} | {L8:S13_d3} | {D8:S13_d3} | {DI8:S13_d3} |
 | **8, d = 4** [B13_d4] | 114 | {N8:B13_d4} | {L8:B13_d4} | **{D8:B13_d4}** | {DI8:B13_d4} |
 | 8, d = 5 [B13_d5] | 36 | {N8:B13_d5} | {L8:B13_d5} | {D8:B13_d5} | {DI8:B13_d5} |
 | **A, d = 4** [A13_d4] | 234 | {N:A13_d4} | {L:A13_d4} | **{D:A13_d4}** | {DI:A13_d4} |
@@ -154,7 +154,7 @@ from 3 × 10⁴ generations up, ratio to the pooled rate): {HAZ:B13_d4}.
 | 3 | {D8:S9_d3} | {D8:S11_d3} | {D8:S13_d3} |
 | 4 | {D8:B9_d4} | {D8:B11_d4} | {D8:B13_d4} |
 | 5 | (no cell left) | {D8:B11_d5} | {D8:B13_d5} |
-| cells replaced at 3 / 4 / 5 layers | 36 / 6 / 0 | 114 / 36 / 6 | 258 / 114 / 36 |
+| cells replaced at 3 / 4 / 5 layers | 36 / 6 / 0 | 114 / 36 / 6 | 264 / 114 / 36 |
 
 - **Four layers are not a threshold.** The excess at four layers is resolved at each size and grows with the face:
   by a factor {RAT8:B11_d4|B9_d4} from 45 to 63 cells and {RAT8:B13_d4|B11_d4} from 63 to 84. **A growing excess is
@@ -165,7 +165,7 @@ from 3 × 10⁴ generations up, ratio to the pooled rate): {HAZ:B13_d4}.
   {PC8:B9_d4|}, {PC8:B11_d4|} and {PC8:B13_d4|} × 10⁻⁴ at four layers (6, 36, 114 cells replaced), {PC8:B11_d5|} and
   {PC8:B13_d5|} × 10⁻⁴ at five (6, 36 cells) [measured]. At three layers it is ten times that and not constant
   ({PC8:S9_d3|}, {PC8:S11_d3|}, {PC8:S13_d3|} × 10⁻⁴). [Conjectured: if 5 × 10⁻⁴ a cell continued, a four-layer skin
-  would be +0.13 off at 108 cells (258 cells replaced) and +0.25 at 135 (492).]
+  would be +0.13 off at 108 cells (264 cells replaced) and +0.25 at 135 (510).]
 - Column A at 84 cells ({D:A13_d4}) has an eighth of the deaths; it agrees with the eight-face row and does not by
   itself separate the excess from zero.
 
