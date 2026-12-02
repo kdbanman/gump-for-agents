@@ -152,6 +152,8 @@ for g in range(GENS):
 lt = math.log(expo / deaths) if deaths else float("nan")
 print(f"R {R} mode {MODE} seed {SEED} gens {GENS} hulls {NH} counted {expo} deaths {deaths} lives {lives} "
       f"lntau {lt:.4f} +- {1 / math.sqrt(max(deaths, 1)):.4f}")
+old = np.sort(age[age > 30000])        # a life lasts about 2,300 generations: an older hull is frozen or cycling
+print(f"hulls older than 30000 generations at the end: {len(old)} {old.tolist()[:20]}")
 for kind in ("death", "fallB", "control"):
     m = nev[kind]
     print(f"coins before {kind}: events {m}")
