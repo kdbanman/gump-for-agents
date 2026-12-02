@@ -1,0 +1,25 @@
+sizes R 9: n 510, layers 0..5 under face 0 [45, 45, 54, 54, 57, 57], |N| at DO = 3 and DW = 1, 4, 6: [42, 27, 9]: as quoted in research/blast
+sizes R 11: n 876, layers 0..5 under face 0 [63, 63, 75, 75, 81, 81], |N| at DO = 3 and DW = 1, 4, 6: [132, 96, 57]: as quoted in research/blast
+sizes R 13: n 1386, layers 0..5 under face 0 [84, 84, 99, 99, 108, 108], |N| at DO = 3 and DW = 1, 4, 6: [300, 234, 168]: as quoted in research/blast
+sizes R 11: replaced cells by depth 1..8 [9, 9, 18, 18, 21, 21, 18, 18] (quoted: 9, 9, 18, 18, 21 and 57 deeper)
+R 9 n 510 DW 0 DO 0 |N| 0 key depth: MATCH over 1200 generations; coins written in the 4 hulls: 0 (0 changed a cell)
+R 11 n 876 DW 0 DO 0 |N| 0 key depth: MATCH over 1200 generations; coins written in the 4 hulls: 0 (0 changed a cell)
+R 13 n 1386 DW 0 DO 0 |N| 0 key depth: MATCH over 1200 generations; coins written in the 4 hulls: 0 (0 changed a cell)
+R 11 n 876 DW 0 DO 0 |N| 0 key depth; NEGATIVE CONTROL (neighbour entry): MISMATCH at generation 2; coins written in the 4 hulls: 0 (0 changed a cell)
+R 9 n 510 DW 4 DO 3 |N| 27 key depth: MATCH over 300 generations; coins written in the 4 hulls: 32400 (16046 changed a cell)
+R 9 n 510 DW 1 DO 3 |N| 42 key depth: MATCH over 300 generations; coins written in the 4 hulls: 50400 (24930 changed a cell)
+R 11 n 876 DW 4 DO 3 |N| 96 key depth: MATCH over 300 generations; coins written in the 4 hulls: 115200 (60887 changed a cell)
+R 11 n 876 DW 3 DO 3 |N| 114 key orbit: MATCH over 200 generations; coins written in the 4 hulls: 91200 (45984 changed a cell)
+R 11 n 876 DW 1 DO 3 |N| 132 key depth: MATCH over 200 generations; coins written in the 4 hulls: 105600 (54728 changed a cell)
+R 11 n 876 DW 4 DO 4 |N| 36 key orbit: MATCH over 300 generations; coins written in the 4 hulls: 43200 (21635 changed a cell)
+R 13 n 1386 DW 4 DO 3 |N| 234 key depth: MATCH over 120 generations; coins written in the 4 hulls: 112320 (58243 changed a cell)
+R 13 n 1386 DW 5 DO 5 |N| 36 key orbit: MATCH over 200 generations; coins written in the 4 hulls: 28800 (15280 changed a cell)
+R 11 n 876 DW 4 DO 3 |N| 96 key depth; NEGATIVE CONTROL (thresholds + 64): MISMATCH at generation 5; coins written in the 4 hulls: 1920 (1014 changed a cell)
+R 11 n 876 DW 4 DO 3 |N| 96 key depth; NEGATIVE CONTROL (coins before the step): MISMATCH at generation 1; coins written in the 4 hulls: 0 (0 changed a cell)
+R 11 n 876 DW 4 DO 3 |N| 96 key depth; NEGATIVE CONTROL (two cells of N swapped): MISMATCH at generation 1; coins written in the 4 hulls: 384 (176 changed a cell)
+coins R 11 DW 1 DO 3: 132 cells x 2048000 draws, 8 different thresholds: frequency against T/65536 max |z| 2.82, chi2 154.8 on 132; successive draws max |z| 3.00 (pooled +0.51); neighbouring hulls max |z| 3.47 (pooled +0.74): ok; against bias + 0.01 min |z| 26.4: fails as it must
+coins R 13 DW 4 DO 3: 234 cells x 1024000 draws, 7 different thresholds: frequency against T/65536 max |z| 2.86, chi2 216.9 on 234; successive draws max |z| 3.66 (pooled -0.98); neighbouring hulls max |z| 4.23 (pooled -1.23): ok; against bias + 0.01 min |z| 18.4: fails as it must
+recount R 9 DW 0 DO 0 seed 11, 30000 generations x 512 hulls, H 11: exposure 13988896, deaths [737, 765, 788, 754, 770, 792, 706, 756], ties 4, young 1080, dips 76866 (cut 347), to one cell 966 (cut 8), population sum 302161313 (per-cell counts: 302161313): equal to the RES line
+recount R 9 DW 4 DO 3 seed 12, 30000 generations x 512 hulls, H 11: exposure 14129467, deaths [768, 648, 701, 701, 673, 649, 644, 646], ties 4, young 887, dips 77922 (cut 309), to one cell 988 (cut 3), population sum 305088394 (per-cell counts: 305088394): equal to the RES line
+recount R 9 DW 1 DO 1 seed 13, 30000 generations x 512 hulls, H 11: exposure 14966417, deaths [152, 196, 183, 198, 175, 164, 175, 180], ties 1, young 633, dips 10312 (cut 15), to one cell 171 (cut 0), population sum 368138283 (per-cell counts: 368138283): equal to the RES line
+VALIDATION PASSED
