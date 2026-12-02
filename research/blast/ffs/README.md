@@ -3,7 +3,7 @@
 Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk output: `research/scratch/blast/ffs/`
 (`rows/`, `out/`, `lay/`, `trig/`); small copies of every row or table quoted here are in `data/`.
 
-## In brief (successor; state at 06:30 UTC)
+## In brief (successor; state at 07:45 UTC)
 
 1. **[measured] The coins that enter the skin before a fall or a death are ordinary coins.** 53,985 falls at 63 cells
    (first entries to <= 17 of 63 since the face was last at its mean), 145,629 at 45 cells (<= 12), 5,082 deaths at 45
@@ -36,7 +36,11 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
 5. **[proved] Therefore importance sampling that tilts the coins cannot work.** For any product law Q of the coins
    over a window (a bias per coin and generation, chosen without looking at the state), the gain over brute force is
    at most exp(D_prod) (proof below): at most 1.01 at 45 cells for a death, 1.3 at 63 cells (352 deaths only), 1.001
-   for a 63-cell fall; and any open-loop coin law, correlated or not, at most about 1.08 for a fall. Items 3 and 4
+   for a 63-cell fall; and any open-loop coin law, correlated or not, at most about 1.08 for a fall and 1.3 for a
+   death (the dying coins of the last 4-24 generations, imposed on independent states, kill them 1.14 +- 0.12 times as
+   often as fresh coins). **[measured]** A direct check (`isd.c`, 45 cells, four tilts of the depth-4/5 biases by
+   +-0.05 and -0.1 over 10 generations): unbiased within 2 errors, gain 0.08-0.28, and the tilts do not even change
+   how often the face dies. Items 3 and 4
    of the brief fail at their premise: the price of a death is not the relative entropy of a coin fluctuation
    (D_prod / A <= 0.0003 nats per face cell against 0.217); all of it lies in correlations between coins and the state.
    Forecasts 22, 23 (the triggering class) and 25 failed; 21, 24 held.
@@ -44,8 +48,11 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    before death) into independent living lanes: the face's own configuration keeps 37-57% (45 cells) and 64-73% (63
    cells) of the state's information, the four real layers under the face 83-93%, the deep layers with a typical face
    and layer 1 nothing; and the 3.9 nats by which the 63-cell face outlives the 45-cell one are carried by the face
-   configuration itself (face-only information +3.2 to +4.1 nats). Simple statistics of the face (populations, holes,
-   clusters, local neighbour counts) capture at most 30-40% of the spread, cross-validated.
+   configuration itself (face-only information +3.2 to +4.1 nats). Yet no simple model sees it: populations explain
+   9-28% of the spread of ln P at k = 6-10, and adding every cell's bit of face, layer 1 and layer 2 and all 426
+   neighbouring pairs adds nothing (cross-validated, 3,000 deaths): the committor is strongly nonlinear in the
+   configuration. The noise takes part only within two layers of the face (with coins directly under it, a drought of
+   up to 6.7 s.e. in the last five generations, still only 0.03 nats; at d = 3 and 4, nothing in the mean).
 7. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
    (`ffs` and `density` rows); at 45 cells it read 2.1 errors high (9.8352 +- 0.0070 against 9.8195 +- 0.0027): kept
    as "probably unbiased", not used for headline numbers. 84 cells, d = 4, `ffs`, 150 replications (rows `p84_d4_s21001`,
