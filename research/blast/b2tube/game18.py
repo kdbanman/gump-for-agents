@@ -71,6 +71,29 @@ if __name__ == '__main__':
                 worst = max(worst, np.abs(V - W).max())
         print('gamec against game2 (12 cells, tubes (1,1) and (1,0), three densities, 6 steps): largest difference %.2e'
               % worst)
+    elif cmd == 'scan':
+        # python3 game18.py scan w K Tmax rho1,... rho2,... [H]: game2.py's scan with the C engine (same output format)
+        w, K, Tmax = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+        r1s = [float(v) for v in sys.argv[5].split(',')]; r2s = [float(v) for v in sys.argv[6].split(',')]
+        Hh = int(sys.argv[7]) if len(sys.argv) > 7 else 1
+        C = None
+        for r1 in r1s:
+            for r2 in r2s:
+                if C is None:
+                    C = CGame(w, K, game2.alive_table(r1, r2), H=Hh)
+                else:
+                    C.set_table(game2.alive_table(r1, r2))
+                hb = game2.half_bits(C.G)
+                V = (((C.xs & ((1 << hb) - 1)) == 0) | ((C.xs >> hb) == 0)).astype(np.float64)
+                best = (9, 0, 0, 0); rows = []
+                for T in range(1, Tmax + 1):
+                    V = C.step(V)
+                    lo, nec, hi, harg = game2.scan_quantities(C.G, V)
+                    rows.append(nec)
+                    if nec < best[0]:
+                        best = (nec, T, lo, hi)
+                print('rho %.3f %.3f | best nec %.5f at T %d (lo %.5f, hi %.5f) | nec by T: %s' % (
+                    r1, r2, best[0], best[1], best[2], best[3], ' '.join('%.3f' % v for v in rows)), flush=True)
     elif cmd == 'nec':
         w, K, Tmax, r1, r2 = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6])
         Hh = int(sys.argv[7]) if len(sys.argv) > 7 else 1
