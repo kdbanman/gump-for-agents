@@ -229,6 +229,19 @@ Next steps, in the order of what they would buy:
 
 ## 9. The firewall chain, and three layers against four (2026-12-02, the successor of `leanskin`)
 
+**In short.** (1) With d ≥ 4 real layers the three just above the coins, once dead, stay dead and make the skin
+deaf to the coins; with d = 2, 3 no set of real layers below the face is closed: a closed one exists iff d ≥ 4, on
+every wrapped face and every hull face of odd R ≥ 5 [proved]. (2) The chain killed at "face dead or band dead" has
+a certified rate on the thin wrapped face at d = 4 (λ = 0.928798453916 to 12 digits, the face chain's) and a
+unique quasi-stationary law there [proved]; on hull skins it still has λ = 1, for every R at d = 4 (the cube at
+the hull's vertex) and at d = 5 (a ring on the next face), because the hull truncates the coin layers [proved];
+the next closed set, deaf states, is closed, decidable and contains all of these [proved]; the simulations are not
+affected (their vessel is the whole hull; no stuck run in 117 rows) [measured]. (3) Uniqueness of the
+quasi-stationary law for every chain with one returning class, and for the five certified skins [proved].
+(4) The skin's one-cell marginals are the dice surrogate's cell laws for every skin, and the dice arm's certified
+surrogates (9 to 30 cells, ρ₁ = 11/25, ρ₂ = 21/50) are exactly the product of gump's one-layer skin's one-cell
+marginals, while the skin's joint law differs [proved].
+
 New files: `mathlib/GumpMath/SkinKill.lean`, `SkinKillCert.lean`, `SkinDepth.lean`, `SkinTorus1014Fw.lean` with
 `SkinTorus1014FwData.lean`, `SkinHullFrozen.lean`, `SkinCorner.lean`, `SkinUnique.lean`, `SkinUniqueSmall.lean`,
 `SkinTorus1014FwUnique.lean`, `SkinDice.lean`, `SkinMarg.lean`, `SkinDiceAll.lean`, `SkinMarg2.lean`, `SkinMarg2More.lean`, `SkinDeaf.lean`, `SkinDeafB.lean`,
