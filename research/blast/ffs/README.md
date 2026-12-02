@@ -486,9 +486,12 @@ cd research/scratch/blast/ffs; B13=4:0.4165,5:0.4156,6:0.4157,7:0.4157,8:0.4156,
 FFS_K=2 FFS_M1F=16 FFS_PATHS=out/paths84.part FFS_NPATH=300 nice -n 10 ./ffr_prod 13 4 3 $B13 43001 30 60000 150000 7500 0.1 > rows/pp84r_d4_s43001.part
 FFS_BIN=ffr_prod ./chunks.sh p84r_d6 13 6 3 27001 30 60000 150000 16 6:0.4157,7:0.4157,8:0.4156,9:0.4165,10:0.4150 <until-epoch>
 ```
-**Running:** `chunks.sh p84_d4 13 4 1 51001 ...` (validated `ffs`, the setting of `p84_d4_s21001`), rows
-`rows/p84_d4_s51001.txt`, `_s52001`, ... started until 07:10 (each about 20-40 minutes at the present load): pool them all
-with `python3 research/blast/ffs/pool.py research/scratch/blast/ffs/rows/p84_d4_s*.txt`. My `trig` runs (one at a time).
+**Running (06:45; deadline moved to 11:05 by the PI):** slot 1: `chunks.sh p84_d4 13 4 1 51001 ...` (validated `ffs`, the
+setting of `p84_d4_s21001`), rows `rows/p84_d4_s5x001.txt` started until 07:10 (pool with `pool.py rows/p84_d4_s*.txt`);
+then `trig/waitG.sh` runs `trig/runG.sh` (the `isd` check, shallow-skin deaths d = 1-3, the committor pilot data
+`cp45.txt`, coins alone before deaths `ca45.txt`), then `trig/runF2.sh` (84-cell deaths, second seed, k up to 16, until
+10:15). Slot 2: `trig/runF.sh` (84-cell deaths, `dr84.part`, until 09:05), then `trig/waitH.sh` runs `trig/runH.sh`
+(63-cell deaths: coins over 24 lags and the profile at k = 8-24 with 16,384 copies, until 10:30).
 
 **Commands for the next rows** (`row.sh TAG R D K SEED NREP G0 M M1F BIAS`; `ffs` needs 2K <= d - 1; `FFS_BIN=ffr_prod`
 for the lookback variant; binaries: `gcc -O3 -march=native -o research/scratch/blast/ffs/ffs_prod research/blast/ffs/ffs.c -lm`):
