@@ -108,7 +108,7 @@ Fixed at 06:15 UTC, before the new runs are read: the threshold of the geometric
 (the one-unit and two-unit retreats are the flicker of the leading edge, not die-backs); 71% of the die-back term at
 the root comes from retreats larger than any observed, so the number rests on the geometric continuation.
 
-## 2026-12-02 06:52 UTC (successor of b2drift; before `ruin.py` exists or has been run on anything)
+## 2026-12-02 06:43 UTC (successor of b2drift; before `ruin.py` exists or has been run on anything)
 
 Scores of the block above that need no new run (`python3 lundberg.py 3 ../../scratch/blast/b2drift/tail12_*.txt`,
 SWEEP.md §5 Result 3): H1 HIT (0.2008 per cell pooled, within 0.01 of 0.2018). H4 HIT (sd of the six one at a time
