@@ -1,0 +1,30 @@
+line q=4/5 a     L=12: ln tau  69.309; lower bounds paper_lo 5.404, simple_lo 1.541, lncert_wide 4.155; upper 107.995; max truth/bound over L<=12: peierls2 2.5e-04, cert_wide 5.0e-04
+line q=4/5 b     L=12: ln tau  66.945; lower bounds paper_lo 5.404, simple_lo 1.541, lncert_wide 4.155; upper 98.713; max truth/bound over L<=12: peierls2 5.3e-04, cert_wide 1.1e-03
+line q=4/5 c     L=12: ln tau 114.679; lower bounds paper_lo 5.404, simple_lo 1.541, lncert_wide 4.155; upper 185.196; max truth/bound over L<=12: peierls2 4.0e-07, cert_wide 8.0e-07
+line q=4/5 d     L=12: ln tau  75.690; lower bounds paper_lo 5.404, simple_lo 1.541, lncert_wide 4.155; upper 158.654; max truth/bound over L<=12: peierls2 3.6e-06, cert_wide 7.3e-06
+line q=0.793 a   L=12: ln tau  66.534; lower bounds lncert_wide 4.118; upper 101.628; max truth/bound over L<=12: cert_wide 8.5e-04
+line q=0.793 b   L=12: ln tau 113.789; lower bounds lncert_wide 4.118; upper 184.779; max truth/bound over L<=12: cert_wide 8.3e-07
+line q=17/20     L=12: ln tau  76.438; lower bounds paper_lo 9.158, simple_lo 4.993, lncert_3_20 13.354, lncert_wide 4.457; upper 106.030; max truth/bound over L<=12: peierls2 3.9e-04, cert_3_20 7.6e-04, cert_wide 5.9e-04
+line q=9/10      L=12: ln tau  98.116; lower bounds paper_lo 14.427, simple_lo 9.859, lncert_3_20 13.758, lncert_tenth 19.852, lncert_wide 4.861; upper 142.564; max truth/bound over L<=12: peierls2 2.8e-05, cert_3_20 3.6e-05, cert_tenth 4.8e-05, cert_wide 2.8e-05
+line q=19/20     L=12: ln tau 120.913; lower bounds paper_lo 23.380, simple_lo 18.176, lncert_3_20 14.393, lncert_tenth 20.487, lncert_1_20 30.239, lncert_wide 5.496; upper 152.322; max truth/bound over L<=12: peierls2 2.5e-05, cert_3_20 1.6e-05, cert_tenth 2.1e-05, cert_1_20 4.4e-05, cert_wide 1.2e-05
+line q=49/50     L=12: ln tau 152.597; lower bounds paper_lo 35.090, simple_lo 29.172, lncert_3_20 15.107, lncert_tenth 21.201, lncert_1_20 30.953, lncert_1_50 42.317, lncert_wide 6.210; upper 182.271; max truth/bound over L<=12: peierls2 5.1e-06, cert_3_20 1.3e-06, cert_tenth 1.7e-06, cert_1_20 3.6e-06, cert_1_50 8.0e-06, cert_wide 1.0e-06
+line q=99/100    L=12: ln tau 177.700; lower bounds paper_lo 43.823, simple_lo 37.490, lncert_3_20 15.523, lncert_tenth 21.617, lncert_1_20 31.369, lncert_1_50 42.733, lncert_1_100 52.366, lncert_wide 6.626; upper 207.300; max truth/bound over L<=12: peierls2 1.3e-06, cert_3_20 1.7e-07, cert_tenth 2.2e-07, cert_1_20 4.5e-07, cert_1_50 1.0e-06, cert_1_100 2.8e-06, cert_wide 1.3e-07
+line rho=0.9655  L=12: ln tau  92.044; lower bounds paper_lo 14.431, simple_lo 9.862, lncert_3_20 13.758, lncert_tenth 19.852, lncert_wide 4.861; upper 121.205; max truth/bound over L<=12: peierls2 1.6e-04, cert_3_20 2.1e-04, cert_tenth 2.8e-04, cert_wide 1.7e-04
+line rho=0.965   L=12: ln tau  91.516; lower bounds paper_lo 14.251, simple_lo 9.696, lncert_3_20 13.745, lncert_wide 4.848; upper 120.687; max truth/bound over L<=12: peierls2 1.7e-04, cert_3_20 2.2e-04, cert_wide 1.7e-04
+line rho=0.98    L=12: ln tau 111.951; lower bounds paper_lo 21.291, simple_lo 16.229, lncert_3_20 14.251, lncert_tenth 20.345, lncert_wide 5.354; upper 140.833; max truth/bound over L<=12: peierls2 5.4e-05, cert_3_20 4.2e-05, cert_tenth 5.5e-05, cert_wide 3.2e-05
+line rho=0.9284  L=12: ln tau  64.956; lower bounds paper_lo 5.418, simple_lo 1.554, lncert_wide 4.157; upper 94.920; max truth/bound over L<=12: peierls2 7.3e-04, cert_wide 1.5e-03
+row  q=4/5 a     L=12: ln tau  59.173; lower bounds ; upper 107.995; max truth/bound over L<=12: 
+row  q=4/5 b     L=12: ln tau  57.916; lower bounds ; upper 98.713; max truth/bound over L<=12: 
+row  q=4/5 c     L=12: ln tau 102.155; lower bounds ; upper 185.196; max truth/bound over L<=12: 
+row  q=4/5 d     L=12: ln tau  65.352; lower bounds ; upper 158.654; max truth/bound over L<=12: 
+row  q=0.793 a   L=12: ln tau  56.785; lower bounds ; upper 101.628; max truth/bound over L<=12: 
+row  q=0.793 b   L=12: ln tau 101.418; lower bounds ; upper 184.779; max truth/bound over L<=12: 
+row  q=17/20     L=12: ln tau  65.394; lower bounds ; upper 106.030; max truth/bound over L<=12: 
+row  q=9/10      L=12: ln tau  83.514; lower bounds ; upper 142.564; max truth/bound over L<=12: 
+row  q=19/20     L=12: ln tau 102.808; lower bounds lo 14.163; upper 152.322; max truth/bound over L<=12: row_peierls2 5.2e-08
+row  q=49/50     L=12: ln tau 127.750; lower bounds lo 19.670; upper 182.271; max truth/bound over L<=12: row_peierls2 1.7e-09
+row  q=99/100    L=12: ln tau 147.510; lower bounds lo 24.376; upper 207.300; max truth/bound over L<=12: row_peierls2 1.0e-10
+row  rho=0.9655  L=12: ln tau  78.243; lower bounds lo 6.271; upper 121.205; max truth/bound over L<=12: row_peierls2 1.2e-06
+row  rho=0.965   L=12: ln tau  77.808; lower bounds lo 6.162; upper 120.687; max truth/bound over L<=12: row_peierls2 1.2e-06
+row  rho=0.98    L=12: ln tau  94.535; lower bounds lo 10.317; upper 140.833; max truth/bound over L<=12: row_peierls2 1.3e-07
+row  rho=0.9284  L=12: ln tau  55.725; lower bounds ; upper 94.920; max truth/bound over L<=12: 
