@@ -12,6 +12,7 @@ collect.py computes from rows.txt, so that the review's numbers are the rows'.  
   {POP:tag} {CHI:tag} {CHI8:tag} {GEN:tag} {FRZ:tag} {SET:tag} {HAZ:tag}
   {DX:tag|ctl}         ln tau of tag's watched face minus ln tau of ctl over all its faces
   {ANCHOR} {ANCHORI} {HULLEXP}
+  {RAT8:a|b}           Delta of a over Delta of b (all faces of each);  {PC8:a|} Delta of a per replaced cell, 10^-4
 """
 import math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -87,7 +88,23 @@ def dx(m):
     return pm(v - w, math.hypot(e, f), True)
 
 
+def rat(m):
+    """{RAT8:a|b}: Delta of a over Delta of b (all faces of each), with the error of the quotient;
+    {PC8:a|x}: Delta of a per replaced cell, in units of 10^-4 (x is ignored)."""
+    k, a, b = m.group(1), pool.get(m.group(2)), pool.get(m.group(3))
+    if a is None or (b is None and k == 'RAT8'):
+        return '(not run)'
+    da = C.delta(pool, a, True)
+    if k == 'PC8':
+        return f'{1e4 * da[0] / a["nN"]:.1f} ± {1e4 * da[1] / a["nN"]:.1f}'
+    db = C.delta(pool, b, True)
+    q = da[0] / db[0]
+    e = abs(q) * math.hypot(da[1] / da[0], db[1] / db[0])
+    return f'{q:.0f} ± {e:.0f}' if e >= 0.95 else f'{q:.1f} ± {e:.1f}'
+
+
 s = open(os.path.join(HERE, 'review.tmpl.md')).read()
+s = re.sub(r'\{(RAT8|PC8):([A-Za-z0-9_\-]+)\|([A-Za-z0-9_\-]*)\}', rat, s)
 s = re.sub(r'\{DX:([A-Za-z0-9_\-]+)\|([A-Za-z0-9_\-]+)\}', dx, s)
 s = re.sub(r'\{([A-Z0-9]+):([A-Za-z0-9_\-]+)\}', tok, s)
 s = re.sub(r'\{(ANCHOR|ANCHORI|HULLEXP)\}', glob, s)
