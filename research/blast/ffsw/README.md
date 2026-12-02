@@ -19,7 +19,7 @@ at 63, 84, 96 cells**; clone look-aheads see the hidden climb and their caps gro
 120-cell question needs. Perturbing real cells at the branch point biases the rate by a factor 0.56–0.72 (63 cells); a uniform
 coin tilt finds nothing (0.018 nats). None of the open numbers was reached; they need exposure on an independent code
 (section "The 120-cell tube"). Measured on the way: four real layers are not enough on a wrapped face (+0.067 ± 0.009 at
-63 cells, +0.077 ± 0.036 at 84), five are (−0.006 ± 0.013, −0.003 ± 0.037; plain running at 96 cells 19.62 ± 0.10
+63 cells, +0.086 ± 0.029 at 84), five are (−0.006 ± 0.013, −0.007 ± 0.025; plain running at 96 cells 19.62 ± 0.10
 against 19.74); splitting rows whose replications hold few deaths' worth read high by half their variance (+0.46 at
 one death's worth, 400 replications), which explains the 96- and 108-cell rows; the loop² 9 tube rows measure
 firewalls, not face deaths; an empty band in a living tube costs 0.213 per cell; the loop² 12 anchors fit
@@ -200,11 +200,13 @@ pooled by `summary.py`); anchor 13.1622 ± 0.0007:
 **At 84 cells** (wide torus (1,4),(0,28), splitting on Φ with λ_0 = 6, twelve replications each, `ffsw 1 4 28 ffsphi 21 12 4
 0.41582,0.40564 2000000 100000 9 6 0.75` and `… ffsphi 22 12 5 0.40564,0.43455 …`; rows `data/ffsphi_1_4_28_L*.txt`;
 anchor 17.5387 ± 0.0031): four layers 17.6157 ± 0.0361, **+0.077 ± 0.036**; five layers 17.5355 ± 0.0366, **−0.003 ±
-0.037**; four minus five +0.080 ± 0.051. [measured] So five layers are gump at 84 cells too (to ± 0.04), and the
-four-layer excess at 84 cells equals the 63-cell one within its error: whether it grows with the face (+0.067 at 63
-cells would be +0.089 at 84 if it grew in proportion to A) is not decided at this precision; telling the two apart
-needs an error of about 0.01 at 84 cells, i.e. 16 times these runs. (The ln of the mean rate gives 17.6088 ± 0.0346
-and 17.5282 ± 0.0363: the Jensen correction is 0.007.)
+0.037**; four minus five +0.080 ± 0.051. A second batch of twelve each (seeds 23 and 24, `data/ffsphi_1_4_28_L*_s2[34]
+_phi6.txt`): 17.634 ± 0.047 and 17.528 ± 0.035. **Pooled, 24 replications each: four layers 17.625 ± 0.029 (+0.086 ±
+0.029), five layers 17.532 ± 0.025 (−0.007 ± 0.025), four minus five +0.093 ± 0.038**; by the ln of the mean rate
+17.616 ± 0.028 and 17.525 ± 0.025 (each replication holds about 25 deaths' worth, so the Jensen excess is under
+0.01). [measured] So five layers are gump at 84 cells too (to ± 0.025), and the four-layer excess at 84 cells, +0.077
+to +0.086 ± 0.029, lies between "constant" (+0.067, the 63-cell value) and "in proportion to A" (+0.089): not decided;
+telling the two apart at two errors needs ± 0.011 at 84 cells, about 7 times these 48 replications.
 
 The density agent's +0.029 ± 0.023 for four layers was a first sight of the same excess. With five layers the
 face at t+2 is still a function of the real layers alone, which may be why the fifth layer matters (the report's
