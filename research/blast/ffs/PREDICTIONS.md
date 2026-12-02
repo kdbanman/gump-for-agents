@@ -85,3 +85,11 @@ Seen: at 45 and 63 cells the coins before falls and deaths are ordinary and the 
 27. The fall's coins on independent states: enrichment over fresh coins in [0.7, 1.5] at both sizes (k = 3, 4, 5): **85%**.
 28. Own state 4 generations back, fresh coins: mean probability of the fall at exactly step 4 at least 0.10 at both
     sizes (63 cells: 0.18): **70%**; and it falls with size (0.26, 0.18, then lower): **60%**.
+
+## Block 6, 2026-12-02 06:12 UTC (before the transplant replays: which layers of a dying state carry its warning)
+
+Transplant: the dying lane's real cells of some depths are copied into ~450 independent living lanes, which keep
+their own cells elsewhere; fresh coins; L'(k) = ln(mean P(death at exactly step k) / P(D)), against L(k) of the whole state.
+29. Deaths at 45 cells, k = 6, 8, 10: face and layer 1 alone (mix3) keep more than half of L(k): **40%**; the four real
+    layers under the face (mix15, depths 0-3) keep more than 80% of L(k): **60%**; depths >= 2 alone (mix28, the face and
+    layer 1 from the other lane) keep less than a quarter: **55%**.
