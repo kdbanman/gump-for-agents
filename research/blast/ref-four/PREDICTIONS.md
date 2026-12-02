@@ -64,3 +64,13 @@ of the 18 core cells of layer 4 are tips (one walk), the other 9 are three links
 | 25 | `A4R11`: the d = 4 chain at 63 cells, against gump's 13.633 | Δ in [+0.003, +0.025] | 0.7 |
 | 26 | `A4R11` | Δ > 0 by ≥ 2 σ | 0.45 |
 | 27 | second seeds `only4c`, `only4r` pooled with the first: central three cost more than the other six | | 0.55 |
+
+Block 6, 2026-12-02 06:45 UTC (seen: my U3 +0.206 ± 0.006, U3del1 +0.276, U3del2 +0.138, U3del64 +0.178 ± 0.006, one seed
+each; U3 − U3del64 = +0.028 ± 0.008 where theirs is +0.005 ± 0.007. In both chains the real core of layer 3 has
+density 0.423, not gump's 0.4145, so a 64-generation-old image is denser than the coins it is compared with).
+
+| # | row | forecast | P |
+|---|---|---|---:|
+| 28 | U3 − U3del64, my three seeds of each pooled | > 0 by ≥ 2 σ | 0.5 |
+| 29 | `U3hi`: coins at the chain's own densities (layer 3 0.42324, layer 4 0.41724) | within 2 σ of my pooled U3del64 | 0.5 |
+| 30 | `U3hi` | below my pooled U3 by ≥ 2 σ | 0.4 |
