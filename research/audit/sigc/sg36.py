@@ -6,6 +6,7 @@
     python3 sg36.py survive [G]          each of the review's 34 guns, each of E, N1, EE (and U): watched to
                                          generation G (default 1000) on a train long enough to be exact for the
                                          semi-infinite one; and the exact-orbit test of the changed gun on S
+    python3 sg36.py orbit                the exact-orbit test of the 34 changed guns on reference/oracle.py itself
     python3 sg36.py list LIST.json       own dedup key on a list of gun caps (the output of the review's enum7.py)
     python3 sg36.py all LIST.json [G] [SIGNALS]
                                          every distinct gun of the list, each signal (default E,N1,EE,U), classified
@@ -486,6 +487,28 @@ def ends37(listfile, N=80):
     print(f'{time.time() - t0:.0f} s')
 
 
+def orbit_oracle():
+    """The exact-orbit statement on reference/oracle.py itself: for each of the 34 guns, the changed gun (units >= 0
+    at generation 240 after E, from my stepper) on S cut at unit -60, four generations of oracle.step on an array
+    where nothing wraps: the units >= -24 are cell for cell what they were, and my stepper equals the oracle at each
+    of the four generations."""
+    import validate as V
+    guns = objs.guns34(); tb, base, ulo = setup(240, 84); o = -tb.ua; t0 = time.time(); ok = True
+    R = T.Tube(-64, UB); bx = V.Box(R)
+    for i, cap in guns:
+        seq, _ = run_gun(tb, base, cap, 'E', 240, 240)
+        a = R.zeros(); R.units(a)[4:64] = pat_arr(R, 'S', 240, -60, 0); R.units(a)[64:] = seq[240][o:]
+        h = bx.arr(R.cells(a)); s = a; same = True
+        for g in range(4):
+            h = V.oracle.step(h, bx.m); s = R.step(s)
+            assert bx.margin_dead(h)
+            same &= bx.same(h, s)
+        orbit = np.array_equal(R.units(a)[40:], R.units(s)[40:]) and np.array_equal(h[bx.ix[0], bx.ix[1], bx.ix[2]].reshape(R.nu, R.nc)[40:], R.units(a)[40:])
+        ok &= same and orbit
+        print(('PASS' if same and orbit else 'FAIL') + f' gun {i}: oracle.step x 4 on the array {bx.shape}: units >= -24 unchanged: {orbit}; my stepper = oracle at each generation: {same}')
+    print(('ALL PASS' if ok else 'SOME FAIL') + f': {len(guns)} guns; {time.time() - t0:.0f} s')
+
+
 def main():
     mode = sys.argv[1]
     if mode == 'stream':
@@ -506,6 +529,8 @@ def main():
         clock([int(x) for x in sys.argv[2:]] or list(range(80, 122, 2)))
     elif mode == 'clockguns':
         clockguns()
+    elif mode == 'orbit':
+        orbit_oracle()
     elif mode == 'ends37':
         ends37(sys.argv[2])
 
