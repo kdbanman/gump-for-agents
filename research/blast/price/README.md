@@ -207,28 +207,34 @@ ramp's restoring pull also keeps weakening with size (item 5). The handed-over s
 follows them" holds only if "a deep fall" means a first passage to ≤ 5 cells, i.e. includes the failed regrowth
 (and q(5) itself drifts a little: 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84).
 
-## Scores of blocks 8–18 (successor)
+## Scores of blocks 8–20 (successor)
 
-Commits 3518698, 3bd7945, dcf843c, 5785532, 0fb805e, b4de351, 7fb3b6e, 4284b6e, 6901e10 carry blocks 10–18; the clock times in their headers run 2–5 minutes ahead
-of the commits, and the commits count.
+The predecessor froze blocks 8–9; the successor's blocks 10–20 are in commits 3518698, 3bd7945, dcf843c, 5785532,
+0fb805e, b4de351, 7fb3b6e, 4284b6e, 6901e10, a3b78c1, b9b3f25 (the clock times in their headers run 2–5 minutes
+ahead of the commits; the commits count). Clauses in order; **bold** = the main ones.
 
-Block 8 (84-cell long run, `pk 13 13002 3000000`: 150 deaths, ln τ 18.2212 ± 0.0816): 39 **true** (rows ≥ 2,000 counts
-down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055); 41 g(8) = 1.2155 **true**, θ(8) = 0.578
-**false** (its neighbours 0.604, 0.603); 42 **true** (0.1244). Block 9 (`pkr`, 30/45/63 cells): 43 **true** (0.320,
-0.310, 0.324), 44 **true** (rim 1.015/1.022, inner 1.326/1.346), 45 **true** (0.527 → 0.483). Block 10: 46 false
-(17.974, −0.167), true, true; 47 false (22.879), true, true; 48 **true** (23.091, −0.248), true, true; 49 **true**
-(0.2132), false (0.2044); 50 false (17.250, −0.289), true; 51 true (+0.014), false. Block 11: 52 true (22.102 < 22.5405), false (−0.439); 53 **true** (0.2021, −0.0066); 54 **true** (0.0111 > 0), **true**
-(|0.0111 − 0.0079| = 0.0032); 55 true (+0.024 over 6 ≤ p ≤ 10; rows 6, 7 below 2,000 counts, read from rule P's rows); 56 false (rows reach p = 16), **true** (+0.009 at x = 0.15–0.19); 60 **true** (23.214, −0.126), true.
-Block 12: 57 false (θ of the tube above the wide face's, +0.04 to +0.05 at 0.12 ≤ x ≤ 0.24), 58 false, 59 false
-(0.2121), false. Block 15: 65 false (Pt84 = 17.056, −0.262), true; the formula's tube discount at 84 cells, Pt84 − Pw84 = −0.194, against
-gump's 17.3175 − 17.5387 = −0.221 (not forecast). 66 false (21.622, −0.534); 67 false (0.1903, −0.0113), true.
-Block 14: 62 **true** (V = 0.2109 for seed 13003, 0.2125 for 13002), **true** (+0.011 against +0.014); 63 **true**
-(0.2091 against 0.2074); 64 false (0.0018 against 0.0051).
-Block 16: 68 false (largest difference of (p, r) means 0.326 cells), not decidable at 84 cells (no (p, r) row with
-20,000 counts); 69 **true** (mean |Δg| 0.006). Block 18: 73 false (mean |Δθ| 0.018; signed +0.006), 74 **true** (0.449). Block 19: 75 **true** (0.1080), **true**
-(within 0.0015 of 0.1095); 76 **true** (22.071 against 22.168, by 0.097).
-Block 13: 61 is a forecast for a future 135-cell measurement (none here). Block 17: 70 false (rows reach p = 13);
-71 **true** (23.262, −0.077), true; 72 **true** (0.2137 > 0.2129), **true** (within 0.0008 of 0.2145).
+- Block 8 (84-cell long run, `pk 13 13002 3000000`, 150 deaths, ln τ 18.2212 ± 0.0816): 39 true (rows down to p = 6);
+  40 true (that run's rows with p_c = 6: 18.086, −0.055); 41 true (g(8) = 1.2155), false (θ(8) = 0.578; its
+  neighbours 0.604, 0.603); 42 true (0.1244).
+- Block 9 (`pkr`): 43 true (0.320, 0.310, 0.324); 44 true (rim 1.015/1.022, inner 1.326/1.346); 45 true (0.527 → 0.483).
+- Block 10 (rule P): 46 false (P84 17.974, −0.167), true, true; 47 false (P108a 22.879), true, true; 48 **true**
+  (P108b 23.091, −0.248), true, true; 49 **true** (slope 0.2132), false (0.2044); 50 false (Pw84 17.250, −0.289),
+  true; 51 true (+0.014), false.
+- Block 11: 52 true, false (Pw108 22.102, −0.439); 53 true (0.2021); 54 **true** (0.0111 > 0), **true** (within 0.0032
+  of 0.0079); 55 true (+0.024); 56 false (rows reach p = 16), true (+0.009).
+- Block 12 (tube): 57 false (the tube's θ is above the wide face's, +0.04 to +0.05), 58 false, 59 false, false.
+- Block 13: 60 **true** (P108c 23.214, −0.126), true; 61 unscored (a forecast for a 135-cell measurement).
+- Block 14 (second seeds): 62 true (0.2109), true (+0.011); 63 true (0.2091); 64 false (0.0018 against 0.0051).
+- Block 15 (tube by rule P): 65 false (Pt84 17.056, −0.262), true; 66 false (Pt108 21.622, −0.534); 67 false (0.1903),
+  true.
+- Block 16 (`pkr2`): 68 false (0.326 cells), the 84-cell clause not decidable; 69 true (mean |Δg| 0.006).
+- Block 17 (108-cell law): 70 false (rows reach p = 13); 71 **true** (23.262, −0.077), true; 72 true (0.2137), true.
+- Block 18: 73 false (row by row 0.018), 74 true (0.449).
+- Block 19: 75 true (0.1080), true; 76 true (by 0.097).
+- Block 20: pending at the time of writing (see below if scored).
+
+Tally of the successor's decided clauses (blocks 10–19): 32 true, 18 false. The forecasts that carry the account
+(49, 54, 60, 71) held; those on tubes all failed.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
 
