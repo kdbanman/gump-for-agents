@@ -12,3 +12,15 @@
   W slope file by file: mean 0.2062, sd 0.0016, error of the mean 0.0007 (6 files)
   slope of -ln psi per cell over x = 3..6 (36-72 cells): W 0.1950 +- 0.0020   U 0.1905 +- 0.0048   C 0.1906 +- 0.0051
   W slope file by file: mean 0.1951, sd 0.0068, error of the mean 0.0028 (6 files)
+== g16m barrier a=1, horizon 100: 6 files, 373173318 starts, censored 22628, lanes skipped 922, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -3.2823 0.0004   14010187   0.2659 +- 0.0001
+   2   24   -6.3825 0.0021     630977   0.2342 +- 0.0003
+   3   36   -8.9042 0.0070      50683   0.2034 +- 0.0009
+   4   48  -11.2633 0.0223       4790   0.1935 +- 0.0028
+   5   60  -13.5493 0.0690        487   0.1893 +- 0.0074
+   6   72  -15.8057 0.1870         51   0.1663 +- 0.0220
+   7   84  -17.5403 0.5186          9   0.1638 +- 27.8834
+   8   96  -19.7376 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2076 +- 0.0006   U 0.1988 +- 0.0018   C 0.1991 +- 0.0019
+  W slope file by file: mean 0.2076, sd 0.0012, error of the mean 0.0005 (6 files)
