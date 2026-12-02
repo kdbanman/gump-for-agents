@@ -3,9 +3,30 @@
 Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk output: `research/scratch/blast/ffs/`
 (`rows/`, `out/`, `lay/`); small copies of every row quoted here are in `data/`.
 
-## In brief
+## In brief (state at 05:40 UTC, 2026-12-02; the agent was stopped early: see "State and next steps")
 
-*(being filled as rows finish; the sections below hold what is measured so far)*
+1. **[measured] The splitting estimator is unbiased where brute force can check it**: five rows at 45 and 63 cells
+   (d = 3, 4, 6) agree with brute counts to 0.0–2.3 of their errors (table below); the three-layer excess comes out
+   +0.159 ± 0.010 (45 cells) and +0.302 ± 0.016 (63 cells) against the known +0.169, +0.295.
+2. **[measured] It does NOT reach 108 or 135 cells.** Its gain over brute force (brute's variance x cost over the
+   estimator's) is 0.4 at 45 cells, 3.4 at 63, 8.4 at 84 with the best allocation found: the cost per independent
+   death still grows like e^(0.18 A) against brute force's e^(0.215 A). 108 cells would need about 10^9
+   lane-generations per effective death, 135 cells about 10^11. The 135-cell face was not measured.
+3. **[measured] Why**: a death is short and sudden. The scatter between replications doubles at every level (x4 in
+   variance per factor 10 of rarity, where brute force pays x10). The deaths descend from very few basin crossings
+   (2,199 carriers, effective number 112, in 6 replications at 63 cells), and those cross the first level by a
+   one-generation fall from a slightly over-full skin (face 33.7 -> 19.1 of 63; layers 1-3 at +2.3, +2.7, +1.8
+   above their means before, at -12.5, -8.9, -5.1 after). A state 4 generations before a fall carries no warning of
+   it (redrawing the coins from 4 generations back reproduces the fall once in 330 tries = the unconditional rate;
+   from 3 back once in 12; from 2 back once in 1.3).
+4. **[measured] 84 cells, four real layers: 18.153 ± 0.068** (30 replications; all 78 replications of three settings
+   combined: 18.142 ± 0.061) against gump's 18.141 ± 0.005: no offset visible at ± 0.07. At 63 cells the offset
+   skin(4) - gump is +0.026 ± 0.012 here (+0.021 ± 0.008 pooled with the `density` rows).
+5. **[measured] By-product: dips and their deadliness.** nu(L), the rate of first falls to <= L live cells, comes out
+   to 0.1-3% per level; q(L), the chance such a fall ends in death, is nearly the same at 45, 63 and 84 cells for
+   the same L (q(9) = 0.018, 0.0138, 0.0138; q(5) = 0.118, 0.109, 0.105; q(1) = 0.78 at 63 cells): the size
+   dependence of a lifetime sits in the frequency of deep falls, not in the kill.
+6. **[measured] Coin biases by depth do not depend on the radius** (R = 9 ... 17, table below, ± 0.0002).
 
 ## Files
 
@@ -81,8 +102,154 @@ real layers beneath, a running mean). A = {m ≥ λ_A}, λ_A = the living mean (
 
 ## Validation against brute force [measured]
 
-*(table below)*
+`sh research/blast/ffs/row.sh v45_d4 9 4 1 11001 40 20000 100000 1 4:0.4168,5:0.4168,6:0.4145` and likewise (settings in
+each file's GEOM line; `data/rows/`), then `python3 research/blast/ffs/pool.py research/blast/ffs/data/rows/*.txt`.
+"Brute, same runs" = watched deaths / exposure of the replications' own basin runs.
+
+| chain | splitting (replications) | brute, same runs (deaths) | `density` row | referee's row |
+|---|---|---|---|---|
+| 45 cells, d = 4 | **9.8234 ± 0.0095** (40) | 9.8189 ± 0.0070 (20,415) | 9.8212 ± 0.0062 | 9.826 ± 0.004 |
+| 45 cells, d = 3 | **9.9765 ± 0.0093** (40) | 9.9920 ± 0.0076 (17,241) | 9.9869 ± 0.0068 | 9.988 ± 0.005 |
+| 63 cells, d = 4 | **13.6590 ± 0.0124** (40) | 13.6566 ± 0.0324 (954) | 13.649 ± 0.012 (two rows) | 13.647 ± 0.018 |
+| 63 cells, d = 3 | **13.9346 ± 0.0158** (40) | 14.0176 ± 0.0388 (665) | 13.9283 ± 0.0234 | 13.945 ± 0.024 |
+| 63 cells, d = 6 (K = 2) | **13.6689 ± 0.0182** (40) | 13.5867 ± 0.0313 (1,023) | 13.6429 ± 0.0203 | |
+| 45 cells, d = 4, `ffr` K = 3 | **9.8231 ± 0.0060** (20) | 9.8151 ± 0.0099 (10,247) | 9.8212 ± 0.0062 | |
+
+Gump: 9.8177 ± 0.0036 (45), 13.633 ± 0.001 (63). The two largest deviations from the same runs' brute counts are
+2.0 and 2.3 errors with opposite signs (63 cells, d = 3 and d = 6); against the `density` rows every row is within
+1.0 error. The brute counts per replication are not over-dispersed (variance/mean 0.69-1.46 over 40 replications).
+Every `ffs` row has `mismatch 0` (the replayed crossing reproduced in every trial).
+
+## 84 cells [measured]
+
+| row | settings | ln τ | s.d. of one replication | lane-generations |
+|---|---|---|---|---|
+| `p84_d4_s21001` | d = 4, K = 1, G0 = 60,000, M = 150,000, M1F = 16, 30 replications | **18.153 ± 0.068** | 0.34 | 1.92 x 10^9 |
+| `e84_d4_s20001` | G0 = 20,000, M = 200,000, M1F = 8, 24 replications | 18.003 ± 0.163 | 0.62 | 0.90 x 10^9 |
+| `e84_d4pt25_s20101` | the same with stage probability 0.25 | 18.283 ± 0.221 | 0.58 | 0.99 x 10^9 |
+
+Inverse-variance combination 18.142 ± 0.061; gump 18.141 ± 0.005. Brute of the 30 basin runs: 18.24 ± 0.30 (11
+deaths). d = 5, 6, 8 at 84 cells: not run (a d = 6 row is queued, see below).
+
+## Efficiency, and why it stops [measured]
+
+Gain = e^(ln τ) / (error^2 x lane-generations) (1 = brute force): 45 cells 0.39 (`v45_d4`), 1.5 (`ffr45_K3`); 63 cells
+3.4 (`v63_d4`); 84 cells 3.2 (`e84_d4`), 8.4 (`p84_d4`, basin three times longer). At fixed settings the variance of
+one replication falls like 1/M of the first stage (0.31 at M_1 = 10^5, 0.078 at 1.6 x 10^6, 63 cells).
+
+- Scatter of ln nu(level) between replications, level by level (`e84_d4`): 0.002, 0.004, 0.014, 0.028, 0.052, 0.13,
+  0.22, 0.62 from the first level to death; 63 cells: 0.001, 0.003, 0.009, 0.024, 0.053, 0.078. It doubles per
+  level (stage probability 0.1), so the variance grows by 4 where brute force's cost grows by 10.
+- Carriers (`data/carriers63.txt`, `carriers.py`): numbers of item 3; before the fall the face's history is normal
+  (30.4, 31.5, 30.3, 30.7, then 33.7, then 19.1).
+- Coarser coordinates do not cure it (63 cells, M = 30,000, 20 replications each, scratch `out/rc_*`, `out/rw_*`):
+  s.d. of one replication 0.61 (population), 0.52-0.36 (running means), 0.34 (+ half of layer 1), 0.45-0.61
+  (+ layers 1-3 with various weights); no lookback (K = 0) 0.56.
+- Fresh coins and the face (`data/replay63.txt`): started 2 generations before a crossing, a clone's face differs
+  from the parent's at the crossing in 8-35% of cases (by 1.1 cells) and misses the level in 9-11%; started 3
+  before, in 59-84% (by 1.9-2.5 cells), missing in 33-50%.
+- Resampled lookback (`ffr.c`; 63 cells, G0 = 5,000, M = 30,000, 30 replications each): s.d. of one replication 0.45
+  (K = 1), 0.26 (K = 2), 0.17 (K = 3) at 16, 19, 69 cpu-seconds: K = 2 is 2.6 times better than K = 1 per cpu-second,
+  K = 3 1.7 times. Attempts per accepted clone: 1.13-1.30 (K = 2), 4-12.5 (K = 3), 380 at K = 4 (one replication,
+  stage 2; the unconditional value 1/nu(17) is 283). **Caution**: the three small `ffr` rows at 63 cells with K >= 2
+  read 13.693 ± 0.048, 13.705 ± 0.034 (d = 4) and 13.803 ± 0.067 (d = 6, K = 3) against 13.654 ± 0.008 and 13.647:
+  all high, together +0.06 ± 0.026. Heavy tails with 20-30 replications, or a small bias of `ffr` at K >= 2 that I
+  have not found by reading the code; the 45-cell row (± 0.006) shows none. The queued row `pp63r_d4_s42001`
+  (40 replications, K = 2, the allocation of `v63_d4`) decides it: it must read 13.654 ± 0.012 or so.
+
+## Dips and their deadliness [measured]
+
+`python3 research/blast/ffs/levels.py research/blast/ffs/data/rows/v63_d4_s12001.txt` (likewise `v45_d4`, `e84_d4`):
+nu(L) and q(L) = rate / nu(L) by level. 63 cells: nu(23) = 3.013e-2 (± 0.02%), nu(17) = 3.531e-3, nu(12) = 3.76e-4,
+nu(8) = 5.18e-5, nu(4) = 6.56e-6 (± 1%); q = 3.9e-5, 3.3e-4, 3.1e-3, 0.0226, 0.178, and q(1) = 0.78 (the known death
+from one cell: 0.77). 84 cells: nu(13) = 8.55e-6 (± 1.4%), nu(9) = 1.10e-6, nu(5) = 1.45e-7; q(13) = 1.8e-3,
+q(9) = 0.0138, q(5) = 0.105 (with this row's own rate; 12% lower with gump's). Each live cell lost costs 0.5 in
+ln nu at every size. Not checked: errors of q (they are the errors of the rate).
+
+## How a face dies (first look, 63 cells) [measured]
+
+`python3 research/blast/ffs/paths.py research/scratch/blast/ffs/out/paths63_s6201.txt` (24,000 paths of 8 replications,
+2,123 distinct ancestors, effective number of families 116): the mean population is normal until about 17
+generations before the empty face and then fades (0.9 of the mean at -12, 0.7 at -8, 0.44 at -5, 0.13 at -2); a
+single death contains a one-generation fall of 15 cells (median; quartiles 10-21) = 0.48 of the living mean, from
+a population at the mean (31), ending 5-10 generations before the end; 39% have a generation >= 0.60 A in their last
+12; median 9 generations from the last normal generation to empty; rim rows and interior fall together (occupancy
+ratios equal to 0.01 at every lag); lopsidedness of the half-empty face 0.34 against 0.24 for a thinned living
+face (16% beyond its 95th percentile); the two halves of the face reach half population 2 generations apart
+(median of the largest of three cuts); a plane explains 13% of the variance of the cells' last-alive times (2%
+shuffled). 45 and 84 cells: runs queued (below), not analysed.
+
+## Scores of `PREDICTIONS.md`
+
+1 true (9.8234 ± 0.0095 vs 9.8189 ± 0.0070). 2 true (13.659 vs 13.649). 3 **false** (0.31; 0.078 needs 16 times
+the first stage). 4 true (+0.159, +0.302). 5: 84 cells true (+0.012 ± 0.068, too coarse to mean much); 108 not
+measured. 6, 7, 8, 10, 12, 14: not measured. 9 **false** (± 0.068 with 30 replications; value inside the interval).
+11 not measured. 13 true. 15 true (acceptance 1.000). 16 true. 17 first part true (0.17/0.45), second false (0.37).
+18 **false** (mean acceptance 0.08-0.13 at K = 3). Not forecast and found: the one-generation fall of the carriers.
+
+## State and next steps (for a successor; written at 05:42 UTC)
+
+**Running when I stopped** (all write under `research/scratch/blast/ffs/`; `.part` until a row is complete):
+- PID 25056 `chain5.sh` (scratch): `ffr_prod` (= `ffr.c`), K = 2, d = 4, death paths: `rows/pp45r_d4_s41001.txt` +
+  `out/paths45.txt` (40 replications, about 05:45), then `rows/pp63r_d4_s42001.txt` + `out/paths63.txt` (40, about
+  06:10; **this is the check of `ffr` K = 2 at 63 cells**), then `rows/pp84r_d4_s43001.txt` + `out/paths84.txt` (30,
+  about 07:00), then rows `rows/p84r_d6_s27001.txt`, `_s28001`, ... (84 cells, d = 6, `ffr` K = 3, 30 replications
+  each) until 07:10 (a row started before then finishes by about 07:45).
+- PID 27154 `chunks.sh p84_d4 ... 22001` (`ffs_prod` PID 27162): `rows/p84_d4_s22001.txt`, about 06:00; a waiting
+  shell then runs `chunks.sh p84_d4 13 4 1 51001 30 60000 150000 16 <R13 biases> <07:10>`: rows `p84_d4_s51001`,
+  `_s52001`, ... (validated estimator, same settings as `p84_d4_s21001`: pool them all).
+  To stop everything: `pkill -f chain5.sh; pkill -f chunks.sh; pkill ffs_prod; pkill ffr_prod`.
+
+**Commands for the next rows** (`row.sh TAG R D K SEED NREP G0 M M1F BIAS`; `ffs` needs 2K <= d - 1; `FFS_BIN=ffr_prod`
+for the lookback variant; binaries: `gcc -O3 -march=native -o research/scratch/blast/ffs/ffs_prod research/blast/ffs/ffs.c -lm`):
+```sh
+B13=4:0.4165,5:0.4156,6:0.4157,7:0.4157,8:0.4156,9:0.4165,10:0.4150
+B15=4:0.4164,5:0.4155,6:0.4156,7:0.4156,8:0.4156,9:0.4157,10:0.4156,11:0.4164,12:0.4151
+B17=4:0.4164,5:0.4156,6:0.4157,7:0.4156,8:0.4156,9:0.4156,10:0.4156,11:0.4157,12:0.4155,13:0.4164,14:0.4151
+sh research/blast/ffs/row.sh p84_d4 13 4 1 SEED 30 60000 150000 16 $B13          # 84 cells, d = 4 (about 10 cpu-min a row)
+sh research/blast/ffs/row.sh p84_d5 13 5 2 SEED 30 60000 150000 16 ${B13#*,}      # d = 5: drop depth 4 from the string
+sh research/blast/ffs/row.sh p84_d6 13 6 2 SEED 30 60000 150000 16 6:0.4157,7:0.4157,8:0.4156,9:0.4165,10:0.4150
+sh research/blast/ffs/row.sh p108_d4 15 4 1 SEED 30 60000 150000 16 $B15         # 108 cells; d = 5, 6 as above with B15
+sh research/blast/ffs/row.sh p135_d4 17 4 1 SEED 30 60000 150000 16 $B17         # 135 cells (will mostly return rate 0)
+python3 research/blast/ffs/pool.py research/scratch/blast/ffs/rows/p84_d4_s*.txt  # pooled row; levels.py, paths.py likewise
+```
+**Pitfalls.** (1) The rate estimates are heavy-tailed: use ln of the mean rate over >= 30 replications (`pool.py`),
+never the mean of ln τ; a row whose single-replication s.d. exceeds 0.3 needs about 100 replications before its
+error can be believed. (2) Do not pool rows of different settings with equal weights. (3) `ffr` at K >= 2 is not
+yet cleared at 63 cells (above). (4) A layer-weighted coordinate (`FFS_W`) with `ffr` is hopelessly slow (the layers
+are not reproduced). (5) Do not rewrite a shell script that is running; do not delete a `.part` file of a live job.
+(6) Path mode (`FFS_PATHS`) costs about 1.5 times a plain row.
+
+**With three more hours, in order.** (a) Pool `pp63r_d4` and `pp45r_d4`: is `ffr` K = 2 unbiased at ± 0.012? If yes,
+run every further row with it (2.6 times cheaper); if no, find the bias (suspects: the helper lanes at a stage's
+tail; the extended state's "lowest m since A" during the replay) and use `ffs` only. (b) 84 cells, d = 4 to ± 0.03
+(about 150 replications of `p84_d4` in all), then d = 6 and d = 5 to ± 0.05: does skin(4) - skin(6) show at 84 cells?
+(c) `paths.py` on `out/paths45.txt`, `paths63.txt`, `paths84.txt`: does the one-generation fall stay half the face
+and the fade 9 generations at 84 cells (forecast 14)? (d) Read `research/blast/ffs2/` and compare tables (not done).
+(e) One 30-replication row at 108 cells to measure the gain there (expected 10-20, i.e. useless for ± 0.05);
+135 cells is out of reach of any estimator that clones this chain along the population: the obstruction is item 3.
 
 ## Not checked
 
-*(below)*
+- `ffr` with K >= 2 at 63 cells to better than ± 0.03; the helper-lane logic was read, not tested separately.
+- 84 cells at d = 5, 6, 8; 108, 135, 165 cells; second differences; the law. Nothing beyond 84 cells was measured.
+- For `ffs` with K = 2 (d = 6) another face's emptying within the replayed generations is not a function of the
+  stored state; the resulting error is below 7 K / tau_other-face (10^-5 at 63 cells).
+- The ratio N0/E is consistent, not exactly unbiased; the ageing-in of 200 generations is `nzd.c`'s convention.
+- Death paths: one ensemble at 63 cells from a 5,000-generation basin (116 effective families); errors of its
+  statistics not computed; paths of gump itself not compared here (see `research/dying/`).
+- `research/blast/ffs2/` was not read.
+
+## Reproduce
+
+```sh
+python3 research/blast/density/validate.py 1200                         # the stepper (nzd.c), re-run by me
+S=research/scratch/blast/ffs; mkdir -p $S; gcc -O3 -march=native -o $S/ffs_prod research/blast/ffs/ffs.c -lm
+gcc -O3 -march=native -o $S/ffr_prod research/blast/ffs/ffr.c -lm; gcc -O3 -march=native -o $S/nzd research/blast/density/nzd.c -lm
+NZD_LAYERS=1 $S/nzd 13 brute 7113 20000 0 1 3 > lay13.txt; python3 research/blast/ffs/biases.py lay13.txt
+sh research/blast/ffs/row.sh v63_d4 11 4 1 12001 40 40000 100000 16 4:0.4165,5:0.4157,6:0.4157,7:0.4165,8:0.4150
+python3 research/blast/ffs/pool.py research/blast/ffs/data/rows/*.txt     # every table row above
+FFS_K=2 $S/ffr_prod 11 4 3 4:0.4165,5:0.4157,6:0.4157,7:0.4165,8:0.4150 32001 30 5000 30000   # an ffr test row
+FFS_FEAT=feat.txt $S/ffs_prod 11 4 3 <biases> 6101 6 5000 150000; python3 research/blast/ffs/carriers.py feat.txt
+FFS_PATHS=p.txt FFS_NPATH=3000 $S/ffs_prod 11 4 3 <biases> 6201 8 5000 200000; python3 research/blast/ffs/paths.py p.txt
+```
