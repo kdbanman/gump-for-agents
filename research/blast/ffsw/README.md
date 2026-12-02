@@ -295,9 +295,10 @@ resampling, of any number of clones per state, of look-ahead coordinates). By th
 at least Var((1/T)·Σ_i q(X_i)) = (r/T)·E_c[q²], a relative variance of E_c[q²]/(rT·E_c[q]²), whatever is spent after the
 crossings; plain running over the same T has relative variance 1/(rT·E_c[q]). The ratio is E_c[q]/E_c[q²], and since
 a death's last crossing is drawn from the crossing law weighted by q, E_c[q²]/E_c[q] = E_d[q]. ∎ The bound counts only
-the basin run's exposure; any cost of the stages lowers the gain further. The basin is ξ at or below its median over the paths' states k ≥ 20; an estimator whose basin lies
-nearer θ re-arms later in the descent, stores a state nearer death and has a lower cap. The cap ignores the cost of
-estimating the crossing states' fate, which is what splitting spends its effort on.
+the basin run's exposure; any cost of the stages lowers the gain further. The basin is ξ at or below its median over
+the paths' states k ≥ 20; an estimator whose basin lies nearer θ re-arms later in the descent, stores a state nearer
+death and has a lower cap. The cap ignores the cost of estimating the crossing states' fate, which is what splitting
+spends its effort on.
 `python3 research/blast/ffsw/qbound.py research/scratch/blast/ffsw/qfeat_H_K_D.npz` (from `qfeat.py`; tables
 `data/qbound_*.txt`, bootstrap errors over deaths):
 
@@ -315,7 +316,8 @@ estimating the crossing states' fate, which is what splitting spends its effort 
 - **[measured] The bound agrees with the measured gains:** 1.0 (population, λ_0 = 11), 1.0 and 0.4 (Φ at 4 and 6) at 63
   cells against bounds of 1.6–1.9; at 84 cells the twelve-replication four-layer run on the wide face (Φ at 6) has
   gain 2.8 ± 1.2 (sd of a replication 0.125 against 0.209 for plain running on its exposure), the bound for the tube
-  1.8–2.7 (Φ = 6 lies between two tabulated levels). The 3-replication gains of Result 1 (2.9–6.4) are within the noise of a variance estimated from three numbers.
+  1.8–2.7 (Φ = 6 lies between two tabulated levels). The 3-replication gains of Result 1 (2.9–6.4) are within the
+  noise of a variance estimated from three numbers.
 - **[measured] Clones see the hidden climb; nothing cheaper does, and clones cost what they reveal.** The look-ahead
   rows (`python3 research/blast/ffsw/qlook.py 1 4 21 TXT STATES 0.40564,0.43454 6 22 14 8` and the same with `2 16`;
   at 84 cells `… 1 12 28 … 0.40532,0.43402 6 29 19 …`; `data/qlook_*.txt`; spread over 8 and 2 independent sets of
@@ -325,9 +327,11 @@ estimating the crossing states' fate, which is what splitting spends its effort 
   computed the caps are ≤ 1.7 → 3.2 (one clone) and ≤ 0.8 → 1.4 (16 clones × 6 generations); the measured one-clone
   run had 2.1 per basin generation (cap 11.8) and 0.3 per step computed. [conjectured] If the caps keep growing as
   from 63 to 84 cells (e^(0.031 A)), at 120 cells they are about 10 (one clone) and 4 (16 clones) per step computed:
-  two orders of magnitude short of the 10³ the 120-cell question needs, and caps, not gains. Where a crossing is frequent enough to pay (the boom, the fitted
-  score at −8), its crossing states differ in q by C ≈ 100–550, so each later stage collapses onto few roots — the
-  "clones of one state succeed or fail together" of Result 1, now measured as a number.
+  two orders of magnitude short of the 10³ the 120-cell question needs, and caps, not gains (evaluating the clones
+  only every third generation would raise them about threefold).
+- **[measured] Where a cheap crossing is early enough to pay** (the boom, the fitted score at −8), its crossing states
+  differ in q by C ≈ 100–550, so each later stage collapses onto few roots — the "clones of one state succeed or fail
+  together" of Result 1, now measured as a number.
 - **[conjectured] So no splitting on the coins of this chain, with a coordinate built from what the state shows or
   from clones, can reach the 120-cell question** (which needs a gain of about 10³ per unit of computation, see the
   section on it below). The exact committor would allow tens to a hundred at a fixed level, not 10³, and estimating
