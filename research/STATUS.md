@@ -739,7 +739,7 @@ _Last updated 2026-11-14 by the lead._
   with its own fit (`research/audit/blastsweep/lead_fit.py`, `lead_fit_out.txt`); the lead did not write its own
   stepper for the tube. The site carries both reviews of this evening (`beneath`: one tile, one list item; `wrap`:
   one list item; `site/collect/REFRESHES.md`). 23:08 UTC: pull request 47 merged after CI (main 7e14dbe). **Running
-  since 23:10 UTC: an audit of whether the other session's REPORT entry of 2026-12-02 quotes its sources correctly**
+  since 23:08 UTC: an audit of whether the other session's REPORT entry of 2026-12-02 quotes its sources correctly**
   (one Opus agent, clerical, due 01:30 UTC on 2026-12-03; writes `research/audit/REVIEW-blast-report-quotes.md`).
   When it reports: spot-check a handful of its mismatches against the sources, a short notebook entry, a ledger row
   only if something of substance is wrong, a comment on pull request 39. After it, one at a time: `price` (already
