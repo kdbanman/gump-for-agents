@@ -141,3 +141,16 @@ no coin is read by anybody. Cores: 3, 3, 9, 9, 9 cells for j = 1 … 5.
     **60%**.
 28. The mean of |Δ| over the two modes, per cell: layer 3 below 40% of layer 2: **65%**; layer 4 below 40% of layer
     3: **55%**; layer 5 not distinguishable from zero (|Δ| < 0.012 in both modes): **70%**.
+
+Addendum to block 10 (05:22 UTC; no `NZD_PROP` row run yet). A derivation found after the block was written
+(`answer.py` on the 30,000-generation test of the diagnostics): with A(j ← k) = P(c dead, S = 3) + P(c alive, S = 2) −
+P(S = 5), the rule's exact mean answer of a layer-j cell to one more live neighbour in layer k under gump's joint law
+(≈ −0.08 in every layer but the face, where it is −0.05 … −0.08 over all time and +0.08 … +0.12 while the face has
+≤ 15 cells), the importance of the STATE of a layer-k cell for the face, summed over all walks to the face
+(I = a + B I), is, relative to layer 2:  +1.38 : 1 : −0.21 : −0.041 : +0.017 : +0.001 for layers 1 … 6 with the
+all-time coefficients and +4.85 : 1 : −0.22 : −0.033 : +0.017 : 0.000 with those of the low face; the overall sign
+is negative over all time (a live support cell crowds the face) and positive while the face is low.
+
+29. Signs of the forcing rows: set alive at layer 1 lengthens the life, set alive at layer 3 SHORTENS it, and set
+    dead does the reverse at both (four signs; the low-face regime decides the lifetime): **55%**.
+30. Per cell, |Δ| of layer 4 is below a quarter of layer 3's (both modes averaged): **65%**.
