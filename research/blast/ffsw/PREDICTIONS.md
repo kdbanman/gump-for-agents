@@ -231,3 +231,8 @@ against the 12.64 seen.
 
 38. Redraw ratio at j = 2 (the state that fixes the boom) below its 84-cell value 0.050: **55%**; below the 63-cell
     0.12: **85%**.
+
+## Block 18 (08:47 UTC; eight more replications of the 96-cell splitting row, seed 71, same settings)
+
+39. All twenty replications pooled by the ln of the mean rate within two of their errors of gump's 19.7405: **60%**;
+    the eight new ones' mean ln τ̂ below 19.90: 55%.
