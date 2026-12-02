@@ -119,9 +119,12 @@ section).**
   the face's own configuration: a death is decided over 15 to 25 generations, the size dependence is already in the
   state ten generations before death, and the four real layers (the face and the three under it) carry 83–93% of the
   warning (one code). So no product tilt of the coins chosen without looking at the state can speed up the sampling
-  by more than a few per cent, and no open-loop coin law by more than about 1.3 [bound proved, inputs measured], and setting every coin beneath the four layers dead, full or random moves ln τ by at most 0.13 at 45 cells
-  (about 0.3 at 63; 0.48 at 84 with every coin at 0.02): about 5% of the price per cell. That a face's death rate is
-  the escape rate of the thin shell's own deterministic chaos is conjectured.
+  by more than a few per cent, and no open-loop coin law by more than about 1.3 [bound proved, inputs measured].
+  Setting the hull's core (the cells four or more layers under the watched face and three or more under every other
+  face: 5% of the hull's cells at 45 cells, 17% at 84) dead, full or random moves ln τ by at most 0.13 at 45 cells (two
+  codes, `ffs2` and `ref-price`); with every cell under the watched face's four layers dead instead, the four layers
+  settle into a cycle within about a hundred generations and ln τ moves by 2–4 (`ref-price`). That a face's death
+  rate is the escape rate of a deterministic chaotic transient is conjectured.
 
 ## Second phase (after the usage reset at 11:00 UTC): additions, newest last
 
@@ -1105,7 +1108,8 @@ faces, two independent codes), `ffsw` (wrapped faces and tubes), `four` (why fou
 the archive the owner shared). From about 05:35 UTC successors continued in the same directories from the READMEs,
 and two new agents started: `price` (where the hull face's constant comes from; a successor after it) and the row
 theorems in Lean (`lean/notes/rowlife.md`). Referees, each with its own code: `ref-b2`, `ref-four`, `ref-skin`, and
-`ref-rowlife`, which reported while this entry was written; `ref-price` was still at work. The PI's forecasts for the day are block 8 of
+`ref-rowlife` and `ref-price`, which reported while this entry was written (`ref-price` with some runs still
+pending in its review). The PI's forecasts for the day are block 8 of
 `PREDICTIONS.md`, frozen at 04:25 UTC and scored by the PI.
 
 ### What now stands
@@ -1208,12 +1212,19 @@ bit for bit against the oracle; unrefereed; `ffs2/README.md` A8 compares the two
   relative entropy above: at most 1.01 for a death at 45 cells and 1.05 at 63; any open-loop coin law, at most about
   1.08 for a fall and 1.3 for a death. Tilted runs are unbiased and gain 0.08–0.28 (`ffs`, `isd.c`) or at most 1
   (`ffs2` A6).
-- [measured, `ffs2` A7] **The coin law has almost no leverage.** With every coin beneath four layers at one bias b,
-  from 0 (a dead floor: the chain is deterministic) to 1, ln τ moves by at most 0.13 at 45 cells; the extreme floors
-  cost 0.23–0.28 at 63 cells, and coins at 0.02 cost 0.48 at 84 (`rs 9 run 4700 200000 1 4 "*:b" -`,
-  `ffs2/data/is/leverage.sum`): the floor is worth about 0.010 of the 0.21 per cell. [conjectured, both successors] A
-  face's law is the escape rate of a deterministic chaotic transient of the thin shell (a chaotic saddle, a
-  "supertransient"), not a large deviation of its noise.
+- [measured, `ffs2` A7, reproduced by `ref-price`; the reading corrected by `ref-price`] **The coin law of the hull's
+  core has almost no leverage.** The floor of `ffs2` A7 is its set N: the cells at depth ≥ 4 under the watched face
+  and ≥ 3 under each of the other seven faces (27 of 510 cells at 45 cells, 96 of 876 at 63, 234 of 1,386 at 84), the
+  other faces keeping three real layers. With every coin of N at one bias b, from 0 (a dead core: the chain is
+  deterministic) to 1, ln τ moves by at most 0.13 at 45 cells; the extreme cores cost 0.23–0.28 at 63 cells, and
+  coins at 0.02 cost 0.48 at 84 (`rs 9 run 4700 200000 1 4 "*:b" -`, `ffs2/data/is/leverage.sum`). The referee's own
+  stepper agrees at 45 cells within 0.8σ (dead 9.711, full 9.818, 0.2: 9.775 ± 0.010; `ref-price/hp.c`), and its dead
+  core does not settle there. Read as worded ("everything under four real layers": the 312 cells under the watched
+  face's four layers at 45 cells), the floor has a leverage of 2–4 nats, and dead it lets the four layers settle into
+  a cycle within about 10² generations (`HP_DO=0 HP_WATCH0=1 ./hp 9 run 4700 200000 dead w45_dead`). [conjectured,
+  both successors] A face's law is the escape rate of a deterministic chaotic transient (a chaotic saddle, a
+  "supertransient"), not a large deviation of its noise; per `ref-price`, the system that carries about 95% of the
+  price in A7 is the hull minus its core (95%, 89%, 83% of the cells at 45, 63, 84), not the four-layer shell.
 - [measured, two codes] q(L), the chance that a first passage to ≤ L live cells ends in death, is the same at 45 and
   63 cells for L ≤ 5 (q(5) = 0.117 ± 0.002 and 0.114 ± 0.005) and drifts beyond (ln q(45) − ln q(63) = 0.12 … 0.52 at
   L = 6 … 12); 1/τ = ν(L)q(L) at every L [proved as a counting identity; checked].
@@ -1248,24 +1259,37 @@ gump's).
   nothing, their in-plane structure about a tenth of the coins' excess (`U3rnd` +0.179 ± 0.004 against coins
   +0.203 ± 0.003); a coin layer under the opposite face costs the watched face +0.009 ± 0.004 (`four`: +0.014 ± 0.005).
 
-**The constant** (`research/blast/price/`, the first agent then its successor; one code family; unrefereed, the
-referee `ref-price` at work).
-- [identity proved; numbers measured] **A face's lifetime is that of its population chain**: ln τ(A) =
-  −ln Σ_p π(p)K_A(0|p), exact at the face's own size. The price per cell of the 84-cell hull face's one-generation
-  law, carried to other sizes, is **V = 0.2110 ± 0.0007** (three seeds; `fx.py vee`), = a ramp 0.0914 (x ≥ 0.25,
-  converged with size) + a thin part 0.1362 − a finite-step loss 0.0167 (`fx.py account o13:11`); gump's slope from 84
-  to 108 cells, 0.2166, is V plus a drift of 0.0056. The laws of the 45-, 63-, 84-, 108-cell faces are worth 0.2046,
+**The constant** (`research/blast/price/`, the first agent then its successor; refereed by `ref-price`,
+`research/blast/ref-price/REVIEW.md`, with its own hull stepper `hp.c` and its own chain code `ana.py`, some runs
+pending at this writing: the numbers reproduce, three readings do not).
+- [measured; the claimed identity corrected by `ref-price`] **A face's lifetime is very nearly that of its population
+  chain**: −ln of the death rate of the quasi-stationary law of the face's one-generation law K_A reproduces the run's
+  ln τ to −0.020 at 45 cells and −0.001 at 63 (`ref-price`, A1; the agent's "exact at the face's own size" is false
+  as stated: what is exact is a boundary formula, true of any stationary process). The price per cell of the 84-cell
+  hull face's law, carried to other sizes, is **V = 0.2110 ± 0.0007** (three seeds; `fx.py vee`), reproduced exactly
+  by the referee's code on the agent's rows (its own 63-cell law agrees to 0.0002; its own 84-cell law pending); its
+  error should carry the carrying map's systematic, about ± 0.001. The account V = ramp 0.0914 + thin 0.1362 − finite
+  steps 0.0167 (`fx.py account o13:11`) and "gump's slope 0.2166 = V + a drift of 0.0056" are definitions by
+  subtraction, not measurements (`ref-price`, A2). The laws of the 45-, 63-, 84-, 108-cell faces are worth 0.2046,
   0.2100, 0.2120, 0.2137.
-- [measured; rule frozen before its values] **Rule P, with no lifetime in it** (the next smaller face's thin rows,
-  the target's own living rows): slope (P108 − P84)/24 = 0.2132 against gump's 0.2166 at first, 0.2143 ± 0.0016 over the
+- [measured; rule frozen before its values, the freeze confirmed by `ref-price`] **Rule P** (the next smaller face's
+  thin rows, the target's own living rows): slope (P108 − P84)/24 = 0.2132 against gump's 0.2166 at first, 0.2143 ± 0.0016 over the
   36 single-seed choices of its ingredients; 0.2150, 0.2147, 0.2156 against gump's 0.2119, 0.2147, 0.2166 for 45→63,
   63→84, 84→108; low in level by one size step's drift (0.13–0.15). On wrapped faces 0.2021 (gump 0.2087): rule P is
   right to 0.001–0.003 on the hull's slope and low by about 0.006 on wrapped faces (`fx.py pred`, `fx.py seedslopes`).
+  The referee reproduces the numbers but not the reading "no lifetime in it" (A3): the smaller faces' lifetimes enter
+  through their thin rows and carry 87% of the 84 → 108 slope, the 84-cell target's rows cost about ten of its deaths,
+  "within 0.003 everywhere" needs the 63-cell face's own death rows inside the 45 → 63 step (strictly free of the
+  target's rows that slope is 0.2246 against gump's 0.2119), and the previous step's slope does about as well at
+  63 → 84 and 84 → 108. Its summary: carrying the next smaller face's law up one size step, with the target's own
+  living rows, gives gump's slope to 0.003 and its level 0.13–0.25 low; it beats the trivial extrapolations only at
+  45 → 63.
 - [measured] **Where the size dependence sits**: in the thin rows (x < 0.25), which still move with the face; on the
   hull from 45 to 63 cells all of that drift is the rim leaving the thin face (the rim mix reproduces it), from 63 to
   84 the rim mix predicts +0.023 for +0.018 measured. Rimmed against wrapped at equal size: V = 0.2110 against 0.2075,
-  0.0035 ± 0.0011 of gump's 0.0079; the rest is in opposite drifts. [conjectured] The price of an infinite hull face's
-  law is about 0.215–0.217.
+  0.0035 ± 0.0011 of gump's 0.0079; the rest is in opposite drifts. That split depends on the carrying map's floor
+  (13% to 104% of the gap for floors from 8 down to 1; `ref-price`, A4): a property of the map, not of gump. The rim
+  mix was not checked by the referee. [conjectured] The price of an infinite hull face's law is about 0.215–0.217.
 
 **The tube's sweep price** (`research/blast/b2drift/SWEEP.md` and README "Second task", the successor; unrefereed).
 - [measured] The Cramér–Lundberg exponent of a free front of gump's loop² 12 tube (2,2), read from its ruin curve
@@ -1307,6 +1331,10 @@ record of named hypotheses, with the summit theorem proved now, conditionally; a
 | The 96- and 108-cell tubes by splitting: 20.173 ± 0.131 and 22.455 ± 0.178 | `ffsw`, first agent's queue | its successor | a replication holding few deaths' worth reads ln τ̂ high by about half its variance (+0.46 at one death's worth, 400 replications at 63 cells); 28 replications at 96 cells by the ln of the mean rate: 19.835 ± 0.048, still +0.094 ± 0.048 above gump, unresolved |
 | The population-chain formula "fails as a prediction of the hull's slope, cleanly" | `price`, first agent | its successor | true for the 63-cell functions held fixed at every size; rule P, with the next smaller face's thin rows and the target's own living rows, gives the slopes to 0.001–0.003 |
 | `lntau_paper` and `lntau_row` are the paper's Theorems 1 and 2, "Same statement" | `leanrow` (rows of `statements_rowlife.json`, notes) | `ref-rowlife`, D1 (narrowed) | for rational ρ1, ρ2 only; the paper's own example (4/5)^{1/3} is not an instance |
+| A face's lifetime is its population chain's, "exact at the face's own size [identity proved]" | `price` successor | `ref-price`, A1 | exact only up to a boundary term (−0.020 at 45 cells, −0.001 at 63, −0.16 at 30); the exact identity holds for any stationary process |
+| Rule P predicts the slope "with no lifetime in it", within 0.003 everywhere | `price` successor | `ref-price`, A3 | the smaller faces' lifetimes carry 87% of the 84 → 108 slope; strictly free of the target's rows the 45 → 63 slope is 0.2246 against 0.2119; the previous step's slope does about as well beyond |
+| About 45% of the rimmed–wrapped gap is in the laws at equal size, the rest in opposite drifts | `price` successor | `ref-price`, A4 | the share depends on the carrying map's floor, 13% to 104% |
+| The floor under four real layers has almost no leverage; the four-layer shell's own chaos carries about 95% of the price | `ffs2` successor (A7); repeated in the integrator's brief and in this entry's first commit (0202cae) | `ref-price`, B | the floor measured is the hull's core (5–17% of the cells); with every cell under the four layers dead the layers settle into a cycle and the leverage is 2–4 nats at 45 cells |
 | Theorem 2 is gump's rule on a kagome row over its real shared coins | `b2free`; `leanrow` | `ref-rowlife`, D2 (narrowed) | the row's vessel holds the third face of each cube in the layer dead; gump's own step would make it alive in most generations at these densities and break Lemma 1; the mathematics is unaffected |
 
 ### A correction to the entry of 2026-11-24
@@ -1366,7 +1394,10 @@ record of named hypotheses, with the summit theorem proved now, conditionally; a
 - **Skin depth.** The 108-cell RESTART rows are heavy-tailed (single replications scatter by 0.36–0.39); the `ffs`
   and `ffs2` 84-cell rows differ in method and were not pooled here; the wrapped-face results are one code; five
   layers on wrapped faces were not tested beyond 96 cells.
-- **The constant and the sweep.** Both unrefereed and one code family. `price`: three seeds at 84 cells, two at 63 and
+- **The constant and the sweep.** `ref-price` left runs pending (its own 84-cell law, the 63-cell dead core, the
+  108-cell law) and did not check the rim mix, the falls table, the tangent estimate or the wrapped and tube rows (no
+  slab stepper: it evaluated the agent's rows); its own 63-cell gump runs sit 2.9σ above the anchor, unresolved. The
+  sweep is unrefereed and one code family. `price`: three seeds at 84 cells, two at 63 and
   108, one elsewhere; rule P's floor and depth were fixed before its values and varied afterwards (slope
   0.2097–0.2138); the asymptotic price is an extrapolation of four laws, the last partly borrowed. `b2drift`: the
   front's curve measured only to 54 cells; the two fronts of a real band treated as independent replicas; the upper
