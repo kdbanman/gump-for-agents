@@ -149,9 +149,10 @@ how sure we are, and what would settle it. Remove an item when it is settled (an
    replace, four fifths of the lengthening remains (+0.535 ± 0.015 for +0.678 ± 0.016 at 63 cells), so the coins
    lengthen a life by being independent of the face, not by being dense. **Open now (notebook 2026-12-02, the skin
    rebuilt; CLAIMS X8 to X10):** how many real layers a face needs as it grows. Four layers leave +0.003, +0.022
-   and +0.056 in ln τ at 45, 63 and 84 cells, and at 84 cells a fifth and a sixth layer still leave 3 to 4% (one
-   program; to be repeated by a second). If that holds, the hull is not quite deaf to its centre at 84 cells, and
-   "a finite chain per face" needs a depth that grows with the face. Also open: where a rimmed strip's row price
+   and +0.049 in ln τ at 45, 63 and 84 cells; at 84 cells a fifth layer may leave +0.016 ± 0.006 and a sixth leaves
+   nothing measurable (two programs, four controls; the first reading of 3 to 4% is withdrawn). So "a finite chain
+   per face" needs a depth that grows with the face, by about a layer between 63 and 84 cells; what it does at 108
+   cells and beyond is not measured. Also open: where a rimmed strip's row price
    ends, which decides whether the hull's 0.231 is only a marginal price (CLAIMS ST3; the row of 6 rows at L = 6
    would decide it). A sampler for faces beyond brute force exists, is exact at 45, 63 and 84 cells, and its error at
    108 cells is not trustworthy until it also moves the initial state (X6).

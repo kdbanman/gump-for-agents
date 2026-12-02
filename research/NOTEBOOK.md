@@ -4615,6 +4615,9 @@ What it means for the picture: a face's death is still decided almost entirely i
 layers leave +0.17 to +0.46 in ln τ, four leave +0.003 to +0.06), but the depth that matters grows with the face, and the larger hull
 is not quite deaf to its centre. The owner's journal note "The isolation" is touched by this: at 63 cells six
 central coins change nothing; at 84 cells they seem to.
+*Corrected later the same day (entry "the 84-cell rows on two programs and four controls"): at 84 cells six central
+coins change nothing measurable either; the 3 to 4% at five and six layers came from a control that read low by chance
+and from two rows that a second program reads lower.*
 
 Reproduce: `sh research/audit/blastskin/run.sh check`; a headline pair, 3.5 minutes each on one core:
 `C=research/scratch/audit_skin/chk.txt; ROWS=$C sh research/audit/blastskin/run.sh row B11_d4 11 4 4 21204 24000000 --key orbit; ROWS=$C sh research/audit/blastskin/run.sh row B11_d5 11 5 5 21205 24000000 --key orbit; python3 research/audit/blastskin/collect.py $C`.
@@ -4749,4 +4752,66 @@ L = 12; the full kernel through the oracle beyond L = 3 and 5; the session's rem
 
 Reproduce: `python3 research/audit/blastrow/lead_exact.py` (20 s: the lead's column); the referee's commands are
 in section 5 of its report, run from `research/audit/blastrow/` (`python3 chain.py …`, `python3 geom.py exist 14`).
+
+## 2026-12-02: the 84-cell rows on two programs and four controls: four real layers leave 5%, a fifth perhaps 1 to 2%, a sixth nothing; the earlier 3 to 4% is withdrawn
+
+The outside rebuild of the other session's skin (entry above) found, on one program (`sk`), that at 84 cells four real
+layers under every face leave +0.056 ± 0.011 in ln τ and that a fifth and a sixth layer still leave +0.037 and +0.029.
+That part was graded B− and owed a second program. It has now been run three ways.
+
+1. A subagent ran **the other session's own chain** (`research/blast/density/nzd.c`, unmodified,
+   `NZD_FULL=1 nzd 13 brute SEED GENS 0 d d BIAS`: d real layers under every face, a fresh coin in every deeper cell,
+   eight faces counted) on new seeds, after checking that with the coins off it equals `reference/oracle.py` on every
+   cell at R = 13 for 1,200 generations, that the coin region has 114, 36 and 6 cells for d = 4, 5, 6, and that its
+   63-cell rows agree with the reviewer's (`research/audit/REVIEW-skin-84.md`).
+2. The lead recomputed that table from the raw rows, re-ran the validation (`ALL OK`), and **extended the nzd rows on
+   other seeds**: d = 5, d = 6 and, above all, the plain rule as the control on the same chunking (36,254 deaths).
+3. The lead then ran **the reviewer's program on the plain rule** with eight more seeds (25,573 deaths).
+
+ln τ at 84 cells, deaths in brackets [measured; `python3 research/audit/blastskin84/pool.py`]:
+
+| row | nzd, the subagent | nzd, the lead | nzd, all | sk, the review | sk, with the lead's rows |
+|---|---|---|---|---|---|
+| gump | 18.1305 ± 0.0123 (6,570) | 18.1570 ± 0.0053 (36,254) | 18.1530 ± 0.0048 (42,824) | 18.1315 ± 0.0101 (9,845) | 18.1505 ± 0.0053 (35,418) |
+| d = 4 | 18.1975 ± 0.0128 (6,144) | | 18.1975 ± 0.0128 | 18.1949 ± 0.0104 (9,240) | |
+| d = 5 | 18.1553 ± 0.0079 (16,023) | 18.1624 ± 0.0082 (14,848) | 18.1587 ± 0.0057 (30,871) | 18.1757 ± 0.0103 (9,419) | |
+| d = 6 | 18.1486 ± 0.0074 (18,280) | 18.1444 ± 0.0076 (17,278) | 18.1466 ± 0.0053 (35,558) | 18.1677 ± 0.0103 (9,495) | |
+
+- **The review's control was low by chance** [measured]. Its four seeds gave 18.131 ± 0.010; the lead's eight read
+  18.158 ± 0.006; the twelve agree with one another (χ² 8.7 on 11). The subagent's six nzd chunks happened to read low
+  as well (18.1305), which is why its control looked confirmed. Gump's lifetime at 84 cells from four programs is now
+  **18.1471 ± 0.0028** (`sk` 18.1505 ± 0.0053, `nb.c` 18.137 ± 0.009, the lead's `fd.c` 18.141 ± 0.005, `nzd`
+  18.1530 ± 0.0048; χ² 4.7 on 3). It replaces the review's anchor of 18.1386 ± 0.0040.
+- With all four controls and both programs' rows pooled, four real layers leave +0.049 ± 0.009 at 84 cells, five +0.016 ± 0.006 and six +0.004 ± 0.006.
+- **Four layers: stands** (5.7 errors; by each program's own control +0.044 ± 0.012 and +0.045 ± 0.014). What four
+  layers leave still grows with the face: 0.3%, 2%, 5% at 45, 63, 84 cells.
+- **Five layers: an indication, 2.7 errors.** By own controls `sk` reads +0.025 ± 0.012 and `nzd` +0.006 ± 0.008.
+- **Six layers: nothing.** The six central coins change no face's life measurably at 84 cells, as at 63.
+- **Withdrawn**: "+0.037 ± 0.011 at d = 5 and +0.029 ± 0.011 at d = 6, 4.0 errors pooled". A quarter to a third of each
+  figure was the low control; the rest is that the second program's rows read lower than the first's.
+- The two programs against each other over the four rows: χ² 5.6 on 4. Their coin rows differ by 1.4 and 1.8 errors at
+  d = 5 and 6 (`nzd` lower), so by own controls the excess at five and six layers together is +0.021 ± 0.009 on `sk`
+  and −0.001 ± 0.006 on `nzd`, two errors apart. Not a contradiction, and not a sign that the question is closed at
+  the half-percent level.
+- The review's three-layer row at 84 cells, against the new control: +0.452 ± 0.027 (one program).
+
+What it means. The depth a face needs does grow with the face, but slowly: five layers are enough at 63 cells
+(+0.0033 ± 0.0036), and at 84 cells five leave 2% at most and six are enough to within 1%. The larger hull is as deaf
+to its centre as the smaller one. This answers the owner's journal note "The isolation" as far as 84 cells.
+
+What it teaches about method: a difference of 0.03 in ln τ cannot rest on a control of 10⁴ deaths (± 0.01). The
+interim figure "about 2% at five and six layers" (given to the owner and posted to the other session at 13:54 UTC) used
+the old anchor and is superseded by the numbers above.
+
+**Not checked**: the coin densities fed to `nzd` are the reviewer's measurement, averaged by depth; chunk lengths
+differ (20 M generations on `nzd`, 60 M on `sk`), though the two controls now agree (+0.003 ± 0.007); three layers at
+84 cells on a second program; faces of 108 cells and more.
+
+Reproduce: `python3 research/audit/blastskin84/pool.py` (1 s, the table from the rows on disk; output kept in
+`pool_out.txt`); `python3 research/audit/blastskin84/validate84.py 1200`; rows by
+`sh research/audit/blastskin84/run.sh chunks …` (the subagent's, in its report),
+`sh research/audit/blastskin84/lead_chunks.sh B13_d5 5 5:0.41552,6:0.41547,7:0.41547,8:0.41552 251001 14 20000000`,
+`… B13_d6 6 0.41532 261001 16 20000000`, `… gump_R13 0 - 273001 17 20000000` and `… 283001 17 …` (9 minutes a chunk),
+and `ROWS=research/audit/blastskin84/rows_sk_lead.txt sh research/audit/blastskin/run.sh row gump_R13 13 0 0 213101 60000000`
+(seeds 213101 to 213104 and 213201 to 213204; 16 minutes a run).
 
