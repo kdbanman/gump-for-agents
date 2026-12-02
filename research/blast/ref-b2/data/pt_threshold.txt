@@ -49,3 +49,4 @@ row (0.964652, 0.964652) L=8: max_t P(T=t) = 1.907358e-23 at t=17 (t<=200; P(T=2
 pperc (0.04,) L=8: max_t P(T=t) = 2.594089e-06 at t=5 (t<=200; P(T=200)=2.593e-06, below max); eps=0.200000; ratio to (2eps)^L(1+L/4) = 0.0013; to delta_1 = 0.0020; to Lemma-3 RHS at t* = 0.2266
 row (0.96969696969697, 0.928125) L=10: max_t P(T=t) = 3.618819e-27 at t=19 (t<=200; P(T=200)=3.619e-27, below max); eps=0.200000; ratio to (2eps)^L(1+L/4) = 0.0000; to delta_1 = 0.0000; to Lemma-3 RHS at t* = 0.0000
 row (0.964652, 0.964652) L=10: max_t P(T=t) = 6.294034e-29 at t=18 (t<=200; P(T=200)=6.294e-29, below max); eps=0.200001; ratio to (2eps)^L(1+L/4) = 0.0000; to delta_1 = 0.0000; to Lemma-3 RHS at t* = 0.0000
+pperc (0.04,) L=10: max_t P(T=t) = 1.058401e-07 at t=8 (t<=200; P(T=200)=1.058e-07, below max); eps=0.200000; ratio to (2eps)^L(1+L/4) = 0.0003; to delta_1 = 0.0004; to Lemma-3 RHS at t* = 0.0946
