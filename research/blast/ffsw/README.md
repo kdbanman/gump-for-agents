@@ -532,7 +532,10 @@ the mean of ln τ̂, Result 1); `qperturb.py`'s table against the 63-cell one (R
 
 **What is validated.** Stepper and chain: bit-exact against the oracle with negative controls, on the first source
 (`data/validate_1000.txt`) and on the final one (`data/validate_final_1000.txt`; the modes added since, `qpath`, `cpath`
-and the clone-share option of `ffslook`, lie outside the validated `-DLIB` part, which is unchanged). Estimator: against plain running of the same chain at 63 cells (five
+and the clone-share option of `ffslook`, lie outside the validated `-DLIB` part, which differs from the validated source only in three comment lines (checked with diff
+at 09:46 UTC)). The clone machinery of `qpath` is checked by its own outputs: q = 1 exactly at k = 1, 2 for all 1,100
+states tested (a broken copy of the state would break that determinism), and the predecessor's independent `commit`
+mode reproduces its means within errors (Result 5). Estimator: against plain running of the same chain at 63 cells (five
 versions, Result 1) and against gump at 84 cells (the tube, 17.352 ± 0.043 against 17.3175; the wide face, five layers,
 −0.003 ± 0.037). The bound of Result 6 against the measured gains (Result 6, first bullet). Not validated: 45 cells, any
 face above 84 cells, L = 4 or 6 inside the estimator.
