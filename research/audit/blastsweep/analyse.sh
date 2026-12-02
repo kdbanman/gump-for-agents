@@ -19,7 +19,7 @@ h() { # tag, an-arguments...: count once
   tag=$1; shift; [ -s results/hist/$set.$tag ] || $B/an "$@" $F > results/hist/$set.$tag; cat results/hist/$set.$tag
 }
 case "$set" in
-c12|g12|o12)   # loop^2 12 front; 6 cells a unit
+c12|g12|o12|c12m)   # loop^2 12 front; 6 cells a unit
   {
   h a3 front 3 60 20 100 0 | python3 fit.py 6 3 8 "$set reviewed protocol: a=3, horizon 60, starts 20..100, window 18-48 cells"
   h a3 x | python3 fit.py 6 4 9 "$set the same, window 24-54 cells" | tail -2

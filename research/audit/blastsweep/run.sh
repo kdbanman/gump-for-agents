@@ -12,6 +12,8 @@ case "$1" in
 # loop^2 12, the reviewed protocol: chain L = 5, wall 3, cut at 45, 70 generations of burn, 200 recorded
 c12)  CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED 1 1 OUT"; job c12 $(seq 1001 1024) ;;
 c12b) CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED 1 1 OUT"; job c12 $(seq 1025 1048) ;;
+# the mirror front (open towards smaller s): by the symmetry i <-> j of the (2,2) tube it must have the same law
+c12m) CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED -1 1 OUT"; job c12m $(seq 1101 1104) ;;
 # the same front in gump itself (8 layers, no coins)
 g12)  CMD="$B/sw front 2 2 200 8 0 0 3 45 70 200 2000 SEED 1 1 OUT"; job g12 $(seq 2001 2012) ;;
 # loop^2 16: (4,0),(0,120), the front open towards larger s (the reviewed one) and towards smaller s
