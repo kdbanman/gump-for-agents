@@ -150,7 +150,9 @@ theorem cfgR_raw (k : ℕ) (hk : k < N) (r : ℕ) (hr : r < 5) :
     have h1 := congrArg Pt.z he
     have h2 := congrArg lay he
     simp only [redR_z, lay_redR] at h1 h2
-    rcases raw_z_lay k r with ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ <;> simp [rc, lay] at h1 h2 <;> omega
+    have h1' : (raw k r).z = 0 := by rw [← h1]; rfl
+    have h2' : lay (raw k r) = 1 := by rw [← h2]; simp [rc, lay]
+    rcases raw_z_lay k r with ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ <;> omega
   rw [this, Bool.false_or]
 
 end Cfg
