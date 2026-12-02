@@ -240,7 +240,15 @@ And on the fate of a dip: 64 copies of each first passage to ≤ L (L ≤ 10), c
 the whole fate, copies 0–31 with the chain's own coins (`RS_FATETILT="*:b" rs 9 falls 9081 20000 4 … 22 14 10 22 0`;
 63 cells: `11 falls 11081 150000 4 … 32 20 10 32 0`):
 
-PENDING_FATELEV
+| q(L) (paired copies; `data/is/fate_leverage.sum`) | L = 2 | 4 | 6 | 8 | 10 |
+|---|---|---|---|---|---|
+| 45 cells, floor 0.02 − own coins | −0.002 ± 0.006 (of 0.44) | +0.004 ± 0.003 (0.17) | +0.0036 ± 0.0013 (0.067) | +0.0020 ± 0.0006 (0.026) | +0.0014 ± 0.0003 (0.011) |
+| 45 cells, floor 0.98 − own | −0.005 ± 0.007 | −0.000 ± 0.003 | −0.0017 ± 0.0015 | −0.0021 ± 0.0006 | −0.0011 ± 0.0003 |
+| 63 cells, floor 0.02 − own | −0.006 ± 0.012 (of 0.49) | +0.003 ± 0.007 (0.17) | +0.0015 ± 0.0026 (0.060) | +0.0015 ± 0.0010 (0.022) | +0.0014 ± 0.0004 (0.0079) |
+| 63 cells, floor 0.98 − own | −0.015 ± 0.014 | +0.012 ± 0.006 | +0.006 ± 0.003 | +0.000 ± 0.001 | −0.0006 ± 0.0004 |
+
+A dead floor for the whole rest of a dip raises the chance that a passage to ≤ 10 cells ends in death by 13% (45
+cells) and 18% (63); below 5 cells nothing is measurable. 63,819 and 15,261 passages.
 
 ### A8. The two codes compared (`research/blast/ffs/README.md`, read after A3–A6 were committed at 834715c)
 
