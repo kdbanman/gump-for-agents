@@ -10,7 +10,7 @@ import sys, math, re, collections
 f = sys.argv[1]
 Ls = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else [4, 6, 8, 10, 12, 14]
 setup = {}; coindep = {}; red = collections.defaultdict(list); rep = {}; ctl = {}; selfok = []; falls = {}
-fates = {}; nat = {}; deaths = []; summ = None; pops = {}; uncond = {}; realdep = {}; dfall = {}; dred = collections.defaultdict(list); hist2 = {}; dcoins = []
+fates = {}; nat = {}; deaths = []; summ = None; pops = {}; uncond = {}; realdep = {}; dfall = {}; dred = collections.defaultdict(list); hist2 = {}; dcoins = []; ctlhit = {}; entry = None
 for l in open(f):
     t = l.split()
     if not t: continue
@@ -46,6 +46,10 @@ for l in open(f):
         rep[int(t[1])] = (int(t[5]), int(t[9]))
     elif k == "CONTROL":
         ctl[int(t[1])] = (int(t[5]), int(t[9]))
+        if "firsthit(k:n)" in t:
+            ctlhit[int(t[1])] = {int(a): int(b) for a, b in (x.split(":") for x in t[t.index("firsthit(k:n)") + 1:])}
+    elif k == "ENTRY":
+        entry = (int(t[2]), int(t[4]))
     elif k == "SELF":
         selfok.append(int(t[5]) == 64 and int(t[9]) == 0)
     elif k == "SELFFAIL":
@@ -94,6 +98,11 @@ for k in sorted(red):
     dF = ms([x[3] - falls[x[0]][0][-1] for x in red[k] if x[0] in falls])[0]
     rr = f"{m / ur:.2f}" if ur else "-"
     print(f"  k {k}: n {n}  {m:.4f} +- {s:.4f}  (1 in {1 / m if m > 0 else float('inf'):.1f})  ratio {rr}  low {lo:.3f}  meanF'-F {dF:+.2f}")
+if entry and ctlhit:
+    print(f"ENTRY definition (fall = first entry to <= {entry[0]} since >= {entry[1]}); typical state (64 living lanes per fall, fresh coins): P(first entry at exactly step k)")
+    for kk in range(1, 7):
+        m = ms([h[kk] / 64 for h in ctlhit.values()])
+        print(f"  k {kk}: {m[0]:.5f} +- {m[1]:.5f} (n {m[2]})")
 ids = sorted(set(rep) & set(ctl))
 if ids:
     a = ms([rep[i][0] / 64 for i in ids]); b = ms([ctl[i][0] / 64 for i in ids])

@@ -371,6 +371,13 @@ def cmd_hybrid(Rb, Rts):
             elif p <= 5: K4[p] = gfill(Ab * float(mb(p / Ab)), Ab * float(vb(p / Ab)), A2)
             else: K4[p] = gfill(A2 * float(mb(p / A2)), A2 * float(vb(p / A2)), A2)
         _, d = qsd1(K4); out.append(f'H4: {-math.log(d):.4f} - offset = {-math.log(d) - off:.4f}')
+        # rule H5 (block 6): MEASURED rows, no Gaussian: target's own rows for p >= p_c5; base rows at equal p for p <= 5;
+        # base kernel scaled at equal density (scale1) for 6 <= p < p_c5.  PC in the environment overrides p_c5 (calibration).
+        pc5 = int(os.environ.get('PC', pc)); Kt = kernel1(Dt['H2']); K5 = scale1(Kb, A2)
+        for p in range(1, A2 + 1):
+            if p >= pc5: K5[p] = Kt[p]
+            elif p <= 5: K5[p] = 0; K5[p, :min(Ab, A2) + 1] = Kb[p, :min(Ab, A2) + 1]; K5[p] /= K5[p].sum()
+        _, d = qsd1(K5); out.append(f'H5 (measured rows; p_c = {pc5}): {-math.log(d):.4f}')
         comp = np.vstack([B[B[:, 0] < xc], T]); F1, F2, xstar, _, _ = quasi(comp)
         out.append(f'price of the composite functions (target rows above x_c, base below at equal density): F1 {F1:.4f}, V {F2:.4f}, x* {xstar:.4f}; base alone: V {quasi(B)[1]:.4f}')
         print(f'   target R {Rt} A {A2}: x_c = {xc:.4f} (p = {xc * A2:.0f}); ratios at x_c: drift {rm:.4f}, variance {rv:.4f};  ' + ';  '.join(out), flush=True)
