@@ -1138,7 +1138,7 @@ means checked by Lean's kernel (`sh research/blast/lean/check.sh --mathlib`, res
   domination of an arbitrary process, Proposition 6, the oracle's array torus. The referee's defects: D1, every theorem
   is for rational densities only (`Skin.P` takes biases in ℚ; the paper's own example ρ1 = ρ2 = (4/5)^{1/3} is not an
   instance, and the rows say "Same statement"); D2, the kagome row holds the third face of each cube in the layer dead,
-  a wall that gump's rule would break (it would make that face alive in 5.58 of 6 cases per generation at N = 6,
+  a wall that gump's rule would break (it would make 5.58 of the 6 such cells alive per generation at N = 6,
   ρ = 0.965, and Lemma 1 would fail), while the line has no such wall; D3, a stale row. The referee compared Lean's
   objects and `next` tables with the oracle and every bound with exact chains for L ≤ 12 (`research/blast/ref-rowlife/`,
   `objects.py`, `lifenum.py`): no violation. These are the first lower bounds on a
