@@ -1,0 +1,13 @@
+prism_5_6, generation 304: a dead sealed set of 84 cells, no three consecutive dead layers (a layer holds 27 cells, a straight wall 81)
+   cells of the set per layer of s1: [2, 5, 7, 27, 18, 9, 9, 3, 3, 0, 0, 1]
+   live cells per layer of s1:        [15, 9, 10, 0, 7, 7, 8, 10, 15, 17, 15, 16]
+   cells of the set per layer of s2: [3, 9, 9, 18, 27, 7, 5, 2, 1, 0, 0, 3]
+   live cells per layer of s2:        [12, 12, 9, 2, 0, 12, 12, 12, 12, 14, 18, 14]
+   cells of the set in the four face layers: [18, 14, 18, 14] of 54
+prism_5_6, generation 328: a dead sealed set of 84 cells, no three consecutive dead layers (a layer holds 27 cells, a straight wall 81)
+   cells of the set per layer of s1: [27, 15, 12, 7, 5, 2, 1, 0, 0, 3, 3, 9]
+   live cells per layer of s1:        [0, 7, 7, 12, 11, 11, 7, 17, 15, 11, 10, 3]
+   cells of the set per layer of s2: [15, 27, 9, 3, 3, 0, 0, 1, 2, 5, 7, 12]
+   live cells per layer of s2:        [4, 0, 6, 12, 12, 16, 15, 16, 9, 7, 10, 4]
+   cells of the set in the four face layers: [21, 11, 21, 11] of 54
+first sealed sets seen: 6, of them with a straight wall already there: 4
