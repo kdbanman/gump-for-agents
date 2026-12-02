@@ -36,7 +36,8 @@ rim`, `rim_freeze.out`):
 The face of `ofHull 9 d` (45 cells, coins 0.42) run with `clife.py` (2,048 lanes, bit-sliced; checked against
 `oracle.step` on 150 random (x, ω) at each d with a mutant that fails, and along 150-generation trajectories of 3
 lanes, `clife_check.out`; protocol of `nz.c`/`slab.c`: soup 0.35, 200 generations of ageing, τ = exposure/deaths,
-error from 8 lane groups; forecasts in `PREDICTIONS.md`, each committed before its run):
+error from 8 lane groups; forecasts in `PREDICTIONS.md`, each committed before its run; the same protocol code in
+`tlife.py` reproduces a measured row end to end, the wrapped L = 3 row, to 0.001, see D6):
 
 | d | ln τ of `ofHull 9 d` (chain C) | C − gump (9.8177 ± 0.0036) | column A − gump | column B − gump | command, output |
 |---|---|---|---|---|---|
