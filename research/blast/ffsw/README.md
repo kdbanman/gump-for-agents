@@ -277,8 +277,11 @@ crossing states (forward flux, fixed-effort splitting, look-ahead clones), even 
 variance at least E_c[q²]/E_c[q]² (the count and the spread of q among crossing states; E_c = over crossings), where
 plain running has 1/E_c[q]; the death paths weight crossing states by q, so the ratio is **G = 1/E_d[q]**, an upper
 bound on the variance gain. C = E_d[q]·E_d[1/q] = E_c[q²]/E_c[q]² measures the spread (1: all crossing states equally
-close to death). `python3 research/blast/ffsw/qbound.py research/scratch/blast/ffsw/qfeat_H_K_D.npz` (from `qfeat.py`;
-tables `data/qbound_*.txt`, bootstrap errors over deaths):
+close to death). The basin is ξ at or below its median over the paths' states k ≥ 20; an estimator whose basin lies
+nearer θ re-arms later in the descent, stores a state nearer death and has a lower cap. The cap ignores the cost of
+estimating the crossing states' fate, which is what splitting spends its effort on.
+`python3 research/blast/ffsw/qbound.py research/scratch/blast/ffsw/qfeat_H_K_D.npz` (from `qfeat.py`; tables
+`data/qbound_*.txt`, bootstrap errors over deaths):
 
 | coordinate | G at 63 cells | G at the 84-cell tube | C where G is largest (63 / 84) |
 |---|---|---|---|
