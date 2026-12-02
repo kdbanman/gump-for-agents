@@ -10,3 +10,5 @@ research/scratch/blast/ffs2/is/is45_c5.txt: window 0..5 score 6..30 alpha 0.9000
   lntau 9.7969 +- 0.0336 (n 8; sd of one replication 0.095); fall rate 4.6823e-03 +- 6.6e-06; scored deaths Q 3881 P 447; largest single-copy share of a replication's score 0.011; cpu/replication 1.0 s; relvar x s 0.00903; main lanes: 781 deaths, lntau 9.823
 research/scratch/blast/ffs2/is/is63_c1.txt: window 0..5 score 6..30 alpha 0.0000 tilt none
   lntau 13.6473 +- 0.0302 (n 8; sd of one replication 0.085); fall rate 1.5286e-03 +- 2.3e-06; scored deaths Q 0 P 722; largest single-copy share of a replication's score 0.013; cpu/replication 13.9 s; relvar x s 0.101; main lanes: 145 deaths, lntau 13.642
+research/scratch/blast/ffs2/is/is63_c2.txt: window 0..5 score 6..30 alpha 0.5000 tilt 4:0.41660->0.35000
+  lntau 13.7065 +- 0.0651 (n 8; sd of one replication 0.184); fall rate 1.5272e-03 +- 1.2e-06; scored deaths Q 339 P 341; largest single-copy share of a replication's score 0.032; cpu/replication 14.1 s; relvar x s 0.476; main lanes: 133 deaths, lntau 13.728
