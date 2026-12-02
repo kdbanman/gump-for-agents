@@ -19,8 +19,8 @@ face's death** (A7): with the floor beneath four layers dead (a deterministic ch
 ln τ moves by ≤ 0.13 at 45 cells, ≈ 0.3 at 63 and ≈ 0.5 at 84 (the floor is worth ≈ 0.010 of the ≈ 0.21 per
 cell); so importance sampling over the coins cannot gain (validated unbiased at 45 and 63 cells, gain ≤ 1), and
 about 95% of the face's price per cell is a property of the four-layer shell's own deterministic chaos. RESTART at
-84 cells: d = 4 18.170 ± 0.014 (two seeds), d = 6 18.146 ± 0.026 (gump 18.141); 108 cells, d = 4: 23.46 ± 0.06
-(gump 23.339; heavy-tailed, A9). A state-dependent sampler (selection among
+84 cells: d = 4 18.171 ± 0.014 (two seeds), d = 6 18.146 ± 0.026 (gump 18.141); 108 cells, d = 4: 23.441 ± 0.041
+(gump 23.339: four layers may stop being enough there; A9). A state-dependent sampler (selection among
 coin fields by a forecast) is unbiased and 50–80 times worse than brute force (A9). The other code (`ffs`) agrees
 with every number that both measured, item by item, including its own definition of a fall run on this code (A8).
 
@@ -306,7 +306,7 @@ Item by item; "agree" means within 2 combined standard errors where both have er
 | the death's largest one-generation drop, 63 cells | median 17 (13–21) from 37, 8–9 generations before death | mean 16.9 from 35.9 to 19.0, 9.9–10.1 before death (601 deaths, two runs) | agree |
 | what precedes a fall | a slide over 3–4 generations ending in a drop of 5–6 cells (falls = first entries to ≤ 17) | a swing: layers 1–3 low at t−2, all high at t−1, collapse at t (falls = one-generation drops from ≥ P̄ to ≤ 0.65 P̄) | different events, both right |
 | IS by tilting the coins | proved: gain ≤ exp(D_prod) for any state-independent product tilt; D_prod ≈ 0 | measured: Q-copies die exactly as often as P-copies (A6); lifetime barely moves under any coin law (A7) | agree; A7 says why |
-| 84 cells, d = 4 | 18.1538 ± 0.0584 (`ffs`, 60 replications), 18.142 ± 0.061 (three settings) | 18.170 ± 0.014 (RESTART, two seeds × 60 replications, A9); Part B's tuning value 18.172 ± 0.052 | agree (0.3 combined se) |
+| 84 cells, d = 4 | 18.1538 ± 0.0584 (`ffs`, 60 replications), 18.142 ± 0.061 (three settings) | 18.1705 ± 0.0137 (RESTART, two seeds × 60 replications, A9); Part B's tuning value 18.172 ± 0.052 | agree (0.3 combined se) |
 | q(L) depends on the face? | "nearly the same at 45, 63, 84 cells" | the same for L ≤ 5; drifts beyond (ln q(45) − ln q(63) = 0.12 … 0.52 at L = 6 … 12, 4–20 se) | mine is sharper: size-independent only for L ≤ 5 |
 | where the size dependence is paid | 10–25 generations before death, carried by the face's configuration (transplants) | not measured that way; d = 5, 6 move the decision lag at equal lifetime (A3) | complementary |
 
@@ -352,9 +352,11 @@ attempted here.
 |---|---|---|---|---|---|
 | 84 cells, d = 4, k = 4, seed 8401, 60 × 10,000 generations | **18.1797 ± 0.0197** | +0.039 ± 0.020 | 0.153 | 592 s | `data/rows/r84_d4.{txt,sum}`, pilot `r84_d4_pilot.txt` |
 | 84 cells, d = 4, second seed 8411 (own pilot), 60 × 10,000 generations | **18.1614 ± 0.0192** | +0.020 ± 0.020 | 0.149 | 666 s | `data/rows/r84_d4_s2.{txt,sum}` |
-| 84 cells, d = 4, both seeds (inverse-variance) | **18.170 ± 0.014** | +0.029 ± 0.015 | | | |
+| 84 cells, d = 4, both seeds (120 replications pooled) | **18.1705 ± 0.0137** | +0.030 ± 0.015 | 0.15 | | `data/rows/r84_d4_both.sum` |
 | 84 cells, d = 6, k = 5, seed 8601, 60 × 10,000 generations | **18.1455 ± 0.0262** | +0.005 ± 0.026 | 0.203 | 661 s | `data/rows/r84_d6.{txt,sum}` |
 | 108 cells, d = 4, k = 4, seed 10801, 40 × 10,000 generations (T = 42, 39, …, 3, 0; pilot 10 × 8,000) | **23.462 ± 0.060** | +0.123 ± 0.061 | 0.38 | 745 s | `data/rows/r108_d4.{txt,sum}`, `r108_d4_pilot.txt` |
+| 108 cells, d = 4, seed 10811 with the first row's factors, 40 × 10,000 | **23.420 ± 0.057** | +0.081 ± 0.058 | 0.36 | 784 s | `data/rows/r108_d4_s2.{txt,sum}` |
+| 108 cells, d = 4, both (80 replications pooled, `collect.py` on both files) | **23.441 ± 0.041** | +0.102 ± 0.042 | 0.37 | | `data/rows/r108_d4_both.sum` |
 
 Brute anchors on this code at 63 cells (2,400,000 generations each; `rs 11 run 6899 2400000 1 99 - -`, likewise
 seeds 6805, 6806 with d = 5, 6 and `$(cat …bias_R11.txt)`; `data/is/anchors63.sum`): gump **13.646 ± 0.026** (1,453
@@ -363,9 +365,12 @@ deaths; anchor 13.633), d = 5 **13.672 ± 0.027**, d = 6 **13.644 ± 0.026**.
 The d = 4 offset from gump grows with the face: −0.001 ± 0.006 (45 cells, brute), +0.026 ± 0.020 (63, RESTART;
 earlier codes +0.016 ± 0.012, +0.013 ± 0.018), +0.039 ± 0.020 (84; with the second seed +0.029 ± 0.015) [measured; each step under 2σ]; d = 6 at 84 cells sits on gump (+0.005 ± 0.026), d = 4 minus
 d = 6 = +0.034 ± 0.033. Both rows: crossings by level flat within 15%, all score at the deepest level. The 108-cell
-row is the first skin value at that size here; its single replications scatter by 0.38 (heavy-tailed: its running
-mean read 23.60 after 4 replications, 23.39 after 27), so its error is the least trustworthy of the table; a second
-seed is in PENDING_108S2. Offsets of d = 4 from gump: −0.001 ± 0.006, +0.026 ± 0.020, +0.029 ± 0.015, +0.12 ± 0.06 at 45, 63, 84, 108 cells.
+rows are the first skin values at that size here; their single replications scatter by 0.36–0.38 (heavy-tailed: the
+first row's running mean read 23.60 after 4 replications and 23.39 after 27, the second's 23.24 after 16), so their
+error is the least trustworthy of the table. Offsets of d = 4 from gump: −0.001 ± 0.006, +0.026 ± 0.020, +0.030 ±
+0.015, +0.102 ± 0.042 at 45, 63, 84, 108 cells [measured]. [conjectured] Four real layers stop being enough near
+108 cells (the offset grows faster than linearly), unless the 108-cell rows still under-sample the tail; a d = 6
+row at 108 cells decides it (not run).
 
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
