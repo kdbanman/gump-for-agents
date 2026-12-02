@@ -72,8 +72,10 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    63-cell 0.565, 0.557, 0.547, 0.542, 0.539, while the 45-cell values are 0.534, 0.528, 0.514, 0.506, 0.493. (The
    (p, r) rows themselves are not size-independent: the 63-cell means are higher by 0.04–0.39 cells, forecast 68
    false; g and w separately are not reproduced, their ratio is.)
-   But a wrapped face's thin rows drift as much (48 → 63: +0.03–0.046; 63 → 84: +0.016–0.024, forecast 55 true), so
-   the rim is not the only cause.
+   But a wrapped face's thin rows drift as much (48 → 63: +0.03–0.046; 63 → 84: +0.016–0.024, forecast 55 true; at
+   equal p, 63 → 84: +0.01 to +0.045 on the wrapped face, +0.01 to +0.035 on the hull), so the rim is not the only
+   cause; on a wrapped face the finite periodic size (a thin face's clusters near their own images across the short
+   loop) is the obvious candidate **[conjectured, not tested]**.
 5. **Rimmed against wrapped [measured; the order and size come out, the cause does not].** Rule P on wrapped faces
    (frozen, block 11): Pw84 = 17.250 (gump 17.5387: −0.289), Pw108 = 22.102 ((6,0),(0,6); gump 22.5405: −0.439);
    **the formula's slopes are hull 0.2132 against wrapped 0.2021, difference 0.0111 against gump's 0.2166 − 0.2087 =
@@ -211,6 +213,11 @@ not run.
 Block 13: 61 is a forecast for a future 135-cell measurement (none here).
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
+
+(Where this account and the successor's disagree, the successor's is later: the predecessor's item 3 ("fails as a
+prediction of the hull's slope") is right for the 63-cell functions held fixed at every size and for its rules H–H5;
+rule P, with the next smaller face's thin rows and the target's own living rows from long runs, gives the slopes to
+0.001–0.003. Its item 4's "boom route" is the wrapped law's larger finite-step loss in the successor's accounting.)
 
 1. **[measured] A face's lifetime is the lifetime of a one-dimensional chain: its population p alone.** One
    generation of p given p is a Gaussian step (45 cells: skewness within ±0.12 in every row, share below −3 s.d.
