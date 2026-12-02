@@ -151,6 +151,35 @@ at 63 cells (`falls/f63_d4b.sum`, seed 11042, current source) gives 0.878, 0.433
 - With my fall: ln(rate) changes by −1.12 from 45 to 63 cells while ln τ changes by +3.81; with the fraction of
   deaths that have a fall (0.44, 0.39), P(death within 25 generations | fall) carries 2.8 of the 3.8 nats.
 
+### A6. Importance sampling over the window's coins: unbiased, validated, and useless here [proved; measured]
+
+*Estimator* (`rs R is SEED REPS GENS D BIAS G NX T0 T1 WA WB ALPHA TILT FHI FLO`; comment above `ismode` in `rs.c`).
+Main lanes run the plain chain; every G main generations NX starting states x are taken uniformly (with replacement)
+among the main lanes of age > 200. Each x is copied into 64 lanes. Each copy draws once a component, Q with
+probability α or P; the coins of its generations T0 … T1−1 come from Q (coin c alive w.p. q_c, by depth: TILT) or
+from the chain's own law P (p_c); all other coins from P. Weight LR = 1/(1 − α + α L), L = ∏_window (q_c/p_c)^x
+((1−q_c)/(1−p_c))^(1−x) over the window coins actually drawn. A copy runs until its life ends (any face empty) or WB
+generations. ν̂ = Σ_T S_T (1 − ν_any)^−(T−1) / (N (WB − WA + 1)), S_T = summed LR of copies whose life ends at T ∈
+[WA, WB] with the watched face empty (WA ≥ T1), N = copies, ν_any = the main lanes' life-end rate. Fall rate:
+Σ_T SF_T (1 − ν_any)^−T / (N (WB − WA + 1)), SF_T = summed LR of falls at T. Errors: scatter of REPS independent
+replications (own generator state, own soups, own main lanes); `iscollect.py`.
+
+*Why it is unbiased.* (i) Change of measure [proved]: one generation is X' = Φ(X, C) with Φ deterministic and the
+coins C independent of everything before (the chain's definition). Given x, let h ≥ 0 be any function of the whole
+coin sequence, and W the window part. The proposal draws W from m = (1−α)P_W + αQ_W (the component is not kept) and
+the rest from P, so E_m[h · P_W(W)/m(W)] = Σ_W P_W(W) E_P[h | W] = E_P[h], provided m > 0 wherever P_W > 0 (true:
+0 < q_c < 1 and α < 1, or α = 1 with 0 < q_c < 1). P_W/m = 1/(1 − α + αL). With h = 1{life ends at T, watched}:
+E[LR·h] = P_x(T_life = T, watched). (ii) Stationarity [proved under one hypothesis]: x is a uniform draw from the
+exposure lane-generations of the main lanes; if the law of a counted state is the quasi-stationary law (the
+life-end hazard after age 200 is memoryless, the same hypothesis behind discarding 200 generations in every brute
+row), then E_x[P_x(T_life = j, watched)] = ν (1 − ν_any)^(j−1) for every j ≥ 1 (sum over j: ν/ν_any, the share of
+lives that end by the watched face). Hence E[ν̂] = ν, up to the error of ν_any (relative effect ≤ W·δν_any, under
+10⁻⁴ here) and to sampling NX states per time step rather than per counted lane (the number of counted lanes
+varies by under 1%). (iii) Each copy's weight is at most 1/(1 − α): never worse than brute force by more than that
+factor per copy (defensive mixture). ∎ To be attacked by a referee: that the coin words drawn for Q-lanes and
+P-lanes have exactly q_c and p_c (16-bit comparison, as `cointest` checks for p_c), that L uses the same 16-bit
+values, and the stationarity hypothesis.
+
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
 

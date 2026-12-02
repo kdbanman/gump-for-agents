@@ -329,6 +329,28 @@ def cmd_theta(Rs):
     return res
 
 
+def gauss_kernel_f(m, v, A2):
+    K = np.zeros((A2 + 1, A2 + 1)); K[0, 0] = 1
+    for p in range(1, A2 + 1): K[p] = gfill(A2 * float(m(p / A2)), A2 * float(v(p / A2)), A2)
+    return K
+
+
+def cmd_hybrid(Rb, Rts):
+    """Rule H and H' of PREDICTIONS.md block 3: base face Rb (63 cells), targets Rts (their own living-state rows above x_c)."""
+    Db = load(Rb); B = mv(Db['H2'], 2000); mb, vb = mvfun(B); Kb = kernel1(Db['H2']); _, db = qsd1(Kb)
+    _, dg = qsd1(gauss_kernel_f(mb, vb, Db['A'])); off = -math.log(dg) + math.log(db)
+    print(f'== base R {Rb} A {Db["A"]}: measured kernel ln tau {-math.log(db):.4f}, Gaussian chain {-math.log(dg):.4f}, offset {off:+.4f}')
+    for Rt in Rts:
+        Dt = load(Rt); A2 = Dt['A']; T = mv(Dt['H2'], 2000); mt, vt = mvfun(T); xc = T[0, 0]
+        rm = (float(mt(xc)) - xc) / (float(mb(xc)) - xc); rv = float(vt(xc)) / float(vb(xc))
+        mH = lambda x: mt(x) if x >= xc else mb(x); vH = lambda x: vt(x) if x >= xc else vb(x)
+        mP = lambda x: mt(x) if x >= xc else x + rm * (float(mb(x)) - x); vP = lambda x: vt(x) if x >= xc else rv * float(vb(x))
+        out = []
+        for nm, (mm, vv) in (('H', (mH, vH)), ("H'", (mP, vP)), ('collapse', (mb, vb))):
+            _, d = qsd1(gauss_kernel_f(mm, vv, A2)); out.append(f'{nm}: {-math.log(d):.4f} - offset = {-math.log(d) - off:.4f}')
+        print(f'   target R {Rt} A {A2}: x_c = {xc:.4f} (p = {xc * A2:.0f}); ratios at x_c: drift {rm:.4f}, variance {rv:.4f};  ' + ';  '.join(out), flush=True)
+
+
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'tab': cmd_tab([int(x) for x in sys.argv[2:]])
@@ -337,5 +359,6 @@ if __name__ == '__main__':
     elif mode == 'scale2': cmd_scale(int(sys.argv[2]), [int(x) for x in sys.argv[3:]], True)
     elif mode == 'gauss': cmd_gauss(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])
     elif mode == 'theta': cmd_theta([int(x) for x in sys.argv[2:]])
+    elif mode == 'hybrid': cmd_hybrid(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])
     elif mode == 'quasi': cmd_quasi([int(x) for x in sys.argv[2:]])
     elif mode == 'mv': cmd_mv([int(x) for x in sys.argv[2:]])
