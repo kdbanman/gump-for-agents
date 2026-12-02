@@ -263,48 +263,48 @@ recorded generations, 1.62·10⁶ starts (`run_plain.sh A`, `run_plain2.sh`, `ru
 with `X1=… X2=…`; pooled lines in `data_plain12.txt`). Errors: jackknife over ten groups of replicas (a group holds
 every tenth replica of every run). No censoring occurred (every start was decided within 60 generations).
 
-8 runs, 12960000 starts (one front), 5670000 (bands).
+11 runs, 17820000 starts (one front), 8100000 (bands).
 
 | x (units) | cells | ln ψ, one front | events | local slope per cell (x−1…x+1) | ln ψ₂, band | events |
 |---|---|---|---|---|---|---|
-| 1 | 6 | -2.514 | 1049334 |  | -2.616 | 414601 |
-| 2 | 12 | -4.140 | 206420 | 0.2667 ± 0.0003 | -4.078 | 96045 |
-| 3 | 18 | -5.663 | 44979 | 0.2365 ± 0.0011 | -5.524 | 22624 |
-| 4 | 24 | -6.836 | 13929 | 0.1963 ± 0.0017 | -6.792 | 6366 |
-| 5 | 30 | -8.027 | 4231 | 0.1969 ± 0.0023 | -8.007 | 1888 |
-| 6 | 36 | -9.185 | 1329 | 0.1947 ± 0.0045 | -9.210 | 567 |
-| 7 | 42 | -10.376 | 404 | 0.1947 ± 0.0120 | -10.347 | 182 |
-| 8 | 48 | -11.495 | 132 | 0.1854 ± 0.0314 | -11.490 | 58 |
-| 9 | 54 | -12.593 | 44 | 0.1680 ± 0.0673 | -12.660 | 18 |
-| 10 | 60 | -13.433 | 19 | 0.1083 ± 0.1295 | -14.164 | 4 |
+| 1 | 6 | -2.515 | 1440900 |  | -2.617 | 591381 |
+| 2 | 12 | -4.141 | 283330 | 0.2668 ± 0.0003 | -4.083 | 136601 |
+| 3 | 18 | -5.665 | 61777 | 0.2363 ± 0.0009 | -5.530 | 32139 |
+| 4 | 24 | -6.835 | 19170 | 0.1956 ± 0.0017 | -6.798 | 9044 |
+| 5 | 30 | -8.017 | 5878 | 0.1962 ± 0.0019 | -8.015 | 2677 |
+| 6 | 36 | -9.183 | 1832 | 0.1954 ± 0.0027 | -9.201 | 818 |
+| 7 | 42 | -10.370 | 559 | 0.1948 ± 0.0094 | -10.366 | 255 |
+| 8 | 48 | -11.497 | 181 | 0.1894 ± 0.0213 | -11.501 | 82 |
+| 9 | 54 | -12.653 | 57 | 0.1785 ± 0.0497 | -12.772 | 23 |
+| 10 | 60 | -13.560 | 23 | 0.1240 ± 0.1010 | -14.298 | 5 |
 
 Readings:
 - The local slope falls from 0.267 (6–18 cells) to 0.196 (18–30 cells) and then stays at 0.19–0.195 to 54 cells.
-  Over 18–48 cells, **κ_R = 1.176 ± 0.010 per unit of s = 0.1960 ± 0.0017 per cell**; over 24–54 cells 0.1960 ± 0.0040.
-- It is BELOW the lifetime slope of the loop² 12 tubes (0.2016–0.2020 at 84–108 cells) by 0.0058 per cell, and
+  Over 18–48 cells, **κ_R = 1.173 ± 0.009 per unit of s = 0.1956 ± 0.0015 per cell**; over 24–54 cells 0.1958 ± 0.0024.
+- It is BELOW the lifetime slope of the loop² 12 tubes (0.2016–0.2020 at 84–108 cells) by 0.0062 per cell, and
   below the compound model's κ* (0.2008 ± 0.005; its own ruin curve has slope 0.201–0.203 from 18 cells on): the
   compound model overestimates the front's resistance; the free front's ruin needs no tail continued, and its curve
   is steeper than the model's only at x ≤ 2 (the flicker of the leading edge, which the model's Gaussian part
   ignores).
-- A band whose ends are two independent fronts (PSI2): 0.2059 ± 0.0025 per cell over 18–48 cells, local 0.209 → 0.190:
+- A band whose ends are two independent fronts (PSI2): 0.2058 ± 0.0020 per cell over 18–48 cells, local 0.209 → 0.190:
   the same exponent approached from above.
 - Rare deep events: single die-backs reaching 10–13 units (60–78 cells) occurred (one in run 104 reached 13 units);
   they make the curve beyond x ≈ 9 a few clustered events, not a slope.
 - **The fresh edge.** At the moment a band is cut into a 90-generation-old living tube, its edge is pushed back
-  1 and 2 units half as often as the free front (ratios 0.49 ± 0.01, 0.56 ± 0.02), 3–5 units about 0.7 as often
+  1 and 2 units half as often as the free front (ratios 0.49 ± 0.01, 0.56 ± 0.01), 3–5 units about 0.7 as often
   (FRESH lines). The free front is weaker than old bulk by a factor of about 2, not by an exponent.
 - **The front's profile** (pooled PROFILE lines): the face density is 0.280 in the leading unit, 0.479, then
   **0.5615 and 0.5373 two and three units behind the front** against the bulk 0.5154 (layer 1: 0.516 under the
   leading unit, 0.431 at two units against 0.434): the regrowing front overshoots. But the die-backs are not
-  busts of that over-full wake: Before a one-generation retreat of ≥ 3 units (pooled WAKE lines, 1 runs), the mean face density of the four units behind the front, k generations earlier, is 0.157 (k = 1), 0.304 (k = 2), 0.410 (k = 3), 0.467 (k = 4), 0.493 (k = 5), 0.509 (k = 6), 0.518 (k = 7), 0.522 (k = 8), 0.523 (k = 9), 0.523 (k = 10), against 0.5240 over all generations. The front dies back by a thinning that
+  busts of that over-full wake: before a one-generation retreat of ≥ 3 units (pooled WAKE lines, 4 runs), the mean face density of the four units behind the front, k generations earlier, is 0.156 (k = 1), 0.303 (k = 2), 0.411 (k = 3), 0.468 (k = 4), 0.495 (k = 5), 0.509 (k = 6), 0.517 (k = 7), 0.521 (k = 8), 0.522 (k = 9), 0.522 (k = 10), against 0.5241 over all generations. The front dies back by a thinning that
   starts about six generations earlier, with no boom before it; a whole ring dies by a boom and a bust (ffsw,
   Result 5). Two mechanisms, two prices (§7.6).
 
 ### 7.5 Verdict on the conjecture for gump [measured, with the reading labelled]
 
-- Per unit of s (6 cells): κ_R = 1.176 ± 0.010 against the lifetime slope 1.210 (0.2016–0.2020 per cell). Per cell:
-  0.1960 ± 0.0017 against 0.2018. The test of the brief ("within 0.01 per cell of 0.2018") passes numerically, but the
-  difference, 0.0058 per cell, is 3.4 standard errors: the free front of gump is cheaper to sweep back than the
+- Per unit of s (6 cells): κ_R = 1.173 ± 0.009 against the lifetime slope 1.210 (0.2016–0.2020 per cell). Per cell:
+  0.1956 ± 0.0015 against 0.2018. The test of the brief ("within 0.01 per cell of 0.2018") passes numerically, but the
+  difference, 0.0062 per cell, is 4.1 standard errors: the free front of gump is cheaper to sweep back than the
   measured tubes are to kill.
 - On the surrogate the same comparison agrees with nothing fitted (§7.3). The assumption that fails on gump is
   that tubes of 84–108 cells die by sweeping: ffsw's committor study shows the 84-cell tube dies by a boom and bust
