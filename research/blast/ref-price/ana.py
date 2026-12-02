@@ -38,8 +38,8 @@ def load(name):
     t = txt[0].split(); hdr = {t[i]: t[i + 1] for i in range(0, len(t) - 1, 2)}
     rows = {l.split()[0]: np.array([float(v) for v in l.split()[1:]]) for l in txt[1:] if l and l.split()[0] in
             ('DEATHS', 'START', 'CENS', 'START0', 'CENS0')}
-    H = np.loadtxt(os.path.join(sc, nm + ('_H0.txt' if face0 else '_H.txt')))
-    return dict(H=H, A=H.shape[0] - 1, hdr=hdr, rows=rows, face0=face0, name=name)
+    fh = os.path.join(sc, nm + ('_H0.txt' if face0 else '_H.txt')); H = np.loadtxt(fh) if os.path.exists(fh) else None
+    return dict(H=H, A=H.shape[0] - 1 if H is not None else int(hdr['A']), hdr=hdr, rows=rows, face0=face0, name=name)
 
 
 def kernel(H):
