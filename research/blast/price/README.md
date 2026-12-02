@@ -491,7 +491,8 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
 1. **The 84-cell laws with an independent stepper** (hull: `pk 13 SEED 3000000`, 12–25 min; wrapped (1,4),(0,28):
    `pkw 1 4 28 SEED 6000000`, 9–15 min), and V of each (`fx.py vee NAME:11`, `NAME:w63`): V(hull) − V(wrapped) =
    0.0035 is the measured part (about 45%) of the rimmed–wrapped gap; three seeds each, scatter ± 0.0013 and ± 0.0011.
-2. **Rule P end to end** (`fx.py pred`): its three slopes 0.2150, 0.2138, 0.2160 against 0.2119, 0.2147, 0.2166. The
+2. **Rule P end to end** (`fx.py pred`, `seedslopes`): its three slopes 0.2150, 0.2147, 0.2156 against 0.2119, 0.2147,
+   0.2166 (the last 0.2143 ± 0.0016 over single-seed choices). The
    rule's choices that were fixed before its values: the floor 6, rows ≤ 5 from 63 cells, p_c = the lowest row with
    ≥ 2,000 counts. Varying the floor (5–8) moves the slope within 0.2097–0.2138 (first seeds).
 3. **The rim mix** (`pkr2.c`, `rimlaw.py`): that the 45-cell (p, r) rows reweighted by the 63-cell r-distribution give
@@ -567,6 +568,7 @@ P=research/blast/price; python3 $P/pool.py fR13 bR13 cR13; python3 $P/pool.py oR
 python3 $P/pool.py zR84 gR84 sR84; python3 $P/pool.py kR84 uR84 jR84; python3 $P/pool.py rR84 kR84 qR84; python3 $P/pool.py eR15 bR15 dR15
 python3 $P/pool.py iR11 R11 hR11      # R11's order-4 histogram is summed to order 3
 python3 $P/fx.py vee o13:11 z84:w63 r84:w63 i11 m63; python3 $P/fx.py account o13:11 z84:w63 r84:w63
+python3 $P/fx.py seedslopes; python3 $P/rimlaw.py 11 13p; BASE5=w63 python3 $P/fx.py pred r84 p108
 python3 $P/fx.py vee 9:11 11 f13:11 w63 g84:w63 u84:w63; python3 $P/fx.py pred 11 f13 11; python3 $P/fx.py pred f13 b15
 python3 $P/fx.py ramp f13 b15 17 g84 w108 u84 t108; python3 $P/fx.py eqd f13 11 0.07 0.13; python3 $P/rimlaw.py
 X="python3 research/blast/price/fx.py"; $X pred 11 13; $X pred 11 15; $X pred b13 15; BASE5=w63 $X pred w63 w84
