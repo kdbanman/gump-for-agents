@@ -305,7 +305,6 @@ theorem lam_pow_ge {μ : (line L).Living L → ℝ} {lam : ℝ}
     rw [sum_comm]
     refine sum_congr rfl fun x _ => ?_
     rw [sum_comm]
-    exact sum_congr rfl fun z _ => sum_congr rfl fun y _ => by ring
   rw [e]
   calc c * (1 - deadP (L := L) ρ1 ρ2 n)
       = ∑ x, μ x * (c * ∑ y, (K.Q ^ n) fullL y) := by
