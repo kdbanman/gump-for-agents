@@ -207,3 +207,34 @@ die-backs beat single ones (beyond 84 cells; not reached by anyone).
   README, "State and next steps".
 - For the upper bound ln τ ≤ (κ* + ε)ℓ: a large-deviation lower bound for the front (Gärtner–Ellis needs Λ
   differentiable at the root; in the flash-limited case the tail of the retreats itself).
+- (Successor.) The obstruction in the language of §1: the tilted kernel's eigenfunction h_{κ*} must be bounded above
+  and below on the states the front visits, i.e. no front state may be e^{many} times likelier to be ruined than
+  another. On gump it is not: the splitting of §7.2 measures the spread directly (one crossing state in 5000 carries
+  the whole ruin curve by level 4–8). A proof needs a set of front states, closed under the dynamics up to a cost
+  ≥ κ per unit, on which h varies by a bounded factor; the "good stretch" of PROOF.md §6 is that set.
+
+## 7. The successor's measurements (2026-12-02, from 06:38 UTC) [measured unless labelled]
+
+### 7.1 The ruin curve: definition and estimators
+
+ψ(x) = P(the front reaches r ≤ r_0 − x before r ≥ r_0 + a), a = 3 units, r_0 the front of a state drawn from the free
+front (70 generations from a 0.35 soup, face emptied on s ≥ 45, 20–30 more generations); −ln ψ(x)/x → κ* for any
+Markov additive front (§1), with no assumption on the increments and no model of the tail. Two estimators, both in
+`ruin.py`: (i) fixed-effort splitting at the levels x = 1, 2, … (unbiased; `ruin.py dice …`, `ruin.py fast …`);
+(ii) plain counting over all starts t0 of long free runs (`ruin.py plain …`: every generation t0 ≤ T − 60 of every
+replica is a start; depth = the largest retreat before the front first stands a units ahead of r_{t0}; errors by a
+jackknife over ten groups of replicas, `compound.py`). (ii) also gives the two-front curve ψ₂ of a band whose two
+ends are two independent replicas (PSI2 lines). Stepper for gump: `FastSkin` (cell-major numpy), bit-exact against
+`reference/oracle.py` with every step lifted with its coins (`python3 ruin.py fastvalidate 2 2 10 1000`,
+`… 4 0 6 1000`; `data_ruin_validate.txt`).
+
+### 7.2 Gump: splitting fails, for the reason ffsw found [measured]
+
+`python3 ruin.py fast 2 2 84 5 5000 24 3 SEED 1660 1778` (seeds 1, 2; 130 s each): the stage probabilities are
+0.08, 0.23, 0.25 at levels 1–3 and then swing between 0.0002 and 1.0 (seed 1: 0.0078 at level 8, 1.0 at 17–19,
+0.0002 at 20); the stored states descend from 270, 68, 25 distinct level-0 states at levels 1–3 and from ONE from
+level 4 (seed 2: from level 8) on. ln ψ̂(20) = −48.9 (seed 1), i.e. 0.41 per cell, twice any price: a heavy-tailed
+estimate far below its mean. Reason: clones are identical on the face for two generations and the crossing states'
+chances of going on differ by orders of magnitude (ffsw, Results 1, 5, 6). The pre-registered splitting read-out
+(slope over x = 10 … 20) is therefore not available; forecasts R1–R4 and R6 are not scorable as posed.
+On the surrogate (coins in every cell, clones diverge at once) the same splitting works (§7.4).

@@ -6,6 +6,8 @@ from ingredients that need no death of that face, and its lifetime.
     python3 research/blast/price/fx.py roots NAME [NAME ...]     Cramer roots theta(p) of the measured rows
     python3 research/blast/price/fx.py vee NAME [NAME ...]       V of a face's law: ln tau of the chain whose law is that
                                                                  face's, held fixed, at 63 ... 135 cells, and the slopes
+    python3 research/blast/price/fx.py chim A B XS               chimeras: rows x < XS of law A with rows x >= XS of law
+                                                                 B (both of the same area), and the reverse; their V
     NAME for vee: a face with all rows measured (9, 11, w48, w63), or LONG:SMALL (e.g. b13:11) = rows >= 6 from the long
     run LONG, rows <= 5 from SMALL at equal population.
 
@@ -111,6 +113,22 @@ def cmd_vee(names, Ats=(63, 84, 108, 135)):
 
 
 if __name__ == '__main__' and sys.argv[1] == 'vee': cmd_vee(sys.argv[2:])
+
+
+def cmd_chim(a, b, xs, Ats=(63, 84, 108, 135)):
+    Ka, Kb = law(a), law(b); A = Ka.shape[0] - 1
+    assert Kb.shape == Ka.shape, 'chimeras need two faces of the same area'
+    for nm, (thin, ramp) in ((f'{a}', (Ka, Ka)), (f'{b}', (Kb, Kb)), (f'{a} below {xs} + {b} above', (Ka, Kb)), (f'{b} below {xs} + {a} above', (Kb, Ka))):
+        K = ramp.copy()
+        for p in range(1, A + 1):
+            if p / A < xs: K[p] = thin[p]
+        v = [fixed_chain(K, t) for t in Ats]
+        th = [root(K[p], p) for p in range(1, A + 1)]
+        print(f'{nm:30s} ln tau at {A}: {v[0]:.3f}; slopes ' + ', '.join(f'{Ats[i]}-{Ats[i + 1]}: {(v[i + 1] - v[i]) / (Ats[i + 1] - Ats[i]):.4f}' for i in range(len(Ats) - 1)) +
+              f';  sum theta/A below {xs}: {sum(t for p, t in enumerate(th, 1) if p / A < xs) / A:.4f}, above: {sum(t for p, t in enumerate(th, 1) if p / A >= xs) / A:.4f}', flush=True)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'chim': cmd_chim(sys.argv[2], sys.argv[3], float(sys.argv[4]))
 if __name__ == '__main__':
     if sys.argv[1] == 'pred': cmd_pred(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else None)
     elif sys.argv[1] == 'roots':
