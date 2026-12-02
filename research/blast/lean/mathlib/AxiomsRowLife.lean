@@ -75,3 +75,4 @@ open Gump Gump.RowLife Gump.RowLife.Peierls
 #print axioms RowLife.lntau_3_20
 #print axioms RowLife.lntau_1_20
 #print axioms RowLife.lntau_1_100
+#print axioms RowLife.lntau_1_50

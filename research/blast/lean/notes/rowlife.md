@@ -41,7 +41,7 @@ root bound slightly sharper (ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4)),
 closed form is about (§1, the referee's F1).
 
 Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
-`[propext, Classical.choice, Quot.sound]` for 66 theorems, `[propext, Quot.sound]` for `maxgap_overlap` and
+`[propext, Classical.choice, Quot.sound]` for 67 theorems, `[propext, Quot.sound]` for `maxgap_overlap` and
 `[propext]` for the two periodicity lemmas.
 Labels: **[proved]** = kernel-checked Lean theorem; **[measured]** = computed by a program. Not refereed.
 
@@ -131,7 +131,7 @@ site in `inE y`, `∑ x, P y x * ind (∀ i ∈ S, dry x i) ≤ ε ^ S.card`. Th
 | Thm 1′ (ii) | `lam_pow_ge`, `lntau_of_dead` (any δ ∈ (0, 1/4] with P_full(dead at n) ≤ nδ) | same |
 | **Theorem 1**, L ≥ 3 | `lntau_paper : (∃ μ lam, … IsDominantQSD μ lam) ∧ ∀ {μ lam}, … IsQSD μ lam → (L : ℝ) * Real.log (1 / (2 * ε)) - Real.log (1 + L / 4) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / q)) ≤ Real.log (lifetime μ) ∧ Real.log (lifetime μ) ≤ L * Real.log (1 / β)` (ε, q, β written as casts of the rationals) | **same**; ρ1, ρ2 < 1 assumed (β > 0) |
 | Thm 1, "in particular": ln τ ≥ 0.916·L − 3 ln L − 2 at ε = 1/5; liminf ln τ/L ≥ ln(1/(2ε)) | `lntau_simple` (L·ln(1/(2ε)) − 3 ln L − 2 ≤ ln τ, every ε ≤ 1/5, L ≥ 3), `lntau_rate` (∀ η > 0, ∃ L₀, ln τ ≥ (ln(1/(2ε)) − η)L for L ≥ L₀) | same |
-| **Theorem 1′** (certificates; rate 2.067 at ε = 1/10) | `line_peierls_cert`, `lntau_cert`; `lntau_tenth` ((z, f) = (79/10, 9): ln τ ≥ L·ln 7.9 − ln(0.79^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)), every L ≥ 1) | instantiated at ε ≤ 3/20, 1/10, 1/20, 1/100 (`lntau_3_20`, `lntau_tenth`, `lntau_1_20`, `lntau_1_100`: rates 1.504, 2.067, 2.885, 4.575 against the paper's 1.504, 2.067, 2.888, 4.585) and, beyond the paper, at ε ≤ 0.207 (`lntau_wide`, (z, f) = (2, 9/2), rate ln 2) |
+| **Theorem 1′** (certificates; rate 2.067 at ε = 1/10) | `line_peierls_cert`, `lntau_cert`; `lntau_tenth` ((z, f) = (79/10, 9): ln τ ≥ L·ln 7.9 − ln(0.79^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)), every L ≥ 1) | instantiated at ε ≤ 3/20, 1/10, 1/20, 1/50, 1/100 (`lntau_3_20`, `lntau_tenth`, `lntau_1_20`, `lntau_1_50`, `lntau_1_100`: rates 1.504, 2.067, 2.885, 3.870, 4.575 against the paper's 1.504, 2.067, 2.888, 3.870, 4.585) and, beyond the paper, at ε ≤ 0.207 (`lntau_wide`, (z, f) = (2, 9/2), rate ln 2) |
 | **Theorem 2**: if ε̃ ≤ 1/5, P(T = t) ≤ (2ε̃)^L (1 + L/4) | `row_peierls2 : … (hq1 : ρ1 ^ 2 * ρ2 < 1) (hε : epsT ρ1 ρ2 ≤ 1 / 5) (t : ℕ) : ∑ y, (PR ρ1 ρ2 ^ t) (fullR N) y * (…) ≤ (2 * epsT ρ1 ρ2) ^ (2 * N) * (1 + ((2 * N : ℕ) : ℝ) / 4)` | same, every L = 2N ≥ 2 |
 | **Theorem 2**, every even L ≥ 4: L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(R_L) ≤ L·ln(1/β) | `lntau_row` (with `reach_fullR`: (ρ1³ρ2²)^(N·N) ≥ q^(L·L/2); `hazard_geR`; `lntau_of_deadR`); `row_qsd_unique` | **same**; 0 ≤ ρ1, ρ2 < 1, q > 0 |
 
@@ -156,7 +156,7 @@ the paper's 0.916, 1.504, 2.067, 2.888, 3.870, 4.585 (the same condition up to t
 
 - Corollary 7 (the finite-size criterion for any process) and Proposition 6: not formalised. Corollary 7's hypothesis
   (I) is a joint space-time bound, not a one-generation (H); the induction over time of §2 would need it row by row.
-- Theorem 1′ is instantiated at ε = 3/20, 1/10, 1/20, 1/100 and 0.207; the paper's 3.870 (ε = 1/50) is not, and at
+- Theorem 1′ is instantiated at ε = 3/20, 1/10, 1/20, 1/50, 1/100 and 0.207 (every rate of the paper's list); at
   1/20 and 1/100 the instantiated rates are 0.003 and 0.010 below the paper's (coarser certificates); the general
   `lntau_cert` takes any certificate as a hypothesis. The referee's full range (ρ1²ρ2 > 0.79289) would need a certificate family with ε₀ → 0.2071.
 - Array tori (the oracle's H = 2L) are not covered; nor is any face with more than two in-layer neighbours per cell,

@@ -2026,6 +2026,15 @@ theorem lntau_1_100 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤
 - **Meant to be:** PROOF.md Theorem 1′: rate 4.585 at ε = 1/100.
 - **Difference:** Rate ln 97 = 4.5747 (below the paper's 4.585: this file's certificate condition does not reach it on the grid searched), (97, 747/20), every L ≥ 1, ρ1²ρ2 ≥ 99/100.
 
+### `lntau_1_50` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_1_50 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 49 / 50 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log (959 / 20) - Real.log ((1 / 50 * (959 / 20) : ℝ) ^ L + L * ((199 / 5) / (959 / 20) ^ 2 * max ((1 / 50 * (959 / 20)) ^ 3) ((1 / 50 * (959 / 20)) ^ 6 * (1 + 199 / 5)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′: rate 3.870 at ε = 1/50.
+- **Difference:** Same rate (ln 47.95 = 3.8702), certificate (959/20, 199/5), every L ≥ 1, ρ1²ρ2 ≥ 49/50.
+
 ## The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)
 
 ### `row_step_Y` (`mathlib/GumpMath/RowLifeKagome.lean`)

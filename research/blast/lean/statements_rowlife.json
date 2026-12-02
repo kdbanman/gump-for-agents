@@ -211,6 +211,11 @@
     "lntau_1_100",
     "PROOF.md Theorem 1′: rate 4.585 at ε = 1/100.",
     "Rate ln 97 = 4.5747 (below the paper's 4.585: this file's certificate condition does not reach it on the grid searched), (97, 747/20), every L ≥ 1, ρ1²ρ2 ≥ 99/100."
+   ],
+   [
+    "lntau_1_50",
+    "PROOF.md Theorem 1′: rate 3.870 at ε = 1/50.",
+    "Same rate (ln 47.95 = 3.8702), certificate (959/20, 199/5), every L ≥ 1, ρ1²ρ2 ≥ 49/50."
    ]
   ]
  },

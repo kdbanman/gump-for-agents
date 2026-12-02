@@ -284,5 +284,19 @@ theorem lntau_1_100 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤
   exact lntau_inst h1 h1' h2 h2' (by linarith) hε (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) hμ
 
+/-- **Theorem 1′ at ε = 1/50** (rate ln 47.95 = 3.870, the paper's 3.870): certificate (959/20, 199/5). -/
+theorem lntau_1_50 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1)
+    (hq : 49 / 50 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ}
+    (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) :
+    L * Real.log (959 / 20) - Real.log ((1 / 50 * (959 / 20) : ℝ) ^ L + L * ((199 / 5) / (959 / 20) ^ 2 *
+          max ((1 / 50 * (959 / 20)) ^ 3) ((1 / 50 * (959 / 20)) ^ 6 * (1 + 199 / 5)))) -
+        Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤
+      Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) := by
+  have hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ 1 / 50 := by
+    rw [show (1 / 50 : ℝ) = ((1 / 50 : ℚ) : ℝ) by norm_num]
+    exact_mod_cast (by linarith : 1 - ρ1 ^ 2 * ρ2 ≤ (1 : ℚ) / 50)
+  exact lntau_inst h1 h1' h2 h2' (by linarith) hε (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) hμ
+
 end RowLife
 end Gump
