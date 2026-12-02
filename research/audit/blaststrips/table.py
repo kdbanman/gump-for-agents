@@ -190,3 +190,38 @@ print('  closed tubes of the same girth, row price (lead\'s table): '
       + '; '.join(f'girth {g}, {a}->{a + 1}: {(LEAD[tuple(sorted((g, a + 1)))][0] - LEAD[tuple(sorted((g, a)))][0]) / (3 * g):.4f} ± '
                   f'{math.hypot(LEAD[tuple(sorted((g, a + 1)))][1], LEAD[tuple(sorted((g, a)))][1]) / (3 * g):.4f}'
                   for g, a in [(4, 4), (4, 5), (4, 6), (5, 5), (5, 6), (6, 6)]))
+
+print('\n== G. strips/PREDICTIONS.md (blocks A and B) against the rows: forecast | theirs | mine | pooled; miss in units of the forecast band')
+
+
+def score(name, fc, band, f):
+    out = f'  {name:58s} forecast {fc:.4f} ± {band:.4f} |'
+    for x in ('theirs', 'mine', 'pooled'):
+        t = f(x)
+        out += f' {x} {t[0]:.4f} ± {t[1]:.4f} ({(t[0] - fc) / band:+.1f})' if t else f' {x} --'
+    print(out)
+
+
+def allb(v, x):          # booking "all": mine, theirs, pooled
+    m = lt(pool[v], 'all') if v in pool else None
+    t = (THEIRS[v][0], THEIRS[v][1]) if v in THEIRS else None
+    return {'mine': m, 'theirs': t, 'pooled': wmean(m, t)}[x]
+
+
+score('A2 (4 rows, L=7), all first deaths', 18.97, 0.10, lambda x: allb('prism_7_7', x))
+score('A2 (4 rows, L=7), no wall before', 18.97, 0.10, lambda x: S(4, 7, x))
+score('A2 length price 6->7, 4 rows, all first deaths', 0.208, 0.008, lambda x: comb([(1, allb('prism_7_7', x)), (-1, allb('prism_7_6', x))], 12))
+score('A2 length price 6->7, 4 rows, no wall before', 0.208, 0.008, lambda x: comb([(1, S(4, 7, x)), (-1, S(4, 6, x))], 12))
+score('A3 (5 rows, L=6)', 20.15, 0.12, lambda x: S(5, 6, x))
+score('A3 width price 4->5 at L=6', 0.2045, 0.006, lambda x: comb([(1, S(5, 6, x)), (-1, S(4, 6, x))], 18))
+score('A3 mixed difference (4->5, 5->6)', 0.218, 0.03, lambda x: comb([(1, S(5, 6, x)), (-1, S(5, 5, x)), (-1, S(4, 6, x)), (1, S(4, 5, x))], 3))
+score('A6 closed 3x4, no wall before', 7.39, 0.03, lambda x: {'mine': lt(pool['slab_4_0_3'], 't3') if 'slab_4_0_3' in pool else None, 'theirs': THEIRS['slab_4_0_3'][2:4], 'pooled': None}[x])
+score('A6 closed 3x5, no wall before', 9.27, 0.05, lambda x: {'mine': lt(pool['slab_5_0_3'], 't3') if 'slab_5_0_3' in pool else None, 'theirs': THEIRS['slab_5_0_3'][2:4], 'pooled': None}[x])
+score('A6 closed 3x7, no wall before', 12.85, 0.15, lambda x: {'mine': lt(pool['slab_7_0_3'], 't3') if 'slab_7_0_3' in pool else None, 'theirs': THEIRS['slab_7_0_3'][2:4], 'pooled': None}[x])
+score('B1 (6 rows, L=5)', 20.00, 0.06, lambda x: S(6, 5, x))
+score('B1 width price 5->6 at L=5', 0.205, 0.004, lambda x: comb([(1, S(6, 5, x)), (-1, S(5, 5, x))], 15))
+score('B2 mixed difference (5->6, 4->5)', 0.246, 0.015, lambda x: comb([(1, S(6, 5, x)), (-1, S(6, 4, x)), (-1, S(5, 5, x)), (1, S(5, 4, x))], 3))
+if 'slab_4_0_4' in pool:
+    m = lt(pool['slab_4_0_4'], 't3')
+    print(f'  A6 closed 4x4 against the lead\'s 9.9324 ± 0.0020: theirs 9.9235 ± 0.0041 ({9.9235 - 9.9324:+.4f}), mine {fm(m)} ({m[0] - 9.9324:+.4f})')
+print('  A5 wall shares: see section C (forecast: (4,4) < 2%, (4,6) < 10%, (3,6) > 50%)')
