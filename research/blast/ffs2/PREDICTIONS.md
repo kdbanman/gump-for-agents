@@ -33,3 +33,8 @@ grow too: about +0.03 at 84, +0.06 at 108, +0.1 at 135. d = 6 should be gump to 
 | 2.10 | 135 cells: d = 4 minus d = 6 is above +0.03 | 60% |
 | 2.11 | I reach a standard error of 0.02 or less on the 135-cell value from independent replications | 50% |
 | 2.12 | 165 cells: I get any value with error under 0.1 | 20% |
+
+## Scores (2026-12-02 05:40 UTC; details in README, "Forecasts scored")
+
+1.1 hit, 1.2 hit, 1.3 hit, 1.4 hit, 1.5 hit, 1.6 not run, 1.7 hit. 2.1, 2.2 undecided (84 cells, d = 4:
++0.031 ± 0.052); 2.3–2.10 not reached; 2.11, 2.12 missed.
