@@ -3,7 +3,7 @@
 Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk output: `research/scratch/blast/ffs/`
 (`rows/`, `out/`, `lay/`, `trig/`); small copies of every row or table quoted here are in `data/`.
 
-## In brief (successor; final state at 10:35 UTC)
+## In brief (successor; final state at 10:58 UTC)
 
 1. **[measured] The coins that enter the skin before a fall or a death are ordinary coins.** 53,985 falls at 63 cells
    (first entries to <= 17 of 63 since the face was last at its mean), 145,629 at 45 cells (<= 12), 5,082 deaths at 45
@@ -63,14 +63,16 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
 7. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
    (`ffs` and `density` rows); at 45 cells it read 2.1 errors high (9.8352 +- 0.0070 against 9.8195 +- 0.0027): kept
    as "probably unbiased", not used for headline numbers. **84 cells by brute force** (independent of all splitting):
-   d = 4, `trig` basin, 464 deaths: **18.1332 +- 0.0464**, skin(4) - gump = **-0.008 +- 0.046**; d = 6, `nzd.c` (15 chunks
+   d = 4, `trig` basin, 743 deaths (seeds 7901-7903, `data/trig/brute84/dr84*_summary.txt`; `python3
+   research/blast/ffs/brute84.py dr84.txt dr84_7902.txt dr84_7903.txt`): **18.1299 +- 0.0367**, skin(4) - gump =
+   **-0.011 +- 0.037**; d = 6, `nzd.c` (15 chunks
    of 10^7 generations, `NZD_FULL=1 nzd 13 brute 91xx|92xx 10000000 0 6 3 6:0.4157,7:0.4157,8:0.4156,9:0.4165,10:0.4150`,
    `data/trig/brute84/`, `brute84.py`), 995 deaths: **18.1617 +- 0.0317**, skin(6) - gump = +0.021 +- 0.032;
-   skin(6) - skin(4) = +0.029 +- 0.056. Four real layers are still enough at 84 cells. 84 cells, d = 4, `ffs`, 150 replications (rows `p84_d4_s21001`,
+   skin(6) - skin(4) = +0.032 +- 0.048. Four real layers are still enough at 84 cells. 84 cells, d = 4, `ffs`, 150 replications (rows `p84_d4_s21001`,
    `_s22001`, `_s51001`, `_s52001`, `_s53001`, `data/rows/`; `pool.py`): **18.2217 +- 0.0330**; skin(4) - gump =
    **+0.081 +- 0.033** (the pooled value moved with each row, 18.153, 18.154, 18.198, 18.223, 18.222 at 30-150
-   replications: heavy tails; the error is the replications' scatter). It lies 1.6 combined errors above the brute
-   count of the same chain (18.1332 +- 0.0464): the splitting value at 84 cells is probably biased high by its heavy
+   replications: heavy tails; the error is the replications' scatter). It lies 1.9 combined errors above the brute
+   count of the same chain (18.1299 +- 0.0367): the splitting value at 84 cells is probably biased high by its heavy
    tail, and its quoted error too small; the brute count is the one to use. (d = 6 at 84 cells by `ffr`: not produced,
    the queue was stopped at 06:00 to keep two processes; by brute force: above.)
 
@@ -585,7 +587,7 @@ Block 5: 26 **false** as stated (every |z| < 3.5 held, but D_prod = 0.004 +- 0.0
 28 **false** (0.13 at 84 cells, 0.088 at 108); its second part true (0.26, 0.18, 0.13, 0.088).
 Block 7: 30 **false**, 31 **false** (the interior carries more, also per cell).
 Block 8: 32 true (84 cells: L(2) - L(10) = 6.58 +- 0.10), 33 true (face-only share of L(6): 0.82). Block 11: 39
-**false** (-0.008 +- 0.046), 40 first part **false** (+0.029 +- 0.056 is not below -0.03), second part true.
+**false** (-0.011 +- 0.037 with 743 deaths), 40 first part **false** (+0.032 +- 0.048 is not below -0.03), second part true.
 Block 12: 41 first part **false** (k = 8: 0.45 < 0.5), second part true (k = 4: 0.40 > 0.3), third **false** (a
 layer-1 cell moves it slightly more than a face cell: 0.44 and 0.47 against 0.40 and 0.45).
 Block 12: 42 **false** (L63 - L45 = 3.05 and 2.69 at k = 13, 16 but 0.92 at k = 20).
@@ -607,7 +609,7 @@ cd research/scratch/blast/ffs; B13=4:0.4165,5:0.4156,6:0.4157,7:0.4157,8:0.4156,
 FFS_K=2 FFS_M1F=16 FFS_PATHS=out/paths84.part FFS_NPATH=300 nice -n 10 ./ffr_prod 13 4 3 $B13 43001 30 60000 150000 7500 0.1 > rows/pp84r_d4_s43001.part
 FFS_BIN=ffr_prod ./chunks.sh p84r_d6 13 6 3 27001 30 60000 150000 16 6:0.4157,7:0.4157,8:0.4156,9:0.4165,10:0.4150 <until-epoch>
 ```
-**Running:** nothing (10:35 UTC; every job of this directory has ended). Raw outputs: `research/scratch/blast/ffs/trig/`
+**Running:** nothing (10:58 UTC; every job of this directory has ended). Raw outputs: `research/scratch/blast/ffs/trig/`
 (the run scripts `run[A-H]*.sh` there reproduce every file named in this README).
 
 **Commands for the next rows** (`row.sh TAG R D K SEED NREP G0 M M1F BIAS`; `ffs` needs 2K <= d - 1; `FFS_BIN=ffr_prod`
@@ -654,7 +656,7 @@ of the top layers' dynamics; the transplants give a handle (the face carries 78-
 - Death paths: one ensemble at 63 cells from a 5,000-generation basin (116 effective families); errors of its
   statistics not computed; paths of gump itself not compared here (see `research/dying/`).
 - `research/blast/ffs2/` was not read.
-- The splitting value at 84 cells (18.2217 +- 0.0330) against the brute count (18.1332 +- 0.0464): 1.6 errors; which
+- The splitting value at 84 cells (18.2217 +- 0.0330) against the brute count (18.1299 +- 0.0367): 1.9 errors; which
   is off was not established (the brute count has no estimator to be biased; the splitting one is heavy-tailed).
 - Trigger anatomy: d = 4 (and d = 1-3 at 45 cells for deaths only); deaths at 45, 63, 84 cells, falls at 45-108; falls at one level each (0.27 A); coins of the last 6 (falls) or 24
   (deaths) generations only; the push feature is the coin's effect given the other coins of its generation (not a
