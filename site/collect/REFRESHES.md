@@ -424,3 +424,50 @@ blurbs. Three corrections, three forecasts (one hit, one missed, one pending), s
   read of push 8b, the still life at the wall, the oscillator call and the one-less collision as live runs (their objects are in
   `research/signals/push8b/objects/`, `push9/objects/trigger9.json`, `research/audit/signals9/objects/`); the tables by lag of the GTX 1080
   studies (`research/dying2/`).
+
+## Refresh of 2026-12-02: the drop at 120 cells withdrawn; the long tubes' final rows; what lies beneath a face; proofs read, not built
+
+Corrected: "What a short way round costs" (`#wrap`: heading, chips, the tube figure, its caption, the check list), "One price per cell?"
+(`#constant`: the long-tube row's tooltip, the long-tube tile, the check list), "Two ways to die" (`#twoways`: the other session's
+forecasts for the 120-cell tube are no longer called "all high"), "Open now" (`#next`: items 3 and 4). They said the 120-cell tube lies
+four errors below the straight line and that a long tube's price is "still falling at 120 cells"; they now say what NB 2026-11-20 and
+2026-12-02 and CLAIMS WL11 say: the price per cell falls gently, nothing sharper is confirmed, the seeds of tubes of 120 cells and more
+scatter more than counting allows, unexplained. New plate: "What lies beneath a face" (`#beneath`, dying page, after "Two ways to die").
+Changed: "How it is checked" (`#checked`: a note that the other session's Lean proofs were read, not built), "A memory cell" (`#memory`:
+one sentence in "The proofs"). Map: tiles of `wrap`, `next`, `checked`, the new `beneath`; the dying blurb; "new" marks only on this
+refresh's plates (`beneath`, `wrap`, `constant`, `checked`, `next`), and "new · " / "updated · " dropped from the older status texts.
+One correction, three forecasts scored, two audits, five milestones.
+
+- Quoted numbers: `sources/update-2026-12-02.json` (sections `tubes`, `hull`, `lean`; every item with `src` and `how`), checked by
+  `collect.py` against NB "correction: the 120-cell tube's drop …" (2026-11-20), "the long tubes, final rows from the card …" (2026-12-02),
+  "the noisy hull, rebuilt from outside" (2026-11-18), "the noisy hull, second round" (2026-11-19), "the other session's Lean proofs, read
+  from outside and not built" (2026-12-02), and CLAIMS WL11 (its level column and "Not confirmed"), X4, X5, X7. The quotes were generated
+  and checked by `research/scratch/site/mk1202.py` (scratch, not needed again: the JSON is the source).
+- The long tubes (new `wrap.w2`, `prices.w2`): the rows at 108, 120, 126, 132 cells and the CPU code at 108 and 120 are quoted from the
+  notebook's table (the card's rows are not in git, so nothing is recomputed from files; the 120-cell csv in
+  `research/data/gpu_local_eqtorus/` still holds the first eight seeds and is still asserted against the 2026-11-18 quote). Recomputed by
+  `collect.py` from the quoted rows and asserted: the chords 108-120, 120-126, 126-132 (to the quote's rounding) and 108-132 (the quote's
+  0.1978 is 0.0001 above the plain chord 0.19774: allowed, see below); the distances of the 120-, 126- and 132-cell tubes below the straight
+  line (0.060, 0.032, 0.107), taken as the line's 24.5893 at 120 cells (`update-2026-11-18.json`, wrap18.chords) plus 0.20198 per cell
+  (CLAIMS WL10), within 0.0015 of the quote. The figure now draws that line as quoted (before, through the weighted mean of the card's
+  faces), extended dashed to 133 cells; the axes reach 136 cells and −0.74.
+- No longer written to `data/`: `wrap.w18.tube120`, `wrap.w18.high`, the third chord in `wrap.w18.chords`, `prices.w18.chord120` and
+  `.tube120` (the withdrawn drop); their quotes are still checked in `update-2026-11-18.json`.
+- Edited in `update-2026-11-18.json`: the `openq` quote ends at "failed at 120 cells" (OPEN-PROBLEMS 9 (q) has text appended since, so the
+  full stop no longer follows); the 120-cell forecast's `result` now reads "withdrawn on 2026-11-20 …" (was "missed: every one high");
+  the milestone of 2026-11-18T12:26Z reads "… read as four errors below the line (not confirmed since) …". `collect.py` drops that file's
+  "W14–W16 … pending" forecast line; the three scored lines come from `update-2026-12-02.json`.
+- Coins under a hull face (new key `data/beneath.json`): the depth table (d = 1 … 6; the author's code, the rebuild, their difference,
+  pooled) is parsed by `collect.py` from its quote, minus signs included, and the pooled column asserted equal to CLAIMS X7's list; the
+  difference column asserted equal to the rebuild minus the author's within 0.0015. The layer increments, the setup (0.22, 12,000,000
+  generations, 512 hulls, gump 13.633 ± 0.001), χ² 7.1 on 6, the isolation at 45, 63 and 84 cells (X4's percentages from NB 2026-11-18;
+  their signs typed from the quote) and the seven faces' +0.127 ± 0.016 (X5) are quotes.
+- The Lean note: 24,576 (`project.lean.tie`) is quoted; the rest is typed prose from NB 2026-12-02, which is all the site says about
+  those files. The note does not say what any theorem states beyond "the unzip and call laws" and "a surrogate".
+- Computed on the page, not quoted: e^0.670 shown as ×1.95 is the quote's own; the tooltips' "a life … times gump's" (e^(pooled));
+  the distances drawn in the tube figure.
+- Typed, not drawn from data: the grades in chips and tiles (CLAIMS level columns: WL11 C; X4 A, X5 B−, X7 A); "Open now" item 4's
+  0.1978 (NB 2026-12-02) beside the older 0.2044 and 0.2020; the map labels; the plates' prose. Left out on purpose: the density
+  control and anything not yet in the record; open problem 9 (r)'s "control is not run" sentence (under revision).
+- Claim counts: 219 (A 105, B 95, C 18, D 1), read from `research/CLAIMS.md` by `collect.py` as before; equal to
+  `python3 research/audit/claims_tally.py`.
