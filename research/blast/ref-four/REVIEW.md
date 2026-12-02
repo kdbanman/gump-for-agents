@@ -9,8 +9,8 @@ Referee `ref-four`, 2026-12-02. Program `rf.c` written from `reference/oracle.py
 1. **The headline numbers reproduce** [measured]: the coin cost of the core of layer 3 alone (+0.1745 ± 0.0032) and
    of layer 4 alone (+0.0059 ± 0.0030), the d = 4 chain (−0.0007 ± 0.0033), `E24` (+0.0247 ± 0.0033), `E24 − A4`
    (+0.025 ± 0.004), `U3del1 > U3` and `U3del2 < U3` (11 and 11 σ), the face's answer to one cell at first arrival
-   (−0.1056, −0.0847, +0.0330, +0.0029) and δ on every link (to 1%). My Δ's run 0.7 σ below theirs on average
-   (0.3 σ of it the two gump references); `only1` is 2.5 σ below theirs on two seeds (raw ln τ
+   (−0.1056, −0.0847, +0.0330, +0.0029) and δ on every link (to 1%). My Δ's run 0.8 σ below theirs on average over
+   14 rows (the two gump references differ by 0.0019 ± 0.0028, i.e. 0.3 σ, and enter every row alike); `only1` is 2.5 σ below theirs on two seeds (raw ln τ
    10.1659 ± 0.0043 against their 10.1817 ± 0.0053: not resolved; their row is one seed).
 2. **Claim 2 does not reproduce: texture is worth something** [measured, 3 seeds each]: layers 0–2 reading the core
    of layers ≥ 3 as it was 64 generations ago cost +0.185 ± 0.003, coins +0.203 ± 0.003: difference +0.017 ± 0.004
@@ -124,12 +124,12 @@ only3 / only4 = 29.4 (1σ range 19.2 .. 61.0); theirs 16 ± 4
    Consequence for the README: "the factor 12–16 between layers 3 and 4 … unexplained" and "why three: one link
    beyond what the face reads still counts (0.4 of layer 2's answer) while two do not (0.03)" both rest on it. Layers
    3 and 4 are both one link beyond the support (S3 itself says both arrive at t = 2); per walk they answer alike.
-2. **Claim 2 ("texture is worth nothing") is refuted at 4.9 σ** [measured]. `collect.py`: rows `U3` (3 seeds),
-   `U3del64` (3 seeds), `U3hi`. The README's test pooled eleven images against one coin row of ± 0.005.
-3. **Layer 4's coin cost is not its tip, and claim 5's "seen through layer 2's far link" is carried by layer-2 cells the
+2. **Layer 4's coin cost is not its tip, and claim 5's "seen through layer 2's far link" is carried by layer-2 cells the
    face does not read** [measured; exact counts]: `collect.py` rows `only4c`, `only4r`, `only6`, `E24c`, `E24r`. With 36 of 42 core cells in another face's layer 3
    (`python3 -c "import sys; sys.path.insert(0,'research/blast/ref-four'); import fit; c,d,n,k=fit.hull(); print(sum(1 for p in k if min(d[p][1:])==3), len(k))"`),
    the single-layer costs at layers 4–6 (+0.006, +0.000, +0.009 mine) do not isolate the watched face's reading.
+3. **Claim 2 ("texture is worth nothing") is refuted at 4.9 σ** [measured]. `collect.py`: rows `U3` (3 seeds),
+   `U3del64` (3 seeds), `U3hi`. The README's test pooled eleven images against one coin row of ± 0.005.
 4. **"Near-cancellation" reads a difference between two different perturbations** [measured + arithmetic]:
    `python3 research/blast/ref-four/scale.py -0.0007 0.0033` (mine) and without arguments (theirs).
 5. **"In step" is a uniform equal-time correlation** [measured]: `python3 research/blast/ref-four/delta.py
@@ -143,7 +143,7 @@ only3 / only4 = 29.4 (1σ range 19.2 .. 61.0); theirs 16 ± 4
 (theirs 0.01418), face ← 2 0.00885 (0.00884), 1 ← 3 0.00744 (0.00746), 2 ← 3 0.01000 (0.01003), 2 ← 4 0.00740
 (0.00740), positive in all three parts (birth, survival, crowding). Exactly, δ = −Cov(x_q, f(x_c, S+1) − f(x_c, S))
 [proved: algebra]; on every link read from depth ≥ 2, δ = (0.091–0.103) × Corr(x_q, S) [measured]. Its measured content is that a
-cell is positively correlated (0.077–0.11) with the other eleven neighbours of each of its readers, at one time,
+cell is positively correlated (0.075–0.112) with the other eleven neighbours of each of its readers, at one time,
 uniformly in depth. That every layer has it is the README's own finding ("the same size in every layer"); as an
 explanation of why three layers, it does no work: layer 4 is in step with layer 2 exactly as layer 3 with layer 1.
 "A coin props the support up exactly where gump lets it go" is an interpretation of δ's sign; the stale-read rows
@@ -245,3 +245,7 @@ the 45-cell hull the tip p + 2·far is a coin of the d = 4 chain for only 3 of t
 - `ec.c`'s `NZD_JT` and `NZD_XC` were not recounted; δ was recomputed from my own counts.
 - Whether the coin cost of the six non-tip cells of layer 4 goes through the other faces or through the watched
   face's rim: not separated.
+- Whether layer 3's own coin cost (+0.175) goes through the watched face only: all 9 core cells of layer 3 at R = 9 are
+  also at depth 3 under another face, so the other-face channel (about +0.01 per coin layer, `only6`) cannot be split
+  off there; at R = 11, 3 of the 18 can.
+- The 2.5 σ between my `only1` and theirs: not resolved (a third code or more seeds would).
