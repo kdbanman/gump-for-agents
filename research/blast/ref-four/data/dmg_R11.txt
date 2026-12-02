@@ -1,0 +1,12 @@
+layer 3 all all cells (18 cells): t1 +0.00000 ± 0.00000  t2 +0.03158 ± 0.00028
+layer 3 all dmin 3    (15 cells): t1 +0.00000 ± 0.00000  t2 +0.03258 ± 0.00030
+layer 3 all dmin 4    ( 3 cells): t1 +0.00000 ± 0.00000  t2 +0.02657 ± 0.00068
+layer 3 low all cells (18 cells): t1 +0.00000 ± 0.00000  t2 +0.02195 ± 0.00434
+layer 3 low dmin 3    (15 cells): t1 +0.00000 ± 0.00000  t2 +0.01705 ± 0.00473
+layer 3 low dmin 4    ( 3 cells): t1 +0.00000 ± 0.00000  t2 +0.04645 ± 0.01096
+layer 4 all all cells (18 cells): t1 +0.00000 ± 0.00000  t2 +0.00339 ± 0.00009
+layer 4 all dmin 3    ( 9 cells): t1 +0.00000 ± 0.00000  t2 +0.00000 ± 0.00000
+layer 4 all dmin 4    ( 9 cells): t1 +0.00000 ± 0.00000  t2 +0.00679 ± 0.00019
+layer 4 low all cells (18 cells): t1 +0.00000 ± 0.00000  t2 -0.00135 ± 0.00145
+layer 4 low dmin 3    ( 9 cells): t1 +0.00000 ± 0.00000  t2 +0.00000 ± 0.00000
+layer 4 low dmin 4    ( 9 cells): t1 +0.00000 ± 0.00000  t2 -0.00270 ± 0.00289
