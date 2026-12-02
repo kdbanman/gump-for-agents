@@ -214,5 +214,8 @@ Re-read 10:10 UTC on two loop² 13 runs: 0.1992 ± 0.0052 per cell over 18–42 
 Re-read 10:30 UTC on six loop² 16 runs: front 0.2053 ± 0.0022 per cell over 24–60 cells; R8 MISS and R9 HIT stand.
 Re-read 10:38 UTC on four loop² 13 runs (`X1=6 X2=14 python3 compound.py 6 6 …/plain13_40[4-7].txt`): 0.1962 ±
 0.0038 per cell over 18–42 cells (0.1973 ± 0.0039 over 18–48): R16 is a HIT only by 0.2–0.4σ, i.e. not resolved.
-Final record of the successor's block (R1–R19): hits R5, R7, R9, R12 (R16 unresolved); misses R8, R10, R11, R14,
+Record of the successor's block at 10:38 (R1–R19): hits R5, R7, R9, R12 (R16 unresolved); misses R8, R10, R11, R14,
 R15, R17, R18; not scorable R1–R4, R6, R19; R13 void. The predecessor's H1–H4: four hits.
+Re-read 10:45 UTC on six loop² 13 runs (`X1=6 X2=14 python3 compound.py 6 6 …/plain13_40[4-9].txt`): 0.1935 ±
+0.0039 per cell over 18–42 cells, BELOW loop² 12's 0.1956: R16 MISS. Final record of R1–R19: hits R5, R7, R9, R12;
+misses R8, R10, R11, R14, R15, R16, R17, R18; not scorable R1–R4, R6, R19; R13 void (4 of 12 scored).

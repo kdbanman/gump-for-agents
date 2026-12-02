@@ -377,7 +377,7 @@ Readings:
 Same chain, coins and estimator; windows in cells as close as the units allow. Commands:
 `X1=2 X2=5 python3 compound.py 2 3 ../../scratch/blast/b2drift/s2/plain16_20*.txt` (loop² 16, `run_plain2.sh`,
 `run_plain3.sh`), `X1=1 X2=3 python3 compound.py 1 3 …/plain36_*.txt` (girth 6), `X1=6 X2=14 python3 compound.py 6 6 …/plain13_40[4-7].txt`
-(loop² 13, `run_last2.sh`, `run_final.sh B`, `run_remeasure.sh 406`, `… 407`; run by run 0.2021, 0.1963, 0.1895, 0.1971), `python3 lundberg.py 2 …/plain16_20*.txt`.
+(loop² 13, `run_last2.sh`, `run_final.sh B`, `run_remeasure.sh 406` … `409`; run by run 0.2021, 0.1963, 0.1895, 0.1971, 0.1926, 0.1834: sd 0.0066, error of the mean 0.0027), `python3 lundberg.py 2 …/plain16_20*.txt`.
 The fast stepper passed the oracle on (4,0),(0,6), (6,0),(0,4) and (1,3),(0,10) (`data_ruin_validate.txt`).
 
 | tube | cells a unit | runs | front: slope of −ln ψ per cell (window) | local slopes per cell | band (two fronts) | fresh/free at 1, 2 units | compound κ* | lifetime price |
@@ -385,12 +385,12 @@ The fast stepper passed the oracle on (4,0),(0,6), (6,0),(0,4) and (1,3),(0,10) 
 | (2,2) loop² 12 | 6 | 14 | **0.1956 ± 0.0014** (18–48 cells) | 0.267, 0.236, 0.196, 0.196, 0.195 (6–18 … 30–42) | 0.205 ± 0.003 | 0.49, 0.58 | 0.2028 ± 0.0006 | 0.2016–0.2020 (84–108), 0.2044 (54–84) |
 | (4,0) loop² 16 | 12 | 6 | **0.2053 ± 0.0022** (24–60 cells) | 0.248 (12–36), 0.205 (24–48), 0.200 ± 0.008 (36–60) | 0.213 ± 0.002 | 0.14, 0.24 | 0.1988 ± 0.0015 | 0.2072 (54–84 cells) |
 | (6,0) girth 6, loop² 36 | 18 | 2 | 0.1854 ± 0.0009 (18–54 cells); 0.167 ± 0.003 (36–72) | 0.177 (18–54), 0.179 (36–72; 9 events at 72) | 0.152 ± 0.001 | 0.010 (21 events), — | 0.198 (G0 = 1; flicker) | wide line 0.2087 (63–126 cells) |
-| (1,3) loop² 13 | 3 | 4 | **0.1962 ± 0.0038** (18–42 cells; a = 6 units = 18 cells, wall 12 units); 0.1973 ± 0.0039 (18–48) | 0.240 (12–24), 0.195 (18–36), 0.201 ± 0.006 (24–42) | 0.205 ± 0.005 | 0.76, 0.69 at 1, 2 units (3, 6 cells) | — | 0.2060 (57–75 cells) |
+| (1,3) loop² 13 | 3 | 6 | **0.1935 ± 0.0039** (18–42 cells; a = 6 units = 18 cells, wall 12 units); 0.1940 ± 0.0042 (18–48) | 0.240 (12–24), 0.193 (18–36), 0.196 ± 0.007 (24–42) | 0.202 ± 0.005 | 0.76, 0.69 at 1, 2 units (3, 6 cells) | — | 0.2060 (57–75 cells) |
 
 Readings:
-- The fronts' exponents: loop² 12 and 13 alike (0.1956 ± 0.0014, 0.1962 ± 0.0038), loop² 16 higher (0.2053 ± 0.0022);
-  the tubes' prices are 0.2044, 0.2060, 0.2072 at 54–84 cells. The loop² 13 front is 0.010 below its tubes' price
-  (2.6σ), like loop² 12's.
+- The fronts' exponents: loop² 12 and 13 alike (0.1956 ± 0.0014, 0.1935 ± 0.0039), loop² 16 higher (0.2053 ± 0.0022);
+  the tubes' prices are 0.2044, 0.2060, 0.2072 at 54–84 cells. The loop² 13 front is 0.012 below its tubes' price
+  (3σ), like loop² 12's.
 - The loop² 16 front's exponent equals the loop² 16 tubes' price (0.2053 ± 0.0022 against 0.2072, measured on
   tubes of 54–84 cells); the loop² 12 front's is 0.006 below its tubes' price; the front is cheaper for the tighter
   girth by 0.009 ± 0.003 per cell at 24–48 cells, the direction of the lifetimes (0.0028 at 54–84 cells, 0.0054
@@ -429,7 +429,7 @@ Readings:
 - Splitting on gump was tried only with unit levels and M = 5000; larger first stages or coarser levels were not.
 - Surrogate ruin curves: one tube length (D = 110), M = 5000, a = 3; the cloned roots are the predecessor's; on the
   girth-3 tube the splitting's ancestors collapse to 2–3, so its 3.94 rests on few histories.
-- Girth 6 has two runs, loop² 13 four, loop² 16 six; loop² 13's main window (18–42 cells) is shorter than loop² 12's.
+- Girth 6 has two runs, loop² 13 six, loop² 16 six; loop² 13's main window (18–42 cells) is shorter than loop² 12's.
 - The cloned Λ on gump (§5) and the compound model are not re-run by the successor beyond `lundberg.py` on the
   predecessor's files and the COUNTS1 lines of the new runs.
 - Nothing here is proved, and nothing is in Lean.

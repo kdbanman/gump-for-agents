@@ -26,7 +26,7 @@ for any Markov additive front, with no model of the increments. `ruin.py plain` 
    same window run by run: sd 0.0059, error of the mean 0.0016; a fresh cut into old tube gives the same slope,
    0.194 ± 0.010). `python3 compound.py 3 3 ../../scratch/blast/b2drift/s2/plain12_1*.txt`.
    Against the tubes' price 0.2016–0.2020 (84–108 cells): **0.006 lower, 4.5σ**. Within the brief's 0.01, but not equal.
-2. [measured] Other girths (`compound.py` windows in SWEEP.md §7.7): loop² 13: 0.1962 ± 0.0038 (four runs, 18–42 cells) against 0.2060 (2.6σ low, like loop² 12);
+2. [measured] Other girths (`compound.py` windows in SWEEP.md §7.7): loop² 13: 0.1935 ± 0.0039 (six runs, 18–42 cells) against 0.2060 (3σ low, like loop² 12);
    **loop² 16: 0.2053 ± 0.0022 (six runs, 24–60 cells) against 0.2072** (equal within 1σ; its compound κ* 0.1988); girth 6 ((6,0)): 0.1854 ± 0.0009 at 18–54 cells, but
    there the free front's leading unit is ragged (a fresh cut is pushed back one unit 100 times less often), so the
    shallow curve measures fingers, not bulk: no statement on the wide price 0.2087.
