@@ -226,3 +226,121 @@ Next steps, in the order of what they would buy:
     python3 skin_validate.py                  # the Python mirror against reference/oracle.py, with a mutant
     cd mathlib && lake build GumpMath.SkinTorus1013 && lake env lean AxiomsSkin.lean   # one module at a time
     sh research/blast/lean/check.sh --mathlib
+
+## 9. The firewall chain, and three layers against four (2026-12-02, the successor of `leanskin`)
+
+New files: `mathlib/GumpMath/SkinKill.lean`, `SkinKillCert.lean`, `SkinDepth.lean`, `SkinTorus1014Fw.lean` with
+`SkinTorus1014FwData.lean`, `SkinHullFrozen.lean`; `skin_fwcert.py`, `skin_frozen.py`; 20 rows in
+`statements_skin.json`. Nothing of sections 1 to 8 was changed. Labels as above: **[proved]** = kernel-checked
+Lean theorem (kernel tier only, `decide +kernel`, standard axioms); **[measured]** = exact or floating-point
+computation by a program, not checked by Lean; **[argument]** = a proof written here, not formalised.
+
+### 9.1 The chain killed at a closed set (`SkinKill.lean`) [proved]
+
+`killedBy ρ kl` is the skin chain killed on entering any set of states given by a Boolean test `kl` (a
+`KilledChain` on the states with `kl x = false`). `ClosedBy kl`: no coin pattern leads out of the set;
+`closed_absorbing`: then P(x, y) = 0 from every killed x to every living y, for every bias, so T (the first
+entrance) is the time after which the chain never returns to a living state. The firewall: `bandDead δ L x` (every
+real cell with δ·p ≤ L + 6 dead; for d real layers over coins at level L these are the real layers d − 3, d − 2,
+d − 1) is preserved by every coin pattern whatever the cells above do (`Layered.band_closed`, T3's count), and
+from it every coin pattern gives the all-tails step (`Layered.deaf`). `fwKill F δ L` = "the first F real cells
+(the face) are dead, or the band is dead", closed (`Layered.fw_closed`). `fixed_lambda_one`: a living state with
+Q(u, u) = 1 makes λ = 1 for every dominant law. `Data.frozenOK` / `frozen_spec`: a kernel test that every coin
+pattern fixes a state (each real cell keeps its state for every number of heads among its coin neighbours).
+
+### 9.2 Three real layers against four, for every face (`SkinDepth.lean`) [proved]
+
+For every wrapped face (H, D ≥ 1, any K) and every hull face (odd R ≥ 9 where said):
+
+| d | statement | Lean |
+|---|---|---|
+| ≥ 4 | the band (layers d − 3 … d − 1) lies strictly below the face; once dead it stays dead whatever the coins and the face do, and every coin pattern gives the same next state, i.e. the whole skin, face included, evolves by a rule that reads no coin | `ofTorus_firewall`, `ofHull_firewall` (every R) |
+| ≥ 1 | "face dead or band dead" is closed | `ofTorus_fw_closed`, `ofHull_fw_closed` (every R) |
+| 2, 3 | for EVERY nonempty set S of real layers strictly below the face, a state with S dead goes, under all coins heads, to a state with a live cell in S | `ofTorus_no_firewall`, `ofHull_no_firewall` (R ≥ 9) |
+| ≥ 1 | a nonempty set of real layers strictly below the face whose death is closed exists **iff d ≥ 4** | `ofTorus_firewall_iff`, `ofHull_firewall_iff` (R ≥ 9) |
+
+The witnesses for d ≤ 3, all coins heads (counts by T1, `countP_offsets_dot`): at d = 3, "the face alive, every
+other real cell dead": a cell of layer 2 sees its one face neighbour two layers up and its three coins, 4, and is
+born (the brief's state); at d = 2 the same state gives a layer-1 cell 2 + 3 = 5; at d = 3 with S = {layer 1},
+"face and layer 2 alive, layer 1 dead" gives a layer-1 cell 2 + 2 + 1 = 5. On wrapped faces the states are
+uniform in each layer (the reduction modulo the period lattice puts every cell of a layer at the same count,
+`ofTorus_cfg_layer`, via the dice arm's `red_mem`); on hull faces the witness cell (R − 4 − 2j, 2, 2) is away from
+the hull's other faces (R ≥ 9 for d = 3; R = 5, 7 are not covered by the theorem).
+
+**What this says about the measurements, and what it does not.** Proved: with three real layers there is no
+closed set of dead layers between the face and the coins (the coins can reach every real layer from states
+in which everything below the face is dead); with four there is one, the band, and behind it the coins are
+unheard. That is a structural difference between d = 3 and d = 4 at every size. Not proved: anything about rates.
+The measured cliff (ln τ − gump's = +0.169/+0.295 at d = 3 against +0.004/+0.016 at d = 4, at 45/63 cells;
+`BRIEF-2026-12-02` item 1) is *consistent* with the picture "at d = 3 the coins inject births up to the face's
+own neighbourhood through every dead layer; at d = 4 a dead band seals it", but the chaotic class lives mostly
+with the band alive, where the firewall theorem says nothing, and no inequality between the two rates is derived.
+That four is also the depth at which the dead band first fits strictly below the face is the content of the
+`_iff` theorems; that it is the depth at which the rates agree to 1% is a measurement.
+
+### 9.3 Is λ < 1 for the firewall chain? Wrapped faces: yes where checked. Hull faces: no.
+
+**Thin wrapped face, d = 4** (`torus1014Fw_rate`, `skin_fwcert.py 1 0 1 4`) [proved]: the chain of item 1,
+`ofTorus 1 0 1 4` (12 real cells, 4,096 states, 3,577 living), coins of bias 21/50, killed by `fwKill`:
+**0.9287984539159817 ≤ λ ≤ 0.9287984539170896** for every dominant law, **2.6422407461 < ln τ < 2.6422407462**,
+λ ≤ the upper end for every quasi-stationary law, and P_x(T > t) ≤ 1.52·10^23 · λ_up^t from every living state:
+the killing set is reached with probability 1 from every state, so λ < 1. Twelve digits of λ (the second
+eigenvalue is 0.92697 against 0.92880; the certificate uses the float eigenvector, not refined); the survival
+constant is the ratio of the upper vector's extreme entries and is useless as a number. One kernel pass per
+64 states evaluates both vectors (`Data.rowK`). numpy [measured]: λ = 0.928798453916, the same to 15 digits as
+the chain killed at the face alone (`skin_numpy.py --long`, §6: 0.9287984539, ln τ 2.6422407461): on this face
+the firewall removes no class of positive eigenvalue; the killed chain has one class of 912 states (λ), 63 states
+that reach it and 2,602 that cannot (all transient, spectral radius 0). The face-killed chain from the band-dead
+states is deterministic and dies within a few steps on this face (it has no still life in a layer of 3 cells).
+
+**Wrapped faces in general**: λ < 1 is not proved. [measured, `skin_frozen.py torus`, SAT with a positive
+control]: on the tori (1,0),(0,1); (1,0),(0,2); (1,1),(0,2); (2,0),(0,2); (1,0),(0,3); (1,1),(0,3); (2,1),(0,3);
+(3,0),(0,3); (2,0),(0,4); (4,1),(0,4) at d = 4 and 5 there is no state with a live face cell and a live band cell
+that every coin pattern fixes, and no pair x → y → x with every coin pattern. [argument, not in Lean] for fixed
+states on every wrapped face: a live cell of layer d − 1 has three coin neighbours, so all tails and all heads
+give it r and r + 3 live neighbours, not both in {3, 4, 5}: dead; a dead one with r live real neighbours sees r,
+r + 1 (only the coin layer d + 1 heads) and r + 3, none of which may be 4 or 5, and r ≤ 3 (its in-layer
+neighbours are dead), so r = 0; every cell of layers d − 2 and d − 3 is a neighbour of a cell of layer d − 1, so
+the band is dead. Oscillators of longer period and coin-dependent ("flickering") closed classes are not excluded
+by any argument here; that is what a general proof of λ < 1 on wrapped faces has to rule out.
+
+**Hull faces: the firewall chain still has λ = 1** [proved, two instances; measured, more]. `SkinHullFrozen.lean`:
+- `hull54_fw_lambda_one`: in `ofHull 5 4` the six faces of the cube centred at (0, 0, 4), at the hull's vertex
+  (0, 0, 5) (three cells in the face, three in layer 1, i.e. in the band), are fixed by every coin pattern. The
+  one real cell of layer 3 that sees the cube has two coin neighbours, not three (the coin layers are cut by the
+  hull near its vertex): 1 + 2 < 4. Living for `fwKill`, so every dominant law of the firewall chain has λ = 1.
+- `hull75_fw_lambda_one`: in `ofHull 7 5` a hexagon ring in the hull's adjacent face −x + y + z = 7, through
+  layers 0, 1, 2 of our face (the band at d = 5 is layers 2 to 4).
+- [measured, SAT, `skin_frozen.py search`]: the least such states have 6 cells at (R, d) = (5,4), (7,4), (9,4)
+  (the same vertex cube), (7,5), (9,5), (11,5); 8 cells at (9, 6); 10 cells at (11, 7); without the face clause,
+  6-cell coin-proof structures touching the band exist at d = 4 … 7 for every R tried (5 to 13). All sit on the
+  hull's boundary (|p|₁ = R): cells of the hull's other faces near its vertices and edges, where the coin layers
+  are truncated by the hull.
+
+So for hull skins "face dead or band dead" is not the right killing set at any depth checked: the obstruction is
+the boundary of the hull, not the depth. **What the next closed set must be.** It must contain every state from
+which the face's future is the same for every coin sequence; the firewall set and the states above are both in
+it. The natural candidate is D = {x : along the all-tails orbit x = x₀, x₁, … every coin pattern gives x_{t+1}}
+("deaf" states; closed by definition, decidable on a finite skin since the orbit is eventually periodic), and the
+chain to certify is the one killed at "face dead or deaf". Whether λ < 1 for it on hull skins is open. A different
+remedy is a different skin: under a hull face, real and coin cells only in the prism under the face triangle
+(the deep cells of the other faces left out or made coins), which is what a face's own chaos sees; not defined
+here. **For the measurements**: on a hull skin with d ≥ 4 such frozen debris is reachable (it is a finite
+configuration that the chaotic class can produce with positive probability), so P(T = ∞) > 0 from chaotic states
+and E T = ∞ for the face chain; a simulated lifetime is then the time to death conditioned on not being absorbed
+in debris, and it agrees with gump only if absorption is rare on the measured scale. Not checked: whether any
+run of `density/nzd.c` or `ref-density/rd.c` at d = 4 on a hull face was capped or ended in debris.
+
+### 9.4 Not done, not checked
+
+- Item 4 of the brief (uniqueness of the quasi-stationary law on the chaotic class; the dice relation at d = 1):
+  not started. For uniqueness the abstract lemma needed is "one aperiodic irreducible class C, the rest of the
+  living states with spectral radius 0": then ν_N = ν_C Q_CN (λ − Q_NN)⁻¹ and ν_C is the Perron vector of
+  Q_CC + Q_CN (λ − Q_NN)⁻¹ Q_NC, whose Perron root decreases in λ; `qsd_exists_unique` needs the stronger "the
+  rest dies in one step", which fails here (2,665 transient states at d = 4 on the thin face).
+- The corner cube at d = 4 for every odd R (only R = 5 in Lean; R = 7 … 13 by SAT). The vertex neighbourhood
+  is the same for all R ≥ 7 up to the translation (0, 0, 2) (it preserves the hull near the vertex and the layer
+  index), so a translation lemma plus the kernel check at R = 7 would give every R ≥ 7; not written.
+- λ < 1 for the firewall chain on any wrapped face but the thinnest, and any general argument for it.
+- Whether the rates of the face chain and of the firewall chain coincide beyond the thin face (they do there to
+  15 digits, numpy).
