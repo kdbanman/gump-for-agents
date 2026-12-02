@@ -1,2 +1,2 @@
-face of hull 5: 18 cells; vectorised face stepper vs oracle.step on 300 subsets: 0 differences; mutant: 0
+face of hull 5: 18 cells; vectorised face stepper vs oracle.step on 300 subsets: 0 differences; mutant: 56
 non-empty fixed subsets: 7; sizes [6, 6, 6, 9, 11, 11, 11]

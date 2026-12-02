@@ -44,7 +44,9 @@ def main(R=5):
     rng = np.random.default_rng(5)
     xs = rng.integers(0, 1 << F, 300)
     mine = step_masks(xs, nb)
-    nbm = [l[:-1] if i == 0 and l else l for i, l in enumerate(nb)]
+    busy = max(range(F), key=lambda i: len(nb[i]))
+    nbm = [list(l) for l in nb]
+    nbm[busy][0] = next(j for j in range(F) if j not in nb[busy] and j != busy)   # one neighbour swapped
     mut = step_masks(xs, nbm)
     bad = badm = 0
     for x, y, ym in zip(xs, mine, mut):
