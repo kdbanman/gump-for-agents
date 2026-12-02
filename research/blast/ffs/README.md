@@ -3,7 +3,7 @@
 Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk output: `research/scratch/blast/ffs/`
 (`rows/`, `out/`, `lay/`, `trig/`); small copies of every row or table quoted here are in `data/`.
 
-## In brief (successor; state at 09:15 UTC)
+## In brief (successor; state at 09:30 UTC)
 
 1. **[measured] The coins that enter the skin before a fall or a death are ordinary coins.** 53,985 falls at 63 cells
    (first entries to <= 17 of 63 since the face was last at its mean), 145,629 at 45 cells (<= 12), 5,082 deaths at 45
@@ -31,7 +31,8 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    before it.** From the dying lane's own state k generations before, with fresh coins (4,096 copies), the face dies
    at exactly step k with mean probability enriched over a typical state by ln 9.78, 9.57, 8.97, 6.88, 4.95, 3.68,
    2.25, 1.20, 0.22 (k = 2, 3, 4, 6, 8, 10, 13, 16, 20; 45 cells, 1,500 deaths, ln tau = 9.80) and 13.69, 13.39,
-   12.68, 10.39, 8.67, 7.36, 5.47, 3.82, 1.61 (63 cells, 396 deaths, ln tau = 13.71) and 18.08, 17.00, 14.91, 13.05,
+   12.68, 10.39, 8.67, 7.36, 5.47, 3.82, 1.61 (63 cells, 396 deaths, ln tau = 13.71; a second run with 1,500 deaths
+   and 16,384 copies: 8.60, 7.24, 5.30, 3.89, 1.14 at k = 8-20) and 18.08, 17.00, 14.91, 13.05,
    11.50 (84 cells, k = 2-10, 464 deaths, ln tau = 18.13). The last ten generations cost nearly the same at all three
    sizes (L(2) - L(10) = 6.10 +- 0.05, 6.33 +- 0.12, 6.58 +- 0.10 nats: 0.012 nats per added cell against 0.21 for the
    lifetime); the differences of the lifetimes (3.91, 4.42) are already in the state ten generations before death
@@ -69,8 +70,8 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    **+0.081 +- 0.033** (the pooled value moved with each row, 18.153, 18.154, 18.198, 18.223, 18.222 at 30-150
    replications: heavy tails; the error is the replications' scatter). It lies 1.6 combined errors above the brute
    count of the same chain (18.1332 +- 0.0464): the splitting value at 84 cells is probably biased high by its heavy
-   tail, and its quoted error too small; the brute count is the one to use. An independent brute-force count of the same chain is running (`dr84`, below).
-   d = 6 at 84 cells: not produced (the `ffr` queue was stopped at 06:00 to keep two processes; see "State").
+   tail, and its quoted error too small; the brute count is the one to use. (d = 6 at 84 cells by `ffr`: not produced,
+   the queue was stopped at 06:00 to keep two processes; by brute force: above.)
 
 ## The predecessor's summary (05:40 UTC), kept for its numbers; item 3 is corrected above
 
