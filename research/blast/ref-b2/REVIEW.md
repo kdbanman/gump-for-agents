@@ -100,7 +100,7 @@ the phrase is description, not a claim of the theorem, but it should not be read
 |---|---|---|
 | line and row rebuilt from `oracle.offsets`; closed form against `oracle.step` | `python3 geom.py line 3 full`; `geom.py line L` (L = 5, 6, 8); `geom.py row L` (L = 6, 8, 10) | 0 mismatches: L = 3 all 4,096 (state, coin subset) pairs; L = 5, 6, 8 and row L = 6, 8, 10: all 2^L states × 300 random coin subsets. Sharing at L = 6: `[(0, 5), (1, 2), (3, 4)]` (`data/geom.txt`) |
 | negative controls | `python3 geom.py neg 5 line`; `geom.py neg 6 row` | 204 / 1,280 and 368 / 2,560 mismatches |
-| Lemma 2 (a)–(d), encoding, decoding, membership in Lemma 3's family, N_t(k) ≤ R_t(k) for every k | `python3 gen.py enum L t`, (L, t) = (3, 2…4), (4, 2…5), (5, 2…4), (6, 2…4), (7, 2…3), (8, 2…3) | **every** dry-set sequence ∅ = G_0, …, G_t = ℤ_L with E(G_{s−1}) ⊂ G_s (up to 133,935 sequences): 0 violations; leading coefficients equal (L = 8, t = 3: N/R = 1/1, 40/40, 612/640, 96/264, 12/288) (`data/gen_enum.txt`) |
+| Lemma 2 (a)–(d), encoding, decoding, membership in Lemma 3's family, N_t(k) ≤ R_t(k) for every k | `python3 gen.py enum L t`, (L, t) = (3, 2…4), (4, 2…5), (5, 2…4), (6, 2…4), (7, 2…4), (8, 2…3) | **every** dry-set sequence ∅ = G_0, …, G_t = ℤ_L with E(G_{s−1}) ⊂ G_s (up to 970,775 sequences at (7, 4)): 0 violations; leading coefficients equal (L = 7, t = 4: N/R = 1/1, 28/28, 336/357, 3472/4193) (`data/gen_enum.txt`, `data/gen_enum_7_4.txt`) |
 | the same on long rings (Lemma 2, encoding in Lemma 3's family, decoding; not the counts) | `python3 gen.py rand L t N seed`, (L, t) = (12, 6), (16, 8), (20, 10), (9, 12) | 4,500 random admissible sequences, 0 violations (`data/gen_rand.txt`) |
 | Lemma 3's RHS against exact P(T = t), percolation chain | `python3 exact.py l3 perc ε L 40` | see F-R3 |
 | "every t" bound in exact rationals at ε = 1/5, ε̃ = 1/5 exactly | `python3 exact.py ptq line 9/10 80/81 6 25`; `ptq row 32/33 297/320 6 25`; `ptq perc 1/5 5 25`; `ptq pperc 1/25 6 25` | holds; ratios 2.1·10⁻¹⁴, 5.8·10⁻¹⁵, 0.018, 0.0063 (pperc: pairs closed together, the extreme case of the "dependent sites" remark) |
@@ -230,7 +230,7 @@ Not checked: (PF) itself (quoted from Kesten); the circuit count 2·3^ℓ (the s
 
 ## Not checked (all three)
 
-- b2free: L > 12 for the kernels; Lemma 2 exhaustively beyond L = 8 (t ≤ 3) and L = 6 (t ≤ 4); the sandwich
+- b2free: L > 12 for the kernels; Lemma 2 exhaustively beyond L = 8 (t ≤ 3) and L = 7 (t ≤ 4); the sandwich
   measurement (§7, one size, one code); the "exact ln τ" near the threshold (`line_tau_crit.txt`).
 - b2tube: `gameup.py`'s integer rounding (only the float values reproduced); the Monte Carlo of §6 (not rerun);
   the 15-cell game; Lemma 0 (quoted from the Lean arm). `PROOF2.md`: the 128-density scan, ε*, the 18-cell and
