@@ -28,9 +28,11 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    before it.** From the dying lane's own state k generations before, with fresh coins (4,096 copies), the face dies
    at exactly step k with mean probability enriched over a typical state by ln 9.78, 9.57, 8.97, 6.88, 4.95, 3.68,
    2.25, 1.20, 0.22 (k = 2, 3, 4, 6, 8, 10, 13, 16, 20; 45 cells, 1,500 deaths, ln tau = 9.80) and 13.69, 13.39,
-   12.68, 10.39, 8.67, 7.36, 5.47, 3.82, 1.61 (63 cells, 396 deaths, ln tau = 13.71). The last ten generations cost
-   nearly the same at both sizes (L(2) - L(10) = 6.10 +- 0.05 and 6.33 +- 0.12 nats, difference 0.23 +- 0.13); the difference of the lifetimes
-   (3.91) is already in the state ten generations before death (L(10): 3.68 +- 0.05 against 7.36 +- 0.12). Simple
+   12.68, 10.39, 8.67, 7.36, 5.47, 3.82, 1.61 (63 cells, 396 deaths, ln tau = 13.71) and 18.08, 17.00, 14.91, 13.05,
+   11.50 (84 cells, k = 2-10, 464 deaths, ln tau = 18.13). The last ten generations cost nearly the same at all three
+   sizes (L(2) - L(10) = 6.10 +- 0.05, 6.33 +- 0.12, 6.58 +- 0.10 nats: 0.012 nats per added cell against 0.21 for the
+   lifetime); the differences of the lifetimes (3.91, 4.42) are already in the state ten generations before death
+   (L(10) = 3.68, 7.36, 11.50). Simple
    features (populations, the next generation's face and layer 1, holes and clusters of the face) explain at most
    30% (45 cells) and 42% (63 cells) of the spread of these probabilities, cross-validated, and nothing at k = 3-4.
 5. **[proved] Therefore importance sampling that tilts the coins cannot work.** For any product law Q of the coins
@@ -45,8 +47,8 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    (D_prod / A <= 0.0003 nats per face cell against 0.217); all of it lies in correlations between coins and the state.
    Forecasts 22, 23 (the triggering class) and 25 failed; 21, 24 held.
 6. **[measured] The warning is carried from the top.** Transplanting parts of a dying state (k = 4-10 generations
-   before death) into independent living lanes: the face's own configuration keeps 37-57% (45 cells) and 64-73% (63
-   cells) of the state's information, the four real layers under the face 83-93%, the deep layers with a typical face
+   before death) into independent living lanes: the face's own configuration keeps 37-57% (45 cells), 64-73% (63
+   cells) and 78-86% (84 cells) of the state's information, the four real layers under the face 83-93%, the deep layers with a typical face
    and layer 1 nothing; and the 3.9 nats by which the 63-cell face outlives the 45-cell one are carried by the face
    configuration itself (face-only information +3.2 to +4.1 nats). Yet no simple model sees it: populations explain
    9-28% of the spread of ln P at k = 6-10, and adding every cell's bit of face, layer 1 and layer 2 and all 426
