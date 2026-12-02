@@ -301,6 +301,8 @@ theorem hρ : data.ρ = bias := by
 def x0 : ({skin}).LivingBy {kl} :=
   ⟨⟨{x0}, by rw [hA]; norm_num⟩, by decide⟩
 
+instance : Nonempty (({skin}).LivingBy {kl}) := ⟨x0⟩
+
 end {name}Data
 open {name}Data Gump.Chain Gump.Dice
 
