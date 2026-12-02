@@ -156,6 +156,20 @@ trivial extrapolations that use them too:
 In level the rule is low by 0.13–0.25 (P84 −0.167, P108b −0.248, P63 −0.13/−0.20); "previous anchor + previous
 slope × ΔA" is low by 0.058 (84) and 0.045 (108).
 
+**The first slope uses the target's own death rows [measured].** The frozen rule takes rows p ≤ 5 from the 63-cell face
+for every target. For P84 and P108 that is a smaller face; for P63 it is the target itself and for P45 a larger face.
+The README's first slope, 0.2150 = (13.507 − 9.637)/18, therefore uses the 63-cell face's own deepest rows at both
+ends. With rows ≤ 5 from each base (no row of any face ≥ the target): P45 = 9.3915 (`ruleP theirs:H2_R7 theirs:H2_R9
+9`), P63 = 13.4349 (`ruleP theirs:H2_R9 theirs:H2_R11 11`; mine 13.429), so
+
+| step | gump | rule P, strictly free of the target's rows (their rows, my code) |
+|---|---|---|
+| 45 → 63 | 0.2119 | (13.4349 − 9.3915)/18 = **0.2246 (+0.0127)** |
+| 63 → 84 | 0.2147 | (17.9739 − 13.4349)/21 = 0.2161 (+0.0014) |
+| 84 → 108 | 0.2166 | 0.2132 (−0.0034), frozen |
+
+"Within 0.003 everywhere" holds only with the 63-cell face's death rows inside the 45 → 63 step.
+
 **Verdict.** The numbers reproduce (frozen values exactly, P63 within 0.010 with my own rows). "The slope is predicted
 within 0.003 with no lifetime used" is **not a fair summary**: (i) "no lifetime" holds only for the 108-cell target;
 the 84-cell target's rows cost about ten of its deaths, and the smaller faces' lifetimes enter through their thin rows
