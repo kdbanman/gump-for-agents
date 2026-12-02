@@ -22,7 +22,8 @@ coin tilt finds nothing (0.018 nats). None of the open numbers was reached; they
 (section "The 120-cell tube"). Measured on the way: four real layers are not enough on a wrapped face (+0.067 ± 0.009 at
 63 cells, +0.086 ± 0.029 at 84), five are (−0.006 ± 0.013, −0.007 ± 0.025; plain running at 96 cells 19.675 ± 0.071
 against 19.74); splitting rows whose replications hold few deaths' worth read high by half their variance (+0.46 at
-one death's worth, 400 replications), which explains the 96- and 108-cell rows; the loop² 9 tube rows measure
+one death's worth, 400 replications), which explains the 96- and 108-cell rows (28 replications at 96 cells pool to
+19.835 ± 0.048 by the ln of the mean rate, gump 19.7405); the loop² 9 tube rows measure
 firewalls, not face deaths; an empty band in a living tube costs 0.213 per cell; the loop² 12 anchors fit
 τ ∝ A·e^(0.191 A) better than a pure exponential (2.2 σ).
 
@@ -517,7 +518,9 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 
 ## State and next steps (successor, kept current; last update in the commit message)
 
-**Running:** nothing (09:45 UTC). Everything above has finished and is folded in.
+**Running** (two processes, deadline 11:05 UTC): a third batch of the 84-cell L-test, `ffsw 1 4 28 ffsphi 25 12 4
+0.41582,0.40564 2000000 100000 9 6 0.75` and `… ffsphi 26 12 5 0.40564,0.43455 …` (forecast 42; outputs in
+`research/scratch/blast/ffsw/out2/`). Everything else has finished and is folded in.
 
 **Done since the stop of 06:00 UTC:** the 96-cell q-paths (two seeds), the second 84-cell seed, the coins under death
 paths, the perturbation tables at 84 and 96 cells, the few-deaths bias test, the 84-cell L-test's second batch.

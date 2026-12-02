@@ -252,3 +252,8 @@ against the 12.64 seen.
     two errors of the chain's plain running 19.675 ± 0.071: **65%**.
 | 39. twenty replications (seeds 41, 51, 71) within two errors of 19.7405 / seed 71's mean ln τ̂ below 19.90 | 60% / 55% | **true** (19.828 ± 0.058, 1.5 errors) / **true** (19.706) |
 | 41. 28 replications within two errors of 19.7405 / of the chain's 19.675 ± 0.071 | 55% / 65% | **true** at the edge (+0.094 ± 0.048, 1.96) / **true** (+0.16 ± 0.09, 1.9) |
+
+## Block 21 (09:46 UTC; a third batch of the 84-cell L-test, twelve replications each, seeds 25 (L = 4) and 26 (L = 5))
+
+42. Pooled over 36 replications each: four layers minus gump's 17.5387 in [+0.05, +0.12]: **75%**; five layers within
+    ± 0.03 of it: **75%**.
