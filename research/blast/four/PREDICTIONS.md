@@ -54,3 +54,18 @@ the face does not read cost nothing.
 13. Link correlations in gump (`NZD_XC`): the equal-time correlation of a cell with a neighbour one layer down (edge-
     sharing) is positive and at least twice that with its neighbour two layers down (corner-touching): **60%**;
     the lag-one correlation along both kinds of link is negative in both directions: **70%**.
+
+## Block 4 (written 04:56 UTC; seen: "3-3:2-2:0:3" +0.091 ± 0.004, both sides +0.224 ± 0.004; not seen: batch 3)
+
+Reading to be tested ("in step"): a coin or a stale cell q costs the face only through the readers c that the face
+itself reads (layers 1, 2), and by what those readers lose: the dependence of q on the rest of c's neighbourhood.
+Measured in gump alone by δ(c ← q) = Σ_{x,S} P(x, S) [ρ_q − P(x_q = 1 | x, S)] [f(x, S + 1) − f(x, S)] (S = live
+cells among c's other neighbours, f the rule): the change in c's chance to be alive next generation when q is
+replaced by an independent coin (`NZD_JT`). Claim: Δ of a set of reads ≈ K(layer of the reader) × Σ δ lost.
+
+14. In gump δ > 0 on each of the links 1←2, 1←3, 2←3, 2←4, 3←4, 3←5: **75%**.
+15. δ(2←3, per read) / δ(2←4) lies in [2.0, 4.6] (the claim's value: Δ("2-2:3-3") / (2 Δ("2-2:4-4")) = 3.1): **50%**.
+16. The row "1-1:2-2" (6 reads; run in batch 3, not looked at before this number is written into the README from
+    the δ's): within ± 35% of Δ("1-1:3-3") × 6 δ(1←2) / (9 δ(1←3)): **45%**.
+17. In the chain where the core of layer 3 does not hear layer 2 ("3-3:2-2:0:3"), δ(2←3) is between 0.3 and 0.75 of
+    gump's: **55%**.
