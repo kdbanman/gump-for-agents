@@ -5,3 +5,23 @@ eps 27/200 x 2 s0 200: G'^(s0)_1 >= 0.040349, h_s0 <= 0.258966, g' = 0.263149, c
 eps 0.1000: certified, largest x on grid 4.40 (K = 0.154)
 eps 0.1025: certified, largest x on grid 4.20 (K = 0.136)
 eps 0.1050: certified, largest x on grid 4.00 (K = 0.117)
+eps 0.1075: certified, largest x on grid 3.85 (K = 0.128)
+eps 0.1100: certified, largest x on grid 3.65 (K = 0.101)
+eps 0.1125: certified, largest x on grid 3.50 (K = 0.101)
+eps 0.1150: certified, largest x on grid 3.35 (K = 0.099)
+eps 0.1175: certified, largest x on grid 3.20 (K = 0.096)
+eps 0.1200: certified, largest x on grid 3.05 (K = 0.090)
+eps 0.1225: certified, largest x on grid 2.90 (K = 0.082)
+eps 0.1250: certified, largest x on grid 2.75 (K = 0.075)
+eps 0.1275: certified, largest x on grid 2.60 (K = 0.068)
+eps 0.1300: certified, largest x on grid 2.40 (K = 0.046)
+eps 0.1325: certified, largest x on grid 2.25 (K = 0.043)
+eps 0.1350: certified, largest x on grid 2.00 (K = 0.027)
+eps 0.1375: no certificate
+eps 0.1400: no certificate
+eps 0.1425: no certificate
+eps 0.1450: no certificate
+eps 0.1475: no certificate
+eps 0.1500: no certificate
+eps 0.1525: no certificate
+eps 0.1550: no certificate
