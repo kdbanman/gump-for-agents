@@ -374,3 +374,28 @@ be too small by up to 1.7; a longer chain is running there.
   the pooled 24.521 ± 0.016 they are 1.1 and 1.1 errors high.
 Both forecasts for the longer tubes were low: I extrapolated a bend that the second code does not show.
 
+
+## Block 8: the blast of 2026-12-02 (PI; frozen 04:25 UTC 2026-12-02, before any agent of that day has started)
+
+Seen: everything up to the report's entry of 2026-11-24. Not seen: any forward-flux or splitting run on a skin
+chain; any skin row above 63 cells; any attempt at the lower bound since the first swarm.
+
+1. A splitting estimate of ln τ on the skin chain reproduces brute force at 63 cells (skin of four layers within
+   two of its standard errors of +0.016 ± 0.012 above gump's 13.633): 85%.
+2. At 84 cells (gump 18.141 ± 0.005): six real layers within 0.03 of gump: 65%. Four real layers within 0.03: 50%;
+   more than 0.03 above: 40%.
+3. At 108 cells (gump 23.3392 ± 0.0099): four real layers more than 0.05 above gump: 40%; within 0.05: 50%.
+4. The 135-cell hull face, from a skin validated at 84 and 108 cells: a value with error at most 0.03 is reached:
+   60%. Given that: within 0.03 of 29.230 (the second difference repeats): 45%; within 0.03 of 29.163 (the wrapped
+   price takes over): 20%; neither: 35%.
+5. The 120-cell tube (1,18),(0,40): a splitting estimate lands nearer the CPU code's 24.594 than the card's
+   24.5086: 60%.
+6. Deaths of the 135-cell face are lopsided sweeps (the emptied region grows from one side over ten generations or
+   more) rather than flashes: 55%.
+7. A complete proof of ln τ ≥ c·L for some family of tubes of the dice surrogate, surviving a referee by the
+   reset: 10%. For wrapped faces growing in both directions: 3%.
+8. Lean: two-sided kernel-checked bounds on the lifetime of a skin chain of gump's own rule with at least 9 real
+   cells: 45%. The general theorem that the skin kernel is the push-forward of `Gump.step` under the coin measure:
+   60%.
+9. An explanation of the cliff between three and four real layers that makes a new prediction confirmed by a
+   measurement the same day: 20%.

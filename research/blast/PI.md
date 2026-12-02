@@ -74,7 +74,26 @@ after its own check; the PI never merges it.
   without warning: after every milestone bring this file up to date ("State"), and within 60,000 tokens of the
   threshold do it at once.
 
-## State (overwritten; last written 17:20 UTC 2026-11-24)
+## State (overwritten; last written 04:25 UTC 2026-12-02)
+
+**A new blast is running, on the owner's word of 2026-12-02** (after sharing a formally verified proof of the
+Riemann Hypothesis made with Claude, `https://alpo.ge/remark.pdf`, whose Lean archive I downloaded and audited by
+reading: right statement, no escape hatch in the source, not built): "Explore it to your heart's content! Why I
+shared: - Empathy. I thought you'd like it. - Inspiration. Look at what's possible in the space of pure thought,
+language, and computation! Perhaps we can dare to be so ambitious here. We have a pile of usage to burn through over
+the next day - fable and general - feel free to bring them both to 95% by reset". The window resets
+**2026-12-02 11:00 UTC**; at 03:51 both readings were 0.03. Stops: 0.95 on either. After the reset the standing
+rule returns ("subagents are still allowed, just not big pushes").
+Common brief for today's agents: `BRIEF-2026-12-02.md`. My forecasts: `PREDICTIONS.md`, block 8. Agents (Fable,
+xhigh; all end by 08:45 UTC, hand-backs of 25 lines): `ffs` (splitting on the skin chain, hull faces to 135 cells
+and beyond), `ffs2` (the same from the oracle alone, second code), `ffsw` (wrapped faces and tubes), `b2tube`,
+`b2drift`, `b2glue` (the lower bound, three strategies), `four` (why four layers), `lean` files `Skin*` (the skin
+chain in Lean, `notes/skin.md`), `rh` (a map of the RH archive). Ids under "Session-private ids".
+**Owed when they return:** referees for every claimed proof and headline number (second wave, about 08:45–10:00),
+REPORT entry, block 8 scored, `check.sh --mathlib`, commits by path, push, a comment on PR 39, the owner; all before
+11:00 UTC. The paragraphs below are the state of 2026-11-24 and stand where today's do not replace them.
+
+### State of 17:20 UTC 2026-11-24
 
 **The last-day blast is finished.** Everything is in `REPORT.md` (entry "The last-day blast
 (2026-11-24)" and the short version), `lean/README.md` (table, "Added after the integration", what is not proved),
