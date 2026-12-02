@@ -9,18 +9,19 @@ follows ("The predecessor's account"), its numbers unchanged.
 ## Headline (successor)
 
 The hull face's price per cell is the price of its one-generation population law, V = ramp + thin − finite steps,
-plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.1369 − 0.0167 = 0.2116 ± 0.0008, drift
-0.005, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63 cells, at 108 cells rows 6–12 from 84) gives
+plus the drift of that law with the face's size. At 84 cells (three seeds): V = 0.0914 + 0.1362 − 0.0167 = 0.2110 ±
+0.0007, drift 0.0056, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63 cells, at 108 cells rows 6–12 from 84) gives
 18.090 at 84 cells and 23.262 at 108 against 18.141 and 23.339. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
-living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2147/0.2156 and is low in level by one size step's
+living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2147/0.2156 (0.2148 for the last with three 84-cell
+seeds) and is low in level by one size step's
 drift (0.14). The drift on the hull is the rim leaving the thin face (all of it from 45 to 63 cells; from 63 to 84 it predicts +0.023 for +0.018 measured). Rimmed against wrapped: the
-order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is in the laws at equal size, whose
+order comes out (frozen forecast); about 40% of the gap (0.0031 of 0.0079) is in the laws at equal size, whose
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
 (its crash: boom and bust); the rest is in opposite drifts. Over 84 → 108 the three vessels split exactly into fixed
-law + drift as hull 0.2115 + 0.0050, wide wrapped 0.2079 + 0.0005, tube 0.2074 − 0.0058: the laws at equal size set
+law + drift as hull 0.2110 + 0.0056, wide wrapped 0.2079 + 0.0005, tube 0.2074 − 0.0058: the laws at equal size set
 the hull apart, the drifts order all three. Why the laws and drifts differ is not explained beyond the hull's rim.
 
-## In brief (successor; state at 10:15 UTC; a third 84-cell hull seed pending)
+## In brief (successor; final, 10:30 UTC)
 
 1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
    ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
@@ -31,16 +32,17 @@ the hull apart, the drifts order all three. Why the laws and drifts differ is no
    how much the law of the larger face is worth more). In Cramér–Lundberg form (1/A)Σ_p θ(p) = ramp (x = p/A ≥ 0.25)
    + thin (x < 0.25), θ(p) the root of E[e^(−θ(p'−p)) | p] = 1; V is the slope of that sum in A (the "ladder price")
    less a finite-step loss (a fall is one large step, not a ladder of small ones).
-2. **Where the hull face's constant comes from, in numbers [measured; two seeds at 63, 84, 108 cells].** The law
-   of the 84-cell face (two long runs, 313 deaths, pooled ln τ 18.18 ± 0.06) is worth **V = 0.2116 ± 0.0008** per cell
-   (fixed-law slope 84 → 108; seeds 0.2125, 0.2109; 0.2124 at 108 → 135). In slope terms (`fx.py account f13:11`):
-   **V = ladder 0.2283 − finite steps 0.0167**, the ladder price being ∫Θ(x)dx, the sum of the Cramér roots over the
-   density, = **ramp 0.0914** (x ≥ 0.25: the living state's pull back, θ = 0.09 at x = 0.5 to 0.51 at 0.25; converged:
-   0.089, 0.0914, 0.0913, 0.091 at 63, 84, 108, 135 cells) **+ thin 0.1369** (x < 0.25: the ruin of a thin face that
+2. **Where the hull face's constant comes from, in numbers [measured; three seeds at 84 cells, two at 63 and 108].**
+   The law of the 84-cell face (three long runs, 471 deaths, pooled ln τ 18.18 ± 0.05; `pool.py oR13 fR13 nR13`) is
+   worth **V = 0.2110 ± 0.0007** per cell (fixed-law slope 84 → 108; seeds 0.2125, 0.2109, 0.2100; 0.2120 at
+   108 → 135). In slope terms (`fx.py account o13:11`): **V = ladder 0.2276 − finite steps 0.0167**, the ladder price
+   being ∫Θ(x)dx, the sum of the Cramér roots over the density, = **ramp 0.0914** (x ≥ 0.25: the living state's pull
+   back, θ = 0.09 at x = 0.5 to 0.51 at 0.25; converged: 0.089, 0.0914, 0.0913, 0.091 at 63, 84, 108, 135 cells)
+   **+ thin 0.1362** (x < 0.25: the ruin of a thin face that
    multiplies, g ≈ 1.20–1.22 next-generation cells per live cell with variance w ≈ 0.77–0.80, θ ≈ 0.57–0.61 per live
    cell lost); the finite-step loss is what a path saves by taking large steps (a fall) instead of a ladder of small
    ones. (At the face's own size the rows p ≤ 5 take a further constant ≈ 1.05 nats: Σθ/A = 0.0914 + 0.1244 = 0.2158
-   at 84 cells.) **Gump's slope 84 → 108, 0.2166, = V 0.2116 + a drift of 0.005; 63 → 84, 0.2147, = 0.2061 + 0.0086.**
+   at 84 cells.) **Gump's slope 84 → 108, 0.2166, = V 0.2110 + a drift of 0.0056; 63 → 84, 0.2147, = 0.2061 + 0.0086.**
    The laws of the 45-, 63-, 84-cell faces are worth 0.2046, 0.2096, 0.2124 (slopes 108 → 135), **the 108-cell law
    0.2137** (own rows p ≥ 13 from 15,000,000 generations, `pool.py eR15 bR15 dR15`; rows 6–12 from 84 cells; forecast
    72 true): the increments 0.0050, 0.0028, 0.0013 halve per size step.
@@ -56,7 +58,8 @@ the hull apart, the drifts order all three. Why the laws and drifts differ is no
    against 0.2166 (−0.0006)**; the second seed alone: P84' = 18.016, P108 = 23.167, slope 0.2146; the first alone
    17.997, 23.214, 0.2174. The seed scatter of the slope is ± 0.0014. With a second 63-cell seed pooled into the base
    (`iR11`; block 21): P84'' = 18.015 (−0.126), **slope 0.2156 against 0.2166**; the 63-cell law's V = 0.2082 and
-   0.2087 for the two seeds (forecasts 78, 79 true). With the
+   0.2087 for the two seeds (forecasts 78, 79 true). With the third 84-cell seed pooled too (`o13`, block 24):
+   P84''' = 18.012, P108 = 23.167, slope 0.2148 (−0.0018). With the
    calibration P63 = 13.507 (from 45 cells, p_c = 11; seen before block 10) and P45 = 9.637 (from 30) the rule's
    slopes are 0.2150, 0.2147, 0.2156 against gump's 0.2119, 0.2147, 0.2166 (45→63, 63→84, 84→108; the last two with
    every ingredient from two seeds): within 0.003 everywhere, the first step (from the all-rim 30-cell face) the
@@ -104,14 +107,14 @@ the hull apart, the drifts order all three. Why the laws and drifts differ is no
    low by 0.006 on the wrapped faces, whose deficit grows from 84 to 108 cells (rule P takes the larger face's own
    ramp, which on wrapped faces is lower, but not its thin rows, which are higher; the hull's deficit stays at 0.14;
    the (1,4),(0,36) target gives 22.071, within 0.10 of the (6,0),(0,6) one). **Laws at equal size, seeds pooled:**
-   V(hull 84) − V(wrapped 84) = 0.2116 − 0.2079 = **0.0037** (84 → 108; the seeds give 0.0051 and 0.0018, forecast 64
-   false) and 0.2124 − 0.2106 = 0.0018 (108 → 135): about half of gump's 0.0079; the rest is the drift. **In the
+   V(hull 84) − V(wrapped 84) = 0.2110 − 0.2079 = **0.0031** (84 → 108, three and two seeds; the second seeds alone
+   gave 0.0018, the first 0.0051, forecast 64 false; forecast 82 true) and 0.2124 − 0.2106 = 0.0018 (108 → 135): about half of gump's 0.0079; the rest is the drift. **In the
    accounting of item 2 (`fx.py account f13:11 g84:w63`) the half that is in the laws is the wrapped face's big steps:**
    ladder prices 0.2283 (hull) against 0.2301 (wrapped), equal to 0.002, but the wrapped law loses 0.0222 to finite
    steps against the hull's 0.0167 — its crash (the predecessor's boom and bust) is one large step.
    The prices of the laws at equal area are close: V = 0.2061/0.2082/0.2096 (hull 63) against 0.2013/0.2059/0.2072
    (wrapped (1,4),(0,21)) over 63→84/84→108/108→135 (second seeds: hull 0.2087, wrapped 0.2053 at 84 → 108; pooled
-   difference 0.0028, forecast 81 true twice); at 84 cells 0.2116/0.2124 against 0.2079/0.2106 ((1,4),(0,28),
+   difference 0.0028, forecast 81 true twice); at 84 cells 0.2110/0.2120 against 0.2079/0.2106 ((1,4),(0,28),
    two seeds of 6,000,000 generations, ln τ 17.48 ± 0.08 and 17.60 ± 0.08; seed scatter of V ± 0.0009). The near equality is a cancellation of two large opposite differences
    (`fx.py chim 11 w63 0.25`): the hull's thin face is far costlier to ruin (thin part of Σθ/A 0.1193 against 0.0945:
    at equal g ≈ 1.21 its thin face is quieter, w = 0.75 against 0.95 at p = 8), its ramp far cheaper (0.0893 against
@@ -141,7 +144,7 @@ same kind; `fx.py roots`, `ramp`, `vee`). Hull: `f13` (two seeds, 6,000,000 gene
 
 | x | 0.06 | 0.08 | 0.10 | 0.125 | 0.15 | 0.20 | 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 | ramp | thin | Σθ/A | V (84→108) | gump's slope |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| hull 84 | 0.590 | 0.607 | 0.589 | 0.583 | 0.567 | 0.539 | 0.506 | 0.466 | 0.411 | 0.333 | 0.228 | 0.088 | 0.0914 | 0.1244 | 0.2158 | 0.2116 | 0.2166 |
+| hull 84 | 0.590 | 0.607 | 0.589 | 0.583 | 0.567 | 0.539 | 0.506 | 0.466 | 0.411 | 0.333 | 0.228 | 0.088 | 0.0914 | 0.1244 | 0.2158 | 0.2116 (0.2110, three seeds) | 0.2166 |
 | wrapped 84 | 0.458 | 0.494 | 0.513 | 0.489 | 0.498 | 0.484 | 0.491 | 0.509 | 0.503 | 0.451 | 0.348 | 0.181 | 0.1146 | 0.1028 | 0.2174 | 0.2079 | 0.2087 |
 | tube 84 | 0.459 | 0.493 | 0.506 | 0.516 | 0.513 | 0.518 | 0.516 | 0.502 | 0.462 | 0.399 | 0.308 | 0.167 | 0.1076 | 0.1062 | 0.2138 | 0.2074 | 0.2016 |
 | hull 63 | 0.554 | 0.590 | 0.584 | 0.578 | 0.566 | 0.534 | 0.499 | 0.463 | 0.411 | 0.332 | 0.223 | 0.078 | 0.0893 | 0.1193 | 0.2086 | 0.2082 | 0.2147 |
@@ -157,16 +160,16 @@ order is the same in all three: on the wrapped faces and the tube the law of one
 
 **The three slopes 84 → 108 split into the fixed law and the drift [measured; the split is an identity]**: slope =
 [L_108(K_84) − L_84(K_84)]/24 (= V) + [(gump_108 − L_108(K_84)) − (gump_84 − L_84(K_84))]/24 (= drift), with the 84-cell
-laws pooled over two seeds (`fx.py vee f13:11 g84:w63 k84:w63`; anchors 18.141/23.3392, 17.5387/22.5405 ((6,0),(0,6)),
+laws pooled over two or three seeds (`fx.py vee o13:11 g84:w63 k84:w63`; anchors 18.141/23.3392, 17.5387/22.5405 ((6,0),(0,6)),
 17.3175/22.1557):
 
 | vessel | L_84(K_84) | L_108(K_84) | V | drift | slope (gump) |
 |---|---|---|---|---|---|
-| hull | 18.090 | 23.167 | 0.2115 | +0.0050 | 0.2166 |
+| hull (three seeds, `o13`) | 18.081 | 23.144 | 0.2110 | +0.0056 | 0.2166 |
 | wide wrapped (1,4),(0,28) | 17.465 | 22.455 | 0.2079 | +0.0005 | 0.2084 |
 | tube (1,12),(0,28) | 17.201 | 22.179 | 0.2074 | −0.0058 | 0.2016 |
 
-The laws at equal size separate the hull from both wrapped vessels (by 0.0036–0.0041); they do not separate the tube
+The laws at equal size separate the hull from both wrapped vessels (by 0.0031–0.0036); they do not separate the tube
 from the wide face. The drifts separate all three: the hull's law gains with size (the rim leaving the thin face),
 the wide face's barely moves (its thin rows rise, its ramp weakens), the tube's loses (its ramp weakens fastest).
 
@@ -259,9 +262,9 @@ ahead of the commits; the commits count). Clauses in order; **bold** = the main 
 - Block 21: 78 true (18.015), true (0.2156); 79 true (0.2087).
 - Block 22: 80 false (pooled tube 0.2074 below 0.2079), false (second seed 0.2055).
 - Block 23: 81 true (0.2053), true (0.2084 − 0.2056 = 0.0028).
-- Block 24: pending (third 84-cell hull seed).
+- Block 24: 82 true (0.2100), true (0.2110 − 0.2079 = 0.0031).
 
-Tally of the successor's decided clauses (blocks 10–23): 39 true, 20 false. The forecasts that carry the account
+Tally of the successor's decided clauses (blocks 10–24): 41 true, 20 false. The forecasts that carry the account
 (49, 54, 60, 71) held; those on tubes all failed.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
@@ -472,7 +475,7 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
 
 1. **The 84-cell laws with an independent stepper** (hull: `pk 13 SEED 3000000`, 12–25 min; wrapped (1,4),(0,28):
    `pkw 1 4 28 SEED 6000000`, 9–15 min), and V of each (`fx.py vee NAME:11`, `NAME:w63`): V(hull) − V(wrapped) =
-   0.0037 is the measured half of the rimmed–wrapped gap, and the two seeds of each scatter by ± 0.0009.
+   0.0031 is the measured part (about 40%) of the rimmed–wrapped gap; the hull's three seeds scatter by ± 0.0013.
 2. **Rule P end to end** (`fx.py pred`): its three slopes 0.2150, 0.2138, 0.2160 against 0.2119, 0.2147, 0.2166. The
    rule's choices that were fixed before its values: the floor 6, rows ≤ 5 from 63 cells, p_c = the lowest row with
    ≥ 2,000 counts. Varying the floor (5–8) moves the slope within 0.2097–0.2138 (first seeds).
