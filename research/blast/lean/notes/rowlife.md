@@ -1,0 +1,112 @@
+# Exponential lifetime, machine-checked: the line face of gump (Lean arm, agent `leanrow`, 2026-12-02)
+
+Source: `research/blast/b2free/PROOF.md` (Theorem 1, agent `b2free`), refereed on paper in
+`research/blast/ref-b2/REVIEW.md` (correct as stated for the closed-form chain; defect F1: L = 4 is not realised in
+the oracle's array torus). Files (all new): `mathlib/GumpMath/RowLifeDef.lean`, `RowLifeUpper.lean`,
+`RowLifePeierls.lean`, `RowLifeMain.lean`, `RowLifeQSD.lean`, `mathlib/AxiomsRowLife.lean`, `statements_rowlife.json`,
+this note.
+
+**What is now a theorem of Lean's kernel, about gump's own rule** (`Gump.step`, through the skin of `SkinDef.lean`):
+on a ring of L ≥ 5 cells of one orientation along a line of a {111} layer, over fresh coins with q = ρ1²ρ2 ≥ 4/5,
+every quasi-stationary law of the chain killed at the line's death has
+
+    L·ln(1/(2ε)) − ln((5/2)·L) − ln(4 ln 2 + 4·⌊L/2⌋·L·ln(1/q))  ≤  ln τ  ≤  L·ln(1/β),
+
+ε = 1 − q, β = (1 − ρ1)²(1 − ρ2), τ = E_μ T; and from the full line P(alive at t, dead at t + 1) ≤ (5/2)·L·(2ε)^L at
+every t, for every L ≥ 2. **The lifetime grows exponentially in L.** It is the first lower bound on a lifetime in the
+repository that the kernel has checked (until now: upper bounds and certified numbers at fixed sizes only).
+
+Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
+`[propext, Classical.choice, Quot.sound]` for 24 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
+Labels: **[proved]** = kernel-checked Lean theorem. Not refereed.
+
+## 1. The object (`RowLifeDef.lean`)
+
+`line L : Skin`: real cells p_j = (1, 2j, −2j), j < L; coins the three cells beneath each, (0, 2j−1, −2j) and
+(0, 2j, −2j−1) one layer in, (1, 2j−2, −2j−2) two layers in (coin 3j + k is the k-th cell beneath p_j); `red L` reduces
+a point modulo the single period (0, 2L, −2L) to the representative with 0 ≤ y < 2L. So `Skin.cfg x ω` is the
+configuration of the **whole lattice, periodic under (0, 2L, −2L)**, in which the line cells and the coins are as
+x and ω say and every other point is dead (the other two orientations of the layer, everything above, everything
+deeper). One generation is `Gump.step` on it, read at the line (`Skin.next`); the kernel is `Skin.P` with biases
+`bias ρ1 ρ2` (ρ1 for k = 0, 1; ρ2 for k = 2).
+
+**Which realisation, exactly.** This is the one-period quotient, the repair of `ref-b2` defect F1. It is not the
+oracle's array torus H = 2L: there, at L = 4, a coin two layers beneath p_{j+2} is the cell above p_j and the closed
+form fails (33,974 of 65,536 comparisons, `ref-b2/geom.py line 4 full`). Nothing here is claimed about array tori.
+
+| paper (PROOF.md §1) | Lean | |
+|---|---|---|
+| Lemma 1: x′_j = 1 ⟺ x[j−1] + x[j] + x[j+1] + b_j ≥ 4 | `line_step`: `step ((line L).cfg x ω) (lcell i) = decide (4 ≤ bit x ((i + L - 1) % L) + bit x i + bit x ((i + 1) % L) + (bit ω (3 * i) + bit ω (3 * i + 1) + bit ω (3 * i + 2)))` for `0 < L`, `i < L` | **[proved]** for every L ≥ 1 (paper: L ≥ 3) |
+| geometry: the 3L cells beneath are distinct, none on the line | `coinPt_inj`, and in `line_step` every one of the twelve neighbours is computed | **[proved]** |
+| (D) dry closed neighbourhood ⇒ dry next | `dry_stays` | **[proved]** |
+| (O) three heads and a live cell in the closed neighbourhood ⇒ alive | `open_lives` | **[proved]** |
+| independence of sites | `weight_heads` (P(all three heads at every cell of A) = q^|A|), `dead_set_le` (H) | **[proved]** |
+
+The proof of `line_step` computes the twelve neighbours of p_i: (0, ±2, ∓2) give p_{i±1} read modulo L, the three
+beneath are coins 3i, 3i + 1, 3i + 2 (`cfg_under`), and the other seven have (x, layer) different from every real
+cell's (1, 1) and every coin's (0, −1), (1, −3), which `red` preserves (`cfg_dead`). n ≤ 5, so B45/S345 is the
+threshold (`rule_le_five`).
+
+## 2. The Peierls bound, as an induction over time (`RowLifePeierls.lean`)
+
+**Abstract setting.** L sites (`ZMod L`), a finite state set σ with `live : σ → ZMod L → Bool`, a kernel
+P ≥ 0 and two hypotheses: (D) `P y x ≠ 0 → inE y i → dry x i` (`inE y i`: i − 1, i, i + 1 dry in y) and (H) for
+every S with no site in `inE y`, `∑ x, P y x * ind (∀ i ∈ S, dry x i) ≤ ε ^ S.card`.
+
+**What was changed on the way (the proof is the paper's, organised differently).** The paper builds a genealogy
+tree per outcome on path space and takes a union bound over encodings. Here no path space and no tree is built:
+
+1. `pal` (scanning lemma, the paper's Lemma 2 (a), (b) at one node): for one state y and a segment of n < L sites
+   whose two neighbouring sites are outside `inE y`, ε^(own sites) ≤ Σ over the segment's shapes of
+   ε^(own) · Π 1{parent is a maximal gap of y}. Shapes (`shapesF`) are generated left to right: an own site, or a
+   parent interior followed by min(r, 3) own sites (the "three own sites between parents" of Lemma 2 (b) is proved
+   inside `pal`: the site after a run of `inE` is outside it, the next is alive, the next has a live neighbour).
+2. `one_step`: from y, for pairwise disjoint arcs, P(all maximal gaps next) ≤ Π (shape sums in y), by (D) (the
+   arcs' end sites are outside `inE y`) and (H) on the union of their own sites.
+3. `bound_all`: **for every s and every list Γ of distinct arcs, P_{x₀}(every arc of Γ is a maximal gap at time s)
+   ≤ Π W_s(|γ|)**, W_0 = 0, W_{s+1}(m) = Tf(W_s)(m) (the shape sum with parent weights W_s(ℓ + 2)). Induction on s
+   with one generation at a time (`pow_succ` of the matrix). Families whose arcs overlap have probability 0
+   (`maxgap_overlap`); the parents of distinct arcs are distinct because their interiors are (`prodTerms_parents`).
+   This is the paper's Lemma 3 below the root, with its abstract trees folded into the recursion of W.
+4. `root_le` (**different from the paper**): the ring is cut at one site b outside `inE y` (one exists when y has a
+   live cell), so P(all dead next) ≤ ε · Σ_b (shape sum of the L − 1 sites after b). The paper instead reads the
+   ring from a chosen first parent. The cut costs a constant: the bound is ε·L·W_{t+1}(L − 1).
+5. `Wseq_gf` (Lemma 4): if u = εz < 1, Q = f/z², 1 − u − Qu³ > 0 and (1 + Q(1 + u + u²))/(1 − u − Qu³) ≤ 1 + f
+   (this is the paper's Ψ(f) ≤ f, rearranged), then Σ_{1 ≤ m ≤ N} W_s(m) z^m ≤ f for every s, N. Proved on partial
+   sums: P_{N+1} ≤ 1 + uP_N + Q(1 + u + u² + u³P_N) by a truncated Cauchy product (`sum_range_diag_flip`).
+6. `cert_fifth`: (z, f) = (1/(2ε), 5) is a certificate for 0 < ε ≤ 1/5 (Corollary 3).
+
+| paper | Lean (`RowLifeMain.lean`) | difference |
+|---|---|---|
+| Prop. 2 + Cor. 3: from the full line P(T = t) ≤ (2ε)^L (1 + L/4), every t ≥ 1 | `line_peierls : … (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (hL2 : 2 ≤ L) (t : ℕ) : ∑ y, (PL ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ 5 / 2 * L * (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L` | constant (5/2)·L instead of 1 + L/4 (the root cut, item 4); same rate |
+
+## 3. The quasi-stationary lifetime (`RowLifeUpper.lean`, `RowLifeQSD.lean`)
+
+| paper | Lean | difference |
+|---|---|---|
+| Thm 1′ (iii): 1 − λ ≥ β^L, ln τ ≤ L ln(1/β) | `lifetime_le` (every quasi-stationary law; τ ≤ β^{−L} and ln τ ≤ L·ln(1/β)) | same |
+| Thm 1′ (i): P(T ≤ n) ≤ nδ₁ | `dead_le`: P_full(dead at n) ≤ n·(5/2)L(2ε)^L | δ as above |
+| Lemma 5 (b): P_x(X_{s₀} = full) ≥ q^{s₀L}, s₀ = ⌊L/2⌋ | `reach_full` | same |
+| Thm 1′ (ii), first display | `lam_pow_ge`: `lam ^ (L / 2 + n) ≥ q^(L·(L/2)) * (1 - deadP n)` | same |
+| Theorem 1, lower bound, L ≥ 3: L ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ | `lntau_ge`, `line_lifetime`: for L ≥ 5, `L * log (1 / (2ε)) - log (5 / 2 * L) - log (4 * log 2 + 4 * (L / 2 : ℕ) * L * log (1 / q)) ≤ log (lifetime μ)` | L ≥ 5 (needed for (5/2)L(2/5)^L ≤ 1/4); second term worse by ≤ ln 10; third term at least as good |
+
+`line_lifetime` also gives the existence of a dominant quasi-stationary law (`exists_dominant`), so the bounds are not
+about an empty set; it assumes 0 ≤ ρ1, ρ2 < 1 (β > 0, hence λ < 1 and τ finite) and 4/5 ≤ ρ1²ρ2.
+
+## 4. Not proved here, not checked
+
+- The paper's exact constants (1 + L/4) and L ≥ 3: not yet (the root of item 4 is cruder; see the end of this note
+  for what was done after this section was written).
+- Theorem 2 (the kagome row over shared coins), Theorem 1′ with other certificates as named numbers (the general
+  certificate lemma `Wseq_gf` is there, the numbers 1.504 … 4.585 are not instantiated), Corollary 7, Proposition 6.
+- The limit statement liminf/limsup ln τ/L: it follows from `line_lifetime` but is not written as a limit.
+- Uniqueness of the quasi-stationary law (the paper quotes it; the bounds do not need it).
+- No referee has read these files. Definitions to read first: `RowLife.red`, `lcell`, `under`, `coinPt`, `line`,
+  `bias`, `PL`, `liveL`, `full`, `Peierls.inE`, `maxgap`, `shapesF`, `Tf`, `Wseq`.
+
+## Reproduce
+
+    cd research/blast/lean/mathlib
+    lake build GumpMath.RowLifeQSD        # builds RowLifeDef, Upper, Peierls, Main, QSD (a few minutes, < 2 GB)
+    lake env lean AxiomsRowLife.lean
+    cd .. && python3 statements.py --check

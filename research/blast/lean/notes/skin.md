@@ -366,7 +366,7 @@ interval. So the λ intervals of §4 and §9.3 are those of THE quasi-stationary
 | `ofTorus 1 0 1 2`, face | 56 | 39 | 17 | 0 | 1 |
 | `ofTorus 1 0 1 3`, face | 448 | 192 | 232 | 24 | 2 |
 | `ofHull 1 1`, face | 7 | 4 | 3 | 0 | 0 |
-| `ofTorus 1 0 1 4`, firewall | 3,577 | 912 | FWDN | FWUP | FWRK |
+| `ofTorus 1 0 1 4`, firewall | 3,577 | 912 | 2,182 | 483 | 3 |
 
 ### 9.5 Not done, not checked
 
