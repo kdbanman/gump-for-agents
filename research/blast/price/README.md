@@ -6,7 +6,7 @@ the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`,
 `fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
 follows ("The predecessor's account"), its numbers unchanged.
 
-## In brief (successor; state at 07:25 UTC; rows of `bR15`, `uR84`, second seeds pending)
+## In brief (successor; state at 07:40 UTC; rows of `uR84`, second seeds, `pkr2` pending)
 
 1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
    ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
@@ -27,7 +27,11 @@ follows ("The predecessor's account"), its numbers unchanged.
 3. **Predictions, frozen before computing (rule P = the drift set to zero: the thin rows of the next smaller face).**
    P84 = **17.974** (gump 18.141 ± 0.005: −0.167); P108 = **23.091** (gump 23.3392 ± 0.0099: −0.248); **slope
    (P108 − P84)/24 = 0.2132 against gump's 0.2166: within 0.01 (forecast 40%: true; off by −0.0034)**. From the
-   63-cell face alone: 22.879, slope 0.2044 (false). The deficits are the drift, as they must be.
+   63-cell face alone: 22.879, slope 0.2044 (false). **With the living rows re-measured (another seed, ten times
+   longer: the rule unchanged; P108c frozen in block 13)**: P84' = 17.997 (−0.144; `fx.py pred 11 b13 11`), P108c =
+   **23.214 (−0.126; forecast 60 true)**, slope **0.2174 against 0.2166 (+0.0008)**. The short runs' living rows were
+   0.01 low in θ at x = 0.2–0.25. So the rule's deficit is a steady −0.13 to −0.14 per size step (two steps from 63
+   cells: 23.038, −0.30), and **the slope comes out to 0.001**; the level is low by one step's drift.
 4. **The drift [measured]: only the thin rows still move.** At equal density θ(x) has converged by 63 cells for
    x ≥ 0.2 (63 → 84 → 108 within ± 0.005). Thin rows rise by +0.03 per row (45 → 63) and **+0.014 (63 → 84, x = 0.07–0.12;
    forecast 51 true)**; the small rows too (q(5) = 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84). The thin part of Σθ/A:
@@ -113,7 +117,7 @@ down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055)
 0.310, 0.324), 44 **true** (rim 1.015/1.022, inner 1.326/1.346), 45 **true** (0.527 → 0.483). Block 10: 46 false
 (17.974, −0.167), true, true; 47 false (22.879), true, true; 48 **true** (23.091, −0.248), true, true; 49 **true**
 (0.2132), false (0.2044); 50 false (17.250, −0.289), true; 51 true (+0.014), false. Block 11: 52 true (22.102 < 22.5405), false (−0.439); 53 **true** (0.2021, −0.0066); 54 **true** (0.0111 > 0), **true**
-(|0.0111 − 0.0079| = 0.0032); 55 true (+0.024 over 6 ≤ p ≤ 10; rows 6, 7 below 2,000 counts, read from rule P's rows); 56 pending.
+(|0.0111 − 0.0079| = 0.0032); 55 true (+0.024 over 6 ≤ p ≤ 10; rows 6, 7 below 2,000 counts, read from rule P's rows); 56 false (rows reach p = 16), **true** (+0.009 at x = 0.15–0.19); 60 **true** (23.214, −0.126), true.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
 
