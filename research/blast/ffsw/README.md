@@ -138,49 +138,35 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
 - **The estimator is unbiased in practice**: at 63 cells its five versions agree with plain running of the same chain,
   13.1564 ± 0.0130 (`data/brute_1_4_21_L5_s51.txt`), within 0.4, 1.0, 1.9, 0.4 and 0.5 combined errors; at 84 cells the
   nine replications pool to 17.352 ± 0.043 against gump's 17.3175 ± 0.0031.
-- **The 96- and 108-cell rows lie above gump**: 108 cells 22.455 ± 0.178 against 22.1557 (+0.30; replications 22.81,
-  22.53, 22.52, 21.96; `ffsw 1 16 36 ffsphi 42 4 5 0.40533,0.43402 8000000 200000 13 10 0.75`,
-  `data/ffsphi_1_16_36_L5_s42_phi10.txt`): three high and one low, the shape a right-skewed rate gives when a
-  replication's basin holds about one death's worth of exposure (4.1 × 10⁹ lane-generations against τ = e^22.16 =
-  4.2 × 10⁹), so its error and its gain (10.9 nominal) are not to be trusted.
-- **The 96-cell rerun** (eight replications, seed 51; `data/ffsphi_1_17_32_L5_s51_phi9.txt`): 19.82, 19.67, 19.80,
-  20.52, 19.69, 19.84, 20.02, 19.61, mean 19.872 ± 0.102. All twelve replications pooled by the ln of the mean rate:
-  **19.932 ± 0.080**, +0.19 ± 0.08 above gump and +0.31 ± 0.13 above the chain's own plain running (19.62 ± 0.10). In
-  the same regime at 63 cells (about 5 deaths' worth a replication) blocks of twelve replications are unbiased this
-  way (+0.005 ± 0.016, scatter 0.093; from the 400-replication run below), so the remainder is a 2.4-error
-  excursion or something specific to 96 cells: [not resolved].
-- **The settings are not what lifts them:** the 84-cell tube with the 96-cell settings (PHIA 12, PHI0 9, M 200,000;
-  eight replications) reads 17.408 ± 0.046, +0.091 ± 0.046 (forecast 34: within two errors, 75%; true at 1.96). With
-  the earlier 84-cell tube rows the splitting estimates there pool to 17.378 ± 0.031 (+0.061 ± 0.032), while plain
-  running of the same chain on that tube gives 17.326 ± 0.081 (153 deaths, Result 9): [measured] at most a small
-  excess at 84 cells.
-- **[measured] Why: a replication that holds few deaths' worth of exposure reads ln τ too high, though its rate is
-  unbiased.** 400 replications each at 63 cells (`ffsw 1 4 21 ffsphi 401 400 5 0.40564,0.43454 5000 20000 7 4 0.5`
-  and seed 501 with G0 = 1000; `data/ffsphi_1_4_21_G*.txt`) against the chain's plain running 13.1564 ± 0.0130: with a
-  basin of about 5 deaths' worth (G0 = 5,000) the mean of ln τ̂ is 13.247 ± 0.021 (+0.091) and the ln of the mean rate
-  13.172 ± 0.018 (+0.015); with about 1 death's worth (G0 = 1,000) 13.614 ± 0.057 (+0.46) and 13.173 ± 0.040 (+0.017).
-  The scatter of one replication is 0.41 and 1.15, and the excess of the mean of ln τ̂ is about half its square (Jensen).
-  The 96- and 108-cell replications hold about 5.5 and 1 deaths' worth (2.0 × 10⁹ and 4.1 × 10⁹ lane-generations
-  against τ ≈ 3.7 × 10⁸ and 4.2 × 10⁹), so their mean ln τ̂ is expected about 0.1 and 0.4 high, and four replications
-  also underestimate the scatter (0.26 and 0.36 seen, about 0.4 and 1.1 expected). Rule for any splitting row: size the
-  basin to tens of deaths' worth, or report the ln of the mean rate over many replications.
-- **[measured] The chain is gump at 96 cells; the splitting row is not.** Plain running of the same chain on the 96-cell
-  tube (the basin of the 96-cell q-paths, `ffsw 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 …`: 100 deaths in
-  64,867,143 generations × 512 lanes, exposure counted as 512 × (generations − 232)) gives ln τ = 19.62 ± 0.10 against
-  gump's 19.7405; the splitting row is 0.55 ± 0.17 above that. So the excess of the 96-cell row is the estimator's.
-  On the 84-cell tube four plain runs of the chain (the death movies, the two q-path seeds, the commitment table: 552
-  deaths) pool to 17.308 ± 0.043 against gump's 17.3175.
-- **The 96-cell row is 0.43 ± 0.13 above gump's 19.7405** (replications 20.05, 19.86, 20.40, 20.38; `ffsw 1 17 32
-  ffsphi 41 4 5 0.40533,0.43402 4000000 200000 12 9 0.75`, `data/ffsphi_1_17_32_L5_s41_phi9.txt`). With an error
-  taken from four numbers (3 degrees of freedom) a t of 3.3 has p = 0.046, so this is a two-sigma-like excursion or a
-  bias, undecided. What a replication holds (`python3 research/blast/ffsw/qskew.py NPZ PHIA PHI0 N …`,
-  `data/qskew.txt`): with the runs' own basins (Φ ≥ PHIA) the spread of q among crossing states is C = 5–6 at 63
-  cells and 16–40 on the 84-cell tube, so a replication's N crossing states act as n_eff = N/C = E/(τ·E_d[q]) ≈ 150 to
-  10⁴ independent ones: root-level scatter 0.01–0.08 in ln τ and no skew; the measured scatters (0.10–0.15 at 84 cells)
-  are mostly the stages'. At 96 cells n_eff ≈ (2.0 × 10⁹/e^19.74)/E_d[q] ≈ 5.5/0.3 ≈ 18, i.e. a scatter of about 0.24
-  (seen: 0.26) and a skew bias of a few hundredths: **the root-level heavy tail does not explain +0.43.** Two checks
-  are running: the 96-cell q-paths count deaths by plain running of the same chain (100 deaths, ± 0.1: is the chain
-  at 96 cells gump?), and a rerun with twelve replications (is the estimator biased there?).
+- **The 96- and 108-cell rows read high, and why [measured].** First 96-cell row: 20.173 ± 0.131 (replications
+  20.05, 19.86, 20.40, 20.38; `ffsw 1 17 32 ffsphi 41 4 5 0.40533,0.43402 4000000 200000 12 9 0.75`); 108 cells:
+  22.455 ± 0.178 against 22.1557 (22.81, 22.53, 22.52, 21.96; `ffsw 1 16 36 ffsphi 42 4 5 0.40533,0.43402 8000000
+  200000 13 10 0.75`).
+  - *The chain is gump there.* Plain running of the same chain on the 96-cell tube (the basin of the 96-cell q-paths,
+    `ffsw 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 …`: 100 deaths in 64,867,143 generations × 512 lanes,
+    exposure counted as 512 × (generations − 232)) gives 19.62 ± 0.10 against gump's 19.7405; on the 84-cell tube four
+    plain runs of the chain (the death movies, the two q-path seeds, the commitment table: 552 deaths) pool to 17.308 ±
+    0.043 against 17.3175.
+  - *A replication that holds few deaths' worth of exposure reads ln τ too high, though its rate is unbiased.* 400
+    replications each at 63 cells (`ffsw 1 4 21 ffsphi 401 400 5 0.40564,0.43454 5000 20000 7 4 0.5` and seed 501 with
+    G0 = 1000; `data/ffsphi_1_4_21_G*.txt`) against the chain's plain running 13.1564 ± 0.0130: with a basin of about 5
+    deaths' worth (G0 = 5,000) the mean of ln τ̂ is 13.247 ± 0.021 (+0.091) and the ln of the mean rate 13.172 ± 0.018
+    (+0.015); with about 1 death's worth (G0 = 1,000) 13.614 ± 0.057 (+0.46) and 13.173 ± 0.040 (+0.017). The scatter
+    of one replication is 0.41 and 1.15, and the excess of the mean of ln τ̂ is about half its square (Jensen). The
+    96- and 108-cell replications hold about 5.5 and 1 deaths' worth (2.0 × 10⁹ and 4.1 × 10⁹ lane-generations against
+    τ ≈ 3.7 × 10⁸ and 4.2 × 10⁹), so their mean ln τ̂ is expected about 0.1 and 0.4 high. Rule for any splitting row:
+    size the basin to tens of deaths' worth, or report the ln of the mean rate over many replications.
+  - *The 96-cell rerun* (seed 51, eight replications; `data/ffsphi_1_17_32_L5_s51_phi9.txt`): 19.82, 19.67, 19.80,
+    20.52, 19.69, 19.84, 20.02, 19.61, mean 19.872 ± 0.102. All twelve pooled by the ln of the mean rate: **19.932 ±
+    0.080**, +0.19 ± 0.08 above gump and +0.31 ± 0.13 above the chain's plain running. In the same regime at 63 cells
+    blocks of twelve replications are unbiased this way (+0.005 ± 0.016, scatter 0.093), so the remainder is a
+    2.4-error excursion or something specific to 96 cells [not resolved].
+  - *Not the settings:* the 84-cell tube with the 96-cell settings (PHIA 12, PHI0 9, M 200,000, eight replications)
+    reads 17.408 ± 0.046 (+0.091 ± 0.046; forecast 34 true at 1.96 errors).
+  - *Not the spread of the crossing states:* with the runs' own basins (Φ ≥ PHIA) the spread of q among crossing states
+    is C = 5–6 at 63 cells, 16–40 on the 84-cell tube and 47 at 96 (`python3 research/blast/ffsw/qskew.py NPZ PHIA PHI0
+    N …`, `data/qskew.txt`), so a replication's crossing states act as n_eff = N/C ≈ 150 to 10⁴ independent ones
+    (708 at 96 cells): root-level scatter 0.01–0.08 and no skew. The replication scatter (0.10–0.4) is the stages'.
 - **It buys nothing at 63 cells and a factor of about 3 in variance at 84** (the 3–6 of three replications is within the noise; twelve replications give 2.8 ± 1.2; Result 6 bounds it by 2.8). The reason is in the last column: the
   stored states of the deaths descend from a few hundred to a thousand crossing states, about as many as the deaths
   plain running meets in the same basin run (399–426 at 63 cells, 12–24 at 84). From a crossing state the outcome is
