@@ -107,3 +107,28 @@ Fixed at 06:15 UTC, before the new runs are read: the threshold of the geometric
 0.2020 per cell (0.1955–0.2087 for q ∓ its error) at G0 = 3, 0.2185 (0.207–0.230) at G0 = 4, 0.2436 at G0 = 2
 (the one-unit and two-unit retreats are the flicker of the leading edge, not die-backs); 71% of the die-back term at
 the root comes from retreats larger than any observed, so the number rests on the geometric continuation.
+
+## 2026-12-02 06:52 UTC (successor of b2drift; before `ruin.py` exists or has been run on anything)
+
+Scores of the block above that need no new run (`python3 lundberg.py 3 ../../scratch/blast/b2drift/tail12_*.txt`,
+SWEEP.md §5 Result 3): H1 HIT (0.2008 per cell pooled, within 0.01 of 0.2018). H4 HIT (sd of the six one at a time
+0.0092 > 0.008). H2, H3: scored when the six loop² 16 runs are complete.
+
+New estimator, defined here before it is written: **the ruin curve of the front**, ψ(x) = P(the front of an empty
+band retreats to r ≤ r_0 − x before it advances to r ≥ r_0 + a), r_0 its position in a state drawn from the free
+front after a burn-in; same chain, tube, coins and front as `skin.py tail` (r = largest s carrying a live face
+cell; wall s < 3). Measured by fixed-effort splitting at the levels x = 1, 2, …, K (exact, unbiased for ψ; no tilt,
+no model of the tail). Its local slope −d ln ψ/dx tends to κ* (Cramér–Lundberg) whatever the correlations of the
+increments. Pre-registered read-out: κ*_R = least-squares slope of −ln ψ̂(x) over x = 10 … 20 units of s on the
+loop² 12 tube (2,2),(0,D) (60–120 cells), a = 3 units, per cell = /6; error from the scatter of ≥ 4 independent
+replications. On the surrogate tube (1,1),(0,D): slope over x = 8 … 20 units.
+
+R1. Loop² 12: κ*_R per cell within 0.01 of 0.2018 (lifetime slope). Probability 0.45.
+R2. Loop² 12: κ*_R per cell above 0.2118. Probability 0.40. (Below 0.1918: 0.15.)
+R3. Loop² 12: κ*_R per cell within 0.005 of ffsw's static band price 0.2130. Probability 0.35.
+R4. Loop² 12: κ*_R per cell below the compound-model value 0.2008 (die-backs that come in bursts over several
+    generations make long retreats likelier than independent one-generation jumps). Probability 0.40.
+R5. Surrogate (1,1): κ*_R per unit of length within 0.05 of 0.70 (cloned 0.72 ± 0.03, compound 0.69–0.70).
+    Probability 0.65.
+R6. Loop² 12: the local slope of −ln ψ̂ over x = 2 … 6 units exceeds that over x = 10 … 20 by more than 0.01 per
+    cell (the ruin curve bends down towards its asymptote). Probability 0.55.
