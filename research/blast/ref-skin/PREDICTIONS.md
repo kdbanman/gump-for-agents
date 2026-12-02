@@ -21,3 +21,9 @@ under the other faces; +0.004 +- 0.007 against gump's 9.8177 +- 0.0036) at the r
   0.011 from gump's 9.8177: **inside +-0.05 (60%): true; inside +-0.15 (85%): true.**
 - F2: one lane of 2048 unchanged for the last 1,000 generations and alive for all 120,000 (a frozen face): **true**
   (forecast 25%).
+- F3 (06:31 UTC, `clife.py run 9 3 120000 12`, `clife_R9d3.out`): ln tau(C, d = 3) = 10.5875 +- 0.0094, i.e. +0.770
+  from gump, +0.60 from column A's d = 3 (+0.169): **"in [+0.10, +0.30]" (55%): false; "above +0.30" (25%): true.**
+
+## 3. 2026-12-02 06:32 UTC, before the d = 2 run
+
+- F4: ln tau(C, d = 2) − 9.818 > +1.0 (column A at d = 2: +0.342): **55%**; > +0.6: **80%**.
