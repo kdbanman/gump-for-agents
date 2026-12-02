@@ -26,7 +26,7 @@ WIN="3-8 5-10 6-10" XS="5 8 10" python3 summary.py 6 \
   "gump: band, two real fronts (bg12)::$H/bg12.band3" "gump: independent pairs (g12+g12L)::$H/g12.pair3,$H/g12L_*.pair3" \
   "chain band a=6::$H/b12.band6" "chain pairs a=6::$H/c12.pair6" > results/bands12.txt
 {
-WIN="3-8 5-9 6-10 8-12 9-13 10-13" XS="8 10 12 13" python3 summary.py 6 \
+WIN="3-8 5-9 6-10 8-12 9-13 10-14" XS="8 10 12 13 14" python3 summary.py 6 \
   "chain: c12 (starts 20..100)::$H/c12.a3" "chain: c12L (starts 20..280)::$H/c12L_*.a3" \
   "chain: c12 + c12L::$H/c12.a3,$H/c12L_*.a3" "chain: c12L no barrier::$H/c12L_*.a0" "chain: c12L ladder starts::$H/c12L_*.a3ladder" \
   "gump: g12 (starts 20..100)::$H/g12.a3" "gump: g12L (starts 20..280)::$H/g12L_*.a3" "gump: g12 + g12L::$H/g12.a3,$H/g12L_*.a3" \
