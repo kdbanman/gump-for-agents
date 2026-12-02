@@ -599,6 +599,17 @@ _Last updated 2026-11-14 by the lead._
   writing `research/audit/REVIEW-zoo-q-rows.md` and `research/audit/zooq/`. Owed on return: the lead's check, a
   notebook entry, the rows' grades and the count.
 
+  **11:14 UTC 2026-12-02: the Fable allowance ran out about 07:30 UTC and reset at 11:00; what that did.** The
+  account's Fable window reached its limit before the weekly reset (the lead cannot read the figure from this
+  session; the other session was spending to a target by the owner's word to it). The skin rebuild and the strips
+  review, both Fable agents, were cut off mid-report; the machine restarted at 11:07 UTC; nothing on disk was
+  lost. Both agents were resumed at about 11:12 UTC to finish their reports from the rows they have, due 12:00 UTC.
+  The audit of Z13 and Q4 (an Opus agent) had finished at 07:29 and is now checked by the lead and recorded: Z13
+  corrected (14 finite, 3 finite beside a still line, 19 lines, 1 sheet; period 22 is not a wire period), Q4
+  stands and its counting step is proved; notebook entry of 2026-12-02; ledger 219 claims: A 110, B 95, C 13, D 1.
+  Since the reset the pace is moderate again: the two resumed agents, then the record, the comment on pull request
+  39, the merge, Version 21 of the overview; no new big pushes.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,

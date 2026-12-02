@@ -4508,3 +4508,61 @@ ALL PASS, ALL NOTICED.
 
 **Recorded.** CLAIMS SG36, SG41 and SG27 reworded as above and raised from C to A (SG27: A for the counts and the
 divider; the negative stays a sample). The ledger now has 15 rows at C.
+
+## 2026-12-02: two older single-code claims audited: what the 37 settled states are (Z13, corrected), and that birth at 3 breaks confinement (Q4, partly proved)
+
+A second agent audited two more rows that rested on one agent's code, with its own stepper and its own lifts.
+Report: `research/audit/REVIEW-zoo-q-rows.md`; code and outputs: `research/audit/zooq/`.
+
+**The stepper.** **[measured]** `python3 research/audit/zooq/validate.py` (3 s): 20 of 20 runs agree with
+`oracle.step` at every generation (gump and four birth-at-3 rules); three wrong rules and the edge-sharing
+neighbourhood each diverge at generation 1. `controls.py`: the exactness tests reject wrong orbits. The lead
+re-ran both: PASS.
+
+**Z13, the 37 settled states of period 9 to 52. Stands, with two corrections and one precision.** The states are
+read as data from `research/audit/shape3/zombie_states.txt`.
+- **[proved by exact check]** All 37 have the stated period on the auditor's stepper and on `oracle.step`
+  (`python3 research/audit/zooq/z13.py`, 3 s). The tori are (1,3,12) for 15 states, (1,4,12) for 20, (1,5,15) and
+  (2,2,8) for one each. The earlier entry also names (1,4,15); no state comes from it.
+- **[proved]** None needs the walls: the orbits are identical with no walls at all. This is true of every state
+  inside a slab, by T2, not only of these 37.
+- **[proved by exact check]** 14 lift whole to finite objects of free space. The auditor lifted 13 itself, each an
+  exact orbit on the oracle in a padded box and one-to-one onto the slab's orbit; for state 23 it checked the
+  producer's `C52.33a` (period 52 on the oracle, an image of it projects onto state 23 phase by phase)
+  (`python3 research/audit/zooq/objcheck.py`, 13 s; re-run by the lead).
+- **Correction 1: three of the "wires" are not oscillating lines.** In states 11, 12 and 24 the oscillator is a
+  finite catalogued object (P16.15a, P13.22a, P22.20a), exact alone on the oracle; only a still line wraps the
+  torus. So period 22 is not a wire period.
+- **[proved by exact check]** 19 states have a moving part that is an infinite line, periodic along one short
+  vector of the torus, with periods 9, 11, 13, 16 and 19. Each line is an exact orbit on the oracle
+  (`python3 research/audit/zooq/wireoracle.py`, 2 s; re-run by the lead).
+- **Correction 2: one sheet, not two.** Only state 27 is a sheet. State 13's moving part is a period-9 line that
+  is exact on its own; what closes only on the torus is its 17-cell still stator.
+- **Precision on the twist.** The mirror twist of the period-48 state holds for its 28-cell moving part: phase
+  t + 24 is phase t under (x,y,z) ↦ (z,y,x), with no translation, the only symmetry found over 48 point
+  operations, 12 translations and 48 time shifts (`python3 research/audit/zooq/symsearch.py 27 --moving`). The
+  whole 40-cell state is not symmetric, because of a 12-cell still life beside it.
+- **The count now:** 14 finite, 3 finite beside a still line, 19 lines, 1 sheet: 37.
+- **[measured, weak]** That the 19 lines and the sheet have no finite lift rests on searches only. The auditor's
+  own searches found none, and its segment search fails its positive control on state 23, so this negative stays
+  at grade C.
+
+**Q4, birth at 3 breaks confinement. Stands; part of it is now proved.**
+- **[proved]** T2's counting step fails exactly at min B = 3: a dead cell one layer outside a {111} half-space
+  can see 3 live cells inside it, and never more. A 3-cell witness gives a birth outside the half-space under
+  all seven birth-at-3 rules tried and none under gump (`python3 research/audit/zooq/q4.py`, 54 s; the lead
+  re-ran it and read the witness lines).
+- **[measured, on `oracle.step` with the rule's sets]** Random soups of 6³ cubes at density 0.4 outgrow their
+  diagonal hull by 36 to 52 doubled units in 37 to 60 generations under B3, B34, B35, B345, B36, B37 and B3456
+  with survival 345, still growing when stopped; under gump no seed ever exceeds its hull. On a torus a 12-layer
+  {111} vacuum slab beside a soup is reached to its middle layer within 10 to 20 generations under every
+  birth-at-3 rule and stays empty to generation 40 under gump (`python3 research/audit/zooq/q4gap.py`, 2 s;
+  re-run by the lead).
+- **Not every seed grows.** One cube and the 12 faces at a vertex are still under all rules; a closed cube of
+  side 3 grows without bound under B34, B345 and B3456 and stops after crossing its hull by 2 to 6 doubled units
+  under B3, B35, B36 and B37.
+- Not checked: the phase study's torus numbers as first stated; other survival sets; growth past 60 generations.
+
+**Recorded.** CLAIMS Z13 reworded and raised to A for the exact parts (C for the negative); Q4 reworded and
+raised to A. Ledger: 219 claims, A 110, B 95, C 13, D 1. The site's tile for the 37 states now reads 19 lines,
+3 finite beside a still line, 1 sheet.

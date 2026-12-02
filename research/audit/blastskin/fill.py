@@ -9,6 +9,7 @@ collect.py computes from rows.txt, so that the review's numbers are the rows'.  
   {D:tag} {D8:tag}     ln tau minus gump's on the same vessel (84 cells: minus the anchor), errors in quadrature
   {DI:tag} {DI8:tag}   84 cells: minus the independent control only (this directory's gump rows and the lead's)
   {P1:tag} {P1C:tag}   death from one cell (cut descents kept / left out);  {DIPS:tag} {DEADL:tag} d ln against gump
+  {Z:tag} {Z8:tag}     Delta over its error;  {CHIF:tag} chi2 of the faces' death counts about their mean
   {DQ:tag} {DQ8:tag}   63 cells: ln tau minus the project's 13.633 +- 0.001;  {CUT:tag} {OTH:tag} see the code
   {POP:tag} {CHI:tag} {CHI8:tag} {GEN:tag} {FRZ:tag} {SET:tag} {HAZ:tag}
   {DX:tag|ctl}         ln tau of tag's watched face minus ln tau of ctl over all its faces
@@ -66,6 +67,9 @@ def tok(m):
     if x in ('D', 'D8', 'DI', 'DI8'):
         d = C.delta(pool, p, a8, x.startswith('DI'))
         return pm(d[0], d[1], True) if d else '(no control)'
+    if x == 'CHIF':                       # the faces' death counts against their mean, chi2 on (faces - 1)
+        d = p['d'][:p['nf']]; mu = sum(d) / len(d)
+        return f'{sum((v - mu) ** 2 / mu for v in d):.1f}'
     if x in ('Z', 'Z8'):                  # Delta over its error
         d = C.delta(pool, p, a8); return f'{d[0] / d[1]:.1f}'
     if x in ('DQ', 'DQ8'):                # 63 cells only: against the project's 13.633 +- 0.001 instead of this directory's control

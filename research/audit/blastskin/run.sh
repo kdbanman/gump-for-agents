@@ -7,6 +7,8 @@
 #       generation at gump's own density (dens/dens_R<R>.txt, or the file in DENS) unless the options say otherwise;
 #       SK_M=<darts> for darts.
 #   Each run appends ONE line to rows.txt: tag, the plan (region, groups key:cells:bias), the last RES line, the AGE bins.
+#   (ROWS=<file> sends the line elsewhere: use it to re-run a row as a check without touching rows.txt, then
+#    python3 research/audit/blastskin/collect.py <file>)
 #   The full output stays in research/scratch/audit_skin/out/<TAG>_s<SEED>.txt (a RES line every REPORT generations).
 #   sh research/audit/blastskin/run.sh table                       collect.py: every number of the review
 #   sh research/audit/blastskin/run.sh all                         every row, with its seed and length (the record of what was run)
@@ -15,7 +17,7 @@ A=research/audit/blastskin; S=research/scratch/audit_skin
 mkdir -p $S/out $A/dens
 [ -x $S/sk ] && [ $S/sk -nt $A/sk.c ] || gcc -O3 -march=native -o $S/sk $A/sk.c -lm
 line() {   # TAG SEED FILE: one line for rows.txt
-  python3 - "$1" "$2" "$3" <<'EOF' >> research/audit/blastskin/rows.txt
+  python3 - "$1" "$2" "$3" <<'EOF' >> ${ROWS:-research/audit/blastskin/rows.txt}
 import sys
 tag, seed, f = sys.argv[1:]
 L = [l.strip() for l in open(f) if l.strip()]

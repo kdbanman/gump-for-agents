@@ -29,7 +29,7 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 | d = 3 | +0.169 ± 0.008 / +0.295 ± 0.023 | A: {D:A9_d3} / {D:A11_d3}; 8: {D8:S9_d3} / {D8:S11_d3} / {D8:S13_d3} | **stands**; 84 cells is new |
 | d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: {D:A9_d4} / {D:A11_d4} / {D:A13_d4}; 8: {D8:B9_d4} / {D8:B11_d4} / {D8:B13_d4} | **stands with a correction**: their rows are reproduced; the excess is not zero (0.3% at 45 cells, 2% at 63, their +0.016 was it) and grows with the face |
 | d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | 63 cells: {D:A11_d5} (A), {D8:B11_d5} (8) | **stands** at 63 cells (zero to ± 0.005) |
-| 84 cells (not measured by them) | | A, d = 4: {D:A13_d4}. 8: d = 4 {D8:B13_d4}, d = 5 {D8:B13_d5}, d = 6 {D8:B13_d6} | **new**: four layers are not enough in the eight-face chain, and five or six are no better; column A does not decide |
+| 84 cells (not measured by them) | | A, d = 4: {D:A13_d4}. 8: d = 4 {D8:B13_d4}, d = 5 {D8:B13_d5}, d = 6 {D8:B13_d6} | **new**: in the eight-face chain four layers are not enough ({Z8:B13_d4} errors), and five and six still leave 3 to 4% ({Z8:B13_d5} and {Z8:B13_d6} errors; {Z8:B13_d56} pooled); column A does not decide |
 | bias ± 0.01 at d = 4 changes nothing | 45: +0.003, +0.001 ± 0.004; 63 (+0.01): +0.019 ± 0.021 | 45: {D:A9_d4m}, {D:A9_d4p}; 63: not run | **stands** (45 cells); ± 0.05 moves ln τ by under 0.01 (section 4) |
 | death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | {P1:A9_d4} / {P1:A11_d4} against {P1:gump_R9} / {P1:gump_R11} | **stands** at 45 cells; at 63 cells 0.006 lower, 1.5 errors |
 | the wrapped face agrees | +0.003 ± 0.005 / +0.029 ± 0.023 | {D:T45_L4} / {D:T63_L4} | **does not stand**: their 45-cell reference holds settled hulls that never die |
@@ -50,8 +50,8 @@ and the tail grows with the face. With d real layers under every face of the hul
 0.3% at 45 cells, 2% at 63 and 6% at 84: **a growing excess is seen**, at {Z8:B9_d4}, {Z8:B11_d4} and {Z8:B13_d4}
 errors from zero. **At 84 cells four layers are not enough; five leave {D8:B13_d5}** ({Z8:B13_d5} errors from zero;
 {DI8:B13_d5} against controls that owe nothing to the session under review), **six leave {D8:B13_d6}**
-({Z8:B13_d6} errors): the fifth and sixth layers are not shown to be enough either (the two pooled:
-{D8:B13_d56}). The claim's own column A at 84 cells, with a fifth of the deaths, reads {D:A13_d4} and does not
+({Z8:B13_d6} errors): neither a fifth nor a sixth real layer restores gump's lifetime there (the two pooled:
+{D8:B13_d56}, {Z8:B13_d56} errors). The claim's own column A at 84 cells, with a fifth of the deaths, reads {D:A13_d4} and does not
 decide between zero and the eight-face value.
 
 ## What was claimed
@@ -160,7 +160,9 @@ against the independent control is given beside it. Seeds at the smaller sizes: 
 | **A, d = 4** [A13_d4] | 234 | {N:A13_d4} | {L:A13_d4} | **{D:A13_d4}** | {DI:A13_d4} |
 
 Seeds: B13_d4 χ² {CHI8:B13_d4}, B13_d5 {CHI8:B13_d5}, B13_d6 {CHI8:B13_d6}, A13_d4 {CHI:A13_d4}, gump
-{CHI8:gump_R13}. The eight faces' death counts against their mean: χ² on 7 of 10.0 (gump), 13.7 (S13_d3), 3.4 (B13_d4), 17.1 (B13_d5, two seeds; the highest of any row here) and about 7 (B13_d6). `settled` and
+{CHI8:gump_R13}. The eight faces' death counts against their mean, χ² on 7: {CHIF:gump_R13} (gump), {CHIF:S13_d3} (S13_d3),
+{CHIF:B13_d4} (B13_d4), {CHIF:B13_d5} (B13_d5), {CHIF:B13_d6} (B13_d6); at 63 cells {CHIF:gump_R11} (gump), {CHIF:S11_d3}
+(S11_d3), {CHIF:B11_d4} (B11_d4), {CHIF:B11_d5} (B11_d5); at 45 cells {CHIF:gump_R9}, {CHIF:S9_d3}, {CHIF:B9_d4}. `settled` and
 `frozen` are 0 in all of them. Hazard by the hull's age: section 6.2.
 
 **Reading of the 84-cell rows** [measured]:
@@ -176,9 +178,9 @@ Seeds: B13_d4 χ² {CHI8:B13_d4}, B13_d5 {CHI8:B13_d5}, B13_d6 {CHI8:B13_d6}, A1
   minus five {DD8:B13_d4|B13_d5}, five minus six {DD8:B13_d5|B13_d6}, four minus six {DD8:B13_d4|B13_d6}. The pool of
   five and six reads {L8:B13_d56} ({N8:B13_d56} deaths): {D8:B13_d56} above the anchor, {DI8:B13_d56} above the
   independent control.
-- Plainly: **at 84 cells a fifth real layer is not shown to be enough, nor a sixth**. Both rows sit above every
-  control; neither is three errors from the anchor by itself; together they are {Z8:B13_d56} errors from it. The
-  excess falls with depth more slowly than at 63 cells, where the fifth layer already gives {D8:B11_d5} (four layers
+- Plainly: **at 84 cells a fifth real layer is not enough at the 3% level, nor is a sixth**. Both rows sit above
+  every control: the five-layer row {Z8:B13_d5} errors from the anchor, the six-layer row {Z8:B13_d6}, the two
+  together {Z8:B13_d56}. The excess falls with depth more slowly than at 63 cells, where the fifth layer already gives {D8:B11_d5} (four layers
   there minus five: {DD8:B11_d4|B11_d5}, no control entering).
 - What could make this wrong: the three controls (this chain's gump {L8:gump_R13}, `nb.c` 18.137 ± 0.009, the
   project's 18.141 ± 0.005) are three programs and agree; the coin rows and the gump rows of this directory are
@@ -370,7 +372,8 @@ biases are this directory's densities (0.4301, 0.4094, 0.4149, … by depth unde
 - "Four real layers give gump's rate" is true to 0.3% at 45 cells. At 63 cells there is an excess of 2%
   ({D8:B11_d4}; {DD8:B11_d4|B11_d5} against the five-layer row with no control entering): their own +0.016 ± 0.012
   was it. At 84 cells the eight-face chain is {D8:B13_d4} off [measured].
-- At 84 cells a fifth and a sixth real layer are not shown to restore gump's lifetime ({D8:B13_d5}, {D8:B13_d6}).
+- At 84 cells a fifth and a sixth real layer do not restore gump's lifetime either ({D8:B13_d5}, {D8:B13_d6};
+  {Z8:B13_d56} errors pooled).
   The depth needed for a given accuracy grows with the face, and for the faces the blast report cares about (108
   and 135 cells) a four-layer skin is not shown to be gump; the trend says it is not [conjectured].
 - "A finite Markov chain for each face" is not what was measured. The chain that agrees at 45 and 63 cells keeps
@@ -388,9 +391,9 @@ Bearing on the owner's note on isolation (`docs/OWNER-JOURNAL.md`, "The isolatio
 nothing is left", measured at 63 cells). At 63 cells this review agrees: the six central cells as coins change
 nothing ({D8:B11_d5}). At 45 cells the same six cells, four layers down, lengthen every face's life by 0.3% (five
 errors). At 84 cells the rows here read {D8:B13_d6} with six coins six layers under every face and {D8:B13_d5} with 36
-coins five layers down: an indication, at two errors or so for each row, that on the larger hull the faces are not
-quite deaf to the centre. New, not explained, and to be taken as an indication only; CLAIMS X4 has +0.027 ± 0.038
-at the same size with coins under one face.
+coins five layers down ({Z8:B13_d6} and {Z8:B13_d5} errors from zero, {Z8:B13_d56} pooled): on the larger hull the
+faces are not quite deaf to the centre. New, from one program, not explained; CLAIMS X4 has +0.027 ± 0.038 at the
+same size with coins under one face, which neither confirms nor contradicts it.
 
 ## Not checked
 
