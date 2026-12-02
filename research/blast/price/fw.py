@@ -184,7 +184,7 @@ def cmd_tab(Rs):
         m = mv(H2)
         print('   x=p/A   m(x)=E[p\']/A   v(x)=Var[p\']/A   rows')
         for row in m:
-            if abs(row[0] * 20 - round(row[0] * 20)) < 0.5 / A * 20 * 0.999 and row[0] * A % 1 == 0 and int(round(row[0] * A)) % max(1, A // 15) == 0:
+            if int(round(row[0] * A)) % max(1, A // 15) == 0:
                 print(f'   {row[0]:.3f} {row[1]:.4f} {row[2]:.4f} {row[3]:.3g}')
         if D['H4'] is not None:
             H4 = D['H4']; lamA = D['lamA']; L1 = int(math.floor(0.305 * A + 0.5))
