@@ -60,7 +60,8 @@ theorem line_hyps {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤
     (∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE liveL y i) →
       ∑ x, PL ρ1 ρ2 y x * ind (∀ i ∈ S, dry liveL x i) ≤ ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ^ S.card) := by
   have hL : 0 < L := NeZero.pos L
-  refine ⟨fun x y => by exact_mod_cast (line L).P_nonneg (bias_nonneg h1 h2) (bias_le_one h1' h2') x y, ?_, ?_⟩
+  refine ⟨fun x y => by
+    simp only [PL]; exact_mod_cast (line L).P_nonneg (bias_nonneg h1 h2) (bias_le_one h1' h2') x y, ?_, ?_⟩
   · intro y x hP i hi
     have hP' : (line L).P (bias ρ1 ρ2) y x ≠ 0 := fun h => hP (by simp [PL, h])
     obtain ⟨ω, hω⟩ := (line L).exists_of_P_ne_zero hP'
@@ -80,7 +81,8 @@ theorem line_hyps {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤
     have hlive : ∀ k ∈ S', nbLive L y k := fun k hk => by
       obtain ⟨i, hi, rfl⟩ := mem_image.mp hk; exact nbLive_of y i (hS i hi)
     have key := dead_set_le hL h1 h1' h2 h2' y S' hS' hlive
-    rw [hcard, ← P_mul] at key
+    have hPm := P_mul (line L) (bias ρ1 ρ2) y (fun z => if ∀ i ∈ S', z.testBit i = false then 1 else 0)
+    rw [hcard, ← hPm] at key
     have hg : ∀ x : St L, ind (∀ i ∈ S, dry liveL x i) =
         (((if ∀ i ∈ S', (x : ℕ).testBit i = false then 1 else 0 : ℚ)) : ℝ) := by
       intro x
@@ -124,7 +126,9 @@ theorem line_peierls {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 
       5 / 2 * L * (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L := by
   set ε : ℝ := ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)
   have hε : 0 < ε := by simp only [ε]; exact_mod_cast (by linarith : (0 : ℚ) < 1 - ρ1 ^ 2 * ρ2)
-  have hε5 : ε ≤ 1 / 5 := by simp only [ε]; push_cast; exact_mod_cast (by linarith : 1 - ρ1 ^ 2 * ρ2 ≤ (1 : ℚ) / 5)
+  have hε5 : ε ≤ 1 / 5 := by
+    simp only [ε]; rw [show (1 / 5 : ℝ) = ((1 / 5 : ℚ) : ℝ) by norm_num]
+    exact_mod_cast (by linarith : 1 - ρ1 ^ 2 * ρ2 ≤ (1 : ℚ) / 5)
   obtain ⟨hden, hcert⟩ := cert_fifth hε hε5
   have hz : 0 < 1 / (2 * ε) := by positivity
   have hW := Wseq_le hε.le hz (by norm_num) hden hcert (t + 1) (L - 2)
