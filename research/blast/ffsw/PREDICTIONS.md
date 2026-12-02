@@ -219,3 +219,8 @@ against the 12.64 seen.
     rows at both sizes: 40%. Median generations in middle values = 3 for both seeds: 70%.
 | 36. 84 cells, second seed within 1.5 combined errors, row by row | 80% each | population/Φ 2.8 vs 2.8 **true**; one clone 22.6 vs 22.5 **true**; death share 4.2 vs 4.3 **true**; 16-clone bust 270 ± 68 vs 135 ± 60: 1.50 errors, **at the edge**; exact committor e^−8 84 ± 14 vs 61 ± 11 **true** (1.3) |
 | 36. median middle generations = 3 for both seeds (84 cells) | 70% | **true** (3 and 3) |
+
+## Block 16 (08:23 UTC; twelve more replications each of the 84-cell L-test, seeds 23 (L = 4) and 24 (L = 5))
+
+37. Pooled over 24 replications each: four layers minus five on (1,4),(0,28) in [+0.03, +0.13]: **70%**; four layers
+    minus gump's 17.5387 above +0.04: **75%**; five layers within ± 0.04 of 17.5387: **75%**.
