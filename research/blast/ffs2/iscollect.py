@@ -13,10 +13,12 @@ for f in sys.argv[1:]:
         t = l.split()
         if t and t[0] == "ISSETUP": hdr = " ".join(t[t.index("window"):t.index("classes")])
         if t and t[0] == "TILT": hdr += " tilt " + (" ".join(t[1:]) or "none")
-        if t and t[0] == "ISREP":
+        if t and t[0] == "SELSETUP": hdr = " ".join(t[t.index("K"):])
+        if t and t[0] in ("ISREP", "SELREP"):
             d = {t[i]: float(t[i + 1]) for i in range(2, len(t) - 1, 2)}
-            nu.append(d["nu"]); secs.append(d["secs"]); dQ += d["deathsQ"]; dP += d["deathsP"]; md += d["main_deaths"]; me += d["main_expo"]
-            mx = max(mx, d["maxshare"]); fr.append(d["falls_rate"])
+            nu.append(d["nu"]); secs.append(d["secs"]); md += d["main_deaths"]; me += d["main_expo"]
+            dQ += d.get("deathsQ", d.get("scored", 0)); dP += d.get("deathsP", 0)
+            mx = max(mx, d["maxshare"]); fr.append(d.get("falls_rate", 0.0))
     n = len(nu)
     if n < 2: print(f, "fewer than 2 replications"); continue
     m = sum(nu) / n; sd = math.sqrt(sum((x - m) ** 2 for x in nu) / (n - 1)); se = sd / math.sqrt(n)

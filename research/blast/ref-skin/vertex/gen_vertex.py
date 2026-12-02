@@ -103,7 +103,7 @@ theorem xv_face : xv % 2 ^ hFace 5 ≠ 0 := by decide +kernel
 x + y + z = 3): the firewall event "depths 1 to 3 all dead" has not happened. -/
 theorem xv_layer1 : (xv >>> {face}) % 2 ^ {len(layer1)} ≠ 0 := by decide +kernel
 theorem hFace5 : hFace 5 = {face} := by decide +kernel
-theorem layer1_cells : ∀ i, {face} ≤ i → i < {face + len(layer1)} → d111.dot ((ofHull 5 4).cell i) = 3 := by
+theorem layer1_cells : ∀ i < {face + len(layer1)}, {face} ≤ i → Gump.Dice.d111.dot ((ofHull 5 4).cell i) = 3 := by
   rw [hK]; decide +kernel
 
 /-- Hence (as in `ofHull_lambda_one`) every dominant quasi-stationary law of the face chain has λ = 1 by this state
