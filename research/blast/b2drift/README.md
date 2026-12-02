@@ -16,14 +16,19 @@ The PI's test: is a tube's price per unit length the Cramér–Lundberg root κ*
    `python3 lundberg.py 2 ../../scratch/blast/b2drift/tail16_*.txt`): 0.2030 (0.1983 … 0.2079; one at a time 0.2027 ±
    0.0053) against the loop² 16 price 0.2072 (54–84 cells). More than a third (loop² 16) to a half (loop² 12) of the
    die-back term at the root is the geometric law continued beyond the largest die-back seen.
-3. **New: the ruin curve** ψ(x) = P(front retreats x units before advancing a = 3), by fixed-effort splitting
-   (`ruin.py`; no tilt, no tail model; its slope tends to κ*). Forecasts R1–R6 frozen first (PREDICTIONS.md, commit
-   3cd12b4). Stepper: `ruin.py fast` (cell-major numpy, 30× faster), validated against `reference/oracle.py`, every
-   step lifted with its coins, 1000 generations × 3 lanes on (2,2),(0,10) and (4,0),(0,6), negative controls fail
-   (`data_ruin_validate.txt`; the predecessor's `skin.py validate` re-run too). Runs in progress (`run_ruin.sh A`:
-   gump loop² 12, eight replications of M = 5000; `run_ruin.sh B`: surrogate (1,1)).
-   First surrogate replication (`python3 ruin.py dice 1 1 110 5000 25 3 1`): slope 0.57 per unit over x = 8 … 20,
-   local slopes 0.24 to 0.92 over 5-unit windows: one replication is noisy (ancestors collapse to ~10 by level 20).
+3. **New: the ruin curve** ψ(x) = P(front retreats x units before advancing a = 3) (`ruin.py`; SWEEP.md §7; its slope
+   tends to κ* with no model of the increments). Forecasts R1–R10 frozen first (PREDICTIONS.md). Stepper:
+   `ruin.py fast`/`plain` (`FastSkin`, cell-major numpy), bit-exact against `reference/oracle.py` with every step
+   lifted with its coins, 1000 generations × 3 lanes on (2,2),(0,10) and (4,0),(0,6), negative controls fail
+   (`data_ruin_validate.txt`; the predecessor's `skin.py validate` re-run too).
+   - Surrogate tube (1,1) [measured, splitting, 11 replications]: slope of −ln ψ over x = 8…20 units = 0.665 ± 0.022
+     per unit (0.630 ± 0.029 from ln of the mean ψ); over 4…25: 0.668 ± 0.013; lifetime slope 0.674 at D = 14→16,
+     cloned κ* 0.72 ± 0.03. `python3 ruinsum.py 3 8 20 ../../scratch/blast/b2drift/s2/ruin_d11_*.txt`.
+   - Gump: splitting collapses to one ancestor by level 4–8 (ffsw's obstruction); not usable. Plain counting
+     (`run_plain.sh`, 20000 free fronts × 140 generations a run; `python3 compound.py 3 3 …/plain12_*.txt`), two runs:
+     local slope of −ln ψ per cell 0.266, 0.235, 0.197, 0.201, 0.189, 0.179 ± 0.024 over 3-unit windows from 6–18 to
+     36–48 cells, i.e. FALLING below the tube price 0.2018 [interim; ten more runs queued]. Profile behind the free
+     front: the face 2–3 units behind it is over-full (0.56, 0.54 against 0.515), relaxing by 5 units.
 
 ## Results (first task)
 
