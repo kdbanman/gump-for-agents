@@ -211,3 +211,4 @@ Scored 09:57 UTC on one loop² 13 run (`X1=6 X2=14 python3 compound.py 6 6 …/p
 (1,3),(0,10)): R16 HIT, weakly (front 0.2021 ± 0.0055 per cell over 18–42 cells, above loop² 12's 0.1956 ± 0.0014 by
 1.2σ). The fronts' order 12 < 13 < 16 follows the lifetimes; girth 6 breaks it at these depths (R17 MISS stands).
 Re-read 10:10 UTC on two loop² 13 runs: 0.1992 ± 0.0052 per cell over 18–42 cells; R16 still a weak HIT (0.7σ).
+Re-read 10:30 UTC on six loop² 16 runs: front 0.2053 ± 0.0022 per cell over 24–60 cells; R8 MISS and R9 HIT stand.

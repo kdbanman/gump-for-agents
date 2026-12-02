@@ -316,7 +316,7 @@ Readings:
 - Per unit of s (6 cells): κ_R = 1.174 ± 0.008 against the lifetime slope 1.210 (0.2016–0.2020 per cell). Per cell:
   0.1956 ± 0.0014 against 0.2018. The test of the brief ("within 0.01 per cell of 0.2018") passes numerically, but the
   difference, 0.0062 per cell, is 4.5 standard errors: the free front of gump is cheaper to sweep back than the
-  measured tubes are to kill. At loop² 16 the same comparison agrees: front 0.2064 ± 0.0030, tubes 0.2072 (§7.7).
+  measured tubes are to kill. At loop² 16 the same comparison agrees: front 0.2053 ± 0.0022, tubes 0.2072 (§7.7).
 - On the surrogate the same comparison agrees with nothing fitted (§7.3). The assumption that fails on gump is
   that tubes of 84–108 cells die by sweeping: ffsw's committor study shows the 84-cell tube dies by a boom and bust
   of the whole face (median peak 62 of 84 cells, then empty within about 6 generations): a flash, not a sweep.
@@ -383,17 +383,17 @@ The fast stepper passed the oracle on (4,0),(0,6), (6,0),(0,4) and (1,3),(0,10) 
 | tube | cells a unit | runs | front: slope of −ln ψ per cell (window) | local slopes per cell | band (two fronts) | fresh/free at 1, 2 units | compound κ* | lifetime price |
 |---|---|---|---|---|---|---|---|---|
 | (2,2) loop² 12 | 6 | 14 | **0.1956 ± 0.0014** (18–48 cells) | 0.267, 0.236, 0.196, 0.196, 0.195 (6–18 … 30–42) | 0.205 ± 0.003 | 0.49, 0.58 | 0.2028 ± 0.0006 | 0.2016–0.2020 (84–108), 0.2044 (54–84) |
-| (4,0) loop² 16 | 12 | 4 | **0.2064 ± 0.0030** (24–60 cells) | 0.248 (12–36), 0.206 (24–48), 0.197 ± 0.010 (36–60) | 0.213 ± 0.002 | 0.14, 0.28 | 0.1987 ± 0.0015 | 0.2072 (54–84 cells) |
+| (4,0) loop² 16 | 12 | 6 | **0.2053 ± 0.0022** (24–60 cells) | 0.248 (12–36), 0.205 (24–48), 0.200 ± 0.008 (36–60) | 0.213 ± 0.002 | 0.14, 0.24 | 0.1988 ± 0.0015 | 0.2072 (54–84 cells) |
 | (6,0) girth 6, loop² 36 | 18 | 2 | 0.1854 ± 0.0009 (18–54 cells); 0.167 ± 0.003 (36–72) | 0.177 (18–54), 0.179 (36–72; 9 events at 72) | 0.152 ± 0.001 | 0.010 (21 events), — | 0.198 (G0 = 1; flicker) | wide line 0.2087 (63–126 cells) |
 | (1,3) loop² 13 | 3 | 2 | **0.1992 ± 0.0052** (18–42 cells; a = 6 units = 18 cells, wall 12 units) | 0.243 (12–24), 0.197 (18–36), 0.207 ± 0.007 (24–42) | 0.203 ± 0.005 | 0.76, 0.70 at 1, 2 units (3, 6 cells) | — | 0.2060 (57–75 cells) |
 
 Readings:
-- The fronts' exponents follow the girths' order at loop² 12 < 13 < 16 (0.1956, 0.1992, 0.2064), as the tubes'
+- The fronts' exponents follow the girths' order at loop² 12 < 13 < 16 (0.1956, 0.1992, 0.2053), as the tubes'
   prices do (0.2044, 0.2060, 0.2072 at 54–84 cells), with three times the spread.
-- The loop² 16 front's exponent equals the loop² 16 tubes' price (0.2064 ± 0.0030 against 0.2072, measured on
+- The loop² 16 front's exponent equals the loop² 16 tubes' price (0.2053 ± 0.0022 against 0.2072, measured on
   tubes of 54–84 cells); the loop² 12 front's is 0.006 below its tubes' price; the front is cheaper for the tighter
-  girth by 0.011 ± 0.003 per cell at 24–48 cells, the direction of the lifetimes (0.0028 at 54–84 cells, 0.0054
-  against the long loop² 12 tubes). So the conjecture holds at loop² 16 within 0.001 and fails at loop² 12 by 0.006
+  girth by 0.009 ± 0.003 per cell at 24–48 cells, the direction of the lifetimes (0.0028 at 54–84 cells, 0.0054
+  against the long loop² 12 tubes). So the conjecture holds at loop² 16 within 0.002 (1σ) and fails at loop² 12 by 0.006
   (4σ), on tubes of the sizes measured.
 - The wider the front, the more its free state differs from a fresh cut: a fresh edge is pushed back one unit half
   as often (loop² 12), a seventh as often (loop² 16), 1/150 as often (girth 6). The leading unit of the free front
