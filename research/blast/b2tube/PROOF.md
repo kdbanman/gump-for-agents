@@ -105,7 +105,9 @@ from u = "all X alive". Then for every t ≥ 0
 to each is x_X; Lemma A with f_j = f. ∎ `python3 gameup.py 40` (25 s): the recursion of this section on the 4096
 states and 24 × 24 distinct actions, every number an int64 upper bound at scale 2⁻²⁸ with products rounded up
 (the float64 version `game.py 4 40` agrees to the digits printed; `gameup.py --mc` checks the tables for two
-fixed outsides against a direct simulation). 1 − V̄_t falls by 0.697 per two generations, so the bound says
+fixed outsides against a direct simulation, within 2σ; `gameup.py --brute` recomputes V_1, V_2, V_3 at 40 random
+states by brute force over all 1024 outside patterns with neighbour counts taken straight from `geom.py`: V_1
+equals the exact Fraction, the largest difference is 2·10⁻¹⁶). 1 − V̄_t falls by 0.697 per two generations, so the bound says
 "alive at time ≈ 5.5·ln L with probability ½" (for instance P(T_ext > 20) ≥ 1 − 0.9591^{⌊L/4⌋}: 0.985 at L = 400)
 and no more: each segment is alone against a worst-case outside, and against it a 12-cell segment dies at rate
 0.18 per generation. An exponential bound needs segments that reseed each other, which is what S asks for.
@@ -227,7 +229,7 @@ d/dv of the right side vanishes at v² = v + 1, v = φ, with value (φ − 1)/(�
 
 *Step 5 (closing the ring).* Under the condition, with G = G^{(t−1)} and g = g_{t−1} ≤ g*:
 
-    Σ_{D eroded} ε^{n−|D|} w_{t−1}(D) ≤ εⁿ + Σ_{D ≠ ∅} ε^{n−|D|} Π_{runs} G_{|I|}.
+    Σ_{D eroded} ε^{n−|D|} w_{t−1}(D) ≤ εⁿ + Σ_{∅ ≠ D ≠ Z_n} ε^{n−|D|} Π_{runs I of D} G_{|I|}.
 
 Every non-empty D ≠ Z_n has a run; choosing the first site k of one of its runs and reading the ring from k
 gives a word (run, gap)^r of total length n, r ≥ 1, so the last sum is at most

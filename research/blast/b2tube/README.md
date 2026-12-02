@@ -47,7 +47,8 @@ statement S(u, T, H, ε), an unconditional logarithmic bound, and the evidence f
 4. **[computed, float64] How strong an adversary is, exactly, at 12 cells** (`python3 game.py 4 30`, 30 s): from
    the best start, P(empty at T = 10) = 0.684 against the optimal adaptive outside, 0.287 against the best
    one-step-myopic one, 0.047 with a dead outside, 0.007 with a live one; asymptotic rates 0.165, 0.06, 0.013 per
-   generation. Checked: `python3 gameup.py --mc` (dead and alive outsides against simulation, within 2σ).
+   generation. Checked: `python3 gameup.py --mc` (dead and alive outsides against simulation, within 2σ) and
+   `python3 gameup.py --brute` (14 s; brute force over all 1024 outside patterns at 40 random states: agreement to 2·10⁻¹⁶).
    `data/game_w5.txt` holds the 15-cell game as far as it ran.
 5. **[computed, float64] A one-step monotone comparison does not exist at 9 cells** (`python3 onestep.py 3`,
    4 min): for blocks of 3 units the best set H found certifies "block in H between neighbours in H stays in H
