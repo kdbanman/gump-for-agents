@@ -241,6 +241,18 @@ Blast of 2026-12-02 (Fable, xhigh; launched 04:12 UTC; all stop by 08:45 UTC, `r
 lines): ffs af2bc6dad3beceb41 · ffs2 a76574c982c525c87 · ffsw a08e3d24c45635c9d · b2tube a4c13cf123c954fda ·
 b2drift a975af69ce630657b · b2free aae28bc6513bae648 (I called it `b2glue` in State; its directory is `b2free`) ·
 four a39389159d4057615 · leanskin ad84369954ce09e69 · rh a42bd6219ccbe3132.
+Second wave (Opus, xhigh; successors continue in the same directories from the READMEs): ffsw-successor
+aea6ef5e9d371a9e8 (05:35, to 09:30) · ffs-successor a367fdd28473a513a (05:37, to 09:40: the trigger's anatomy and
+importance sampling over the coins) · ffs2-successor (05:45, to 09:40: the same on the second code) · ref-b2 (05:45,
+to 09:30: b2free's theorems, then b2tube's and b2drift's).
+05:35–05:45 hand-backs: `ffsw` (2093218): splitting gains nothing on wrapped faces (clones share their fate: boom
+then bust; coins cannot act for 1–2 generations); FOUR layers are NOT enough on the 63-cell wrapped face
+(+0.067 ± 0.009; five and six −0.006 ± 0.013); an immortal still life exists. `ffs` (3198e9c): forward flux valid at
+45, 63; 84 cells d = 4 18.153 ± 0.068; cannot reach 108; **a death starts with a one-generation fall made by the
+coins drawn 3–4 generations earlier (redraw test), and P(death | fall) hardly depends on size**. `ffs2` (c5b4a03):
+independent code; d = 4 −0.001 ± 0.006 at 45, +0.026 ± 0.020 at 63; same wall. `b2free` (3994c78): Theorems 1, 2
+(exponential lifetime of a line / a kagome row of gump's rule over coins, coin density ≥ 0.93 / 0.96), Corollary 7
+(finite-size criterion), Proposition 6 (no-go); at gump's densities these rows are subcritical.
 
 Second-phase Lean agents (Opus): lean-thickness a4e16ed4e4f3a8c9b · lean-link a27ca9c827a98f418.
 
