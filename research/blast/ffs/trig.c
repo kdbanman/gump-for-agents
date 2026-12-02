@@ -13,6 +13,8 @@
  *       TRIG_MIX="3,7,...": transplant variants mixM: in every eligible lane (its own state at t - k), l's real cells of
  *       the depth classes in the bit mask M (bit d = depth d under the watched face, d = 0..3; bit 4 = depth >= 4, the other faces' real
  *       layers) replace the lane's own; fresh coins; TRIG_OWNX batches. mix3 = l's face and layer 1 on other baths; mix31 = all.
+ *       TRIG_NFLIP=f: also f replays (TRIG_OWNX batches each) of l's own state with one uniformly drawn face cell
+ *       inverted, and f with one layer-1 cell inverted (variants flipF_<cell>, flipL_<cell>), fresh coins.
  *       TRIG_UNTIL=epoch: end the basin run at that time (END line as usual); output is flushed after every replayed fall.
  *       TRIG_MIXC=1: the classes are instead 0 = face and layer 1 at rim distance dmo = 0, 1 = face and layer 1 with
  *       dmo >= 1, 2 = depths 2-3, 3 = deeper (dmo = least depth under the other seven faces).
@@ -98,9 +100,11 @@ static int cgrp[4096];       /* group of coin i: 4, 5 or 6 (= depth >= 6) */
 static int mixmask = 0, *mcell, nmcell;    /* transplant: l's real cells whose depth class is in mixmask go into every eligible lane */
 static int mixc = 0;          /* TRIG_MIXC=1: classes by rim: 0 = face and layer 1 with dmo = 0 (the outer band), 1 = face and layer 1 with dmo >= 1, 2 = depths 2-3, 3 = deeper */
 static int dclass(int c) { if (mixc) return dep0[c] <= 1 ? (dmo[c] == 0 ? 0 : 1) : dep0[c] <= 3 ? 2 : 3; return dep0[c] <= 3 ? dep0[c] : 4; }       /* 0 face, 1, 2, 3; 4 = depth >= 4 (the other faces' real layers) */
+static int flipcell = -1;     /* >= 0: in own replays, this cell's state is inverted in every lane before the first step */
 static int replay(long t, int l, int k, int own, int lagfresh, int depfresh, int allfresh, const uint8_t *elig, int *nel) {
   memcpy(a, sring_[(t - k) % KR], (size_t)(n + 1) * W * 8);
   if (own) bcast_cells(sring_[(t - k) % KR], rcell, nreal, l);
+  if (own && flipcell >= 0) { u64 *x = a + (size_t)flipcell * W; for (int w = 0; w < W; w++) x[w] = ~x[w]; }
   else if (mixmask) { nmcell = 0; for (int i = 0; i < nreal; i++) if (mixmask >> dclass(rcell[i]) & 1) mcell[nmcell++] = rcell[i];
     bcast_cells(sring_[(t - k) % KR], mcell, nmcell, l); }
   static int ok[NL]; for (int m = 0; m < NL; m++) ok[m] = own ? 1 : elig[m];
@@ -133,6 +137,7 @@ int main(int argc, char **argv) {
   int NRP = getenv("TRIG_NRP") ? atoi(getenv("TRIG_NRP")) : 0, FSUB = getenv("TRIG_FSUB") ? atoi(getenv("TRIG_FSUB")) : 1, CTRL = getenv("TRIG_CTRL") ? atoi(getenv("TRIG_CTRL")) : 1;
   int OWNX = getenv("TRIG_OWNX") ? atoi(getenv("TRIG_OWNX")) : 1, FULLV = getenv("TRIG_FULLV") ? atoi(getenv("TRIG_FULLV")) : 1;
   if (getenv("TRIG_MIXC")) mixc = atoi(getenv("TRIG_MIXC"));
+  int NFLIP = getenv("TRIG_NFLIP") ? atoi(getenv("TRIG_NFLIP")) : 0;
   int mixv[8], nmix = 0; if (getenv("TRIG_MIX")) { char buf[64]; strncpy(buf, getenv("TRIG_MIX"), 63); buf[63] = 0; for (char *t = strtok(buf, ","); t && nmix < 8; t = strtok(0, ",")) mixv[nmix++] = atoi(t); }
   int KS[16], nks = 0; { char buf[64]; strncpy(buf, getenv("TRIG_KS") ? getenv("TRIG_KS") : "3,4,5", 63); buf[63] = 0; for (char *t = strtok(buf, ","); t && nks < 16; t = strtok(0, ",")) KS[nks++] = atoi(t); }
   for (int q = 0; q < nks; q++) if (KS[q] > KR) { fprintf(stderr, "lookback > KR\n"); return 2; }
@@ -199,6 +204,10 @@ int main(int argc, char **argv) {
           for (int q = 0; q < nmix; q++) { int ss = 0, nn = 0; mixmask = mixv[q];
             for (int xx = 0; xx < OWNX; xx++) { ss += replay(t, l, k, 0, -1, -1, 1, elig, &ne); nn += ne; }
             mixmask = 0; printf("RP %llu %ld %d %d mix%d %d %d\n", (unsigned long long)seed, t, l, k, mixv[q], ss, nn); }
+          for (int q = 0; q < 2 * NFLIP; q++) {      /* TRIG_NFLIP: single-cell perturbations of l's state (face cells, then layer-1 cells) */
+            int c = q < NFLIP ? fcells[urand(A)] : lcell[1][urand(nlc[1])]; int ss = 0, nn = 0; flipcell = c;
+            for (int xx = 0; xx < OWNX; xx++) { ss += replay(t, l, k, 1, -1, -1, 1, elig, &ne); nn += ne; }
+            flipcell = -1; printf("RP %llu %ld %d %d flip%s_%d %d %d\n", (unsigned long long)seed, t, l, k, q < NFLIP ? "F" : "L", c, ss, nn); }
           if (!FULLV) continue;
           for (int J = 1; J <= k; J++) { s = replay(t, l, k, 1, J, -1, 0, elig, &ne); printf("RP %llu %ld %d %d own_lag%d %d %d\n", (unsigned long long)seed, t, l, k, J, s, ne); }
           for (int D = 4; D <= 6; D++) { s = replay(t, l, k, 1, -1, D, 0, elig, &ne); printf("RP %llu %ld %d %d own_d%d %d %d\n", (unsigned long long)seed, t, l, k, D, s, ne); }
