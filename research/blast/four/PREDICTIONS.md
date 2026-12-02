@@ -81,3 +81,9 @@ r_3 = −0.03, r_4 = +0.03.
 
 18. Signs in gump: r_1 < 0 < r_2: **80%**. r_1 in [−0.65, −0.25]: **50%**. r_2 in [+0.13, +0.43]: **50%**.
     |r_3| and |r_4| both ≤ 0.10: **60%**.
+
+## Block 6 (written 05:03 UTC, before batch 5)
+
+19. The core of layer 3 hears ONLY layers 1 and 2 (it reads coins at every neighbour in layers 3, 4, 5:
+    "3-3:3-5:0:3") while everybody reads it as it is: Δ smaller than when it hears everything except layers 1 and 2
+    ("3-3:1-2:0:3", batch 3): **60%**; Δ ≤ +0.08: **55%**.
