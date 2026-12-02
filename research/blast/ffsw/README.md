@@ -424,28 +424,28 @@ The brief's alternatives, against the findings above:
   +0.33 to +0.57 in ln τ [conjectured from the per-branching ratios at 63 cells], four to seven times the 0.085 at
   stake at 120 cells.
 - **A shallower skin (L = 4)** lets coins reach the face one generation sooner, but it is not gump (Result 2: +0.067
-  at 63 cells, +0.077 at 84). **A deeper skin (L = 6)** has the same two coin-free generations as L = 5 (the face at
+  at 63 cells, +0.086 at 84). **A deeper skin (L = 6)** has the same two coin-free generations as L = 5 (the face at
   t+3 reads layers 0–6 of t, and layer 6 is a coin layer for both) and hides more. Neither changes the obstruction,
   which is not the delay but the spread C of q among the states a coordinate cannot tell apart.
 - **Splitting on what precedes the boom** needs a coordinate that reads the breath in layers 2–4 two to three
-  generations before the over-full face. Its ceiling is the exact committor's row of Result 6 (≤ 127 at 63 cells and
-  ≤ 61 at 84 for θ = e^−8, with C = 7–13 there because q rises by e^2–e^4 in single generations): tens, not the 10³
+  generations before the over-full face. Its ceiling is the exact committor's row of Result 6 (≤ 127, 61–84, 70–78 at
+  63, 84, 96 cells for θ = e^−8, with C = 7–13 there because q rises by e^2–e^4 in single generations): tens, not the 10³
   that the 120-cell question needs; and the populations, cluster scores and look-ahead faces leave 2.8 e-folds of
   scatter in exactly that range (Result 5).
-- **Importance sampling of the coins, the one exact idea left [a uniform tilt now closed by measurement]:** (tilt the coin bias of layers 5–6
-  towards dense during a breath, carry the likelihood ratio). It is exact; the weight's second moment per tilted
-  generation is (1 + δ²/(p(1−p)))^(2A), e.g. 5.6 for δ = 0.05 at 84 cells, so it can pay only if a tilt of a few
-  generations raises the breath's frequency by more than that; nobody has measured how dense the coins under a breath
-  are. **Measured since: the coins under a death are ordinary** (`ffsw 1 4 21 cpath 221 4000000 5 0.40564,0.43454
-  1000 STATES` keeps the real layers and the coins drawn with them for the 31 states before each of 1,000 deaths;
-  `python3 research/blast/ffsw/cpath.py STATES 0.40564,0.43454`; `data/cpath_1_4_21.txt`): at every j = 0 … 8
-  generations before the boom the densities of both coin layers are within 0.10 standard deviations of ordinary (error
-  0.032), and the information they carry about the death is 0.018 nats, against 0.009 for pure noise. [measured] So a
-  uniform tilt of the coins cannot raise the death rate by more than a few percent [the e^(information) heuristic];
-  the breath is made by the real layers out of ordinary coins. The same table shows the run-up as an alternation in
-  the real layers 1–4: −0.15, +0.30, −0.05, −0.45 standard deviations at j = +4, +3, +2, +1, then +2.8 to +0.7 at the
-  boom — a period-two swing that grows into the over-full face. And path-space samplers of the dice (`research/blast/noisy/`, `split-hull/`), which reached ± 0.010 on the
-  84-cell hull face with about a thousand replications, limited by a heavy-tailed law of single replications.
+- **Importance sampling of the coins** (tilt the coin bias of layers 5–6 towards dense during a breath and carry the
+  likelihood ratio) is exact, but the weight's second moment per tilted generation is (1 + δ²/(p(1−p)))^(2A), e.g. 5.6
+  for δ = 0.05 at 84 cells, so it can pay only if the coins under a breath are denser than ordinary. **They are not**
+  (`ffsw 1 4 21 cpath 221 4000000 5 0.40564,0.43454 1000 STATES` keeps the real layers and the coins drawn with them
+  for the 31 states before each of 1,000 deaths; `python3 research/blast/ffsw/cpath.py STATES 0.40564,0.43454`;
+  `data/cpath_1_4_21.txt`): at every j = 0 … 8 generations before the boom the densities of both coin layers are
+  within 0.10 standard deviations of ordinary (error 0.032), and the information they carry about the death is 0.018
+  nats, against 0.009 for pure noise. [measured] So a uniform tilt cannot raise the death rate by more than a few
+  percent [the e^(information) heuristic]; the breath is made by the real layers out of ordinary coins. The same table
+  shows the run-up as an alternation in the real layers 1–4: −0.15, +0.30, −0.05, −0.45 standard deviations at j = +4,
+  +3, +2, +1, then +2.8 to +0.7 at the boom — a period-two swing that grows into the over-full face.
+- **Path-space samplers of the dice** (`research/blast/noisy/`, `split-hull/`) reached ± 0.010 on the 84-cell hull face
+  with about a thousand replications, limited by a heavy-tailed law of single replications; they change what is
+  sampled (the dice), not the coins of this chain, and were not tried here.
 
 **Bearing on the owner's note about isolation (`docs/OWNER-JOURNAL.md`, 2026-11-15) [measured].** The lifetime of a
 wrapped face does not care whether layers 5 and below are rule or coins (five real layers are gump to ± 0.025 at 84
