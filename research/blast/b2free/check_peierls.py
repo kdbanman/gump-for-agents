@@ -79,8 +79,35 @@ def pt_exact(L, a, tmax):
     return out
 
 
+def eps_row(r1, r2):
+    """Theorem 2: sqrt of P(two cells of one cube both closed) = sqrt(1 - 2 r1^2 r2 + r1^3 r2^2)"""
+    return (1 - 2 * r1 * r1 * r2 + r1 ** 3 * r2 ** 2) ** 0.5
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
+    if cmd == 'row':
+        worst = 0.0
+        for rho in (0.965, 0.98):
+            et = eps_row(rho, rho)
+            assert et <= 0.2
+            for L in range(4, 13, 2):
+                d = et ** L + L * (2 * et) ** L * (5 * et * et) / (1 - 5 * et * et)      # delta_1 with z = 1/(2 eps), f = 5
+                out = []
+                for perc in (True, False):
+                    P = line.row_kernel(L, rho, rho, perc=perc)
+                    v = np.zeros(1 << L); v[-1] = 1.0
+                    prev, m = 0.0, 0.0
+                    for t in range(60):
+                        v = v @ P
+                        m = max(m, v[0] - prev); prev = v[0]
+                    out.append(m)
+                worst = max(worst, out[0] / d, out[1] / d)
+                print(f'row, shared coins, rho={rho} (eps~={et:.4f}) L={L}: max_t P(T=t) comparison chain {out[0]:.4e}, '
+                      f'row chain {out[1]:.4e}; delta_1 {d:.4e}; ratios {out[0] / d:.4f} {out[1] / d:.4f}')
+                assert out[0] <= d and out[1] <= d
+        print(f'PASS (largest ratio {worst:.4f})')
+        sys.exit(0)
     if cmd == 'cert':
         for eps, z, f in CERTS:
             val, kappa = psi(eps, z, f)

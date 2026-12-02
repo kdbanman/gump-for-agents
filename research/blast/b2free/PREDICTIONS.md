@@ -14,3 +14,12 @@ Written 2026-12-02 05:06 UTC, before any script of this directory has been run.
    the face) rather than growing. Probability that the unknown floods: **0.75**. If it floods, the finite-size
    criterion through the information-monotone chain is dead at gump's densities; if the known region grows, it is
    the route to full faces.
+
+## Scored (2026-12-02, after the runs; commit 754e33b froze the three forecasts above)
+
+1. **Held.** No violation: `check_peierls.py exact` (largest ratio truth/bound 0.44), `float` (0.77), `row` (0.12).
+2. **First half held; second half not decidable.** The line is subcritical at (0.44, 0.42) (ln τ = 0.423, flat in
+   L). The threshold for equal densities is between 0.66 and 0.70 (`data/line_tau_crit.txt`): whether it is above
+   0.68 cannot be read from rings of ≤ 13 cells (the step per cell at 0.68 is 0.125 → 0.098 and still falling).
+3. **Held.** The unknown floods at (0.44, 0.42) (`data/sandwich_gump.txt`) and at every equal density tried from 0.3
+   to 0.9 (`data/sandwich_scan.txt`).

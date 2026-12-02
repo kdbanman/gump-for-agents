@@ -15,3 +15,6 @@ rho1=0.68 rho2=0.68 L=12 ln_tau=5.689029 step=0.1058 iters=414
 rho1=0.68 rho2=0.68 L=13 ln_tau=5.787230 step=0.0982 iters=464
 rho1=0.69 rho2=0.69 L=9 ln_tau=6.080547 step=nan iters=256
 rho1=0.69 rho2=0.69 L=10 ln_tau=6.285858 step=0.2053 iters=298
+rho1=0.69 rho2=0.69 L=11 ln_tau=6.480744 step=0.1949 iters=342
+rho1=0.69 rho2=0.69 L=12 ln_tau=6.666683 step=0.1859 iters=386
+rho1=0.69 rho2=0.69 L=13 ln_tau=6.844858 step=0.1782 iters=431

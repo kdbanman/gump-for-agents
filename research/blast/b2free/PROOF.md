@@ -19,7 +19,7 @@ face "shared fresh coins" (object 2 of the brief), "private dice" (object 3) and
 face graph G = ring of L cells, two neighbours and coins (2,1) per cell.
 
 T = first generation at which the line is empty; τ = E_μ T = 1/(1 − λ) for the quasi-stationary law (μ, λ)
-(unique, §5); q = ρ1²ρ2 = P(all three coins beneath a cell are alive), ε = 1 − q, β = (1−ρ1)²(1−ρ2).
+(unique, §4); q = ρ1²ρ2 = P(all three coins beneath a cell are alive), ε = 1 − q, β = (1−ρ1)²(1−ρ2).
 
 > **Theorem 1.** If ρ1²ρ2 ≥ 4/5 then for every L ≥ 3
 >
@@ -33,10 +33,32 @@ T = first generation at which the line is empty; τ = E_μ T = 1/(1 − λ) for 
 > (exact form in §5); certificates checked in exact arithmetic give the rates ln z = 0.916, 1.504, 2.067, 2.888,
 > 3.870, 4.585 at ε = 1/5, 3/20, 1/10, 1/20, 1/50, 1/100 (against ln(1/ε) = 1.609, 1.897, 2.303, 2.996, 3.912, 4.605).
 
-How far this is from gump: the interval is ρ1²ρ2 ≥ 0.8, i.e. ρ ≥ 0.9283 for equal densities; gump's own values are
-(0.44, 0.42), where ρ1²ρ2 = 0.081, and there the statement is **false for this face**: the line is subcritical
-(exact ln τ = 0.423 for every L from 8 to 12; §7, [measured, exact]). Its true threshold for equal densities is
-between 0.67 and 0.70 [measured, exact, §7]. The face is one row of cells; why the proof stops there, exactly, is §6.
+**The kagome row R_L** (L even, L ≥ 4). The cells p_m = (1 + m, −m, 0), m ∈ ℤ_L: one row of the kagome lattice of
+the same {111} layer, cells of two orientations alternating (normal x for m even, y for m odd), consecutive cells
+nearest neighbours (perpendicular faces sharing an edge); the thinnest strip of a face, and the row that runs along
+an edge of a hull face. Each cell again has exactly two in-layer neighbours in the vessel and three cells beneath,
+but now **the two cells of the row that are faces of one cube (p_{m−1}, p_m, m even) share one cell beneath**, one
+layer in (§1). Over private dice R_L is the same chain as Λ_L. Over gump's real shared cells beneath, each a fresh
+coin, it is not a product over cells; write ε̃ = (1 − 2ρ1²ρ2 + ρ1³ρ2²)^{1/2} (the square root of the probability
+that two cells of one cube both lack a coin).
+
+> **Theorem 2 (the row over shared coins).** If ε̃ ≤ 1/5 (for equal densities: ρ ≥ 0.9647) then for every even L ≥ 4
+>
+>     L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q))  ≤  ln τ(R_L)  ≤  L·ln(1/β),
+>
+> and from the full row P(T = t) ≤ (2ε̃)^L (1 + L/4) for every t ≥ 1.
+
+> **Corollary 7 (a finite-size criterion with an explicit threshold; §6).** For any process whatever, on a ring of
+> N blocks: if a good block makes itself and its two neighbours good one step later except on an event of the
+> coins of probability ≤ 1/125, whatever the rest of the state, these events being independent in time and
+> independent for blocks three apart, and 3 | N, then from the all-good start the process has a good block for
+> a time whose mean is at least (5/2)^N / (8(1 + N/4)). No published percolation theorem is used.
+
+How far this is from gump: the interval is ρ1²ρ2 ≥ 0.8, i.e. ρ ≥ 0.9283 for equal densities (0.9647 for the row over
+shared coins); gump's own values are (0.44, 0.42), where ρ1²ρ2 = 0.081, and there the statement is **false for
+these faces**: they are subcritical (exact ln τ = 0.423 for the line and 0.495 for the row over shared coins, the
+same for every L from 8 to 12; §8, [measured, exact]). The line's true threshold for equal densities is between
+0.66 and 0.70 [measured, exact, §8]. The faces are one row of cells; why the proof stops there, exactly, is §7.
 
 ## 1. The chain in closed form
 
@@ -55,14 +77,26 @@ form is validated against the oracle** (`line.py validate L N`: the line and its
 torus H = 2L, everything else dead, one call of `oracle.step`, compared cell for cell; 1,500 random generations for
 each of L = 3, 5, 8, 11, no mismatch; negative control, one neighbour swapped: fails).
 
-So the chain is: coins b_{j,t} (j ∈ ℤ_L, t ≥ 1) independent, each with the law of Bin(2, ρ1) + Bin(1, ρ2), and
+**The row [checked by script, `line.py rowgeom L`, `line.py rowvalidate L N`].** For R_L the same enumeration gives:
+two neighbours on the row for every cell; 2.5·L distinct cells beneath; the only cells beneath shared by two cells
+of the row are one cell one layer in for each pair (p_{m−1}, p_m), m even. Lemma 1 holds verbatim (k ≤ 2, b ≤ 3),
+and the closed form with b_m = number of live cells among the three beneath p_m is validated against
+`oracle.step` on the torus H = L (1,500 random generations for each of L = 6, 8, 12, no mismatch; negative control
+fails). For the row over shared coins the b_{m,t} are independent for different t and for different cubes, and
+within a cube the two events "closed" are positively correlated:
+
+    P(both closed) = 1 − 2q + ρ1³ρ2² = ε̃²,   P(one given site closed) = ε ≤ ε̃,   P(both open) = ρ1³ρ2² ≥ q².      (0)
+
+Hence for every finite set S of sites, P(all of S closed) ≤ ε̃^{|S|} and P(all of S open) ≥ q^{|S|}.
+
+So the chain is (for Λ_L, and for R_L over dice): coins b_{j,t} (j ∈ ℤ_L, t ≥ 1) independent, each with the law of Bin(2, ρ1) + Bin(1, ρ2), and
 X_t(j) = 1{ s_j(X_{t−1}) + b_{j,t} ≥ 4 }. Call the site (j, t) **open** if b_{j,t} = 3 and **closed** otherwise:
 the sites are independent and each is closed with probability ε. Two facts are all that the lower bound uses:
 
 - **(D)** if X_{t−1} vanishes on {j−1, j, j+1} then X_t(j) = 0 (s = 0 and b ≤ 3);
 - **(O)** if (j, t) is open and X_{t−1} does not vanish on {j−1, j, j+1} then X_t(j) = 1 (s ≥ 1 and b = 3).
 
-(D) holds for gump on every face. (O) is where the line is used: see §6.
+(D) holds for gump on every face. (O) is where the line is used: see §7.
 
 ## 2. Gaps and their genealogy
 
@@ -166,6 +200,10 @@ Q_{t−2}(z) u³/(1−u) ≤ κf by Lemma 4. Sum the geometric series over r ≥
 iff 15ε² + 2ε − 1 ≤ 0 iff ε ≤ 1/5; a search over z finds no certificate for ε ≥ 0.21 (`check_peierls.py cert`).
 The linear part alone (one parent per gap) would allow ε < 1/4; the series over several parents closes it at 1/5.
 
+*Remark (dependent sites).* Independence enters only in Lemma 3, through P(all of S closed) = ε^{|S|}. If instead
+P(all of S closed) ≤ ε̃^{|S|} for every finite set S of sites, Lemma 3, Lemma 4 and Proposition 2 hold with ε̃ in the
+place of ε.
+
 *Remark (generality).* §2–§3 use only (D), (O) and the independence of the sites: Proposition 2 holds for every
 process on a ring driven by independent rows in which a site with a dry closed neighbourhood stays dry and an
 open site (probability ≥ 1 − ε, independently) with a live cell in its closed neighbourhood is alive. For the
@@ -215,7 +253,39 @@ So λ > 0 and (s₀ + n) ln(1/λ) ≤ ln 2 + s₀ L ln(1/q), whence
 right-hand side decreases with L), ln(1/δ₁) ≥ L ln(1/(2ε)) − ln(1 + L/4), s₀ L ≤ L²/2. At ε = 1/5:
 ln(1/(2ε)) = ln(5/2) = 0.9163, ln(1/q) = 0.2231, and ln(1 + L/4) + ln(2.78 + 0.447 L²) ≤ 3 ln L + 2 for L ≥ 3. ∎
 
-## 6. Why the proof stops at the line, exactly; and two routes to a face that are closed
+## 6. The row over shared coins (Theorem 2) and the finite-size criterion (Corollary 7)
+
+**Proof of Theorem 2.** Lemma 1, (D), (O), §2 and the encoding of §3 do not involve the law of the coins. By (0)
+and the remark on dependent sites, Proposition 2 holds with ε̃: P_full(T = t) ≤ δ₁(ε̃) ≤ (2ε̃)^L (1 + L/4) when ε̃ ≤ 1/5.
+Lemma 5 (a): from the full row a cell is alive next iff one of its three coins is; for a pair of one cube all four
+patterns have positive probability (both dead: all five coins dead; one dead: its three coins dead and a private
+coin of the other alive). Lemma 5 (b): by (0), P(all of a set of sites open) ≥ q^{number of sites}. Theorem 1′ (i)
+and (ii) follow as written. (iii): when all coins are dead every cell is dead next, probability
+(1−ρ1)^{3L/2}(1−ρ2)^L ≥ β^L. ∎
+
+**Corollary 7.** Let N ≥ 3 and let, for n ≥ 0, 𝓗_n ⊂ ℤ_N be random sets (the *good* blocks at step n: any function
+of any process up to step n; no Markov property, no monotonicity) and O(J, n), J ∈ ℤ_N, n ≥ 1, events such that
+- (O′) if O(J, n) occurs and 𝓗_{n−1} meets {J−1, J, J+1}, then J ∈ 𝓗_n;
+- (I) for every finite set S of pairs (J, n), P(none of the O(J, n), (J, n) ∈ S, occurs) ≤ ε̃^{|S|}, with ε̃ ≤ 1/5.
+
+If 𝓗_0 = ℤ_N then P(𝓗_m = ∅ for some m ≤ n) ≤ n (2ε̃)^N (1 + N/4) for every n, and the mean of the first m with
+𝓗_m = ∅ is at least (2ε̃)^{−N} / (8(1 + N/4)).
+(I) holds with ε̃ = ε^{1/3} if 3 | N, each O(J, n) fails with probability ≤ ε, the families {O(·, n)} are independent
+for different n, and for each n the events O(J, n) with J in one residue class mod 3 are independent; so
+**ε ≤ 1/125 suffices.**
+
+*Proof.* Let ξ_0 = ℤ_N and ξ_n = {J : O(J, n) occurs and ξ_{n−1} meets {J−1, J, J+1}}. By (O′) and induction ξ_n ⊂ 𝓗_n.
+The process ξ satisfies (D) and (O) with "(J, n) closed" meaning "O(J, n) fails", so §2–§3 apply to it with (I) in
+Lemma 3: P(ξ_n = ∅, ξ_{n−1} ≠ ∅) ≤ (2ε̃)^N (1 + N/4) (Corollary 3), and the two conclusions are Theorem 1′ (i).
+For the last claim: in each time row at least a third of the sites of S lie in one residue class mod 3. ∎
+
+This is the one-dimensional comparison step of a block argument (Durrett's comparison theorem asks for
+1 − 6^{−4(2M+1)²}; the first swarm's Theorem A rested on two published percolation statements it had not checked),
+self-contained and with a constant that a finite computation can meet. It is about rings of blocks (tubes and
+strips growing in one direction). The analogue for a torus of blocks growing in both directions needs the
+genealogy of two-dimensional dry regions and is **not done here**.
+
+## 7. Why the proof stops at the line, exactly; and two routes to a face that are closed
 
 **The step that fails.** (O) asks for an event of the coins beneath a cell that makes it alive whatever its
 neighbours do, given only that its closed neighbourhood is not empty. A dead cell with one live neighbour needs
@@ -253,7 +323,7 @@ cell is known alive (20 seeds; true population 425 ± 10 throughout). The same a
 relaxation has nothing to work with after about ten generations, at any of these densities: a proof for a face
 with six neighbours has to control typical states of the outside, not all of them.
 
-## 7. Finite computations (each with its command; outputs in `data/`)
+## 8. Finite computations (each with its command; outputs in `data/`)
 
 | what | command | result |
 |---|---|---|
@@ -262,6 +332,10 @@ with six neighbours has to control typical states of the outside, not all of the
 | certificates of Lemma 4, exact rationals | `python3 check_peierls.py cert` | Ψ(f) ≤ f for the 9 listed (ε, z, f); no certificate on the grid for ε ≥ 0.21 |
 | Proposition 2 against exact P_full(T = t), exact rationals | `python3 check_peierls.py exact` | L = 3…6, ε = 1/5, 1/10: bound holds, largest ratio 0.44 |
 | the same in floats, percolation chain and line chain | `python3 check_peierls.py float` (70 s) | L = 3…12, ε = 0.05…0.2, t ≤ 60: bound holds, largest ratio 0.77 |
+| Lemma 2 on simulated deaths, genealogy rebuilt from the definitions | `python3 genealogy.py sim L ε n` (and `… line ρ`) | (1), (a)–(d) hold on every one of 15,000 deaths, L = 3…16 (`data/genealogy.txt`) |
+| Lemma 4 and the union bound below the root | `python3 genealogy.py w` | W_d(m) z^m ≤ f (exact rationals); exact P(a given arc is a gap at time s) ≤ W_{s−1}(m), within a factor 1.6 to 2.9, s ≤ 6, m ≤ 7 |
+| the row: geometry, sharing, closed form against the oracle | `python3 line.py rowgeom L`; `python3 line.py rowvalidate L 1500`, L = 6, 8, 12 | pairs of one cube share one cell; 0 mismatches; negative control fails (`data/validate_row.txt`) |
+| Theorem 2's bound against exact P_full(T = t), row over shared coins | `python3 check_peierls.py row` | L = 4…12, ρ = 0.965, 0.98: bound holds, largest ratio 0.12 (`data/check_row.txt`) |
 | exact ln τ of the line (quasi-stationary law by power iteration, dense kernel) | `python3 line.py tau ρ1 ρ2 4 12` | table below (`data/line_tau.txt`) |
 | sandwich chain | `python3 sandwich.py check`; `… disc 16 10 0.44 0.42 20`; `… hole 16 1 ρ ρ 6` | `data/sandwich_gump.txt`, `data/sandwich_scan.txt` |
 
@@ -277,13 +351,21 @@ Exact ln τ(Λ_L) [measured: floating point, one code; the closed form itself is
 | 0.9283 (ε = 0.2) | 23.163 | 33.623 | 44.064 | 54.490 | 64.903 | +5.204 | ≥ 0.916 asymptotically, ≤ 7.906 |
 | 0.9655 (ε = 0.1) | 32.117 | 47.121 | 62.113 | 77.086 | 92.044 | +7.468 | ≥ 2.067 (Theorem 1′), ≤ 10.10 |
 
+Near the threshold (`data/line_tau_crit.txt`, L = 9…13): the step of ln τ per cell is 0.022 → 0.011 at ρ = 0.66,
+0.064 → 0.044 at 0.67, 0.125 → 0.098 at 0.68, 0.205 → 0.178 at 0.69 (still falling with L in every case), and
+0.413 → 0.289 at 0.70 over L = 4…12: the threshold is between 0.66 and 0.70 and these sizes do not place it better.
+The row over shared coins lives less long than the line over private coins once it lives at all
+(`python3 line.py rowtau ρ ρ 4 12`, `data/row_tau.txt`): ln τ at L = 12 is 7.114 against 7.806 at ρ = 0.7, 21.454
+against 24.596 at 0.8, 77.808 against 91.516 at 0.965; at gump's densities 0.495 against 0.423, both flat in L.
+
 The proved rate is a fifth to a third of the true one: the proof charges ε = P(b ≤ 2) for every dry cell, while a
 cell between two live neighbours dies only when b = 0.
 
-## 8. Not checked, not proved
+## 9. Not checked, not proved
 
-- No second reader has gone through §2–§5. The numerical checks of Proposition 2 cover L ≤ 12 only and cannot see
-  an error that matters only for long rings.
+- No second reader has gone through §2–§6. The numerical checks of Proposition 2 cover L ≤ 12 only and cannot see
+  an error that matters only for long rings; `genealogy.py` checks Lemma 2 on rings up to 16 cells.
+- Corollary 7 is proved but not applied: no block event of probability ≥ 124/125 is exhibited for any face here.
 - The exact ln τ table is from one floating-point code (`line.py`), not rewritten independently.
 - Paths with free ends (a gap at an end erodes from one side only) are not treated; the method should apply.
 - The existence of lim ln τ/L is not proved (only that liminf and limsup lie in [ln(1/(2ε)), ln(1/β)]).
