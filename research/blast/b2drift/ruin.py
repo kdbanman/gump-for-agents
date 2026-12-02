@@ -245,7 +245,7 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
         occ = X[:A][order].reshape(NB, per, X.shape[1]).any(1)
         return np.where(occ.any(0), NB - 1 - np.argmax(occ[::-1], axis=0), -10 ** 4)
 
-    Rs = []
+    Rs = []; Rbs = []
     prof = np.zeros((L, 60)); profn = np.zeros((L, 60))
     for c0 in range(0, M, chunk):
         m = min(chunk, M - c0)
@@ -253,8 +253,10 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
         for _ in range(70):
             X = stp(X)
         X[band] = 0
+        rb = [front(X)]                               # the fresh edge: positions from the moment of emptying
         for _ in range(20):
-            X = stp(X)
+            X = stp(X); rb.append(front(X))
+        Rbs.append(np.array(rb))
         R = np.empty((T + 1, m), np.int32); R[0] = front(X)
         for t in range(1, T + 1):
             X = stp(X); R[t] = front(X)
@@ -308,6 +310,16 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
     for g in range(ngroups):
         dd2 = depth2[:, g2 == g]
         print('PSI2G %d: %d %d ' % (g, dd2.size, int((~stopped2[:, g2 == g]).sum())) + ' '.join(str(int((dd2 >= x).sum())) for x in range(1, Xmax + 1)))
+    # fresh edge: start = the generation the face beyond s = band0 - 1 was emptied (the edge of a 90-generation-old
+    # living tube, no front history); depth before the front first stands a units ahead, within Hh generations
+    Rf = np.concatenate([np.concatenate(Rbs, axis=1), R[1:].astype(np.int64)], axis=0)[:Hh + 1]
+    dpt = np.zeros(M, np.int64); stp_ = np.zeros(M, bool)
+    for h in range(1, Hh + 1):
+        dpt = np.where(~stp_, np.maximum(dpt, Rf[0] - Rf[h]), dpt); stp_ |= Rf[h] >= Rf[0] + a
+    print('FRESH a %d Hh %d: %d %d ' % (a, Hh, M, int((~stp_).sum())) + ' '.join(str(int((dpt >= x).sum())) for x in range(1, Xmax + 1)), flush=True)
+    for g in range(ngroups):
+        sel_ = grp == g
+        print('FRESHG %d: %d %d ' % (g, sel_.sum(), int((~stp_[sel_]).sum())) + ' '.join(str(int((dpt[sel_] >= x).sum())) for x in range(1, Xmax + 1)))
     pr = prof / np.maximum(profn, 1)
     for lay in range(L):
         print('PROFILE layer %d, density at d = 0..59 units behind the front (times T/2 and T): ' % lay + ' '.join('%.4f' % v_ for v_ in pr[lay]))
