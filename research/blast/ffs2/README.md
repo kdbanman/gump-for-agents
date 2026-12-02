@@ -325,8 +325,9 @@ the window unless G is close to the committor.)
 | 63, 0.15 | 13.69 ± 0.36 | 1.02 | 0.86 | 6.8 (0.107) |
 | 63, 0.3 | 13.71 ± 0.39 | 1.11 | 0.73 | 8.5 |
 
-The lineages do reach death (361–1,377 scored at 45 cells against about 26 expected by plain copies of the same
-cost), but the weights are so dispersed that single lineages carry half a replication's score; the 45-cell values sit
+The lineages reach death about as often as plain copies of the same lane-generations would (361 and 1,377 scored at
+45 cells against about 700 expected for plain copies: 20 × 3,200 lineages × 8 lanes × 25 generations × 5.4e-5), and
+the weights are so dispersed that single lineages carry half a replication's score; the 45-cell values sit
 2.4σ high (the signature of a heavy-tailed estimator read from too few large weights, not of bias). 50–80 times worse
 than brute force. The obstruction: the weight product accumulates the selection's log-ratio every generation, and a
 4-generation fixed-field forecast is far from the committor (the other code finds that populations carry at most a
