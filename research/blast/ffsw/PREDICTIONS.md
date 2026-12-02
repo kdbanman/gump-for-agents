@@ -163,3 +163,9 @@ against the 12.64 seen.
 | 19. chord 72→81 below 0.2019 | 85% | true in letter (0.002), void in meaning |
 | 19. ln τ(63) = 12.4 ± 0.3 | | 12.176 ± 0.008: inside the stated range, for the same wrong reason |
 | 28. 81 cells in [12.45, 12.80] (the firewall reading) | 75% | **true**: 12.6624 ± 0.0044 (reading predicted 12.62) |
+
+## Block 10 (06:42 UTC; before any `cpath` run: the coins under death paths)
+
+30. 63 cells, 300 deaths, chain L = 5: the largest |mean z| of a coin layer's density at any j = 0 … 8 before the boom
+    is below 0.5: **60%**. The information in the coin densities (sum over j = 0 … 8 of mean z² / 2, both coin layers)
+    is below 0.5 nats, i.e. a uniform tilt of the coins could raise the death rate by less than a factor 1.6: **70%**.
