@@ -1,5 +1,5 @@
 #!/bin/sh
-# run.sh SET [P]: the production runs of the review (P processes at a time, default 2).  Bulk output:
+# run.sh SET [P] [FIRSTSEED LASTSEED]: the production runs of the review (P processes at a time, default 2).  Bulk output:
 # research/scratch/audit_sweep/SET_SEED.bin (front files of sw.c).  Seeds are the last number of each file name.
 cd "$(dirname "$0")"
 B=../../scratch/audit_sweep/bin; S=../../scratch/audit_sweep; P=${2:-2}
@@ -13,16 +13,24 @@ case "$1" in
 c12)  CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED 1 1 OUT"; job c12 $(seq 1001 1024) ;;
 c12b) CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED 1 1 OUT"; job c12 $(seq 1025 1048) ;;
 # the same front in gump itself (8 layers, no coins)
-g12)  CMD="$B/sw front 2 2 200 8 0 0 3 45 70 200 2000 SEED 1 1 OUT"; job g12 $(seq 2001 2016) ;;
+g12)  CMD="$B/sw front 2 2 200 8 0 0 3 45 70 200 2000 SEED 1 1 OUT"; job g12 $(seq 2001 2012) ;;
 # loop^2 16: (4,0),(0,120), the front open towards larger s (the reviewed one) and towards smaller s
-c16)  CMD="$B/sw front 4 0 120 5 1660 1778 3 45 70 200 1500 SEED 1 1 OUT"; job c16 $(seq 3001 3012) ;;
-c16m) CMD="$B/sw front 4 0 120 5 1660 1778 3 45 70 200 1500 SEED -1 1 OUT"; job c16m $(seq 3101 3112) ;;
+c16)  CMD="$B/sw front 4 0 120 5 1660 1778 3 45 70 200 1500 SEED 1 1 OUT"; job c16 $(seq 3001 3010) ;;
+c16m) CMD="$B/sw front 4 0 120 5 1660 1778 3 45 70 200 1500 SEED -1 1 OUT"; job c16m $(seq 3101 3110) ;;
 g16)  CMD="$B/sw front 4 0 120 8 0 0 3 45 70 200 1500 SEED 1 1 OUT"; job g16 $(seq 3201 3206) ;;
 g16m) CMD="$B/sw front 4 0 120 8 0 0 3 45 70 200 1500 SEED -1 1 OUT"; job g16m $(seq 3301 3306) ;;
 # a band with two real fronts in one ring (no wall): chain and gump, loop^2 12
-b12)  CMD="$B/sw band 2 2 240 5 1660 1778 120 180 70 140 2000 SEED OUT"; job b12 $(seq 4001 4016) ;;
+b12)  CMD="$B/sw band 2 2 240 5 1660 1778 120 180 70 140 2000 SEED OUT"; job b12 $(seq 4001 4012) ;;
 bg12) CMD="$B/sw band 2 2 240 8 0 0 120 180 70 140 2000 SEED OUT"; job bg12 $(seq 4101 4108) ;;
 # old bulk: no new soup between the cycles
 o12)  CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED 1 0 OUT"; job o12 $(seq 5001 5008) ;;
+# long runs, counted and deleted at once (pipe.sh): tube (2,2),(0,248), 340 recorded generations, starts 20..280
+c12L) for s in $(seq ${3:-7001} ${4:-7012}); do echo "./pipe.sh c12L $s front 2 2 248 5 1660 1778 3 45 70 340 1200 $s 1 1"; done | xargs -P $P -I{} sh -c "nice -n 5 {}" ;;
+g12L) for s in $(seq ${3:-7501} ${4:-7512}); do echo "./pipe.sh g12L $s front 2 2 248 8 0 0 3 45 70 340 1200 $s 1 1"; done | xargs -P $P -I{} sh -c "nice -n 5 {}" ;;
+# the fresh cut: a band cut into a 90-generation-old tube, the start is the generation of the cut; counted and deleted
+f12|fg12) T="5 1660 1778"; [ "$1" = fg12 ] && T="8 0 0"; mkdir -p results/hist
+  for s in $(seq ${3:-8001} ${4:-8012}); do
+    echo "[ -e results/hist/$1_$s.fresh3 ] || { $B/sw front 2 2 120 $T 3 45 90 60 6000 $s 1 1 $S/$1_$s.bin 2>/dev/null && $B/an front 3 60 0 0 5 $S/$1_$s.bin > results/hist/$1_$s.fresh3.tmp && $B/an front 0 60 0 0 5 $S/$1_$s.bin > results/hist/$1_$s.fresh0 && mv results/hist/$1_$s.fresh3.tmp results/hist/$1_$s.fresh3; rm -f $S/$1_$s.bin; }"
+  done | xargs -P $P -I{} sh -c "nice -n 5 {}" ;;
 *) echo "unknown set"; exit 1 ;;
 esac
