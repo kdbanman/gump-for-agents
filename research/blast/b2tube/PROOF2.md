@@ -14,9 +14,9 @@ reached, and the exact-game route is closed at every size an exact game can reac
 1. **[computed] No coin density makes a 12-cell block (u = 2) or an 18-cell block (u = 3) of the tube (1,1)
    satisfy S with any useful ε.** The necessary value nec (§2, Lemma M (d)) is ≥ 0.328 on 128 densities of
    [0,1]² for T ≤ 8 (≥ 0.497 for T ≥ 2), and the least ε for which ANY good set exists, ε*, exceeds 0.8 at the
-   three best (density, T) pairs at 12 cells, and exceeds 0.7 at the best 18-cell pair. At 18 cells nec ≥ 0.218 at the four densities tried (0.218 at
-   (0.8, 0.3), T = 1; 0.233 at (0.6, 0.5), T = 4). The girth-one tube (1,0) is worse (nec ≥ 0.420 at 12 cells).
-   Tables in §4.
+   three best (density, T) pairs at 12 cells, and exceeds 0.7 at the best 18-cell pair. At 18 cells nec ≥ 0.218
+   at the four densities tried (0.218 at (0.8, 0.3), T = 1; 0.233 at (0.6, 0.5), T = 4). The girth-one tube (1,0)
+   is worse (nec ≥ 0.420 at 12 cells). Tables in §4.
 2. **[proved] Lemma M**: S is monotone in the terminal function, good sets are closed under union, the largest good
    set is found by deletion, and nec ≤ ε* — so the scan's negative answer covers every good set H, not only the
    ones tried.
@@ -29,7 +29,8 @@ reached, and the exact-game route is closed at every size an exact game can reac
    is no longer excluded by the measurement [measured lower bound only].
 4. **[proved, given a literature value] The ceiling of the method.** Any lemma that turns Claim 1's product bounds
    into an exponential lifetime needs ε < ε_c ≈ 0.2945 (independent closures satisfy the hypothesis and are
-   subcritical above it); 12-cell blocks (nec ≥ 0.328) are excluded for every such lemma, not only for Theorem B.
+   subcritical above it); 12-cell blocks (nec ≥ 0.328 on the whole grid) and the 18-cell pairs tried (ε* > 0.7) are
+   excluded for every such lemma, not only for Theorem B.
 
 For T ≥ 2 the densities closest to working are near (0.5–0.6, 0.5–0.6) (12 cells) and (0.6, 0.5)–(0.5, 0.7)
 (18 cells), not far from gump's (0.44, 0.42); the four deterministic corners are worst (nec = 1 at every T: the
@@ -154,7 +155,7 @@ hypothesis with equality, and then D_t is the complement of oriented site percol
 of row t+1 is reached iff one of its two parents is reached and open), which on a ring of n started full dies in
 time O(log n) when 1 − ε < p_c^{site} ≈ 0.7055 (series estimate, Jensen 1999; not a rigorous bound). So no lemma
 with Theorem B's hypothesis gives an exponential bound for ε > ε_c ≈ 0.2945, and nothing below changes if Theorem
-B* is improved further: the 12-cell values are above ε_c.
+B* is improved further: the 12-cell values (nec ≥ 0.328) and the 18-cell ε* (> 0.7) are above ε_c.
 
 ## 4. The exact games at every density
 
@@ -231,8 +232,9 @@ Not attempted as a computation; two structural facts decide its shape:
   i.e. (by convexity of the cycle means) one weight λψ + (1−λ)χ with non-positive maximum cycle mean; the empty
   configuration forces λ = 1, and then a healthy window (φ at its maximum, ψ > 0 unless healthy windows never
   change) makes a long healthy stretch inside an empty tube violate it. [a sketch, not a written proof]
-- **Inside a block** the condition is needed only for 0 < Φ < cap, but any configuration that the outside can
-  empty with probability p in one step needs Φ ≤ θ⁻¹ ln(1/p)-small; from §4, the optimal outside empties a
+- **Inside a block** the condition is needed only for 0 < Φ < cap, but a configuration x that the outside can
+  empty with probability p in one step needs Φ(x) ≤ θ⁻¹ ln(1/p) (the empty state contributes p·e⁰ to
+  E[e^{−θΦ(X′)}]); from §4, the optimal outside empties a
   half of 18 cells from the best start with probability 0.115 in four generations, so Φ must vanish on everything
   within a few units of the block's ends, and H (which must contain the block's halves after T) has to be defined
   by a core several units from each end. That pushes the block size up to where the Monte Carlo already puts it
@@ -242,7 +244,7 @@ Not attempted as a computation; two structural facts decide its shape:
 ## 7. Distance to gump
 
 The best 12- and 18-cell values sit at ρ ≈ (0.5–0.6, 0.5–0.7), 0.1–0.2 above gump's (0.44, 0.42), and are only
-10–30% better there than at gump's densities: no density is special for small blocks. What makes small blocks fail
+5–30% better there than at gump's densities: no density is special for small blocks. What makes small blocks fail
 is geometric (5 of the 6 cells of a 2-unit half, 5 of the 9 of a 3-unit half, are next to the outside) and holds at
 every density.
 

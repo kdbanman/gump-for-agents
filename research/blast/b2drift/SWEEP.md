@@ -115,8 +115,8 @@ from s = 45 on (plain running, D = 160) and held dead on s < 3; the layers benea
 At the tube's price (1.21 per unit = 0.2018 per cell) and at the static band price (1.278 = 0.2130 per cell) the
 front's visible exponent is −0.4, as far from zero as it gets. The front advances at 0.518 ± 0.002 units of s
 (3.1 cells) a generation with a long-lag variance of 0.21 per generation (0.58 at lag 1: the leading edge flickers);
-small retreats cannot push it back at any price below 0.27 per cell. **Gump's tube is flash-limited:** κ* is the
-rate θ of the die-back tail, not a root.
+small retreats cannot push it back at any price below 0.27 per cell: the root, if there is one, is made by die-backs
+the cloning does not sample (Result 3).
 
 **Result 2: the die-back tail of one front** [measured, plain running, 3 × 178,500 front-generations]:
 P(retreat ≥ g units in one generation) = 0.0556, 0.0092, 0.00147, 0.00042, 0.00010, about 0.00003 for g = 1 … 6
@@ -125,46 +125,51 @@ P(retreat ≥ g units in one generation) = 0.0556, 0.0092, 0.00147, 0.00042, 0.0
 cells; whether the rate still moves for larger retreats is not known: ffsw's static marginal price is still 0.229 at
 36 cells and reaches its plateau at 66).
 
-**Comparison.** Lifetime slope of the loop² 12 tubes 0.2016–0.2020 per cell (84–108 cells); static price of an
-empty band inside a living 240-cell tube 0.2130 ± 0.0003 (ffsw). The dynamic rate 0.214 ± 0.008 is on the static
-price and 1.5 errors above the lifetime slope: it does not separate them. The forecast frozen before the run
-(PREDICTIONS.md, G1–G4) expected the cloned root at the static price; there is no cloned root, and the number that
-exists is the tail rate.
+**Result 3: the adjustment coefficient, with nothing fitted to a lifetime** [measured inputs, modelled tail;
+`sh run_skin2.sh`, then `python3 lundberg.py 3 ../../scratch/blast/b2drift/tail12_*.txt`; raw counts in
+`data_tail12.txt`]. Six further replications of 178,500 front-generations each (the threshold G0 = 3 units = 18 cells
+and the forecast were committed before these runs were read: PREDICTIONS.md, H1–H4). Pooled: speed 0.5187, long-lag
+variance 0.2117; retreats of ≥ 1 … 10 units: 59744, 9975, 1514, 411, 113, 34, 12, 6, 2, 1.
 
-**Why the cloned root fails on gump, and what that means for the theory** [the first two measured, the third from
-ffsw's README]:
-1. *Flash die-backs.* The price sits where the smooth part of Λ is −0.4: the cheap way to push the front back is a
-   rare die-back of a whole stretch, exactly as on the surrogate's tube (3,0). The Cramér–Lundberg statement
-   survives (κ* = θ), but then it only renames the unknown: θ is the price of the bust of a stretch of face next
-   to a band, the quantity one wanted to derive.
-2. *Correlated increments* are real (variance 0.58 at lag 1 against 0.21 per generation at lag 20; the lag-1 sample
-   root 1.19–1.26 per unit, i.e. 0.198–0.210 per cell, lands on the price only because it ignores them: the root
-   of the lag-6 moment is 1.4–2.0, of lag 10 above 2.2). The lag-1 "agreement" is not evidence.
-3. *The noise is five layers down.* A clone is identical to its parent on the face for two generations and the
-   bust is decided by the state several generations before the coins can change it (ffsw, Result 1): cloning on
-   the front's position cannot find the die-backs, whatever the number of replicas I can afford.
-Not tested: whether the band is the cheapest nucleus; a second girth (the PI's item 2 was conditional on a match).
+| threshold G0 | die-backs counted | tail rate θ per cell | κ* per cell (q ∓ its error) | six replications one at a time | share of the die-back term continued beyond 10 units |
+|---|---|---|---|---|---|
+| **3 units (pre-registered)** | 1514 | 0.2142 ± 0.0059 | **0.2008** (0.1961 … 0.2055) | 0.2014 ± 0.0037 (sd 0.0092) | 0.53 |
+| 4 | 411 | 0.2062 ± 0.0108 | 0.1954 (0.187 … 0.204) | 0.1978 ± 0.0090 | 0.63 |
+| 5 | 113 | 0.186 ± 0.018 | 0.180 (0.165 … 0.196) | 0.191 ± 0.027 | 0.80 |
 
-**Static price against dynamic exponent.** They are not two candidates: for a band in a long living tube the
-stationary tail of the band's width and the front's exponent are the same number (reason 4 of §2), and the dynamic
-tail measured here (0.214 ± 0.008) agrees with the static 0.2130. What differs from both is the lifetime slope,
-0.2018, and the conjecture has one thing to say about that: a hole can start anywhere, so ln τ = κ*·A − ln A + C
-(A in cells, κ* per cell) and the slope at A cells is κ* − 1/A.
-- The size of the gap is right: 0.2130 − 1/96 = 0.2026 against 0.2016–0.2020 at 84–108 cells; ffsw's "the gap between
-  the band and the death grows by about 0.011 per cell" is 1/A at A = 84–96.
-- The trend is wrong: the measured slopes fall with length (0.2041 ± 0.0016, 0.2019 ± 0.0006, 0.2013 ± 0.0011,
-  0.2001 ± 0.0019 at 78→84, 84→96, 96→108, 108→126; anchors of ffsw's `tubefit.py`), κ* − 1/A rises (0.2007, 0.2019,
-  0.2032, 0.2045 with κ* = 0.2130): χ² = 12.6 on four slopes with nothing fitted, against 0.8 on 4 for ffsw's
-  τ ∝ A·e^{0.191A}, which has the opposite sign of ln A.
-So on gump the conjecture is **not confirmed**: it reproduces one number (the gap at 84–96 cells) and misses the
-trend at 2–2.5 errors per point. What it predicts, if it holds beyond 132 cells: the slope turns and rises towards
-the band price, e.g. ln τ(240 cells) = 26.9057 + 0.2130·108 − ln(240/132) = 49.31, against 48.77 for a pure
-exponential and 48.17 for ffsw's law. For the fall of the price with length at 54–108 cells it offers only a
-crossover from the death of a short ring in one bust to band growth, with no number. For a wide face: no front
-spans the face; the same argument with a hole of growing radius gives ln τ = κ*_wide·A − ln A + C with κ*_wide the
-exponent per cell of a long front, the nucleus being a hole of critical size anywhere on the face; κ* per cell rose
-with the girth on the surrogate (0.233, 0.259, then flash-limited), which is the direction of gump's tubes
-(0.2044, 0.2060, 0.2072 at loop² 12, 13, 16) and wide faces (0.2087), but no wide front was measured.
+The first three runs (Result 2) give 0.2020 (0.1955 … 0.2087) by the same script.
+**κ\* = 0.201 ± 0.005 per cell against the lifetime slope 0.2016–0.2020 of the loop² 12 tubes.**
+What this number is and is not: it uses only 140 generations of a free front (speed, variance, how often and how far
+it dies back); no lifetime enters. But more than half of the die-back term at the root is the geometric law
+continued beyond the largest die-back observed, and the thresholds 4 and 5 give lower values (by 0.6 and 1.3 of
+their own errors): the tail may be fatter than geometric, in which case κ* is smaller. A referee should treat
+0.201 as "the compound model with the tail read at 18–60 cells", with a systematic error that is not bounded.
+
+**Second girth, loop² 16** (tube (4,0),(0,120), 12 cells a unit, same coins; `data_tail16.txt`; pre-registered G0 = 2
+units = 24 cells): LOOP16
+
+**Static price, tail rate, lifetime: three numbers, two exponents.** In the compound model there are two
+exponents: θ, the price of ONE die-back, and κ* < θ, the price at which die-backs accumulated before the front
+recovers empty a long stretch. Measured here: θ = 0.214 ± 0.006, κ* = 0.201 ± 0.005 per cell. ffsw's static price
+of an empty band, 0.2130 ± 0.0003 at 63–78 cells, is θ: a band of that width in a living tube is one die-back. The
+lifetime slope, 0.2018, is κ*. On this reading ffsw's refuted forecast ("the band's price tends to the lifetime's
+slope") fails for a reason: the two are different exponents at these widths, and θ − κ* = 0.013 ± 0.008 per cell is
+the measured "gap growing by about 0.011 per cell" between −ln ρ(band) and ln τ. The model then predicts
+[conjectured] that the band's marginal price must fall from 0.213 towards 0.201 at widths where accumulated
+die-backs beat single ones (beyond 84 cells; not reached by anyone).
+
+**What is not explained.**
+- *The prefactor.* If holes start anywhere along the tube, ln τ = κ*A − ln A + C and the slope at 96 cells would be
+  0.201 − 0.010 = 0.191: the agreement above is with the raw slope, i.e. it needs no ln A; ffsw's fit prefers
+  τ ∝ A·e^{0.191A}, the opposite sign. The measured slopes fall slowly with length (0.2041 ± 0.0016, 0.2019 ± 0.0006,
+  0.2013 ± 0.0011, 0.2001 ± 0.0019 at 78→84 … 108→126); the model has no statement about that yet.
+- *The fall of the price with tube length* (0.2044 at 54–84 cells, 0.2016–0.2020 at 84–108): in the model a short ring
+  dies in one die-back (price θ = 0.214) and a long one by accumulation (κ* = 0.201), so the slope should fall from
+  θ towards κ* as the length passes a few girths; that is the direction and the range measured, with no number for
+  the crossover length.
+- *Wide faces.* No front spans the face. The same model with a hole of growing radius needs the die-back law of a
+  long front per unit of its length; not measured. The price would be the adjustment coefficient per cell of that
+  front, with the nucleus a hole of critical size.
 
 ## 6. What a proof would need
 
