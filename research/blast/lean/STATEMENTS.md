@@ -2327,6 +2327,24 @@ theorem osp_peierls {w : (ZMod N → Bool) → ℝ} {ε : ℝ} (hw0 : ∀ O, 0 �
 - **Meant to be:** PROOF.md, Remark (generality): for oriented site percolation with three parents on a cylinder, P(no open path from row 0 to row t, some open path to row t − 1) ≤ δ₁; Corollary 7's comparison process ξ.
 - **Difference:** From ξ₀ = ℤ/N, P(ξ_t ≠ ∅, ξ_{t+1} = ∅) ≤ (2ε)^N(1 + N/4) for every t, every N ≥ 1, ε ∈ (0, 1/5], every row law with (I). Corollary 7 itself (any dominated process; (I) from independence within residue classes mod 3) is not formalised.
 
+### `I_of_classes` (`mathlib/GumpMath/RowLifeOSP.lean`)
+
+```lean
+theorem I_of_classes {w : (ZMod N → Bool) → ℝ} {ε : ℝ} (hw0 : ∀ O, 0 ≤ w O) (hε0 : 0 < ε) (hε1 : ε ≤ 1) (hIc : ∀ S : Finset (ZMod N), (∀ J ∈ S, ∀ J' ∈ S, J.val % 3 = J'.val % 3) → ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ ε ^ S.card) (S : Finset (ZMod N)) : ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ (ε ^ ((1 : ℝ) / 3)) ^ S.card
+```
+
+- **Meant to be:** PROOF.md Corollary 7: (I) holds with ε̃ = ε^{1/3} if … for each n the events O(J, n) with J in one residue class mod 3 are independent; in each time row at least a third of the sites of S lie in one residue class.
+- **Difference:** Row by row: if P(O misses S) ≤ ε^|S| for every S inside one residue class mod 3 (val % 3), then P(O misses S) ≤ (ε^{1/3})^|S| for every S. 3 ∣ N is not needed for this step (it is needed in the paper for the independence of the blocks' events, which is here a hypothesis on w).
+
+### `osp_cor7` (`mathlib/GumpMath/RowLifeOSP.lean`)
+
+```lean
+theorem osp_cor7 {w : (ZMod N → Bool) → ℝ} (hw0 : ∀ O, 0 ≤ w O) (hIc : ∀ S : Finset (ZMod N), (∀ J ∈ S, ∀ J' ∈ S, J.val % 3 = J'.val % 3) → ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ (1 / 125 : ℝ) ^ S.card) (t : ℕ) : ∑ y, (Pw w ^ t) (fun _ => true) y * (ind (∃ i, liveO y i = true) * ∑ x, Pw w y x * ind (∀ i, dry liveO x i)) ≤ (2 / 5 : ℝ) ^ N * (1 + N / 4)
+```
+
+- **Meant to be:** PROOF.md Corollary 7: ε ≤ 1/125 suffices; P(H_m = ∅ for some m ≤ n) ≤ n(2ε̃)^N(1 + N/4).
+- **Difference:** For the comparison chain ξ itself: with P(O misses S) ≤ (1/125)^|S| on every S inside a residue class mod 3, P(ξ_t ≠ ∅, ξ_{t+1} = ∅) ≤ (2/5)^N(1 + N/4) at every t. The domination H ⊇ ξ of an arbitrary process and the mean (5/2)^N/(8(1 + N/4)) are not formalised.
+
 ## The skin chain: gump's own rule over fresh coins (BRIEF-2026-12-02 item 1; mathlib/GumpMath/SkinDef.lean, SkinChain.lean, SkinRate.lean)
 
 ### `weight_cylinder` (`mathlib/GumpMath/SkinDef.lean`)
@@ -3080,6 +3098,33 @@ theorem hull3_pd_dice (x y : Fin (2 ^ (ofHull 3 1).A)) : (ofHull 3 1).Pd ρ42 x 
 
 - **Meant to be:** The same on the dice arm's 9-cell hull triangle.
 - **Difference:** `ofHull 3 1` against `Dice.hull 3` at 21/50 (cells equal as lists, `hull3D.cells`; `dcheck` by the kernel). `torus113_pd_dice`, `torus103_pd_dice`: the tori (1,1),(0,3) and (1,0),(0,3).
+
+### `sum_heads2` (`mathlib/GumpMath/SkinMarg2.lean`)
+
+```lean
+theorem sum_heads2 (ρ : ℕ → ℚ) (r1 r2 : ℚ) : ∀ (M : ℕ) (S1 S2 : Finset ℕ), S1 ⊆ range M → S2 ⊆ range M → Disjoint S1 S2 → (∀ j ∈ S1, ρ j = r1) → (∀ j ∈ S2, ρ j = r2) → ∀ g : ℕ → ℕ → ℚ, ∑ ω ∈ range (2 ^ M), wR ρ M ω * g (heads S1 ω) (heads S2 ω) = ∑ a ∈ range (S1.card + 1), Dice.bin S1.card r1 a * ∑ b ∈ range (S2.card + 1), Dice.bin S2.card r2 b * g a b
+```
+
+- **Meant to be:** (lemma) Heads among two disjoint sets of coins of two biases are independent binomials.
+- **Difference:** Σ_ω weight_ρ(ω) g(heads in S₁, heads in S₂) = Σ_a C(|S₁|, a) r₁^a (1 − r₁)^(|S₁| − a) Σ_b C(|S₂|, b) r₂^b (1 − r₂)^(|S₂| − b) g(a, b), for ρ = r₁ on S₁ and r₂ on S₂ (any values elsewhere).
+
+### `Data.marg_two` (`mathlib/GumpMath/SkinMarg2.lean`)
+
+```lean
+theorem Data.marg_two {K : Skin} (c : Data) (h : c.tabOK K = true) (ρ : ℕ → ℚ) (r1 r2 : ℚ) (B : ℕ) (hρ1 : ∀ j < B, ρ j = r1) (hρ2 : ∀ j, B ≤ j → ρ j = r2) (x : Fin (2 ^ K.A)) {i : ℕ} (hi : i < K.A) (hcell : c.C.getD i false = true) (hnd : (c.N.getD i ([], [])).2.Nodup) : K.marg ρ x i = Dice.aliveProb r1 r2 ((c.N.getD i ([], [])).2.filter (fun j => decide (j < B))).length ((c.N.getD i ([], [])).2.filter (fun j => decide (B ≤ j))).length (cnt x (c.N.getD i ([], [])).1) ((x : ℕ).testBit i)
+```
+
+- **Meant to be:** The skin's one-cell law with two coin densities is the dice surrogate's cell law.
+- **Difference:** Coins below index B of bias r₁, the others of bias r₂: a real cell with distinct coin neighbours has the one-cell law `aliveProb r₁ r₂ m₁ m₂ k s`, m₁ and m₂ its coin neighbours below and from B. For a one-layer skin the coin list is the layer one down then the layer two down, so B separates the depths.
+
+### `hull3_pd_dice2` (`mathlib/GumpMath/SkinMarg2.lean`)
+
+```lean
+theorem hull3_pd_dice2 (x y : Fin (2 ^ (ofHull 3 1).A)) : (ofHull 3 1).Pd (ρB 9 Dice.ρ1 Dice.ρ2) x y = (Dice.hull 3).P Dice.ρ1 Dice.ρ2 ⟨x, hull3D.hA ▸ x.2⟩ ⟨y, hull3D.hA ▸ y.2⟩
+```
+
+- **Meant to be:** The dice arm's certified surrogate is the product of gump's skin's one-cell marginals.
+- **Difference:** `(ofHull 3 1).Pd (ρB 9 ρ₁ ρ₂)` = `(Dice.hull 3).P ρ₁ ρ₂` entry for entry at the dice arm's own densities ρ₁ = 11/25, ρ₂ = 21/50 (kernel test `dcheck2`, through `pd_eq_faceP2`). So the chain whose lifetime `hull3_tau` certifies (ln τ ∈ (2.4837157463, 2.4837157464)) is the product chain of the skin with coins of those densities; the skin's own kernel is a different matrix (`hull1_ne`, `torus1_ne` show the difference on 3-cell faces; not computed on 9 cells). `torus113_pd_dice2`, `torus103_pd_dice2`: the two 9-cell tori.
 
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 

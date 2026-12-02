@@ -83,3 +83,5 @@ open Gump Gump.RowLife Gump.RowLife.Peierls
 #print axioms RowLife.ET_full_ge
 #print axioms OSP.osp_hyps
 #print axioms OSP.osp_peierls
+#print axioms OSP.I_of_classes
+#print axioms OSP.osp_cor7

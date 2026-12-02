@@ -106,6 +106,56 @@ theorem osp_peierls {w : (ZMod N → Bool) → ℝ} {ε : ℝ} (hw0 : ∀ O, 0 �
     _ ≤ (2 * ε) ^ N + N * (1 / 4 * (2 * ε) ^ N) := by gcongr
     _ = (2 * ε) ^ N * (1 + N / 4) := by ring
 
+/-- **Corollary 7's residue-class step**: if (I) holds with ε for sets of sites inside one residue class mod 3, it holds
+for all sets with ε^{1/3} (a third of any S lies in one class). -/
+theorem I_of_classes {w : (ZMod N → Bool) → ℝ} {ε : ℝ} (hw0 : ∀ O, 0 ≤ w O) (hε0 : 0 < ε) (hε1 : ε ≤ 1)
+    (hIc : ∀ S : Finset (ZMod N), (∀ J ∈ S, ∀ J' ∈ S, J.val % 3 = J'.val % 3) →
+      ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ ε ^ S.card)
+    (S : Finset (ZMod N)) : ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ (ε ^ ((1 : ℝ) / 3)) ^ S.card := by
+  classical
+  -- the three classes
+  set Sc : ℕ → Finset (ZMod N) := fun c => S.filter (fun J => J.val % 3 = c)
+  have hcard : S.card = (Sc 0).card + (Sc 1).card + (Sc 2).card := by
+    have h := Finset.card_eq_sum_card_fiberwise (s := S) (t := range 3) (f := fun J : ZMod N => J.val % 3)
+      (fun J _ => mem_range.mpr (Nat.mod_lt _ (by norm_num)))
+    rw [h]; simp [sum_range_succ, Sc, Finset.filter_filter, eq_comm]
+  obtain ⟨c, hc3, hc⟩ : ∃ c, c < 3 ∧ S.card ≤ 3 * (Sc c).card := by
+    by_cases h0 : S.card ≤ 3 * (Sc 0).card
+    · exact ⟨0, by norm_num, h0⟩
+    by_cases h1 : S.card ≤ 3 * (Sc 1).card
+    · exact ⟨1, by norm_num, h1⟩
+    exact ⟨2, by norm_num, by omega⟩
+  have hsub : ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ ∑ O, w O * ind (∀ J ∈ Sc c, O J = false) := by
+    refine sum_le_sum fun O _ => mul_le_mul_of_nonneg_left ?_ (hw0 O)
+    by_cases h : ∀ J ∈ S, O J = false
+    · rw [ind_pos h, ind_pos (fun J hJ => h J (mem_filter.mp hJ).1)]
+    · rw [ind_neg h]; exact ind_nonneg _
+  have hclass := hIc (Sc c) (fun J hJ J' hJ' => by
+    rw [(mem_filter.mp hJ).2, (mem_filter.mp hJ').2])
+  refine hsub.trans (hclass.trans ?_)
+  rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul hε0.le]
+  apply Real.rpow_le_rpow_of_exponent_ge hε0 hε1
+  have : (S.card : ℝ) ≤ 3 * (Sc c).card := by exact_mod_cast hc
+  linarith
+
+/-- **Corollary 7 for the comparison chain**: if every open-site event has probability ≥ 124/125 in the sense that
+P(O misses S) ≤ (1/125)^|S| for every S inside one residue class mod 3, then from the full row
+P(alive at t, empty at t + 1) ≤ (2/5)^N·(1 + N/4) for every t. -/
+theorem osp_cor7 {w : (ZMod N → Bool) → ℝ} (hw0 : ∀ O, 0 ≤ w O)
+    (hIc : ∀ S : Finset (ZMod N), (∀ J ∈ S, ∀ J' ∈ S, J.val % 3 = J'.val % 3) →
+      ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ (1 / 125 : ℝ) ^ S.card) (t : ℕ) :
+    ∑ y, (Pw w ^ t) (fun _ => true) y *
+        (ind (∃ i, liveO y i = true) * ∑ x, Pw w y x * ind (∀ i, dry liveO x i)) ≤
+      (2 / 5 : ℝ) ^ N * (1 + N / 4) := by
+  have hroot : ((1 / 125 : ℝ)) ^ ((1 : ℝ) / 3) = 1 / 5 := by
+    rw [show (1 / 125 : ℝ) = (1 / 5) ^ (3 : ℕ) by norm_num, one_div (3 : ℝ)]
+    exact Real.pow_rpow_inv_natCast (by norm_num) (by norm_num)
+  have hI := I_of_classes hw0 (by norm_num) (by norm_num) hIc
+  rw [hroot] at hI
+  have := osp_peierls hw0 hI (by norm_num) le_rfl t
+  convert this using 2
+  norm_num
+
 end OSP
 end RowLife
 end Gump
