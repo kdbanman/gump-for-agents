@@ -10,7 +10,7 @@ machine. No file outside this review and `research/audit/sigc/` was changed.
 | row | verdict | grade proposed | in one line |
 |---|---|---|---|
 | **SG36**, the 34 guns | **stands** | **A** | own stepper, own tests: the same 34 of the 867 and no other; each stands and fires the stream S at every generation from 141 at the latest to 1,000 (234 rakes, each with its hole), and is an exact orbit of period 4 on `reference/oracle.py` itself |
-| SG36, "867" and "67" | stands | A for what E does to them; the list itself is the review's enumerator re-run (B for this audit, already twice enumerated before) | own dedup key: 873 entries, 867 guns, 67 of them at C ≤ 37; none of the 67 is restored or left firing |
+| SG36, "867" and "67" | stands | **A** | own enumeration (873 entries, the same caps as the review's enumerator gives), own dedup key: 867 guns, 67 of them at C ≤ 37; none of the 67 is restored or left firing |
 | SG36, the clock | **stands with a correction of wording** | **A** | 4N − 12 at every N tried, 40 to 300, odd N included; "−16, −20" is the same law, period = 4 × (units of train) + 4, for ends one and two units longer, and was run at N = 80 only |
 | **SG41** | **stands with one correction** | **A** | the three scenarios equal to the oracle at every generation; the five tables identical line for line. "A call then destroys reader, line and wire" holds in 7 of the 10 inside placements; in 3 the line's cells are all still there (oracle) |
 | **SG27**, the divider | **stands** | **A** | 71 standing placements, 1,034 gap runs, 1,021 heal, 13 destroy the oscillator: the same numbers with own stepper and code |
@@ -51,7 +51,8 @@ stators, sites, line and CALL of `push9/objects/call9.json` and the reader and p
 its cells of units ≥ 6 with the train below; the names of the kinds in file order (the review's `NAMES`); the mirror
 (x,y,z) → (z−4, y, x+4) between receiving end and gun frame; the hex letters of the wire family; the definitions
 of each experiment (where a signal is put, what "healed" and "read" mean), rewritten in own code.
-**Re-run, the reviewer's code**: `research/audit/signals7/enum7.py` for the two lists (below). Nothing under
+**Re-run, the reviewer's code**: `research/audit/signals7/enum7.py` for the two lists (below); the list of guns
+was then also enumerated by own code (`enum_own.py`), the list of receiving ends was not. Nothing under
 `research/scratch/` outside `audit_sigc/` was read.
 
 ## 1. SG36: the guns that survive the echo
@@ -88,9 +89,13 @@ reached by generation 141.
 
 ### 1.2 The other 833, and the count
 
-The list is not in the repository (it is in the review's scratch, which this audit did not read). It was made again
-with the review's enumerator: `cd ../signals7 && python3 enum7.py 5f 39 --minutes 45 --out $S/5f_39_enum7.json`
-(104 s): 873 solutions, complete (UNSAT). `python3 sg36.py list $S/5f_39_enum7.json`, own key (the orbit moved so
+The list is not in the repository (it is in the review's scratch, which this audit did not read). It was made
+twice: with the review's enumerator, `cd ../signals7 && python3 enum7.py 5f 39 --minutes 45 --out
+$S/5f_39_enum7.json` (104 s): 873 solutions, complete (UNSAT); and with an enumerator written for this audit from
+the definition of the bound, `python3 enum_own.py 39 --compare $S/5f_39_enum7.json` (83 s; the rule as a plain
+truth table over each cell's unknown neighbours, 70,789 clauses, no counter, CaDiCaL): **873 solutions, complete,
+the same set of caps** (and 1, 1, 6, 68 at C = 31, 33, 35, 37, the review's column). `python3 sg36.py list
+$S/5f_39_enum7.json`, own key (the orbit moved so
 that the lowest unit that ever differs from the train is unit 0): **867 distinct guns**; by the least bound they fit
 in: 1 at C = 31, 4 at 35, 62 at 37, 800 at 39, so **67 at C ≤ 37**. The review's 34 are 34 distinct guns of the
 list, all of them at C = 39.
@@ -334,8 +339,7 @@ catalogue. **"None found" is a statement about these samples; it is not "none ex
   heals a hole, E alone turns the line into a clock of period 4n + 4, n the units of plain train between end and
   gun (4N − 12 with end 70 at every N tried from 40 to 300; all 599 healing ends at C ≤ 37 at N = 80)."
   Tag: measured (the 34 changed guns and the clock at N = 80, 96: exact orbits on the oracle; the counts: two steppers,
-  each checked against the oracle). Level: A (this audit: own stepper and tests; the list of guns by the review's
-  enumerator re-run).
+  each checked against the oracle). Level: A (this audit: own enumeration, own stepper, own tests).
 - **SG41.** Replace "a call then destroys reader, line and wire" by "a call then destroys reader and wire, and in 7
   of the 10 placements tried the line too (with the reader on the last unit of the stretch, k = 5, 6, 7, the line's
   cells are all still there 800 generations on)"; "13 or more units" by "13 to 30 units"; "17 words at 17 offsets"
@@ -349,8 +353,8 @@ catalogue. **"None found" is a statement about these samples; it is not "none ex
 
 ## 5. Not checked
 
-- **SG36.** The list of guns by an enumeration of my own (the review's `enum7.py` was re-run; the push's solver and
-  the review's had already agreed on it). What the 833 other guns leave further than 76 units below the gun. All
+- **SG36.** The list of receiving ends at C ≤ 37 by an enumeration of my own (the review's `enum7.py` was re-run for
+  it; only the §1.3 table of all ends rests on it). What the 833 other guns leave further than 76 units below the gun. All
   867 guns on the oracle itself. Lines with the other 33 guns at N other than 80, and with ends other than 70 at N
   other than 80; ends at C = 39; lines with a gun that is not one of the 34 (the review's "with gun 4: debris").
   The review's `where` on the line (signals at other places and times, U, E followed by holes) and the riders of
