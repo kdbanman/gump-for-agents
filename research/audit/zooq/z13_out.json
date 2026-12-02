@@ -75,6 +75,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
@@ -132,6 +133,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
@@ -189,6 +191,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 }
@@ -222,6 +225,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
@@ -318,6 +322,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 1,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
@@ -364,6 +369,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 1,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
@@ -411,6 +417,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 }
@@ -547,6 +554,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
@@ -612,6 +620,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 }
@@ -695,6 +704,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
@@ -708,6 +718,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 }
@@ -759,6 +770,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 }
@@ -1086,6 +1098,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 }
@@ -1158,6 +1171,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 3,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
@@ -1371,6 +1385,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 1,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
@@ -1433,6 +1448,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 1,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 }
@@ -1564,6 +1580,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
@@ -1658,6 +1675,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 }
@@ -1740,6 +1758,7 @@
 },
 "window": "not-one-to-one",
 "kind": "finite",
+"placement_nodes": 2,
 "exact_free_orbit": false,
 "projection_one_to_one": true
 },
