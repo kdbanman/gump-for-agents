@@ -16,6 +16,7 @@
                                          array and its onset (states compared); default: every even N from 80 to 120
     python3 sg36.py clockguns            N = 80: each of the 34 guns with end 70; gun 723 with the 125 caps
     python3 sg36.py ends37 LIST.json     N = 80: gun 723 with every distinct end of a list of receiving ends
+    python3 sg36.py cross LIST.json      N = 80: each of the other 33 guns with 24 healing ends of the list at random
 
 A gun is given as its cells of units >= 6 at generation 0 with the (5f) train on units < 6.  Signals are put on at
 generation 1 at unit -18 (24 units down the stream), as the push and the review did.  The train is cut at unit ulo and
@@ -507,6 +508,25 @@ def ends37(listfile, N=80):
     print(f'{time.time() - t0:.0f} s')
 
 
+def cross(listfile, K=24, N=80, seed=5):
+    """Each of the 34 guns with K healing ends drawn at random from the list (gun 723 excepted: ends37 ran all)."""
+    import random
+    d = json.load(open(listfile)); t0 = time.time(); guns = objs.guns34(); ends = {}
+    for e in d['list']:
+        end = mirrored_end(e, 'low0'); ends.setdefault(end[0], end)
+    ends = [ends[k] for k in sorted(ends, key=sorted)]
+    heal = [e for e in ends if heals(guns[0][1], e, N)]
+    rng = random.Random(seed); res = Counter(); bad = []
+    for i, cap in guns[1:]:
+        for e in rng.sample(heal, K):
+            y0 = make_line(cap, N, e); out = after_E(cap, e, N); n = train_units(y0, N)
+            ok = out.startswith('CLOCK') and int(out.split()[3]) == 4 * n + 4
+            res[out if not ok else f'a clock of period 4 x (units of plain train) + 4 (n = {n})'] += 1
+            if not ok:
+                bad.append((i, sorted(e[0])[:3], out))
+    print(f'{len(guns) - 1} guns x {K} of the {len(heal)} healing ends at C <= {d["C"]} (random, seed {seed}), N = {N}, E alone: {dict(res)}; exceptions: {bad[:5]}; {time.time() - t0:.0f} s')
+
+
 def orbit_oracle():
     """The exact-orbit statement on reference/oracle.py itself: for each of the 34 guns, the changed gun (units >= 0
     at generation 240 after E, from my stepper) on S cut at unit -60, four generations of oracle.step on an array
@@ -549,6 +569,8 @@ def main():
         clock([int(x) for x in sys.argv[2:]] or list(range(80, 122, 2)))
     elif mode == 'clockguns':
         clockguns()
+    elif mode == 'cross':
+        cross(sys.argv[2])
     elif mode == 'orbit':
         orbit_oracle()
     elif mode == 'ends37':
