@@ -6,6 +6,7 @@ import GumpMath.RowLifeUnique
 import GumpMath.RowLifeKagomeUnique
 import GumpMath.RowLifePeriodic
 import GumpMath.RowLifeET
+import GumpMath.RowLifeOSP
 open Gump Gump.RowLife Gump.RowLife.Peierls
 #print axioms RowLife.line_step
 #print axioms RowLife.line_next_testBit
@@ -80,3 +81,5 @@ open Gump Gump.RowLife Gump.RowLife.Peierls
 #print axioms RowLife.surv_full_eq
 #print axioms RowLife.surv_full_le
 #print axioms RowLife.ET_full_ge
+#print axioms OSP.osp_hyps
+#print axioms OSP.osp_peierls

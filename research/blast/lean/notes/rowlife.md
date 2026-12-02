@@ -5,7 +5,7 @@ Source: `research/blast/b2free/PROOF.md` (Theorems 1, 1′, 2, agent `b2free`), 
 oracle's array torus). Files (all new): `mathlib/GumpMath/RowLifeDef.lean`, `RowLifeUpper.lean`, `RowLifePeierls.lean`,
 `RowLifeMain.lean`, `RowLifeQSD.lean`, `RowLifeRoot.lean`, `RowLifeSharp.lean`, `RowLifeCert.lean`, `RowLifeCor.lean`,
 `RowLifeUnique.lean`, `RowLifeET.lean` (the line); `RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`,
-`RowLifeKagomeQSD.lean`, `RowLifeKagomeUnique.lean` (the row); `RowLifePeriodic.lean`; `mathlib/AxiomsRowLife.lean`, `statements_rowlife.json`,
+`RowLifeKagomeQSD.lean`, `RowLifeKagomeUnique.lean` (the row); `RowLifePeriodic.lean`; `RowLifeOSP.lean`; `mathlib/AxiomsRowLife.lean`, `statements_rowlife.json`,
 this note.
 
 ## 0. What is now a theorem of Lean's kernel, about gump's own rule
@@ -43,7 +43,7 @@ root bound slightly sharper (ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4)),
 closed form is about (§1, the referee's F1).
 
 Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
-`[propext, Classical.choice, Quot.sound]` for 70 theorems, `[propext, Quot.sound]` for `maxgap_overlap` and
+`[propext, Classical.choice, Quot.sound]` for 72 theorems, `[propext, Quot.sound]` for `maxgap_overlap` and
 `[propext]` for the two periodicity lemmas.
 Labels: **[proved]** = kernel-checked Lean theorem; **[measured]** = computed by a program. Not refereed.
 
@@ -156,8 +156,12 @@ the paper's 0.916, 1.504, 2.067, 2.888, 3.870, 4.585 (the same condition up to t
 
 ## 4. Not proved here, not checked
 
-- Corollary 7 (the finite-size criterion for any process) and Proposition 6: not formalised. Corollary 7's hypothesis
-  (I) is a joint space-time bound, not a one-generation (H); the induction over time of §2 would need it row by row.
+- Corollary 7 (the finite-size criterion for any process) and Proposition 6: not formalised. What is formalised is its
+  comparison process, for any row law (`RowLifeOSP.lean`, `osp_peierls`: oriented site percolation on ℤ/N × ℕ with
+  three parents, open sets drawn afresh each generation from a law w with P(O misses S) ≤ ε^|S|; from the full row
+  P(ξ_t ≠ ∅, ξ_{t+1} = ∅) ≤ (2ε)^N(1 + N/4) for ε ≤ 1/5) **[proved]**. Missing for Corollary 7: the domination of an
+  arbitrary process by ξ (a coupling on path space), and (I) from independence within residue classes mod 3. The
+  paper's (I) is a joint space-time bound; the induction over time of §2 uses it row by row (independent rows).
 - Theorem 1′ is instantiated at ε = 3/20, 1/10, 1/20, 1/50, 1/100 and 0.207 (every rate of the paper's list); at
   1/20 and 1/100 the instantiated rates are 0.003 and 0.010 below the paper's (coarser certificates); the general
   `lntau_cert` takes any certificate as a hypothesis. The referee's full range (ρ1²ρ2 > 0.79289) would need a certificate family with ε₀ → 0.2071.
@@ -175,7 +179,7 @@ the paper's 0.916, 1.504, 2.067, 2.888, 3.870, 4.585 (the same condition up to t
     lake build GumpMath.RowLifeSharp        # the line (RowLifeDef … Sharp; a few minutes, < 2 GB)
     lake build GumpMath.RowLifeKagomeQSD    # the row (RowLifeKagome … KagomeQSD)
     lake build GumpMath.RowLifeCert GumpMath.RowLifeCor GumpMath.RowLifeUnique GumpMath.RowLifeKagomeUnique
-    lake build GumpMath.RowLifePeriodic GumpMath.RowLifeET
+    lake build GumpMath.RowLifePeriodic GumpMath.RowLifeET GumpMath.RowLifeOSP
     lake env lean AxiomsRowLife.lean
     cd .. && python3 statements.py --check
     sh research/blast/lean/check.sh --mathlib   # from the repository root

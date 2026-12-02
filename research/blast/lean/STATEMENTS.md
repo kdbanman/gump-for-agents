@@ -2307,6 +2307,26 @@ theorem row_cfg_periodic (N x ω : ℕ) (p : Pt) : (Row.row N).cfg x ω (p + ⟨
 - **Meant to be:** ref-b2 F1 repair for the row: the quotient by (L, −L, 0).
 - **Difference:** The row skin's configuration repeats under (2N, −2N, 0) at every point.
 
+## Oriented site percolation on a cylinder with a general row law (PROOF.md, 'Remark (generality)'; the comparison process of Corollary 7; mathlib/GumpMath/RowLifeOSP.lean)
+
+### `osp_hyps` (`mathlib/GumpMath/RowLifeOSP.lean`)
+
+```lean
+theorem osp_hyps {w : (ZMod N → Bool) → ℝ} {ε : ℝ} (hw0 : ∀ O, 0 ≤ w O) (hI : ∀ S : Finset (ZMod N), ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ ε ^ S.card) : (∀ x y, 0 ≤ Pw w x y) ∧ (∀ y x, Pw w y x ≠ 0 → ∀ i, inE liveO y i → dry liveO x i) ∧ (∀ y (S : Finset (ZMod N)), (∀ i ∈ S, ¬ inE liveO y i) → ∑ x, Pw w y x * ind (∀ i ∈ S, dry liveO x i) ≤ ε ^ S.card)
+```
+
+- **Meant to be:** PROOF.md, Remark (generality): §2–§3 use only (D), (O) and P(all of S closed) ≤ ε^|S|.
+- **Difference:** The chain ξ' = {J ∈ O : ξ meets {J−1, J, J+1}}, O drawn from any row law w with (I) row by row (P(O misses S) ≤ ε^|S| for every S), satisfies (D) and (H) with ε.
+
+### `osp_peierls` (`mathlib/GumpMath/RowLifeOSP.lean`)
+
+```lean
+theorem osp_peierls {w : (ZMod N → Bool) → ℝ} {ε : ℝ} (hw0 : ∀ O, 0 ≤ w O) (hI : ∀ S : Finset (ZMod N), ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ ε ^ S.card) (hε : 0 < ε) (hε5 : ε ≤ 1 / 5) (t : ℕ) : ∑ y, (Pw w ^ t) (fun _ => true) y * (ind (∃ i, liveO y i = true) * ∑ x, Pw w y x * ind (∀ i, dry liveO x i)) ≤ (2 * ε) ^ N * (1 + N / 4)
+```
+
+- **Meant to be:** PROOF.md, Remark (generality): for oriented site percolation with three parents on a cylinder, P(no open path from row 0 to row t, some open path to row t − 1) ≤ δ₁; Corollary 7's comparison process ξ.
+- **Difference:** From ξ₀ = ℤ/N, P(ξ_t ≠ ∅, ξ_{t+1} = ∅) ≤ (2ε)^N(1 + N/4) for every t, every N ≥ 1, ε ∈ (0, 1/5], every row law with (I). Corollary 7 itself (any dominated process; (I) from independence within residue classes mod 3) is not formalised.
+
 ## The skin chain: gump's own rule over fresh coins (BRIEF-2026-12-02 item 1; mathlib/GumpMath/SkinDef.lean, SkinChain.lean, SkinRate.lean)
 
 ### `weight_cylinder` (`mathlib/GumpMath/SkinDef.lean`)
