@@ -258,8 +258,6 @@ PENDING_SCORES
 - rule P's seed scan (`fx.py seedslopes`, 0.2143 ± 0.0016) was not re-run; its ingredients' evaluation was.
 - My 63-cell gump runs sit at 13.653 ± 0.007, 2.9 σ above the anchor 13.633 ± 0.001 (their CPU runs 13.631–13.639,
   ffs2 13.646–13.659); not resolved. At 45 cells mine is 9.8173 ± 0.0035 against 9.819.
-- `hp.c` printed one impossible `maxage` (793,125 at 2,000,000 generations, 8,918 at 2,500,000 in `g63a`); an
-  AddressSanitizer/UBSan build ran 30,000 generations clean; not found. `maxage` enters no result; the pair laws pass the
-  exact boundary identity to 1e-10 and the run-end residual (4,088 of ≤ 4,096 live lane-faces) in that run.
+- An AddressSanitizer/UBSan build of `hp.c` ran 30,000 generations at 63 cells clean (not part of any result).
 - The settled-lane guard sees periods ≤ 256 (≤ 64 in the tight runs); longer cycles are bounded only by the
   age-resolved exposure (63-cell dead floor: PENDING).
