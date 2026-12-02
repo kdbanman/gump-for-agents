@@ -30,7 +30,9 @@ already built and no other build running:** `--mathlib` from 11:08:39 UTC, 60 s 
 beyond the standard three; the 2012 logs of sides 8 to 11 identical; three soups equal to the oracle for 60
 generations; the differential test passes with every mutant caught; 1,307 of 1,307 catalogue objects certified. A
 referee's one-file `lake env lean` probe (`research/blast/ref-rowlife/RefRowEval.lean`, 11:10:47–11:10:58 by its file
-times) overlapped the start of the `--long` run; it builds nothing. The run of 2026-11-24 (193 s and 331 s; 52 core
+times) overlapped the start of that `--long` run, so both were run again with no other Lean process alive (checked
+every 5 s): `--mathlib` from 11:27:24 UTC, 44 s, and `--long` from 11:28:08 UTC, 380 s (differential test 203 s,
+census 93 s, under load from referees' simulations), with the same final line and the same counts. The run of 2026-11-24 (193 s and 331 s; 52 core
 and 73 Mathlib modules, 205 rows, 187 and 221 axiom lines) passed the same way. From an empty `.lake` the core check
 took 852 s at load 12 to 14 on 4 cores (`notes/tape.md`, 14:15 UTC, before the tape agent's third task); the Dice
 exit modules peak near 7 GB and must be built one at a time.
