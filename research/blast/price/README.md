@@ -516,10 +516,10 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
   whether the hull's and the wrapped face's laws meet at infinite size is open. The 135-cell forecast (block 13) has nothing to be scored against here.
 - Why a thin hull face is quieter (w 0.75 against 0.95 at p = 8), why the wrapped and tube laws are flat in x and
   their ramps weaken with size: not studied. The rim mix is tested on the hull from 45 to 63 and 63 to 84 cells only.
-- The tube: two long runs at 84 cells and living rows at 108; the conjecture that the sweep is the ramp's weakening
+- The tube: three long runs at 84 cells and living rows at 108; the conjecture that the sweep is the ramp's weakening
   with length (the tube's negative drift) is not tested against b2drift's front statistics.
-- Rule P on wrapped faces mixes lattices of different shapes ((1,4),(0,21) → (1,4),(0,28) → (6,0),(0,6)); the shape
-  dependence of a wrapped law at equal area was not separated from its size dependence.
+- Rule P on wrapped faces mixes lattices of different shapes ((1,4),(0,21) → (1,4),(0,28) → (6,0),(0,6)); within the
+  (1,4) family the ramp's fall is size (block 19), but the thin rows of a 108-cell wrapped face were not measured.
 
 ## What a referee should re-measure first (predecessor)
 
