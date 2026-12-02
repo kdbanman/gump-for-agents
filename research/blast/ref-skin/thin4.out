@@ -3,3 +3,10 @@ batched step against oracle.step, torus 1 0 1 4: 32 rows x 64, 0 differences; mu
 torus 1 0 1 4 face chain (F = 3): living 3584, classes 2673, dominant class 912 states (next class radius 0.000000); residual 4.5e-70, min Perron entry 9.94e-07
    lambda = 0.928798453916001212365218407982
    ln tau = 2.642240746137062528355338791079
+torus 1 0 1 4 killed at the empty skin (F = A = 12): living 4095, classes 2950, dominant class 912 states (next class radius 0.597684); residual 4.5e-70, min Perron entry 9.94e-07
+   lambda = 0.928798453916001212365218407982
+   ln tau = 2.642240746137062528355338791079
+
+real	7m28.796s
+user	2m31.298s
+sys	0m0.514s

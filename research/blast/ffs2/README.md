@@ -203,6 +203,27 @@ weight noise and none gains over α = 0 by more than its error (relative varianc
 law has almost no leverage. (The other code proves the general form for state-independent product tilts: gain ≤
 exp(D_prod), D_prod the relative entropy of the death-conditioned coin marginals, measured ≈ 0; see A8.)
 
+### A8. The two codes compared (`research/blast/ffs/README.md`, read after A3–A6 were committed at 834715c)
+
+Item by item; "agree" means within 2 combined standard errors where both have errors.
+
+| item | `ffs` (its definitions) | here | verdict |
+|---|---|---|---|
+| coins before falls | D_prod ≈ 0; every depth × lag × rim class within noise (63, 45, 84, 108 cells) | every depth × lag within 0.06 binomial sd (45, 63, 84) | agree |
+| a fall's coins on other states | enrichment 1.0 (45, 63), 0.8–1.1 (84, 108) | 1.01 ± 0.04, 0.95 ± 0.07, 1.09 ± 0.19 (45, 63, 84) | agree |
+| "no warning 4 generations before" | withdrawn by its successor: 1/380 was a harmonic mean (attempts per accepted clone); arithmetic mean 0.18 at 63 cells | refuted independently: 0.10 (my fall), lag-4 enrichment 41–105 | agree: the handed claim is wrong |
+| redraw, its definition (first entry to ≤ 17 of 63 since ≥ 31), lags 3, 4, 5 | 0.51, 0.18, 0.048; typical state 0.0036 | PENDING_E63 | PENDING |
+| same at 45 cells (≤ 12 since ≥ 22) | 0.61, 0.26, 0.087; typical 0.011 | PENDING_E45 | PENDING |
+| q(5), q(9) at 45 cells | 0.118, 0.018 | 0.1167 ± 0.0018, 0.0183 ± 0.0003 | agree |
+| q(4), q(5), q(8), q(9), q(12) at 63 | 0.178, 0.109, 0.0226, 0.0138, 0.0031 (no errors given) | 0.189 ± 0.008, 0.114 ± 0.005, 0.0229 ± 0.0010, 0.0140 ± 0.0006, 0.00312 ± 0.00012 | agree |
+| q(5), q(9), q(13) at 84 | 0.105, 0.0138, 0.0018 | 0.12 ± 0.06, 0.024 ± 0.012, 0.0024 ± 0.0013 | agree (mine coarse) |
+| the death's largest one-generation drop, 63 cells | median 17 (13–21) from 37, 8–9 generations before death | mean 16.9 from 35.9 to 19.0, 9.9–10.1 before death (601 deaths, two runs) | agree |
+| what precedes a fall | a slide over 3–4 generations ending in a drop of 5–6 cells (falls = first entries to ≤ 17) | a swing: layers 1–3 low at t−2, all high at t−1, collapse at t (falls = one-generation drops from ≥ P̄ to ≤ 0.65 P̄) | different events, both right |
+| IS by tilting the coins | proved: gain ≤ exp(D_prod) for any state-independent product tilt; D_prod ≈ 0 | measured: Q-copies die exactly as often as P-copies (A6); lifetime barely moves under any coin law (A7) | agree; A7 says why |
+| 84 cells, d = 4 | 18.1538 ± 0.0584 (`ffs`, 60 replications), 18.142 ± 0.061 (three settings) | Part B 18.172 ± 0.052 (tuning); PENDING_R84 | PENDING |
+| q(L) depends on the face? | "nearly the same at 45, 63, 84 cells" | the same for L ≤ 5; drifts beyond (ln q(45) − ln q(63) = 0.12 … 0.52 at L = 6 … 12, 4–20 se) | mine is sharper: size-independent only for L ≤ 5 |
+| where the size dependence is paid | 10–25 generations before death, carried by the face's configuration (transplants) | not measured that way; d = 5, 6 move the decision lag at equal lifetime (A3) | complementary |
+
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
 

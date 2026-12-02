@@ -29,7 +29,7 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    at exactly step k with mean probability enriched over a typical state by ln 9.78, 9.57, 8.97, 6.88, 4.95, 3.68,
    2.25, 1.20, 0.22 (k = 2, 3, 4, 6, 8, 10, 13, 16, 20; 45 cells, 1,500 deaths, ln tau = 9.80) and 13.69, 13.39,
    12.68, 10.39, 8.67, 7.36, 5.47, 3.82, 1.61 (63 cells, 396 deaths, ln tau = 13.71). The last ten generations cost
-   the same at both sizes (L(2) - L(10) = 6.10 +- 0.05 and 6.33 +- 0.12 nats); the difference of the lifetimes
+   nearly the same at both sizes (L(2) - L(10) = 6.10 +- 0.05 and 6.33 +- 0.12 nats, difference 0.23 +- 0.13); the difference of the lifetimes
    (3.91) is already in the state ten generations before death (L(10): 3.68 +- 0.05 against 7.36 +- 0.12). Simple
    features (populations, the next generation's face and layer 1, holes and clusters of the face) explain at most
    30% (45 cells) and 42% (63 cells) of the spread of these probabilities, cross-validated, and nothing at k = 3-4.
