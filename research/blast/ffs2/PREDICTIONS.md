@@ -67,3 +67,18 @@ depths): lag 1 reproduces with probability 1 for d ≥ 3, lags 1–2 for d ≥ 5
 | 3.14 | my coin importance sampler at 45 and 63 cells agrees with the brute/RESTART rows within 2σ | 70% |
 | 3.15 | it gains ≥ 10 in variance per CPU second over brute force at 63 cells | 35% |
 | 3.16 | the fraction of watched deaths (63 cells, d = 4) with a fall (definition above) in the 25 generations before death is ≥ 0.8 | 55% |
+
+## Block 4 (2026-12-02 06:11 UTC; before the runs below have been looked at; a 20,000-generation look at 45 cells,
+d = 4, every coin at 0.02 / 0.30 / 0.98 gave ln τ 9.64 / 9.78 / 9.78 ± 0.045, so no forecast is made on those)
+
+| # | statement | probability |
+|---|---|---:|
+| 4.1 | 63 cells, d = 4, every coin at 0.02: \|ln τ − 13.633\| < 0.5 | 60% |
+| 4.2 | 63 cells, d = 4, every coin at 0.98: \|ln τ − 13.633\| < 0.5 | 60% |
+| 4.3 | 45 cells, d = 4, every coin dead (a deterministic chain): ln τ > 10.9 (orbits settle into cycles) | 50% |
+| 4.4 | 45 cells, every coin at 0.001: \|ln τ − ln τ(gump's biases)\| < 0.3 | 55% |
+| 4.5 | q(10) at 63 cells from fate copies whose coins are all at 0.02 is within 20% of the plain copies' | 70% |
+| 4.6 | RESTART (forecast k = 4), 84 cells, d = 4: ln τ − 18.141 in [−0.03, +0.06] | 65% |
+| 4.7 | RESTART, 84 cells, d = 6: \|ln τ − 18.141\| < 0.04 | 65% |
+| 4.8 | coin importance sampling at 45 cells, α = 0, 40 replications: within 2σ of the brute 9.8234 ± 0.0044 | 75% |
+| 4.9 | coins before a watched death (45 and 63 cells): no (depth, 10-lag window) sum deviates from its bias by \|z\| > 4 | 55% |
