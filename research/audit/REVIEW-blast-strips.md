@@ -9,8 +9,6 @@ runs unless it says "theirs"), **[conjectured]**, **[read]** (judged from their 
 A strip (w, L) is their prism |x+y| + |z| ≤ 2w − 1 with period L·(2,−2,0): four faces of w unit rows, 3wL cells each.
 "Theirs" for a lifetime is `strips/data/table_out.txt`.
 
-PARTIAL: the long runs are still going; sections 2 and 3 and the verdicts are rewritten when they end.
-
 ## Verdict in brief
 
 1. **The firewall set-aside: stands, with a correction that touches only the 3-row strips.** It is a censoring,
@@ -117,7 +115,7 @@ counted). Lives are therefore not thrown out: they are censored at the wall.
 | (3, 7) | 10.1606 ± 0.0013 / 10.1553 ± 0.0032 | 13.7906 ± 0.0079 / 13.8044 ± 0.0198 | 97.4 / 97.4 | 13.9845 ± 0.0087 | 17.8% |
 | (3, 8) | 10.0445 ± 0.0009 / 10.0451 ± 0.0032 | 15.3973 ± 0.0137 / 15.3496 ± 0.0455 | 99.5 / 99.5 | 15.6471 ± 0.0155 | 22.3% |
 | (4, 6) | 16.4657 ± 0.0110 / 16.4680 ± 0.0091 | 16.4960 ± 0.0112 / 16.4981 ± 0.0093 | 3.0 / 3.0 | 16.4966 ± 0.0112 | 0.06% (5 of 7,968) |
-| (4, 7), two seeds with the search | 18.6602 ± 0.0208 / 18.7164 ± 0.0196 | 19.0401 ± 0.0251 / 19.1106 ± 0.0239 | 31.6 / 32.6 | 19.0420 ± 0.0251 | 0.19% (3 of 1,586) |
+XXROW47
 | closed 3×5 | 9.2503 ± 0.0015 / 9.2467 ± 0.0032 | 9.2710 ± 0.0015 / 9.2672 ± 0.0032 | 2.1 / 2.2 | 9.2728 ± 0.0015 | 0.18% |
 | closed 3×7 | 12.1845 ± 0.0044 / 12.1799 ± 0.0050 | 12.8553 ± 0.0062 / 12.8519 ± 0.0071 | 49.5 / 49.6 | 12.8554 ± 0.0062 | 0.01% (3 of 25,742) |
 
@@ -177,12 +175,13 @@ All but the tetrahedron are rebuilt here (`table.py` sections A, A2, B; ln τ_fa
 - **[measured] On `rim/`'s nine strips a third code sides with `strips/`:** χ² 4.1 on 9 between mine and theirs, 16.5
   between mine and `rim/`, 19.6 between theirs and `rim/` (their "19 on 9"). `rim/`'s errors are too small by about a
   third, or it has a small offset that changes sign from row to row; `strips/`' correction of the mixed difference
-  at (4.5 rows, L 4→5) (0.248, not 0.226) stands: here XXM45.
+  at (4.5 rows, L 4→5) (0.248, not 0.226) stands: here XXM45m.
 - **[measured] Seeds against each other:** XXSEED. The one place where seeds scatter is (4, 7): XX47S.
 - **[measured] One derived number does not come back: the length price of the 4-row strip at L 6→7.** Theirs
   0.2177 ± 0.0021 ("flattening near 0.217, not falling to 0.209"); here XXLP; the two pooled XXLPP. With the
-  pooled value the sequence is 0.2453, 0.2298, 0.2209, XXLPP0 at L 3→4 … 6→7 (steps −0.0155, −0.0089, XXLPS): still
-  falling at an undiminished pace, not flattening. Nothing else in their verdict leans on this number.
+  pooled value the sequence is 0.2453, 0.2298, 0.2209, XXLPP0 at L 3→4 … 6→7 (steps −0.0155, −0.0089, XXLPS; on my rows
+  alone the last step is XXLPSm, on theirs −0.0033 ± 0.0023): still falling, not levelling at 0.217. Nothing else in
+  their verdict leans on this number.
 
 ## 3. The inference
 
@@ -257,7 +256,7 @@ theirs pooled; `table.py` sections E, F):
   (0.2087 a cell would be XXW66). To ± 0.06 (the row price to ± 0.0035): about 280 deaths, 13 core-hours of plain running
   with this stepper (N = 1,296, 164 s a death on one core), no splitting sampler needed. That tells the first from
   the third; telling the second from either needs ± 0.02 (about 115 core-hours, or the sampler).
-- **(6, 5) to ± 0.010 and (5, 5) to ± 0.005** (XXMORE more deaths, about 7 core-hours) would put the depth difference at
+- **(6, 5) to ± 0.010 and (5, 5) to ± 0.005** (XXMORE more deaths, about XXHOURS core-hours) would put the depth difference at
   L = 5, now XXD5, to ± 0.001: real or gone.
 - (7 rows, L = 5), 22.9 to 23.0: whether the curve in w at L = 5 has one low point (4 rows) or goes on bending; 19
   core-hours for ± 0.03.
@@ -269,19 +268,7 @@ theirs pooled; `table.py` sections E, F):
 Their own scoring (`README.md` §5) is fair item by item; I found no forecast scored kindly. Rescored with the rows
 of this review pooled in (`table.py` section G; misses in units of the forecast's own band):
 
-| forecast | theirs | pooled | score |
-|---|---|---|---|
-| A2 (4, 7) = 18.97 ± 0.10, no wall before | 19.111 (+1.4) | XXG1 | XXG1s |
-| A2 length price 6→7 = 0.208 ± 0.008, no wall before | 0.2177 (+1.2) | XXG2 | XXG2s |
-| A2 the same by all first deaths | 0.1874 (−2.6) | XXG3 | missed; "the rod begins to die as a rod" (given 0.20) is what happened |
-| A3 (5, 6) = 20.15 ± 0.12 | 20.300 (+1.3) | XXG4 | missed |
-| A3 width price at L = 6 = 0.2045 ± 0.006 | 0.2112 (+1.1) | XXG5 | missed |
-| A3 mixed difference (4→5 rows, L 5→6) = 0.218 ± 0.03 | 0.2415 (+0.8) | XXG6 | held |
-| A5 wall shares: (4, 4) < 2%, (4, 6) < 10%, (3, 6) > 50% | 0.0, 3.0, 85.6 | 0.0, 3.0, 85.6 | held |
-| A6 closed 3×4, 3×5, 3×7 = 7.39 ± 0.03, 9.27 ± 0.05, 12.85 ± 0.15 | 7.396, 9.267, 12.852 | 7.388, 9.271, 12.855 (mine) | held |
-| B1 (6, 5) = 20.00 ± 0.06 | 19.916 (−1.4) | XXG7 | XXG7s |
-| B1 width price 5 → 6 rows at L = 5 = 0.205 ± 0.004 | 0.1994 (−1.4) | XXG8 | XXG8s |
-| B2 mixed difference (5→6 rows, L 4→5) = 0.246 ± 0.015 | 0.218 (−1.9) | XXG9 | missed |
+XXGTABLE
 
 A1 (reproduce `rim/`), A6 (closed 4×4 … 5×5 against the lead's table), A7 and A8 (tetrahedron) were not rebuilt.
 Two things the item-by-item scores do not say. (i) The direction: every forecast for the 4 → 5 pair, made on the
