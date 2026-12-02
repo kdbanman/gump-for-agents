@@ -226,12 +226,17 @@ Brute-force lifetimes of the d = 4 chain with EVERY coin at the same bias b (ins
 | b (every coin) | 0 (dead floor: a deterministic chain) | 10⁻⁴ | 10⁻³ | 0.01 | 0.02 | 0.1 | 0.2 | 0.3 | 0.5 | 0.7 | 0.9 | 0.98 | 1 (full floor) | gump's biases |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ln τ, 45 cells (± 0.013–0.014) | 9.698 | 9.688 | 9.724 | 9.718 | 9.726 | 9.762 | 9.768 | 9.838 | 9.837 | 9.827 | 9.820 | 9.833 | 9.806 | 9.799 (Part B: 9.8234 ± 0.0044) |
-| ln τ, 63 cells | PENDING_B0 | | | | 13.408 ± 0.047 | | | | | | | 13.356 ± 0.045 | PENDING_B1 | 13.649–13.659 ± 0.012–0.020 (other rows) |
+| ln τ, 63 cells | 13.382 ± 0.046 | | | | 13.408 ± 0.047 | | | | | | | 13.356 ± 0.045 | 13.377 ± 0.046 | 13.649–13.659 ± 0.012–0.020 (other rows) |
 
 - At 45 cells nothing beneath four layers matters to better than 0.13 nats: a dead interior (every coin dead, so the
   chain is deterministic and each life is the transient of its initial soup), a full one, or random at any density.
-  At 63 cells the extreme floors cost 0.25–0.30 nats: the floor's leverage grows with the face, but slowly (the
-  slope from 45 to 63 cells is 0.204 per cell with b = 0.02 against 0.213 with gump's biases).
+  At 63 cells the extreme floors cost 0.23–0.28 nats (dead 13.382, full 13.377): the floor's leverage grows with the
+  face, but slowly (slope from 45 to 63 cells 0.205 per cell for the dead floor, 0.204 for b = 0.02, against 0.2125
+  for gump's biases: the floor carries about 4% of the price per cell).
+- With the skin thinner or thicker (dead floor, 45 cells; `rs 9 run 4703 200000 1 3 "*:0" -`, likewise 4704 with
+  d = 6): d = 3: 9.588 ± 0.013 (−0.40 from gump's 9.82; with coins at gump's density d = 3 is +0.16), d = 4: 9.698,
+  d = 6: 9.813 ± 0.014 (−0.01). The floor's influence falls by about a factor 4 per layer: three layers are not a
+  closed system, six are.
 - Consequences [measured]: (i) no law of the coins can raise the death rate by more than a factor of about e^0.3
   at 63 cells, so importance sampling over the coin law is dead at the root, not only for the tilts of A6;
   (ii) the coins are not where a face's randomness comes from: the four real layers make their own chaos, and the
