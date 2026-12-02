@@ -408,3 +408,47 @@ def potential(kind, n):
 
 if __name__ == '__main__' and sys.argv[1] == 'potential':
     potential(sys.argv[2], int(sys.argv[3]))
+
+
+def wall(kind, n, steps, rho1, rho2, seed=6):
+    """Run the vessel chain itself (closed form) from the full ring at densities (rho1, rho2); at every step build
+    the configuration (state + fresh coins), apply oracle.step, and count the in-layer cells OUTSIDE the vessel that
+    gump makes alive (the vessel holds them dead)."""
+    V = Vessel(kind, n)
+    A, M = len(V.real), len(V.coin)
+    H = V.H
+    s0 = LAYER(V.real[0])
+    realsites = set().union(*V.rimg)
+    idx = np.indices((H,) * 3)
+    lay = (idx[0] + idx[1] + idx[2] - s0) % H
+    inlayer = (lay == 0)
+    mask_real = np.zeros((H,) * 3, bool)
+    for q in realsites:
+        mask_real[q] = True
+    rnd = random.Random(seed)
+    x = 2 ** A - 1
+    tot = 0
+    steps_with = 0
+    alive_steps = 0
+    for t in range(steps):
+        w = 0
+        for j in range(M):
+            r = rho2 if (j % 3 == 2 if kind == 'line' else j % 5 in (2, 4)) else rho1
+            if rnd.random() < r:
+                w |= 1 << j
+        y, h, nxt = V.oracle_next(x, w)
+        assert y == V.closed_form(x, w)
+        c = int((nxt.astype(bool) & inlayer & ~mask_real).sum()) * (2 * n) // (H)   # torus holds H/(2n) copies
+        tot += c
+        steps_with += c > 0
+        alive_steps += 1
+        x = y
+        if x == 0:
+            x = 2 ** A - 1
+    print(f"{kind} n={n} rho=({rho1},{rho2}): {steps} steps of the vessel chain (restart from full at death): "
+          f"in-layer non-vessel cells gump makes alive per step {tot / steps:.3f} (per period), "
+          f"steps with at least one {steps_with}")
+
+
+if __name__ == '__main__' and sys.argv[1] == 'wall':
+    wall(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]))
