@@ -180,27 +180,49 @@ def Ek (ρ1 ρ2 : ℚ) (S : Finset ℕ) (k : ℕ) : ℚ :=
   if 2 * k ∈ S then (if 2 * k + 1 ∈ S then 1 - 2 * (ρ1 ^ 2 * ρ2) + ρ1 ^ 3 * ρ2 ^ 2 else 1 - ρ1 ^ 2 * ρ2)
   else (if 2 * k + 1 ∈ S then 1 - ρ1 ^ 2 * ρ2 else 1)
 
+/-- The heads indicators of the two cells of a pair, from the pair's five coins. -/
+def hYv (v : ℕ) : ℚ := if v.testBit 1 && v.testBit 0 && v.testBit 2 then 1 else 0
+def hXv (v : ℕ) : ℚ := if v.testBit 3 && v.testBit 0 && v.testBit 4 then 1 else 0
+
+/-- Linearity over one pair: E[α + β·h_Y + γ·h_X + δ·h_Y h_X] = α + (β + γ)·ρ1²ρ2 + δ·ρ1³ρ2². -/
+theorem block_lin (ρ1 ρ2 α β γ δ : ℚ) :
+    ∑ v ∈ range (2 ^ 5), (∏ r ∈ range 5, Wb ρ1 ρ2 r (v.testBit r)) *
+        (α + β * hYv v + γ * hXv v + δ * (hYv v * hXv v)) =
+      α + β * (ρ1 ^ 2 * ρ2) + γ * (ρ1 ^ 2 * ρ2) + δ * (ρ1 ^ 3 * ρ2 ^ 2) := by
+  set w : ℕ → ℚ := fun v => ∏ r ∈ range 5, Wb ρ1 ρ2 r (v.testBit r)
+  have e1 : ∑ v ∈ range (2 ^ 5), w v = 1 := by
+    have := block_prod ρ1 ρ2 ∅; simpa using this
+  have eY : ∑ v ∈ range (2 ^ 5), w v * hYv v = ρ1 ^ 2 * ρ2 := by
+    have := block_prod ρ1 ρ2 {0, 1, 2}
+    rw [← sum_congr rfl (fun v _ => by rw [← hY_eq (fun r => v.testBit r)])] at this
+    rw [this]; simp [prod_range_succ, biasR]; ring
+  have eX : ∑ v ∈ range (2 ^ 5), w v * hXv v = ρ1 ^ 2 * ρ2 := by
+    have := block_prod ρ1 ρ2 {0, 3, 4}
+    rw [← sum_congr rfl (fun v _ => by rw [← hX_eq (fun r => v.testBit r)])] at this
+    rw [this]; simp [prod_range_succ, biasR]; ring
+  have eYX : ∑ v ∈ range (2 ^ 5), w v * (hYv v * hXv v) = ρ1 ^ 3 * ρ2 ^ 2 := by
+    have := block_prod ρ1 ρ2 {0, 1, 2, 3, 4}
+    rw [← sum_congr rfl (fun v _ => by rw [← hYX_eq (fun r => v.testBit r)])] at this
+    rw [this]; simp [prod_range_succ, biasR]; ring
+  have hsplit : ∀ v, w v * (α + β * hYv v + γ * hXv v + δ * (hYv v * hXv v)) =
+      α * w v + β * (w v * hYv v) + γ * (w v * hXv v) + δ * (w v * (hYv v * hXv v)) := fun v => by ring
+  rw [sum_congr rfl (fun v _ => hsplit v), sum_add_distrib, sum_add_distrib, sum_add_distrib, ← mul_sum,
+    ← mul_sum, ← mul_sum, ← mul_sum, e1, eY, eX, eYX, mul_one]
+
 theorem block_E (ρ1 ρ2 : ℚ) (S : Finset ℕ) (k : ℕ) :
     ∑ v ∈ range (2 ^ 5), (∏ r ∈ range 5, Wb ρ1 ρ2 r (v.testBit r)) * Gk S k (fun r => v.testBit r) =
       Ek ρ1 ρ2 S k := by
-  have h0 := block_prod ρ1 ρ2 ∅
-  have hY := block_prod ρ1 ρ2 {0, 1, 2}
-  have hX := block_prod ρ1 ρ2 {0, 3, 4}
-  have hYX := block_prod ρ1 ρ2 {0, 1, 2, 3, 4}
-  simp only [Finset.notMem_empty, ite_false, prod_const_one, mul_one] at h0
-  simp only [prod_range_succ, prod_range_zero, Finset.mem_insert, Finset.mem_singleton, biasR] at hY hX hYX h0
-  norm_num at hY hX hYX h0
-  simp only [← hY_eq, ← hX_eq, ← hYX_eq] at hY hX hYX
-  unfold Gk Ek
-  by_cases ha : 2 * k ∈ S <;> by_cases hc : 2 * k + 1 ∈ S <;> simp only [ha, hc, ite_true, ite_false, mul_one, one_mul]
-  · simp only [mul_sub, sub_mul, mul_one, one_mul, sum_sub_distrib, sum_add_distrib]
-    rw [show ∀ v : ℕ, (∏ r ∈ range 5, Wb ρ1 ρ2 r (v.testBit r)) *
-        ((if v.testBit 1 && v.testBit 0 && v.testBit 2 then (1 : ℚ) else 0) *
-          (if v.testBit 3 && v.testBit 0 && v.testBit 4 then 1 else 0)) = _ from fun v => rfl]
-    sorry
-  · sorry
-  · sorry
-  · sorry
+  have hG : ∀ v, Gk S k (fun r => v.testBit r) =
+      (1 : ℚ) + (if 2 * k ∈ S then -1 else 0) * hYv v + (if 2 * k + 1 ∈ S then -1 else 0) * hXv v +
+        (if 2 * k ∈ S ∧ 2 * k + 1 ∈ S then 1 else 0) * (hYv v * hXv v) := by
+    intro v
+    unfold Gk
+    rw [show (if v.testBit 1 && v.testBit 0 && v.testBit 2 then (1 : ℚ) else 0) = hYv v from rfl,
+      show (if v.testBit 3 && v.testBit 0 && v.testBit 4 then (1 : ℚ) else 0) = hXv v from rfl]
+    by_cases ha : 2 * k ∈ S <;> by_cases hc : 2 * k + 1 ∈ S <;> simp [ha, hc] <;> ring
+  rw [sum_congr rfl (fun v _ => by rw [hG v]), block_lin]
+  unfold Ek
+  by_cases ha : 2 * k ∈ S <;> by_cases hc : 2 * k + 1 ∈ S <;> simp [ha, hc] <;> ring
 
 end Row
 end RowLife
