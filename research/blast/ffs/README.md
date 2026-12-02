@@ -53,7 +53,8 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    configuration itself (face-only information +3.2 to +4.1 nats). Yet no simple model sees it: populations explain
    9-28% of the spread of ln P at k = 6-10, and adding every cell's bit of face, layer 1 and layer 2 and all 426
    neighbouring pairs adds nothing (cross-validated, 3,000 deaths): the committor is strongly nonlinear in the
-   configuration. The noise takes part only within two layers of the face (with coins directly under it, a drought of
+   configuration, and rough: inverting one random cell of a dying state changes its death probability by about 50%
+   (mean |d ln P| 0.40-0.47 at 45 cells) and lowers it on average by a factor 1.5-1.7. The noise takes part only within two layers of the face (with coins directly under it, a drought of
    up to 6.7 s.e. in the last five generations, still only 0.03 nats; at d = 3 and 4, nothing in the mean).
 7. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
    (`ffs` and `density` rows); at 45 cells it read 2.1 errors high (9.8352 +- 0.0070 against 9.8195 +- 0.0027): kept
@@ -439,6 +440,16 @@ beyond its counts (transplants: the face alone carries half of it) is invisible 
 the committor is a strongly nonlinear function of the configuration. A splitting coordinate learnt this simply will
 not beat the population.
 
+**One cell decides a lot** (`runH.sh`: `TRIG_NRP=600 TRIG_KS=4,8 TRIG_OWNX=8 TRIG_NFLIP=6 TRIG_FULLV=0 TRIG_CTRL=0 trigf 9
+4 3 $B45 7531 30000 0 12`; 600 deaths at 45 cells, 6 face and 6 layer-1 cells inverted in each dying state, 4,096
+copies each; `python3 research/blast/ffs/flip.py fl45.txt`, `data/trig/flip45.txt`): inverting one uniformly drawn
+cell of the dying state changes ln P(death at exactly step k) by 0.40 (face cell) and 0.44 (layer-1 cell) on average at
+k = 4, 0.45 and 0.47 at k = 8 (pairs where both counts are >= 10; binomial noise alone 0.04 and 0.18), by more than a
+factor 2 in 17-23% of the flips, and lowers the mean death probability by a factor e^0.56 and e^0.45 (face, layer 1;
+k = 4), e^0.44 and e^0.38 (k = 8). **[measured]** The committor is rough: one cell of the 90 at the top moves the
+fate by tens of percent, in either direction, and a random change makes a dying state less deadly. That is why
+smooth models of the configuration fail (pilot above).
+
 **The crash inside a death** (brute deaths; `d63p_D.txt`, `dr63.txt`, `d45p.txt`; largest one-generation drop of the
 face in the last 24 generations): 63 cells, median 17 (quartiles 13-21; 352 deaths) and 16 (396), about 8-9
 generations before death, from a face of 37 (above the mean, 31); control windows: 11 (9-13) from 38. 45 cells: 12
@@ -549,6 +560,8 @@ Block 5: 26 **false** as stated (every |z| < 3.5 held, but D_prod = 0.004 +- 0.0
 Block 7: 30 **false**, 31 **false** (the interior carries more, also per cell).
 Block 8: 32 true (84 cells: L(2) - L(10) = 6.58 +- 0.10), 33 true (face-only share of L(6): 0.82). Block 11: 39
 **false** (-0.008 +- 0.046), 40 open until the last d = 6 chunk.
+Block 12: 41 first part **false** (k = 8: 0.45 < 0.5), second part true (k = 4: 0.40 > 0.3), third **false** (a
+layer-1 cell moves it slightly more than a face cell: 0.44 and 0.47 against 0.40 and 0.45).
 Block 9: 34 true (largest deviation 2.0 combined errors), 35 true (gain 0.08-0.28). Block 10: 37 **false** (d = 1
 shows |z| up to 6.7 but D_prod = 0.033 < 0.05; d = 2's D_prod is 0.0035), 38 true (0.0044). 36 **false as stated**: against P(D) the
 enrichments are 0.54, 1.19, 1.14, 1.04, 1.15 (k = 4, 8, 12, 16, 24), so k = 4 falls outside [0.7, 1.4] (a typical
