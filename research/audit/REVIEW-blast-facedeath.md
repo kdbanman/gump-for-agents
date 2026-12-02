@@ -11,7 +11,7 @@ session's statement, not verified here.
 
 | # | claim (the session's words, shortened) | theirs | mine | verdict |
 |---|---|---|---|---|
-| 1 | the coins before a fall or a death are ordinary coins; at most about 3·10⁻⁴ nats per face cell | D_prod = 0.0013 ± 0.0035 (5,082 deaths, 45 cells), 0.011 ± 0.018 (1,874 deaths, 63 cells), 0.0000 ± 0.0003 (falls) | not exactly ordinary: the nine coins under the face are short by 0.21% three generations before a death (26 s.e., 4.1·10⁶ deaths); D_prod = (1.81 ± 0.04)·10⁻⁴ nats = 4.0·10⁻⁶ per face cell (45 cells), @D63DPROD@ (63 cells); falls 2.3·10⁻⁵ and 5.9–7.7·10⁻⁴; pair correlations −0.0005 ± 0.0008; a death's coins on other states 1.009 ± 0.009 | **stands with rewording**: "ordinary to one part in 10⁴ of the death's price", not "ordinary"; the conclusion (a death is not made by a run of coins) stands, with a bound 75 times tighter |
+| 1 | the coins before a fall or a death are ordinary coins; at most about 3·10⁻⁴ nats per face cell | D_prod = 0.0013 ± 0.0035 (5,082 deaths, 45 cells), 0.011 ± 0.018 (1,874 deaths, 63 cells), 0.0000 ± 0.0003 (falls) | not exactly ordinary: the nine coins under the face are alive 0.21 percentage points less often three generations before a death (26 s.e., 4.1·10⁶ deaths; 9.8 s.e. at 63 cells); D_prod = (1.81 ± 0.04)·10⁻⁴ nats = 4.0·10⁻⁶ per face cell (45 cells), (2.5 ± 0.6)·10⁻⁴ = 3.9·10⁻⁶ per face cell (63 cells); falls 2.3·10⁻⁵ and 5.9–7.7·10⁻⁴; pair correlations −0.0005 ± 0.0008; a death's coins on other states 1.009 ± 0.009 | **stands with rewording**: "ordinary to one part in 10⁴ of the death's price", not "ordinary"; the conclusion (a death is not made by a run of coins) stands, with a bound 75 times tighter |
 | 2 | the warning is in the face's own configuration | the state warns (falls: 0.51, 0.18, 0.048 at 63 cells); the face carries 37–57% (45), 64–73% (63) of it, the four layers 83–93% | the state warns (0.509 ± 0.003, 0.180 ± 0.002, 0.048 ± 0.001); the face alone 49–58% for k ≤ 8, 35% at k = 10, nothing at k ≥ 16 (45 cells); 67–73% for k ≤ 10, 41% at 16 (63); four layers 80–86% and 89–93% | **stands with rewording**: the warning is in the real layers' state, not the coins; "the face's own configuration" is half of it at 45 cells and only in the last 8–10 generations |
 | 3 | a death is decided over 15 to 25 generations (one code) | L(k) from 9.78 (k = 2) to 0.22 (k = 20) at 45 cells; 13.69 to 1.61 at 63 | L(k) reproduced at every k at both sizes (9.804 … 0.28 ± 0.03; 13.63 … 1.82 ± 0.16); by a window definition the excess risk lasts to k ≈ 24 (45 cells) and ≈ 30 (63 cells); the median death is more likely than not only 4–5 generations ahead | **stands with rewording** (now two codes): 15–25 is the reach of a mean dominated by a minority of deaths; say which statistic |
 | 4 | the coin law of the core has almost no leverage: ≤ 0.13 at 45 cells; every cell under the four layers dead: 2 to 4 nats | dead 9.698, full 9.806, gump 9.82; literal floor: full 7.245, 0.2: 7.59, dead: settles | core (27 cells): dead −0.122 ± 0.002, full −0.004 ± 0.003, fair +0.006 ± 0.003, extremes of seven biases −0.122 … +0.017; literal floor (312 cells): full −2.58, 0.2: −2.45, 0.8: −0.80, fair −0.005, dead: no living chain | **stands** (with the reading the session's own referee fixed: "core" = 27 cells) |
@@ -30,7 +30,8 @@ Found here and not in their report:
   (true value −0.022 sd; z = −44 with 3.9·10⁶ falls).
 - **[read, one line of `ffs/trig.c`; not run]** `ffs`'s "other lanes" (its typical states and the lanes its coins-alone
   test is run on) are the lanes that are still in the same life at t, i.e. states at t − k *selected for surviving k
-  generations*. That is why its typical state dies half as often as P(D) at k = 4 ("step 4 is too early for a typical
+  generations under their own coins* (`age[m] > k + 1`, the age being the lane's at t). That would explain why its
+  typical state dies half as often as P(D) at k = 4 (20 against 38.6 expected; "step 4 is too early for a typical
   state"): in an unselected sample the rate is P(D) at every step (mine: 1.00 ± 0.01 at each of steps 1–24). It does
   not change a verdict (their k ≥ 8 counts are within errors of the expectation).
 - **[measured]** A six-cell core (four real layers under all eight faces) held permanently alive shortens the life by
@@ -107,10 +108,11 @@ Changes to `sk.c`: darts removed; a threshold T ≥ 65536 is a cell always alive
   1,728 (coin, lag) cells (expected ± 59: 1.9 s.e. high; largest |z| 3.6), 199 on the 192 (depth, lag) cells; summed
   over lags 1–64 the control's excess is −0.0003 ± 0.0005 coins. Lag 1 before deaths is null (D_prod = (−1 ± 1)·10⁻⁶).
   The generator's dispersion across the 512 hulls of one draw is binomial: variance ratio 0.9998 ± 0.0003 and
-  1.0005 ± 0.0003 (`cointest 27313 20000000 4501`, `… 6301`). @CTL63@
-- **[measured]** Unselected typical states die at rate P(D) at every step of a replay: 0.995 ± 0.002 pooled over
-  steps 1–24 (C45; the 0.5% is the other seven faces ending lives first).
-- **[measured]** ln τ of the chain: **9.8223 ± 0.0005** (45 cells; 4,110,423 deaths) and **@D63LNTAU@** (63 cells);
+  1.0005 ± 0.0003 (`cointest 27313 20000000 4501`, `… 6301`).
+  At 63 cells (D63, 2.8·10⁸ control hull-generations) χ² = 6,161 on 6,144 (± 111).
+- **[measured]** Unselected typical states die at rate P(D) at every step of a replay: 0.996 ± 0.002 pooled over
+  steps 1–24 (C45; the 0.4% is the other seven faces ending lives first).
+- **[measured]** ln τ of the chain: **9.8223 ± 0.0005** (45 cells; 4,110,423 deaths) and **13.6554 ± 0.0014** (63 cells);
   theirs 9.8234 ± 0.0044 and 13.649–13.659 ± 0.012–0.020; the earlier reviewer's `sk` rows 9.8211 ± 0.0013.
 - A fault of mine, corrected: the first fall replays (run R45) took one fall per sampled generation, which leaves
   the other hulls of that generation with fewer falls than typical and biases the "typical state" column at the
@@ -125,7 +127,7 @@ Every run is one line of `blastdeath/rows.txt` and one line of `jobs.txt`, `jobs
 | tag | cells | seeds | generations each | what |
 |---|---|---|---|---|
 | D45 | 45 | 4501–4504 | 4·10⁷ | coins and populations at lags 1–64 before every death (4,110,423); 400,000 deaths dumped |
-| D63 | 63 | 6301–6310 | 9·10⁷ | the same (@D63N@ deaths); the deaths of 6301–6303 dumped |
+| D63 | 63 | 6301–6310 | 9·10⁷ | the same (539,965 deaths); the deaths of 6301–6303 dumped |
 | F45, F63 | 45, 63 | 4511, 6311 | 10⁷, 5·10⁶ | coins at lags 1–12 before 4.9·10⁷ / 9.0·10⁶ falls A and 2.2·10⁷ / 3.9·10⁶ falls B |
 | R45, R63 | 45, 63 | 4521, 6321 | 2·10⁶, 3·10⁷ | replays of 40,000 / 17,882 deaths (own state, transplants, coins alone); falls at 63 cells |
 | RF45 | 45 | 4522 | 2·10⁶ | replays of 20,000 falls A and 11,204 falls B |
@@ -160,8 +162,8 @@ N = 4,110,423 deaths. Mean coin minus bias, in units of 10⁻⁴ (z in brackets;
 
 - The deviation is real: the per-coin z at lag 3 is −9.5 to −12.1 in each of the six depth-4 coins nearest the hull's
   other faces and −3.0 to −5.2 in each of the three central ones; at lags 2 and 4 the three central coins carry
-  +7.1 … +7.7 and +5.2 … +10.0 (coins equivalent under the face's symmetry agree; the control shows nothing: χ² 1,677
-  on 1,728). The largest single-coin shift is 0.29% of a coin (−12.1 s.e.), 0.7% of its bias.
+  +7.1 … +7.7 and +5.2 … +10.0 (coins equivalent under the face's symmetry agree; the control shows nothing,
+  section 2). The largest single-coin shift is 0.29 percentage points (−12.1 s.e.), 0.7% of its bias.
 - **D_prod = (1.81 ± 0.04)·10⁻⁴ nats** over their window (lags 1–24, 648 terms), (1.59 ± 0.02)·10⁻⁴ of it in lags
   1–6; (1.88 ± 0.07)·10⁻⁴ over lags 1–64. Per face cell **4.0·10⁻⁶**, against their "at most about 3·10⁻⁴" and the
   0.217 a cell costs. Their 0.0013 ± 0.0035 was a correct null at their resolution; the true value is 20 times below
@@ -189,7 +191,8 @@ before T (measured: it is; below), then at δ = 0
 
 p′_ik the frequency of coin i alive at lag k before a death and p″_i its frequency in surviving hulls. (The
 survivors' own tilt is the total death rate of a life times d ln τ/dδ per generation, about 5·10⁻⁵ in the score:
-0.003 over 64 lags, a fortieth of the death's; measured on the control: −0.001 ± 0.002. So p″ = p here.) ∎ The same holds depth by depth, and for falls with the fall's rate in place of λ.
+0.003 over 64 lags, a fortieth of the death's; measured on the control: −0.001 ± 0.002. So p″ = p here.) ∎
+The same holds depth by depth, and for falls with the fall's rate in place of λ (neither was checked).
 
 **[measured]** Left side, from the deaths of 4.1: −0.126 ± 0.026 (lags 1–24), −0.153 ± 0.036 (1–48), −0.183 ± 0.042
 (1–64). Right side, from four runs at shifted biases (`LS_*`, 5.1·10⁵ deaths each) and the chain:
@@ -211,9 +214,9 @@ their alternating shape (4.1) is extra, and it is what D_prod sees.
   1.000 ± 0.002 of the product law's at each of lags 1–16. At 63 cells (161,407 deaths, 2,653,056 pairs):
   −0.005 ± 0.007 nats.
 - **The whole sequence.** `python3 research/audit/blastdeath/rep.py research/scratch/audit_death/C45_s4531.rep
-  5.4228e-5` → `out/rep_c45.txt`. The coins of a dying hull's last k generations, imposed on the about 490 other
+  5.4228e-5` → `out/rep_c45.txt`. The coins of a dying hull's last k generations, imposed on the about 470 other
   hulls' states at t − k (unselected: every hull counted at t − k), kill them at exactly step k 9,067, 9,260, 9,260
-  times (k = 8, 16, 24; 359,268 deaths, 1.76·10⁸ trials each) against 9,175, 9,018, 9,144 with fresh coins on the
+  times (k = 8, 16, 24; 359,268 deaths, 1.70·10⁸ trials each) against 9,175, 9,018, 9,144 with fresh coins on the
   same states: ratio 0.988 ± 0.015, 1.027 ± 0.015, 1.013 ± 0.015, pooled **1.009 ± 0.009**; against the expected
   number 0.999 ± 0.006. Theirs: 1.096 ± 0.090 (3,000 deaths). So χ²(P_D^C ‖ P) = 0.009 ± 0.009, below 0.03 at two
   errors: everything the last 24 generations of coins say about a death, in any combination, is under 0.03 nats.
@@ -232,9 +235,10 @@ Mean coin of depth 4 minus bias, units of 10⁻⁴ (z):
 | fall B, 63 cells | 3,912,677 | **−8.6 (−14.7)** | **+31.3 (+53.4)** | **−25.8 (−43.9)** | +1.2 (+2.0) | (7.66 ± 0.04)·10⁻⁴ |
 
 Depth 5 follows at a quarter of the size (fall B, lags 3 and 4: +8.6, −10.8 at 45 cells; +7.8, −7.4 at 63); at
-depths ≥ 6 the largest |z| of 96 tests is 3.7 (fall B, lag 5, depth 6, 45 cells); lag 1 shows nothing. Their statements: "D_prod = −0.0003 ± 0.0003 … 0.0000 ±
-0.0003" (`ffs`, falls A: the true value is ten times below their error) and "every (lag, depth) mean within 0.06
-binomial sd … z = −3.6 at lag 4, depth 4" (`ffs2`, falls B: that was the signal).
+depths ≥ 6 the largest |z| of 96 tests is 3.7 (fall B, lag 5, depth 6, 45 cells); lag 1 shows nothing. Their
+statements: "D_prod = −0.0003 ± 0.0003 … 0.0000 ± 0.0003" (`ffs`, falls A: the true value is ten times below their
+error) and "every (lag, depth) mean within 0.06 binomial sd … z = −3.6 at lag 4, depth 4" (`ffs2`, falls B: that
+was the signal).
 
 The fall's own coins on other states (`rep.py … RF45_s4522.rep`, `… R63_s6321.rep`; ratio to fresh coins on the same
 states at exactly step k = 3, 4, 5, 6): fall A 0.998 ± 0.003, 0.997 ± 0.004, 1.002 ± 0.004, 0.998 ± 0.005 (45 cells),
@@ -244,20 +248,28 @@ states at exactly step k = 3, 4, 5, 6): fall A 0.998 ± 0.003, 0.997 ± 0.004, 1
 
 ### 4.5 Deaths at 63 cells [measured]
 
-`anat.py research/scratch/audit_death/D63_s63*.sum` → `out/anat_d63.txt`. @D63TEXT@
+`anat.py research/scratch/audit_death/D63_s63*.sum` → `out/anat_d63.txt`. N = 539,965 deaths (ten
+runs; ln τ = 13.6554 ± 0.0014). The eighteen coins of depth 4 at lags 2, 3, 4, in units of 10⁻⁴: +4.0 (z = +2.5),
+**−15.5 (−9.8)**, **+8.8 (+5.6)**; depth 5 at lags 3, 4, 5: −2.6 (−1.8), +3.0 (+2.1), −3.4 (−2.3); of the 320
+depth-and-lag tests 3 are beyond 3 s.e. (0.9 expected), of the control's none. The same signs as at 45 cells and 0.7
+of the size per coin. **D_prod = (2.5 ± 0.6)·10⁻⁴ nats** over lags 1–24 ((1.9 ± 0.3)·10⁻⁴ over lags 1–6,
+(2.4 ± 0.4)·10⁻⁴ over 1–12): 3.9·10⁻⁶ per face cell, as at 45 cells. Theirs: 0.02 ± 0.10 (352 deaths),
+0.011 ± 0.018 (1,874 deaths), "a weak signal … is not excluded, worth at most 0.05 nats": there is a signal and it is
+worth 2.5·10⁻⁴ nats. The summed excess of live coins is −0.008 ± 0.032 (lags 1–24), too coarse to test the identity
+of 4.2 at this size (no lifetimes at shifted biases were run at 63 cells). Pairs: −0.005 ± 0.007 nats (4.3).
 
 ### 4.6 Verdict on claim 1
 
 Stands with rewording. The session's sentence "the coins before a fall or a death are ordinary coins" is true to
 the resolution of its samples and false as an exact statement: with 10³ times more events the coins directly under
-the face, two to five generations before the event, deviate from their bias by up to 0.2% (death) and 0.4%
-(one-generation fall) of a coin, tens of standard errors. What the claim is used for survives and is sharpened:
+the face, two to five generations before the event, deviate from their bias by up to 0.2 (death) and 0.4
+(one-generation fall) percentage points, tens of standard errors. What the claim is used for survives and is sharpened:
 the relative entropy of the conditioned coin marginals is 1.8·10⁻⁴ nats for a death at 45 cells (4·10⁻⁶ per face
 cell, a 54,000th of the 0.217 a cell costs), pair correlations add less than 0.002, and the whole coin sequence of
 the last 24 generations carries less than 0.03 nats (χ²). A face's death is not made by an unusual run of coins.
 
 Proposed wording: "The coins before a death or a fall are ordinary to one part in 10⁴ of the event's price: their
-means deviate by at most 0.4% of a coin, in the layer under the skin and two to five generations before (tens of
+means deviate by at most 0.4 percentage points, in the layer under the skin and two to five generations before (tens of
 standard errors with 10⁶–10⁷ events); D_prod = 1.8·10⁻⁴ nats for a death at 45 cells; the summed deviation is
 exactly the coin law's first-order leverage."
 
@@ -291,7 +303,8 @@ hull's real cells at t − k per death and k; errors by bootstrap over deaths.
 | share of deaths with q ≥ 1/2 / q ≥ 0.1 | 1.00 / 1.00 | 0.94 / 1.00 | 0.66 / 0.97 | 0.14 / 0.54 | 0.04 / 0.22 | 0.02 / 0.10 | 0.004 / 0.03 | 0.001 / 0.01 | 0.001 / 0.004 | 0 / 0.001 | | |
 
 q = the fraction of the 512 copies that die within k + 24 generations (the committor of a 24-generation horizon
-beyond the true death time); "typical" = (k + 24)·P(D). My P(D): 5.4228·10⁻⁵ and 1.1697·10⁻⁶.
+beyond the true death time); "typical" = (k + 24)·P(D). P(D) used: 5.4228·10⁻⁵ (D45) and 1.1697·10⁻⁶ (the first
+two D63 runs; all ten give 1.1737·10⁻⁶, which would lower the 63-cell rows by 0.003).
 
 - Their curve L(k) is reproduced at every k at both sizes: within 1.3 of their errors everywhere except k = 4 at
   63 cells (2.0; 0.8 once their P(D), ln τ = 13.71, is replaced by mine) and their second run's k = 20 at 63 cells
@@ -405,18 +418,19 @@ relative variance is at least e^{−D_prod}/P(D) − 1 against 1/P(D) − 1 for 
   not covered, as they say. Their remark that the bound "is attained only by a law whose coins are conditionally
   independent given D" is not proved and not needed.
 - **Inputs, updated [measured].** D_prod = 1.8·10⁻⁴ nats for a death at 45 cells (lags 1–24; 1.9·10⁻⁴ for 1–64):
-  the best product tilt is q = p′ (shifts ≤ 0.3% of a coin) and gains at most e^{0.0002} = 1.0002 (theirs: "at most
-  1.01"); at 63 cells D_prod < @D63BOUND@ (theirs: 1.05). Any open-loop law over the last 24 generations: χ² < 0.03,
-  gain ≤ 1.03 (theirs: about 1.3). Their sentence "a cross-entropy search converges to q = p′ = p: no tilt" should
+  the best product tilt is q = p′ (shifts ≤ 0.3 percentage points) and gains at most e^{0.0002} = 1.0002 (theirs:
+  "at most 1.01"); at 63 cells D_prod < 4·10⁻⁴ at two errors, gain ≤ 1.0004 (theirs: 1.05). Any open-loop law over
+  the last 24 generations: χ² < 0.03, gain ≤ 1.03 (theirs: about 1.3). Their sentence "a cross-entropy search converges to q = p′ = p: no tilt" should
   read q = p′ ≠ p, with nothing to gain.
 - Not checked: their tilted runs (`isd.c`), `ffs2` A6.
 
 ## 8. Proposed wording for the ledger
 
 - **[measured; level A: three codes, this one outside]** On the skin chain with four real layers, the coins under
-  a face carry almost nothing of its death: the conditioned coin means deviate from the bias by at most 0.3% of a
-  coin (the nine coins of depth 4, three generations before: −0.21 ± 0.01%), D_prod = (1.81 ± 0.04)·10⁻⁴ nats at
-  45 cells (4.1·10⁶ deaths) against a price of 9.82; pair correlations add −0.0005 ± 0.0008; the death's whole coin
+  a face carry almost nothing of its death: the conditioned coin means deviate from the bias by at most 0.3
+  percentage points (the nine coins of depth 4, three generations before: −0.21 ± 0.01; at 63 cells −0.15 ± 0.02),
+  D_prod = (1.81 ± 0.04)·10⁻⁴ nats at 45 cells (4.1·10⁶ deaths) against a price of 9.82, (2.5 ± 0.6)·10⁻⁴ at 63 cells
+  (5.4·10⁵ deaths); pair correlations add −0.0005 ± 0.0008; the death's whole coin
   sequence imposed on other states kills as often as fresh coins (1.009 ± 0.009). `REVIEW-blast-facedeath.md` §4.
 - **[proved here; checked numerically; level B]** The summed deviation of the coins before a death equals minus the
   derivative of ln τ in the coins' bias: −0.126 ± 0.026 (coins, 24 lags) against −0.134 ± 0.009 (lifetimes). §4.2.
