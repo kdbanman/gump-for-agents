@@ -57,7 +57,8 @@ theorem count_layers (c : Config) (p : Pt) (h : ℤ → Bool) (hc : ∀ q ∈ nb
     intro o ho
     simp only [Function.comp]
     rw [hc _ (List.mem_map.mpr ⟨o, ho, rfl⟩), Diag.dot_add]
-  rw [e, countP_offsets_dot]
+  rw [e]
+  exact countP_offsets_dot p.axis (fun v => h (d111.dot p + v))
 
 theorem cell_dot_odd {q : Pt} (hq : q.isCell = true) : d111.dot q % 2 = 1 := by
   have := (isCell_iff_sum q).mp hq
@@ -113,10 +114,11 @@ theorem layerState_testBit (K : Skin) (hR : ℤ → Bool) {i : ℕ} (hi : i < K.
 theorem cfg_layer (K : Skin) (hR : ℤ → Bool) (q : Pt) :
     K.cfg (layerState K hR) (allHeads K) q =
       ((decide (K.red q ∈ K.real) && hR (d111.dot (K.red q))) || decide (K.red q ∈ K.coin)) := by
-  have e1 : layerState K hR = bits (fun i => (fun p => hR (d111.dot p)) (K.real.getD i ⟨0, 0, 0⟩)) K.real.length :=
-    rfl
+  have h1 : on K.real (layerState K hR) (K.red q) = (decide (K.red q ∈ K.real) && hR (d111.dot (K.red q))) :=
+    on_bits K.real (fun p => hR (d111.dot p)) (K.red q)
+  have h2 : on K.coin (allHeads K) (K.red q) = decide (K.red q ∈ K.coin) := on_all K.coin (K.red q)
   show (on K.real (layerState K hR) (K.red q) || on K.coin (allHeads K) (K.red q)) = _
-  rw [e1, on_bits, allHeads, show K.M = K.coin.length from rfl, on_all]
+  rw [h1, h2]
 
 /-- The cells of a skin whose live cells, in x, avoid the layers S (a set of levels d111·p). -/
 def LayersDead (K : Skin) (S : ℤ → Prop) (x : ℕ) : Prop :=
@@ -141,7 +143,7 @@ theorem ofTorus_real_dot (hd : 1 ≤ d) {p : Pt} (hp : p ∈ (ofTorus H K D d).r
     ∃ j : ℕ, j < d ∧ d111.dot p = 1 - 2 * (j : ℤ) := by
   simp only [ofTorus, List.mem_append, List.mem_flatMap, List.mem_range] at hp
   rcases hp with hp | ⟨j, hj, hp⟩
-  · exact ⟨0, by omega, by rw [wLayer_dot hp]; simp⟩
+  · exact ⟨0, by omega, by rw [wLayer_dot hp]⟩
   · exact ⟨j + 1, by omega, by rw [wLayer_dot hp]⟩
 
 theorem ofTorus_coin_dot {p : Pt} (hp : p ∈ (ofTorus H K D d).coin) :
@@ -158,15 +160,18 @@ theorem ofTorus_red_mem (hH : 0 < H) (hD : 0 < D) {q : Pt} (hq : q.isCell = true
   simp only [ofTorus, hq, ite_true, hdep, wLayer, List.mem_map]
   exact ⟨_, red_mem H K D hH hD _, rfl⟩
 
+/-- The configuration of a layer state under all coins heads on a wrapped face, as a function of the level. -/
+def torusG (d : ℕ) (hR : ℤ → Bool) (s : ℤ) : Bool :=
+  (decide (3 - 2 * (d : ℤ) ≤ s ∧ s ≤ 1) && hR s) || decide (s = 1 - 2 * (d : ℤ) ∨ s = -1 - 2 * (d : ℤ))
+
 /-- On a wrapped face, a state that depends only on the layer, with every coin heads, is a configuration that
 depends only on the layer: at a cell of level s it is alive iff s is a real level (3 − 2d ≤ s ≤ 1) passing hR,
 or a coin level (1 − 2d or −1 − 2d). -/
 theorem ofTorus_cfg_layer (hH : 0 < H) (hD : 0 < D) (hd : 1 ≤ d) (hR : ℤ → Bool) {q : Pt}
     (hq : q.isCell = true) :
     (ofTorus H K D d).cfg (layerState (ofTorus H K D d) hR) (allHeads (ofTorus H K D d)) q =
-      ((decide (3 - 2 * (d : ℤ) ≤ d111.dot q ∧ d111.dot q ≤ 1) && hR (d111.dot q)) ||
-        decide (d111.dot q = 1 - 2 * (d : ℤ) ∨ d111.dot q = -1 - 2 * (d : ℤ))) := by
-  rw [cfg_layer, ofTorus_red_dot]
+      torusG d hR (d111.dot q) := by
+  rw [cfg_layer, ofTorus_red_dot, torusG]
   have hodd := cell_dot_odd hq
   have hreal : (ofTorus H K D d).red q ∈ (ofTorus H K D d).real ↔
       (3 - 2 * (d : ℤ) ≤ d111.dot q ∧ d111.dot q ≤ 1) := by
@@ -212,27 +217,26 @@ theorem ofTorus_next_layer (hH : 0 < H) (hD : 0 < D) (hd : 1 ≤ d) (hR : ℤ �
     ∃ i < (ofTorus H K D d).A, d111.dot ((ofTorus H K D d).cell i) = 1 - 2 * (j : ℤ) ∧
       ((ofTorus H K D d).next (layerState (ofTorus H K D d) hR) (allHeads (ofTorus H K D d))).testBit i =
         rule (hR (1 - 2 * (j : ℤ)))
-          (let G : ℤ → Bool := fun s => (decide (3 - 2 * (d : ℤ) ≤ s ∧ s ≤ 1) && hR s) ||
-              decide (s = 1 - 2 * (d : ℤ) ∨ s = -1 - 2 * (d : ℤ))
-           bv (G (1 - 2 * (j : ℤ) + -4)) + 2 * bv (G (1 - 2 * (j : ℤ) + -2)) + 6 * bv (G (1 - 2 * (j : ℤ) + 0)) +
-             2 * bv (G (1 - 2 * (j : ℤ) + 2)) + bv (G (1 - 2 * (j : ℤ) + 4))) := by
+          (bv (torusG d hR (1 - 2 * (j : ℤ) + -4)) + 2 * bv (torusG d hR (1 - 2 * (j : ℤ) + -2)) +
+            6 * bv (torusG d hR (1 - 2 * (j : ℤ) + 0)) + 2 * bv (torusG d hR (1 - 2 * (j : ℤ) + 2)) +
+            bv (torusG d hR (1 - 2 * (j : ℤ) + 4))) := by
   obtain ⟨i, hi, hc⟩ := ofTorus_cell_at (K := K) hH hD hj
   have hp : d111.dot ((ofTorus H K D d).cell i) = 1 - 2 * (j : ℤ) := by
     rw [hc, down_abCell, d111_dot]; ring
   refine ⟨i, hi, hp, ?_⟩
   have hcell : ((ofTorus H K D d).cell i).isCell = true := by
-    rw [hc, down_abCell]; rw [isCell_iff_sum]; simp; omega
+    rw [hc, down_abCell]; rw [isCell_iff_sum]; simp <;> omega
   rw [next_testBit _ _ _ hi]
   simp only [step, hcell, Bool.true_and]
   have hself := ofTorus_cfg_layer (K := K) hH hD hd hR hcell
   have hcnt := count_layers ((ofTorus H K D d).cfg (layerState (ofTorus H K D d) hR) (allHeads (ofTorus H K D d)))
-    ((ofTorus H K D d).cell i) _ (fun q hq => ofTorus_cfg_layer (K := K) hH hD hd hR (nbrs_isCell _ hcell q hq))
+    ((ofTorus H K D d).cell i) (torusG d hR)
+    (fun q hq => ofTorus_cfg_layer (K := K) hH hD hd hR (nbrs_isCell _ hcell q hq))
   rw [hcnt, hself, hp]
   congr 1
   have : 3 - 2 * (d : ℤ) ≤ 1 - 2 * (j : ℤ) ∧ 1 - 2 * (j : ℤ) ≤ 1 := by omega
-  simp only [this, decide_true, Bool.true_and]
   have h2 : ¬ (1 - 2 * (j : ℤ) = 1 - 2 * (d : ℤ) ∨ 1 - 2 * (j : ℤ) = -1 - 2 * (d : ℤ)) := by omega
-  simp [h2]
+  simp [torusG, this, h2]
 
 /-- **d ≥ 4 on every wrapped face: the firewall.** The three real layers just above the coins lie strictly below
 the face; once they are dead they stay dead whatever the coins show and whatever the face does, and every coin
@@ -361,7 +365,7 @@ theorem ofHull_real_dot (hd : 1 ≤ d) {p : Pt} (hp : p ∈ (ofHull R d).real) :
     ∃ j : ℕ, j < d ∧ d111.dot p = (R : ℤ) - 2 * (j : ℤ) := by
   simp only [ofHull, List.mem_append, List.mem_flatMap, List.mem_range] at hp
   rcases hp with hp | ⟨j, hj, hp⟩
-  · exact ⟨0, by omega, by rw [hLayer_dot hp]; simp⟩
+  · exact ⟨0, by omega, by rw [hLayer_dot hp]⟩
   · exact ⟨j + 1, by omega, by rw [hLayer_dot hp]⟩
 
 theorem ofHull_coin_dot {p : Pt} (hp : p ∈ (ofHull R d).coin) :
@@ -379,14 +383,17 @@ theorem mem_hLayer_of_nonneg {q : Pt} (hq : q.isCell = true) (hx : 0 ≤ q.x) (h
   refine ⟨⟨hq, ?_⟩, hj⟩
   omega
 
+/-- The configuration of a layer state under all coins heads near a hull face, as a function of the level. -/
+def hullG (R d : ℕ) (t : ℤ → Bool) (s : ℤ) : Bool :=
+  (decide ((R : ℤ) - 2 * ((d : ℤ) - 1) ≤ s ∧ s ≤ R) && t s) ||
+    decide (s = (R : ℤ) - 2 * (d : ℤ) ∨ s = (R : ℤ) - 2 * (d : ℤ) - 2)
+
 /-- On a hull face, a state that depends only on the layer, with every coin heads, at a cell with non-negative
 coordinates: alive iff its level is a real level (R − 2(d − 1) ≤ s ≤ R) passing hR, or a coin level. -/
 theorem ofHull_cfg_layer (hR : R % 2 = 1) (hd : 1 ≤ d) (t : ℤ → Bool) {q : Pt} (hq : q.isCell = true)
     (hx : 0 ≤ q.x) (hy : 0 ≤ q.y) (hz : 0 ≤ q.z) :
-    (ofHull R d).cfg (layerState (ofHull R d) t) (allHeads (ofHull R d)) q =
-      ((decide ((R : ℤ) - 2 * ((d : ℤ) - 1) ≤ d111.dot q ∧ d111.dot q ≤ R) && t (d111.dot q)) ||
-        decide (d111.dot q = (R : ℤ) - 2 * (d : ℤ) ∨ d111.dot q = (R : ℤ) - 2 * (d : ℤ) - 2)) := by
-  rw [cfg_layer, show (ofHull R d).red q = q from rfl]
+    (ofHull R d).cfg (layerState (ofHull R d) t) (allHeads (ofHull R d)) q = hullG R d t (d111.dot q) := by
+  rw [cfg_layer, show (ofHull R d).red q = q from rfl, hullG]
   have hodd := cell_dot_odd hq
   have hsum : d111.dot q = q.x + q.y + q.z := d111_dot q
   have hreal : q ∈ (ofHull R d).real ↔ ((R : ℤ) - 2 * ((d : ℤ) - 1) ≤ d111.dot q ∧ d111.dot q ≤ R) := by
@@ -415,9 +422,9 @@ def hullCell (R j : ℕ) : Pt := ⟨(R : ℤ) - 4 - 2 * (j : ℤ), 2, 2⟩
 theorem hullCell_nbrs (hR : R % 2 = 1) {j : ℕ} (hj : 2 * j + 5 ≤ R) :
     (hullCell R j).isCell = true ∧ ∀ q ∈ nbrs (hullCell R j), 0 ≤ q.x ∧ 0 ≤ q.y ∧ 0 ≤ q.z := by
   have hax : (hullCell R j).axis = .X := by
-    simp only [Pt.axis, hullCell]
-    have : ((R : ℤ) - 4 - 2 * (j : ℤ)) % 2 ≠ 0 := by omega
-    simp [this]
+    rw [Pt.axis, if_pos]
+    simp only [hullCell, bne_iff_ne, ne_eq]
+    omega
   refine ⟨?_, ?_⟩
   · rw [isCell_iff_sum]; simp only [hullCell]; omega
   · intro q hq
@@ -440,10 +447,9 @@ theorem ofHull_next_layer (hR : R % 2 = 1) (hd : 1 ≤ d) (t : ℤ → Bool) {j 
     ∃ i < (ofHull R d).A, d111.dot ((ofHull R d).cell i) = (R : ℤ) - 2 * (j : ℤ) ∧
       ((ofHull R d).next (layerState (ofHull R d) t) (allHeads (ofHull R d))).testBit i =
         rule (t ((R : ℤ) - 2 * (j : ℤ)))
-          (let G : ℤ → Bool := fun s => (decide ((R : ℤ) - 2 * ((d : ℤ) - 1) ≤ s ∧ s ≤ R) && t s) ||
-              decide (s = (R : ℤ) - 2 * (d : ℤ) ∨ s = (R : ℤ) - 2 * (d : ℤ) - 2)
-           let s0 : ℤ := (R : ℤ) - 2 * (j : ℤ)
-           bv (G (s0 + -4)) + 2 * bv (G (s0 + -2)) + 6 * bv (G (s0 + 0)) + 2 * bv (G (s0 + 2)) + bv (G (s0 + 4))) := by
+          (bv (hullG R d t ((R : ℤ) - 2 * (j : ℤ) + -4)) + 2 * bv (hullG R d t ((R : ℤ) - 2 * (j : ℤ) + -2)) +
+            6 * bv (hullG R d t ((R : ℤ) - 2 * (j : ℤ) + 0)) + 2 * bv (hullG R d t ((R : ℤ) - 2 * (j : ℤ) + 2)) +
+            bv (hullG R d t ((R : ℤ) - 2 * (j : ℤ) + 4))) := by
   obtain ⟨i, hi, hc⟩ := hullCell_mem (d := d) hR hj hjd
   obtain ⟨hcell, hnb⟩ := hullCell_nbrs hR hj
   have hp : d111.dot ((ofHull R d).cell i) = (R : ℤ) - 2 * (j : ℤ) := by
@@ -453,16 +459,15 @@ theorem ofHull_next_layer (hR : R % 2 = 1) (hd : 1 ≤ d) (t : ℤ → Bool) {j 
   simp only [step, hcell, Bool.true_and]
   have hself := ofHull_cfg_layer hR hd t hcell (by simp [hullCell]; omega) (by simp [hullCell]) (by simp [hullCell])
   have hcnt := count_layers ((ofHull R d).cfg (layerState (ofHull R d) t) (allHeads (ofHull R d)))
-    (hullCell R j) _ (fun q hq => ofHull_cfg_layer hR hd t (nbrs_isCell _ hcell q hq) (hnb q hq).1 (hnb q hq).2.1
-      (hnb q hq).2.2)
+    (hullCell R j) (hullG R d t) (fun q hq => ofHull_cfg_layer hR hd t (nbrs_isCell _ hcell q hq) (hnb q hq).1
+      (hnb q hq).2.1 (hnb q hq).2.2)
   have hp' : d111.dot (hullCell R j) = (R : ℤ) - 2 * (j : ℤ) := by rw [← hc]; exact hp
   rw [hcnt, hself, hp']
   congr 1
   have : (R : ℤ) - 2 * ((d : ℤ) - 1) ≤ (R : ℤ) - 2 * (j : ℤ) ∧ (R : ℤ) - 2 * (j : ℤ) ≤ R := by omega
-  simp only [this, decide_true, Bool.true_and]
   have h2 : ¬ ((R : ℤ) - 2 * (j : ℤ) = (R : ℤ) - 2 * (d : ℤ) ∨
       (R : ℤ) - 2 * (j : ℤ) = (R : ℤ) - 2 * (d : ℤ) - 2) := by omega
-  simp [h2]
+  simp [hullG, this, h2]
 
 /-- **d ≥ 4 on every hull face: the firewall.** The three real layers just above the coins lie strictly below the
 face; once they are dead they stay dead whatever the coins show and whatever the face does, and every coin pattern
