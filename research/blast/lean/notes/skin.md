@@ -8,7 +8,7 @@ with its first theorems. Files (all new): `mathlib/GumpMath/Skin*.lean` (13 modu
 
 Kernel tier only: every check is `decide +kernel`; no other decision tier, no new axiom; `lake env lean
 AxiomsSkin.lean` prints `[propext, Classical.choice, Quot.sound]` for each of its 39 theorems.
-`sh research/blast/lean/check.sh --mathlib` passed at 05:31 UTC on 2026-12-02 with these files (77 s, everything
+`sh research/blast/lean/check.sh --mathlib` passed at 05:35 UTC on 2026-12-02 with these files (about 80 s, everything
 already built: "mathlib package: 279 theorems, no sorry, no axiom beyond the standard three", "lean: all checks
 passed"). Labels: **[proved]** = kernel-checked Lean theorem; **[measured]** = computed by a program (numpy), not
 proved. Not refereed.
