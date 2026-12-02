@@ -126,6 +126,7 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
 | 84-cell tube | clusters Φ, 8 | 3 | 17.328 ± 0.088 | 2.9 | 27,503 → 195 |
 | 84-cell tube | clusters Φ, 6 | 3 | 17.396 ± 0.061 | 6.4 | 5,801 → 184 |
 | 84-cell wide face (1,4),(0,28) | clusters Φ, 6 | 12 | 17.536 ± 0.037 | 2.5 | 7,604 → 267 |
+| 84-cell tube with the 96-cell settings (`ffsw 1 12 28 ffsphi 61 8 5 0.40533,0.43402 2000000 200000 12 9 0.75`) | clusters Φ, 9 | 8 | 17.408 ± 0.046 | 2.1 | 114,261 → 344 |
 | 96-cell tube (1,17),(0,32) (the queue; coin biases of the 84-cell tube) | clusters Φ, 9 | 4 | 20.173 ± 0.131 | 4.1 | 33,111 → 142 |
 | 108-cell tube (1,16),(0,36) (the queue; same biases) | clusters Φ, 10 | 4 | 22.455 ± 0.178 | 10.9 | 20,259 → 74 |
 
@@ -137,6 +138,11 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
   `data/ffsphi_1_16_36_L5_s42_phi10.txt`): three high and one low, the shape a right-skewed rate gives when a
   replication's basin holds about one death's worth of exposure (4.1 × 10⁹ lane-generations against τ = e^22.16 =
   4.2 × 10⁹), so its error and its gain (10.9 nominal) are not to be trusted.
+- **The settings are not what lifts them:** the 84-cell tube with the 96-cell settings (PHIA 12, PHI0 9, M 200,000;
+  eight replications) reads 17.408 ± 0.046, +0.091 ± 0.046 (forecast 34: within two errors, 75%; true at 1.96). With
+  the earlier 84-cell tube rows the splitting estimates there pool to 17.378 ± 0.031 (+0.061 ± 0.032), while plain
+  running of the same chain on that tube gives 17.326 ± 0.081 (153 deaths, Result 9): [measured] at most a small
+  excess at 84 cells.
 - **The 96-cell row is 0.43 ± 0.13 above gump's 19.7405** (replications 20.05, 19.86, 20.40, 20.38; `ffsw 1 17 32
   ffsphi 41 4 5 0.40533,0.43402 4000000 200000 12 9 0.75`, `data/ffsphi_1_17_32_L5_s41_phi9.txt`). With an error
   taken from four numbers (3 degrees of freedom) a t of 3.3 has p = 0.046, so this is a two-sigma-like excursion or a
