@@ -63,8 +63,8 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
 7. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
    (`ffs` and `density` rows); at 45 cells it read 2.1 errors high (9.8352 +- 0.0070 against 9.8195 +- 0.0027): kept
    as "probably unbiased", not used for headline numbers. **84 cells by brute force** (independent of all splitting):
-   d = 4, `trig` basin, 464 deaths: **18.1332 +- 0.0464**, skin(4) - gump = **-0.008 +- 0.046**; d = 6, `nzd.c`, 332
-   deaths: **18.1607 +- 0.0549** (more chunks running); skin(6) - skin(4) = +0.028 +- 0.072. Four real layers are
+   d = 4, `trig` basin, 464 deaths: **18.1332 +- 0.0464**, skin(4) - gump = **-0.008 +- 0.046**; d = 6, `nzd.c`, 523
+   deaths: **18.1763 +- 0.0437** (more chunks running); skin(6) - skin(4) = +0.043 +- 0.064. Four real layers are
    still enough at 84 cells. 84 cells, d = 4, `ffs`, 150 replications (rows `p84_d4_s21001`,
    `_s22001`, `_s51001`, `_s52001`, `_s53001`, `data/rows/`; `pool.py`): **18.2217 +- 0.0330**; skin(4) - gump =
    **+0.081 +- 0.033** (the pooled value moved with each row, 18.153, 18.154, 18.198, 18.223, 18.222 at 30-150
