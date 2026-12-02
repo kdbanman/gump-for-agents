@@ -19,7 +19,8 @@ proofs, not from the authors' code. Commands run from `research/blast/ref-b2/`; 
 | b2tube Theorem B | **correct as stated** [proved; re-derived; exhaustive checks]. |
 | b2tube Lemma A, Claims 1–2, Theorem R, Lemma P, Corollary | **correct as stated** [proved; re-derived]. The dependence structure is right: only sequential conditional product bounds are used, never independence in space-time. |
 | b2tube Proposition L | **correct**; the table reproduced by independent code to 1–2·10⁻⁶ below every stated upper bound. |
-| b2tube statement S | finite and decidable in principle; **not decidable by any computation in reach** at the sizes where it might hold; the author's own measurement **refutes S at u = 12** for the H used (T-R1). Margin at u = 16 unknown. |
+| b2tube `PROOF2.md`: Theorem B* (threshold 1/9), Lemma M, the ceiling ε_c ≈ 0.2945 | **correct as stated** (the ceiling given p_c ≈ 0.7055) [re-derived; B*'s count checked exhaustively; nec at 12 cells reproduced]. |
+| b2tube statement S | finite and decidable in principle; **not decidable by any computation in reach** at the sizes where it might hold; the author's own measurement refuted S at u = 12 under Theorem B's φ⁻⁵ (T-R1), no longer under B*'s 1/9 (T-R4). Margin at u = 16 unknown. |
 | b2drift Lemma C, N1, N2, N3 | **correct as stated** [proved; re-derived]. Each excludes one class of certificates, as stated. |
 | b2drift Theorem R, Lemma P | **correct given the quoted planar fact (PF)** [deterministic part checked exhaustively at small sizes and at random at t = 8n, n ≤ 10]. Threshold 10^(−12321): no use in practice, as the author says. |
 
@@ -165,6 +166,25 @@ so no computation described decides it. The author says so.
 ln x/32 = 0.0797 per unit of length (against the measured 0.67–0.69), and the Corollary's bound
 n ln x − ln 4(n+1) + ln T − ln(ln 2 + 3L(⌈L/2⌉ + 5) ln(1/α)) is −2.68, −1.18, 0.60, 2.53 at L = 64, 96, 128, 160
 units: vacuous below 128 units (384 cells) (command in the list at the end).
+
+
+### b2tube, second part (`PROOF2.md`, commit 2bdc41b)
+
+| result | verdict |
+|---|---|
+| Theorem B* (threshold 1/9) and Theorem R* | **correct as stated** [proved; re-derived]: the runs of D ∩ par_s(I) are runs of D (a site next to par_s(I) lies in no parent), so the eroded constraint survives the factorisation; Ψ(g) = c + ĉ²g/(1 − c₂g); (C*) is the discriminant condition multiplied by (1 − a); c₂g* ≤ β/(2y) < ½ because cc₂ < ĉ². |
+| Lemma M (a)–(d) | **correct as stated** [proved; re-derived]: f_H ≥ f_0 because H has no empty half; so nec bounds every H. |
+| "ceiling of the method" ε_c ≈ 0.2945 | **correct given p_c^site ≈ 0.7055** (numerical literature value, as stated). |
+| §4 tables | 12-cell nec at gump's densities **reproduced** with independent code; the rest not rerun. |
+
+| check | command | result |
+|---|---|---|
+| (C*) threshold and best x | `python3 vB.py bstar` | bisection ε = 0.11111111 = 1/9, maximiser x = 2.25000; (C*) at (1/9, 9/4) exactly 3/8 = 3/8; best x = 18.468, 11.532, 5.246, 4.532, 3.585 at ε = 0.035, 0.05, 1/12, 0.09, 0.1 (as stated) (`data/bstar.txt`) |
+| B*'s count against every minimal history | `python3 vB.py bstar` (independent G′ recursion) | (n, t) = (3, 2), (3, 3), (4, 2), (4, 3), (4, 4), (5, 2), (5, 3), (6, 2): number of minimal histories of size k ≤ the coefficient of ε^k of Σ_D ε^{n−\|D\|}ΠG′ for every k, with **equality at the two lowest orders** (e.g. n = 4, t = 4: 1/1, 8/8, 32/36, 120/172); Σ_M (1/9)^{\|M\|} ≤ (1/9)ⁿ + n(9/4)⁻ⁿ |
+| nec(2, T) at (0.44, 0.42), 12 cells | `python3 tubegame.py nec 8` | 0.4420, 0.5208, 0.6063, 0.6638, 0.7183, 0.7645, 0.8031, 0.8354 for T = 1…8 (stated 0.442, 0.521, 0.606, 0.664, …, 0.835) (`data/nec12.txt`) |
+
+**T-R4.** With B*, T-R1 no longer excludes u = 12: 0.103 ± 0.007 lies 1.2σ below 1/9 = 0.1111 — not excluded, not
+supported (the Monte Carlo is a lower bound on the game value). The successor's §0 says so correctly.
 
 ---
 
