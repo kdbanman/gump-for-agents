@@ -38,3 +38,7 @@ for m in sorted(seen):
 skins = sorted(m for m in seen if m.startswith('GumpMath.Skin'))
 print("Skin modules in the closure:", skins)
 print("uncommitted changes in the closure:", dirty if dirty else "none")
+paths = [os.path.relpath(path_of(m), repo) for m in sorted(seen)]
+d = subprocess.run(['git', 'diff', '--stat', '200fc4c', 'HEAD', '--'] + paths, cwd=repo, capture_output=True,
+                   text=True).stdout.strip()
+print(f"diff of the {len(paths)} closure files between 200fc4c and HEAD:", d if d else "none")
