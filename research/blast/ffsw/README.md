@@ -409,7 +409,9 @@ queue (PID 27891, `research/scratch/blast/ffsw/queue_final.sh`, one job at a tim
 96- and 108-cell tubes (`ffsphi_1_17_32_L5_s41_phi9.txt`, `ffsphi_1_16_36_L5_s42_phi10.txt`, forecast 17).
 
 **Stopped at 06:00 UTC on the PI's order** (machine at load 24): the 96-cell q-paths, after about 7 minutes of its
-basin run (nothing kept). Restart (deterministic, about 50 minutes on a free core, then `qfeat.py` and `qbound.py`):
+basin run (nothing kept). A detached shell waits for the queue to end or for 07:45 UTC, whichever is first, and then
+reruns it (`out2/start96.log` gets the start and end times; about 50 minutes on a free core; then `qfeat.py`,
+`qbound.py`, `qlook.py` as for 84 cells). The command, should it need restarting:
 `S=research/scratch/blast/ffsw; $S/ffsw_q 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 20 32768 40
 $S/out2/qpath_1_17_32_L5.bin > $S/out2/qpath_1_17_32_L5.txt` (`ffsw_q` = `gcc -O3 -march=native -o $S/ffsw_q
 research/blast/ffsw/ffsw.c -lm`).
