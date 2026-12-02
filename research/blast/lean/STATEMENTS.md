@@ -1907,7 +1907,7 @@ theorem lntau_paper {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤
 ```
 
 - **Meant to be:** PROOF.md Theorem 1: if ρ1²ρ2 ≥ 4/5 then for every L ≥ 3, L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(Λ_L) ≤ L·ln(1/β).
-- **Difference:** **Same statement**, for every quasi-stationary law of the line killed at its death, with ρ1, ρ2 < 1 (β > 0; the paper takes 0 < ρ < 1), plus existence of a dominant law. τ = E_μ T. The realisation is the one-period quotient (see `line_step`).
+- **Difference:** **Same statement for rational densities only** (ρ1, ρ2 are rationals in `SkinDef.lean`; the paper's own example ρ = (4/5)^{1/3} is irrational and is not covered; `ref-rowlife` D1), for every quasi-stationary law of the line killed at its death, with ρ1, ρ2 < 1 (β > 0; the paper takes 0 < ρ < 1), plus existence of a dominant law. τ = E_μ T. The realisation is the one-period quotient (see `line_step`).
 
 ### `cert_mono` (`mathlib/GumpMath/RowLifeCert.lean`)
 
@@ -1943,7 +1943,7 @@ theorem lntau_tenth {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤
 ```
 
 - **Meant to be:** PROOF.md Theorem 1′: certificates checked in exact arithmetic give the rate ln z = 2.067 at ε = 1/10.
-- **Difference:** The instance (z, f) = (79/10, 9) at ε₀ = 1/10: for ρ1²ρ2 ≥ 9/10 and every L ≥ 1, ln τ ≥ L·ln(7.9) − ln((0.79)^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)). ln 7.9 = 2.0669. The other rates of the paper (1.504, 2.888, 3.870, 4.585) are not instantiated; `python3` search over this condition reproduces them to the third digit (notes/rowlife.md).
+- **Difference:** The instance (z, f) = (79/10, 9) at ε₀ = 1/10: for ρ1²ρ2 ≥ 9/10 and every L ≥ 1, ln τ ≥ L·ln(7.9) − ln((0.79)^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)). ln 7.9 = 2.0669. The other rates of the paper are instantiated by `lntau_3_20`, `lntau_1_20`, `lntau_1_50`, `lntau_1_100` (1.504, 2.885, 3.870, 4.575; two slightly below the paper's 2.888 and 4.585, from coarser certificates); `python3` search over this condition reproduces them to the third digit (notes/rowlife.md).
 
 ### `lntau_simple` (`mathlib/GumpMath/RowLifeCor.lean`)
 
@@ -2242,7 +2242,7 @@ theorem lntau_row {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ �
 ```
 
 - **Meant to be:** PROOF.md Theorem 2: if ε̃ ≤ 1/5 then for every even L ≥ 4, L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(R_L) ≤ L·ln(1/β).
-- **Difference:** **Same statement**, for every quasi-stationary law of the row killed at its death, L = 2N ≥ 4, with 0 ≤ ρ1, ρ2 < 1 and q > 0, plus existence of a dominant law; ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²). Realisation: the one-period quotient by (2N, −2N, 0) (the paper's own check used the oracle's torus H = L).
+- **Difference:** **Same statement for rational densities only** (`ref-rowlife` D1), about a row whose third cube faces are HELD dead: gump's rule would make most of them alive, and with them free the lifetime collapses (ln τ 52.5 → 5.1 at 2N = 8, ρ = 0.965; `ref-rowlife` D2), so this is a theorem about the clamped row, not about gump's free dynamics, for every quasi-stationary law of the row killed at its death, L = 2N ≥ 4, with 0 ≤ ρ1, ρ2 < 1 and q > 0, plus existence of a dominant law; ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²). Realisation: the one-period quotient by (2N, −2N, 0) (the paper's own check used the oracle's torus H = L).
 
 ### `fullR_to_all` (`mathlib/GumpMath/RowLifeKagomeUnique.lean`)
 
@@ -2655,7 +2655,7 @@ theorem ofHull_ring_forever (R d : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) (h4 : 4 
 ```
 
 - **Meant to be:** From the ring the face never dies.
-- **Difference:** In the face chain (bias 21/50) P_ring(T > t) = 1 for every t. So E T = ∞ from that state and 'death is certain' is false for these skins.
+- **Difference:** In the face chain (bias 21/50) P_ring(T > t) = 1 for every t. So 'death is certain' is false for these skins. (Lean does not state E T = ∞: at λ = 1 its `lifetime`, a `tsum`, evaluates to 0; `ref-skin`, minor.) The theorem covers one state: the ring with every other real cell dead.
 
 ### `ofHull_lambda_one` (`mathlib/GumpMath/SkinGeom.lean`)
 
@@ -2971,7 +2971,7 @@ theorem torus1013U_unique : ∃ μ lam, ((ofTorus 1 0 1 3).faceChain 3).IsDomina
 ```
 
 - **Meant to be:** The same, d = 3.
-- **Difference:** Same clauses; C has 192 of the 448 living states, 232 downstream, 24 upstream (ranks up to 2).
+- **Difference:** Same clauses; C has 192 of the 448 living states, 232 downstream, 24 outside the class of rank up to 2 (called "upstream" in the notes, though none of them leads into the class; `ref-skin`, minor).
 
 ### `hull11U_unique` (`mathlib/GumpMath/SkinUniqueSmall.lean`)
 

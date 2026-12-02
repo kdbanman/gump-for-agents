@@ -180,7 +180,7 @@
    [
     "ofHull_ring_forever",
     "From the ring the face never dies.",
-    "In the face chain (bias 21/50) P_ring(T > t) = 1 for every t. So E T = ∞ from that state and 'death is certain' is false for these skins."
+    "In the face chain (bias 21/50) P_ring(T > t) = 1 for every t. So 'death is certain' is false for these skins. (Lean does not state E T = ∞: at λ = 1 its `lifetime`, a `tsum`, evaluates to 0; `ref-skin`, minor.) The theorem covers one state: the ring with every other real cell dead."
    ],
    [
     "ofHull_lambda_one",
@@ -375,7 +375,7 @@
    [
     "torus1013U_unique",
     "The same, d = 3.",
-    "Same clauses; C has 192 of the 448 living states, 232 downstream, 24 upstream (ranks up to 2)."
+    "Same clauses; C has 192 of the 448 living states, 232 downstream, 24 outside the class of rank up to 2 (called \"upstream\" in the notes, though none of them leads into the class; `ref-skin`, minor)."
    ],
    [
     "hull11U_unique",
