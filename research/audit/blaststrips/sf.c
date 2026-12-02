@@ -8,8 +8,8 @@
  *
  * A lane runs successive lives.  A life starts from a soup of density SOUP and ends at the first generation g at which
  * the face layer of any face is empty (a face death, timed at g), or when the lane is found periodic (equal to its
- * state at the last multiple of 4096 generations: censored, no death); the lane is then reseeded.  Only ages >= T0
- * count.  ln tau_face = ln(nfaces * exposure / deaths), one death a life however many faces are empty.
+ * state at the last multiple of 64 or of 4096 generations, compared in every generation: censored at that snapshot,
+ * no death); the lane is then reseeded.  Only ages >= T0 count.  ln tau_face = ln(nfaces * exposure / deaths), one death a life however many faces are empty.
  * Three bookings, all from the same lives:
  *   all   every first face death; exposure to the death.
  *   t3    a "T3 wall" is three cyclically consecutive dead layers of a winding diagonal (docs/AUTOMATON.md, T3),
@@ -20,7 +20,9 @@
  *         outside; every T3 wall is in it) in place of the wall: looked for every PK generations (0: never) and, for
  *         every death, exactly in the generation before it.
  * One line of output: the counts, then age=LO:D:E (t3 booking by age bins LO*2^j), the delay from the first wall to
- * the death, and the smallest of the face populations at the first wall (fwmin) and in ordinary time (ordmin).
+ * the death, and the smallest of the face populations at the first wall (fwmin) and in ordinary time (ordmin);
+ * for sealed sets found by the periodic search while no wall was present: the delay to the face death if no wall
+ * ever came (kdelay_nowall) and to the first wall if one came (k2wall).  Delays are binned by 1 + floor(log2).
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -170,7 +172,7 @@ int main(int argc, char **argv) {
   fclose(fp);
   if (nf > 60 || fsz[0] >= MAXP) { fprintf(stderr, "too many faces or face too large\n"); return 1; }
   v8 *A = aligned_alloc(64, sizeof(v8) * (n + 1)), *B = aligned_alloc(64, sizeof(v8) * (n + 1));
-  v8 *snap = aligned_alloc(64, sizeof(v8) * (n + 1));
+  v8 *snap = aligned_alloc(64, sizeof(v8) * (n + 1)), *snas = aligned_alloc(64, sizeof(v8) * (n + 1));
   K = aligned_alloc(64, sizeof(v8) * (n + 1)); lay = aligned_alloc(64, sizeof(v8) * maxl);
   memset(A, 0, sizeof(v8) * (n + 1)); memset(B, 0, sizeof(v8) * (n + 1));
   v8 dead, wall; static v8 fdead[64];
@@ -206,10 +208,11 @@ int main(int argc, char **argv) {
   static u64 born[NREP], gT3[NREP], gK[NREP];          /* generation of the first wall / first sealed set, 0: none */
   u64 D_all = 0, D_t3 = 0, D_same = 0, D_k = 0, D_konly = 0, multi = 0, young = 0, periodic = 0;
   u64 E_all = 0, E_t3 = 0, E_k = 0, NFW = 0, NKP = 0, NKP_not3 = 0, ksum = 0, kcnt = 0;
-  static u64 Dbin[NBIN], Ebin[NBIN], hfw[MAXP], hord[MAXP], hdelay[64];
+  static u64 Dbin[NBIN], Ebin[NBIN], hfw[MAXP], hord[MAXP], hdelay[64], hkd[64], hkw[64];
+  u64 tsnap = 0, tsnas = 0;
   double delaysum = 0; u64 delayn = 0;
   for (int r = 0; r < NREP; r++) reseed(A, r);
-  memcpy(snap, A, sizeof(v8) * (n + 1));
+  memcpy(snap, A, sizeof(v8) * (n + 1)); memcpy(snas, A, sizeof(v8) * (n + 1));
   struct timespec ts0, ts1; clock_gettime(CLOCK_MONOTONIC, &ts0);
   u64 g; double secs = 0;
   for (g = 1;; g++) {
@@ -224,12 +227,14 @@ int main(int argc, char **argv) {
         if (!gT3[r]) { D_t3++; E_t3 += expo(age); Dbin[binof(age)]++; binexpo(age, Ebin); D_same += (wall[w] >> s) & 1; }
         else { E_t3 += expo(gT3[r] - born[r]); binexpo(gT3[r] - born[r], Ebin);
           u64 dl = g - gT3[r]; delaysum += (double)dl; delayn++; hdelay[64 - __builtin_clzll(dl | 1)]++; }
-        if (gK[r]) { E_k += expo(gK[r] - born[r]); if (!gT3[r]) D_konly++; }
+        if (gK[r]) { E_k += expo(gK[r] - born[r]); if (!gT3[r]) D_konly++;
+          if (!gT3[r]) hkd[64 - __builtin_clzll((g - gK[r]) | 1)]++;
+          else if (gT3[r] > gK[r]) hkw[64 - __builtin_clzll((gT3[r] - gK[r]) | 1)]++; }
         else { E_k += expo(age); int k1 = peel1(prev, r);
           if (!k1) D_k++; else { ksum += (u64)k1; kcnt++; if (!gT3[r]) D_konly++; } }
       } else young++;
       reseed(cur, r); born[r] = g; gT3[r] = 0; gK[r] = 0;
-      for (int i = 0; i < n; i++) setbit(snap, i, r, !bitof(cur, i, r));
+      for (int i = 0; i < n; i++) { int b = !bitof(cur, i, r); setbit(snap, i, r, b); setbit(snas, i, r, b); }
       wall[w] &= ~(1ULL << s);
     }
     for (int w = 0; w < 8; w++) for (u64 m = wall[w]; m; m &= m - 1) {
@@ -247,19 +252,21 @@ int main(int argc, char **argv) {
         if (g - born[r] >= T0) { NKP++; NKP_not3 += !gT3[r]; }
       }
     }
-    { v8 d = (v8){0};
-      for (int i = 0; i < n; i++) d |= cur[i] ^ snap[i];
-      for (int w = 0; w < 8; w++) for (u64 m = ~d[w]; m; m &= m - 1) {
-        int s = __builtin_ctzll(m), r = w * 64 + s; u64 age = g - born[r];
+    { v8 d = (v8){0}, ds = (v8){0};
+      for (int i = 0; i < n; i++) { d |= cur[i] ^ snap[i]; ds |= cur[i] ^ snas[i]; }
+      for (int w = 0; w < 8; w++) for (u64 m = ~(d[w] & ds[w]); m; m &= m - 1) {
+        int s = __builtin_ctzll(m), r = w * 64 + s;
+        /* periodic since the snapshot it equals: at risk only up to that snapshot (the later one if both) */
+        u64 te = ((ds[w] >> s) & 1) ? tsnap : tsnas, age = te - born[r];
+        u64 a3 = gT3[r] && gT3[r] < te ? gT3[r] - born[r] : age, ak = gK[r] && gK[r] < te ? gK[r] - born[r] : age;
         periodic++;
-        E_all += expo(age);
-        E_t3 += expo(gT3[r] ? gT3[r] - born[r] : age); binexpo(gT3[r] ? gT3[r] - born[r] : age, Ebin);
-        E_k += expo(gK[r] ? gK[r] - born[r] : age);
+        E_all += expo(age); E_t3 += expo(a3); binexpo(a3, Ebin); E_k += expo(ak);
         reseed(cur, r); born[r] = g; gT3[r] = 0; gK[r] = 0;
-        for (int i = 0; i < n; i++) setbit(snap, i, r, !bitof(cur, i, r));
+        for (int i = 0; i < n; i++) { int b = !bitof(cur, i, r); setbit(snap, i, r, b); setbit(snas, i, r, b); }
       }
     }
-    if (g % 4096 == 0) memcpy(snap, cur, sizeof(v8) * (n + 1));
+    if (g % 4096 == 0) { memcpy(snap, cur, sizeof(v8) * (n + 1)); tsnap = g; }
+    if (g % 64 == 0) { memcpy(snas, cur, sizeof(v8) * (n + 1)); tsnas = g; }
     if (g % 1024 == 0) {
       for (int r = (int)((g >> 10) & 7); r < NREP; r += 8) if (g - born[r] >= T0 && !gT3[r]) hord[minface(cur, r)]++;
       clock_gettime(CLOCK_MONOTONIC, &ts1);
@@ -289,6 +296,10 @@ int main(int argc, char **argv) {
          (unsigned long long)periodic, delayn ? delaysum / (double)delayn : 0.0, (unsigned long long)delayn);
   printf("delay_log2=");
   for (int j = 0; j < 64; j++) if (hdelay[j]) printf("%d:%llu,", j, (unsigned long long)hdelay[j]);
+  printf(" kdelay_nowall_log2=");
+  for (int j = 0; j < 64; j++) if (hkd[j]) printf("%d:%llu,", j, (unsigned long long)hkd[j]);
+  printf(" k2wall_log2=");
+  for (int j = 0; j < 64; j++) if (hkw[j]) printf("%d:%llu,", j, (unsigned long long)hkw[j]);
   printf(" fwmin_mean=%.1f fwmin_q10=%.0f fwmin_q50=%.0f ordmin_mean=%.1f ordmin_q01=%.0f ordmin_q10=%.0f ordmin_q50=%.0f age=",
          hmean(hfw), quant(hfw, 0.1), quant(hfw, 0.5), hmean(hord), quant(hord, 0.01), quant(hord, 0.1), quant(hord, 0.5));
   for (int j = 0; j < NBIN; j++) if (Ebin[j]) printf("%llu:%llu:%llu,", (unsigned long long)(T0 << j),
