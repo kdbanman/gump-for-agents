@@ -184,20 +184,26 @@ cells have autocorrelation 1.0000 at every lag (`xcfrozen`).
   | far (1←3; 2←4 the same within 0.05) | −0.03 | +0.51 | +0.21 | +0.11 |
   | edge-sharing (2←3) | −0.58 | +0.21 | +0.04 | 0.00 |
 
-  A far cell one generation late carries nothing: exactly so for its direct action, since none of the eleven other
+  By this measure a far cell one generation late carries nothing. Part of that is exact: none of the eleven other
   cells its reader counts is its neighbour (**[proved]**, `far_late_invisible` in `Four.lean`: if two configurations
-  differ at most at p + far, every other neighbour of p has the same state in both one generation later). An
-  edge-sharing cell one generation late is worse than a coin: two of the eleven read it, and they answer it
-  negatively.
-- **Stale reads, predicted from gump alone** (`python3 research/blast/four/theory.py`): Δ(g) = Δ(coins) × (1 − r_g),
-  the three links weighted by their coin rows `E13`, `E23`, `E24`:
+  differ at most at p + far, every other neighbour of p has the same state in both one generation later), so what
+  is left is its tie to the reader's own state, which has parts of both signs (births −0.0023, survivals +0.0020).
+  An edge-sharing cell one generation late is tied the wrong way round: two of the eleven read it, and they answer
+  it negatively.
+- **Stale reads against Δ(coins) × (1 − r_g)** (`python3 research/blast/four/theory.py`; forecasts 18, 25, 26):
 
-  | layers 0–2 read layers ≥ 3 g generations late | g = 1 | 2 | 3 | 4 |
-  |---|---:|---:|---:|---:|
-  | predicted | +0.265 | +0.132 | +0.175 | +0.188 |
-  | measured (± 0.005) | +0.285 | +0.141 | +0.202 | +0.191 |
+  | read, g generations late | coins | g = 1: predicted, measured | g = 2: predicted, measured |
+  |---|---:|---|---|
+  | layer 1 reads layer 3 (far), `E13del*` | +0.095 | +0.098, **+0.173** | +0.047, +0.0615 |
+  | layer 2 reads layer 3 (edge-sharing), `E23del*` | +0.168 | +0.265, **+0.2175** | +0.133, +0.128 |
+  | layers 0–2 read all of layers ≥ 3 (links weighted by `E13`, `E23`, `E24`), `U3del*` | +0.197 | +0.265, +0.285 | +0.132, +0.141 |
 
-  The order and the sizes come out; the prediction is low by 0.003 to 0.027 at every lag.
+  (± 0.005 on every measured value; for the last row also g = 3, 4: predicted +0.175, +0.188, measured +0.202,
+  +0.191.) **Two generations late the measure predicts both links (within 0.015). One generation late it fails on
+  both**: the far cell is 1.8 times as costly as a coin although the measure gives it a coin's value, the
+  edge-sharing cell 1.3 times where the measure says 1.6; the agreement of the pooled row at g = 1 is two errors
+  of opposite sign. Not explained. (At a lag of one the reader meets a value it has, in gump's law, already been
+  made from; δ, a one-step quantity, does not see that.)
 - **A real layer that cannot hear** (`jtD32`: the chain of `D32`, where the core of layer 3 does not hear layer 2):
   δ(2←3) falls to 0.50 of gump's and δ(1←3) to 0.73, every other link stays within 3%. Charging the lost shares at
   the coin rows' prices gives 0.168 × 0.50 + 0.095 × 0.27 = +0.109 (+0.082 with the 0.757 by which the two coin rows
