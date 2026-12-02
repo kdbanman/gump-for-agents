@@ -136,7 +136,7 @@ theorem evalS_le_flatMap (y : σ) {ε : ℝ} (hε : 0 ≤ ε) (g : ℕ → List 
     obtain ⟨j, _, rfl⟩ := hx
     exact List.sum_nonneg fun a ha => by
       simp only [List.mem_map] at ha; obtain ⟨t, ht, rfl⟩ := ha; exact evalT_nonneg live y (hg j t ht)) _ hmem
-  convert this using 2
+  exact this
 
 /-! ### The scanning lemma -/
 
@@ -239,7 +239,7 @@ theorem pal {ε : ℝ} (hε : 0 ≤ ε) (y : σ) : ∀ f (p : ZMod L) n, n ≤ f
             unfold cnt; exact sum_eq_zero fun k hk => by simp [hℓrun k (mem_range.mp hk)]
           have hown : cnt live y (p + ℓ) j = j := by
             unfold cnt
-            rw [show j = ∑ k ∈ range j, (1 : ℕ) by simp]
+            rw [← card_range j, card_eq_sum_ones, card_range]
             refine sum_congr rfl fun k hk => ?_
             have hk3 : k < 3 := by have := mem_range.mp hk; omega
             have : ¬ inE live y (p + ℓ + k) := by
@@ -264,7 +264,7 @@ theorem pal {ε : ℝ} (hε : 0 ≤ ε) (y : σ) : ∀ f (p : ZMod L) n, n ≤ f
           by_cases hj3 : n - i - j = 0
           · rw [hj3, cnt_zero, pow_zero]
             simp [shapesF, evalS, evalT]
-          · apply pal f _ _ (by omega) (by omega)
+          · apply pal hε y f _ _ (by omega) (by omega)
             · have hj' : j = 3 := by omega
               rw [hj']
               intro h
@@ -293,7 +293,7 @@ theorem pal {ε : ℝ} (hε : 0 ≤ ε) (y : σ) : ∀ f (p : ZMod L) n, n ≤ f
         simp only [shapesF]
         rw [evalS_append, evalS_map_eps]
         refine le_add_of_le_of_nonneg (mul_le_mul_of_nonneg_left ?_ hε) ?_
-        · exact pal f (p + 1) n (by omega) (by omega) (by simpa using hp)
+        · exact pal hε y f (p + 1) n (by omega) (by omega) (by simpa using hp)
             (by rwa [show p + 1 + (n : ZMod L) = p + ((n + 1 : ℕ) : ZMod L) by push_cast; ring])
         · simp only [evalS, List.flatMap, List.map_flatten, List.sum_flatten, List.map_map]
           refine List.sum_nonneg fun a ha => ?_
