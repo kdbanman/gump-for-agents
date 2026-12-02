@@ -10,7 +10,8 @@ follows ("The predecessor's account"), its numbers unchanged.
 
 The hull face's price per cell is the price of its one-generation population law, V = ramp + thin − finite steps,
 plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.1369 − 0.0167 = 0.2116 ± 0.0008, drift
-0.005, total 0.2166 = gump's slope. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
+0.005, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63 cells) gives
+18.090 at 84 cells and 23.262 at 108 against 18.141 and 23.339. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
 living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2138/0.2160 and is low in level by one size step's
 drift (0.14). The drift on the hull is the rim leaving the thin face (shown 45 → 63). Rimmed against wrapped: the
 order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is in the laws at equal size, whose
