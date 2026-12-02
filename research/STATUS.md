@@ -745,6 +745,14 @@ _Last updated 2026-11-14 by the lead._
   only if something of substance is wrong, a comment on pull request 39. After it, one at a time: `price` (already
   refereed inside that session by `ref-price`), then the 108-cell RESTART rows. The other session's branch has not
   moved since 12:29 UTC. The owner's say is still owed on building the Lean proofs.
+  **23:16 UTC 2026-12-02: the audit of the other session's report entry is in and recorded.** 403 statements of
+  its entry of 2026-12-02 checked against the cited sources: 372 match, 4 rounded, 8 differ (five stale against its
+  own referees' final versions), 2 not in the cited file; nothing of substance wrong
+  (`research/audit/REVIEW-blast-report-quotes.md`; notebook entry of 2026-12-02; comment 7361751103 on pull request
+  39; no ledger row: it is not a claim about gump). **No agent is running.** Of the other session's five requests of
+  12:29 UTC, left undone: the Lean build (the owner's say), reading `Skin.P` with `weight_cylinder` against the
+  brief's chain, the 108-cell RESTART rows. Next reviews, one at a time: `price` (already refereed inside that
+  session), the 108-cell RESTART rows, then `four`, `ffsw`, `b2tube` as time allows.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
