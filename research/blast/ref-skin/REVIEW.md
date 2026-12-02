@@ -103,22 +103,24 @@ has one), and on the 45-cell face at d ≥ 4 a dead band under a one-layer still
 (`still_of_firewall`). An instrumented copy (`slab_diag.py` writes it under `research/scratch`; the original is not
 touched; `slab_rows.sh`, outputs `slab_diag_*.txt`) counts lanes whose layers 0–3 stood still for ≥ 4,096 generations:
 
-| row (`density/data/slab/`) | reported ln τ (watched) | lanes settled at the end (of 512) | exposure counted while settled | ln τ without it |
-|---|---|---|---|---|
-| 45 cells, gump, s7002 | 9.3508 | 75 | 7.5% | 9.2724 |
-| 45 cells, gump, s7003 | 9.3448 | 84 | 7.9% | 9.2626 |
-| 45 cells, L = 3 | 9.5026 | 0 | 0 | 9.5026 |
-| 45 cells, L = 4 | 9.3554 | 22 | 2.3% | 9.3322 |
-| 45 cells, L = 5 | 9.3366 | 49 | 4.8% | 9.2877 |
-| 63 cells: gump s7001, L = 4, L = 5 | 13.1599, 13.1872, 13.1608 | 0, 0, 0 | 0 | unchanged |
+| row (`density/data/slab/`) | reported ln τ (watched) | lanes settled at the end (of 512) | exposure counted while settled | ln τ without it | the same with `nzd.c`'s face guard (period 1, 2, 12) |
+|---|---|---|---|---|---|
+| 45 cells, gump, s7002 | 9.3508 | 75 | 7.5% | 9.2724 | 84 lanes, 9.2606 |
+| 45 cells, gump, s7003 | 9.3448 | 84 | 7.9% | 9.2626 | 92 lanes, 9.2530 |
+| 45 cells, L = 3 | 9.5026 | 0 | 0 | 9.5026 | 0, 9.5026 |
+| 45 cells, L = 4 | 9.3554 | 22 | 2.3% | 9.3322 | 22, 9.3322 |
+| 45 cells, L = 5 | 9.3366 | 49 | 4.8% | 9.2877 | 56, 9.2819 |
+| 63 cells: gump s7001, L = 4, L = 5 | 13.1599, 13.1872, 13.1608 | 0, 0, 0 | 0 | unchanged | (not rerun) |
 
 At L = 4 all 22 settled lanes have layers 1–3 dead (the firewall: from then on the face runs alone and never
 dies); in the gump row s7002 only 5 of the 75 do, the others are standing ash in layers 0–3 above deeper layers
 (rerun with the band test, same numbers). In a skin row a frozen lane never ends, so the reported τ grows with the
 run's length; in a gump row it ends only
 when the other face dies. Without the settled exposure the 45-cell Δ ln τ (skin − gump, both corrected) are L = 3:
-+0.235, L = 4: **+0.065**, L = 5: +0.020, against the reported +0.150, +0.003, −0.016; correcting only the skin rows
-gives L = 4: −0.020. So "four real layers match gump to ±0.03 on the wrapped face" holds at 63 cells (clean rows) but
++0.235, L = 4: **+0.065**, L = 5: +0.020, against the reported +0.150, +0.003, −0.016; with the face guard the hull
+rows use (`nzd.c`'s `settled()`, last column): +0.245, **+0.075**, +0.025; correcting only the skin rows gives
+L = 4: −0.020. The 45-cell wrapped anchor itself (gump 9.3524, both rows' faces pooled) moves to ≈ 9.26 under the
+face guard, which moves the one-layer p* = 0.3550 (slope 30 per unit p) by about −0.003 [derived, not run]. So "four real layers match gump to ±0.03 on the wrapped face" holds at 63 cells (clean rows) but
 at 45 cells it depends on how frozen exposure is treated, by up to 0.07; the README's "not understood" higher face
 population at L = 4 (22.7 against 21.4) is the same contamination's sign. The successor's §9.3 sentence "All 117 rows
 ... print `settled 0` ... no simulated life got stuck" covers the `nzd.c`/`rd.c` rows only: the slab rows have no
