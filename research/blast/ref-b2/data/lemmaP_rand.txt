@@ -1,0 +1,2 @@
+n=4 tmax=32: 15651 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 6.00; cases {'E': 15651, 'N': 0, 'N, a component reaches level 0': 0}
+PASS
