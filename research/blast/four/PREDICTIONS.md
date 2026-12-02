@@ -94,7 +94,7 @@ r_3 = −0.03, r_4 = +0.03.
     (8 × 10⁶ generations each, against gump's 13.633): the two Δ differ by less than 0.05: **80%**; both lie in
     [+0.25, +0.45] (column A's d = 3 there is +0.295 ± 0.023 and +0.311 ± 0.024): **70%**.
 
-## Block 8 (written 05:16 UTC): the 2D relative, before any of its coin rows (seen: one reference run, 200,000
+## Block 8 (written 05:11 UTC): the 2D relative, before any of its coin rows (seen: one reference run, 200,000
 generations, no coins: ln τ 9.154 ± 0.010 at edge length 20, row densities 0.576, 0.507, 0.453, 0.467, 0.474, 0.471)
 
 Seen in gump so far: one coin layer costs +0.364, +0.227, +0.185, +0.0114, +0.003 at depths 1 … 5; a coin's cost goes
@@ -114,3 +114,17 @@ triangles. The same reading gives (I₁ + I₂)² : I₂², about 4 : 1 if the t
     reading fails): **25%**; below 2.5: **15%**.
 23. The chain: Δ(rows ≥ 4 coins) ≥ 8% of Δ(rows ≥ 3 coins) (gump: 2.8%, +0.0046 of +0.164): **60%**.
 24. Row 5 alone costs less than a quarter of row 4 alone: **60%**.
+
+## Block 9 (written 05:14 UTC; seen: a 30,000-generation test of the diagnostics `NZD_JT`, `NZD_XC` on gump, and the
+row with coins at layer 3 seen only while the face has ≤ 15 cells: +0.1245 ± 0.004)
+
+The test run's δ: positive on every link, 0.0101 (2←3), 0.0074 (1←3, 2←4); with the read cell as it was g generations
+ago, as a share of g = 0: far links (1←3) −0.04, +0.50, +0.20, +0.11 at g = 1 … 4; edge-sharing links (2←3) −0.57,
++0.21, +0.04, 0.00. Reason for the difference [proved part]: no member of a cell's neighbourhood is adjacent to its
+far cell (`far_shares_none`), so a far cell one generation late cannot have acted on anything the reader counts.
+Derived numbers, not yet measured (Δ(coins) × (1 − share)):
+
+25. Layer 1 reads layer 3 one generation late ("1-1:3-3", source 1, delay 1): Δ = +0.098 (its coin value +0.095);
+    within ± 0.02: **60%**. Two generations late: +0.048; within ± 0.02: **50%**.
+26. Layer 2 reads layer 3 one generation late ("2-2:3-3", delay 1): Δ = +0.263 (coins +0.168); within ± 0.04:
+    **50%**; at least 0.05 above its coin value: **75%**. Two generations late: +0.133; within ± 0.025: **50%**.
