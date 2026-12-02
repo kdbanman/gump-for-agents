@@ -3,12 +3,15 @@
 Every earlier lifetime theorem here is about the dice surrogate (private coins; not gump). This note is about the
 chain that the measurements of 2026-11-24 say **is** a face of gump: d real layers evolving by gump's rule itself
 over cells that are fresh independent coins every generation. It is now a Lean object defined through `Gump.step`,
-with its first theorems. Files (all new): `mathlib/GumpMath/Skin*.lean`, `mathlib/AxiomsSkin.lean`,
-`statements_skin.json`, `skin_lib.py`, `skin_cert.py`, `skin_numpy.py`, this note.
+with its first theorems. Files (all new): `mathlib/GumpMath/Skin*.lean` (13 modules), `mathlib/AxiomsSkin.lean`,
+`statements_skin.json` (39 rows in `STATEMENTS.md`, one for each theorem of `AxiomsSkin.lean`), `skin_lib.py`, `skin_cert.py`, `skin_numpy.py`, this note.
 
 Kernel tier only: every check is `decide +kernel`; no other decision tier, no new axiom; `lake env lean
-AxiomsSkin.lean` prints `[propext, Classical.choice, Quot.sound]` for all 39 theorems listed there. Labels:
-**[proved]** = kernel-checked Lean theorem, **[measured]** = computed by a program (numpy), not proved.
+AxiomsSkin.lean` prints `[propext, Classical.choice, Quot.sound]` for each of its 39 theorems.
+`sh research/blast/lean/check.sh --mathlib` passed at 05:31 UTC on 2026-12-02 with these files (77 s, everything
+already built: "mathlib package: 279 theorems, no sorry, no axiom beyond the standard three", "lean: all checks
+passed"). Labels: **[proved]** = kernel-checked Lean theorem; **[measured]** = computed by a program (numpy), not
+proved. Not refereed.
 
 ## 1. The definition (`SkinDef.lean`): nothing is transcribed
 
@@ -23,145 +26,197 @@ i = real cell i alive) and a coin pattern ω < 2^M (bit j = coin j heads):
   over ℚ on `Fin (2^A)`.
 
 So the tie to gump is the definition: `P` calls `Gump.step` of `Gump/Basic.lean`, the function `check.sh` ties to
-`reference/oracle.py` and to the 2012 logs. The wrapped skins read a cell through `red`, i.e. they are `Gump.step`
-on a configuration of the whole lattice that repeats; this is the right-hand side of `Torus.lift_tstep`, not the
-oracle's array torus (see "not proved").
+`reference/oracle.py` and to the 2012 logs. A wrapped skin reads a cell through `red`: it is `Gump.step` on a
+configuration of the whole lattice that repeats, the right-hand side of `Torus.lift_tstep`, not the oracle's array
+torus (§7).
 
-**[proved]**, every skin, all biases: `skin_rows_sum_one` (rows sum to 1), `skin_kernel_nonneg`,
-`weight_cylinder` (**the coins are independent with biases ρ**: for any choice of faces of any subset of the coins,
-the total weight of the patterns that agree is the product of those coins' probabilities; the probability space
-is the finite set of coin patterns with these weights, nothing more), `P_eq_filter` (P(x, y) is the weight of the
-event "the next real state is y").
-
-Skins under faces (`SkinFaces.lean`), listed face first:
+Skins under faces (`SkinFaces.lean`), real cells listed face first:
 - `ofHull R d`: real = the cells of |x|+|y|+|z| ≤ R in the layers x+y+z = R, …, R − 2(d−1); coins = the layers
   R − 2d and R − 2d − 2; no reduction (`mem_octCells`: the list is exactly the hull's cells).
 - `ofTorus H K D d`: real = layers 1, −1, …, 3 − 2d of the slab modulo the period lattice (H,K),(0,D) (the dice
   arm's `gridCells`, `torus`, moved layer by layer by (−2,0,0)); coins = the next two layers.
 
-## 2. What is proved for every size and every depth (`SkinDef.lean`, `SkinGeom.lean`)
+## 2. What is proved, and for which skins
 
-All **[proved]**; d ≥ 1; every R, every H, K, D; every bias.
+**For every skin** (any two lists, any `red`), all biases **[proved]**: `skin_rows_sum_one` (rows sum to 1);
+`skin_kernel_nonneg`; `weight_cylinder` (**the coins are independent with biases ρ**: for any choice of faces of
+any subset of the coins, the total weight of the patterns that agree is the product of those coins'
+probabilities; the probability space is the finite set of coin patterns with these weights, nothing more);
+`P_eq_filter` (P(x, y) is the weight of the event "the next real state is y"); `empty_of_three` (the empty state
+is absorbing whenever no real cell is a coin cell and each has at most three coin neighbours); `Skin.killed`,
+`exists_dominant`, `skin_face_death` (the chain killed at the death of its first F real cells is a `KilledChain` of
+`ChainTilt.lean` and has a dominant quasi-stationary law; needs one living state).
+
+**For every skin whose coins lie at or below a level along a body diagonal** (`Layered`) **[proved]**:
+`Layered.coin_nbrs_le_three` (a real cell above the coins has at most three coin neighbours: T1's 2 + 1);
+`Layered.dead_above` (T2 for the skin: a state dead above a level stays dead above it whatever the coins show);
+`Layered.empty_absorbing`; `Layered.face_closed`; `Layered.next_of_firewall`, `Layered.still_of_firewall` (T3 for
+the skin: live cells more than three layers above the coins evolve as if every coin showed tails).
+
+**For `ofHull R d` and `ofTorus H K D d`, every R, every H, K, D, every d ≥ 1, all biases** **[proved]**:
 
 | statement | Lean |
 |---|---|
-| the empty state is absorbing whenever no real cell is a coin and each has at most three coin neighbours | `empty_of_three` |
-| under a hull face and under a wrapped face every real cell has at most three coin neighbours (T1: 2 + 1) | `Layered.coin_nbrs_le_three`, `ofHull_three`, `ofTorus_three` |
-| a state dead above a level stays dead above it, whatever the coins show (T2 for the skin) | `Layered.dead_above` |
-| P(∅, ∅) = 1 under every hull face and every wrapped face | `ofHull_empty`, `ofTorus_empty` |
+| the coins are the two layers under the real ones | `ofHull_layered`, `ofTorus_layered` |
+| every real cell has at most three coin neighbours | `ofHull_three`, `ofTorus_three` |
+| P(∅, ∅) = 1: every coin pattern sends ∅ to ∅ | `ofHull_empty`, `ofTorus_empty` |
 | **a dead face stays dead**: the states with an empty top layer are closed | `ofHull_face_closed`, `ofTorus_face_closed` |
-| live cells more than three layers above the coins evolve as if every coin showed tails (T3 for the skin) | `Layered.next_of_firewall`, `still_of_firewall` |
-| the chain is a `KilledChain` (`ChainTilt.lean`), killed at the death of its first F cells, and has a dominant quasi-stationary law | `Skin.killed`, `exists_dominant`, `skin_face_death` |
+
+**For `ofHull R d`, odd R ≥ 5, d ≥ 4** **[proved]**: death is not certain (§3).
+**For four small skins** **[proved]**: λ, ln τ and certain death (§4).
 
 **Which killing.** The brief asked for the chain killed at the empty skin. Its eigenvalue is not the face's rate:
-on the thinnest wrapped face the chain killed at ∅ has λ = 0.5976835775 for d = 1, 2 and 3 alike **[measured]**
-(`skin_numpy.py`), because a face that has died leaves the layers beneath it running as the skin one layer
-thinner, and for d = 2, 3 that remnant outlives the face. The lifetime the measurements are about is the face's:
-T = the first generation at which the top layer is empty. `Skin.killed ρ F` kills at "the first F real cells are
-dead"; with F = the face's size that is the face's death (absorbing by `face_closed`), with F = A the empty skin.
-Every number below is for the face's death.
+on the thinnest wrapped face it is 0.5976835775 for d = 1, 2 and 3 alike **[measured]** (`skin_numpy.py`),
+because a face that has died leaves the layers beneath it running as the skin one layer thinner, and at d = 2, 3
+that remnant outlives the face. The lifetime the measurements are about is the face's: T = the first generation
+at which the top layer is empty. `Skin.killed ρ F` kills at "the first F real cells are dead": with F = the
+face's size that is the face's death (absorbing by `face_closed`), with F = A the empty skin. Every number in §4
+is for the face's death.
 
-## 3. Death is certain? Not from depth four on **[proved]**
+## 3. The still life no coin reaches: death is not certain from depth four on **[proved]**
 
-The brief's item 2 asked for a proof that the empty state is reached from every state, or a counterexample.
-**It is false for every hull face of odd radius R ≥ 5 at every depth d ≥ 4** (`SkinGeom.lean`):
+*Which skin.* `ofHull R d` for every odd R ≥ 5 and every d ≥ 4: the hull face x+y+z = R with d real layers
+(4 layers is the depth at which the skin reproduces gump's face to 1%, brief item 1).
 
-- `ring_still`: the six cells (R−5,1,4), (R−5,2,3), (R−4,0,4), (R−4,2,2), (R−3,0,3), (R−3,1,2) of the layer
-  x+y+z = R (a hexagon ring: each sees three of the others) are a still life of gump in the whole lattice;
-- `ofHull_ring_fixed`: in `ofHull R d`, the state "the ring alive in the face, every other real cell dead" is
-  sent to itself by **every** coin pattern, so P(ring, ring) = 1 for all biases. Reason: the three real layers
-  under the face are dead and are a firewall (T3, `band_sealed`); the coins sit beneath it;
-- `ofHull_ring_forever`: P_ring(T > t) = 1 for every t in the face chain; `ofHull_lambda_one`: every dominant
-  quasi-stationary law of that chain has **λ = 1 exactly**.
+*Which cells.* The six face cells (R−5,1,4), (R−5,2,3), (R−4,0,4), (R−4,2,2), (R−3,0,3), (R−3,1,2)
+(`ringCfg_iff`): a hexagon ring in the layer x+y+z = R, each cell seeing exactly three of the others.
 
-d = 4 is the least depth with room for a one-layer still life over three dead layers, and d = 4 is the depth at
-which the skin reproduces gump's face to 1% (brief, item 1). So the measured rate of the d = 4 skin is **not** the
-dominant eigenvalue of its chain (that is 1, carried by debris such as the ring): it is the eigenvalue of the
-chaotic class, a subdominant one. Any theorem "ln τ = −ln(1 − λ)" for skins of depth ≥ 4 has to name that class.
-The same holds on wrapped faces large enough to hold a one-layer still life **[measured]**: with all coins tails
-the 12-cell face (2,0),(0,2) has 56 one-layer still lifes and the 9-cell face (1,1),(0,3) has 3
-(scratch computation with `skin_lib.py`; not in Lean).
+*What is proved.*
+- `ring_still`: the ring is a still life of gump in the whole lattice (kernel at R = 5, then `step_act`).
+- `ofHull_ring_fixed`: the state `ringState R d` (the ring alive, every other real cell dead) is sent to itself by
+  **every** coin pattern; P(ring, ring) = 1 for all biases. The three real layers under the face are dead and are
+  a firewall (T3, `band_sealed`); the coins sit beneath it and can neither be felt by the ring nor start a birth.
+- `ofHull_ring_forever`: in the face chain, P_ring(T > t) = 1 for every t. `ringState_living`: the ring state has
+  a live face cell. `ofHull_lambda_one`: every dominant quasi-stationary law of that chain has **λ = 1 exactly**.
 
-For d ≤ 3 no three dead layers fit under a live face. Death is certain **[proved]** for the four skins of §4
-(survival ≤ C·r^t from every state, r < 1). For d ≤ 3 in general it is **open**; the obstruction to a one-step
-argument at d = 1, as a fact: the two coins one layer down are each shared by two face cells, a live cell with
-two live neighbours needs all three of its coins tails to die and a live cell with three needs all three heads,
-so adjacent cells of those two kinds cannot be killed in the same generation. [measured]: on the 6-cell faces
-(1,0),(0,2) and (1,1),(0,2) at d = 1, 2 and on the thin face at d = 4 every state can reach a dead face.
+*What it means for "death is certain".* The brief's item 2 (from every state the empty state is reached with
+positive probability, hence λ < 1 and E T < ∞) is **false** for these skins: from the ring state the face never
+dies and E T = ∞. So for d ≥ 4 the rate that the measurements see is **not** the dominant eigenvalue of the
+skin chain (that is 1, carried by debris such as the ring): it is the eigenvalue of the chaotic class, a
+subdominant one, and a theorem "ln τ = −ln(1 − λ)" for d ≥ 4 has to name that class (§8, step 1). For d ≤ 3
+three dead layers do not fit under a live face; there death is certain **[proved]** on the four skins of §4 and
+**open** in general.
 
-## 4. Numbers, kernel-checked (`skin_cert.py`; `SkinTorus1011/1012/1013.lean`, `SkinHull11.lean`)
+Also **[measured]** (`python3 skin_numpy.py --still`): with all coins tails the 18-cell hull face R = 5 has 7
+one-layer still lifes (three rings among them), the wrapped faces (2,0),(0,2), (1,1),(0,3), (1,0),(0,3) have 56, 3
+and 15. So the same holds on wrapped faces of 9 cells and more at d ≥ 4 by `still_of_firewall`; no wrapped
+instance is stated in Lean. On the thin face (three cells a layer) there is none: at d = 4 every state reaches a
+dead face [measured]. The obstruction to a one-step proof of certain death at d = 1, as a fact: the two coins
+one layer down are each shared by two face cells; a live cell with two live neighbours dies only if its three
+coins all show tails, a live cell with three only if all show heads, so neighbours of those two kinds cannot
+both be killed in one generation.
+
+## 4. The four certified rates (`skin_cert.py`; `SkinTorus1011/1012/1013.lean`, `SkinHull11.lean`)
 
 Coins of bias 21/50 = 0.42 (gump's mean density at depths 3 to 5 under the 63-cell hull face is 0.4149 to
-0.4166). Chain killed at the face's death. Each theorem `<name>_rate` says **[proved]**: a dominant
+0.4166). Chain killed at the face's death (`faceChain`). Each theorem `<name>_rate` says **[proved]**: a dominant
 quasi-stationary law exists; **every** dominant law has λ in the interval and ln τ in the interval
 (τ = E_μ T = Σ_t P_μ(T > t)); every quasi-stationary law has λ ≤ the upper end; and P_x(T > t) ≤ C·r^t from
-every state with a live face cell.
+every state with a live face cell (so the face dies with probability 1 and E_x T < ∞).
 
-| skin (real cells, living states, coins) | λ ∈ **[proved]** | ln τ ∈ **[proved]** | numpy ln τ **[measured]** | survival | build |
-|---|---|---|---|---|---|
-| `ofTorus 1 0 1 1` (3, 7, 6) | [0.5976835774988624412, …413] | (0.9105163793, 0.9105163794) | 0.9105163793 | ≤ 45·0.62^t | 13 s |
-| `ofTorus 1 0 1 2` (6, 56, 6) | [0.5452064232196401457, …458] | (0.7879116403, 0.7879116404) | 0.7879116404 | ≤ 59·0.57^t | 24 s |
-| `ofTorus 1 0 1 3` (9, 448, 6) | [0.5962191688977803352, …353] | (0.9068830454, 0.9068830455) | 0.9068830455 | ≤ 217·0.62^t | 267 s |
-| `ofHull 1 1` (3, 7, 3) | [0.4507005050804512386, …387] | (0.5991114581, 0.5991114582) | 0.5991114581 | ≤ 36·0.48^t | 11 s |
+| skin (real cells, living states, coins) | theorem | λ ∈ **[proved]** | ln τ ∈ **[proved]** | numpy λ, ln τ **[measured]** | survival **[proved]** | build |
+|---|---|---|---|---|---|---|
+| `ofTorus 1 0 1 1` (3, 7, 6) | `torus1011_rate` | [0.5976835774988624412, …413] | (0.9105163793, 0.9105163794) | 0.5976835774989, 0.9105163793 | ≤ 45·0.62^t | 13 s |
+| `ofTorus 1 0 1 2` (6, 56, 6) | `torus1012_rate` | [0.5452064232196401457, …458] | (0.7879116403, 0.7879116404) | 0.5452064232196, 0.7879116404 | ≤ 59·0.57^t | 24 s |
+| `ofTorus 1 0 1 3` (9, 448, 6) | `torus1013_rate` | [0.5962191688977803352, …353] | (0.9068830454, 0.9068830455) | 0.5962191688978, 0.9068830455 | ≤ 217·0.62^t | 267 s |
+| `ofHull 1 1` (3, 7, 3) | `hull11_rate` | [0.4507005050804512386, …387] | (0.5991114581, 0.5991114582) | 0.4507005050805, 0.5991114581 | ≤ 36·0.48^t | 11 s |
 
-(numpy: `python3 research/blast/lean/skin_numpy.py`, dense eigenvalues; agreement to the 10 digits printed. The
-constants C and rates r of the survival column are in the theorems verbatim.)
+numpy: `python3 research/blast/lean/skin_numpy.py` (dense eigenvalues of the kernel built by `skin_lib.py`,
+seconds). The numpy λ is each certified interval rounded to 13 digits, and the numpy ln τ is an end of each
+certified interval (10 digits): no disagreement at the precision numpy prints. `ofHull 1 1` is the three cells (1,0,0), (0,1,0), (0,0,1) over the three
+cells of the opposite face of one cube as coins: the smallest hull skin with any coin. (`ofHull 1 2` has no coin:
+it is the six faces of one cube, deterministic, and the cube's still life never dies.)
 
-The certificate (as in `DiceHull3.lean`, with three differences). (i) The kernel is not a product, so a row is
-(Q v)(x) = Σ_ω weight(ω) v(next x ω), a sum over the 2^M coin patterns (`Data.sumCoins`), with `next` computed
-from tables the kernel first checks against the definition (`Data.tabOK`, `next_eq`). (ii) The chains have many
-classes (257 at d = 3, one of them dominant: 192 states) and many states that cannot reach the dominant class
-(256 at d = 3), where the Perron vector vanishes; the upper vector is the Perron vector plus a resolvent solution
-on those states, and the lower bound is proved for the **dominant** law through its decay clause
-(`dominant_ge`), not for every law. (iii) Vectors are packed into one natural number (`Data.pk`, 256 bits per
-state), one shift and one remainder per lookup.
+The certificate (in the style of `DiceHull3.lean`, with three differences). (i) The kernel is not a product, so a
+row is (Q v)(x) = Σ_ω weight(ω) v(next x ω), a sum over the 2^M coin patterns (`Data.sumCoins`), with `next`
+computed from tables the kernel first checks against the definition (`Data.tabOK`, `next_eq`: the table stepper
+is `Gump.step` on `cfg x ω`). (ii) The chains have many classes (257 at d = 3, one of them dominant, 192 states)
+and many states that cannot reach the dominant class (256 at d = 3), where the Perron vector vanishes; the upper
+vector is the Perron vector plus a resolvent solution on those states, and the lower bound is proved for the
+**dominant** law through its decay clause (`dominant_ge`), not for every law. (iii) Vectors are packed into one
+natural number (`Data.pk`, 256 bits per state): one shift and one remainder per lookup.
 
-**What the kernel cost, as a fact.** A first version with list-valued tables and a binary tree for the vector took
-164 s for the 56 × 64 × 3 row terms of d = 2 (15 ms per term). Counts by shifts and the rule as one shift
-(`rule_code`: bit 2n + s of 3968) brought it to 43 s, the packed vector to 24 s. The d = 3 check in one
-declaration per pass passed 8.5 GB of memory after 100 s of CPU and was stopped: the kernel keeps every reduced
-term of a declaration, about 85 MB per CPU-second here. Split into chunks of 64 rows (one declaration each,
-`Data.rowsFrom`, joined by `rows_step`) it builds in 267 s with no memory pressure. So 4,096 states (d = 4 on
-the thin face, 3,584 living) is a matter of time, not memory: about 190 chunks of 13 s by this method; it was
-not run. The 9-cell hull face at d = 1 reads 15 coins (2^15 patterns per state, 512 states): about 50 million
-row terms for three passes, out of reach of this method; it needs the sum over coins factored along the face
-(each cell reads three coins), not written.
+## 5. What the kernel cost, as facts
 
-## 5. The skin against the dice surrogate **[measured]**
+- List-valued tables and a binary tree for the vector: 164 s for the 56 × 64 × 3 row terms of d = 2 (15 ms a
+  term). Counts by shifts and the rule as one shift (`rule_code`: bit 2n + s of 3968): 43 s. Packed vector: 24 s.
+- **Memory is per declaration.** The d = 3 check with one declaration per pass passed 8.5 GB after 100 s of CPU and
+  was stopped: the kernel keeps every reduced term of a declaration (about 85 MB per CPU-second here). In chunks
+  of 64 rows, one declaration each (`Data.rowsFrom`, joined by `rows_step`), it builds in 267 s with no memory
+  pressure. So 4,096 states (d = 4 on the thin face, 3,584 living) is a matter of time, not memory: about 190
+  chunks of about 13 s by this method. Not run.
+- Each arithmetic operation written with notation costs the kernel about 10 µs (instance unfolding); a packed
+  lookup costs about 20 µs; the recursion over coins about 85 µs per pattern [measured on scratch files, load 7].
+- The 9-cell hull face at d = 1 reads 15 coins: 2^15 patterns for each of 512 states, about 50 million row terms
+  for three passes. Out of reach of this method; it needs the sum over coins factored along the face. Not written.
 
-`skin_numpy.py` also prints, for d = 1, the dice surrogate on the same face at the same bias (each cell's coin
-neighbours made private: the product kernel of the skin's one-cell marginals):
+## 6. The skin against the dice surrogate **[measured]**
+
+`skin_numpy.py` (`--long` for the 6-cell face) prints, for d = 1, the dice surrogate on the same face at the same
+bias (each cell's coin neighbours made private: the product kernel of the skin's one-cell marginals):
 
 | face | skin ln τ | dice ln τ | largest total variation between a row of the two kernels |
 |---|---|---|---|
 | torus (1,0),(0,1) | 0.9105163793 | 1.3917177982 | 0.1735 |
 | hull R = 1 | 0.5991114581 | 0.3609897420 | 0.2458 |
-| torus (1,0),(0,2) | 2.3213686405 | 2.3946157252 | 0.2154 |
+| torus (1,0),(0,2) and (1,1),(0,2) | 2.3213686405 | 2.3946157252 | 0.2154 |
 
-Sharing the coins shortens the life on the two wrapped faces and lengthens it on the hull face of three cells.
-The exact relation (equal one-cell marginals, different joint law) is not stated in Lean.
+Sharing the coins shortens the life on the wrapped faces and lengthens it on the hull face of three cells.
+Also [measured]: thin face d = 4, λ = 0.9287984539, ln τ = 2.6422407461 (killed at the face or at ∅ alike);
+torus (1,0),(0,2) d = 2, ln τ = 2.3221275893. The exact relation (equal one-cell marginals, different joint law)
+is not stated in Lean.
 
-## 6. Not proved, not checked
+## 7. Not proved, not checked
 
-- **Uniqueness** of the quasi-stationary law of these chains (item 4 of the brief). The chains are not one class
-  plus surely-dying states, which is what `one_class` and `qsd_exists_unique` need: on the four certified skins
-  every class but the dominant one is a single state that cannot return to itself [measured], so the law with
-  λ > 0 should be unique, but the abstract lemma for "one returning class, the rest transient" is not written.
+- **Uniqueness** of the quasi-stationary law (brief item 4). These chains are not "one class plus surely-dying
+  states", which is what `one_class` and `qsd_exists_unique` need. On the four certified skins every class but the
+  dominant one is a single state that cannot return to itself [measured], so the law with λ > 0 should be unique;
+  the abstract lemma for "one returning class, the rest transient" is not written.
 - **Death certain for d ≤ 3** in general; any infinite family. Only the four skins of §4.
 - **The chaotic class's eigenvalue** for d ≥ 4, which is what the measurements see (§3).
 - That `ofTorus`'s `red` identifies exactly the points differing by the period lattice (the dice arm proves it for
-  its own layer; here it is applied layer by layer and only `red`'s layer-preservation is proved), and any
-  identification with the oracle's array torus `Torus.tstep`.
+  its own layer, `Tr_shift`, `Tr_sub` in `DiceTorusReg.lean`; here it is applied layer by layer and only its
+  layer-preservation is proved), and any identification with the oracle's array torus `Torus.tstep`.
 - That the chain killed at the empty skin has the d = 1 eigenvalue at d = 2, 3 on the thin face ([measured] only).
-- The Python mirror `skin_lib.py` was not run against `reference/oracle.py`; it is trusted for nothing in Lean (the
+- The dice relation (brief item 4) and every row of §6: numpy only.
+- `skin_lib.py` (the Python mirror) was not run against `reference/oracle.py`. Lean trusts it for nothing (the
   kernel checks every table against `Gump.step`), and its eigenvalues agree with the certified ones to 10 digits
-  on the four skins.
-- No referee has read these statements. `Skin.Living`, `faceChain`, `Data.rate` are new definitions: read them.
+  on the four skins; the [measured] rows for other skins rest on it.
+- No referee has read these statements. New definitions to read first: `Skin.cfg`, `Skin.next`, `Skin.P`,
+  `Skin.Living`, `Skin.killed`, `faceChain`, `ofHull`, `ofTorus`, `ringState`.
+
+## 8. State and next steps (for a successor)
+
+State: everything above is committed; `check.sh --mathlib` passes; all `Skin*` modules are built in the shared
+tree. Build one module at a time (`lake build GumpMath.SkinTorus1013`; the others in seconds). A change to
+`SkinDef.lean` or `SkinChain.lean` rebuilds the four certified modules (about 6 minutes in all). `skin_cert.py`
+rewrites a data file and a theorem file per skin and verifies the certificate in exact arithmetic first.
+
+Next steps, in the order of what they would buy:
+1. **The chain the measurements are about for d ≥ 4.** Kill at "the face is dead **or** the three real layers
+   above the coins are all dead" (both closed sets: `face_closed`, `next_of_firewall`). After the second event the
+   layers above evolve deterministically for ever, so this is the chaotic class with debris removed; λ < 1 is then
+   the right conjecture, and the measured ln τ is −ln(1 − λ) of this chain. `Skin.killed` takes a number F of
+   leading cells; it needs a version with an arbitrary decidable closed set.
+2. **d = 4 on the thin face** (4,096 states): `python3 skin_cert.py torus 1 0 1 4` needs a faster Perron step
+   (the second eigenvalue is 0.927 against 0.929: exact power iteration is too slow; take the float eigenvector
+   and 10 digits), then about 40 minutes of kernel in 64-row chunks. Faster kernel: evaluate all cells at once on
+   a number with 16-bit fields (counts added per coin, thresholds by adding constants, the alive bits gathered
+   by one remainder modulo 2^16 − 2); the correctness proof of that packing is the work.
+3. **The 9-cell hull face** (`ofHull 3 1`, 15 coins read): factor the sum over coins (each cell reads three), or
+   check rows up to the triangle's six symmetries; neither is written.
+4. **Uniqueness**: an abstract lemma for a killed chain with one returning class and transient states elsewhere,
+   then a reachability certificate per skin (the `Link*` files show the pattern).
+5. **Death certain for d ≤ 3**: a coin strategy that empties the face from every state. At d = 1 the private
+   coin two layers down gives each cell one free head; a two-generation argument is the first thing to try.
+6. **The dice relation in Lean**: Σ_{y ∋ i} P(x, y) = `Face.a` for d = 1 (use `P_mul` with an indicator and
+   `aliveProb_eq`), and one entry where the two kernels differ.
+7. `ofTorus` periodicity from `Tr_shift`; `skin_lib.py` against `reference/oracle.py` with a negative control.
 
 ## Reproduce
 
     cd research/blast/lean
     python3 skin_cert.py torus 1 0 1 3        # certificate + theorem file; also torus 1 0 1 1, torus 1 0 1 2, hull 1 1
-    python3 skin_numpy.py                     # the floating-point table
+    python3 skin_numpy.py                     # floating-point λ and ln τ; --long, --still as in §3 and §6
     cd mathlib && lake build GumpMath.SkinTorus1013 && lake env lean AxiomsSkin.lean   # one module at a time
     sh research/blast/lean/check.sh --mathlib

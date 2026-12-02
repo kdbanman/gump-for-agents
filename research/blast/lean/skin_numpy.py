@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Floating-point numbers for the skin chains, to set beside the kernel-checked ones (`notes/skin.md`).
 
-    python3 research/blast/lean/skin_numpy.py            # the table of notes/skin.md (about two minutes)
+    python3 research/blast/lean/skin_numpy.py            # the certified skins and the 3-cell comparisons (seconds)
+    python3 research/blast/lean/skin_numpy.py --long     # adds 12 real cells and 9-cell faces at d = 1 (tens of
+                                                         # minutes: 4096-state eigenproblems, up to 2^18 coin patterns)
+    python3 research/blast/lean/skin_numpy.py --still    # one-layer still lifes of small faces (all coins tails)
 
 For each skin (coins of bias 21/50): the eigenvalue of the chain killed at the face's death and of the chain
 killed at the empty skin, ln tau = -ln(1 - lambda), the number of states from which the dead face cannot be
@@ -78,14 +81,41 @@ def study(name, real, coin, red, F):
     print(line, flush=True)
 
 
+def still(name, real, coin, red):
+    """the non-empty states of a one-layer skin that are fixed when every coin shows tails."""
+    nbR, _ = sl.tables(real, coin, red)
+    A = len(real)
+    X = np.arange(1 << A, dtype=np.int64)
+    out = np.zeros(1 << A, dtype=np.int64)
+    for i in range(A):
+        cnt = np.zeros(1 << A, dtype=np.int64)
+        for j in nbR[i]:
+            cnt += (X >> j) & 1
+        s = (X >> i) & 1
+        alive = np.where(s == 1, (cnt >= 3) & (cnt <= 5), (cnt == 4) | (cnt == 5))
+        out |= alive.astype(np.int64) << i
+    fixed = np.where((out == X) & (X > 0))[0]
+    print(f'{name}: {A} cells, {len(fixed)} one-layer still lifes', flush=True)
+    for f in fixed[:3]:
+        print('   ', [real[i] for i in range(A) if (f >> i) & 1])
+
+
 if __name__ == '__main__':
-    for d in (1, 2, 3, 4):
+    if '--still' in sys.argv:
+        still('hull R=5 face', *sl.hull(5, 1))
+        still('torus (2,0),(0,2)', *sl.wrapped(2, 0, 2, 1))
+        still('torus (1,1),(0,3)', *sl.wrapped(1, 1, 3, 1))
+        still('torus (1,0),(0,3)', *sl.wrapped(1, 0, 3, 1))
+        sys.exit(0)
+    for d in (1, 2, 3):
         study(f'torus (1,0),(0,1) d={d}', *sl.wrapped(1, 0, 1, d), F=3)
     study('hull R=1 d=1', *sl.hull(1, 1), F=3)
     study('hull R=1 d=2 (no coins)', *sl.hull(1, 2), F=3)
-    for (H, K, D) in ((1, 0, 2), (1, 1, 2)):
-        for d in (1, 2):
-            study(f'torus ({H},{K}),(0,{D}) d={d}', *sl.wrapped(H, K, D, d), F=3 * H * D)
-    study('torus (1,0),(0,3) d=1', *sl.wrapped(1, 0, 3, 1), F=9)
-    study('torus (1,1),(0,3) d=1', *sl.wrapped(1, 1, 3, 1), F=9)
-    study('hull R=3 d=1', *sl.hull(3, 1), F=9)
+    if '--long' in sys.argv:
+        study('torus (1,0),(0,1) d=4', *sl.wrapped(1, 0, 1, 4), F=3)
+        for (H, K, D) in ((1, 0, 2), (1, 1, 2)):
+            for d in (1, 2):
+                study(f'torus ({H},{K}),(0,{D}) d={d}', *sl.wrapped(H, K, D, d), F=3 * H * D)
+        study('torus (1,0),(0,3) d=1', *sl.wrapped(1, 0, 3, 1), F=9)
+        study('torus (1,1),(0,3) d=1', *sl.wrapped(1, 1, 3, 1), F=9)
+        study('hull R=3 d=1', *sl.hull(3, 1), F=9)
