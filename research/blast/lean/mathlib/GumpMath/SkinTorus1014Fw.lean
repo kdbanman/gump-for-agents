@@ -261,6 +261,8 @@ theorem hρ : data.ρ = bias := by
 def x0 : (ofTorus 1 0 1 4).LivingBy (fun x => x % 2 ^ 3 == 0 || decide (x % 2 ^ 12 < 2 ^ 3)) :=
   ⟨⟨3043, by rw [hA]; norm_num⟩, by decide⟩
 
+instance : Nonempty ((ofTorus 1 0 1 4).LivingBy (fun x => x % 2 ^ 3 == 0 || decide (x % 2 ^ 12 < 2 ^ 3))) := ⟨x0⟩
+
 end Torus1014FwData
 open Torus1014FwData Gump.Chain Gump.Dice
 
