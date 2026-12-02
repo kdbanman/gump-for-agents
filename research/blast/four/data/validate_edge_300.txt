@@ -1,0 +1,32 @@
+1. one step, R = 9, spec 0-99:3-99: OK
+1. one step, R = 9, spec 0-99:4-99: OK
+1. one step, R = 9, spec 0-2:3-3: OK
+1. one step, R = 9, spec 1-1:3-3: OK
+1. one step, R = 9, spec 2-2:4-4: OK
+1. one step, R = 9, spec 0-99:2-2: OK
+1. one step, R = 9, spec 3-99:0-2:0: OK
+1. one step, R = 9, spec 0-2:3-99,3-3:1-2:0:3: OK
+1. one step, R = 11, spec 0-2:3-99: OK
+1. reference given 0-2:3-3 for program 0-2:3-99 (negative control): fails as it must: draw 0, lane 0: 1 cells differ
+1. reference given 0-99:3-99:2 for program 0-99:3-99 (negative control): fails as it must: draw 0, lane 0: 84 cells differ
+1. one neighbour swapped (negative control): fails as it must: draw 3, lane 511: 1 cells differ
+2. coin images, 0-99:3-99, biases by depth, 300 generations: OK
+2. coin images, 0-2:3-99,3-99:0-2:0, a bias per cell: OK
+2. coin images, biases 0.1 / 0.9 / 0.3 by depth: FAILED: depth 1 cell None: image density 0.34845, expected 0.10001 +- 0.00099
+2. coin images checked against bias + 0.01 (negative control): fails as it must: depth 3 cell None: image density 0.51259, expected 0.42451 +- 0.00094
+2. NZD_HOLD = 3: OK
+3. source 1, delay 5: OK
+3. source 1, delay 64: OK
+3. source 3, delays 8 + (37 k mod 16): OK
+3. source 4 (the neighbouring lane), delay 0: OK
+3. source 4, delay 3: OK
+3. source 2, delay 4..19: OK
+3. source 1, delay 5 checked as delay 6 (negative control): fails as it must: generation 7: image is not the state 6 generations ago
+3. NZD_EPOP 0-15 on source 1, delay 3: OK
+3. NZD_EPOP 16-99 on source 1, delay 3: OK
+3. NZD_EPOP 0-15 checked as its complement (negative control): fails as it must: generation 3, lane 0, population 7: wrong image
+4. source 1, delay 0, spec 0-99:3-99: gump's own lines: OK
+4. source 1, delay 0, spec 0-2:3-3: gump's own lines: OK
+4. source 1, delay 0, spec 3-99:0-2:0: gump's own lines: OK
+4. source 1, delay 1 (negative control): fails as it must: lines differ
+EDGE VALIDATION FAILED

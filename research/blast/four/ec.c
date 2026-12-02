@@ -496,6 +496,45 @@ static void layer_report(void) {
     printf("\n"); }
 }
 
+/* ---- link correlations (NZD_XC=1): for classes of ordered neighbour pairs (c, q), c at depth k and q at depth k' in the
+   core (>= DO under the other faces), over the counted hull-generations: corr(c(t - g), q(t)) ("c leads") and
+   corr(q(t - g), c(t)) ("q leads"), g = 0 .. XL - 1; class "S k": a core cell of depth k with itself (autocorrelation) ---- */
+#define XL 10
+#define XCMAX 4096
+static int xc_on = 0, xnp = 0, xpc[XCMAX], xpq[XCMAX], xpcl[XCMAX], xncls = 0, xpos = 0; static char xname[64][24];
+static u64 *xhist; static double xF[XCMAX][XL], xB[XCMAX][XL], xMc[XCMAX], xMq[XCMAX], xNn = 0;
+static void xc_init(void) {
+  static const int cls[][2] = {{0, 1}, {0, 2}, {1, 2}, {1, 3}, {2, 3}, {2, 4}, {3, 4}, {3, 5}, {4, 5}, {4, 6}, {1, 1}, {2, 2}, {3, 3}, {4, 4}, {1, 0}, {2, 0}, {2, 1}, {3, 1}, {3, 2}};
+  for (unsigned k = 0; k < sizeof cls / sizeof cls[0]; k++) { sprintf(xname[xncls], "%d>%d", cls[k][0], cls[k][1]);
+    for (int i = 0; i < n; i++) if (dep0[i] == cls[k][0]) for (int t = 0; t < 12; t++) { int q = nb[12 * i + t];
+      if (q < n && dep0[q] == cls[k][1] && dmo[q] >= DO && xnp < XCMAX) { xpc[xnp] = i; xpq[xnp] = q; xpcl[xnp++] = xncls; } }
+    xncls++; }
+  for (int k = 0; k <= 6; k++) { sprintf(xname[xncls], "S%d", k);
+    for (int i = 0; i < n; i++) if (dep0[i] == k && dmo[i] >= DO && xnp < XCMAX) { xpc[xnp] = i; xpq[xnp] = i; xpcl[xnp++] = xncls; }
+    xncls++; }
+  xhist = aligned_alloc(64, (size_t)XL * (n + 1) * W * 8); memset(xhist, 0, (size_t)XL * (n + 1) * W * 8);
+}
+static void xc_accum(const u64 *cm) {     /* after observe(); cm = counted lanes (age > T0, so the history is this life's) */
+  xpos = (xpos + 1) % XL; memcpy(xhist + (size_t)xpos * (n + 1) * W, a, (size_t)(n + 1) * W * 8);
+  int cnt = 0; for (int w = 0; w < W; w++) cnt += __builtin_popcountll(cm[w]);
+  if (!cnt) return;
+  xNn += cnt; const u64 *now = xhist + (size_t)xpos * (n + 1) * W;
+  for (int p = 0; p < xnp; p++) { const u64 *c0 = now + (size_t)xpc[p] * W, *q0 = now + (size_t)xpq[p] * W;
+    for (int w = 0; w < W; w++) { xMc[p] += __builtin_popcountll(c0[w] & cm[w]); xMq[p] += __builtin_popcountll(q0[w] & cm[w]); }
+    for (int g = 0; g < XL; g++) { const u64 *past = xhist + (size_t)((xpos - g + XL) % XL) * (n + 1) * W, *cp = past + (size_t)xpc[p] * W, *qp = past + (size_t)xpq[p] * W;
+      double f = 0, b_ = 0; for (int w = 0; w < W; w++) { f += __builtin_popcountll(cp[w] & q0[w] & cm[w]); b_ += __builtin_popcountll(qp[w] & c0[w] & cm[w]); }
+      xF[p][g] += f; xB[p][g] += b_; } }
+}
+static void xc_report(void) {
+  for (int k = 0; k < xncls; k++) { double mc = 0, mq = 0, F[XL] = {0}, B_[XL] = {0}; int np = 0;
+    for (int p = 0; p < xnp; p++) if (xpcl[p] == k) { np++; mc += xMc[p]; mq += xMq[p]; for (int g = 0; g < XL; g++) { F[g] += xF[p][g]; B_[g] += xB[p][g]; } }
+    if (!np) continue; mc /= xNn * np; mq /= xNn * np; double sd = sqrt(mc * (1 - mc) * mq * (1 - mq));
+    printf("XC %s pairs %d dens %.5f %.5f : c leads", xname[k], np, mc, mq);
+    for (int g = 0; g < XL; g++) printf(" %d:%+.5f", g, (F[g] / (xNn * np) - mc * mq) / sd);
+    printf(" | q leads"); for (int g = 0; g < XL; g++) printf(" %d:%+.5f", g, (B_[g] / (xNn * np) - mc * mq) / sd);
+    printf("\n"); }
+}
+
 #ifdef LIB
 int v_A(void) { return A; }
 int v_nN(void) { return nN; }
@@ -534,7 +573,7 @@ void v_set_img(int lane, const uint8_t *cells) { for (int i = 0; i < n; i++) { u
 void v_step_only(void) { step(); }
 void v_epop(int on, int lo, int hi) { epop_on = on; epop_lo = lo; epop_hi = hi; }
 void v_set_pop(int lane, int p) { pop[lane] = p; }
-void v_set_cellbias(const double *p) { cellbias = malloc(sizeof(double) * n); memcpy(cellbias, p, sizeof(double) * n); }
+void v_set_cellbias(const double *p) { if (!p) { cellbias = 0; return; } cellbias = malloc(sizeof(double) * n); memcpy(cellbias, p, sizeof(double) * n); }
 int v_nb(int i, int j) { return nb[12 * i + j]; }
 #else
 static void parse_bias(const char *s) {
@@ -589,6 +628,7 @@ int main(int argc, char **argv) {
   if (frozen) { frz = aligned_alloc(64, (size_t)nN * W * 8 + 64); memset(frz, 0, (size_t)nN * W * 8); }
   int H = getenv("NZD_H") ? atoi(getenv("NZD_H")) : (int)floor(A / 4.0 + 0.5);
   if (layers) layer_init();
+  if (getenv("NZD_XC")) { xc_on = atoi(getenv("NZD_XC")); if (xc_on) xc_init(); }
   if (getenv("NZD_OLDSTREAM")) oldstream = atoi(getenv("NZD_OLDSTREAM"));
   sm = seed0 * 0x2545F4914F6CDD1DULL + 7; sm2 = stream2_start(seed0);
   static long age[NL]; double E = 0, dw = 0, sp = 0, spp = 0; long Dany = 0, n0 = 0, n0alone = 0, nsettled = 0, maxage = 0;
@@ -603,6 +643,7 @@ int main(int argc, char **argv) {
     if (layers) { for (int q = 0; q < ng; q++) count_group(q); face_births();
       u64 cm[W]; for (int w = 0; w < W; w++) cm[w] = 0; for (int l = 0; l < NL; l++) if (g >= T0 && age[l] + 1 > T0) cm[l >> 6] |= 1ULL << (l & 63);
       cond_measure(cm); cell_measure(cm); }
+    if (xc_on) { u64 cm[W]; for (int w = 0; w < W; w++) cm[w] = 0; for (int l = 0; l < NL; l++) if (g >= T0 && age[l] + 1 > T0 + XL) cm[l >> 6] |= 1ULL << (l & 63); xc_accum(cm); }
     if (dump) { static uint8_t buf[2 * NL]; for (int l = 0; l < NL; l++) { buf[l] = (uint8_t)pop[l]; buf[NL + l] = (uint8_t)((od[l >> 6] >> (l & 63)) & 1); } fwrite(buf, 1, 2 * NL, dump); }
     for (int l = 0; l < NL; l++) {
       age[l]++;
@@ -639,6 +680,7 @@ int main(int argc, char **argv) {
     for (int d = 0; d < MAXD; d++) if (cnt[d]) printf(" %d(%d):%.5f", d, cnt[d], sb[d] / cnt[d]); printf("\n"); }
   printf("REC H %d :", H); for (int k = 0; k < KR; k++) printf(" %d:%ld/%ld/%ld", k, NK[k], DK[k], CK[k]); printf("\n");
   if (layers) layer_report();
+  if (xc_on) xc_report();
   if (dump) fclose(dump);
   return 0;
 }

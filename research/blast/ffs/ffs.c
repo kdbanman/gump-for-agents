@@ -11,7 +11,9 @@
  *     NREP  number of independent replications (each prints its own RESULT line)
  *     G0    generations of the basin run (512 lanes; the first T0 = 200 are ageing-in)
  *     M     trials per stage;  MP pilot trials per stage (default M/20);  PT target stage probability (default 0.1)
- *   env FFS_K (0|1, default 1): lookback.  FFS_CA, FFS_C0 (default 0, 1.5): lamA = round(mean - CA sd),
+ *   env FFS_K (0..3, default 1): lookback.  FFS_ALPHA (default 0), FFS_BETA (default 0): the progress coordinate is
+ *   m_t = ALPHA m_{t-1} + (1 - ALPHA) (p_t + BETA p1_t), p = watched face's population, p1 = population of layer 1
+ *   under it (ALPHA = BETA = 0: the population itself). The text below says "p" for m; death is always p == 0.  FFS_CA, FFS_C0 (default 0, 1.5): lamA = round(mean - CA sd),
  *   lam0 = round(mean - C0 sd) of the face population in generations 50..149; or FFS_LAMA, FFS_LAM0 (integers).
  *   FFS_LEVELS="l1,l2,...,0": fixed levels, no pilots.  FFS_PATHS=file, FFS_NPATH=k: write k death paths (pops and
  *   face frames every generation) of each replication to file.
@@ -46,12 +48,30 @@
 #define MAXST 200
 
 typedef struct {
-  long cnt, cap; uint8_t *cfg; int *parent; uint8_t *cp; long *segoff; int *seglen;
-  uint8_t *segpop; long segtot, segcap; uint8_t *segface; int lam;
+  long cnt, cap; uint8_t *cfg; int *parent; double *cp, *rcx; long *segoff; int *seglen;
+  uint8_t *segpop; long segtot, segcap; uint8_t *segface; double lam;
 } Store;
 static Store st[MAXST];
-static int Klook = 1, nbytes, abytes, lamA, lam0, recface = 0;
+static int Klook = 1, nbytes, abytes, recface = 0;
+static double lamA, lam0, ALPHA = 0, BETA = 0;
 static long nmismatch = 0;
+#define KMAX 3
+static u64 *sring[KMAX]; static long gstep = 0;      /* sring[g % K] = the state K generations before generation g */
+static double mcur[NL], mring[NL][KMAX];
+static int pop1[NL], *l1cell, nl1;
+static void observe1(void) {      /* population of layer 1 under the watched face, every lane */
+  if (BETA == 0) return;
+  vec cc[NB]; for (int k = 0; k < NB; k++) cc[k] = (vec){0};
+  for (int j = 0; j < nl1; j++) { vec x; memcpy(&x, a + (size_t)l1cell[j] * W, 64); for (int k = 0; k < NB; k++) { vec t = cc[k] & x; cc[k] ^= x; x = t; } }
+  u64 c[NB][W]; for (int k = 0; k < NB; k++) memcpy(c[k], &cc[k], 64);
+  for (int l = 0; l < NL; l++) { int p = 0; for (int k = 0; k < NB; k++) p |= (int)((c[k][l >> 6] >> (l & 63)) & 1) << k; pop1[l] = p; }
+}
+/* one generation of every lane; afterwards past() is the state K generations ago and mpast(l) the coordinate then */
+static inline const u64 *past(void) { return Klook ? sring[gstep % Klook] : a; }
+static inline double mpast(int l) { return Klook ? mring[l][gstep % Klook] : mcur[l]; }
+static void advance(void) { step(); noise_full(); observe(); observe1(); gstep++; }
+static void remember(void) { if (Klook) { memcpy(sring[gstep % Klook], a, (size_t)(n + 1) * W * 8); for (int l = 0; l < NL; l++) mring[l][gstep % Klook] = mcur[l]; } }
+static inline double mupdate(int l) { double v = pop[l] + BETA * pop1[l]; mcur[l] = mcur[l] < 0 ? v : ALPHA * mcur[l] + (1 - ALPHA) * v; return mcur[l]; }
 
 static inline long urand(long m) { return (long)(((rnd() >> 32) * (u64)m) >> 32); }
 static void lane_store_from(const u64 *src, int l, uint8_t *dst) {
@@ -68,54 +88,58 @@ static void face_frame(int l, uint8_t *dst) {   /* the watched face (cells 0..A-
   int w = l >> 6, k = l & 63; memset(dst, 0, abytes);
   for (int i = 0; i < A; i++) dst[i >> 3] |= (uint8_t)(((a[(size_t)i * W + w] >> k) & 1) << (i & 7));
 }
-static void st_init(Store *s, int lam) { memset(s, 0, sizeof *s); s->lam = lam; }
+static void st_init(Store *s, double lam) { memset(s, 0, sizeof *s); s->lam = lam; }
 static void st_free_cfg(Store *s) { free(s->cfg); s->cfg = 0; }
-static void st_free(Store *s) { free(s->cfg); free(s->parent); free(s->cp); free(s->segoff); free(s->seglen); free(s->segpop); free(s->segface); memset(s, 0, sizeof *s); }
-static long st_add(Store *s, int parent, int cp, const uint8_t *pops, const uint8_t *faces, int len) {
+static void st_free(Store *s) { free(s->cfg); free(s->parent); free(s->cp); free(s->rcx); free(s->segoff); free(s->seglen); free(s->segpop); free(s->segface); memset(s, 0, sizeof *s); }
+static long st_add(Store *s, int parent, double cp, double rcx, const uint8_t *pops, const uint8_t *faces, int len) {
   if (s->cnt == s->cap) { s->cap = s->cap ? 2 * s->cap : 4096;
-    s->cfg = realloc(s->cfg, (size_t)s->cap * nbytes); s->parent = realloc(s->parent, sizeof(int) * s->cap); s->cp = realloc(s->cp, s->cap);
+    s->cfg = realloc(s->cfg, (size_t)s->cap * nbytes); s->parent = realloc(s->parent, sizeof(int) * s->cap); s->cp = realloc(s->cp, sizeof(double) * s->cap); s->rcx = realloc(s->rcx, sizeof(double) * s->cap);
     s->segoff = realloc(s->segoff, sizeof(long) * s->cap); s->seglen = realloc(s->seglen, sizeof(int) * s->cap); }
   if (s->segtot + len > s->segcap) { s->segcap = 2 * (s->segtot + len) + 65536; s->segpop = realloc(s->segpop, s->segcap);
     if (recface) s->segface = realloc(s->segface, (size_t)s->segcap * abytes); }
-  long j = s->cnt++; s->parent[j] = parent; s->cp[j] = (uint8_t)cp; s->segoff[j] = s->segtot; s->seglen[j] = len;
+  long j = s->cnt++; s->parent[j] = parent; s->cp[j] = cp; s->rcx[j] = rcx; s->segoff[j] = s->segtot; s->seglen[j] = len;
   if (len) { memcpy(s->segpop + s->segtot, pops, len); if (recface) memcpy(s->segface + (size_t)s->segtot * abytes, faces, (size_t)len * abytes); }
   s->segtot += len; return j;
 }
-static int cmp_u8(const void *x, const void *y) { return (int)*(const uint8_t *)x - (int)*(const uint8_t *)y; }
+static int cmp_d(const void *x, const void *y) { double u = *(const double *)x, v = *(const double *)y; return u < v ? -1 : u > v; }
 
 /* per-lane trial state */
-static int t_act[NL], t_par[NL], t_steps[NL], t_min[NL], t_len[NL];
+static int t_act[NL], t_par[NL], t_steps[NL], t_len[NL]; static double t_min[NL];
 static uint8_t t_pops[NL][SEGMAX]; static uint8_t *t_faces;
 typedef struct { long M, S, imm, cens, fail, steps_s, steps_f, lanegens; } StageStat;
 
-/* run M trials from prev towards lam_next. pilot: run to death / return, record the lowest population in minp[]. */
-static void run_stage(Store *prev, Store *next, int lam_next, long M, int pilot, uint8_t *minp, StageStat *ss) {
+/* run M trials from prev. Production: success = death, or (unless final) m <= lam_next. Pilot: run to death or return,
+   record the lowest m in minp[] (-1 = death). A stored member with cp < 0 is dead; cp = its m at the crossing. */
+static void run_stage(Store *prev, Store *next, double lam_next, int final, long M, int pilot, double *minp, StageStat *ss) {
   long launched = 0, finished = 0; memset(ss, 0, sizeof *ss); ss->M = M;
   #define LAUNCH(l) do { t_act[l] = 0; \
-    while (launched < M) { long pi = urand(prev->cnt); launched++; int c0 = prev->cp[pi]; \
-      if (!pilot && c0 <= lam_next) { long j = st_add(next, (int)pi, c0, 0, 0, 0); memcpy(next->cfg + (size_t)j * nbytes, prev->cfg + (size_t)pi * nbytes, nbytes); ss->imm++; ss->S++; finished++; continue; } \
-      if (pilot && c0 == 0) { minp[finished++] = 0; continue; } \
-      lane_load(l, prev->cfg + (size_t)pi * nbytes); t_par[l] = (int)pi; t_steps[l] = 0; t_min[l] = c0; t_len[l] = 0; t_act[l] = 1; break; } } while (0)
+    while (launched < M) { long pi = urand(prev->cnt); launched++; double c0 = prev->cp[pi]; \
+      if (!pilot && (c0 < 0 || (!final && c0 <= lam_next))) { long j = st_add(next, (int)pi, c0, prev->rcx[pi], 0, 0, 0); memcpy(next->cfg + (size_t)j * nbytes, prev->cfg + (size_t)pi * nbytes, nbytes); ss->imm++; ss->S++; finished++; continue; } \
+      if (pilot && c0 < 0) { minp[finished++] = -1; continue; } \
+      lane_load(l, prev->cfg + (size_t)pi * nbytes); mcur[l] = prev->rcx[pi]; t_par[l] = (int)pi; t_steps[l] = 0; t_min[l] = c0; t_len[l] = 0; t_act[l] = 1; break; } } while (0)
   for (int l = 0; l < NL; l++) LAUNCH(l);
+  remember();
   while (finished < M) {
-    step(); noise_full(); observe();
+    advance();
     for (int l = 0; l < NL; l++) {
       if (!t_act[l]) continue;
       ss->lanegens++;
-      int s = ++t_steps[l], p = pop[l], odl = (int)((od[l >> 6] >> (l & 63)) & 1);
-      if (s <= Klook) { if (p != prev->cp[t_par[l]]) nmismatch++; continue; }       /* the replayed crossing */
+      int s = ++t_steps[l], p = pop[l], odl = (int)((od[l >> 6] >> (l & 63)) & 1); double m = mupdate(l);
+      if (p > 0 && odl) { if (pilot) minp[finished++] = t_min[l]; else { ss->cens++; ss->fail++; ss->steps_f += s; finished++; } LAUNCH(l); continue; }
+      if (s <= Klook) { if (s == Klook && fabs(m - prev->cp[t_par[l]]) > 1e-9) nmismatch++; continue; }       /* the replayed crossing */
       if (!pilot) { int q = t_len[l] < SEGMAX ? t_len[l] : SEGMAX - 1;
         if (t_len[l] >= SEGMAX) { memmove(t_pops[l], t_pops[l] + 1, SEGMAX - 1); if (recface) memmove(t_faces + ((size_t)l * SEGMAX) * abytes, t_faces + ((size_t)l * SEGMAX + 1) * abytes, (size_t)(SEGMAX - 1) * abytes); }
         else t_len[l]++;
         t_pops[l][q] = (uint8_t)p; if (recface) face_frame(l, t_faces + ((size_t)l * SEGMAX + q) * abytes); }
-      if (p < t_min[l]) t_min[l] = p;
-      if (pilot) { if (p == 0 || odl || p >= lamA) { minp[finished++] = (uint8_t)t_min[l]; LAUNCH(l); } continue; }
-      if (p == 0 || (!odl && p <= lam_next)) {
-        long j = st_add(next, t_par[l], p, t_pops[l], recface ? t_faces + (size_t)l * SEGMAX * abytes : 0, t_len[l]);
-        lane_store_from(Klook ? b : a, l, next->cfg + (size_t)j * nbytes);
+      if (m < t_min[l]) t_min[l] = m;
+      if (pilot) { if (p == 0 || m >= lamA) { minp[finished++] = p == 0 ? -1 : t_min[l]; LAUNCH(l); } continue; }
+      if (p == 0 || (!final && m <= lam_next)) {
+        long j = st_add(next, t_par[l], p == 0 ? -1 : m, mpast(l), t_pops[l], recface ? t_faces + (size_t)l * SEGMAX * abytes : 0, t_len[l]);
+        lane_store_from(past(), l, next->cfg + (size_t)j * nbytes);
         ss->S++; ss->steps_s += s; finished++; LAUNCH(l);
-      } else if (odl || p >= lamA) { if (odl) ss->cens++; ss->fail++; ss->steps_f += s; finished++; LAUNCH(l); }
+      } else if (m >= lamA) { ss->fail++; ss->steps_f += s; finished++; LAUNCH(l); }
     }
+    remember();
   }
 }
 
@@ -136,89 +160,118 @@ int main(int argc, char **argv) {
   int R_ = atoi(argv[1]), dw = atoi(argv[2]), dov = atoi(argv[3]); u64 seed0 = strtoull(argv[5], 0, 10);
   int nrep = atoi(argv[6]); long G0 = atol(argv[7]), M = atol(argv[8]), MP = argc > 9 ? atol(argv[9]) : M / 20; double PT = argc > 10 ? atof(argv[10]) : 0.1;
   if (getenv("FFS_K")) Klook = atoi(getenv("FFS_K"));
+  if (getenv("FFS_ALPHA")) ALPHA = atof(getenv("FFS_ALPHA"));
+  if (getenv("FFS_BETA")) BETA = atof(getenv("FFS_BETA"));
   double CA = getenv("FFS_CA") ? atof(getenv("FFS_CA")) : 0.0, C0 = getenv("FFS_C0") ? atof(getenv("FFS_C0")) : 1.5;
-  int fixlev[MAXST], nfix = 0;
-  if (getenv("FFS_LEVELS")) { char buf[2048]; strncpy(buf, getenv("FFS_LEVELS"), 2047); buf[2047] = 0; for (char *t = strtok(buf, ","); t; t = strtok(0, ",")) fixlev[nfix++] = atoi(t); }
+  double M1F = getenv("FFS_M1F") ? atof(getenv("FFS_M1F")) : 1.0;   /* stage i runs M * max(1, M1F / 2^(i-1)) trials */
+  double fixlev[MAXST]; int nfix = 0;
+  if (getenv("FFS_LEVELS")) { char buf[2048]; strncpy(buf, getenv("FFS_LEVELS"), 2047); buf[2047] = 0; for (char *t = strtok(buf, ","); t; t = strtok(0, ",")) fixlev[nfix++] = atof(t); }
   FILE *pf = getenv("FFS_PATHS") ? fopen(getenv("FFS_PATHS"), "w") : 0; long npath = getenv("FFS_NPATH") ? atol(getenv("FFS_NPATH")) : 1000;
   recface = pf != 0;
+  FILE *featf = getenv("FFS_FEAT") ? fopen(getenv("FFS_FEAT"), "w") : 0;   /* features of the basin crossings and their death counts */
   geom_init(R_, dw, dov); parse_bias_ffs(argv[4]);
-  if (Klook && (dw < 3 || dov < 3)) { fprintf(stderr, "K = 1 needs DW >= 3 and DO >= 3\n"); return 2; }
+  int kmax = (dw - 1 - (BETA != 0)) / 2; if (dov < 3 && kmax > 0) kmax = 0;
+  if (Klook > kmax || Klook > KMAX) { fprintf(stderr, "K = %d is not exact here (at most %d)\n", Klook, kmax < KMAX ? kmax : KMAX); return 2; }
   nbytes = (n + 7) / 8; abytes = (A + 7) / 8;
+  for (int k = 0; k < Klook; k++) sring[k] = aligned_alloc(64, (size_t)(n + 1) * W * 8);
+  l1cell = malloc(sizeof(int) * n); nl1 = 0; for (int i = 0; i < n; i++) if (dep0[i] == 1) l1cell[nl1++] = i;
   if (recface) t_faces = malloc((size_t)NL * SEGMAX * abytes);
-  printf("GEOM R %d A %d n %d DW %d DO %d nN %d K %d G0 %ld M %ld MP %ld PT %.3f bias :", R, A, n, DW, DO, nN, Klook, G0, M, MP, PT);
+  printf("GEOM R %d A %d n %d DW %d DO %d nN %d K %d alpha %.4f beta %.3f G0 %ld M %ld M1F %.1f MP %ld PT %.3f CA %.2f C0 %.2f bias :", R, A, n, DW, DO, nN, Klook, ALPHA, BETA, G0, M, M1F, MP, PT, CA, C0);
   for (int d = DW; d <= R; d++) { int any = 0; for (int j = 0; j < nN; j++) if (dep0[Ncell[j]] == d) any++; if (any) printf(" %d(%d):%.5f", d, any, cbias[d]); }
   printf("\n");
   if (pf) { fprintf(pf, "GEOM R %d A %d DW %d DO %d\n", R, A, DW, DO); for (int i = 0; i < A; i++) fprintf(pf, "CELL %d %d %d %d\n", i, co[3 * i], co[3 * i + 1], co[3 * i + 2]); }
-  uint8_t *minp = malloc(MP + 16); uint8_t *tmpcfg = malloc(nbytes);
+  double *minp = malloc(sizeof(double) * (MP + 16));
   static uint8_t hist[NL][HB]; uint8_t *fhist = recface ? malloc((size_t)NL * HBF * abytes) : 0;
   for (int rep = 0; rep < nrep; rep++) {
     u64 seed = seed0 + rep; clock_t c0 = clock();
-    sm = seed * 0x2545F4914F6CDD1DULL + 7; sm2 = stream2_start(seed); cbpos = 4 * CBN;
+    sm = seed * 0x2545F4914F6CDD1DULL + 7; sm2 = stream2_start(seed); cbpos = 4 * CBN; nmismatch = 0;
     /* ---- basin run ---- */
     static long age[NL]; static int armed[NL]; double E = 0, sp = 0, spp = 0, ns = 0; long Dany = 0, n0 = 0, N0 = 0, lanegens = 0;
-    for (int l = 0; l < NL; l++) { lane_soup(l); age[l] = 0; armed[l] = 0; }
-    lamA = getenv("FFS_LAMA") ? atoi(getenv("FFS_LAMA")) : -1; lam0 = getenv("FFS_LAM0") ? atoi(getenv("FFS_LAM0")) : -1;
-    int havelam = (lamA >= 0 && lam0 >= 0); double ps = 0, pss = 0, pn = 0, mean0 = 0, sd0 = 0;
-    st_init(&st[0], 0);
+    for (int l = 0; l < NL; l++) { lane_soup(l); age[l] = 0; armed[l] = 0; mcur[l] = -1; }
+    int havelam = (getenv("FFS_LAMA") && getenv("FFS_LAM0")); if (havelam) { lamA = atof(getenv("FFS_LAMA")); lam0 = atof(getenv("FFS_LAM0")); }
+    double ps = 0, pss = 0, pn = 0, mean0 = 0, sd0 = 0;
+    st_init(&st[0], 0); remember();
     for (long g = 0; g < G0; g++) {
-      step(); noise_full(); observe(); lanegens += NL;
-      if (g >= 50 && g < 150) for (int l = 0; l < NL; l++) if (pop[l]) { ps += pop[l]; pss += (double)pop[l] * pop[l]; pn += 1; }
+      advance(); lanegens += NL;
+      for (int l = 0; l < NL; l++) mupdate(l);
+      if (g >= 50 && g < 150) for (int l = 0; l < NL; l++) if (pop[l]) { ps += mcur[l]; pss += mcur[l] * mcur[l]; pn += 1; }
       if (g == 149) { mean0 = ps / pn; sd0 = sqrt(pss / pn - mean0 * mean0);
-        if (!havelam) { lamA = (int)floor(mean0 - CA * sd0 + 0.5); lam0 = (int)floor(mean0 - C0 * sd0 + 0.5); }
+        if (!havelam) { lamA = mean0 - CA * sd0; lam0 = mean0 - C0 * sd0; if (ALPHA == 0 && BETA == 0) { lamA = floor(lamA + 0.5); lam0 = floor(lam0 + 0.5); } }
         st[0].lam = lam0; }
       int hq = (int)(g % HB), fq = (int)(g % HBF);
       for (int l = 0; l < NL; l++) {
-        age[l]++; int p = pop[l], counted = (g >= T0 && age[l] > T0), dead0 = (p == 0), odl = (int)((od[l >> 6] >> (l & 63)) & 1);
+        age[l]++; int p = pop[l], counted = (g >= T0 && age[l] > T0), dead0 = (p == 0), odl = (int)((od[l >> 6] >> (l & 63)) & 1); double m = mcur[l];
         hist[l][hq] = (uint8_t)p; if (recface) face_frame(l, fhist + ((size_t)l * HBF + fq) * abytes);
         if (counted) { E += 1; if (!dead0 && !odl) { sp += p; spp += (double)p * p; ns += 1; } }
-        if (g >= 150) {
-          if (p >= lamA) armed[l] = 1;
-          else if (armed[l] && p <= lam0) { armed[l] = 0;
-            if (counted && (dead0 || !odl)) { N0++;
+        if (g >= 150 && (dead0 || !odl)) {
+          if (m >= lamA && !dead0) armed[l] = 1;
+          else if (armed[l] && (dead0 || m <= lam0)) { armed[l] = 0;
+            if (counted && age[l] > T0 + Klook) { N0++;
               /* the last HB pops up to this generation, oldest first; the last HBF face frames likewise */
               uint8_t hp[HB]; int len = (int)(age[l] < HB ? age[l] : HB); for (int j = 0; j < len; j++) hp[j] = hist[l][(hq - len + 1 + j + 2 * HB) % HB];
               uint8_t *hf = 0; int flen = (int)(age[l] < HBF ? age[l] : HBF);
               if (recface) { if (len > flen) { memmove(hp, hp + len - flen, flen); len = flen; } hf = malloc((size_t)len * abytes);
                 for (int j = 0; j < len; j++) memcpy(hf + (size_t)j * abytes, fhist + ((size_t)l * HBF + (fq - len + 1 + j + 2 * HBF) % HBF) * abytes, abytes); }
-              long j = st_add(&st[0], -1, p, hp, hf, len); free(hf);
-              lane_store_from(Klook ? b : a, l, st[0].cfg + (size_t)j * nbytes); } }
+              long j = st_add(&st[0], -1, dead0 ? -1 : m, mpast(l), hp, hf, len); free(hf);
+              lane_store_from(past(), l, st[0].cfg + (size_t)j * nbytes); } }
         }
-        if (dead0 || odl) { if (counted) { Dany++; if (dead0) n0++; } lane_soup(l); age[l] = 0; armed[l] = 0; }
+        if (dead0 || odl) { if (counted) { Dany++; if (dead0) n0++; } lane_soup(l); age[l] = 0; armed[l] = 0; mcur[l] = -1; }
       }
+      remember();
     }
     double flux = N0 / E, pb = sp / ns;
-    printf("BASIN seed %llu R %d A %d DW %d lamA %d lam0 %d pre_mean %.3f pre_sd %.3f exposure %.6e N0 %ld flux %.6e Pbar %.4f sigP %.4f watched %ld deaths_any %ld",
+    printf("BASIN seed %llu R %d A %d DW %d lamA %.3f lam0 %.3f pre_mean %.3f pre_sd %.3f exposure %.6e N0 %ld flux %.6e Pbar %.4f sigP %.4f watched %ld deaths_any %ld",
            (unsigned long long)seed, R, A, DW, lamA, lam0, mean0, sd0, E, N0, flux, pb, sqrt(spp / ns - pb * pb), n0, Dany);
     if (n0) printf(" lntau_brute %.4f +- %.4f", log(E / n0), 1 / sqrt((double)n0));
     printf("\n"); fflush(stdout);
     /* ---- stages ---- */
-    double lnP = 0; int ns_ = 0, cur = lam0, zero = (N0 == 0); long totS = 0;
-    while (cur > 0 && !zero) {
-      int nxt; StageStat ss;
-      if (nfix) nxt = fixlev[ns_ < nfix ? ns_ : nfix - 1];
-      else { run_stage(&st[ns_], 0, 0, MP, 1, minp, &ss); lanegens += ss.lanegens; qsort(minp, MP, 1, cmp_u8);
-        nxt = minp[(long)(PT * MP)]; }
-      if (nxt > cur - 1) nxt = cur - 1;
-      if (nxt < 0) nxt = 0;
-      st_init(&st[ns_ + 1], nxt);
-      run_stage(&st[ns_], &st[ns_ + 1], nxt, M, 0, 0, &ss); lanegens += ss.lanegens;
+    double lnP = 0, cur = lam0; int ns_ = 0, zero = (N0 == 0), final = 0; long totS = 0;
+    while (!final && !zero) {
+      double nxt = 0; StageStat ss;
+      if (nfix) { nxt = fixlev[ns_ < nfix ? ns_ : nfix - 1]; final = (ns_ >= nfix - 1) || nxt < 0; }
+      else { run_stage(&st[ns_], 0, 0, 0, MP, 1, minp, &ss); lanegens += ss.lanegens; qsort(minp, MP, sizeof(double), cmp_d);
+        nxt = minp[(long)(PT * MP)]; final = nxt < 0;
+        if (!final && nxt > cur - 0.25) nxt = cur - 0.25; }
+      long Mi = M; { double f = M1F / pow(2.0, ns_); if (f > 1) Mi = (long)(M * f); }
+      st_init(&st[ns_ + 1], final ? -1 : nxt);
+      run_stage(&st[ns_], &st[ns_ + 1], nxt, final, Mi, 0, 0, &ss); lanegens += ss.lanegens;
       /* distinct parents among the successes */
       long dp = 0; { char *seen = calloc(st[ns_].cnt + 1, 1); for (long j = 0; j < st[ns_ + 1].cnt; j++) if (!seen[st[ns_ + 1].parent[j]]) { seen[st[ns_ + 1].parent[j]] = 1; dp++; } free(seen); }
-      printf("STAGE seed %llu i %d from %d to %d parents %ld M %ld S %ld p %.6f immediate %ld censored %ld steps_succ %.1f steps_fail %.1f distinct_parents %ld\n",
-             (unsigned long long)seed, ns_ + 1, cur, nxt, st[ns_].cnt, ss.M, ss.S, (double)ss.S / ss.M, ss.imm, ss.cens,
+      printf("STAGE seed %llu i %d from %.3f to %.3f parents %ld M %ld S %ld p %.6f immediate %ld censored %ld steps_succ %.1f steps_fail %.1f distinct_parents %ld\n",
+             (unsigned long long)seed, ns_ + 1, cur, final ? -1.0 : nxt, st[ns_].cnt, ss.M, ss.S, (double)ss.S / ss.M, ss.imm, ss.cens,
              ss.S - ss.imm ? (double)ss.steps_s / (ss.S - ss.imm) : 0.0, ss.fail ? (double)ss.steps_f / ss.fail : 0.0, dp);
       fflush(stdout);
       if (ss.S == 0) { zero = 1; } else lnP += log((double)ss.S / ss.M);
-      st_free_cfg(&st[ns_]); ns_++; cur = nxt; totS = ss.S;
+      if (!(featf && ns_ == 0)) st_free_cfg(&st[ns_]);
+      ns_++; cur = nxt; totS = ss.S;
     }
     /* lineages: distinct ancestors of the deaths in store 0 */
     long danc = 0;
     if (!zero && ns_ > 0) { Store *f = &st[ns_]; char *seen = calloc(st[0].cnt + 1, 1);
       for (long j = 0; j < f->cnt; j++) { long x = j; for (int s = ns_; s > 0; s--) x = st[s].parent[x]; if (!seen[x]) { seen[x] = 1; danc++; } } free(seen); }
+    /* effective number of families of the deaths at every level: (sum n)^2 / sum n^2 over the members of store s */
+    if (!zero && ns_ > 0) { Store *f = &st[ns_]; long *x = malloc(sizeof(long) * f->cnt); for (long j = 0; j < f->cnt; j++) x[j] = j;
+      printf("ESS seed %llu deaths %ld :", (unsigned long long)seed, f->cnt);
+      for (int s = ns_; s >= 0; s--) { long *c = calloc(st[s].cnt + 1, sizeof(long)); double s2 = 0; long mx = 0, nz = 0;
+        for (long j = 0; j < f->cnt; j++) c[x[j]]++;
+        for (long j = 0; j < st[s].cnt; j++) { s2 += (double)c[j] * c[j]; if (c[j] > mx) mx = c[j]; nz += c[j] > 0; }
+        printf(" L%d(%.1f): n %ld ess %.1f top %.3f", s, st[s].lam, nz, (double)f->cnt * f->cnt / s2, (double)mx / f->cnt);
+        if (s) for (long j = 0; j < f->cnt; j++) x[j] = st[s].parent[x[j]];
+        free(c); }
+      printf("\n"); free(x); }
+    if (featf && !zero && ns_ > 0) { Store *f = &st[ns_]; long *c = calloc(st[0].cnt + 1, sizeof(long));
+      for (long j = 0; j < f->cnt; j++) { long x = j; for (int s = ns_; s > 0; s--) x = st[s].parent[x]; c[x]++; }
+      long *c1 = calloc(st[0].cnt + 1, sizeof(long)); for (long j = 0; j < st[1].cnt; j++) c1[st[1].parent[j]]++;
+      for (long j = 0; j < st[0].cnt; j++) { if (!c[j] && !c1[j] && urand(100) >= 2) continue;
+        int dp[8] = {0}; const uint8_t *q = st[0].cfg + (size_t)j * nbytes; for (int i = 0; i < n; i++) if (dep0[i] < 8 && ((q[i >> 3] >> (i & 7)) & 1)) dp[dep0[i]]++;
+        fprintf(featf, "F %llu %ld deaths %ld succ1 %ld cp %.2f layers", (unsigned long long)seed, j, c[j], c1[j], st[0].cp[j]); for (int d = 0; d < 8; d++) fprintf(featf, " %d", dp[d]);
+        fprintf(featf, " hist"); { const uint8_t *h = st[0].segpop + st[0].segoff[j]; int len = st[0].seglen[j]; for (int t = len > 40 ? len - 40 : 0; t < len; t++) fprintf(featf, " %d", h[t]); }
+        fprintf(featf, "\n"); }
+      free(c); free(c1); fflush(featf); }
     double sec = (double)(clock() - c0) / CLOCKS_PER_SEC;
-    if (zero) printf("RESULT seed %llu R %d A %d DW %d DO %d K %d lamA %d lam0 %d stages %d flux %.6e lnP -inf rate 0 lntau inf deaths 0 ancestors 0 mismatch %ld lanegens %ld sec %.1f\n",
+    if (zero) printf("RESULT seed %llu R %d A %d DW %d DO %d K %d lamA %.3f lam0 %.3f stages %d flux %.6e lnP -inf rate 0 lntau inf deaths 0 ancestors 0 mismatch %ld lanegens %ld sec %.1f\n",
                      (unsigned long long)seed, R, A, DW, DO, Klook, lamA, lam0, ns_, flux, nmismatch, lanegens, sec);
-    else printf("RESULT seed %llu R %d A %d DW %d DO %d K %d lamA %d lam0 %d stages %d flux %.6e lnP %.5f rate %.6e lntau %.5f deaths %ld ancestors %ld mismatch %ld lanegens %ld sec %.1f\n",
+    else printf("RESULT seed %llu R %d A %d DW %d DO %d K %d lamA %.3f lam0 %.3f stages %d flux %.6e lnP %.5f rate %.6e lntau %.5f deaths %ld ancestors %ld mismatch %ld lanegens %ld sec %.1f\n",
                 (unsigned long long)seed, R, A, DW, DO, Klook, lamA, lam0, ns_, flux, lnP, flux * exp(lnP), -(log(flux) + lnP), totS, danc, nmismatch, lanegens, sec);
     fflush(stdout);
     /* ---- death paths ---- */
@@ -228,7 +281,7 @@ int main(int argc, char **argv) {
         long idx[MAXST]; long x = j; for (int s = ns_; s >= 0; s--) { idx[s] = x; if (s) x = st[s].parent[x]; }
         long tot = 0; for (int s = 0; s <= ns_; s++) tot += st[s].seglen[idx[s]];
         fprintf(pf, "PATH seed %llu death %ld anc %ld frames %ld levels", (unsigned long long)seed, j, idx[0], tot);
-        { long t = 0; for (int s = 0; s <= ns_; s++) { t += st[s].seglen[idx[s]]; fprintf(pf, " %d:%ld", st[s].lam, t); } }
+        { long t = 0; for (int s = 0; s <= ns_; s++) { t += st[s].seglen[idx[s]]; fprintf(pf, " %.2f:%ld", st[s].lam, t); } }
         fprintf(pf, "\nPOPS");
         for (int s = 0; s <= ns_; s++) { const uint8_t *q = st[s].segpop + st[s].segoff[idx[s]]; for (int t = 0; t < st[s].seglen[idx[s]]; t++) fprintf(pf, " %d", q[t]); }
         fprintf(pf, "\nFACE");
@@ -239,6 +292,6 @@ int main(int argc, char **argv) {
     for (int s = 0; s <= ns_; s++) st_free(&st[s]);
   }
   if (pf) fclose(pf);
-  free(minp); free(tmpcfg);
+  free(minp);
   return 0;
 }

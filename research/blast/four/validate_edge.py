@@ -51,6 +51,7 @@ class Hull:
         self.lib = lib = ctypes.CDLL(so)
         lib.set_coin.argtypes = [ctypes.c_int, ctypes.c_double]
         self.R = R; self.n = n = lib.geom_init(R, 4, DO); self.DO = DO
+        lib.v_set_cellbias(None); lib.v_epop(0, 0, 0)        # the library is loaded once: clear what an earlier check set
         co = np.zeros((n, 3), np.int32); lib.v_coords(co.ctypes.data_as(VP)); self.co = co
         index = {tuple(p): i for i, p in enumerate(co)}
         assert len(index) == n and all((abs(p).sum() <= R) and ((p % 2).sum() == 1) for p in co)

@@ -3,7 +3,7 @@
 Agent `ffsw`, 2026-12-02. "Δ" = ln τ of the skin chain (splitting estimate) minus the project's anchor for gump.
 "Line" = 13.1622 + 0.20866 (A − 63), the wide-face line of `BRIEF-COMMON.md`.
 
-## Block 1 (04:27 UTC; nothing run yet beyond the 60-generation validation)
+## Block 1 (04:24 UTC; nothing run yet beyond the 60-generation validation)
 
 1. The splitting estimate equals the brute-force rate of the same chain (L = 4, 45 cells (1,4),(0,15) and 63 cells
    (1,4),(0,21)) within 2 combined errors at both sizes: **90%**.
@@ -13,7 +13,7 @@ Agent `ffsw`, 2026-12-02. "Δ" = ln τ of the skin chain (splitting estimate) mi
 4. Anchors with the chosen L, each |Δ| < 0.03: wide 108 (6,0),(0,6): **60%**; tubes 84, 96, 108: **55%** each; all
    four: 25%.
 
-## Block 2 (04:27 UTC): the open numbers (skin chain; "gump" only as far as block 1 lets the chain stand for it)
+## Block 2 (04:24 UTC): the open numbers (skin chain; "gump" only as far as block 1 lets the chain stand for it)
 
 5. 120-cell tube (1,18),(0,40): **24.56 ± 0.03**. Nearer the CPU code's 24.594 than the card's 24.5086 (i.e. above
    24.551): **60%**. (Reason: the chord from the 108-cell to the 126-cell anchor passes 24.557 at 120 cells.)
@@ -30,7 +30,7 @@ Agent `ffsw`, 2026-12-02. "Δ" = ln τ of the skin chain (splitting estimate) mi
    order as 9 < 12 < 16 < wide: **85%**; that the long-tube discount per cell is 3.0 × f(loop²) within 25% for 9 and
    16 (i.e. 0.0188 ± 0.0047 and 0.0023 ± 0.0006 below the wide chord): **30%**.
 
-## Block 3 (04:27 UTC): how they die (from lineages of deaths in the path ensemble)
+## Block 3 (04:24 UTC): how they die (from lineages of deaths in the path ensemble)
 
 10. Point of no return (the population at which a first downward crossing dies with probability 1/2) on the 63-cell
     wide face: between 2 and 5 cells: **70%**. On the 240-cell tube: above 10 cells: 35%.

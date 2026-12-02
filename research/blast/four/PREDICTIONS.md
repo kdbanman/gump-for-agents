@@ -21,7 +21,7 @@ and "0-99:3-99" with a delay of one generation, which read +0.32 ± 0.03)
    cell's own history but the cells shifted against one another (source 3), the image from another hull (source 4)
    and coins all give Δ within 0.05 of one another: **50%**.
 
-## Block 2 (written 04:47 UTC, after batch 1 except its last row; before any row of batch 2)
+## Block 2 (written 04:36 UTC, after batch 1 except its last row (the other-hull image); before any row of batch 2)
 
 Batch 1 said: only layer j coins +0.368, +0.231, +0.189, +0.014, +0.007, +0.018 (± 0.007) for j = 1 … 6; layers 0–2
 seeing coins at layer 3 +0.203; layer 1's one read of layer 3 alone +0.099, layer 2's two reads alone +0.172, layer 2's
