@@ -397,10 +397,11 @@ def mirrored_end(cap, how='train4'):
                         and frozenset(c for c in m if T.unit(c) == a - 1) != objs.train0('5f', a - 1, a):
                     found.append((a, lo, frozenset(c for c in m if T.unit(c) < a))); break
         s = tb.step(s)
-    assert len(found) == 2 and found[0][0] % 2 != found[1][0] % 2, 'alignment'
+    assert len(found) == 2, 'alignment'
     if how == 'train4':
         a, lo, cells = next(f for f in found if f[0] % 2 == 0)
         return frozenset(T.tr(c, 4 - a) for c in cells), 3
+    assert found[0][1] % 2 != found[1][1] % 2
     a, lo, cells = next(f for f in found if f[1] % 2 == 0)
     return frozenset(T.tr(c, -lo) for c in cells), a - 1 - lo
 
@@ -464,26 +465,43 @@ def clockguns(N=80):
     print(f'{time.time() - t0:.0f} s')
 
 
+def train_units(y0, N):
+    """How many units below the gun's first unit N are the plain train at all four generations of the line alone."""
+    tb = T.Tube(-8, N + 20); s = tb.arr(y0); n = N + 8
+    for t in range(4):
+        eq = (tb.units(s)[:N + 8] == pat_arr(tb, 'train', t, -8, N)).all(1)
+        k = 0
+        while k < len(eq) and eq[len(eq) - 1 - k]:
+            k += 1
+        n = min(n, k); s = tb.step(s)
+    return n
+
+
 def ends37(listfile, N=80):
-    """Gun 723 with every distinct receiving end of a list (the output of the review's enum7.py fb 37), E alone."""
+    """Gun 723 with every distinct receiving end of a list (the output of the review's enum7.py fb 37), E alone.  Ends
+    in the review's placement (lowest unit at 0)."""
     d = json.load(open(listfile)); assert d['complete'] and d['frame'] == 'fb'
     t0 = time.time(); i, cap = objs.guns34()[0]; ends = {}
     for e in d['list']:
-        end = mirrored_end(e)
-        ends.setdefault(end[0], (end, mirrored_end(e, 'low0')))
-    capset = {mirrored_end(e['cap'])[0] for e in objs.caps()['receiving']}
-    res = Counter(); n_heal = 0; n_clock = 0; law = Counter()
-    for cells, (end, endlow) in ends.items():
-        h = heals(cap, end, N); out = after_E(cap, end, N); outlow = after_E(cap, endlow, N)
-        res[('heals a hole' if h else 'does not heal a hole', 'caps wire B (in wireB_caps.json)' if cells in capset else 'not in wireB_caps.json', out)] += 1
+        end = mirrored_end(e, 'low0')
+        ends.setdefault(end[0], end)
+    capset = {mirrored_end(e['cap'], 'low0')[0] for e in objs.caps()['receiving']}
+    res = Counter(); n_heal = 0; n_clock = 0; law = Counter(); notp = 0
+    for cells, end in ends.items():
+        y0 = make_line(cap, N, end)
+        a0, Pa, pa, _, _ = run_line(y0, {}, N, G=6 * N + 100)
+        if not (a0 == 0 and Pa is not None and Pa <= 4):
+            notp += 1; continue
+        h = heals(cap, end, N); out = after_E(cap, end, N); n = train_units(y0, N)
+        res[('heals a hole' if h else 'does not heal a hole', 'in wireB_caps.json' if cells in capset else 'not in wireB_caps.json', out)] += 1
         if h:
             n_heal += 1; n_clock += out.startswith('CLOCK')
-            law[(f'end {endlow[1] + 1} units long', outlow)] += 1
-    print(f'{len(d["list"])} list entries at C <= {d["C"]}, {len(ends)} distinct ends (as mirrored cell sets, the train starting at unit 4); gun {i}, N = {N}, E alone at unit 32:')
+            law[(f'end {end[1] + 1} units long, {n} units of the line are the plain train at all four generations', out + (f' = 4 x {n} + {int(out.split()[3]) - 4 * n}' if out.startswith('CLOCK') else ''))] += 1
+    print(f'{len(d["list"])} list entries at C <= {d["C"]}, {len(ends)} distinct ends (as mirrored cell sets, lowest unit at 0); lines not of period 4 from generation 0: {notp}; gun {i}, N = {N}, E alone at unit 32:')
     for k, v in sorted(res.items()):
         print(f'   {v:4d}  end that {k[0]}, {k[1]}: {k[2]}')
     print(f'ends that heal a hole: {n_heal}; of them a clock after E alone: {n_clock}')
-    print('the same healing ends in the review\'s placement (lowest unit of the end at 0):')
+    print('the healing ends by length:')
     for k, v in sorted(law.items()):
         print(f'   {v:4d}  {k[0]}: {k[1]}')
     print(f'{time.time() - t0:.0f} s')
