@@ -6,41 +6,53 @@ the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`,
 `fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
 follows ("The predecessor's account"), its numbers unchanged.
 
-## In brief (successor; state at 07:05 UTC, wrapped rows pending)
+## In brief (successor; state at 07:15 UTC; rows of `wR108`, `bR15`, `uR84` pending)
 
-1. **The formula.** A face's lifetime is that of its population chain: ln τ(A) = −ln Σ_p π(p) K_A(0|p), K_A(p'|p)
-   the face's one-generation law (pair histogram), π its quasi-stationary law (exact at the face's own size by
-   construction, `fw.py` header). In Cramér–Lundberg form ln τ ≈ Σ_p θ_A(p) + C, θ_A(p) the root of
-   E[e^(−θ(p'−p)) | p] = 1. The price per cell of a law, **V(K) := the slope in A of ln τ of the chain whose law is K
-   held fixed** (rows Cramér-scaled at equal density; `fx.py` rule P with no own rows). **Rule P** (`fx.py`, frozen in
-   block 10 before any of its values): the target's own living-state rows (p ≥ p_c, a run with no deaths needed), the
-   next smaller face's rows at equal density (branching scaling, base row ≥ 6) for 6 ≤ p < p_c, the 63-cell rows at
-   equal population for p ≤ 5. No lifetime of the target enters.
-2. **Predictions and scores [measured].** P84 (from 63 cells) = **17.974** (gump 18.141 ± 0.005: −0.167); P108 (from
-   the 84-cell long run) = **23.091** (gump 23.3392 ± 0.0099: −0.248); **slope (P108 − P84)/24 = 0.2132 against gump's
-   0.2166: within 0.01 (forecast 40%, true; off by −0.0034)**. Both sizes from 63 cells: 22.879 (−0.460), slope
-   0.2044 (false). Calibrations seen before freezing: 45 → 63 −0.12, 30 → 45 −0.16. Every step of the rule is short
-   by 0.12–0.25: the deficit is the drift of the law over one size step, measured, not derived (item 3).
-3. **Where the size dependence sits [measured].** At equal density θ(x) has converged by 63 cells for x ≥ 0.2 (63 →
-   84 → 108 within ± 0.005; the ramp part Σ_{x≥0.25} θ/A = 0.089, 0.0914, 0.091, 0.091 at 63, 84, 108, 135). The thin
-   rows still rise: +0.03 per row (45 → 63, x = 0.10–0.16), **+0.014 (63 → 84, x = 0.07–0.12, the long run; forecast
-   51 true at 0.01)**; rows p ≤ 5 rise too (q(5) = 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84 in `pk`'s counts).
-   Thin part Σ_{x<0.25} θ/A = 0.085, 0.112, 0.119, 0.1244 at 30, 45, 63, 84 (forecast 42 true).
-4. **The price of a face's law, and the two prices of the hull [measured on the chain; limit conjectured].** V of the
-   law of the hull face of 45, 63, 84 cells: 0.205, 0.210, 0.213 (slopes at 108 → 135 cells; `fx.py vee`). Gump's
-   slope between two sizes = V + the drift of the law: 63 → 84: 0.2061 (63-cell law fixed) + 0.0086 = 0.2147; 84 → 108:
-   0.2125 + 0.0041 = 0.2166. The drift shrinks by a factor 0.4–0.5 per size step; extrapolated geometrically the law
-   of an infinite hull face is worth about 0.219 per cell, and gump's own slopes (0.2119, 0.2147, 0.2166) extrapolate
-   the same way to 0.2206 **[conjectured: three points]**. Forecast for a 135-cell measurement (the 135-cell chain with
-   the drift continued geometrically): **29.19 ± 0.06**.
-5. **Rimmed against wrapped [measured at 63 cells].** At equal area the two laws are worth nearly the same per cell:
-   V = 0.206–0.210 (hull 63) and 0.201–0.207 (wrapped (1,4),(0,21)); the wrapped face of 48 cells (loops² 16) 0.19.
-   The hull's larger slope is the drift of its thin rows, and the drift is the rim leaving the thin face (`pkr.c`):
-   next-generation cells per live rim cell 1.007, 1.015, 1.022, per live inner cell 1.327, 1.326, 1.346 at 30, 45, 63
-   cells (size-independent to 0.02; forecasts 43, 44 true); the rim's share of a thin face's live cells (p = 8) 0.613,
-   0.527, 0.483 (forecast 45 true), 0.88–0.92 of its share of the cells; the mixture gives g(8) at 84 cells = 1.218,
-   measured 1.2155 (forecast 41 true). Whether a wrapped face's law drifts too: pending (`xR84`, `wR108`).
-6. **The tangent estimate and the sweep price are two cases of the same formula** (section "Relations").
+1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
+   ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
+   population), π the chain's quasi-stationary law; exact at the face's own size (`fw.py` header). The **price per cell
+   of a law** K is V(K) := the slope in B of L_B(K↑B), K↑B the law carried to B cells (rows ≥ 6 Cramér-scaled at equal
+   density, rows ≤ 5 at equal population; `fx.py vee`). So gump's slope between two sizes splits exactly into
+   [L_A'(K_A↑A') − L_A(K_A)]/(A' − A) (the law held fixed: ≈ V) plus [L_A'(K_A') − L_A'(K_A↑A')]/(A' − A) (**the drift**:
+   how much the law of the larger face is worth more). In Cramér–Lundberg form (1/A)Σ_p θ(p) = ramp (x = p/A ≥ 0.25)
+   + thin (x < 0.25), θ(p) the root of E[e^(−θ(p'−p)) | p] = 1; V is that sum less a finite-step loss (a fall is one
+   large step, not a ladder).
+2. **Where the hull face's constant comes from, in numbers [measured, one seed per size].** The law of the 84-cell face
+   (long run, 150 deaths) is worth **V = 0.2125** per cell (fixed-law slope 84 → 108; 0.2129 at 108 → 135) = ramp
+   0.0914 (the living state's pull back, θ = 0.09 at x = 0.5 to 0.49 at 0.25; converged: 0.089, 0.0914, 0.091, 0.091
+   at 63, 84, 108, 135 cells) + thin 0.1244 (the ruin of a thin face that multiplies: g ≈ 1.20–1.22 next-generation
+   cells per live cell with variance w ≈ 0.77–0.80, θ ≈ 2(g − 1)/w ≈ 0.57–0.61 per live cell lost) − 0.0033 (finite
+   steps). **Gump's slope 84 → 108, 0.2166, = 0.2125 + a drift of 0.0041; 63 → 84, 0.2147, = 0.2061 + 0.0086.** The
+   laws of the 45-, 63-, 84-cell faces are worth 0.2046, 0.2096, 0.2129 (slopes 108 → 135).
+3. **Predictions, frozen before computing (rule P = the drift set to zero: the thin rows of the next smaller face).**
+   P84 = **17.974** (gump 18.141 ± 0.005: −0.167); P108 = **23.091** (gump 23.3392 ± 0.0099: −0.248); **slope
+   (P108 − P84)/24 = 0.2132 against gump's 0.2166: within 0.01 (forecast 40%: true; off by −0.0034)**. From the
+   63-cell face alone: 22.879, slope 0.2044 (false). The deficits are the drift, as they must be.
+4. **The drift [measured]: only the thin rows still move.** At equal density θ(x) has converged by 63 cells for
+   x ≥ 0.2 (63 → 84 → 108 within ± 0.005). Thin rows rise by +0.03 per row (45 → 63) and **+0.014 (63 → 84, x = 0.07–0.12;
+   forecast 51 true)**; the small rows too (q(5) = 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84). The thin part of Σθ/A:
+   0.085, 0.112, 0.119, 0.1244 at 30, 45, 63, 84. The drift's value at a fixed target shrinks by a factor 0.39–0.53
+   per size step (L_108 of the laws of 45, 63, 84 cells: 22.482, 22.954, 23.186); continued geometrically (post hoc,
+   "rule PG") it gives 18.12 at 84, 23.30 at 108 (slope 0.2173) and **29.19 at 135 (forecast 61: 29.20 ± 0.08)**; the
+   price of an infinite hull face's law ≈ 0.219 **[conjectured: three laws]**. On the hull the drift is the rim leaving
+   the thin face (`pkr.c`): next-generation cells per live rim cell 1.007, 1.015, 1.022, per live inner cell 1.327,
+   1.326, 1.346 at 30, 45, 63 cells (forecasts 43, 44 true), the rim's share of a thin face's live cells (p = 8) 0.613,
+   0.527, 0.483 (forecast 45 true); the mixture gives g(8) = 1.218 at 84 cells, measured 1.2155 (forecast 41 true).
+   But a wrapped face's thin rows drift as much (48 → 63: +0.03–0.046; 63 → 84: +0.016–0.024, forecast 55 true), so
+   the rim is not the only cause.
+5. **Rimmed against wrapped [measured; partly explained].** At equal area the two laws are worth nearly the same:
+   V = 0.2061/0.2082/0.2096 (hull 63) against 0.2013/0.2059/0.2072 (wrapped (1,4),(0,21)) over 63→84/84→108/108→135;
+   at 84 cells 0.2125/0.2129 against 0.2074/0.2091 ((1,4),(0,28), 6,000,000 generations, ln τ 17.48 ± 0.08). That near
+   equality is a cancellation of two large opposite differences (`fx.py chim 11 w63 0.25`): the hull's thin face is
+   far costlier to ruin (thin part 0.1193 against 0.0945: its thin face is quieter, w = 0.75 against 0.95 at p = 8, at
+   equal g ≈ 1.21), its ramp far cheaper (0.0893 against 0.1229: a wrapped face is pulled back harder; its θ is flat,
+   0.47–0.51 for 0.1 ≤ x ≤ 0.35); the hull's thin rows with the wrapped ramp would be worth 0.221–0.227, the reverse
+   0.186–0.189. **What separates the slopes is mostly the drift:** from 63 to 84 cells the hull's law gains 0.128 at
+   84 cells and 0.232 at 108, the wrapped law 0.022 and 0.057 (its thin rows rise, its ramp falls). So: hull 0.2125 +
+   0.004 against wrapped 0.2074 + 0.001 over 84 → 108 (gump 0.2166 against 0.2087): **the difference of the slopes,
+   0.0079, comes out as 0.005 (laws at equal size) + 0.003 (drift) ≈ 0.008** (the drift terms post hoc; forecast 54
+   pending). Not explained: why a thin hull face is quieter and a wrapped face's ramp steeper.
+6. **The tangent estimate and the sweep price are two cases of the formula** (section "Relations").
 
 ## Relations: the tangent estimate and the sweep price (successor)
 
