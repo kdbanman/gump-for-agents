@@ -132,7 +132,7 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
 | 84-cell wide face (1,4),(0,28) | clusters Φ, 6 | 12 | 17.536 ± 0.037 | 2.5 | 7,604 → 267 |
 | 84-cell tube with the 96-cell settings (`ffsw 1 12 28 ffsphi 61 8 5 0.40533,0.43402 2000000 200000 12 9 0.75`) | clusters Φ, 9 | 8 | 17.408 ± 0.046 | 2.1 | 114,261 → 344 |
 | 96-cell tube (1,17),(0,32) (the queue; coin biases of the 84-cell tube) | clusters Φ, 9 | 4 | 20.173 ± 0.131 | 4.1 | 33,111 → 142 |
-| 96-cell tube again, seed 51 (`ffsw 1 17 32 ffsphi 51 8 5 …`, same settings) | clusters Φ, 9 | 8 | 19.872 ± 0.102 | 3.4 | |
+| 96-cell tube again, seed 51 (`ffsw 1 17 32 ffsphi 51 8 5 …`, same settings) | clusters Φ, 9 | 8 | 19.872 ± 0.102 | 2.5 (cap 3.4 ± 0.4) | 33,276 → 167 |
 | 108-cell tube (1,16),(0,36) (the queue; same biases) | clusters Φ, 10 | 4 | 22.455 ± 0.178 | 10.9 | 20,259 → 74 |
 
 - **The estimator is unbiased in practice**: at 63 cells its five versions agree with plain running of the same chain,
