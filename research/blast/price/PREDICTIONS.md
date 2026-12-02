@@ -127,3 +127,19 @@ against 18.141 (−0.24); 45 → 84: 17.451 (−0.69). So one size step of the t
 
 33. H5 at 108 cells from the 63-cell base lies in [22.74, 23.04] (0.3 to 0.6 below the anchor): **55%**.
 34. "H5 + 0.2 per size step between base and target" (+0.4 here) within 0.20 of 23.339: **45%**.
+
+## Block 7 (06:21 UTC): two routes; written with the wrapped 48-cell face seen, before the wrapped 63-cell face,
+## 108 and 135 cells
+
+Seen: on the wrapped 48-cell face an over-full face crashes (E[p'|p] = 17.1, 10.7, 7.5 of 48 from p = 36, 40, 42;
+P(p' ≤ 0.2 A | p = 0.83 A) = 0.36), on hull faces it does not (45 cells: 22.1, 18.8 from p = 35, 39). Large-deviation
+cost of the two routes in the measured chains (`fw.py routes`): wrapped 48: FADE 0.2011 A, BOOM-AND-BUST 0.1907 A;
+hull 30, 45, 63: FADE 0.1963, 0.1946, 0.2019 A; BOOM 0.268, 0.261, 0.262 A. The hull's boom costs fit "wrapped boom
+price × A + 0.7 k" (the rim rows do not crash: m(0.75) − 0.356 = 0.47 × 2/(k+1) at k = 4 … 7).
+
+35. Wrapped 63-cell face, (1,4),(0,21): BOOM (≥ 0.70 A) is the cheaper route: **85%**; BOOM cost per cell within 0.010
+    of the wrapped slope 0.2087: **45%**; FADE − BOOM between 0.005 and 0.020 per cell: **55%**.
+36. Wrapped 63: forbidding p ≥ 0.75 A lengthens the life by more than 0.3 in ln τ: **70%** (48 cells: +0.33).
+37. Hull 108 and 135 cells (living rows): m(0.75) = 0.460 ± 0.006 and 0.450 ± 0.006 (the rim law): **50%** each.
+38. For a FUTURE measurement of the 135-cell hull face: ln τ > 29.19 (no take-over by the wrapped price; the
+    crossover of the two routes on a hull face is near k ≈ 40, A ≈ 3,000 cells): **80%**; point forecast 29.22.
