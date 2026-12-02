@@ -27,6 +27,8 @@
  * and full floors the system is deterministic, so a match means periodic forever: the lane is counted as SETTLED,
  * its exposure since age 200 is reported (SETEXPO) and the lane is re-seeded (not counted as a death). For coin floors
  * a match is only reported (REPEAT), the lane is left alone. env HP_NOGUARD=1: never re-seed (as rs.c), only report.
+ * OUT_age.txt: exposure lane-generations and deaths (face 0; all faces) by age in bins of 1,000 generations
+ * (age >= 3,000,000 in the last bin), so any truncation of long lives can be applied afterwards.
  * env HP_WATCH0=1: a life ends only when face 0 is empty (the other faces may die; only LNTAU0 is meaningful).
  *
  * Usage:
@@ -213,6 +215,8 @@ int main(int argc, char **argv) {
     double expo = 0, deaths[8] = {0}, deathsall = 0, ties = 0, lives = 0, settled = 0, setexpo = 0, repeats = 0, repeat2 = 0;
     double setface0 = 0;
     static int lastrep[NL];
+#define NBA 3000
+    static double EXA[NBA], DA0[NBA], DA8[NBA];
     long maxage = 0; int noguard = getenv("HP_NOGUARD") != NULL, watch0 = getenv("HP_WATCH0") != NULL;
     for (int l = 0; l < NL; l++) { soup(l); age[l] = 0; lastrep[l] = 0; }
     for (long g = 1; g <= G; g++) {
@@ -229,7 +233,7 @@ int main(int argc, char **argv) {
             int cnt = age[l] > 200, any = 0, n0 = 0;
             for (int f = 0; f < 8; f++) if (F[f][l] == 0) { if (!watch0 || f == 0) any = 1; n0++; }
             if (cnt) {
-                expo += 1;
+                expo += 1; { int b = age[l] / 1000; if (b >= NBA) b = NBA - 1; EXA[b] += 1; if (F[0][l] == 0) DA0[b] += 1; for (int f = 0; f < 8; f++) if (F[f][l] == 0) DA8[b] += 1; }
                 for (int f = 0; f < 8; f++) {
                     int p = F[f][l];
                     if (age[l] == 201) { START[p] += 1; if (f == 0) START0[p] += 1; }
@@ -266,6 +270,9 @@ int main(int argc, char **argv) {
             fclose(fo);
             snprintf(fn1, sizeof fn1, "%s_H.txt", out); fo = fopen(fn1, "w");
             for (int p = 0; p <= A; p++) { for (int q = 0; q <= A; q++) fprintf(fo, "%.0f ", H[p][q]); fprintf(fo, "\n"); } fclose(fo);
+            snprintf(fn1, sizeof fn1, "%s_age.txt", out); fo = fopen(fn1, "w");
+            for (int b = 0; b < NBA; b++) if (EXA[b] > 0) fprintf(fo, "%d %.0f %.0f %.0f\n", b * 1000, EXA[b], DA0[b], DA8[b]);
+            fclose(fo);
             snprintf(fn1, sizeof fn1, "%s_H0.txt", out); fo = fopen(fn1, "w");
             for (int p = 0; p <= A; p++) { for (int q = 0; q <= A; q++) fprintf(fo, "%.0f ", H0[p][q]); fprintf(fo, "\n"); } fclose(fo);
         }
