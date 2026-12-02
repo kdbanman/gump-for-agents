@@ -2,15 +2,16 @@
 """Committor pilot: how well can the configuration of the face and layers 1-2, k generations before a death, predict
 the replayed probability of that death? (trig.c output with TRIG_LBITS=1 and own_fresh replays; numpy)
 
-    python3 research/blast/ffs/pilot.py FILE
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 research/blast/ffs/pilot.py FILE
 
 Target y = ln((s + 0.5)/(e + 1)), s/e = own_fresh = P(death at exactly step k | the state at t - k), over the replayed
-deaths with x = 1. Models, ridge regression (penalty chosen by 5-fold cross-validation on the training part), scored by
-R^2 on held-out folds (5-fold outer cross-validation):
-  pops    populations of the face, layer 1, layer 2 (and the face's next population, computed by the rule)
-  cells   + every cell's bit (face, layer 1, layer 2) and the face's next-generation bits (the face reads only the face,
-          layer 1 and layer 2, so its next state is computed exactly)
-  pairs   + products of the bits of every neighbouring pair (face-face, face-layer 1, layer 1-layer 1, layer 1-layer 2)
+deaths with x = 1. Models: ridge regression on standardised features, penalty chosen by generalised cross-validation
+on the training part; scored by R^2 on held-out data (3-fold outer cross-validation, the mean over folds):
+  pops    populations of the face, layer 1, layer 2, and the face's next population (computed by the rule: the face
+          reads only the face, layer 1 and layer 2)
+  cells   + every cell's bit (face, layer 1, layer 2) and the face's next-generation bits
+  pairs   + products of the bits of every neighbouring pair (face-face, face-layer 1, face-layer 2, layer 1-layer 1,
+          layer 1-layer 2)
 """
 import sys
 import numpy as np
@@ -44,42 +45,41 @@ def offsets(x, y, z):
                 o = [0, 0, 0]; o[ax] = sa; o[tt] = st; out.append(o)
     return out
 nbr = [[idx[(c[0] + o[0], c[1] + o[1], c[2] + o[2])] for o in offsets(*c) if (c[0] + o[0], c[1] + o[1], c[2] + o[2]) in idx] for _, c in cells]
-pairs = sorted(set((min(i, j), max(i, j)) for i in range(N) for j in nbr[i] if cells[i][0] <= 1 and cells[j][0] <= 2 and not (cells[i][0] == 2 and cells[j][0] == 2)))
-# the face's next state: every neighbour of a face cell is in the face, layer 1 or layer 2 (outside the hull = dead)
-for i in range(nF): assert len(offsets(*cells[i][1])) == 12
+Adj = np.zeros((N, nF))
+for i in range(nF):
+    for v in nbr[i]: Adj[v, i] = 1
+pairs = np.array(sorted(set((min(i, j), max(i, j)) for i in range(N) for j in nbr[i] if not (cells[i][0] == 2 and cells[j][0] == 2))))
 
-def bits(h, n):
-    b = bytes.fromhex(h); return np.array([(b[i >> 3] >> (i & 7)) & 1 for i in range(n)], dtype=float)
+def unpack(hs, n):
+    b = np.frombuffer(bytes.fromhex(''.join(hs)), dtype=np.uint8).reshape(len(hs), -1)
+    return np.unpackbits(b, axis=1, bitorder='little')[:, :n].astype(float)
 
 def design(keys, k):
-    j = KR - k; P, C, Q = [], [], []
-    for key in keys:
-        fa, b1, b2 = ev[key]
-        x = np.concatenate([bits(fa[j], nF), bits(b1[j], n1), bits(b2[j], n2)])
-        nxt = np.array([1.0 if ((x[i] and 3 <= sum(x[v] for v in nbr[i]) <= 5) or (not x[i] and 4 <= sum(x[v] for v in nbr[i]) <= 5)) else 0.0 for i in range(nF)])
-        P.append([x[:nF].sum(), x[nF:nF + n1].sum(), x[nF + n1:].sum(), nxt.sum()])
-        C.append(np.concatenate([x, nxt])); Q.append(np.array([x[a] * x[b] for a, b in pairs]))
-    P, C, Q = np.array(P), np.array(C), np.array(Q)
-    return {'pops': P, 'cells': np.hstack([P, C]), 'pairs': np.hstack([P, C, Q])}
+    j = KR - k
+    X = np.hstack([unpack([ev[key][0][j] for key in keys], nF), unpack([ev[key][1][j] for key in keys], n1), unpack([ev[key][2][j] for key in keys], n2)])
+    cnt = X @ Adj; me = X[:, :nF]
+    nxt = ((me == 1) & (cnt >= 3) & (cnt <= 5)) | ((me == 0) & (cnt >= 4) & (cnt <= 5))
+    P = np.column_stack([X[:, :nF].sum(1), X[:, nF:nF + n1].sum(1), X[:, nF + n1:].sum(1), nxt.sum(1)])
+    C = np.hstack([P, X, nxt.astype(float)])
+    Q = np.hstack([C, X[:, pairs[:, 0]] * X[:, pairs[:, 1]]])
+    return {'pops': P, 'cells': C, 'pairs': Q}
 
-def ridge_fit(X, y, lam):
-    mu, sd = X.mean(0), X.std(0) + 1e-9; Z = (X - mu) / sd; ym = y.mean()
-    w = np.linalg.solve(Z.T @ Z + lam * np.eye(Z.shape[1]), Z.T @ (y - ym)); return mu, sd, ym, w
+def ridge_gcv(X, y, lams=10.0 ** np.arange(-2, 5.5, 0.5)):
+    mu, sd = X.mean(0), X.std(0); keep = sd > 0; Z = (X[:, keep] - mu[keep]) / sd[keep]; ym = y.mean()
+    U, s, Vt = np.linalg.svd(Z, full_matrices=False); uy = U.T @ (y - ym); n = len(y); best = None
+    for lam in lams:
+        f_ = s ** 2 / (s ** 2 + lam); rss = ((y - ym) - U @ (f_ * uy)) @ ((y - ym) - U @ (f_ * uy)); df = f_.sum()
+        g = n * rss / (n - df) ** 2
+        if best is None or g < best[0]: best = (g, lam)
+    lam = best[1]; w = Vt.T @ (s / (s ** 2 + lam) * uy)
+    return lambda Xn: ((Xn[:, keep] - mu[keep]) / sd[keep]) @ w + ym
 
-def ridge_pred(m, X):
-    mu, sd, ym, w = m; return ((X - mu) / sd) @ w + ym
-
-def cv_r2(X, y, rng, lams=(0.1, 1, 10, 100, 1000, 10000)):
-    n = len(y); perm = rng.permutation(n); folds = np.array_split(perm, 5); pred = np.zeros(n)
+def cv_r2(X, y, rng):
+    perm = rng.permutation(len(y)); folds = np.array_split(perm, 3); r = []
     for fo in folds:
-        tr = np.setdiff1d(perm, fo); inner = np.array_split(rng.permutation(tr), 5); best = None
-        for lam in lams:
-            err = 0.0
-            for fi in inner:
-                tt = np.setdiff1d(tr, fi); m = ridge_fit(X[tt], y[tt], lam); err += ((ridge_pred(m, X[fi]) - y[fi]) ** 2).sum()
-            if best is None or err < best[0]: best = (err, lam)
-        m = ridge_fit(X[tr], y[tr], best[1]); pred[fo] = ridge_pred(m, X[fo])
-    return 1 - ((pred - y) ** 2).sum() / ((y - y.mean()) ** 2).sum()
+        tr = np.setdiff1d(perm, fo); pr = ridge_gcv(X[tr], y[tr])(X[fo])
+        r.append(1 - ((pr - y[fo]) ** 2).sum() / ((y[fo] - y[fo].mean()) ** 2).sum())
+    return float(np.mean(r))
 
 rng = np.random.default_rng(3)
 ks = sorted(set(k for d in rp.values() for (k, v) in d))
@@ -88,4 +88,4 @@ for k in ks:
     keys = [key for key, d in rp.items() if (k, 'own_own') in d and d[(k, 'own_own')][2] == 1 and key in ev]
     y = np.array([np.log((rp[key][(k, 'own_fresh')][0] + 0.5) / (rp[key][(k, 'own_fresh')][1] + 1)) for key in keys])
     D = design(keys, k)
-    print(f'k {k} ({len(keys)} deaths; var of y {y.var():.2f}): ' + '  '.join(f'{nm} R^2 {cv_r2(X, y, rng):.3f}' for nm, X in D.items()))
+    print(f'k {k} ({len(keys)} deaths; var of y {y.var():.2f}): ' + '  '.join(f'{nm} ({X.shape[1]}) R^2 {cv_r2(X, y, rng):.3f}' for nm, X in D.items()), flush=True)
