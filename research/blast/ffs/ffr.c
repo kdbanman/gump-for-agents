@@ -16,7 +16,7 @@
  *   picks a member y of store i uniformly; loads it; runs K generations with fresh coins; if E_i does not happen
  *   exactly at step K (the face died or another face emptied before, the lane is not in B_i at step K, or mm at
  *   step K - 1 is <= lam_i) the attempt is thrown away and the SAME y is loaded again (rejection sampling of the
- *   conditioned law; attempts are counted, not capped below ATTMAX = 10^6); once accepted, it runs on until death or
+ *   conditioned law; attempts are counted and never capped); once accepted, it runs on until death or
  *   m <= lam_{i+1} (success: event E_{i+1} at step s'; the extended state at step s' - K >= 0 of this trial goes to
  *   store i + 1) or m >= lamA (failure) or another face empties (censored: failure).
  * rate = (N0 / E) prod_i S_i / M_i as in ffs.c; unbiased by the same martingale, with h(y) = P(death before A | y, E_i
@@ -43,7 +43,6 @@ static int Klook = 3, nbytes, abytes, recface = 0;
 static double lamA, lam0, ALPHA = 0;
 #define KMAX 6
 #define INFM 1e18
-#define ATTMAX 1000000
 static u64 *sring[KMAX]; static long gstep = 0;      /* sring[g % K] = the state K generations before generation g */
 static double mcur[NL], mring[NL][KMAX], mmin[NL], mmring[NL][KMAX];
 #define NLAY 5
@@ -73,9 +72,17 @@ static void lane_store_from(const u64 *src, int l, uint8_t *dst) {
   int w = l >> 6, k = l & 63; memset(dst, 0, nbytes);
   for (int j = 0; j < nreal; j++) dst[j >> 3] |= (uint8_t)(((src[(size_t)rcell[j] * W + w] >> k) & 1) << (j & 7));
 }
-static void lane_load(int l, const uint8_t *src) {     /* the real cells from src; the replaced cells are redrawn by the next advance() */
-  int w = l >> 6, k = l & 63; u64 nbit = ~(1ULL << k);
-  for (int j = 0; j < nreal; j++) { u64 *x = a + (size_t)rcell[j] * W + w; *x = (*x & nbit) | ((u64)((src[j >> 3] >> (j & 7)) & 1) << k); }
+/* loads are collected during a generation's lane loop and written together (flush_loads) before the state is
+   remembered and stepped: the real cells from src; the replaced cells are redrawn by the next advance() */
+static int pl_n, pl_lane[NL]; static const uint8_t *pl_src[NL];
+static void lane_load(int l, const uint8_t *src) { pl_lane[pl_n] = l; pl_src[pl_n] = src; pl_n++; }
+static void flush_loads(void) {
+  if (!pl_n) return;
+  u64 msk[W] = {0}; for (int q = 0; q < pl_n; q++) msk[pl_lane[q] >> 6] |= 1ULL << (pl_lane[q] & 63);
+  for (int j = 0; j < nreal; j++) { u64 v[W] = {0}; int jb = j >> 3, js = j & 7;
+    for (int q = 0; q < pl_n; q++) v[pl_lane[q] >> 6] |= (u64)((pl_src[q][jb] >> js) & 1) << (pl_lane[q] & 63);
+    u64 *x = a + (size_t)rcell[j] * W; for (int w = 0; w < W; w++) x[w] = (x[w] & ~msk[w]) | v[w]; }
+  pl_n = 0;
 }
 static void face_frame(int l, uint8_t *dst) {   /* the watched face (cells 0..A-1) of lane l, state a */
   int w = l >> 6, k = l & 63; memset(dst, 0, abytes);
@@ -96,25 +103,31 @@ static long st_add(Store *s, int parent, double cp, double rcx, double rmm, cons
 }
 static int cmp_d(const void *x, const void *y) { double u = *(const double *)x, v = *(const double *)y; return u < v ? -1 : u > v; }
 
-/* per-lane trial state */
-static int t_act[NL], t_par[NL], t_steps[NL], t_len[NL], t_att[NL], t_acc[NL]; static double t_min[NL];
+/* per-lane trial state. A trial owns a lane (t_own[l] == l). Once every trial of the stage has been launched, lanes
+   that fall idle become HELPERS of trials still in rejection (t_own[l] = the trial's lane): they run further
+   independent attempts for the same parent; the first attempt to be accepted (in time, ties to the lower lane) carries
+   the trial on and the others are dropped. Attempts are i.i.d. and are accepted or not exactly K generations after
+   their own start, so "the first accepted" is the first success in a sequence ordered without regard to outcomes:
+   distributed as one accepted attempt. */
+static int t_act[NL], t_par[NL], t_steps[NL], t_len[NL], t_acc[NL], t_own[NL], tr_done[NL]; static long tr_att[NL]; static double t_min[NL];
 static uint8_t t_pops[NL][SEGMAX]; static uint8_t *t_faces;
-typedef struct { long M, S, cens, fail, steps_s, steps_f, lanegens, attempts, giveups; } StageStat;
+typedef struct { long M, S, cens, fail, steps_s, steps_f, lanegens, attempts, giveups, steps; } StageStat;
 
 /* run M trials from prev (events E_i, level prev->lam). Production: success = death, or (unless final) m <= lam_next.
    Pilot: accepted clones run to death or return, their lowest m goes to minp[] (-1 = death). */
 static void run_stage(Store *prev, Store *next, double lam_next, int final, long M, int pilot, double *minp, StageStat *ss) {
   long launched = 0, finished = 0; memset(ss, 0, sizeof *ss); ss->M = M; double lam_prev = prev->lam;
   #define LOADP(l) do { long pi_ = t_par[l]; lane_load(l, prev->cfg + (size_t)pi_ * nbytes); mcur[l] = prev->rcx[pi_]; mmin[l] = prev->rmm[pi_]; \
-    t_steps[l] = 0; t_len[l] = 0; t_acc[l] = 0; t_min[l] = INFM; ss->attempts++; } while (0)
-  #define LAUNCH(l) do { t_act[l] = 0; if (launched < M) { t_par[l] = (int)urand(prev->cnt); launched++; t_att[l] = 0; LOADP(l); t_act[l] = 1; } } while (0)
-  #define REJECT(l) do { if (++t_att[l] >= ATTMAX) { ss->giveups++; if (pilot) minp[finished++] = INFM; else { ss->fail++; finished++; } LAUNCH(l); } else LOADP(l); } while (0)
+    t_steps[l] = 0; t_len[l] = 0; t_acc[l] = 0; t_min[l] = INFM; t_act[l] = 1; ss->attempts++; } while (0)
+  #define LAUNCH(l) do { t_act[l] = 0; if (launched < M) { t_par[l] = (int)urand(prev->cnt); launched++; t_own[l] = l; tr_att[l] = 0; tr_done[l] = 0; LOADP(l); } } while (0)
   for (int l = 0; l < NL; l++) LAUNCH(l);
-  remember();
+  flush_loads(); remember();
   while (finished < M) {
-    advance();
+    advance(); ss->steps++;
     for (int l = 0; l < NL; l++) {
       if (!t_act[l]) continue;
+      int o = t_own[l];
+      if (!t_acc[l] && tr_done[o]) { t_act[l] = 0; continue; }      /* another attempt of this trial was accepted */
       ss->lanegens++;
       int s = ++t_steps[l], p = pop[l], odl = (int)((od[l >> 6] >> (l & 63)) & 1), dead = (p == 0), cens = (!dead && odl); double m = mupdate(l);
       if (!pilot) { int q = t_len[l] < SEGMAX ? t_len[l] : SEGMAX - 1;
@@ -122,12 +135,11 @@ static void run_stage(Store *prev, Store *next, double lam_next, int final, long
         else t_len[l]++;
         t_pops[l][q] = (uint8_t)p; if (recface) face_frame(l, t_faces + ((size_t)l * SEGMAX + q) * abytes); }
       if (!t_acc[l]) {                               /* the K generations before the event, redrawn */
-        if (s < Klook) {
-          if (dead || cens) { REJECT(l); continue; }
-          if (m >= lamA) mmin[l] = INFM; else if (m < mmin[l]) mmin[l] = m;
-          continue; }
-        if (cens || !(dead || m <= lam_prev) || !(mmin[l] > lam_prev)) { REJECT(l); continue; }     /* E_i at step K, or again */
-        t_acc[l] = 1; t_min[l] = dead ? -1 : m; mmin[l] = dead ? -INFM : m;
+        int rej = 0;
+        if (s < Klook) { if (dead || cens) rej = 1; else { if (m >= lamA) mmin[l] = INFM; else if (m < mmin[l]) mmin[l] = m; continue; } }
+        else if (cens || !(dead || m <= lam_prev) || !(mmin[l] > lam_prev)) rej = 1;     /* E_i at step K, or again */
+        if (rej) { tr_att[o]++; LOADP(l); continue; }
+        tr_done[o] = 1; t_acc[l] = 1; t_min[l] = dead ? -1 : m; mmin[l] = dead ? -INFM : m;
       } else {
         if (cens) { if (pilot) minp[finished++] = t_min[l]; else { ss->cens++; ss->fail++; ss->steps_f += s; finished++; } LAUNCH(l); continue; }
         if (m < mmin[l]) mmin[l] = m;
@@ -140,8 +152,15 @@ static void run_stage(Store *prev, Store *next, double lam_next, int final, long
         ss->S++; ss->steps_s += s; finished++; LAUNCH(l);
       } else if (m >= lamA) { ss->fail++; ss->steps_f += s; finished++; LAUNCH(l); }
     }
-    remember();
+    if (launched >= M && finished < M) {       /* idle lanes help the trials still in rejection, round robin */
+      int need[NL], nn = 0; for (int l = 0; l < NL; l++) if (t_act[l] && !t_acc[l] && t_own[l] == l && !tr_done[l]) need[nn++] = l;
+      /* a trial whose owner lane was dropped cannot exist: the owner only stops when the trial is done */
+      if (nn) { int k = 0; for (int l = 0; l < NL; l++) if (!t_act[l]) { int o = need[k++ % nn]; t_par[l] = t_par[o]; t_own[l] = o; LOADP(l); } }
+    }
+    flush_loads(); remember();
   }
+  for (int l = 0; l < NL; l++) t_act[l] = 0;
+  pl_n = 0;
 }
 
 static void parse_bias_ffs(const char *s) {
@@ -226,7 +245,7 @@ int main(int argc, char **argv) {
     if (n0) printf(" lntau_brute %.4f +- %.4f", log(E / n0), 1 / sqrt((double)n0));
     printf("\n"); fflush(stdout);
     /* ---- stages ---- */
-    double lnP = 0, cur = lam0; int ns_ = 0, zero = (N0 == 0), final = 0; long totS = 0, ngive = 0;
+    double lnP = 0, cur = lam0; int ns_ = 0, zero = (N0 == 0), final = 0; long totS = 0, ngive = 0, nsteps = 0;
     while (!final && !zero) {
       double nxt = 0; StageStat ss;
       if (nfix) { nxt = fixlev[ns_ < nfix ? ns_ : nfix - 1]; final = (ns_ >= nfix - 1) || nxt < 0; }
@@ -241,7 +260,7 @@ int main(int argc, char **argv) {
       printf("STAGE seed %llu i %d from %.3f to %.3f parents %ld M %ld S %ld p %.6f attempts %ld accept %.3f giveups %ld censored %ld steps_succ %.1f steps_fail %.1f distinct_parents %ld\n",
              (unsigned long long)seed, ns_ + 1, cur, final ? -1.0 : nxt, st[ns_].cnt, ss.M, ss.S, (double)ss.S / ss.M, ss.attempts, (double)ss.M / ss.attempts, ss.giveups, ss.cens,
              ss.S ? (double)ss.steps_s / ss.S : 0.0, ss.fail ? (double)ss.steps_f / ss.fail : 0.0, dp);
-      ngive += ss.giveups;
+      ngive += ss.giveups; nsteps += ss.steps;
       fflush(stdout);
       if (ss.S == 0) { zero = 1; } else lnP += log((double)ss.S / ss.M);
       st_free_cfg(&st[ns_]);
@@ -262,10 +281,10 @@ int main(int argc, char **argv) {
         free(c); }
       printf("\n"); free(x); }
     double sec = (double)(clock() - c0) / CLOCKS_PER_SEC;
-    if (zero) printf("RESULT seed %llu R %d A %d DW %d DO %d K %d lamA %.3f lam0 %.3f stages %d flux %.6e lnP -inf rate 0 lntau inf deaths 0 ancestors 0 giveups %ld lanegens %ld sec %.1f\n",
-                     (unsigned long long)seed, R, A, DW, DO, Klook, lamA, lam0, ns_, flux, ngive, lanegens, sec);
-    else printf("RESULT seed %llu R %d A %d DW %d DO %d K %d lamA %.3f lam0 %.3f stages %d flux %.6e lnP %.5f rate %.6e lntau %.5f deaths %ld ancestors %ld giveups %ld lanegens %ld sec %.1f\n",
-                (unsigned long long)seed, R, A, DW, DO, Klook, lamA, lam0, ns_, flux, lnP, flux * exp(lnP), -(log(flux) + lnP), totS, danc, ngive, lanegens, sec);
+    if (zero) printf("RESULT seed %llu R %d A %d DW %d DO %d K %d lamA %.3f lam0 %.3f stages %d flux %.6e lnP -inf rate 0 lntau inf deaths 0 ancestors 0 stagesteps %ld lanegens %ld sec %.1f\n",
+                     (unsigned long long)seed, R, A, DW, DO, Klook, lamA, lam0, ns_, flux, nsteps, lanegens, sec);
+    else printf("RESULT seed %llu R %d A %d DW %d DO %d K %d lamA %.3f lam0 %.3f stages %d flux %.6e lnP %.5f rate %.6e lntau %.5f deaths %ld ancestors %ld stagesteps %ld lanegens %ld sec %.1f\n",
+                (unsigned long long)seed, R, A, DW, DO, Klook, lamA, lam0, ns_, flux, lnP, flux * exp(lnP), -(log(flux) + lnP), totS, danc, nsteps, lanegens, sec);
     fflush(stdout);
     /* ---- death paths ---- */
     if (pf && !zero && ns_ > 0) { Store *f = &st[ns_]; long want = npath < f->cnt ? npath : f->cnt;
