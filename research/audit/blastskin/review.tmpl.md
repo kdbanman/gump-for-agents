@@ -27,21 +27,24 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 | d = 1 | +0.564 ± 0.009 / +1.186 ± 0.037 | {D:A9_d1} / {D:A11_d1} | **stands** |
 | d = 2 | +0.342 ± 0.008 / +0.694 ± 0.029 | {D:A9_d2} / {D:A11_d2} | **stands** |
 | d = 3 | +0.169 ± 0.008 / +0.295 ± 0.023 | A: {D:A9_d3} / {D:A11_d3}; 8: {D8:S9_d3} / {D8:S11_d3} / {D8:S13_d3} | **stands**; 84 cells is new |
-| d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: {D:A9_d4} / {D:A11_d4} / {D:A13_d4}; 8: {D8:B9_d4} / {D8:B11_d4} / {D8:B13_d4} | **the rows stand, the reading does not**: an excess their errors hid, resolved here and growing with the face |
-| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | 63 cells: {D:A11_d5} (A), {D8:B11_d5} (8); 84 cells: {D8:B13_d5} (8) | not resolved from zero at 63 or 84 cells |
+| d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: {D:A9_d4} / {D:A11_d4} / {D:A13_d4}; 8: {D8:B9_d4} / {D8:B11_d4} / {D8:B13_d4} | **stands with a correction**: their rows are reproduced; the excess is not zero (0.3% at 45 cells, 2% at 63, their +0.016 was it) and grows with the face |
+| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | 63 cells: {D:A11_d5} (A), {D8:B11_d5} (8) | **stands** at 63 cells (zero to ± 0.005) |
+| 84 cells (not measured by them) | | A, d = 4: {D:A13_d4}. 8: d = 4 {D8:B13_d4}, d = 5 {D8:B13_d5}, d = 6 {D8:B13_d6} | **new**: four layers are not enough in the eight-face chain, and five or six are no better; column A does not decide |
 | bias ± 0.01 at d = 4 changes nothing | 45: +0.003, +0.001 ± 0.004; 63 (+0.01): +0.019 ± 0.021 | 45: {D:A9_d4m}, {D:A9_d4p}; 63: not run | **stands** at ± 0.01; not at ± 0.05 (below) |
 | death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | {P1:A9_d4} / {P1:A11_d4} against {P1:gump_R9} / {P1:gump_R11} | **stands** to ± 0.005 |
 | the wrapped face agrees | +0.003 ± 0.005 / +0.029 ± 0.023 | {D:T45_L4} / {D:T63_L4} | **does not stand**: their 45-cell reference holds settled hulls that never die |
 | reading: "a finite Markov chain per face" (the face and three layers over a bath) | conjectured | with the rim in the bath too: {D:F9_d4} / {D:F11_d4} (45 / 63 cells) | **does not stand** as worded; what d = 4 keeps is the whole surface of the hull, four layers deep |
 | density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | {D:D11_fair} / {D:D11_mean} | **stands** |
 
-**The answer to "threshold or slow decay": a decay, steep in depth and growing with the face** [measured]. With
-four real layers under every face the excess is {D8:B9_d4}, {D8:B11_d4}, {D8:B13_d4} at 45, 63, 84 cells; with three,
-{D8:S9_d3}, {D8:S11_d3}, {D8:S13_d3}. The fourth real layer divides the excess by {RAT8:S9_d3|B9_d4}, {RAT8:S11_d3|B11_d4}
-and {RAT8:S13_d3|B13_d4} at the three sizes; at four layers one size step multiplies it by {RAT8:B11_d4|B9_d4} and then by
-{RAT8:B13_d4|B11_d4} (at three layers by {RAT8:S11_d3|S9_d3} and {RAT8:S13_d3|S11_d3}). At 84 cells four layers leave
-{D8:B13_d4} (against controls independent of the other session: {DI8:B13_d4}); five leave {D8:B13_d5}
-({DI8:B13_d5}).
+**The answer to "threshold or slow decay"** [measured]: neither word fits. From three real layers to four the excess
+falls steeply at every size (by a factor {RAT8:S9_d3|B9_d4}, {RAT8:S11_d3|B11_d4}, {RAT8:S13_d3|B13_d4} at 45, 63, 84 cells),
+but what four layers leave **grows with the face**: {D8:B9_d4}, {D8:B11_d4}, {D8:B13_d4} with four real layers under
+every face. At 63 cells a fifth layer removes it ({D8:B11_d5}). **At 84 cells it does not**: five layers leave
+{D8:B13_d5}, six leave {D8:B13_d6}, and six layers means that only the six cells at the centre of the hull are
+coins. The three 84-cell rows pooled read {D8:B13_d456} ({DI8:B13_d456} against controls that owe nothing to the
+other session). The claim's own column A at 84 cells, with fewer deaths, reads {D:A13_d4} and decides nothing.
+So at 84 cells no skin depth that the hull has room for gives gump's lifetime to better than about 4%, and the
+reason is not the skin's depth.
 
 ## What was claimed
 
@@ -192,7 +195,7 @@ coin code: against this directory's gump rows alone it reads {DD8:B13_d6|gump_R1
   The step from 45 to 63 cells is also there in column A; the step from 63 to 84 is carried by the eight-face rows
   (column A at 84 cells has a third of their deaths and is compatible with both sizes' values).
 - **From three layers to four the fall is steep at every size**: a factor {RAT8:S9_d3|B9_d4} (45 cells),
-  {RAT8:S11_d3|B11_d4} (63), {RAT8:S13_d3|B13_d4} (84). **Below four layers it is not a decay**: at 63 cells the fifth
+  {RAT8:S11_d3|B11_d4} (63), {RAT8:S13_d3|B13_d4} (84). **Beyond four layers it is not a decay**: at 63 cells the fifth
   layer takes the excess to zero within ± 0.005; at 84 cells the fifth and the sixth take away nothing resolved.
 - Per replaced cell the eight-face excess at four layers is {PC8:B9_d4|}, {PC8:B11_d4|}, {PC8:B13_d4|} × 10⁻⁴ (6, 36,
   114 cells): the same within errors, but the rows at five and six layers do not follow it ({PC8:B11_d5|},
@@ -226,10 +229,14 @@ reproduces their 0.7717; with those left out gump reads {P1C:gump_R9} at 45 cell
 | 63 cells, 8, d = 4 (face 0) | {P1:B11_d4} | | {DIPS:B11_d4} | {DEADL:B11_d4} |
 | 84 cells, 8, d = 4 (face 0) | {P1:B13_d4} | {P1:gump_R13} | {DIPS:B13_d4} | {DEADL:B13_d4} |
 
-"Death from one cell is gump's" stands to ± 0.005. The referee's finding (dips 0.46% more frequent at 45 cells, each
-less deadly) is reproduced ({DIPS:A9_d4}, {DEADL:A9_d4}). At 63 cells the excess of section 2 sits in the deadliness
-of a dip (2% less deadly, as often), as their d = 3 excess does. The deadliness column of the 84-cell row rests on
-this directory's short gump row only (79 deaths of face 0) and says nothing.
+At 45 cells death from one cell is gump's to 0.001: that part of the claim stands. The referee's finding (dips 0.46%
+more frequent at 45 cells, each less deadly) is reproduced ({DIPS:A9_d4}, {DEADL:A9_d4}). At 63 cells P₁ is lower
+than gump's by 0.006 (A) and 0.009 (8), with errors of 0.004 and 0.005: not resolved. The 63-cell excess of section
+2 sits in the deadliness of a dip (2% less deadly, as frequent), as the d = 3 excess does. At 84 cells the dips are
+as frequent as gump's to 0.2% in every coin row and the mean population of the face is the same to 0.01 cell
+({POP:B13_d4}, {POP:B13_d5}, {POP:B13_d6} against {POP:gump_R13}): whatever lengthens the life there does not show in
+the face's ordinary statistics. The deadliness column of the 84-cell row rests on {N:gump_R13} gump deaths of face 0
+and says little.
 
 ## 6. Attacks on the agreement at d = 4
 
