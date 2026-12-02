@@ -46,10 +46,31 @@ The PI's test: is a tube's price per unit length the Cramér–Lundberg root κ*
      0.1957 ± 0.0016 is already there).
    - Second girth, loop² 16 (`run_plain2.sh`, interim, one run; `X1=2 X2=5 python3 compound.py 2 3 …/plain16_*.txt`):
      slope over 24–60 cells 0.195 ± 0.007 per cell, the same as loop² 12, against its lifetime price 0.2072 (54–84 cells).
-   - Lifetimes (`tubemodel.py`): ten loop² 12 tubes (60–132 cells) fit "flash of the ring + nucleate-and-sweep at a
-     fixed price κ" with χ² 6.1 on 7 at κ = 0.180 (Δχ² = 1: 0.168–0.191), but only because of the card's 120-cell
-     value; without it, or with the CPU code's, every κ from 0.17 to 0.20 fits (χ² 1.7–3.5). Lifetimes alone do not
-     measure the sweep price.
+   - Lifetimes (`tubemodel.py`; SWEEP.md §7.6): ten loop² 12 tubes (60–132 cells) fit "flash of the ring +
+     nucleate-and-sweep at a fixed price κ" with χ² 6.1 on 7 at κ = 0.180, but only because of the card's 120-cell
+     value; without it, or with the CPU code's, every κ from 0.17 to 0.20 fits. Lifetimes up to 132 cells do not
+     measure the sweep price. An estimate from measured parts (`crossover.py`: band cut at ffsw's rate, fresh edges,
+     the measured two-front curve) gives the sweep 3% of the death rate at 84 cells, 8% at 132, one half near 260
+     cells [conjectured, e^{±2}]: the measured tubes die by the flash (as ffsw saw), and their fall from 0.2044 to
+     0.2016 is the flash's own.
+
+### State and next steps (second task)
+
+- Done: κ of gump's loop² 12 front, model-free, 0.1956 ± 0.0014 per cell (1.174 per unit of s) over 18–48 cells,
+  fourteen runs; surrogate agreement (two tubes); splitting's failure on gump; the mechanism difference (front:
+  thinning; ring: boom and bust); the lifetime fits and the crossover estimate.
+- Running or queued at this commit (scripts `run_plain2.sh`, `run_plain3.sh`, `run_plain4.sh`, `run_dice_wide.sh`,
+  started one after another by waiter scripts under `research/scratch/blast/b2drift/s2/after*.sh`): loop² 16 (three
+  to four runs), the girth-6 tube (6,0) (validation on (6,0),(0,4) first), the loop² 13 tube (1,3) (validation on
+  (1,3),(0,7) first), surrogate tubes (3,0) and (6,0) by splitting. Forecasts R8, R9, R14–R19 wait for them.
+- Next, in order: (1) the front's curve beyond 54 cells needs an estimator that beats plain counting; splitting
+  fails because crossing states differ by orders of magnitude in their chance to go on; a first stage of thousands
+  of independent plain-run crossings at depth 5 might keep enough ancestors; (2) the ring's flash price as a
+  function of length (why 0.2044 → 0.2016) is the open half of the tube problem; (3) the bound "long-tube price ≤
+  κ_R" needs the two-front independence and the endgame checked.
+- SWEEP.md sections 7.4–8 are generated: edit the templates `research/scratch/blast/b2drift/s2/tmpl_74.md`,
+  `tail76.md`, `tail8.md` and run `./compose.sh` (it reads every `plain12_1*.txt`); if the scratch is gone, edit
+  SWEEP.md by hand.
 
 ## Results (first task)
 

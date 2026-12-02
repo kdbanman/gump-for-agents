@@ -317,8 +317,9 @@ Readings:
   falling below 0.2016 at some length. Hypotheses used and not checked: the two fronts of a band in a ring behave
   as the free fronts measured here (independent; a living region behind each that is long compared with the
   retreats that matter; the endgame of a short living droplet costs O(1)).
-- The card's chord 108→120 cells, 0.1957 ± 0.0016 per cell, already lies there; its CPU code's 0.2029 ± 0.0035
-  does not. Lifetimes alone do not measure the sweep price (`tubemodel.py`, §7.6).
+- The card's chord 108→120 cells, 0.1957 ± 0.0016 per cell, equals κ_R; its CPU code's 0.2029 ± 0.0035 does not.
+  That is not evidence for the sweep: the estimate of §7.6 gives the sweep about 6% of the death rate at 120 cells,
+  too little to bend the line by itself. Lifetimes up to 132 cells do not measure the sweep price (§7.6).
 
 ### 7.6 What the front says about the fall of the price with tube length [fits; reading conjectured]
 
