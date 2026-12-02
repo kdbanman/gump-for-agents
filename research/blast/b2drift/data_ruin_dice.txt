@@ -59,3 +59,20 @@ LNPSI 0.00000 -2.05573 -3.73989 -5.44364 -7.04809 -8.77518 -10.10245 -11.22638 -
 ## ruin_d20_8.txt: ruin: dice surrogate on (2,0),(0,110), 6 cells a unit, M = 5000, a = 3, seed 8; start fronts 56.7 +- 2.0 (min 47 max 66)
 RESULT dice (2,0) levels 6..16: slope of -ln psi = 1.5752 per unit = 0.26254 per cell (6 cells a unit)
 LNPSI 0.00000 -2.15244 -3.90460 -5.42237 -7.02483 -8.09836 -8.60685 -11.69910 -13.36299 -14.96050 -16.56994 -17.91471 -19.48300 -20.99622 -22.13067 -23.58225 -25.49821
+## ruin_d30_1.txt: ruin: dice surrogate on (3,0),(0,110), 9 cells a unit, M = 5000, a = 3, seed 1; start fronts 58.0 +- 1.6 (min 52 max 64)
+RESULT dice (3,0) levels 3..10: slope of -ln psi = 3.8554 per unit = 0.42838 per cell (9 cells a unit)
+LNPSI 0.00000 -2.73954 -6.34408 -11.72578 -14.70171 -18.97041 -22.99896 -26.51221 -30.09493 -34.16947 -38.81546
+## ruin_d30_2.txt: ruin: dice surrogate on (3,0),(0,110), 9 cells a unit, M = 5000, a = 3, seed 2; start fronts 58.0 +- 1.5 (min 52 max 64)
+RESULT dice (3,0) levels 3..10: slope of -ln psi = 4.0995 per unit = 0.45550 per cell (9 cells a unit)
+LNPSI 0.00000 -2.75514 -5.77927 -9.14318 -13.35630 -16.59538 -20.59079 -25.92993 -30.45813 -34.12330 -36.79985
+## ruin_d30_3.txt: ruin: dice surrogate on (3,0),(0,110), 9 cells a unit, M = 5000, a = 3, seed 3; start fronts 58.0 +- 1.5 (min 52 max 63)
+RESULT dice (3,0) levels 3..10: slope of -ln psi = 3.8642 per unit = 0.42935 per cell (9 cells a unit)
+LNPSI 0.00000 -2.66499 -5.33575 -9.74206 -13.90255 -17.69235 -21.70974 -22.40729 -28.28543 -33.36864 -37.56834
+## ruin_d60_1.txt: ruin: dice surrogate on (6,0),(0,110), 18 cells a unit, M = 5000, a = 3, seed 1; start fronts 58.9 +- 1.2 (min 55 max 63
+  level 4: no success; stop
+RESULT dice (6,0) levels 2..6: slope of -ln psi = 2.0907 per unit = 0.11615 per cell (18 cells a unit)
+LNPSI 0.00000 -2.89679 -6.43725 -8.52796
+## ruin_d60_2.txt: ruin: dice surrogate on (6,0),(0,110), 18 cells a unit, M = 5000, a = 3, seed 2; start fronts 58.9 +- 1.2 (min 53 max 65
+  level 4: no success; stop
+RESULT dice (6,0) levels 2..6: slope of -ln psi = 2.9488 per unit = 0.16382 per cell (18 cells a unit)
+LNPSI 0.00000 -2.83702 -6.70982 -9.65867

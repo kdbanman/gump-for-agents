@@ -31,7 +31,7 @@ for any Markov additive front, with no model of the increments. `ruin.py plain` 
    there the free front's leading unit is ragged (a fresh cut is pushed back one unit 100 times less often), so the
    shallow curve measures fingers, not bulk: no statement on the wide price 0.2087.
 3. [measured] Surrogate (splitting works there): tube (1,1): 0.665 ± 0.022 per unit against the tube's 0.674; (2,0):
-   1.564 ± 0.046 against 1.51–1.60; (3,0): 3.98 ± 0.12 against 2.22–2.34 (that tube dies by a flash; so "κ* is at
+   1.564 ± 0.046 against 1.51–1.60; (3,0): 3.94 ± 0.08 against 2.22–2.34 (that tube dies by a flash; so "κ* is at
    most every local price", reason 2 of §2, is false: a stretch with living bulk beside it is refilled, a ring is
    not). `python3 ruinsum.py 3 8 20 …/ruin_d11_*.txt`, `… 6 6 16 …/ruin_d20_*.txt`, `… 9 3 10 …/ruin_d30_*.txt`.
 4. [measured] Mechanism: the gump front dies back by thinning (face density of the 4 units behind it 0.156, 0.303,

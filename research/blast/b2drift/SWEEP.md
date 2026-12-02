@@ -250,12 +250,12 @@ log of the replications' mean ψ̂ (unbiased average taken before the log; boots
 |---|---|---|---|---|---|
 | (1,1) | 11 | **0.665 ± 0.022** (x = 8…20); 0.668 ± 0.013 (4…25) | 0.630 ± 0.029 | 0.72 ± 0.03 | 0.694, 0.679, 0.674 (D = 12→16) |
 | (2,0) | 8 | **1.564 ± 0.046** (x = 6…16) | 1.470 ± 0.080 | 1.6 ± 0.1 (1.552 ± 0.042 first run) | 1.60, 1.67, 1.58, 1.51 ± 0.03 (D = 3→7) |
-| (3,0) | 2 (third under way) | **3.98 ± 0.12** (x = 3…10) | 4.04 ± 0.09 | none below 2.9 | 2.22 ± 0.02, 2.34 ± 0.07 (D = 3→5) |
+| (3,0) | 3 | **3.94 ± 0.08** (x = 3…10) | 3.94 ± 0.07 | none below 2.9 | 2.22 ± 0.02, 2.34 ± 0.07 (D = 3→5) |
 
 On the surrogate, where every cell draws its own coins and clones diverge at once, splitting works (distinct
 ancestors at level 5: about 220 of 5000) and the three estimates of the front's exponent (ruin curve, cloning,
 compound model) agree with the slope of ln τ within their errors, with nothing fitted, on the two thin tubes.
-On the girth-3 tube the front costs far more than the tube's death (about 4.0 against 2.2–2.3 per unit): that tube
+On the girth-3 tube the front costs far more than the tube's death (3.94 ± 0.08 against 2.2–2.3 per unit): that tube
 dies by a flash of the whole ring, as the predecessor read from the cloning, and the front is irrelevant to it; there
 the splitting's ancestors collapse to 2–3 by level 6, so the number is a rough one (`python3 ruinsum.py 9 3 10
 …/ruin_d30_*.txt`). A stretch with living bulk on one side is refilled from that side; a ring is not: so "the front
@@ -401,7 +401,7 @@ Readings:
   shallow part of the ruin curve measures fingers of the leading edge dying, not the bulk retreating, and the girth-6
   numbers (18–72 cells, two runs) say nothing yet about the wide price 0.2087 [reading conjectured]. On the surrogate
   the same question could not be answered either: splitting on its girth-6 tube collapses to 2 ancestors at level 3
-  and finds no success at level 4 (`…/ruin_d60_*.txt`); on its girth-3 tube the front costs 3.98 ± 0.12 per unit
+  and finds no success at level 4 (`…/ruin_d60_*.txt`); on its girth-3 tube the front costs 3.94 ± 0.08 per unit
   against 2.2–2.3 for the tube (§7.3).
 - [conjectured] What the front says for a wide face: a band across the shortest loop is still available on a
   wrapped face, with a front as long as the girth; its price would be κ*(girth), which these data do not reach for
