@@ -169,3 +169,16 @@ has it between rows 4 and 5 (4.7 : 1), one row deeper than gump; and its row 2 m
 24b. cost(row 4) / cost(row 5) ≥ 3: **55%**.
 31. Row 2 alone costs more than row 1 alone (gump: layer 1 costs 1.6 times layer 2): **60%**.
 32. Δ(rows ≥ 4 coins) ≥ 25% of Δ(rows ≥ 3 coins): **55%**.
+
+## Block 11 (written 05:33 UTC; seen: a 20,000-generation test of `NZD_DAMAGE` at layer 1 only: the face's population
+one generation after a layer-1 cell is made alive rather than dead changes by −0.103 ± 0.002 over all time and by
++0.250 ± 0.005 while the face has ≤ 15 cells; the products below give −0.106 and +0.248)
+
+The face's answer to the flip of ONE cell of layer k, at the first generation the flip can reach it (1, 1, 2, 2, 3
+generations for k = 1 … 5; the tip of the cone, S3), predicted as the sum over the shortest walks of the products of
+the mean answers A of `answer.py` (4 walks from layer 3, 1 from layer 4):
+all time: −0.106, −0.085, **+0.0237**, **+0.0072** for k = 1 … 4; face ≤ 15 cells: +0.248, +0.082, −0.020, −0.0062.
+
+33. All eight signs as predicted (layers 1–4, both regimes): **70%**.
+34. Layer 3 over all time within ± 30% of +0.0237: **55%**; layer 4 within ± 40% of +0.0072: **50%**; their ratio
+    (prediction 3.3) in [2, 5.5]: **60%**.

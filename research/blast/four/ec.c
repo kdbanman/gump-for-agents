@@ -15,6 +15,9 @@
  *       generation, no continuity in time).
  *   NZD_ESRC=3  cell number k of the image cells reads its own real state NZD_DELAY + (k * NZD_STRIDE mod NZD_SPAN)
  *       generations ago (each cell's own history, the cells shifted against one another).
+ *   NZD_PROP="j:eps:mode"  no image: each core cell of depth j is set alive (mode 1) or dead (0) with probability eps
+ *       per generation.   NZD_DAMAGE="k:T:every"  the watched face's answer, t = 1 .. T generations later, to the
+ *       flip of one core cell of layer k (see main; the run itself is not disturbed).
  *   NZD_EPOP=lo-hi  (any source) the image is used only in the lanes whose watched face had lo..hi live cells at the
  *       last observation (the population the step about to be made starts from); in the other lanes the image is the
  *       real state, i.e. gump.
@@ -133,6 +136,9 @@ static void prop_apply(void) {
   for (int i = 0; i < n; i++) if (dep0[i] == prop_j && dmo[i] >= DO) { u64 *x = a + (size_t)i * W;
     for (int w = 0; w < W; w++) { u64 m = bword(prop_thr); if (prop_mode) x[w] |= m; else x[w] &= ~m; } }
 }
+#define DMGT 16
+static int dmg_k = -1, dmg_T = 12, dmg_every = 32, dmg_n = 0, *dmg_cells; static u64 *dmg_save; static short dmg_pf[DMGT][NL];
+static double dmg_R[2][DMGT], dmg_R2[2][DMGT], dmg_N[2];
 static void epop_mix(void) {
   if (!epop_on) return;
   u64 m[W]; for (int w = 0; w < W; w++) m[w] = 0;
@@ -686,6 +692,9 @@ int main(int argc, char **argv) {
   if (getenv("NZD_SPAN")) espan = atoi(getenv("NZD_SPAN"));
   if (getenv("NZD_STRIDE")) estride = atoi(getenv("NZD_STRIDE"));
   if (getenv("NZD_PROP")) { double e_ = 0; if (sscanf(getenv("NZD_PROP"), "%d:%lf:%d", &prop_j, &e_, &prop_mode) != 3 || prop_j < 1) { fprintf(stderr, "NZD_PROP=j:eps:mode, j >= 1\n"); return 2; } prop_thr = (u64)floor(e_ * 65536.0 + 0.5); }
+  if (getenv("NZD_DAMAGE")) { if (sscanf(getenv("NZD_DAMAGE"), "%d:%d:%d", &dmg_k, &dmg_T, &dmg_every) != 3 || dmg_T > DMGT || dmg_T < 1 || dmg_every < 1) { fprintf(stderr, "NZD_DAMAGE=k:T:every, T <= %d\n", DMGT); return 2; }
+    dmg_cells = malloc(sizeof(int) * n); for (int i = 0; i < n; i++) if (dep0[i] == dmg_k && dmo[i] >= DO) dmg_cells[dmg_n++] = i;
+    if (!dmg_n) { fprintf(stderr, "no core cell at that depth\n"); return 2; } dmg_save = aligned_alloc(64, (size_t)(n + 1) * W * 8); }
   if (getenv("NZD_EPOP")) { if (sscanf(getenv("NZD_EPOP"), "%d-%d", &epop_lo, &epop_hi) != 2 || ehold != 1) { fprintf(stderr, "NZD_EPOP=lo-hi (not with NZD_HOLD)\n"); return 2; } epop_on = 1; }
   if (edelay + espan >= HG) { fprintf(stderr, "delay + span must be < %d\n", HG); return 2; }
   if (getenv("NZD_EDGE")) { char buf[1024]; strncpy(buf, getenv("NZD_EDGE"), 1023); buf[1023] = 0;
@@ -709,6 +718,23 @@ int main(int argc, char **argv) {
   for (int l = 0; l < NL; l++) { lane_soup(l); age[l] = 0; arm[l] = pend[l] = 0; }
   FILE *dump = getenv("NZD_DUMP") ? fopen(getenv("NZD_DUMP"), "wb") : 0;   /* validation: per generation 512 pops, 512 bytes odl */
   for (long g = 0; g < gens + T0; g++) {
+    if (dmg_k >= 0 && g >= T0 && g % dmg_every == 0) {
+      /* NZD_DAMAGE: the face's answer to one cell. One core cell of layer dmg_k (the same in every lane) is flipped,
+         the hull is stepped DT generations, then the unflipped hull is stepped DT generations from the same state;
+         booked: (flipped - unflipped) population of the watched face, times +1 where the flip made the cell alive
+         and -1 where it made it dead, t = 1 .. DT generations later; over all lanes older than T0, and over those
+         whose face had <= 15 live cells. The run then continues from the unflipped state as if nothing had happened. */
+      int c = dmg_cells[(int)(((rnd2() >> 32) * (u64)dmg_n) >> 32)]; u64 xc[W]; memcpy(xc, a + (size_t)c * W, W * 8);
+      memcpy(dmg_save, a, (size_t)(n + 1) * W * 8); int p0[NL]; memcpy(p0, pop, sizeof p0);
+      for (int w = 0; w < W; w++) a[(size_t)c * W + w] ^= ~0ULL;
+      for (int t = 0; t < dmg_T; t++) { step(); observe(); for (int l = 0; l < NL; l++) dmg_pf[t][l] = (short)pop[l]; }
+      memcpy(a, dmg_save, (size_t)(n + 1) * W * 8);
+      for (int t = 0; t < dmg_T; t++) { step(); observe();
+        for (int l = 0; l < NL; l++) { if (age[l] <= T0) continue; double d_ = ((xc[l >> 6] >> (l & 63)) & 1) ? (double)(pop[l] - dmg_pf[t][l]) : (double)(dmg_pf[t][l] - pop[l]);
+          dmg_R[0][t] += d_; dmg_R2[0][t] += d_ * d_; if (p0[l] <= 15) { dmg_R[1][t] += d_; dmg_R2[1][t] += d_ * d_; } } }
+      for (int l = 0; l < NL; l++) if (age[l] > T0) { dmg_N[0] += 1; if (p0[l] <= 15) dmg_N[1] += 1; }
+      memcpy(a, dmg_save, (size_t)(n + 1) * W * 8); memcpy(pop, p0, sizeof p0);
+    }
     edge_image(); step(); if (fullrep) noise_full(); else if (M && !frozen) noise_random(M); prop_apply(); observe();
     if (layers) { for (int q = 0; q < ng; q++) count_group(q); face_births();
       u64 cm[W]; for (int w = 0; w < W; w++) cm[w] = 0; for (int l = 0; l < NL; l++) if (g >= T0 && age[l] + 1 > T0) cm[l >> 6] |= 1ULL << (l & 63);
@@ -752,6 +778,9 @@ int main(int argc, char **argv) {
     for (int d = 0; d < MAXD; d++) if (cnt[d]) printf(" %d(%d):%.5f", d, cnt[d], sb[d] / cnt[d]); printf("\n"); }
   printf("REC H %d :", H); for (int k = 0; k < KR; k++) printf(" %d:%ld/%ld/%ld", k, NK[k], DK[k], CK[k]); printf("\n");
   if (layers) layer_report();
+  if (dmg_k >= 0) for (int z = 0; z < 2; z++) { double tot = 0; printf("DMG layer %d cells %d %s flips %.4e :", dmg_k, dmg_n, z ? "low" : "all", dmg_N[z]);
+    for (int t = 0; t < dmg_T; t++) { double m = dmg_N[z] ? dmg_R[z][t] / dmg_N[z] : 0, v = dmg_N[z] ? dmg_R2[z][t] / dmg_N[z] - m * m : 0; tot += m; printf(" %d:%+.5f(%.5f)", t + 1, m, dmg_N[z] ? sqrt(v / dmg_N[z]) : 0); }
+    printf(" sum %+.5f\n", tot); }
   if (xc_on) xc_report();
   if (jt_on) jt_report();
   if (dump) fclose(dump);
