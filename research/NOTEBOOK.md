@@ -4566,3 +4566,96 @@ read as data from `research/audit/shape3/zombie_states.txt`.
 **Recorded.** CLAIMS Z13 reworded and raised to A for the exact parts (C for the negative); Q4 reworded and
 raised to A. Ledger: 219 claims, A 110, B 95, C 13, D 1. The site's tile for the 37 states now reads 19 lines,
 3 finite beside a still line, 1 sheet.
+
+## 2026-12-02: the other session's skin (how deep a hull face's death is decided) rebuilt from outside: four layers are not a threshold, "one chain per face" does not hold, the density control stands
+
+The other session's work of 2026-11-24 (pull request 39, `research/blast/`) claimed that a hull face with its top
+four layers real and everything deeper replaced by fresh independent coins at gump's own layer densities has gump's
+lifetime, at 45 and 63 cells: "a finite Markov chain for each face". A second agent rebuilt it with its own chain
+(`research/audit/blastskin/sk.c`), bit-exact against `reference/oracle.py` with the coins off and against a slow
+numpy reference on the same random stream with the coins on. Report: `research/audit/REVIEW-blast-skin.md`; rows:
+`research/audit/blastskin/rows.txt` (73 rows). Δ below is ln τ minus gump's on the same code; d is the number of
+real layers kept under a face; errors are 1/√deaths in quadrature with the control's.
+
+- **[measured, two codes] What stands as claimed:** the chain, the depth convention and gump's density by depth;
+  d = 1, 2 and 3 at 45 and 63 cells (d = 3: +0.169 ± 0.008 and +0.295 ± 0.023 theirs, +0.1633 ± 0.0028 and
+  +0.3102 ± 0.0086 here in their own column); a shift of ± 0.01 in the coins' bias at d = 4 (45 cells); death from
+  one cell at 45 cells (0.7718 ± 0.0005 against gump's 0.7717 ± 0.0004).
+- **[measured] Correction: four real layers are not a threshold.** With all eight faces counted, and every cell at
+  depth ≥ d under every face a coin, d = 4 leaves +0.0031 ± 0.0006 at 45 cells (only the six central cells are
+  coins there), +0.0222 ± 0.0028 at 63 cells and +0.056 ± 0.011 at 84 cells: 0.3%, 2% and 6%, growing with the
+  face. The author's own +0.016 ± 0.012 at 63 cells was that excess, read as zero. At 63 cells a fifth layer
+  removes it (+0.0033 ± 0.0036).
+- **[measured, one program; an indication] At 84 cells a fifth and a sixth layer do not restore gump's lifetime:**
+  +0.037 ± 0.011 at d = 5 and +0.029 ± 0.011 at d = 6 (six central coins only), 4.0 errors pooled. The 84-cell
+  control is anchored on three programs (18.131 ± 0.010 here, 18.137 ± 0.009, 18.141 ± 0.005). Not explained; to
+  be repeated by a second program before it is leaned on.
+- **[measured] Correction: "a finite Markov chain for each face" does not hold as worded.** The chain that comes
+  close keeps four layers under all eight faces and replaces only the hull's core. One watched face with three
+  layers under it and every other cell a coin lives +0.0477 ± 0.0026 (45 cells) and +0.0880 ± 0.0077 (63 cells)
+  longer than gump's.
+- **[measured] The wrapped-face corroboration does not hold.** The author's `slab.c` has no guard against settled
+  hulls, which never die; without a guard the rebuild reproduces its reference (9.346 against 9.352). With
+  settled and frozen hulls replaced, the wrapped face with four real layers reads +0.0633 ± 0.0017 (45 cells) and
+  +0.0559 ± 0.0070 (63 cells), of which 0.01 to 0.02 belongs to the far face of the eight-layer slab.
+- **[measured, three codes] The density control stands.** Coins at ε = 1/4 under a 63-cell face: fair coins
+  +0.678 ± 0.016 (theirs +0.678, their referee +0.653); coins at the density of the layer they replace
+  +0.535 ± 0.015 (+0.532, +0.535). So four fifths of the lengthening is there with the density matched: the
+  coins lengthen a life by being independent of the face above them, not by being dense. This answers open
+  problem 9 (r)'s control.
+- **The lead's check.** `sh research/audit/blastskin/run.sh check` (2 min): VALIDATION PASSED. Two rows of the
+  lead's own at 63 cells, eight faces counted, 24 million generations each: d = 4 gives 13.6566 ± 0.0029 and d = 5
+  gives 13.6381 ± 0.0029, a difference of +0.0185 ± 0.0041 (the review: +0.019 ± 0.004). `collect.py` and
+  `checkrows.py`: the report's table recomputed from the rows, 73 rows, no mismatch.
+- **Not checked:** faces above 84 cells; the author's column at d = 5 on 84 cells; bias shifts at 63 and 84 cells;
+  why the excess outlasts the fourth layer on the larger hull; most rows are one seed; at 63 cells the share of
+  deaths from one cell is two errors low (0.7683 ± 0.0019 against 0.7742 ± 0.0021), unresolved.
+
+What it means for the picture: a face's death is still decided almost entirely in its top few layers (three
+layers leave +0.17 to +0.46 in ln τ, four leave +0.003 to +0.06), but the depth that matters grows with the face, and the larger hull
+is not quite deaf to its centre. The owner's journal note "The isolation" is touched by this: at 63 cells six
+central coins change nothing; at 84 cells they seem to.
+
+Reproduce: `sh research/audit/blastskin/run.sh check`; a headline pair, 3.5 minutes each on one core:
+`C=research/scratch/audit_skin/chk.txt; ROWS=$C sh research/audit/blastskin/run.sh row B11_d4 11 4 4 21204 24000000 --key orbit; ROWS=$C sh research/audit/blastskin/run.sh row B11_d5 11 5 5 21205 24000000 --key orbit; python3 research/audit/blastskin/collect.py $C`.
+
+## 2026-12-02: the other session's corner-free strips reviewed: the lifetimes stand on two codes; the firewall test misses kinked walls on three-row strips; where a rimmed row's price ends is open
+
+The same pull request measured strips with a rim and no corner (`research/blast/strips/`) and inferred that the
+hull's 0.231 per cell is only a marginal price. A second agent rebuilt the measurement with a program written and
+checked against the oracle before the author's `strips.c` was opened (`research/audit/blaststrips/vessel.py`,
+`sf.c`). Report: `research/audit/REVIEW-blast-strips.md`; 41 runs in `research/audit/blaststrips/runs.txt`;
+`table.py` reproduces every number. All values are ln τ_face.
+
+- **[measured, two codes] The lifetimes stand:** χ² 11.2 on 20 rows between the two programs. Pooled:
+  (4 rows, L = 7) 19.0844 ± 0.0144; (5, 6) 20.2985 ± 0.0178; (6, 5) 19.9422 ± 0.0200. Two small rows are 0.019
+  and 0.008 high in the author's table from settled lanes: (3, 3) is 6.627 ± 0.004 and the closed 3 × 4 is
+  7.3881 ± 0.0011.
+- **[proved for the estimator; measured] The firewall set-aside is sound but its test is incomplete.** Dropping a
+  death that follows a wall, while keeping the exposure up to the wall, is a censoring and does not bias the
+  remaining lifetimes. The author's test for a wall (three consecutive dead layers of a winding diagonal) gives
+  nearly the same wall shares here (6.0, 44.3, 85.6, 97.4, 99.5% for 6.1, 44.3, 85.6, 97.4, 99.5%). It misses kinked walls. With any dead sealed set
+  counted as a cut, 4 to 22% of the deaths the rule keeps on three-row strips follow one, and the three-row
+  values become 8.653, 10.529, 12.293, 13.984, 15.647 at L = 4 to 8 (for 8.609, 10.432, 12.146, 13.804, 15.350).
+  Four-row strips move by 0.002 at most; closed tubes of girth 3 not at all.
+- **[measured] "Flattening near 0.217" is not established.** The price of added length for four rows is 0.2453,
+  0.2298, 0.2209, 0.2156 ± 0.0013 from L = 3→4 to 6→7, still falling (last step −0.0053 ± 0.0015).
+- **[measured] The price of added width.** From 4 to 5 rows: 0.1700, 0.1943, 0.2052, 0.2112 ± 0.0011 at L = 3 to
+  6: below a tube's row of the same girth at L = 3, 4, 5, equal to it at 6, and 0.0026 ± 0.0011 above the wrapped
+  0.2086 and still rising. From 5 to 6 rows: 0.1719, 0.1949, 0.2012 ± 0.0014 at L = 3, 4, 5.
+- **[conjectured; the rows do not decide it] That a thick strip's marginal price comes down to the wrapped
+  price.** The strip's marginal price is 0.267, 0.249, 0.2412 ± 0.0069 (4→5 rows) and 0.264, 0.2262 ± 0.0077
+  (5→6 rows), with no corner anywhere; the last is 0.5 errors from the hull's 0.2307 and 2.3 from 0.2087. The
+  reviewer puts the author's inference ("0.231 is only a marginal price") at even odds, not 0.65. What decides
+  it: (6 rows, L = 6) reads 23.92 if the 5→6 pair has levelled and 24.10 if rows are alike; ± 0.06 costs about 13
+  core-hours.
+- **The lead's check.** `sh research/audit/blaststrips/validate_final.sh` (1 min): 12 × PASS. The three-row strip
+  at L = 6, 45 s: 12.1444 ± 0.0036 with the author's wall test, 12.2923 ± 0.0039 with any sealed set, wall share
+  0.856. `table.py` output identical to the committed table.
+- **Not checked:** the sealed-set booking has one implementation; kinked walls over whole lives in 5- and 6-row
+  strips and in tubes of girth 4 and more (this could touch the tube table at girth 4; minutes to run); the
+  tetrahedron; the bust shares; `rim/`'s code; a common offset of +0.0017 ± 0.0009 between the two codes, which
+  cancels in every price.
+
+Reproduce: `sh research/audit/blaststrips/validate_final.sh`; `python3 research/audit/blaststrips/table.py`;
+the headline: `S=research/scratch/audit_strips; python3 research/audit/blaststrips/vessel.py check prism 5 6 2000 >/dev/null; $S/sf $S/prism_5_6.bin life 11 1000 100000000 45 0.4 16`.

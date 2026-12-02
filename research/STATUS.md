@@ -610,6 +610,18 @@ _Last updated 2026-11-14 by the lead._
   Since the reset the pace is moderate again: the two resumed agents, then the record, the comment on pull request
   39, the merge, Version 21 of the overview; no new big pushes.
 
+  **11:33 UTC 2026-12-02: the outside reviews of the other session's work of 24 November are back, checked by the
+  lead and recorded.** The skin (`research/audit/REVIEW-blast-skin.md`): d = 1 to 3 stand; four real layers are
+  not a threshold (what they leave grows with the face: +0.003, +0.022, +0.056 in ln τ at 45, 63, 84 cells; at 84
+  cells a fifth and a sixth layer still leave 3 to 4%, one program); "a finite Markov chain for each face" does
+  not hold as worded; the wrapped-face corroboration was an artefact of settled hulls; the density control stands
+  on three programs (independence, not density). The strips (`research/audit/REVIEW-blast-strips.md`): the
+  lifetimes stand on two programs; the firewall test misses kinked walls on three-row strips; "0.231 is only a
+  marginal price" is not carried by the rows (conjecture, even odds). Two notebook entries of 2026-12-02; CLAIMS
+  X8 to X11 and ST1 to ST3; ledger 226 claims: A 114, B 98, C 13, D 1; OPEN-PROBLEMS 9 (r) rewritten. Owed next,
+  in order: the findings on pull request 39; the other session's commit 2acf2af merged into this branch;
+  `research/check.sh`; pull request 43 merged; the site's skin tiles and Version 21 of the overview.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,

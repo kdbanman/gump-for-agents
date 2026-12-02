@@ -42,6 +42,12 @@ What speaks to it (the lead, same day):
   *Added 2026-11-19:* measured layer by layer by two programs (X7): coins directly under a face nearly double its
   life, the first two layers down carry five sixths of the effect, and with the coins six layers down nothing is
   left. So the isolation has a profile, and it is about two layers thick.
+  *Added 2026-12-02:* two things from the other session's work, rebuilt from outside (notebook 2026-12-02, "the
+  other session's skin"; CLAIMS X8 to X11). Why the coins lengthen a life: mostly because they are independent of
+  the face above them, not because they are dense (with the density matched, four fifths of the effect remains).
+  And the isolation is not quite complete on a bigger face: keep four real layers under every face and replace
+  the rest by coins, and the faces live 0.3%, 2% and 6% longer at 45, 63 and 84 cells; at 84 cells even six real
+  layers seem to leave 3% (one program so far). So the depth that matters grows with the face.
 - **Signals as a lens on it.** `research/signals/` (started 2026-11-15): whether anything can carry a signal. In
   the chaos the two numbers above say no usable signal survives a cube or two; the open case is the ordered
   remains (wires, sheets, clocks), where nothing forgets.
