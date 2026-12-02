@@ -1,0 +1,14 @@
+line n=1: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 1, -4: 2, -2: 2, 0: 2, 2: 2, 4: 1}; cells with >= 4 (can be born) {}
+line n=2: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 1, -4: 2, -2: 2, 0: 2, 2: 2, 4: 1}; cells with >= 4 (can be born) {}
+line n=3: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 1, -4: 2, -2: 2, 0: 2, 2: 2, 4: 1}; cells with >= 4 (can be born) {}
+line n=4: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 1, -4: 2, -2: 2, 0: 2, 2: 2, 4: 1}; cells with >= 4 (can be born) {}
+line n=5: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 1, -4: 2, -2: 2, 0: 2, 2: 2, 4: 1}; cells with >= 4 (can be born) {}
+line n=8: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 1, -4: 2, -2: 2, 0: 2, 2: 2, 4: 1}; cells with >= 4 (can be born) {}
+line n=12: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 1, -4: 2, -2: 2, 0: 2, 2: 2, 4: 1}; cells with >= 4 (can be born) {}
+row n=1: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 2, -4: 4, -2: 3, 0: 4, 2: 2, 4: 1}; cells with >= 4 (can be born) {-4: 1, 0: 1}
+row n=2: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 2, -4: 4, -2: 3, 0: 4, 2: 2, 4: 1}; cells with >= 4 (can be born) {-4: 2, 0: 2}
+row n=3: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 2, -4: 4, -2: 3, 0: 4, 2: 2, 4: 1}; cells with >= 4 (can be born) {-4: 3, 0: 3}
+row n=4: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 2, -4: 4, -2: 3, 0: 4, 2: 2, 4: 1}; cells with >= 4 (can be born) {-4: 4, 0: 4}
+row n=6: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 2, -4: 4, -2: 3, 0: 4, 2: 2, 4: 1}; cells with >= 4 (can be born) {-4: 6, 0: 6}
+line n=2 H=12: 256 (x, coins) pairs exhaustive; steps with a live cell outside the real cells after oracle.step: 81; by layer offset {-2: 192, -4: 192}
+line n=3 H=12: 4096 (x, coins) pairs exhaustive; steps with a live cell outside the real cells after oracle.step: 1295; by layer offset {-2: 3072, -4: 1536}

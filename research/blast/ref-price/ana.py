@@ -23,6 +23,7 @@ import math, os, sys
 import numpy as np
 
 SC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scratch', 'blast', 'ref-price')
+FLOORP = int(os.environ.get('FLOORP', '6')); SMALLMAX = int(os.environ.get('SMALLMAX', '5'))  # rule P's map: floor 6, rows <= 5 kept
 PD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'price', 'data')
 
 
@@ -96,7 +97,7 @@ def interp_log(Lrow, w):
 
 
 def scaled(Kb, B, p):
-    A = Kb.shape[0] - 1; pb = int(round(max(p * A / B, 6))); r = p / pb
+    A = Kb.shape[0] - 1; pb = int(round(max(p * A / B, FLOORP))); r = p / pb
     with np.errstate(divide='ignore'):
         L = np.log(Kb[pb])
     w = pb + (np.arange(B + 1) - p) / r
@@ -122,7 +123,7 @@ def ruleP(base, target, pc, base5=None):
 def carried(Kb, B, K5=None):
     K5 = Kb if K5 is None else K5
     K = np.zeros((B + 1, B + 1)); K[0, 0] = 1
-    for p in range(1, B + 1): K[p] = small(K5, B, p) if p <= 5 else scaled(Kb, B, p)
+    for p in range(1, B + 1): K[p] = small(K5, B, p) if p <= SMALLMAX else scaled(Kb, B, p)
     return K
 
 
