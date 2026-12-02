@@ -498,6 +498,13 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
 
 ## Not checked (successor)
 
+- Rule P's floor (base rows ≥ 6) was fixed before any value; varied afterwards (5, 6, 7, 8): P84 17.965–17.992,
+  P108 23.025–23.097, slope 0.2097–0.2138, V(84-cell law) 0.2103–0.2125 (first seeds).
+- Rule P depends on how deep the target's own living rows reach (p_c = its lowest row with ≥ 2,000 counts, so on the
+  run's length): at 108 cells with the three-seed 84-cell base and the pooled 15,000,000-generation rows, p_c = 21,
+  16, 13 give 23.105, 23.148, 23.222 (slopes 0.2121, 0.2139, 0.2171 with the three-seed P84 = 18.012). The slopes
+  quoted above use p_c = 11 at 84 cells and 16 at 108 (x_c = 0.13 and 0.15): comparable depths, set by the frozen
+  rule from the runs at hand, not tuned; a referee should read the rule's slope as 0.215 ± 0.002.
 - Seeds: three at 84 cells (hull, wide wrapped, tube), two for the hull at 63 and 108 cells and the wrapped face at
   63; one for 30, 45, the wrapped 48 and every 108-cell wrapped or tube target. Errors of V are the scatter of the
   seeds (± 0.0011 to ± 0.0028; the tube's seeds differ most, 0.2111, 0.2055, 0.2072).
@@ -505,10 +512,10 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
   (63, 84 cells); the chains lose precision above about 160 cells (ln τ ≈ 35), so no V was read beyond 135 cells.
 - Rows p ≤ 5 come from the 63-cell face of the same kind at every size (they drift: q(5) 0.109 → 0.095 from 63 to
   84 cells, ± 0.008); this costs −0.05 at 84 cells against the anchor (18.090 against 18.141) and is inside every V.
-- The asymptotic price (0.216–0.220) is an extrapolation of three laws; whether the hull's and the wrapped face's
-  laws meet at infinite size is open. The 135-cell forecast (block 13) has nothing to be scored against here.
+- The asymptotic price (0.215–0.217, plus V's creep) is an extrapolation of four laws, the last partly borrowed;
+  whether the hull's and the wrapped face's laws meet at infinite size is open. The 135-cell forecast (block 13) has nothing to be scored against here.
 - Why a thin hull face is quieter (w 0.75 against 0.95 at p = 8), why the wrapped and tube laws are flat in x and
-  their ramps weaken with size: not studied. The rim mix explains the hull's drift 45 → 63 only (84: block 18).
+  their ramps weaken with size: not studied. The rim mix is tested on the hull from 45 to 63 and 63 to 84 cells only.
 - The tube: two long runs at 84 cells and living rows at 108; the conjecture that the sweep is the ramp's weakening
   with length (the tube's negative drift) is not tested against b2drift's front statistics.
 - Rule P on wrapped faces mixes lattices of different shapes ((1,4),(0,21) → (1,4),(0,28) → (6,0),(0,6)); the shape
