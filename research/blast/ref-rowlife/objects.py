@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""ref-rowlife: the line and the kagome row rebuilt from reference/oracle.py alone, stepped by oracle.step.
+
+The vessel (paper §0, Lean `RowLife.line`, `Row.row`): real cells R, coin cells C (the cells beneath R found from
+oracle.offsets by layer), everything else dead, the configuration periodic under one period v.  A periodic
+configuration that is bounded transversally is embedded in the oracle's array torus of side H (H a multiple of the
+period's length, H >= 12 so that the torus copies of the strip are more than one neighbour offset apart); then
+oracle.step on that torus, read at R, is gump's step on the periodic configuration of the infinite lattice.
+
+  python3 objects.py geom          neighbour classification from the oracle's offsets, both objects
+  python3 objects.py line L [n]    exhaustive (all x, all coins) if n omitted, else n random (x, omega)
+  python3 objects.py row N [n]     the same for the row of 2N cells
+  python3 objects.py free L n      what the vessel suppresses: births the oracle makes outside the vessel
+  python3 objects.py lean FILE     compare Lean's #eval output (RefRowEval.out) with this file's objects
+Coins are indexed as in Lean (line: coin 3j+k, k = 0, 1 one layer in, k = 2 two layers in; row: coin 5k+r).
+"""
+import sys, os, random, itertools
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'reference'))
+import oracle  # noqa: E402
+
+LAYER = lambda p: p[0] + p[1] + p[2]
+
+
+def axis(p):
+    return [i for i in range(3) if p[i] % 2 != 0][0]
+
+
+def nbrs(p):
+    return [tuple(p[i] + o[i] for i in range(3)) for o in oracle.offsets(axis(p))]
+
+
+# ---- the objects, from the oracle's offsets ------------------------------------------------------------------
+
+def line_obj(L):
+    v = (0, 2 * L, -2 * L)
+    real = [(1, 2 * j, -2 * j) for j in range(L)]
+    return real, v
+
+
+def row_obj(N):
+    v = (2 * N, -2 * N, 0)
+    real = [(m, 1 - m, 0) for m in range(2 * N)]
+    return real, v
+
+
+def red_line(L, p):
+    y = p[1] % (2 * L)
+    return (p[0], y, p[1] + p[2] - y)
+
+
+def red_row(N, p):
+    x = p[0] % (2 * N)
+    return (x, p[0] + p[1] - x, p[2])
+
+
+def beneath(p):
+    """the neighbours of p in lower layers, in the order (one layer in sorted, two layers in)"""
+    s = LAYER(p)
+    b1 = sorted(q for q in nbrs(p) if LAYER(q) == s - 2)
+    b2 = sorted(q for q in nbrs(p) if LAYER(q) == s - 4)
+    return b1, b2
+
+
+def line_coins(L):
+    """coin 3j+k: the paper / Lean order; checked against beneath() from the oracle's offsets"""
+    out = []
+    for j in range(L):
+        p = (1, 2 * j, -2 * j)
+        lean = [(0, 2 * j - 1, -2 * j), (0, 2 * j, -2 * j - 1), (1, 2 * j - 2, -2 * j - 2)]
+        b1, b2 = beneath(p)
+        assert sorted(lean[:2]) == b1 and [lean[2]] == b2, (p, b1, b2)
+        out += [red_line(L, q) for q in lean]
+    return out
+
+
+def row_coins(N):
+    out = []
+    for k in range(N):
+        raw = [(2 * k, -2 * k, -1), (2 * k - 1, -2 * k, 0), (2 * k - 2, 1 - 2 * k, -2),
+               (2 * k, -2 * k - 1, 0), (2 * k + 1, -2 * k - 2, -2)]
+        pY, pX = (2 * k, 1 - 2 * k, 0), (2 * k + 1, -2 * k, 0)
+        b1, b2 = beneath(pY)
+        assert sorted([raw[0], raw[1]]) == b1 and [raw[2]] == b2, (pY, b1, b2)
+        b1, b2 = beneath(pX)
+        assert sorted([raw[0], raw[3]]) == b1 and [raw[4]] == b2, (pX, b1, b2)
+        out += [red_row(N, q) for q in raw]
+    return out
+
+
+def cell_coins_line(j):
+    return [3 * j, 3 * j + 1, 3 * j + 2]
+
+
+def cell_coins_row(m):
+    k = m // 2
+    return [5 * k + 1, 5 * k, 5 * k + 2] if m % 2 == 0 else [5 * k + 3, 5 * k, 5 * k + 4]
+
+
+# ---- torus embedding ------------------------------------------------------------------------------------------
+
+def torus_H(per):
+    H = per
+    while H < 12:
+        H += per
+    return H
+
+
+def images(p, v, H):
+    n = H // (abs(v[0]) + abs(v[1]) + abs(v[2])) * 2  # v has two entries +-per; H/per images
+    per = max(abs(c) for c in v)
+    return {tuple((p[i] + t * v[i]) % H for i in range(3)) for t in range(H // per)}
+
+
+class Vessel:
+    def __init__(self, kind, n, H=None):
+        self.kind = kind
+        if kind == 'line':
+            self.real, self.v = line_obj(n)
+            self.coin = line_coins(n)
+            self.cc = cell_coins_line
+            per = 2 * n
+        else:
+            self.real, self.v = row_obj(n)
+            self.coin = row_coins(n)
+            self.cc = cell_coins_row
+            per = 2 * n
+        self.H = H or torus_H(per)
+        self.m = oracle.masks(self.H)
+        self.rimg = [images(p, self.v, self.H) for p in self.real]
+        self.cimg = [images(p, self.v, self.H) for p in self.coin]
+
+    def config(self, x, w):
+        h = np.zeros((self.H,) * 3, np.int8)
+        for i, S in enumerate(self.rimg):
+            if (x >> i) & 1:
+                for q in S:
+                    h[q] = 1
+        for j, S in enumerate(self.cimg):
+            if (w >> j) & 1:
+                for q in S:
+                    h[q] = 1
+        return h
+
+    def oracle_next(self, x, w):
+        h = self.config(x, w)
+        n = oracle.step(h, self.m)
+        H = self.H
+        y = 0
+        for i, p in enumerate(self.real):
+            if n[tuple(c % H for c in p)]:
+                y |= 1 << i
+        return y, h, n
+
+    def closed_form(self, x, w):
+        A = len(self.real)
+        y = 0
+        for i in range(A):
+            s = ((x >> ((i - 1) % A)) & 1) + ((x >> i) & 1) + ((x >> ((i + 1) % A)) & 1)
+            b = sum((w >> c) & 1 for c in self.cc(i))
+            if s + b >= 4:
+                y |= 1 << i
+        return y
+
+
+def check(kind, n, samples=None, seed=1):
+    V = Vessel(kind, n)
+    A, M = len(V.real), len(V.coin)
+    # sanity: coins distinct, none a real cell, under the period
+    reps = [(red_line(n, p) if kind == 'line' else red_row(n, p)) for p in V.real]
+    assert len(set(V.coin)) == M and not set(V.coin) & set(reps), 'coin collision'
+    if samples is None:
+        pairs = itertools.product(range(2 ** A), range(2 ** M))
+        total = 2 ** (A + M)
+    else:
+        rnd = random.Random(seed)
+        pairs = ((rnd.randrange(2 ** A), rnd.randrange(2 ** M)) for _ in range(samples))
+        total = samples
+    mism = 0
+    for x, w in pairs:
+        yo, _, _ = V.oracle_next(x, w)
+        if yo != V.closed_form(x, w):
+            mism += 1
+    # negative control: swap the roles of two coins of cell 0 with a coin of cell 1 in the closed form
+    print(f"{kind} n={n} H={V.H} A={A} M={M}: {'exhaustive' if samples is None else 'random'} {total} pairs, "
+          f"oracle.step vs closed form mismatches = {mism}")
+    return mism
+
+
+def negative(kind, n, samples=2000, seed=2):
+    """negative control: one coin of cell 0 replaced by a coin of cell 1 in the closed form must fail"""
+    V = Vessel(kind, n)
+    A, M = len(V.real), len(V.coin)
+    orig = V.cc
+    V.cc = lambda i: ([orig(0)[0], orig(0)[1], orig(1 % A)[2]] if i == 0 else orig(i))
+    rnd = random.Random(seed)
+    mism = sum(V.oracle_next(x, w)[0] != V.closed_form(x, w)
+               for x, w in ((rnd.randrange(2 ** A), rnd.randrange(2 ** M)) for _ in range(samples)))
+    print(f"{kind} n={n}: negative control (cell 0 reads a coin of cell 1) mismatches = {mism} / {samples}")
+    return mism
+
+
+def array_torus(kind, n, samples=3000, seed=3):
+    """the oracle's own torus H = 2L (line) / H = 2N (row), period lattice H Z^3 (ref-b2 F1)"""
+    per = 2 * n
+    if per < 4:
+        return None
+    V = Vessel(kind, n, H=per)
+    A, M = len(V.real), len(V.coin)
+    # coins as torus sites: distinct?
+    sites = [tuple(c % per for c in p) for p in V.coin] + [tuple(c % per for c in p) for p in V.real]
+    coll = len(sites) - len(set(sites))
+    rnd = random.Random(seed)
+    mism = sum(V.oracle_next(x, w)[0] != V.closed_form(x, w)
+               for x, w in ((rnd.randrange(2 ** A), rnd.randrange(2 ** M)) for _ in range(samples)))
+    print(f"{kind} n={n} in the oracle's array torus H={per}: site collisions {coll}; closed-form mismatches "
+          f"{mism} / {samples}")
+    return mism
+
+
+def free(kind, n, samples, rho1, rho2, seed=4):
+    """Births and survivals the oracle makes OUTSIDE the vessel in one step from (x, coins), x and coins drawn at
+    the given densities (x uniform).  Reports, per real cell, the mean number of live cells among its in-layer
+    non-vessel neighbours and among its cells above after one oracle step (the vessel holds them dead)."""
+    V = Vessel(kind, n)
+    A, M = len(V.real), len(V.coin)
+    H = V.H
+    rnd = random.Random(seed)
+    reps = set(V.real)
+    inl = []
+    abv = []
+    for p in V.real:
+        s = LAYER(p)
+        rp = [(red_line(n, q) if kind == 'line' else red_row(n, q)) for q in nbrs(p)]
+        inl.append([q for q, r in zip(nbrs(p), rp) if LAYER(q) == s and r not in reps])
+        abv.append([q for q in nbrs(p) if LAYER(q) > s])
+    tot_in = tot_ab = 0
+    any_in = 0
+    changed = 0
+    for _ in range(samples):
+        x = rnd.randrange(2 ** A)
+        w = 0
+        for j in range(M):
+            r = rho2 if (j % 3 == 2 if kind == 'line' else j % 5 in (2, 4)) else rho1
+            if rnd.random() < r:
+                w |= 1 << j
+        y, h, nxt = V.oracle_next(x, w)
+        a = sum(int(nxt[tuple(c % H for c in q)]) for L_ in inl for q in L_)
+        b = sum(int(nxt[tuple(c % H for c in q)]) for L_ in abv for q in L_)
+        tot_in += a
+        tot_ab += b
+        any_in += a > 0
+        # would the line's NEXT step differ if those cells were left alive?  (count of real cells whose
+        # live-neighbour count changes)
+        if a:
+            changed += 1
+    print(f"{kind} n={n} rho=({rho1},{rho2}) {samples} steps: live in-layer non-vessel neighbours after one "
+          f"oracle step: mean {tot_in / samples:.3f} per step (steps with any: {any_in}); live cells above: "
+          f"{tot_ab}")
+
+
+def geom():
+    for kind, n in [('line', 3), ('line', 4), ('row', 2), ('row', 3)]:
+        real = line_obj(n)[0] if kind == 'line' else row_obj(n)[0]
+        red = (lambda p: red_line(n, p)) if kind == 'line' else (lambda p: red_row(n, p))
+        coins = line_coins(n) if kind == 'line' else row_coins(n)
+        reps = [red(p) for p in real]
+        for i, p in enumerate(real):
+            cls = []
+            for q in nbrs(p):
+                r = red(q)
+                d = LAYER(q) - LAYER(p)
+                tag = ('real%d' % reps.index(r)) if r in reps else (('coin%d' % coins.index(r)) if r in coins
+                                                                       else 'dead')
+                cls.append(f"{d:+d}:{tag}")
+            print(kind, n, 'cell', i, p, ' '.join(cls))
+
+
+def lean(path):
+    """parse RefRowEval.out and compare lists, neighbour reps and next tables with this file"""
+    ok = True
+    for line in open(path):
+        line = line.strip()
+        if line.startswith('LINE ') or line.startswith('ROW '):
+            parts = line.split()
+            kind, n = parts[0].lower(), int(parts[1])
+            real = [tuple(map(int, t.split(','))) for t in parts[3].split(';')]
+            coin = [tuple(map(int, t.split(','))) for t in parts[5].split(';')]
+            nb = [[tuple(map(int, t.split(','))) for t in blk.split(';')] for blk in parts[7].split('|')]
+            if kind == 'line':
+                my_real, my_coin = line_obj(n)[0], line_coins(n)
+                red = lambda p: red_line(n, p)
+            else:
+                my_real, my_coin = row_obj(n)[0], row_coins(n)
+                red = lambda p: red_row(n, p)
+            r1 = real == my_real
+            r2 = coin == my_coin
+            r3 = all(nb[i] == [red(q) for q in nbrs(p)] for i, p in enumerate(my_real))
+            print(f"lean {kind} {n}: real list equal {r1}; coin list equal (order too) {r2}; "
+                  f"12 neighbours through red equal (oracle offsets, order too) {r3}")
+            ok &= r1 and r2 and r3
+        elif line.startswith('FULL '):
+            parts = line.split(' ', 3)
+            kind, n = parts[1], int(parts[2])
+            tab = [list(map(int, blk.split())) for blk in parts[3].split('|')]
+            V = Vessel(kind, n)
+            mism_o = mism_c = 0
+            for x in range(len(tab)):
+                for w in range(len(tab[x])):
+                    yo = V.oracle_next(x, w)[0]
+                    mism_o += tab[x][w] != yo
+                    mism_c += tab[x][w] != V.closed_form(x, w)
+            print(f"lean next table {kind} {n}: {len(tab)}x{len(tab[0])} entries; vs oracle.step {mism_o} "
+                  f"mismatches; vs closed form {mism_c}")
+            ok &= mism_o == 0 and mism_c == 0
+        elif line.startswith('BIAS'):
+            print('lean', line)
+    print('LEAN COMPARISON', 'PASS' if ok else 'FAIL')
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1]
+    if cmd == 'geom':
+        geom()
+    elif cmd in ('line', 'row'):
+        n = int(sys.argv[2])
+        s = int(sys.argv[3]) if len(sys.argv) > 3 else None
+        check(cmd, n, s)
+        negative(cmd, n)
+        array_torus(cmd, n)
+    elif cmd == 'free':
+        kind, n, s = sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+        free(kind, n, s, float(sys.argv[5]), float(sys.argv[6]))
+    elif cmd == 'lean':
+        lean(sys.argv[2])
