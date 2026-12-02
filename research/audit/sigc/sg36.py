@@ -303,14 +303,14 @@ def late(listfile, G2, sig='E', src='all_600_E.json'):
         p = next((p for p in range(1, W // 2 + 1) if all(np.array_equal(V[t], V[t - p]) for t in range(G2, G2 - W // 2, -1))), None)
         gun = 'empty' if not seq[G2][o:].any() else f'{int(seq[G2][o:].sum())} cells'
         bel = below(seq, o, G2, tb, a=-76, b=0)
-        k = ('units >= -76 of period ' + ('1, 2 or 4' if p in (1, 2, 4) else ('8 or 12' if p in (8, 12) else 'over 12')) if p else f'units >= -76: no period up to {W // 2}') \
+        k = ('units >= -76 periodic' if p else f'units >= -76: no period up to {W // 2}') \
             + '; units >= 0 ' + ('empty' if gun == 'empty' else 'not empty') + '; units -76..-1: ' + bel.split(',')[0]
         res[k] += 1; ex.setdefault(k, n); out.append(dict(n=n, period=p, gun=gun, below=bel))
     json.dump(dict(G=G2, sig=sig, rows=out), open(os.path.join(SCR, f'late_{sig}_{G2}.json'), 'w'))
     print(f'{len(todo)} guns not settled under {sig} in {src}, run to generation {G2} (train cut at unit {ulo}; units >= -76 exact; period sought over the last {W // 2} generations); {time.time() - t0_:.0f} s')
     for k, v in sorted(res.items(), key=lambda kv: -kv[1]):
         print(f'   {v:4d}  {k}   (e.g. gun {ex[k]})')
-    print('   periods over 12:', dict(sorted(Counter(r['period'] for r in out if r['period'] and r['period'] > 12).items())))
+    print('   least periods of the units >= -76:', dict(sorted(Counter(r['period'] for r in out if r['period']).items())))
 
 
 def c37(listfile, src='all_600_E.json'):

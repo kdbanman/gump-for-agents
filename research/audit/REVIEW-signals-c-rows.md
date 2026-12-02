@@ -34,7 +34,8 @@ Neither imports anything from `research/signals/` or `research/audit/signals*/`.
 | a wrong rule is noticed | `python3 validate.py wrong` (< 1 s) | B45/S34, B45/S3456, B345/S345 and the edge-sharing neighbourhood each differ from the oracle at generation 1 |
 | an object of SG36, open tube | `python3 validate.py gun` (10 s) | gun 723 on 56 units of train, E put on at generation 1: equal to `oracle.step` on the array 406 × 26 × 414, where nothing wraps (margins asserted dead), at every one of 110 generations, every cell |
 | the clock itself | `python3 validate.py line 700` (19 s) | gun 723 + 80 units + end 70 with E alone: equal to `oracle.step` (232 × 26 × 240) at every one of 700 generations: the onset (248) and more than one period (308) |
-| the same with S34 | `python3 validate.py linewrong` | differs at generation 1 |
+| the clock at a length the review did not run | `python3 validate.py line 700 96` (17 s) | N = 96: equal to `oracle.step` (264 × 26 × 272) at every one of 700 generations: the onset (312) and one period (372) |
+| the same line with S34 | `python3 validate.py linewrong` | differs at generation 1 |
 | the sparse stepper | `python3 sparse.py` (25 s) | = `oracle.step` at every generation on 8 open soups (471 to 10,371 cells, 20 generations, an array where nothing wraps); B45/S34 noticed at generation 1 on all 8; = `tube.py` on the line with E, 700 generations |
 | the exact orbits of SG36 on the oracle | `python3 sg36.py orbit` (3 s) | §1.1 |
 | the scenarios of SG41 on the oracle | `python3 sg41.py orc` (92 s) | §2: my stepper = `oracle.step` at every generation of the three scenarios (620, 90, 120) and of the four reads |
@@ -113,10 +114,12 @@ columns have the same sums.
 
 Under E, 137 guns were not settled at generation 600 (gun region or the units below not of period ≤ 12).
 `python3 sg36.py late $S/5f_39_enum7.json 2400` (4.6 min; train cut at −2,484): **all 137 are periodic on the units
-≥ −76 by generation 2,400**, with periods 5 (101 guns), 10 (29), 15, 20, 24, 30 (2), 32 and 1: remains of the gun
-that oscillate, with nothing or standing debris below. So under E every one of the 833 other guns ends, on the
-76 units below it and above, as nothing or as standing periodic remains, with no stream. (Units further down are
-not covered: the front that eats the train runs on for ever.)
+≥ −76 by generation 2,400**, with least periods 5 (101 guns), 10 (29), 30 (2), 1, 15, 20, 24 and 32: remains of the
+gun that oscillate, with nothing or standing debris below. The same for the 19 unsettled under EE
+(`... late $S/5f_39_enum7.json 2400 EE all_600_N1-EE-U.json`, 39 s: periods 32, 18 guns, and 160) and the one under
+N1 (period 36). So under each of E, N1 and EE every one of the 833 other guns ends, on the 76 units below it and
+above, as nothing or as standing periodic remains, with no stream. (Units further down are not covered: the front
+that eats the train runs on for ever.)
 
 **C ≤ 37** (`python3 sg36.py c37 $S/5f_39_enum7.json`): of the 67, under E none is restored and none fires; below
 the gun 45 leave standing remains, 20 nothing, 2 were unsettled at 600 and are among the 137. N1: 62 nothing, 5
@@ -135,7 +138,9 @@ compared); with E alone at unit 32 at generation 1 the whole array has **least p
 - odd N: 81, 83, 91, 99, 101, 119, 121;
 - outside the row's range: 40, 50, 60, 70, 76, 78, 122, 130, 160, 200, 300.
 
-No exception. 423 to 426 cells at N = 80, as the review says.
+No exception. 423 to 426 cells at N = 80, as the review says. At N = 80 and N = 96 the run is equal to
+`oracle.step` at every generation through the onset and one whole period (§0), so those two clocks are exact
+orbits on the oracle; the other lengths rest on `tube.py`.
 
 `python3 sg36.py clockguns` (30 s), N = 80, E alone: each of the **34 guns with end 70: a clock of period 308**.
 Gun 723 with the 125 caps of `wireB_caps.json` (my own mirror and alignment; for end 70 it gives the push's record
@@ -233,6 +238,10 @@ each shift −9..+1, six at +2, two at +3, eight at +5); each sent every one-cel
 healed** (550 upstream of the oscillator, 471 beside or below it), **13 destroy the oscillator**, 0 kill the gun
 with the oscillator kept, **0 listeners**. Number for number the row's and the README's (§28). 49 placements do
 not stand (43 change the oscillator, 6 leave the gun not of period 4).
+
+Beyond the row, the same scan at other lengths (`python3 sg27.py divider 12`, `20`, `24`; 3, 11, 19 s): 51, 91 and
+111 standing placements; 534, 1,694 and 2,514 gap runs; 525, 1,677 and 2,493 heal; 9, 17 and 21 destroy the
+oscillator; **0 listeners** at each. "Exhaustive for the divider at one N" can read "at N = 12, 16, 20, 24".
 
 ### 3.2 The catalogue sample
 
@@ -332,8 +341,7 @@ exists".**
 
 - **SG36.** The list of guns by an enumeration of my own (the review's `enum7.py` was re-run; the push's solver and
   the review's had already agreed on it). The 833 non-survivors further than 76 units below the gun, and under N1
-  and EE after generation 600 (1 and 19 guns not settled there; under E all were followed to 2,400). All 867 guns
-  on the oracle itself. Lines with the other 33 guns at N other than 80 and with ends other than 70 at N other than
+  and EE likewise. All 867 guns on the oracle itself. Lines with the other 33 guns at N other than 80 and with ends other than 70 at N other than
   80; ends at C = 39; lines with a gun that is not one of the 34 (the review's "with gun 4: debris"). The review's
   `where` (E, N1, EE at other places and times; E followed by holes) and the riders of S. Whether anything turns a
   changed gun back. Why these 34.
@@ -341,5 +349,5 @@ exists".**
   generations. 8b's other 22 placements and its reader b8; readers of wire C; a reader more than 30 units from the
   wall; k above 7. The final fate of the line in the three placements where its cells survive.
 - **SG27.** The producer's command itself was not re-run in full (its sample was replayed with other code instead;
-  a part of 12 placements was run both ways). `divgap.py` at N other than 16. Everything listed under "what the
-  samples cover" above.
+  a part of 12 placements was run both ways). The divider at N other than 12, 16, 20, 24 and with gaps other than
+  the one-cell hole. Everything listed under "what the samples cover" above.
