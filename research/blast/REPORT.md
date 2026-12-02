@@ -1158,8 +1158,8 @@ means checked by Lean's kernel (`sh research/blast/lean/check.sh --mathlib`, res
   compared every (state, coin pattern) pair of the four certified skins and 120 random pairs on each of twelve larger
   skins with `reference/oracle.py` (38,880 pairs, 0 differences; a mutant differs on 10,914). Four certified rates at coin bias 21/50 (thin wrapped face, d = 1, 2, 3: ln τ in
   (0.9105163793, …94), (0.7879116403, …04), (0.9068830454, …55); hull face R = 1: (0.5991114581, …82)); the firewall
-  chain on the thin wrapped face at d = 4, ln τ in (2.6422407461, 2.6422407462); every certified digit inside the
-  referee's own 30-digit values. On every hull face of odd R ≥ 5 the dominant λ is exactly 1 from depth four on: a
+  chain on the thin wrapped face at d = 4, ln τ in (2.6422407461, 2.6422407462); the four rates' certified digits agree
+  with the referee's own 30-digit values, and its own value of the firewall rate lies inside. On every hull face of odd R ≥ 5 the dominant λ is exactly 1 from depth four on: a
   hexagon ring in the face over three dead layers is fixed by every coin pattern for every d ≥ 4 (`ofHull_lambda_one`),
   and so is the cube at the hull's vertex with the layer under the face alive, which keeps even the chain killed at
   "face dead or band dead" at λ = 1 (`ofHull4_fw_lambda_one`, d = 4; found independently by the referee, D2, checked
