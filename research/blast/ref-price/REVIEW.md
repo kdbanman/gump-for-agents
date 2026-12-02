@@ -359,7 +359,9 @@ literal four-layer skin over gump-density coins lives longer than gump at 63 cel
 - A7 at 84 cells (17.660 ± 0.058 by RESTART, coins 0.02) and its fate-leverage table; the coin scan at 63 cells beyond
   dead, full and 0.4157.
 - My 63-cell gump runs sit at 13.650 ± 0.006, 2.6 σ above the anchor 13.633 ± 0.001 (their CPU runs 13.631–13.639,
-  ffs2 13.646–13.659); not resolved. At 45 cells mine is 9.8173 ± 0.0035 against 9.819.
+  ffs2 13.646–13.659); not resolved. At 45 cells mine is 9.8173 ± 0.0035 against 9.819. At 30 cells mine is 6.786 ± 0.003 against
+  their `pk` 6.797 ± 0.002 and the anchor 6.804 (lives there end mostly before age 200; protocol details such as ties
+  and settled lanes matter at that size); not resolved, not used.
 - An AddressSanitizer/UBSan build of `hp.c` ran 30,000 generations at 63 cells clean (not part of any result).
 - The settled-lane guard sees periods ≤ 256 (≤ 64 in the tight runs); longer cycles are bounded only by the
   age-resolved exposure (63-cell dead floor: hazard flat from age 200 to > 200,000; truncating lives at any age from
