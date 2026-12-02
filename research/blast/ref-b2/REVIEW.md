@@ -12,7 +12,7 @@ proofs, not from the authors' code. Commands run from `research/blast/ref-b2/`; 
 |---|---|
 | b2free Theorem 1 (line, ρ1²ρ2 ≥ 4/5) | **correct as stated** for the closed-form chain, every L ≥ 3 [proved; every step re-derived; Lemmas 2–3 checked exhaustively]. Named repair to its *identification with gump* at L = 4 (defect F1). |
 | b2free Theorem 1′ | **correct**; all six certificates valid in exact rationals. The method reaches ε < (√2 − 1)/2 = 0.20711, not only 1/5 (remark F-R1). |
-| b2free Theorem 2 (row, shared coins) | **correct as stated** for the chain [proved; (0) and the domination re-derived; sharing pattern re-derived from the oracle]. |
+| b2free Theorem 2 (row, shared coins) | **correct as stated** for the chain [proved; (0) and the domination re-derived; sharing pattern re-derived from the oracle]. Not a statement about a hull face's edge row (F-R4). |
 | b2free Corollary 7 | **correct as stated**; satisfiable by a real event only trivially (F-R2). |
 | b2free Proposition 6 | **correct as stated** (it excludes one comparison, not all). |
 | b2free §8 "line threshold between 0.66 and 0.70" | **overclaim** (defect F2): [conjectured]. |
@@ -71,6 +71,13 @@ exponential lifetime for ε < 0.20711; the author's "no certificate for ε ≥ 0
 O(J, n) = "site open", (O′) is (O) and (I) holds with ε̃ = ε directly; the residue-class route costs ε → ε^{1/3}
 (124/125 instead of 4/5). The conclusion is 1.116 at N = 3 (empty), 12.2 at N = 6, 146.7 at N = 9 (`python3 cert.py`).
 For a face with ≥ 3 in-layer neighbours no block event with "whatever the rest of the state" is exhibited anywhere.
+
+**F-R4. The row is not the hull's edge row.** README and §0 call R_L "the row that runs along an edge of a hull
+face". On the octahedral hull |x| + |y| + |z| ≤ R, the edge row of the face x + y + z = R (cells with z = 0) has two of
+its three cells beneath (the ones at z = −1 and z = −2, among them every shared one) on the adjacent face's own
+layer x + y − z = R (R = 9: `(1,8,0)` → `(1,6,−2)`, `(0,8,−1)`; `(2,7,0)`, `(3,6,0)` share `(2,6,−1)`; command in
+the list at the end). On a hull they are live cells of the other face, not coins. Theorem 2 is about fresh coins;
+the phrase is description, not a claim of the theorem, but it should not be read as one.
 
 **F-R3. Where the bounds are tight.** For gump's line and row chains the "every t" bound is extremely loose:
 max_t P_full(T = t) / ((2ε)^L(1 + L/4)) ≤ 1.3·10⁻⁷ over L = 3…12 at the four threshold densities
@@ -132,7 +139,8 @@ ln τ ≥ (ln x/2u)L − 3 ln L − C) is **proved**. Steps re-derived:
 | Theorem B against exact independent closures | `python3 vB.py chain n ε 60`, n = 4, 6, 8 | ratio truth/bound ≤ 0.028 |
 | x(ε) quoted in §4 | `python3 vB.py x` | 17.56, 10.60, 4.000, 2.778; φ⁻⁵ = 0.09017 |
 | tube (1,1) neighbour lists from `oracle.offsets` | `python3 tubegame.py nb` | identical to §1 |
-| Proposition L, independent float code | `python3 tubegame.py game 40` (26 s) | V_t(x_X) = 0.2938388, 0.6458411, 0.8273405, 0.9159701, 0.9591082, 0.9801008, 0.9932448, 0.9988841 at t = 4, 8, …, 40: each 1–2·10⁻⁶ below the stated upper bound (`data/tubegame.txt`) |
+| Proposition L, independent float code | `python3 tubegame.py game 40` (26 s) | V_t(x_X) = 0.2938388, 0.6458411, 0.8273405, 0.9159701, 0.9591082, 0.9801008, 0.9932448, 0.9988841 at t = 4, 8, …, 40: each 1–2·10⁻⁶ below the stated upper bound |
+| §6 (ii) / README 4: the optimal adversary at 12 cells | `python3 tubegame.py game 30` (`data/tubegame.txt`) | from the best start P(empty at T = 10) = 0.684140 (stated 0.684); decay rate of 1 − V_t at t = 30: 0.180 per generation, i.e. hazard 1 − e^{−0.180} = 0.165 (stated 0.165; §2's "0.18" is the same number as a rate) |
 
 ### Remarks on S and its margin
 
@@ -181,9 +189,10 @@ units: vacuous below 128 units (384 cells) (command in the list at the end).
 | Lemma P deterministic part, exhaustive: minimal K′, (c1), no holes, K′ ∩ A determined by A, ℓ_A ≤ 10k_A + 6d_0 − 2\|A∩D\| + 2, ℓ_A ≤ 14k_A, Σk_A ≥ min(\|D\|, n/2) | `python3 lemmaP.py n t`, (n, t) = (3, 2), (3, 4), (3, 6), (4, 2), (4, 3), (4, 4), (5, 2), (5, 3), (6, 2) | 37,573 bad instances in all, 0 violations; largest ℓ_A/k_A = 6.0 (`data/lemmaP.txt`) |
 | the same at the lemma's s_1 = 8n (all three cases, ℓ_A ≤ 14k_A claimed for every A) | `python3 lemmaP.py rand n N seed` (closures i.i.d. at wet sites; almost all case E), n = 4, 6, 8, 10; `python3 lemmaP.py wall n N seed` (a block of columns closed at every wet site: case N, with components reaching level 0), n = 6, 8, 10, 12 | `data/lemmaP_rand.txt` |
 
+| §2 table: ln τ and the best return-set certificate, 9 and 12 cells (exact) | `python3 facecheck.py 1 1 3 6`; `python3 facecheck.py 2 0 2 3` (face graph from `oracle.offsets`, peeling) | ln τ = 2.6946 and 3.9818; certified 1.081, 1.626, 1.791, 1.948, 2.052, 2.131 (9 cells, T = 1…6) and 1.546, 2.163, 2.488 (12 cells, T = 1…3): identical to the table (`data/facecheck.txt`) |
+
 Not checked: (PF) itself (quoted from Kesten); the circuit count 2·3^ℓ (the standard non-reversing-walk bound is
-4·3^{ℓ−1}, smaller); N1 numerically beyond the author's own direction checks; `peel.py`'s table; §5 and §7
-(conjectured / measured, not part of any theorem).
+4·3^{ℓ−1}, smaller); the 12-cell table at T = 4…6; §5 and §7 (conjectured / measured, not part of any theorem).
 
 ---
 
@@ -191,6 +200,7 @@ Not checked: (PF) itself (quoted from Kesten); the circuit count 2·3^ℓ (the s
 
 - F-R1: `python3 cert.py range` (analytic maximum, grid bisection, best rates); `python3 cert.py` (exact-rational
   witnesses 41/200, 199/1000, 201/1000).
+- F-R4: `python3 -c "import sys; sys.path.insert(0,'../../../reference'); import oracle; R=9; row=[(x,R-x,0) for x in range(R+1) if (x%2)+((R-x)%2)==1]; [print(p, [tuple(p[i]+o[i] for i in range(3)) for o in oracle.offsets([i for i in range(3) if p[i]%2][0]) if sum(o)<0]) for p in row[1:4]]"`
 - T-R3: `python3 -c "import math, vB; x=vB.xof(0.044); print(x, [round(n*math.log(x)-math.log(4*(n+1))+math.log(90)-math.log(math.log(2)+3*32*n*(16*n+5)*math.log(31250/2541)),2) for n in range(2,6)])"`.
 
 ## Not checked (all three)
