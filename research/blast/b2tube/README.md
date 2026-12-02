@@ -10,7 +10,7 @@ statement S(u, T, H, ε), an unconditional logarithmic bound, and the evidence f
 stated. `PROOF2.md` (second part) shows that **no coin density lets an exactly solvable block (12 or 18 cells)
 satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9** (Theorem B*, not refereed).
 
-## Second part (`PROOF2.md`; results 7–11)
+## Second part (`PROOF2.md`; results 7–12)
 
 7. **[computed, float64] 12-cell blocks fail at every coin density scanned.** The necessary value
    nec(2, T) = min over half-states h of the worst T-step probability that some half is empty (a lower bound for
@@ -40,6 +40,12 @@ satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9*
 11. **[proved given the literature value p_c^site ≈ 0.7055] The ceiling of the method:** no lemma with Theorem B's
    hypothesis can work above ε ≈ 0.2945 (independent closures are subcritical there); 12-cell blocks are excluded
    for every such lemma.
+
+12. **[measured] Under the threshold 0.135 the block size is u ≈ 12.** `blockmc2.py` with the predecessor's
+   score-based H and four outsides: worst re-measured failure 0.31 ± 0.01 at u = 8, **0.185 ± 0.009 at u = 10**
+   (S refuted there for these H), 0.103 ± 0.007 at u = 12 (not excluded). `python3 blockmc2.py 10 50 5 1.5 120 150
+   41 core dead,greedy,tr:kill-dead,tr:pop-copy`; `… 8 40 4 1.5 120 150 42 …` (`data/mc_u10_trained.txt`,
+   `data/mc_u8_trained.txt`). Lower bounds on the game value only.
 
 ## Results (first part, `PROOF.md`)
 
@@ -126,7 +132,8 @@ F1 right (0.11 per unit, forecast < 0.25). F2 right (≥ 0.07, forecast < 0.15; 
 F3 wrong (no count-based H at u ≤ 12 came below 0.09: 0.21–0.34 at u = 8; with score-based H 0.10 at u = 12).
 F4 wrong. F5 right (0.39–0.72 at u = 4). F6 right at 12 cells, not 18 as written (factor 14 over the best fixed
 outside at T = 10; the 18-cell game was not run). 4 of 6. Second part: G1 wrong (no density near 0.09: 0.328),
-G2 wrong, G3 not scorable, G4 right for T ≤ 8. 1 of 3.
+G2 wrong, G3 not scorable, G4 right for T ≤ 8; G5 wrong (u = 10: 0.185, forecast below 0.135 at p = 0.55), G6
+right (u = 8: 0.31 > 0.135). 2 of 5.
 
 ## Files
 

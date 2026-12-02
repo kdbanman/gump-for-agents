@@ -204,10 +204,18 @@ gives birth, it keeps 52, 63, 63 of the 63 non-empty half-states at ε = 10⁻�
 
 **Other girths.** The 120° rotation of the face lattice maps E1 ↦ E2 − E1, E2 ↦ −E1, so (a, b) ↦ (−a−b, a): it sends
 the circumference (1,1) to (−2, 1), so (2,−1),(0,L) is the tube (1,1),(0,2L) with units paired (its 12-cell game
-is the one above), and (1,−1) ↦ (0,1) ~ (1,0) is the girth-one tube. Every other tube of `geom.torus` has at least
+is the one above: `python3 game18.py nec 2 -1 6 0.6 0.5 2` and `python3 game18.py nec 4 1 6 0.6 0.5` print the same
+lo, nec, hi to all digits, `data/iso_2m1.txt`), and (1,−1) ↦ (0,1) ~ (1,0) is the girth-one tube. Every other tube of `geom.torus` has at least
 6 cells per unit; at the smallest admissible block (u = range) its blocks have ≥ 12 cells with ≥ 5 exposed on each
 side ((2,1): range 2, so u ≥ 2 and blocks of 24 cells; (3,0), (3,−1): 18-cell blocks with 15 exposed cells).
 Nothing smaller than (1,1) exposes fewer cells per block of a given size except the girth-one tube.
+
+**Where the Monte Carlo now puts the block size [measured; lower bounds on the game value only].** With the
+threshold 0.135 of Theorem B** and the predecessor's score-based H and four outsides (dead, greedy, two trained
+12-cell players; `blockmc2.py`, worst start re-measured with 2000 fresh replicas): u = 8 (48 cells, T = 40, θ = 4):
+0.31 ± 0.01 (`data/mc_u8_trained.txt`); u = 10 (60 cells, T = 50, θ = 5): **0.185 ± 0.009**
+(`data/mc_u10_trained.txt`); u = 12: 0.103 ± 0.007 (`data/mc_u12_trained.txt`). So S with these H is refuted at
+u ≤ 10 and not excluded at u = 12; the target block size for any certificate is u ≈ 12 (72 cells), not 14–16.
 
 ## 5. The alternatives named in the brief
 

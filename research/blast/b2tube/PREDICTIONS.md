@@ -53,3 +53,7 @@ Scan: `python3 game2.py scan 4 1 Tmax rho1,... rho2,...` (12-cell game, u = 2, f
 PROOF.md §6; worst re-measured with 2000 fresh replicas).
 - G5 (p = 0.55): at u = 10, T = 50, theta = 5 the worst re-measured failure is below 0.135.
 - G6 (p = 0.75): at u = 8, T = 40, theta = 4 the worst re-measured failure is above 0.135.
+
+### Scores of G5-G6 (06:40 UTC)
+- G5 wrong: u = 10 worst re-measured 0.185 +- 0.009 (`data/mc_u10_trained.txt`), above 0.135.
+- G6 right: u = 8 worst re-measured 0.31 +- 0.01 (`data/mc_u8_trained.txt`).
