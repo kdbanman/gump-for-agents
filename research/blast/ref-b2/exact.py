@@ -203,20 +203,23 @@ def lemma3_all_t(kind, args, L, tmax):
     return worst[0]
 
 
-def qsd(kind, args, L, iters=20000, tol=1e-15):
+def qsd(kind, args, L, iters=20000, rtol=1e-13):
+    """power iteration from the full state; stops when the killing rate mu.kill has changed by < rtol (relative)
+    over 50 consecutive iterations (a criterion on the L1 change of mu does NOT control the tiny components that
+    dominate mu.kill at high density)."""
     K = kernel(kind, args, L)
     kill = K[1:, 0].copy()
     Q = K[1:, 1:]
-    mu = np.ones(Q.shape[0]) / Q.shape[0]
+    mu = np.zeros(Q.shape[0]); mu[-1] = 1.0
+    hist = []
     for it in range(iters):
         nu = mu @ Q
         nu /= nu.sum()
-        if np.abs(nu - mu).sum() < tol:
-            mu = nu
-            break
         mu = nu
-    one_minus_lam = float(mu @ kill)
-    return -math.log(one_minus_lam), it
+        hist.append(float(mu @ kill))
+        if it > 60 and all(abs(hist[-1] - h) <= rtol * hist[-1] for h in hist[-50:]):
+            break
+    return -math.log(hist[-1]), it
 
 
 def cmd_tau(kind, args, Lmin, Lmax):

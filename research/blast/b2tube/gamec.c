@@ -37,10 +37,11 @@ static unsigned char *codes;   /* codes[x * n + i] = 7 * x_i + k_i (in-segment c
 static double *Vout;
 static double *Lvec, *Rvec, *T1;
 
+static uint64_t pow14L;
 static void leaf(int64_t lo, int64_t hi) {
     const double *W = buf[nI];
     int SL = 1 << nL, SR = 1 << nR;
-    uint64_t prevk2 = ~(uint64_t)0; double prevv = 0;
+    uint64_t prevk2 = ~(uint64_t)0, prevR = ~(uint64_t)0; double prevv = 0;
     for (int64_t t = lo; t < hi; t++) {
         int64_t x = its[t].x;
         if (its[t].k2 == prevk2) { Vout[x] = prevv; continue; }
@@ -53,22 +54,26 @@ static void leaf(int64_t lo, int64_t hi) {
                 for (int y = 0; y < SL; y++) v[y] *= ((y >> j) & 1) ? p : 1.0 - p;
             }
         }
-        for (int a = 0; a < nAR; a++) {
-            double *v = Rvec + a * SR;
-            for (int y = 0; y < SR; y++) v[y] = 1.0;
-            for (int j = 0; j < nR; j++) {
-                int c = cx[Rc[j]]; double p = tab[c + incR[a * nR + j]];
-                for (int y = 0; y < SR; y++) v[y] *= ((y >> j) & 1) ? p : 1.0 - p;
+        uint64_t rk = its[t].k2 / pow14L;          /* the right exposed cells' codes */
+        if (rk != prevR) {
+            for (int a = 0; a < nAR; a++) {
+                double *v = Rvec + a * SR;
+                for (int y = 0; y < SR; y++) v[y] = 1.0;
+                for (int j = 0; j < nR; j++) {
+                    int c = cx[Rc[j]]; double p = tab[c + incR[a * nR + j]];
+                    for (int y = 0; y < SR; y++) v[y] *= ((y >> j) & 1) ? p : 1.0 - p;
+                }
             }
-        }
-        /* T1[aR][yL] = sum_yR Rvec[aR][yR] W[yL + (yR << nL)] */
-        for (int a = 0; a < nAR; a++) {
-            double *t1 = T1 + a * SL;
-            for (int y = 0; y < SL; y++) t1[y] = 0;
-            for (int yr = 0; yr < SR; yr++) {
-                double r = Rvec[a * SR + yr]; const double *w = W + (yr << nL);
-                for (int y = 0; y < SL; y++) t1[y] += r * w[y];
+            /* T1[aR][yL] = sum_yR Rvec[aR][yR] W[yL + (yR << nL)] */
+            for (int a = 0; a < nAR; a++) {
+                double *t1 = T1 + a * SL;
+                for (int y = 0; y < SL; y++) t1[y] = 0;
+                for (int yr = 0; yr < SR; yr++) {
+                    double r = Rvec[a * SR + yr]; const double *w = W + (yr << nL);
+                    for (int y = 0; y < SL; y++) t1[y] += r * w[y];
+                }
             }
+            prevR = rk;
         }
         double best = 0;
         for (int ar = 0; ar < nAR; ar++)
@@ -134,6 +139,7 @@ int step(int n_, int nL_, int nR_, int nI_, const int *Lc_, const int *Rc_, cons
     }
     Lvec = malloc(sizeof(double) * nAL << nL); Rvec = malloc(sizeof(double) * nAR << nR);
     T1 = malloc(sizeof(double) * nAR << nL);
+    pow14L = 1; for (int j = 0; j < nL; j++) pow14L *= 14;
     walk(0, 0, N);
     for (int l = 0; l <= nI; l++) free(buf[l]);
     free(buf); free(codes); free(its); free(Lvec); free(Rvec); free(T1);
