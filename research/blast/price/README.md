@@ -9,7 +9,7 @@ follows ("The predecessor's account"), its numbers unchanged.
 ## Headline (successor)
 
 The hull face's price per cell is the price of its one-generation population law, V = ramp + thin − finite steps,
-plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.1244 − 0.004 = 0.2116 ± 0.0008, drift
+plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.1369 − 0.0167 = 0.2116 ± 0.0008, drift
 0.005, total 0.2166 = gump's slope. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
 living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2138/0.2160 and is low in level by one size step's
 drift (0.14). The drift on the hull is the rim leaving the thin face (shown 45 → 63). Rimmed against wrapped: the
@@ -29,13 +29,15 @@ thin face against a cheaper ramp), the rest in opposite drifts; why the laws dif
    large step, not a ladder).
 2. **Where the hull face's constant comes from, in numbers [measured; two seeds at 84 cells, one elsewhere].** The law
    of the 84-cell face (two long runs, 313 deaths, pooled ln τ 18.18 ± 0.06) is worth **V = 0.2116 ± 0.0008** per cell
-   (fixed-law slope 84 → 108; seeds 0.2125, 0.2109; 0.2124 at 108 → 135) = ramp 0.0914 (the living state's pull
-   back, θ = 0.09 at x = 0.5 to 0.49 at 0.25; converged: 0.089, 0.0914, 0.091, 0.091 at 63, 84, 108, 135 cells) + thin
-   0.1244 (the ruin of a thin face that multiplies: g ≈ 1.20–1.22 next-generation cells per live cell with variance
-   w ≈ 0.77–0.80, θ ≈ 2(g − 1)/w ≈ 0.57–0.61 per live cell lost; both seeds give 0.0914 and 0.1244 to four digits)
-   − 0.004 (finite steps: a fall is one large step, not a ladder). **Gump's slope 84 → 108, 0.2166, = 0.2116 + a
-   drift of 0.005; 63 → 84, 0.2147, = 0.2061 + 0.0086.** The laws of the 45-, 63-, 84-cell faces are worth 0.2046,
-   0.2096, 0.2124 (slopes 108 → 135).
+   (fixed-law slope 84 → 108; seeds 0.2125, 0.2109; 0.2124 at 108 → 135). In slope terms (`fx.py account f13:11`):
+   **V = ladder 0.2283 − finite steps 0.0167**, the ladder price being ∫Θ(x)dx, the sum of the Cramér roots over the
+   density, = **ramp 0.0914** (x ≥ 0.25: the living state's pull back, θ = 0.09 at x = 0.5 to 0.51 at 0.25; converged:
+   0.089, 0.0914, 0.0913, 0.091 at 63, 84, 108, 135 cells) **+ thin 0.1369** (x < 0.25: the ruin of a thin face that
+   multiplies, g ≈ 1.20–1.22 next-generation cells per live cell with variance w ≈ 0.77–0.80, θ ≈ 0.57–0.61 per live
+   cell lost); the finite-step loss is what a path saves by taking large steps (a fall) instead of a ladder of small
+   ones. (At the face's own size the rows p ≤ 5 take a further constant ≈ 1.05 nats: Σθ/A = 0.0914 + 0.1244 = 0.2158
+   at 84 cells.) **Gump's slope 84 → 108, 0.2166, = V 0.2116 + a drift of 0.005; 63 → 84, 0.2147, = 0.2061 + 0.0086.**
+   The laws of the 45-, 63-, 84-cell faces are worth 0.2046, 0.2096, 0.2124 (slopes 108 → 135).
 3. **Predictions, frozen before computing (rule P = the drift set to zero: the thin rows of the next smaller face).**
    P84 = **17.974** (gump 18.141 ± 0.005: −0.167); P108 = **23.091** (gump 23.3392 ± 0.0099: −0.248); **slope
    (P108 − P84)/24 = 0.2132 against gump's 0.2166: within 0.01 (forecast 40%: true; off by −0.0034)**. From the
@@ -81,7 +83,10 @@ thin face against a cheaper ramp), the rest in opposite drifts; why the laws dif
    low by 0.006 on the wrapped faces, whose deficit grows from 84 to 108 cells (the 108-cell target is another lattice,
    (6,0),(0,6), whose ramp is lower; the hull's deficit stays at 0.14). **Laws at equal size, seeds pooled:**
    V(hull 84) − V(wrapped 84) = 0.2116 − 0.2079 = **0.0037** (84 → 108; the seeds give 0.0051 and 0.0018, forecast 64
-   false) and 0.2124 − 0.2106 = 0.0018 (108 → 135): about half of gump's 0.0079; the rest is the drift.
+   false) and 0.2124 − 0.2106 = 0.0018 (108 → 135): about half of gump's 0.0079; the rest is the drift. **In the
+   accounting of item 2 (`fx.py account f13:11 g84:w63`) the half that is in the laws is the wrapped face's big steps:**
+   ladder prices 0.2283 (hull) against 0.2301 (wrapped), equal to 0.002, but the wrapped law loses 0.0222 to finite
+   steps against the hull's 0.0167 — its crash (the predecessor's boom and bust) is one large step.
    The prices of the laws at equal area are close: V = 0.2061/0.2082/0.2096 (hull 63) against 0.2013/0.2059/0.2072
    (wrapped (1,4),(0,21)) over 63→84/84→108/108→135; at 84 cells 0.2116/0.2124 against 0.2079/0.2106 ((1,4),(0,28),
    two seeds of 6,000,000 generations, ln τ 17.48 ± 0.08 and 17.60 ± 0.08; seed scatter of V ± 0.0009). The near equality is a cancellation of two large opposite differences
