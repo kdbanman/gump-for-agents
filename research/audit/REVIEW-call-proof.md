@@ -134,7 +134,7 @@ direct runs of F reach 46. No off-by-one found.
 - Not in it: that V_k is the standing store up to 28 (lemma S; its `collar` test compares with `[W, step W]`
   alternately, which presupposes period 2 and would fail without it only near the ends); the path at odd generations
   after 124. Its docstring points to "section 2" of the review; the proof is in section 3.
-- Re-run here: `python3 proof9.py` from `research/audit/signals9/`: ALL PASS, 37 PASS lines (105 s).
+- Re-run here: `python3 proof9.py` from `research/audit/signals9/`: ALL PASS, 36 PASS lines (105 s).
 
 ## 3 Base facts by my own code
 
@@ -157,7 +157,7 @@ units before the first letter, capR after the last). Nothing else.
 
 Beyond that, cp equals `oracle.step` at every generation of the 19 whole-call runs of section 4.
 
-`python3 base.py` (8 s, ALL PASS, 53 PASS lines; parts `S A B C D E F G H`; output in `out/base_all.txt`):
+`python3 base.py` (8 s, ALL PASS, 52 PASS lines; parts `S A B C D E F G H`; output in `out/base_all.txt`):
 
 | part | fact | result |
 |---|---|---|

@@ -11,6 +11,7 @@
 4  a wrong rule (B45/S34, B4/S345, a missing neighbour) is noticed by the same comparison.
 5  the objects of the proof on the oracle: X_3 (store d^3 f, line, CALL) 0..110 on a rectangular array in which nothing
    wraps (masks by oracle.masks' formula for the array's shape), cp = oracle.step at every generation.
+6  V_12 and V_13 (the orbits the seam is searched in and glued to), 0..124, the same way.
 """
 import sys, os, time
 import numpy as np
@@ -100,5 +101,19 @@ if __name__ == '__main__':
         if t < 110:
             b.step()
     T.say(not bad, f'5  X_3 (capped wire 7^30 ddd f 7^8, line, CALL; {len(start)} cells) on the oracle, array {b.shape}: cp = oracle.step at every generation 0..110; bad: {bad}')
+    # 6: the seam's own orbits, V_12 and V_13 (wire alone, E1 made live in the state of generation 29), on the oracle
+    for k in (12, 13):
+        wc, first, last = cp.store(k, 62, 14)
+        mine = cp.orbit(wc, 124, events={cp.T0: [cp.E1]})
+        b = cp.Box(wc | {cp.E1}); b.h[tuple(cp.E1[a] - b.org[a] for a in range(3))] = 0     # room for E1; dead until 29
+        bad = []
+        for t in range(125):
+            if t == cp.T0:
+                b.set(cp.E1)
+            if b.cells() != mine[t]:
+                bad.append(t); break
+            if t < 124:
+                b.step()
+        T.say(not bad, f'6  V_{k} (capped wire 7^62 d^{k} f 7^14, E1 made live at 29) on the oracle, array {b.shape}: cp = oracle.step at every generation 0..124; bad: {bad}')
     print(f'{time.time() - t0:.0f} s')
     sys.exit(T.end())
