@@ -22,8 +22,10 @@
  * exposure generation of a life) and CENS[p] (population of a face at the generation its life ended by another face's
  * death, p >= 1), so the boundary identity of a chain built from H can be checked exactly.
  *
- * Settled-lane guard: every 2048 generations each lane's real cells are hashed (64 independent random parities) at t0
- * and compared with the hashes at t0+1 .. t0+256. A match = the real cells repeat with period <= 256. For gump, dead
+ * Settled-lane guard: every CHK = 2048 generations (env HP_CHK) each lane's real cells are hashed (64 independent random
+ * parities) at t0 and compared with the hashes at t0+1 .. t0+PER, PER = 256 (env HP_PER). A match = the real cells repeat
+ * with period <= PER. SETTLEDEXPO: counted exposure of settled lanes since t0 (the lane was on its cycle by then) and
+ * since the previous check (it was not on it before), so LNTAU0 with only the cycling exposure removed is bracketed. For gump, dead
  * and full floors the system is deterministic, so a match means periodic forever: the lane is counted as SETTLED,
  * its exposure since age 200 is reported (SETEXPO) and the lane is re-seeded (not counted as a death). For coin floors
  * a match is only reported (REPEAT), the lane is left alone. env HP_NOGUARD=1: never re-seed (as rs.c), only report.
@@ -212,7 +214,8 @@ int main(int argc, char **argv) {
     static double H[MAXA][MAXA], H0[MAXA][MAXA], START[MAXA], CENS[MAXA], START0[MAXA], CENS0[MAXA];
     static int age[NL], F[8][NL], prevF[8][NL];
     static u64 h0[NL]; static int rep[NL];
-    double expo = 0, deaths[8] = {0}, deathsall = 0, ties = 0, lives = 0, settled = 0, setexpo = 0, repeats = 0, repeat2 = 0;
+    double expo = 0, deaths[8] = {0}, deathsall = 0, ties = 0, lives = 0, settled = 0, setexpo = 0, repeats = 0, repeat2 = 0, setlo = 0, sethi = 0;
+    long CHK = getenv("HP_CHK") ? atol(getenv("HP_CHK")) : 2048, PER = getenv("HP_PER") ? atol(getenv("HP_PER")) : 256;
     double setface0 = 0;
     static int lastrep[NL];
 #define NBA 3000
@@ -222,9 +225,9 @@ int main(int argc, char **argv) {
     for (long g = 1; g <= G; g++) {
         setfloor(); step();
         for (int f = 0; f < 8; f++) counts(fcell[f], fn[f], F[f]);
-        long ph = g % 2048;
+        long ph = g % CHK;
         if (ph == 0) { hashes(h0); memset(rep, 0, sizeof rep); }
-        else if (ph <= 256) {
+        else if (ph <= PER) {
             static u64 hc[NL]; hashes(hc);
             for (int l = 0; l < NL; l++) if (!rep[l] && hc[l] == h0[l] && age[l] > ph) rep[l] = (int)ph;
         }
@@ -245,12 +248,15 @@ int main(int argc, char **argv) {
                 if (n0 > 1) ties += 1;
             }
             int settle = 0;
-            if (!any && ph == 256 && rep[l]) {
-                if (fmode == 3 || noguard) { repeats += 1; if (lastrep[l] == (int)(g / 2048)) repeat2 += 1; lastrep[l] = (int)(g / 2048) + 1; }
+            if (!any && ph == PER && rep[l]) {
+                if (fmode == 3 || noguard) { repeats += 1; if (lastrep[l] == (int)(g / CHK)) repeat2 += 1; lastrep[l] = (int)(g / CHK) + 1; }
                 else settle = 1;
             }
             if (settle) {
                 settled += 1; if (age[l] > 200) setexpo += age[l] - 200;
+                { long a0 = age[l] - PER, a1 = age[l] - PER - CHK;          /* age at t0, at the previous check */
+                  setlo += age[l] - (a0 > 200 ? a0 : 200) > 0 ? age[l] - (a0 > 200 ? a0 : 200) : 0;
+                  sethi += age[l] - (a1 > 200 ? a1 : 200) > 0 ? age[l] - (a1 > 200 ? a1 : 200) : 0; }
                 setface0 += F[0][l];
                 if (cnt) for (int f = 0; f < 8; f++) { int p = F[f][l]; CENS[p] += 1; if (f == 0) CENS0[p] += 1; }
             }
@@ -261,6 +267,7 @@ int main(int argc, char **argv) {
             double d0 = deaths[0];
             fprintf(fo, "R %d A %d NC %d nfloor %d D0 %d DO %d floor %s seed %s gens %ld expo %.0f deaths0 %.0f deathsall %.0f ties %.0f lives %.0f settled %.0f setexpo %.0f setface0sum %.0f repeats %.0f repeat2 %.0f maxage %ld\n",
                     R, A, NC, nfloor, D0, DO, argv[5], argv[3], g, expo, d0, deathsall, ties, lives, settled, setexpo, setface0, repeats, repeat2, maxage);
+            fprintf(fo, "SETTLEDEXPO since_cycle_seen %.0f since_previous_check %.0f  LNTAU0_cycles_removed %.5f .. %.5f\n", setlo, sethi, log((expo - setlo) / d0), log((expo - sethi) / d0));
             fprintf(fo, "LNTAU0 %.5f err %.5f  LNTAU8 %.5f err %.5f  LNTAU8_settledexcluded(already) \n", log(expo / d0), 1 / sqrt(d0), log(8 * expo / deathsall), 1 / sqrt(deathsall));
             fprintf(fo, "DEATHS"); for (int f = 0; f < 8; f++) fprintf(fo, " %.0f", deaths[f]); fprintf(fo, "\n");
             fprintf(fo, "START"); for (int p = 0; p <= A; p++) fprintf(fo, " %.0f", START[p]); fprintf(fo, "\n");
