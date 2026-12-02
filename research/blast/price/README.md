@@ -179,9 +179,8 @@ rows were not reached (28 deaths), so the tube's discount is not decomposed.
 
 ## Scores of `PREDICTIONS.md` (39 items; the block headers' clock times run 1–2 minutes ahead of the commits)
 
-Block 1: 1 false (17.42), 2 false (21.88), 3 false (0.186), 4 false (12.73 at 63; 8.64 at 45), 5 false, 6 void (the
-cost as I defined it, −ln K, is dominated by normalisation: 0.44 A; relative to the mode it is 0.2019 A at 63 cells,
-within 0.015 and BELOW ln τ / A, so the second clause is false too), 7 false as defined (creeping path of 15 steps),
+Block 1: 1 false (17.42), 2 false (21.88), 3 false (0.186), 4 false (12.73 at 63; 8.64 at 45), 5 false, 6 false as defined (the cost −ln K is dominated by normalisation: 0.44 A; its second clause true as
+defined; with the cost relative to the row's mode it is 0.2019 A at 63 cells, not within 0.01 and below ln τ / A), 7 false as defined (creeping path of 15 steps),
 8 true (17.83 against 17.42), 9 true (13.640), 10 false for 30 cells (k = 5, 6: 27%, 43%), true for 45 against 63,
 11 true (0.4705, 0.5008; tangent below by 0.043, 0.023). Block 2: 12 true (0.2086; "within 0.01"), 13 false
 (0.1945, 0.2086), second clause true, 14 false (1.05 and 0.49), 15 true at 0.25 (18.01), false at 0.10, 16 false
@@ -194,7 +193,7 @@ Blocks 3 and 5–7 at 108 and 135 cells: 20 false (22.488, −0.85), 21 false (0
 within 0.20, below: true; 30 false by 0.0016 (0.2050); 31 false (0.013 at x = 0.25; 0.001–0.002 at 0.30–0.40);
 32 true, true (0.4149, 0.4091). Block 6: 33 false (22.587), 34 false (22.99). Block 7: 37 false at 108 (0.4676 for
 0.460 ± 0.006), not measurable at 135 (rows end at x = 0.741); 38 open (and item 4 above withdrew its argument: the
-two routes do not cross as I wrote there). Count of clauses decided: 24 true, 33 false.
+two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34 false.
 
 ## What a referee should re-measure first
 

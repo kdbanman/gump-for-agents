@@ -22,6 +22,7 @@ give P(D_t = Z_n, D_{t-1} != Z_n) <= eps^n + n x^-n K, K = c2 g'/(1 - c2 g').
     python3 verifyB2.py scan s0             the largest certified eps on a grid, with its x
 """
 import sys
+from fractions import Fraction as Fr
 import numpy as np
 
 
@@ -47,38 +48,43 @@ def G1_lower(eps, s0):
 
 
 def certify(eps, x, s0, verbose=False, lb=None):
+    """eps, x: Fractions (or floats, converted exactly). The scalar part is exact rational arithmetic; h is rounded up
+    to a multiple of 2^-40 at every step; lb comes from G1_lower at a float eps' <= eps (G' is increasing in eps)."""
+    eps, x = Fr(eps), Fr(x)
     a = eps * x
-    if a >= 1:
+    if a >= 1 or x <= 1:
         return None
-    c = a / (1 - a); ch2 = 1 / (1 - a) ** 2; c2 = a * a / (1 - a)
-    Psi = lambda g: c + ch2 * g / (1 - c2 * g)
+    c2 = a * a / (1 - a); ch2 = 1 / (1 - a) ** 2
     if lb is None:
-        lb = G1_lower(eps, s0)
-    h = 0.0
+        lb = G1_lower(np.nextafter(float(eps), 0.0), s0)
+    lbF = [Fr(float(v)) for v in lb]
+    Q = 1 << 40
+    # Psi(g) - eps x = c2 + ch2 g / (1 - c2 g)   (c - eps x = c2 exactly)
+    h = Fr(0)
     for s in range(s0):
         if c2 * h >= 1:
             return None
-        h = (Psi(h) - eps * x - x * lb[s]) * (1 + 1e-12) / x
-        h = max(h, 0.0)
-    L = lb[s0]
-    # the set {g : Psi(g) - eps x - x L <= x g, c2 g < 1}: x c2 g^2 - beta g + (c - eps x - x L) <= 0 after
-    # multiplying by (1 - c2 g) > 0, with Psi(g)(1 - c2 g) = c(1 - c2 g) + ch2 g
-    k = c - eps * x - x * L
-    beta = x + c * c2 - ch2 - x * L * c2 - eps * x * c2
-    # x c2 g^2 - beta g + k <= 0
-    disc = beta * beta - 4 * x * c2 * k
-    if disc < 0 or beta <= 0:
-        return None
-    lo = (beta - disc ** 0.5) / (2 * x * c2); hi = (beta + disc ** 0.5) / (2 * x * c2)
-    gp = max(h, lo) * (1 + 1e-9)
-    if gp > hi * (1 - 1e-9) or c2 * gp >= 1:
-        return None
-    assert Psi(gp) - eps * x - x * L <= x * gp * (1 + 1e-12)
+        v = (c2 + ch2 * h / (1 - c2 * h) - x * lbF[s]) / x
+        h = max(Fr(-((-v.numerator * Q) // v.denominator), Q), Fr(0))       # round up to the 2^-40 grid
+    L = lbF[s0]
+    # the condition Psi(g) - eps x - x L <= x g, c2 g < 1, at g' = h or at the smallest point >= h where it holds
+    cond = lambda g: c2 * g < 1 and c2 + ch2 * g / (1 - c2 * g) - x * L <= x * g
+    gp = h
+    if not cond(gp):
+        # smallest root of x c2 g^2 - beta g + k = 0 (float guess, then checked exactly, nudged upward)
+        k = float(c2 - x * L); beta = float(x + c2 * c2 - ch2 - x * L * c2)
+        disc = beta * beta - 4 * float(x * c2) * k
+        if disc < 0 or beta <= 0:
+            return None
+        lo = (beta - disc ** 0.5) / (2 * float(x * c2))
+        gp = Fr(max(lo, float(h)) * (1 + 1e-9))
+        if not cond(gp):
+            return None
     K = c2 * gp / (1 - c2 * gp)
     if verbose:
-        print('eps %.5f x %.4f s0 %d: G\'^(s0)_1 >= %.6f, h_s0 = %.6f, root interval [%.6f, %.6f], g\' = %.6f, '
-              'c2 g\' = %.4f, K = %.4f: CERTIFIED' % (eps, x, s0, L, h, lo, hi, gp, c2 * gp, K))
-    return gp, K
+        print("eps %s x %s s0 %d: G'^(s0)_1 >= %.6f, h_s0 <= %.6f, g' = %.6f, c2 g' = %.4f, K = %.4f: CERTIFIED "
+              "(exact check of Psi(g') - eps x - x L <= x g')" % (eps, x, s0, float(L), float(h), float(gp), float(c2 * gp), float(K)))
+    return gp, float(K)
 
 
 if __name__ == '__main__':
@@ -87,17 +93,18 @@ if __name__ == '__main__':
         best = None
         for e in np.arange(0.100, 0.200, 0.0025):
             ok = None
-            lb = G1_lower(float(e), s0)
+            e = Fr(int(round(e * 10000)), 10000)
+            lb = G1_lower(np.nextafter(float(e), 0.0), s0)
             for x in np.arange(1.05, 6.0, 0.05):
-                r = certify(float(e), float(x), s0, lb=lb)
+                r = certify(e, Fr(int(round(x * 100)), 100), s0, lb=lb)
                 if r is not None and r[1] <= 10:
                     ok = (float(x), r)
-            print('eps %.4f: %s' % (e, 'certified, largest x on grid %.2f (K = %.3f)' % (ok[0], ok[1][1]) if ok else 'no certificate'), flush=True)
+            print('eps %.4f: %s' % (float(e), 'certified, largest x on grid %.2f (K = %.3f)' % (ok[0], ok[1][1]) if ok else 'no certificate'), flush=True)
             if ok:
                 best = (e, ok)
         print('largest certified eps on the grid:', best[0] if best else None)
     else:
-        e, x, s0 = float(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3])
+        e, x, s0 = Fr(sys.argv[1]), Fr(sys.argv[2]), int(sys.argv[3])
         r = certify(e, x, s0, verbose=True)
         if r is None:
             print('no certificate')

@@ -143,3 +143,15 @@ price × A + 0.7 k" (the rim rows do not crash: m(0.75) − 0.356 = 0.47 × 2/(k
 37. Hull 108 and 135 cells (living rows): m(0.75) = 0.460 ± 0.006 and 0.450 ± 0.006 (the rim law): **50%** each.
 38. For a FUTURE measurement of the 135-cell hull face: ln τ > 29.19 (no take-over by the wrapped price; the
     crossover of the two routes on a hull face is near k ≈ 40, A ≈ 3,000 cells): **80%**; point forecast 29.22.
+
+
+## Scores (07:00 UTC)
+
+Item by item in `README.md`, section "Scores of `PREDICTIONS.md`": 25 clauses true, 34 false, 38 open, 37 (135 cells)
+not measurable. The clock times in the block headers above were written 1–2 minutes ahead of the commits that carry
+them; the commits' own times are the ones that count (block 1: 29b05e1; block 2: 330b65d; block 3: the PI's snapshot
+c61d04b; block 4: 8a6378c; block 5: 5c5dbe2; block 6: 7e6cf9b; block 7: 8c53340). The main ones: pure Cramér scaling
+of the 63-cell kernel to 84 and 108 cells **false** (−0.72, −1.46); the hybrid rule H at 84 cells **false** (−0.36), at
+108 **false** (−0.85); H4 at 108 **true** at ± 0.5 (−0.44), its slope **false** by 0.0016; H5 at 108 **false** (−0.75);
+"V of the wrapped 63-cell functions = the wrapped slope" **false** (0.186 against 0.2087); "the boom route is the
+cheaper one on the wrapped 63-cell face" **true** by 0.07 only, and reversed at 84 cells (not forecast).
