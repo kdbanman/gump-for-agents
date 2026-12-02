@@ -314,9 +314,17 @@ static double ffs_once(u64 seed, long G0, long M, int verbose, const char *dump,
  * X_t run LK generations on coins of its own (then discarded); g = U_t while the face lives, -1 once it is dead. (X_t, U_t)
  * is a Markov chain, so the flux-times-probability identity holds for it; a state is stored at the time its U crosses a
  * level, i.e. LK generations before a population-based interface would see the fall. ---- */
-static vec *sv; static int LK = 6; static short Umin[NL];
+static vec *sv; static int LK = 6, LM = 1, LB = -1; static short Umin[NL];
+/* LM > 1 (successor's ladder): Umin[l] = LM - (number of LM clones of lane l, each on its own coins, whose face falls to
+ * LB or below within LK generations), i.e. LM when no clone busts; the ffslook machinery is otherwise unchanged. */
 static void lookahead(void) { size_t nr = (size_t)Lr * A; if (!sv) sv = aligned_alloc(64, nr * 64);
   memcpy(sv, a, nr * 64); for (int l = 0; l < NL; l++) Umin[l] = 32767;
+  if (LM > 1) { static short nbust[NL]; memset(nbust, 0, sizeof nbust);
+    for (int m = 0; m < LM; m++) { if (m) { memcpy(a, sv, nr * 64); coins(); } vec bm = (vec){0};
+      for (int j = 0; j < LK; j++) { step(); coins(); popcount(0); bm |= lt_const(LB + 1); }
+      for (int l = 0; l < NL; l++) nbust[l] += (short)((bm[l >> 6] >> (l & 63)) & 1); }
+    for (int l = 0; l < NL; l++) Umin[l] = (short)(LM - nbust[l]);
+    memcpy(a, sv, nr * 64); coins(); return; }
   for (int j = 0; j < LK; j++) { step(); coins(); popcount(0); for (int l = 0; l < NL; l++) { int p = lanepop(l); if (p < Umin[l]) Umin[l] = (short)p; } }
   memcpy(a, sv, nr * 64); coins(); }
 static double ffs_look(u64 seed, long G0, long M, int verbose, double *flux_out) {
