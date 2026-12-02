@@ -116,7 +116,7 @@ follows ("The predecessor's account"), its numbers unchanged.
   Rule P on the tube (block 15): Pt84 = 17.056 (−0.262), Pt108 = 21.622 ((1,16),(0,36), 1,500,000 generations of
   living rows; gump 22.1557: −0.534), slope 0.1903 against 0.2016 (forecasts 66, 67 false; below the wide faces'
   0.2022, true). The tube's ramp falls with length: Σ_{x≥0.25} θ/A = 0.1076 (84) and 0.0995 (108), θ lower by 0.02–0.03
-  at x = 0.27–0.5 (`eqd`-style comparison in `fx.py`'s `roots`); the wide wrapped ramp falls more slowly (0.1146,
+  at x = 0.27–0.5 (`fx.py eqd t108 u84 0.18 0.56`; `fx.py ramp u84 t108 x84 g84 w108 f13 b15`); the wide wrapped ramp falls more slowly (0.1146,
   0.1095), the hull's not at all (0.0914, 0.0912). **[measured]** So the three vessels order by how fast the living
   state's restoring pull weakens with size: tube > wide wrapped > hull ≈ 0, the order of their slopes reversed
   (0.2016 < 0.2087 < 0.2166). **[conjectured]** That weakening is where the sweep shows in the population chain:

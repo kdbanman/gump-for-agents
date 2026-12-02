@@ -8,6 +8,9 @@ from ingredients that need no death of that face, and its lifetime.
                                                                  face's, held fixed, at 63 ... 135 cells, and the slopes
     python3 research/blast/price/fx.py chim A B XS               chimeras: rows x < XS of law A with rows x >= XS of law
                                                                  B (both of the same area), and the reverse; their V
+    python3 research/blast/price/fx.py eqd BIG SMALL X0 X1       theta of BIG's rows against SMALL's at equal density
+                                                                 (interpolated), rows with >= 2,000 counts, X0 <= x <= X1
+    python3 research/blast/price/fx.py ramp NAME [NAME ...]      ramp (x >= 0.25) and thin parts of sum theta / A
     python3 research/blast/price/fx.py falls NAME [NAME ...]     -ln(rate) of one-generation falls from >= lamA to <= y A
     NAME for vee: a face with all rows measured (9, 11, w48, w63), or LONG:SMALL (e.g. b13:11) = rows >= 6 from the long
     run LONG, rows <= 5 from SMALL at equal population.
@@ -139,6 +142,31 @@ def cmd_falls(names):
 
 
 if __name__ == '__main__' and sys.argv[1] == 'falls': cmd_falls(sys.argv[2:])
+
+
+def cmd_eqd(big, small, x0, x1):
+    Db = fw.load(fw.tok(big)); Ds = fw.load(fw.tok(small)); Kb = fw.kernel1(Db['H2']); Ks = fw.kernel1(Ds['H2'])
+    Ab, As = Db['A'], Ds['A']; rb = Db['H2'].sum(1); rs = Ds['H2'].sum(1)
+    ths = np.array([root(Ks[p], p) if rs[p] >= 2000 else np.nan for p in range(1, As + 1)]); ex = []
+    for p in range(1, Ab + 1):
+        x = p / Ab
+        if not (x0 <= x <= x1) or rb[p] < 2000: continue
+        v = np.interp(x * As, np.arange(1, As + 1), ths); t = root(Kb[p], p); ex.append(t - v)
+        print(f'{p:3d} x {x:.3f} theta_{big} {t:.4f} ({int(rb[p])} counts)  theta_{small} at {x * As:.2f}: {v:.4f}  diff {t - v:+.4f}')
+    print(f'mean difference {np.nanmean(ex):+.4f} over {len(ex)} rows')
+
+
+def cmd_ramp(names):
+    for nm in names:
+        D = fw.load(fw.tok(nm)); K = fw.kernel1(D['H2']); A = D['A']; rs = D['H2'].sum(1)
+        th = {p: root(K[p], p) for p in range(1, A + 1) if rs[p] >= 2000}
+        full = all(p in th for p in range(1, int(0.25 * A)))
+        print(f'{nm} (A {A}): ramp sum_(x>=0.25) theta/A = {sum(t for p, t in th.items() if p / A >= 0.25) / A:.4f}; thin '
+              + (f'{sum(t for p, t in th.items() if p / A < 0.25) / A:.4f}' if full else f'(rows from p = {min(th)} only)'))
+
+
+if __name__ == '__main__' and sys.argv[1] == 'eqd': cmd_eqd(sys.argv[2], sys.argv[3], float(sys.argv[4]), float(sys.argv[5]))
+if __name__ == '__main__' and sys.argv[1] == 'ramp': cmd_ramp(sys.argv[2:])
 if __name__ == '__main__' and sys.argv[1] == 'chim': cmd_chim(sys.argv[2], sys.argv[3], float(sys.argv[4]))
 if __name__ == '__main__':
     if sys.argv[1] == 'pred': cmd_pred(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else None)
