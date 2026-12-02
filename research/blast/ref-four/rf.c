@@ -34,6 +34,8 @@
  *   RF_JT=1                       joint law diagnostic on links (reader c at depth a <= 5, neighbour q in CORE): over
  *                                 exposure lane-generations, counts of (x_c, S, x_q), S = live count among the other
  *                                 11 neighbours of c as c reads them. Printed per link instance.
+ *   RF_CORE="lo-hi"               CORE(k) = cells at depth k whose smallest depth under the other 7 faces is in lo..hi
+ *                                 (default 3 and up: the definition above). Applies to RF_FULL, RF_IMG, RF_JT, DENS.
  *   RF_NEGCTL=1                   one neighbour of axis-0 cells replaced by the edge-sharing coplanar face.
  *
  * Usage:
@@ -190,8 +192,11 @@ int main(int argc, char **argv) {
     if (argc < 3) { fprintf(stderr, "see header\n"); return 1; }
     R = atoi(argv[1]); const char *mode = argv[2];
     geometry(getenv("RF_NEGCTL") != NULL);
+    int clo = 3, chi = 1 << 20;   /* RF_CORE="lo-hi": CORE = min depth under the other 7 faces in lo..hi (default 3-) */
+    if (getenv("RF_CORE") && !parse_range(getenv("RF_CORE"), &clo, &chi)) { fprintf(stderr, "bad RF_CORE\n"); return 1; }
     for (int c = 0; c < NC; c++) {
-        int ok = 1; for (int f = 1; f < 8; f++) if (dep[f][c] < 3) ok = 0;
+        int ok = 1, mo = 1 << 20; for (int f = 1; f < 8; f++) if (dep[f][c] < mo) mo = dep[f][c];
+        if (mo < clo || mo > chi) ok = 0;
         incore[c] = ok; if (ok) { int k = dep[0][c]; core[k][ncore[k]++] = c; }
     }
     /* bias */

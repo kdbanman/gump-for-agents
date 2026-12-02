@@ -16,7 +16,7 @@ death paths]; for the population, cluster-score and 16-clone-share coordinates t
 cells and 2.8, 2.8, 4.3 at 84** (not growing with the face), and even the exact committor, were it computable, caps at
 about 25 where its crossing states are alike. None of the open numbers (120, 126, 132 cells, long tubes, wide faces
 beyond 126) was reached; they need exposure, not splitting on these coins. Measured on the way: four real layers are
-not enough on a wrapped face (+0.067 ± 0.009 at 63 cells, +0.077 ± 0.036 at 84), five are at 63 cells; an empty
+not enough on a wrapped face (+0.067 ± 0.009 at 63 cells, +0.077 ± 0.036 at 84), five are (−0.006 ± 0.013, −0.003 ± 0.037); an empty
 band in a living tube costs 0.213 per cell, more than the tube's death; the loop² 12 anchors fit τ ∝ A·e^(0.191 A)
 better than a pure exponential (2.2 σ).
 

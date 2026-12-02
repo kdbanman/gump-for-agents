@@ -55,3 +55,26 @@ with E[p_{t+1} | p] > p); c = ∫_0^{x*} θ(x) dx if θ_A(xA) → θ(x). Gaussia
 17. Wrapped face of 63 cells against the hull face of 63: plateau of θ lower on the wrapped face: **65%** (its dips
     are deadlier: ffsw's 0.21 against 0.11 at five cells); c_wrapped63 < c_hull63: **65%**; the difference
     c_hull63 − c_wrapped63 within 0.005 of 0.0074: **25%**.
+
+(Correction, 06:06 UTC: the second clause of item 14, "equal to 0.3: 35%", is a slip of the pen and is void.)
+
+## Block 3 (06:06 UTC): the two-function chain with living-state ingredients at the target size
+
+Seen so far: 30 and 45 cells only. There the chain "p' given p is Gaussian with mean A·m(p/A) and variance A·v(p/A)"
+has ln τ 6.725 and 9.886 against the measured kernel's 6.636 and 9.801 (+0.09 both); Σθ is 4.92 and 8.75 (0.164 A,
+0.1945 A); the kernel of 30 cells scaled to 45 gives 8.64 (forecast 4b **false**: the 30-cell face is another object:
+g − 1 = 0.13 against 0.19 per live cell at x = 0.2). m(x) agrees between 30 and 45 cells to 0.01 above x = 0.2;
+v(x) is 10–17% larger at 45. Not seen: 63 cells, 84 cells, any wrapped face.
+
+Prediction rule H (hybrid; no lifetime of the target face enters): for A2 = 84 and 108, m(x), v(x) for x ≥ x_c from a
+short run of the living face of A2 cells itself (`pk` with ORDER 3; rows with ≥ 2,000 counts; x_c = the lowest such
+row), for x < x_c the functions of the 63-cell face, unscaled; ln τ = that Gaussian chain's value minus the offset
+(Gaussian chain − measured kernel) found at 63 cells. Variant H' : below x_c the 63-cell m(x) − x and v(x) are
+multiplied by the ratios (target / 63 cells) found at x_c.
+
+18. Gaussian chain at 63 cells against the measured kernel at 63: offset between 0 and +0.2: **60%**.
+19. H at 84 cells within 0.30 of 18.141: **45%**; within 0.10: **20%**.
+20. H at 108 cells within 0.60 of 23.339: **40%**; within 0.20: **15%**.
+21. Slope of H between 84 and 108 cells within 0.01 of 0.2166: **35%**.
+22. H' is closer than H at both sizes: **40%**.
+23. Pure collapse (`gauss 11 84 108`, the 63-cell functions at every x) is worse than H at 84 cells: **65%**.

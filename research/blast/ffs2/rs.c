@@ -452,6 +452,11 @@ static int fallsmode(int argc, char **argv) {
                 if (counted && watched && age[l] > 241) { printf("DEATH t %ld lane %d age %d F", t, l, age[l]); for (int i = 40; i >= 0; i--) printf(" %d", Fh[l][(t - i) & 63]); printf("\n");
                     /* the death's fall: the largest one-generation drop F(s-1) - F(s), s in [t-25, t-1] (latest on ties); redraw it */
                     long sb = t - 1; for (long s2 = t - 1; s2 >= t - 25; s2--) if (Fh[l][(s2 - 1) & 63] - Fh[l][s2 & 63] > Fh[l][(sb - 1) & 63] - Fh[l][sb & 63]) sb = s2;
+                    printf("DCOINS t %ld (lag:depth:live; C(t-lag))", t);
+                    for (int lag = 1; lag < HB; lag++) { int cnt[64] = {0}; const u64 *cr = cring + (size_t)((t - lag) % HB) * (NCO + 1) * W;
+                        for (int j = 0; j < NCO; j++) cnt[dep[0][coinc[j]]] += (cr[(size_t)j * W + (l >> 6)] >> (l & 63)) & 1;
+                        for (int k = 0; k <= kmax; k++) if (ncd[k]) printf(" %d:%d:%d", lag, k, cnt[k]); }
+                    printf("\n");
                     int did = (int)(2000000 + ndeathf++);
                     printf("DFALL %d t %ld s %ld prev %d now %d isfall %d pop(lag:depth:live)", did, t, sb, Fh[l][(sb - 1) & 63], Fh[l][sb & 63], Fh[l][(sb - 1) & 63] >= FHI && Fh[l][sb & 63] <= FLO);
                     for (int lag = 0; lag <= KM; lag++) { const u64 *sr = sring + (size_t)((sb - lag) % HB) * SW;
