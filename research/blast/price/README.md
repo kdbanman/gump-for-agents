@@ -62,7 +62,9 @@ the hull's rim.
    17.997, 23.214, 0.2174. The seed scatter of the slope is ± 0.0014. With a second 63-cell seed pooled into the base
    (`iR11`; block 21): P84'' = 18.015 (−0.126), **slope 0.2156 against 0.2166**; the 63-cell law's V = 0.2082 and
    0.2087 for the two seeds (forecasts 78, 79 true). With the third 84-cell seed pooled too (`o13`, block 24):
-   P84''' = 18.012, P108 = 23.167, slope 0.2148 (−0.0018). With the
+   P84''' = 18.012, P108 = 23.167, slope 0.2148 (−0.0018). **Over the 36 single-seed choices of the four ingredients
+   (63-cell base × 84-cell rows × 84-cell base × 108-cell rows, p_c fixed at 11 and 16; `fx.py seedslopes`): slope
+   0.2143 ± 0.0016 (range 0.2112–0.2174) against gump's 0.2166.** With the
    calibration P63 = 13.507 (from 45 cells, p_c = 11; seen before block 10) and P45 = 9.637 (from 30) the rule's
    slopes are 0.2150, 0.2147, 0.2156 against gump's 0.2119, 0.2147, 0.2166 (45→63, 63→84, 84→108; the last two with
    every ingredient from two seeds): within 0.003 everywhere, the first step (from the all-rim 30-cell face) the

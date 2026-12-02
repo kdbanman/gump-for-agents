@@ -14,6 +14,8 @@ from ingredients that need no death of that face, and its lifetime.
     python3 research/blast/price/fx.py account NAME [NAME ...]   the law carried to 84, 108, 135 cells: slope of sum theta
                                                                  (the ladder price), slope of ln tau (V), their difference
                                                                  (the finite-step loss), and the ramp part at the law's size
+    python3 research/blast/price/fx.py seedslopes                rule P's slope 84 -> 108 over every single-seed choice of
+                                                                 its four ingredients (p_c fixed at 11 and 16)
     python3 research/blast/price/fx.py falls NAME [NAME ...]     -ln(rate) of one-generation falls from >= lamA to <= y A
     NAME for vee: a face with all rows measured (9, 11, w48, w63), or LONG:SMALL (e.g. b13:11) = rows >= 6 from the long
     run LONG, rows <= 5 from SMALL at equal population.
@@ -195,6 +197,17 @@ def cmd_ramp(names):
 
 if __name__ == '__main__' and sys.argv[1] == 'eqd': cmd_eqd(sys.argv[2], sys.argv[3], float(sys.argv[4]), float(sys.argv[5]))
 if __name__ == '__main__' and sys.argv[1] == 'ramp': cmd_ramp(sys.argv[2:])
+def cmd_seedslopes():
+    P = lambda b, t, pc: -math.log(qsd_eig(build(fw.tok(b), fw.tok(t), pc)[0])[1])
+    p84 = {(b, t): P(b, t, 11) for b in ('11', 'h11') for t in ('b13', 'c13', 'n13')}
+    p108 = {(b, t): P(b, t, 16) for b in ('b13', 'c13', 'n13') for t in ('b15', 'd15')}
+    sl = np.array([(v2 - v1) / 24 for v1 in p84.values() for v2 in p108.values()])
+    print('P84 by (63-cell base, 84-cell rows):', {k: round(v, 3) for k, v in p84.items()})
+    print('P108 by (84-cell base, 108-cell rows):', {k: round(v, 3) for k, v in p108.items()})
+    print(f'slope over {len(sl)} combinations: mean {sl.mean():.4f}, sd {sl.std():.4f}, range {sl.min():.4f} .. {sl.max():.4f} (gump 0.2166)')
+
+
+if __name__ == '__main__' and sys.argv[1] == 'seedslopes': cmd_seedslopes()
 if __name__ == '__main__' and sys.argv[1] == 'chim': cmd_chim(sys.argv[2], sys.argv[3], float(sys.argv[4]))
 if __name__ == '__main__':
     if sys.argv[1] == 'pred': cmd_pred(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else None)
