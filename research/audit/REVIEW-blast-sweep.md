@@ -63,6 +63,41 @@ The counting program `an.c` equals a slow direct recount in Python on small file
 (`check_an.py`, `check_an_out.txt`: 11 histograms equal). Not validated on the long tubes themselves (D = 120–248),
 as theirs is not; the same geometry code builds them.
 First sanity numbers against theirs [measured, `results/c12.txt`, last lines]: front speed 0.5183 units a generation
-(theirs 0.5187), variance per generation 0.584 at lag 1 and 0.2117 at lag 20 (0.58, 0.2117), one-generation retreats
+(theirs 0.5187), variance per generation 0.584 at lag 1 and 0.2112 at lag 20 (0.58, 0.2117), one-generation retreats
 of ≥ 1 … 6 units with probability 0.0559, 0.00943, 0.001421, 0.000388, 0.000103, 0.0000299 (theirs 0.0556, 0.0092,
 0.00147, 0.00042, 0.00010, 0.00003); bulk face density 0.5154 (0.5154).
+
+## 3. Claim 1: the ruin curve of the free front on the loop² 12 tube [measured; reproduced]
+
+Mine: the reviewed protocol (chain L = 5, coins 1660 and 1778, wall 3, cut at 45, 70 generations of burn, a = 3,
+horizon 60, every start 20 … 100 generations after the cut) on fresh seeds 1001–1024, tube (2,2),(0,200):
+**1,990,656,000 starts** (88 times theirs), no start censored. `./run.sh c12 4 && ./analyse.sh c12` →
+`results/c12.txt`. Errors: delete-one jackknife over 32 groups of lanes (lanes are independent replicas).
+
+| x (units) | cells | ln ψ theirs | ln ψ mine | ± | events (mine) | local slope per cell, mine (x−1 … x+1) |
+|---|---|---|---|---|---|---|
+| 1 | 6 | −2.515 | −2.5151 | 0.0001 | 160,960,868 | |
+| 2 | 12 | −4.142 | −4.1405 | 0.0002 | 31,681,118 | 0.2626 |
+| 3 | 18 | −5.665 | −5.6664 | 0.0007 | 6,888,356 | 0.2243 ± 0.0001 |
+| 4 | 24 | −6.836 | −6.8322 | 0.0011 | 2,146,893 | 0.1941 ± 0.0002 |
+| 5 | 30 | −8.011 | −7.9957 | 0.0025 | 670,684 | 0.1922 ± 0.0003 |
+| 6 | 36 | −9.188 | −9.1386 | 0.0045 | 213,874 | 0.1915 ± 0.0006 |
+| 7 | 42 | −10.377 | −10.2940 | 0.0079 | 67,357 | 0.1931 ± 0.0008 |
+| 8 | 48 | −11.508 | −11.4553 | 0.0110 | 21,087 | 0.1930 ± 0.0014 |
+| 9 | 54 | −12.732 | −12.6100 | 0.018 | 6,646 | 0.1918 ± 0.0026 |
+| 10 | 60 | −13.801 | −13.7563 | 0.036 | 2,112 | 0.184 ± 0.006 |
+
+- **Their estimator on my data: κ_R = 0.1936 ± 0.0002 per cell over 18–48 cells** (W; file by file: sd 0.0009 on 24
+  files of 8.3·10⁷ starts, error of the mean 0.0002), against **theirs 0.1956 ± 0.0014**. The unweighted fit gives
+  0.1927 ± 0.0004, the chord 0.1930 ± 0.0004. Theirs is 1.4 of its own errors above mine; their ln ψ is lower
+  than mine by 1 to 2 of its errors at x = 5 … 9 (nested counts, so these are one fluctuation, not five). Their
+  error bar is honest: my file-to-file scatter scaled to their 1.62·10⁶ starts a run is 0.0064 (theirs 0.0059).
+- Their second window, 24–54 cells: mine 0.1926 ± 0.0003, theirs 0.1960 ± 0.0020 (1.7 errors).
+- The band of two independent replicas (their PSI2; pairs of lanes, starts 20 … 100): mine ln ψ₂ = −2.6159,
+  −4.0828, −5.5346, −6.7958, −8.0024, −9.1716, −10.3392, −11.4993 at x = 1 … 8 (12 files), theirs −2.616, −4.083,
+  −5.532, −6.803, −8.012, −9.182, −10.344, −11.382; W over 18–48 cells 0.2044 ± 0.0003 against their 0.2049 ± 0.0020.
+- The fresh edge: ratios fresh/free 0.495 and 0.586 at 1 and 2 units (theirs 0.49, 0.58); at 3 … 5 units mine are
+  0.82, 0.83, 0.80 (6.1·10⁷ cuts), not "about 0.7"; see §4.3 for its slope, which is not "the same".
+
+**Verdict: the measurement stands; the number should read 0.194 with their estimator and protocol** (their
+0.1956 ± 0.0014 is a 1.4σ high draw), **and it is not yet a property of the front**: see §4.

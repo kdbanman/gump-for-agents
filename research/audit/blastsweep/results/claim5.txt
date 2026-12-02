@@ -1,0 +1,30 @@
+PROFILE (generations >= 20 after the cut): density of the unit k units behind the front, face and layer 1
+  k =  0: face 0.2798   layer 1 0.5167
+  k =  1: face 0.4788   layer 1 0.4745
+  k =  2: face 0.5613   layer 1 0.4319
+  k =  3: face 0.5369   layer 1 0.4266
+  k =  4: face 0.5195   layer 1 0.4304
+  k =  5: face 0.5148   layer 1 0.4341
+  k =  6: face 0.5150   layer 1 0.4344
+  k =  7: face 0.5156   layer 1 0.4341
+  k =  8: face 0.5157   layer 1 0.4340
+  k =  9: face 0.5157   layer 1 0.4340
+  k = 10: face 0.5157   layer 1 0.4340
+  k = 11: face 0.5157   layer 1 0.4340
+WAKE
+all generations: mean density 0.5241 (sd 0.1229), share >= 0.65: 0.1569; events: 78751
+k =  1: mean 0.1552 +- 0.0003   share >= 0.65: 0.0001   (78751 events)
+k =  2: mean 0.3015 +- 0.0006   share >= 0.65: 0.0263   (78292 events)
+k =  3: mean 0.4123 +- 0.0006   share >= 0.65: 0.0898   (77883 events)
+k =  4: mean 0.4681 +- 0.0006   share >= 0.65: 0.1239   (77440 events)
+k =  5: mean 0.4955 +- 0.0005   share >= 0.65: 0.1381   (76979 events)
+k =  6: mean 0.5083 +- 0.0005   share >= 0.65: 0.1441   (76538 events)
+k =  7: mean 0.5166 +- 0.0005   share >= 0.65: 0.1527   (76080 events)
+k =  8: mean 0.5193 +- 0.0005   share >= 0.65: 0.1534   (75669 events)
+k =  9: mean 0.5212 +- 0.0005   share >= 0.65: 0.1547   (75282 events)
+k = 10: mean 0.5226 +- 0.0005   share >= 0.65: 0.1554   (74818 events)
+k = 11: mean 0.5238 +- 0.0005   share >= 0.65: 0.1564   (74370 events)
+k = 12: mean 0.5238 +- 0.0005   share >= 0.65: 0.1556   (73951 events)
+k = 13: mean 0.5242 +- 0.0005   share >= 0.65: 0.1580   (73486 events)
+k = 14: mean 0.5238 +- 0.0005   share >= 0.65: 0.1559   (73079 events)
+k = 15: mean 0.5230 +- 0.0005   share >= 0.65: 0.1551   (72606 events)
