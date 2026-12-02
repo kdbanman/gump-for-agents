@@ -3,7 +3,7 @@
 Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk output: `research/scratch/blast/ffs/`
 (`rows/`, `out/`, `lay/`, `trig/`); small copies of every row or table quoted here are in `data/`.
 
-## In brief (successor; state at 06:05 UTC)
+## In brief (successor; state at 06:20 UTC)
 
 1. **[measured] The coins that enter the skin before a fall or a death are ordinary coins.** 53,985 falls at 63 cells
    (first entries to <= 17 of 63 since the face was last at its mean), 145,629 at 45 cells (<= 12), 5,082 deaths at 45
@@ -23,11 +23,15 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    pays >= 59 attempts per accepted clone: a harmonic mean, which is what the predecessor's "380 at K = 4" measured.
    The populations of the face and layers 1-3 and their last changes explain none of it (R^2 = 0.004): the warning
    is in the configuration, not in the counts.
-4. **[measured] A death is decided over about 15 generations.** 1,500 deaths at 45 cells (ln tau = 9.80): from the
-   dying lane's own state k generations before, with fresh coins, the face dies at exactly step k with mean
-   probability 0.98, 0.80, 0.44, 0.054, 0.0078, 0.0022, 5e-4, 2e-4 (k = 2, 3, 4, 6, 8, 10, 13, 16), i.e. ln of the
-   enrichment 9.78, 9.57, 8.97, 6.88, 4.95, 3.68, 2.25, 1.20, 0.22, 0.04 (k = ... 20, 24): about 0.65 nats a
-   generation from k = 16 to 4, 1.0 between 8 and 4. (63 cells: running.)
+4. **[measured] A death is decided over 15-25 generations, and the size dependence is paid more than 10 generations
+   before it.** From the dying lane's own state k generations before, with fresh coins (4,096 copies), the face dies
+   at exactly step k with mean probability enriched over a typical state by ln 9.78, 9.57, 8.97, 6.88, 4.95, 3.68,
+   2.25, 1.20, 0.22 (k = 2, 3, 4, 6, 8, 10, 13, 16, 20; 45 cells, 1,500 deaths, ln tau = 9.80) and 13.69, 13.39,
+   12.68, 10.39, 8.67, 7.36, 5.47, 3.82, 1.61 (63 cells, 396 deaths, ln tau = 13.71). The last ten generations cost
+   the same at both sizes (L(2) - L(10) = 6.10 +- 0.05 and 6.33 +- 0.12 nats); the difference of the lifetimes
+   (3.91) is already in the state ten generations before death (L(10): 3.68 +- 0.05 against 7.36 +- 0.12). Simple
+   features (populations, the next generation's face and layer 1, holes and clusters of the face) explain at most
+   30% (45 cells) and 42% (63 cells) of the spread of these probabilities, cross-validated, and nothing at k = 3-4.
 5. **[proved] Therefore importance sampling that tilts the coins cannot work.** For any product law Q of the coins
    over a window (a bias per coin and generation, chosen without looking at the state), the gain over brute force is
    at most exp(D_prod) (proof below): at most 1.01 at 45 cells for a death, 1.0003 for a 63-cell fall. Items 3 and 4
@@ -308,6 +312,28 @@ P = 0, in 2.5% (k = 6) to 79% (k = 24) of the deaths, and is not quoted.) A 45-c
 0.65 nats a generation on average between k = 16 and 4 and 1.0 between 8 and 4; the populations explain at most a fifth
 of the warning, at k = 8-13 (fewer face cells, earlier death).
 
+63 cells (396 deaths, `dr63.txt`, `TRIG_NRP=400 ... trig 11 4 3 $B63 7601 700000 0 24`; `data/trig/feat_dr63.txt`;
+errors = bootstrap over deaths, `feat.py`):
+
+| k | 2 | 3 | 4 | 6 | 8 | 10 | 13 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| L(k) = ln(mean enrichment), 63 cells | 13.69 | 13.39 | 12.68 +- 0.04 | 10.39 +- 0.06 | 8.67 +- 0.09 | 7.36 +- 0.12 | 5.47 +- 0.17 | 3.82 +- 0.28 | 1.61 +- 0.50 | 0.80 +- 0.54 |
+| L(k), 45 cells | 9.78 | 9.57 | 8.97 +- 0.02 | 6.88 +- 0.03 | 4.95 +- 0.04 | 3.68 +- 0.05 | 2.25 +- 0.10 | 1.20 +- 0.15 | 0.22 +- 0.08 | 0.04 +- 0.05 |
+| L(2) - L(k), 63 minus 45 | | 0.09 | 0.20 | 0.40 | 0.19 | 0.23 | 0.69 | 1.41 | 2.96 | |
+
+The endgame (the last ten generations) is the same at 45 and 63 cells within 0.2-0.4 nats; the 3.9 nats by which the
+63-cell face outlives the 45-cell one are acquired between 10 and about 25 generations before death (the time-domain
+form of the predecessor's "q(L) does not depend on the size"). `feat.py` regressions (R^2 in-sample / 2-fold
+cross-validated, ln P on: populations; + next-generation face and layer 1; + face holes, largest dead and live
+clusters, number of live clusters, outer-row population): 45 cells k = 8: 0.17/0.17, 0.27/0.24, 0.30/0.28; k = 10:
+0.18/0.18, 0.27/0.26, 0.31/0.30; 63 cells k = 10: 0.34/0.32, 0.49/0.44, 0.51/0.42; k = 3-4 (45 cells): <= 0.035/0.010.
+
+**The crash inside a death** (brute deaths; `d63p_D.txt`, `dr63.txt`, `d45p.txt`; largest one-generation drop of the
+face in the last 24 generations): 63 cells, median 17 (quartiles 13-21; 352 deaths) and 16 (396), about 8-9
+generations before death, from a face of 37 (above the mean, 31); control windows: 11 (9-13) from 38. 45 cells: 12
+(9-15) against 9 (7-11). So the predecessor's crash from an over-full face (seen on splitting paths) is confirmed on
+brute-force deaths; it is a larger version of an ordinary overcrowding swing, and it is not caused by the coins.
+
 ## Importance sampling over the coins: the obstruction [proved; measured inputs]
 
 Setting: X_0 drawn from the stationary law of the basin; coins C = (C_is) of the coin cells i in generations
@@ -341,8 +367,8 @@ the question was whether it is carried by a shift of the coins' law (a "cheapest
 D_prod / A = 0.00003 +- 0.00008 nats per face cell (45 cells, 24 generations of 27 coins) and 0.0003 +- 0.0015
 (63 cells), against 0.217. 0.217 per cell is not the relative entropy of any product-form fluctuation of the coins;
 it is carried by correlations between the coins and the configuration they meet, accumulated over about 16
-generations (45 cells). Whether that horizon grows with the face (it would if the price per cell is a rate per
-generation times a duration set by the face's size) is the measurement running now (63 cells, `dr63`).
+generations at 45 cells and 20-25 at 63 cells; the size dependence of the lifetime is acquired more than ten
+generations before death (the table above).
 
 ## Scores of `PREDICTIONS.md`
 
