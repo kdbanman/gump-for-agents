@@ -287,3 +287,13 @@ Seen: pkr2 at 45 and 63 cells (`rimlaw.py`): the 45-cell (p, r) rows reweighted 
 73. The 63-cell (p, r) rows reweighted by the 84-cell distribution of r reproduce the 84-cell 2(g − 1)/w (pkr2's own
     84-cell rows) within 0.010 on average over p = 6..10: **60%**.
 74. The 84-cell mean rim share of thin faces' live cells at p = 8 lies in [0.42, 0.45]: **55%**.
+
+## Block 19 (successor, 08:33 UTC): the wrapped 108-cell face of the (1,4) family, (1,4),(0,36), before `run_q9.sh`
+
+Seen: ramp parts Σ_{x≥0.25} θ/A of wrapped faces 0.1373 (48, (4,0),(0,4)), 0.1229 (63, (1,4),(0,21)), 0.1146 (84,
+(1,4),(0,28)), 0.1095 (108, (6,0),(0,6)).
+
+75. The ramp part of (1,4),(0,36) (`fx.py ramp v108`) lies below 0.1146 (the ramp falls with size within one family):
+    **80%**; within 0.002 of the (6,0),(0,6) face's 0.1095 (shape does not matter at equal area): **50%**.
+76. Rule P for it, `BASE5=w63 fx.py pred g84 v108`, within 0.10 of Pw108 = 22.168 (same base, the (6,0),(0,6) target):
+    **55%**.
