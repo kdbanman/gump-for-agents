@@ -14,7 +14,7 @@ A strip (w, L) is their prism |x+y| + |z| ≤ 2w − 1 with period L·(2,−2,0)
 1. **The firewall set-aside: stands, with a correction that touches only the 3-row strips.** It is a censoring,
    not a selection: a life's exposure is kept up to its first wall and only its death is left out, which estimates
    the rate of face deaths from the uncut state whatever the walls do. My code with the same rule reproduces every
-   row that has walls (shares 6.0, 44.3, 85.6, 97.4, 99.5, 3.0, 31.6% against their 6.1, 44.3, 85.6, 97.4, 99.5, 3.0,
+   row that has walls (shares 6.0, 44.3, 85.6, 97.4, 99.5, 3.0, 32.2% against their 6.1, 44.3, 85.6, 97.4, 99.5, 3.0,
    32.6%). The walls are an exit of their own: their rate per unit of length does not depend on L (4 rows: 1.65 ± 0.18,
    1.41 ± 0.09, 1.42 ± 0.05 × 10⁻⁹ a generation at L = 5, 6, 7) while the face-death rate falls thirteenfold a unit.
    The correction: "three consecutive dead layers of one diagonal" is not every irreversible cut. A prism is also cut
@@ -26,10 +26,10 @@ A strip (w, L) is their prism |x+y| + |z| ≤ 2w − 1 with period L·(2,−2,0)
 2. **Rows that rested on one code: stand; one derived number does not come back.** (4, 7), (5, 6), (6, 5), every "no
    firewall before" value, the 3-row strips and the closed tubes 3×4, 3×5, 3×7 had one code. Rebuilt with a program
    written and validated before theirs was read: (5, 6) 20.2948 ± 0.0312 (1,028; two seeds) against their 20.3003 ± 0.0216; (6, 5) 19.9569 ± 0.0285 (1,231; two seeds) against
-   19.9156 ± 0.0328; (4, 7) 19.0401 ± 0.0251 (1,586; two seeds) against 19.1106 ± 0.0239. χ² of mine against theirs 13.3 on 20 rows, two small rows
+   19.9156 ± 0.0328; (4, 7) 19.0694 ± 0.0181 (3,051; four seeds) against 19.1106 ± 0.0239. χ² of mine against theirs 11.1 on 20 rows, two small rows
    of theirs left out that are high for a reason their README names (settled lanes: (3, 3) by 0.019, closed 3×4 by
-   0.008). The number that does not come back: the 4-row length price at L 6→7 is 0.2120 ± 0.0023 here against 0.2177 ± 0.0021,
-   pooled 0.2150 ± 0.0016: still falling, not "flattening near 0.217".
+   0.008). The number that does not come back: the 4-row length price at L 6→7 is 0.2144 ± 0.0018 here against 0.2177 ± 0.0021,
+   pooled 0.2156 ± 0.0013: still falling, not "flattening near 0.217".
 3. **The inference: the rows stand; the conclusion is not carried by them at their errors.** Measured and standing:
    at loops of 3, 4, 5 a row of a rimmed strip costs less than a row of a tube of the same girth, and a strip has a
    marginal price of 0.22 to 0.27 with no corner anywhere. Not in the table: that this marginal price comes down to
@@ -115,7 +115,7 @@ counted). Lives are therefore not thrown out: they are censored at the wall.
 | (3, 7) | 10.1606 ± 0.0013 / 10.1553 ± 0.0032 | 13.7906 ± 0.0079 / 13.8044 ± 0.0198 | 97.4 / 97.4 | 13.9845 ± 0.0087 | 17.8% |
 | (3, 8) | 10.0445 ± 0.0009 / 10.0451 ± 0.0032 | 15.3973 ± 0.0137 / 15.3496 ± 0.0455 | 99.5 / 99.5 | 15.6471 ± 0.0155 | 22.3% |
 | (4, 6) | 16.4657 ± 0.0110 / 16.4680 ± 0.0091 | 16.4960 ± 0.0112 / 16.4981 ± 0.0093 | 3.0 / 3.0 | 16.4966 ± 0.0112 | 0.06% (5 of 7,968) |
-| (4, 7) | 18.6602 ± 0.0208 / 18.7164 ± 0.0196 | 19.0401 ± 0.0251 / 19.1106 ± 0.0239 | 31.6 / 32.6 | 19.0420 ± 0.0251 (seeds 11 and 12, where "no wall before" is 19.0401 ± 0.0251) | 0.19% (3 of 1,586) |
+| (4, 7) | 18.6816 ± 0.0149 / 18.7164 ± 0.0196 | 19.0694 ± 0.0181 / 19.1106 ± 0.0239 | 32.2 / 32.6 | 19.0420 ± 0.0251 (seeds 11 and 12, where "no wall before" is 19.0401 ± 0.0251) | 0.19% (3 of 1,586) |
 | closed 3×5 | 9.2503 ± 0.0015 / 9.2467 ± 0.0032 | 9.2710 ± 0.0015 / 9.2672 ± 0.0032 | 2.1 / 2.2 | 9.2728 ± 0.0015 | 0.18% |
 | closed 3×7 | 12.1845 ± 0.0044 / 12.1799 ± 0.0050 | 12.8553 ± 0.0062 / 12.8519 ± 0.0071 | 49.5 / 49.6 | 12.8554 ± 0.0062 | 0.01% (3 of 25,742) |
 
@@ -160,27 +160,27 @@ All but the tetrahedron are rebuilt here (`table.py` sections A, A2, B; ln τ_fa
 
 | row | theirs | here | difference |
 |---|---|---|---|
-| (4, 7) | 19.1106 ± 0.0239 (1,753; one seed) | 19.0401 ± 0.0251 (1,586; two seeds) | −2.0σ |
+| (4, 7) | 19.1106 ± 0.0239 (1,753; one seed) | 19.0694 ± 0.0181 (3,051; four seeds) | −1.4σ |
 | (5, 6) | 20.3003 ± 0.0216 (2,142; three seeds) | 20.2948 ± 0.0312 (1,028; two seeds) | −0.1σ |
 | (6, 5) | 19.9156 ± 0.0328 (927; one seed) | 19.9569 ± 0.0285 (1,231; two seeds) | +1.0σ |
 | (4, 6) | 16.4981 ± 0.0093 (11,644) | 16.4960 ± 0.0112 (7,968; two seeds) | −0.1σ |
 | (5, 5) | 16.9241 ± 0.0096 (10,768; two seeds); `rim/` 16.8863 ± 0.0203 | 16.9251 ± 0.0115 (7,531; two seeds) | +0.1σ; `rim/` is the one that is off |
 | 3 rows, L = 4 … 8; closed 3×5, 3×7 | section 1 | section 1 | +0.9, +0.3, −0.2, −0.6, +1.0; +1.1, +0.4σ |
 
-- **[measured] Every row agrees with theirs within 2.0 combined errors, bar the two small ones of section 1.** χ² of mine against
-  theirs over all 23 rows measured by both: 44.8 (all first deaths) and 39.3 on 22 (no wall before), of which the two
-  rows with settled lanes are 29.3 and 26.0; without them 15.5 on 21 and 13.3 on 20. Mine reads the higher on 15 of 21
+- **[measured] Every row agrees with theirs within 1.5 combined errors, bar the two small ones of section 1.** χ² of mine against
+  theirs over all 23 rows measured by both: 43.0 (all first deaths) and 37.1 on 22 (no wall before), of which the two
+  rows with settled lanes are 29.4 and 26.0; without them 13.6 on 21 and 11.1 on 20. Mine reads the higher on 15 of 21
   rows, by 0.0017 ± 0.0009 in the weighted mean (soup 0.4 against 0.5, T0 1,000 against 200 to 1,000; not followed up); a
   common offset cancels in every price below.
 - **[measured] On `rim/`'s nine strips a third code sides with `strips/`:** χ² 4.1 on 9 between mine and theirs, 16.5
   between mine and `rim/`, 19.6 between theirs and `rim/` (their "19 on 9"). `rim/`'s errors are too small by about a
   third, or it has a small offset that changes sign from row to row; `strips/`' correction of the mixed difference
   at (4.5 rows, L 4→5) (0.248, not 0.226) stands: here 0.2487 ± 0.0045, pooled 0.2487 ± 0.0030.
-- **[measured] Seeds against each other:** χ² 8.7 on 14 over the 14 vessels run with more than one seed. The one place where seeds scatter is (4, 7): my seeds read 18.9988 ± 0.0352, 19.0812 ± 0.0359 (χ² 2.7 on 1); with their one seed, 19.1106 ± 0.0239, χ² 6.9 on 2; all pooled 19.0771 ± 0.0173.
+- **[measured] Seeds against each other:** χ² 11.9 on 16 over the 14 vessels run with more than one seed. The one place where seeds scatter is (4, 7): my seeds read 18.9988 ± 0.0352, 19.0812 ± 0.0359, 19.0845 ± 0.0366, 19.1160 ± 0.0373 (χ² 5.9 on 3); with their one seed, 19.1106 ± 0.0239, χ² 7.8 on 4; all pooled 19.0844 ± 0.0144.
 - **[measured] One derived number does not come back: the length price of the 4-row strip at L 6→7.** Theirs
-  0.2177 ± 0.0021 ("flattening near 0.217, not falling to 0.209"); here 0.2120 ± 0.0023; the two pooled 0.2150 ± 0.0016. With the
-  pooled value the sequence is 0.2453, 0.2298, 0.2209, 0.2150 at L 3→4 … 6→7 (steps −0.0155, −0.0089, −0.0059 ± 0.0017; on my rows
-  alone the last step is −0.0087 ± 0.0025, on theirs −0.0033 ± 0.0023): still falling, not levelling at 0.217. Nothing else in
+  0.2177 ± 0.0021 ("flattening near 0.217, not falling to 0.209"); here 0.2144 ± 0.0018; the two pooled 0.2156 ± 0.0013. With the
+  pooled value the sequence is 0.2453, 0.2298, 0.2209, 0.2156 at L 3→4 … 6→7 (steps −0.0155, −0.0089, −0.0053 ± 0.0015; on my rows
+  alone the last step is −0.0063 ± 0.0021, on theirs −0.0033 ± 0.0023): still falling, not levelling at 0.217. Nothing else in
   their verdict leans on this number.
 
 ## 3. The inference
@@ -273,9 +273,9 @@ of this review pooled in (`table.py` section G; misses in units of the forecast'
 
 | forecast | theirs (miss in bands) | mine and theirs pooled | score on the pooled value |
 |---|---|---|---|
-| A2 (4, 7) = 18.97 ± 0.10, no wall before | 19.111 (+1.4) | 19.077 ± 0.017 (+1.1) | missed |
-| A2 length price 6→7 = 0.208 ± 0.008, no wall before | 0.2177 (+1.2) | 0.2150 ± 0.0016 (+0.9) | held |
-| A2 the same by all first deaths ("the rod begins to die as a rod" was given 0.20, and is what happened) | 0.1874 (−2.6) | 0.1852 ± 0.0013 (−2.8) | missed |
+| A2 (4, 7) = 18.97 ± 0.10, no wall before | 19.111 (+1.4) | 19.084 ± 0.014 (+1.1) | missed |
+| A2 length price 6→7 = 0.208 ± 0.008, no wall before | 0.2177 (+1.2) | 0.2156 ± 0.0013 (+0.9) | held |
+| A2 the same by all first deaths ("the rod begins to die as a rod" was given 0.20, and is what happened) | 0.1874 (−2.6) | 0.1856 ± 0.0011 (−2.8) | missed |
 | A3 (5, 6) = 20.15 ± 0.12 | 20.300 (+1.3) | 20.299 ± 0.018 (+1.2) | missed |
 | A3 width price at L = 6 = 0.2045 ± 0.006 | 0.2112 (+1.1) | 0.2112 ± 0.0011 (+1.1) | missed |
 | A3 mixed difference (4→5 rows, L 5→6) = 0.218 ± 0.03 | 0.2415 (+0.8) | 0.2412 ± 0.0069 (+0.8) | held |
@@ -290,8 +290,8 @@ Two things the item-by-item scores do not say. (i) The direction: every forecast
 expectation that both prices close on 0.205 to 0.209, came out high ((4, 7), (5, 6), both prices), and the one for
 the thicker pair came out low. (ii) The PI's block 6, item 5 (`research/blast/PREDICTIONS.md`: "the
 length price at L 6→7 for 4 unit rows is below 0.2177, the value at 5→6: 75%; it is 0.209 to 0.216: 55%") was scored
-missed on both parts on 0.2177 ± 0.0021. On the pooled 0.2150 ± 0.0016 both parts hold at the central value (it is below
-0.2177 by 1.7 errors; on my rows alone 0.2120 ± 0.0023). Its items 6 (width price at L = 6 in 0.203 to 0.208: missed, 0.2112 ± 0.0011)
+missed on both parts on 0.2177 ± 0.0021. On the pooled 0.2156 ± 0.0013 both parts hold at the central value (it is below
+0.2177 by 1.6 errors; on my rows alone 0.2144 ± 0.0018). Its items 6 (width price at L = 6 in 0.203 to 0.208: missed, 0.2112 ± 0.0011)
 and 8 (a strip's row cheaper than a tube's at L = 4 and 5: held) keep their scores.
 
 ## 5. Not checked
