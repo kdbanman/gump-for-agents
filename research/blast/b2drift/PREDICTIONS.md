@@ -219,3 +219,4 @@ R15, R17, R18; not scorable R1–R4, R6, R19; R13 void. The predecessor's H1–H
 Re-read 10:45 UTC on six loop² 13 runs (`X1=6 X2=14 python3 compound.py 6 6 …/plain13_40[4-9].txt`): 0.1935 ±
 0.0039 per cell over 18–42 cells, BELOW loop² 12's 0.1956: R16 MISS. Final record of R1–R19: hits R5, R7, R9, R12;
 misses R8, R10, R11, R14, R15, R16, R17, R18; not scorable R1–R4, R6, R19; R13 void (4 of 12 scored).
+Note 10:47 UTC: with its twelfth replication the surrogate (1,1) slope is 0.670 ± 0.021 per unit (x = 8…20); R5 stands.

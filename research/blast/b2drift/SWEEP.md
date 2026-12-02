@@ -248,7 +248,7 @@ log of the replications' mean ψ̂ (unbiased average taken before the log; boots
 
 | tube | replications | slope of −ln ψ per unit (window) | ln-mean | cloned κ* (§4) | slope of ln τ, largest sizes |
 |---|---|---|---|---|---|
-| (1,1) | 11 | **0.665 ± 0.022** (x = 8…20); 0.668 ± 0.013 (4…25) | 0.630 ± 0.029 | 0.72 ± 0.03 | 0.694, 0.679, 0.674 (D = 12→16) |
+| (1,1) | 12 | **0.670 ± 0.021** (x = 8…20); 0.674 ± 0.014 (4…25) | 0.634 ± 0.029 | 0.72 ± 0.03 | 0.694, 0.679, 0.674 (D = 12→16) |
 | (2,0) | 8 | **1.564 ± 0.046** (x = 6…16) | 1.470 ± 0.080 | 1.6 ± 0.1 (1.552 ± 0.042 first run) | 1.60, 1.67, 1.58, 1.51 ± 0.03 (D = 3→7) |
 | (3,0) | 3 | **3.94 ± 0.08** (x = 3…10) | 3.94 ± 0.07 | none below 2.9 | 2.22 ± 0.02, 2.34 ± 0.07 (D = 3→5) |
 
@@ -369,7 +369,7 @@ Readings:
   84 cells, the fall from 0.2044 to 0.2016 within 54–108 cells is a property of the flash itself, not the
   crossover, and the sweep takes over only beyond ~250 cells. The TWO fit's earlier crossover rests on the card's
   120-cell value alone.
-- On the surrogate the crossover is early (κ* = 0.665 against a die-back tail rate θ ≈ 0.80–0.82 per unit; the
+- On the surrogate the crossover is early (κ* = 0.670 against a die-back tail rate θ ≈ 0.80–0.82 per unit; the
   slopes of ln τ reach κ* by D ≈ 14), on gump it is late (κ_R ≈ 0.195 against a flash at 0.206–0.214, a gap of 5%).
 
 ### 7.7 Other girths and a wide front [measured; readings labelled]
