@@ -53,7 +53,7 @@ carries no information about gump or about the population being Markov; (ii) it 
 a hull life ends when any of the 8 faces dies, and a face is low when its neighbour face dies (E/D ≈ 7 censorings per
 death at states with lower h).
 
-**Mine [measured]** (`python3 $ANA ident g45a g63a g63b`; the formula reproduces the eigenvalue to 1e-10 or better in
+**Mine [measured]** (`python3 $ANA ident g45a g63a g63b g84a`; the formula reproduces the eigenvalue to 1e-10 or better in
 every run, which also checks the bookkeeping):
 
 | face | own run ln(8·exposure/deaths) | chain −ln λ_K | chain − run | ⟨h⟩_cens/⟨h⟩_π | censored mean p vs π mean |
@@ -61,6 +61,7 @@ every run, which also checks the bookkeeping):
 | 45 cells (`g45a`, 81,801 deaths) | 9.8173 ± 0.0035 | 9.7972 | −0.0201 (face 0 alone: −0.0190) | 0.99710 | 18.4 vs 21.6 |
 | 63 cells (`g63a`, 12,107 deaths) | 13.6461 ± 0.0091 | 13.6451 | −0.0010 | 0.99985 | 27.7 vs 31.3 |
 | 63 cells (`g63b`, 12,014 deaths) | 13.6538 ± 0.0091 | 13.6526 | −0.0011 | 0.99985 | 27.6 vs 31.3 |
+| 84 cells (`g84a`, 319 deaths) | 18.1598 ± 0.0560 | 18.1598 | −0.0000 | 1.00000 | 38.3 vs 42.5 |
 
 Against the anchors: chain − gump = 9.7972 − 9.819 = **−0.022 ± 0.004** at 45 cells; 13.649 − 13.633 = +0.016 ± 0.006
 at 63 cells, which is my run's own offset from the anchor (my two seeds pooled 13.650 ± 0.006, +2.6 σ from 13.633; their
@@ -68,7 +69,8 @@ at 63 cells, which is my run's own offset from the anchor (my two seeds pooled 1
 the same at 45 cells (chain 9.801 against their run's 9.8216: −0.021) and −0.16 at 30 cells.
 
 **Verdict.** The sentence "exact at the face's own size [identity proved]" is false: the exact statement is the
-boundary formula above; its term is −0.020 at 45 cells, −0.001 at 63, −0.16 at 30 (theirs). "63 → 63 reproduces
+boundary formula above; its term is −0.16 at 30 cells (theirs), −0.020 at 45, −0.001 at 63, −0.0000 at 84: it fades
+with size because h is flat at the states where faces are censored. "63 → 63 reproduces
 13.6300 (identity check)" is a check that the boundary term is small at 63 cells, not an identity. The term is small
 against everything built on it later (rule P's deficits are 0.13–0.25), so no later number falls with it.
 
@@ -223,7 +225,8 @@ were caught in a cycle of period ≤ 256 (guard every 2,048 generations); with t
 face-0 deaths): **13.337 ± 0.017** (ffs2 13.382 ± 0.046: −0.045, 0.9 σ), my gump 13.650 ± 0.006: **−0.31**; no lane caught
 in a cycle, an unguarded run is identical, and the hazard of face 0 is flat in age (1.59, 1.71, 1.61, 1.73, 1.79 × 10⁻⁶
 per generation at ages 0–20k, 20–50k, 50–100k, 100–200k, > 200k; `data/f63_deadA_age.txt`). So the dead-floor chain
-lives e^−0.11 (45 cells) and e^−0.31 (63 cells) as long as gump and is chaotic throughout. PENDING_63_COINS
+lives e^−0.11 (45 cells) and e^−0.31 (63 cells) as long as gump and is chaotic throughout. Full floor at 63 cells
+13.309 ± 0.028 (ffs2 13.377 ± 0.046: −0.068, 1.3 σ; −0.34 against my gump); coins at 0.4157, 13.662 ± 0.033 (+0.012).
 
 **The floor as worded: every cell under four layers [measured]** (`HP_DO=0 HP_WATCH0=1 ./hp 9 run 4700 200000 FLOOR
 w45_FLOOR`: floor = the 312 cells at depth ≥ 4 under face 0, real = the 198 cells of the four layers, a life ends
