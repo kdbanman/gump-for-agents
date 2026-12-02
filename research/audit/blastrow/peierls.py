@@ -318,38 +318,48 @@ def exact_cert(eps, z, f):
 
 
 def cmd_cert():
-    quoted = {Fr(1, 5): 0.916, Fr(3, 20): 1.504, Fr(1, 10): 2.067, Fr(1, 20): 2.888, Fr(1, 50): 3.870, Fr(1, 100): 4.585}
-    print("# eps     sup ln z (closed form, float)   quoted   rational certificate (z, f) checked exactly: ln z, kappa f, Psi(f) <= f"
-          "   smallest L0 with delta_1 <= 1/4 for all L >= L0   ln(1/eps)")
+    """The session's six certificates (b2free/data/check_cert.txt), re-checked here in exact rationals with this
+    file's own Psi; the rate each certifies against the rate quoted in PROOF.md section 0 and against the supremum
+    over all certificates; then Theorem 1' (i), (ii) against the exact chain, L = 3..10, rho1 = rho2 = (1-eps)^(1/3)."""
+    sys.path.insert(0, ".")
+    import chain
+    sess = [(Fr(1, 5), Fr(5, 2), Fr(5), 0.916), (Fr(3, 20), Fr(9, 2), Fr(6), 1.504), (Fr(1, 10), Fr(79, 10), Fr(8), 2.067),
+            (Fr(1, 20), Fr(359, 20), Fr(17), 2.888), (Fr(1, 50), Fr(959, 20), Fr(40), 3.870), (Fr(1, 100), Fr(1959, 20), Fr(80), 4.585)]
     bad = 0
-    for eps, qr in quoted.items():
+    print("# eps    session's (z, f)     exact: u<1, kappa f<1, Psi(f)<=f   ln z certified   quoted in sec. 0   sup ln z over all certificates   quoted <= certified?   L0 (delta_1 <= 1/4 from L0 on)")
+    for eps, z, f, qr in sess:
+        ok, kf, psi = exact_cert(eps, z, f)
         zb, fb = best_z(float(eps))
-        # a rational certificate at the quoted rate (z = exp(quoted) rounded down to 4 digits), f from the float root rounded up
-        z = Fr(int(math.exp(qr) * 10000), 10000)
-        ok = False; f = None
-        u = float(eps * z); k = u ** 3 / (float(z) ** 2 * (1 - u)); A = u / (1 - u); Bc = 1 / (float(z) ** 2 * (1 - u) ** 2)
-        b = 1 + A * k - Bc; disc = b * b - 4 * k * A
-        if disc >= 0 and b > 0:
-            fmid = b / (2 * k)                                      # midpoint of the two roots: the safest f
-            f = Fr(fmid).limit_denominator(1000)
-            ok, kf, psi = exact_cert(eps, z, f)
-        if not ok:
-            bad += 1
-            print(f"  {str(eps):6s}  {math.log(zb):.4f}   {qr}   NO rational certificate found at the quoted rate"); continue
         d1 = lambda L: eps ** L + L * z ** (-L) * kf / (1 - kf)
         L0 = next(L for L in range(3, 400) if all(d1(M) <= Fr(1, 4) for M in range(L, L + 40)))
-        print(f"  {str(eps):6s}  {math.log(zb):.4f}                 {qr}    z={z} f={f}: ln z={math.log(z):.4f}, kappa f={float(kf):.4f}, "
-              f"Psi(f)={float(psi):.4f} <= {float(f):.4f}: {ok}    L0={L0}    {math.log(1 / eps):.3f}")
-    # the threshold: no certificate at all above eps*
+        bad += (not ok)
+        print(f"  {str(eps):6s} ({str(z):8s}, {str(f):3s})   {ok} (kappa f = {float(kf):.4f}, Psi = {float(psi):.4f})   {math.log(z):.5f}   {qr:<6}   "
+              f"{math.log(zb):.6f}   {'yes' if qr <= math.log(z) else 'NO: quoted exceeds certified by %.4f' % (qr - math.log(z))}"
+              f"{'' if qr <= math.log(zb) else ' AND exceeds the supremum'}   L0={L0}")
     lo, hi = 0.2, 0.3
     for _ in range(60):
         mid = (lo + hi) / 2
         zb, _ = best_z(mid)
         if zb is not None and zb > 1: lo = mid
         else: hi = mid
-    print(f"# largest eps with a certificate at some z > 1 (float search): {lo:.5f}  (the session: none for eps >= 0.21)")
-    zb, fb = best_z(0.2)
-    print(f"# at eps = 1/5: sup z = {zb:.6f} (Corollary 3 uses z = 5/2), f = {fb:.4f}")
+    print(f"# largest eps with a certificate at some z > 1 (float search): {lo:.6f}; (sqrt 2 - 1)/2 = {(math.sqrt(2) - 1) / 2:.6f}")
+    print("# Theorem 1' (i), (ii) with the session's certificates against the exact chain (rho1 = rho2 = (1-eps)^(1/3)):")
+    print("# eps    L   delta_1     max_t P_full(T=t)   bound (ii) on ln tau   exact ln tau   verdict")
+    for eps, z, f, qr in sess:
+        e = float(eps); zf = float(z); ff = float(f)
+        u = e * zf; k = u ** 3 / (zf * zf * (1 - u)); kf = k * ff
+        r = (1 - e) ** (1 / 3); q = 1 - e
+        for L in range(3, 11):
+            M = chain.kernel_product(L, chain.alive_by_s_line(r, r))
+            d1 = e ** L + L * zf ** (-L) * kf / (1 - kf)
+            mx = max(chain.pfull_T(M, 80))
+            mu, oml, _ = chain.qsd(M)
+            lt = -math.log(oml)
+            bound = L * math.log(zf) - math.log(L * kf / (1 - kf) + u ** L) - math.log(4 * math.log(2) + 2 * L * L * math.log(1 / q))
+            ok = d1 <= 0.25 and mx <= d1 and bound <= lt
+            bad += (not ok)
+            print(f"  {e:5.3f}  {L:2d}   {d1:.3e}   {mx:.3e}   {bound:9.3f}   {lt:9.3f}   {'ok' if ok else 'VIOLATED'}")
+    print(f"# failures: {bad}")
     return bad
 
 
