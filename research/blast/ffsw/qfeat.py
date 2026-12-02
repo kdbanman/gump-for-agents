@@ -64,7 +64,8 @@ for s0 in range(0, len(keys), 512):
 names = ['n0', 'n1', 'n2', 'n3', 'n4', 'n0+', 'n1+', 'n2+', 'n0++', 'phi+', 'big+', 'phi++', 'big++']
 died = np.array([q[x][0] for x in keys]); run = np.array([q[x][1] for x in keys]); kk = np.array([x[1] for x in keys])
 lq = np.log(np.where(died > 0, died / run, 0.5 / run))
-np.savez(os.path.join(S, f'qfeat_{H}_{K}_{D}.npz'), feat=feat, lq=lq, k=kk, died=died, run=run, names=names)
+dd = np.array([x[0] for x in keys])
+np.savez(os.path.join(S, f'qfeat_{H}_{K}_{D}.npz'), feat=feat, lq=lq, k=kk, d=dd, died=died, run=run, names=names, A=A)
 sel = (kk >= 3) & (feat[:, 8] > 0)
 X = feat[sel] / A; X = np.column_stack([np.ones(sel.sum()), X, X[:, :9] ** 2]); y = lq[sel]
 coef, *_ = np.linalg.lstsq(X, y, rcond=None); fit = X @ coef; r = y - fit

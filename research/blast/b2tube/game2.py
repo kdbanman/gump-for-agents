@@ -46,21 +46,25 @@ def alive_table(r1, r2):
 
 
 class Game:
-    def __init__(self, w, K, table, OFF=4):
-        self.w, self.K = w, K
-        n = self.n = 3 * w
+    def __init__(self, w, K, table, OFF=4, H=1):
+        """segment of w units of the tube (H,K),(0,L) (3H cells per unit, local index (b*H + a)*3 + o)"""
+        self.w, self.K, self.H = w, K, H
+        c = self.c = 3 * H
+        n = self.n = c * w
         N = self.N = 1 << n
-        ring, _ = geom.torus(1, K, w + 2 * OFF + 2)
-        Lring = w + 2 * OFF + 2
-        unit = lambda j: j // 3
-        cell = lambda b, o: 3 * (b + OFF) + o
-        loc = {cell(b, o): 3 * b + o for b in range(w) for o in range(3)}
-        self.ring, self.loc = ring, loc
-        order = sorted(loc, key=lambda c: loc[c])
-        self.inn = inn = [[loc[j] for j in ring[c] if j in loc] for c in order]
-        self.outn = outn = [[j for j in ring[c] if j not in loc] for c in order]
+        D = w + 2 * OFF + 2
+        ring, _ = geom.torus(H, K, D)
+        cells = [(o, a, b) for a in range(H) for b in range(D) for o in range(3)]
+        unit = lambda j: cells[j][2]
+        loc = {j: (cells[j][2] - OFF) * c + 3 * cells[j][1] + cells[j][0]
+               for j in range(len(cells)) if OFF <= cells[j][2] < OFF + w}
+        self.ring, self.loc, self.cells = ring, loc, cells
+        order = sorted(loc, key=lambda j: loc[j])
+        self.inn = inn = [[loc[j] for j in ring[i] if j in loc] for i in order]
+        self.outn = outn = [[j for j in ring[i] if j not in loc] for i in order]
         allout = {j for l in outn for j in l}
-        assert all(OFF - 2 <= unit(j) < OFF or OFF + w <= unit(j) < OFF + w + 2 for j in allout), 'range > 2'
+        self.range = max(max(OFF - unit(j), unit(j) - (OFF + w - 1)) for j in allout)
+        assert self.range <= 2 and all(OFF - 2 <= unit(j) < OFF or OFF + w <= unit(j) < OFF + w + 2 for j in allout)
         self.outL = outL = sorted(j for j in allout if unit(j) < OFF)
         self.outR = outR = sorted(j for j in allout if unit(j) >= OFF + w)
         self.Lcells = Lc = [i for i in range(n) if any(j in outL for j in outn[i])]
