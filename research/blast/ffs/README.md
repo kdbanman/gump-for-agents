@@ -3,7 +3,7 @@
 Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk output: `research/scratch/blast/ffs/`
 (`rows/`, `out/`, `lay/`, `trig/`); small copies of every row or table quoted here are in `data/`.
 
-## In brief (successor; state at 09:30 UTC)
+## In brief (successor; final state at 10:35 UTC)
 
 1. **[measured] The coins that enter the skin before a fall or a death are ordinary coins.** 53,985 falls at 63 cells
    (first entries to <= 17 of 63 since the face was last at its mean), 145,629 at 45 cells (<= 12), 5,082 deaths at 45
@@ -63,9 +63,10 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
 7. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
    (`ffs` and `density` rows); at 45 cells it read 2.1 errors high (9.8352 +- 0.0070 against 9.8195 +- 0.0027): kept
    as "probably unbiased", not used for headline numbers. **84 cells by brute force** (independent of all splitting):
-   d = 4, `trig` basin, 464 deaths: **18.1332 +- 0.0464**, skin(4) - gump = **-0.008 +- 0.046**; d = 6, `nzd.c`, 523
-   deaths: **18.1763 +- 0.0437** (more chunks running); skin(6) - skin(4) = +0.043 +- 0.064. Four real layers are
-   still enough at 84 cells. 84 cells, d = 4, `ffs`, 150 replications (rows `p84_d4_s21001`,
+   d = 4, `trig` basin, 464 deaths: **18.1332 +- 0.0464**, skin(4) - gump = **-0.008 +- 0.046**; d = 6, `nzd.c` (15 chunks
+   of 10^7 generations, `NZD_FULL=1 nzd 13 brute 91xx|92xx 10000000 0 6 3 6:0.4157,7:0.4157,8:0.4156,9:0.4165,10:0.4150`,
+   `data/trig/brute84/`, `brute84.py`), 995 deaths: **18.1617 +- 0.0317**, skin(6) - gump = +0.021 +- 0.032;
+   skin(6) - skin(4) = +0.029 +- 0.056. Four real layers are still enough at 84 cells. 84 cells, d = 4, `ffs`, 150 replications (rows `p84_d4_s21001`,
    `_s22001`, `_s51001`, `_s52001`, `_s53001`, `data/rows/`; `pool.py`): **18.2217 +- 0.0330**; skin(4) - gump =
    **+0.081 +- 0.033** (the pooled value moved with each row, 18.153, 18.154, 18.198, 18.223, 18.222 at 30-150
    replications: heavy tails; the error is the replications' scatter). It lies 1.6 combined errors above the brute
@@ -574,7 +575,7 @@ Block 5: 26 **false** as stated (every |z| < 3.5 held, but D_prod = 0.004 +- 0.0
 28 **false** (0.13 at 84 cells, 0.088 at 108); its second part true (0.26, 0.18, 0.13, 0.088).
 Block 7: 30 **false**, 31 **false** (the interior carries more, also per cell).
 Block 8: 32 true (84 cells: L(2) - L(10) = 6.58 +- 0.10), 33 true (face-only share of L(6): 0.82). Block 11: 39
-**false** (-0.008 +- 0.046), 40 open until the last d = 6 chunk.
+**false** (-0.008 +- 0.046), 40 first part **false** (+0.029 +- 0.056 is not below -0.03), second part true.
 Block 12: 41 first part **false** (k = 8: 0.45 < 0.5), second part true (k = 4: 0.40 > 0.3), third **false** (a
 layer-1 cell moves it slightly more than a face cell: 0.44 and 0.47 against 0.40 and 0.45).
 Block 12: 42 **false** (L63 - L45 = 3.05 and 2.69 at k = 13, 16 but 0.92 at k = 20).
@@ -595,11 +596,8 @@ cd research/scratch/blast/ffs; B13=4:0.4165,5:0.4156,6:0.4157,7:0.4157,8:0.4156,
 FFS_K=2 FFS_M1F=16 FFS_PATHS=out/paths84.part FFS_NPATH=300 nice -n 10 ./ffr_prod 13 4 3 $B13 43001 30 60000 150000 7500 0.1 > rows/pp84r_d4_s43001.part
 FFS_BIN=ffr_prod ./chunks.sh p84r_d6 13 6 3 27001 30 60000 150000 16 6:0.4157,7:0.4157,8:0.4156,9:0.4165,10:0.4150 <until-epoch>
 ```
-**Running (08:15; deadline 11:05):** slot 1: `trig/runF2.sh` = brute-force counts of the d = 6 chain at 84 cells
-(`nzd.c`, chunks of 10^7 generations, `trig/b84_d6_s91xx.txt`, until 10:15; pool with `python3 research/blast/ffs/brute84.py
-research/scratch/blast/ffs/trig/b84_d6_s*.txt`); slot 2: `trig/runF.sh` (84-cell deaths of the d = 4 chain with replays,
-`trig/dr84.part`, until 09:05), then `trig/runH.sh` (45-cell single-cell flips `fl45.txt`; 63-cell deaths with the
-profile at k = 8-24 and face transplants, `dr63b.txt`), then `trig/runH2.sh` (more d = 6 chunks, seeds 92xx, until 10:25).
+**Running:** nothing (10:35 UTC; every job of this directory has ended). Raw outputs: `research/scratch/blast/ffs/trig/`
+(the run scripts `run[A-H]*.sh` there reproduce every file named in this README).
 
 **Commands for the next rows** (`row.sh TAG R D K SEED NREP G0 M M1F BIAS`; `ffs` needs 2K <= d - 1; `FFS_BIN=ffr_prod`
 for the lookback variant; binaries: `gcc -O3 -march=native -o research/scratch/blast/ffs/ffs_prod research/blast/ffs/ffs.c -lm`):

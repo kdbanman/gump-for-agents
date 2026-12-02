@@ -1,0 +1,2 @@
+BRUTE R 13 A 84 n 1386 DW 6 DO 3 nN 168 B 1024 M 0 eps 0.000000 seed 9202 exposure 5.119916e+09 deaths_any 421 watched 74 watched_alone 74 watched_weighted 74.000 Pbar 42.4543 sigP 5.9607 lntau_any8 18.3932 +- 0.0487 lntau_watched 18.0523 +- 0.1162 settled 0 longest_life 9923643
+BIAS seed 9202 general 0 frozen 0 full 1 clust 0.00000 src layer : 6(36):0.41570 7(36):0.41570 8(36):0.41560 9(30):0.41650 10(30):0.41499
