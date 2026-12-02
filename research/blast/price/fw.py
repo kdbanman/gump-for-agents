@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""fw.py (research/blast/price): the population chain of a hull face, its Cramer scaling in the area, and the price.
+
+    python3 research/blast/price/fw.py tab   R [R ...]      living state, dips, tangent ingredients, falls (from pk output)
+    python3 research/blast/price/fw.py path  R [R ...]      cheapest death path of the population chain and its step costs
+    python3 research/blast/price/fw.py scale R1 A2 [A2 ...]  lifetime at A2 cells from the kernel measured at radius R1
+    python3 research/blast/price/fw.py gauss R1 A2 [...]     the same from the two functions m(x), v(x) only (Gaussian steps)
+
+Files read: research/scratch/blast/price/pk_R{R}.txt, h4_R{R}.bin (or h3_R{R}.bin) written by pk.c (run_hull.sh).
+PREFIX in the environment (default "") selects other rows: pk_{PREFIX}R..., h4_{PREFIX}R... (wrapped faces: PREFIX=w).
+
+The chain.  H2[p][p'] = counts of (population at t, population at t+1) of one face in the running hull;
+K_A(p'|p) = H2[p][p'] / sum_p' H2[p][p'].  In a quasi-stationary run the law pi of p among living faces is a left
+eigenvector of K_A restricted to p, p' >= 1 with eigenvalue 1 - 1/tau EXACTLY (the survivors of pi are pi again), so
+the population chain has the face's lifetime at its own size by construction: there is no closure test at one size.
+What can fail is the scaling in A.
+
+The scaling (the formula under test).  If the population after one generation is a sum over the face of weakly
+dependent local terms, K_A(x'A | xA) = exp(-A I(x'|x) + o(A)) with one function I for every A.  Then
+    K_A2(p2'|p2)  is proportional to  K_A1(p2' A1/A2 | p2 A1/A2) ^ (A2/A1)           (normalised over p2'),
+ln K_A1 being interpolated bilinearly between integers (rows below 1 extrapolated from rows 1 and 2), and
+    ln tau(A2) = -ln( sum_p pi2(p) K_A2(0|p) ),   pi2 the quasi-stationary law of K_A2  (power iteration),
+    c = lim ln tau / A = V = min over paths x0 (living), x1, ..., xn = 0 of sum_i I(x_{i+1}|x_i).
+Second order (mode scale2): the same with K(p''|p,p') from H3, shrunk towards K(p''|p') with weight KAPPA = 5.
+Empty bins: every row gets DELTA = 0.5 counts spread as a discrete Gaussian of the row's own mean and variance.
+"""
+import math, os, sys
+import numpy as np
+
+S = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scratch', 'blast', 'price')
+PRE = os.environ.get('PREFIX', '')
+DELTA, KAPPA = 0.5, 5.0
+AOF = {5: 18, 7: 30, 9: 45, 11: 63, 13: 84, 15: 108, 17: 135}
+
+
+def load(R):
+    txt = open(os.path.join(S, f'pk_{PRE}R{R}.txt')).read().split('\n')
+    t = txt[0].split(); kv = {t[i]: t[i + 1] for i in range(1, len(t) - 1, 2) if t[i + 1] != '+-'}
+    A = int(kv['A']); A1 = A + 1
+    nk = {}
+    for l in txt:
+        if l.startswith('NK'):
+            nk = {int(s.split(':')[0]): float(s.split(':')[1]) for s in l.split()[1:]}
+    f4 = os.path.join(S, f'h4_{PRE}R{R}.bin'); f3 = os.path.join(S, f'h3_{PRE}R{R}.bin')
+    H4 = None
+    if os.path.exists(f4):
+        H4 = np.fromfile(f4, np.uint32).reshape(A1, A1, A1, A1); H3 = H4.sum(0, dtype=np.float64)
+    else:
+        H3 = np.fromfile(f3, np.uint32).reshape(A1, A1, A1).astype(np.float64)
+    H2 = H3.sum(0)
+    return dict(R=R, A=A, kv=kv, nk=nk, H4=H4, H3=H3, H2=H2, E=float(kv['exposure_facegens']), deaths=float(kv['deaths']), lamA=int(kv['lamA']))
+
+
+def gfill(mean, var, A):
+    p = np.arange(A + 1); g = np.exp(-(p - mean) ** 2 / (2 * max(var, 0.25))); return g / g.sum()
+
+
+def kernel1(H2):
+    """K[p][p'] with the Gaussian fill; rows never visited get the fill only (mean and variance of the nearest visited row)."""
+    A = H2.shape[0] - 1; p = np.arange(A + 1); K = np.zeros_like(H2); last = None
+    rs = H2.sum(1)
+    stats = []
+    for i in range(A + 1):
+        if rs[i] > 0: m = (H2[i] * p).sum() / rs[i]; v = (H2[i] * p * p).sum() / rs[i] - m * m; last = (m - i, v)
+        stats.append(last)
+    for i in range(A, -1, -1):
+        if stats[i] is None: stats[i] = nxt
+        nxt = stats[i]
+    for i in range(1, A + 1):
+        dm, v = stats[i]; K[i] = (H2[i] + DELTA * gfill(i + dm, v, A)) / (rs[i] + DELTA)
+    K[0, 0] = 1.0
+    return K
+
+
+def qsd1(K, iters=4000):
+    """Quasi-stationary law of K on p >= 1 and the death rate sum pi(p) K(0|p)."""
+    A = K.shape[0] - 1; pi = np.ones(A + 1); pi[0] = 0; pi /= pi.sum()
+    for _ in range(iters):
+        q = pi @ K; q[0] = 0; q /= q.sum()
+        if np.abs(q - pi).max() < 1e-15 * q.max(): pi = q; break
+        pi = q
+    return pi, float(pi @ K[:, 0])
+
+
+def interp_rows(L, u):
+    """ln K at fractional row u >= 0 (rows 1..A1; below 1 extrapolated from rows 1, 2)."""
+    A1 = L.shape[0] - 1
+    if u <= 1: return L[1] + (u - 1) * (L[2] - L[1])
+    i = min(int(math.floor(u)), A1 - 1); f = u - i
+    return (1 - f) * L[i] + f * L[i + 1]
+
+
+def scale1(K1, A2):
+    A1 = K1.shape[0] - 1; L = np.log(K1); r = A1 / A2; K2 = np.zeros((A2 + 1, A2 + 1)); K2[0, 0] = 1
+    w = np.arange(A2 + 1) * r; j = np.minimum(np.floor(w).astype(int), A1 - 1); g = w - j
+    for p2 in range(1, A2 + 1):
+        row = interp_rows(L, p2 * r); col = (1 - g) * row[j] + g * row[j + 1]
+        col = col / r; col -= col.max(); K2[p2] = np.exp(col); K2[p2] /= K2[p2].sum()
+    return K2
+
+
+def kernel2(H3, K1):
+    H2 = H3.sum(2)
+    return (H3 + KAPPA * K1[None, :, :]) / (H2[:, :, None] + KAPPA)
+
+
+def qsd2(T, iters=6000):
+    A = T.shape[0] - 1; v = np.ones((A + 1, A + 1)); v[0, :] = 0; v[:, 0] = 0; v /= v.sum()
+    for _ in range(iters):
+        q = np.einsum('ab,abc->bc', v, T); q[:, 0] = 0; q[0, :] = 0; q /= q.sum()
+        if np.abs(q - v).max() < 1e-14 * q.max(): v = q; break
+        v = q
+    return v, float(np.einsum('ab,ab->', v, T[:, :, 0]))
+
+
+def scale2(T1, A2):
+    A1 = T1.shape[0] - 1; L = np.log(T1); r = A1 / A2; T2 = np.zeros((A2 + 1,) * 3)
+    w = np.arange(A2 + 1) * r; j = np.clip(np.floor(w).astype(int), 1, A1 - 1); g = w - j     # rows/cols >= 1 (extrapolating below 1)
+    j0 = np.minimum(np.floor(w).astype(int), A1 - 1); g0 = w - j0                                # last index: 0 allowed
+    for a in range(1, A2 + 1):
+        La = (1 - g[a]) * L[j[a]] + g[a] * L[j[a] + 1]                    # (A1+1, A1+1)
+        Lab = (1 - g[:, None]) * La[j] + g[:, None] * La[j + 1]            # (A2+1, A1+1)
+        Labc = (1 - g0[None, :]) * Lab[:, j0] + g0[None, :] * Lab[:, j0 + 1]
+        Labc = Labc / r; Labc -= Labc.max(1, keepdims=True); X = np.exp(Labc); T2[a] = X / X.sum(1, keepdims=True)
+    return T2
+
+
+def minpath(K, pi, lamA):
+    """Cheapest path basin (p >= lamA, cost -ln pi) -> 0 through the first-order chain; returns (cost, path, step costs)."""
+    A = K.shape[0] - 1; C = -np.log(np.maximum(K, 1e-300)); d = np.full(A + 1, np.inf); prev = np.full(A + 1, -1)
+    for p in range(lamA, A + 1): d[p] = -math.log(max(pi[p], 1e-300))
+    for _ in range(A + 2):
+        nd = d[:, None] + C; nd[:, lamA:] = np.inf                      # after leaving the basin never return to it
+        b = nd.argmin(0); m = nd.min(0); upd = m < d - 1e-12
+        d = np.where(upd, m, d); prev = np.where(upd, b, prev)
+        if not upd.any(): break
+    path = [0]
+    while prev[path[-1]] >= 0 and len(path) < A + 3: path.append(int(prev[path[-1]]))
+    path = path[::-1]
+    steps = [-math.log(max(pi[path[0]], 1e-300))] + [C[path[i], path[i + 1]] for i in range(len(path) - 1)]
+    return float(d[0]), path, steps
+
+
+def mv(H2, minrow=2000):
+    """Conditional mean and variance per cell of p' given p, for rows with at least minrow counts."""
+    A = H2.shape[0] - 1; p = np.arange(A + 1); rs = H2.sum(1); out = []
+    for i in range(1, A + 1):
+        if rs[i] < minrow: continue
+        m = (H2[i] * p).sum() / rs[i]; v = (H2[i] * p * p).sum() / rs[i] - m * m
+        out.append((i / A, m / A, v / A, rs[i], H2[i, 0] / rs[i]))
+    return np.array(out)
+
+
+def gauss_kernel(mvt, A2):
+    """Kernel at A2 cells from m(x), v(x) alone: p' | p discrete Gaussian of mean A2 m(p/A2), variance A2 v(p/A2)."""
+    x = mvt[:, 0]; K = np.zeros((A2 + 1, A2 + 1)); K[0, 0] = 1
+    for p in range(1, A2 + 1):
+        xx = p / A2
+        if xx < x[0]: m = mvt[0, 1] * xx / x[0]; v = mvt[0, 2] * xx / x[0]            # branching limit: m, v proportional to x
+        else: m = np.interp(xx, x, mvt[:, 1]); v = np.interp(xx, x, mvt[:, 2])
+        K[p] = gfill(A2 * m, A2 * v, A2)
+    return K
+
+
+def cmd_tab(Rs):
+    for R in Rs:
+        D = load(R); A = D['A']; H2 = D['H2']; E = H2.sum(); pi = H2.sum(1) / E; p = np.arange(A + 1)
+        lt = math.log(D['E'] / D['deaths']) if D['deaths'] else float('nan')
+        mean = (pi * p).sum() / pi[1:].sum() if True else 0; var = (pi * p * p).sum() - mean ** 2
+        print(f'== R {R} A {A}: exposure {D["E"]:.3e} face-generations, deaths {D["deaths"]:.0f}, ln tau {lt:.4f} +- {1 / math.sqrt(max(D["deaths"], 1)):.4f}; '
+              f'rho {mean / A:.4f} s2 {var / A:.4f} (mean {mean:.3f} sd {math.sqrt(var):.3f})')
+        K = kernel1(H2); pq, d = qsd1(K); print(f'   population chain at its own size: ln tau {-math.log(d):.4f}')
+        nk = D['nk']
+        if nk:
+            print('   level k: -ln nu(k)   q(k)=N0/Nk   -ln q    -ln pi(k)   P(0|k)   E[p\'|k]')
+            for k in sorted(nk):
+                if nk[k] > 0 and (k <= 14 or k % 3 == 0):
+                    rs = H2[k].sum(); e1 = (H2[k] * p).sum() / rs if rs else float('nan'); p0 = H2[k, 0] / rs if rs else float('nan')
+                    print(f'   {k:3d} {-math.log(nk[k] / D["E"]):9.4f} {nk[0] / nk[k]:10.4e} {-math.log(nk[0] / nk[k]) if nk[0] else float("nan"):8.4f} {-math.log(pi[k]) if pi[k] > 0 else float("nan"):9.4f} {p0:8.4f} {e1:8.3f}')
+            # tail price: slope of -ln nu(k) between k = 3 and k = round(0.2 A)
+            k1, k2 = 3, max(5, int(round(0.2 * A)))
+            lam = (math.log(nk[k2]) - math.log(nk[k1])) / (k2 - k1); rho = mean / A; s2 = var / A
+            print(f'   tail price lambda (slope of ln nu between {k1} and {k2}) {lam:.4f};  tangent c = lambda rho - lambda^2 s2 / 2 = {lam * rho - lam * lam * s2 / 2:.4f};  ln tau / A = {lt / A:.4f}')
+        m = mv(H2)
+        print('   x=p/A   m(x)=E[p\']/A   v(x)=Var[p\']/A   rows')
+        for row in m:
+            if abs(row[0] * 20 - round(row[0] * 20)) < 0.5 / A * 20 * 0.999 and row[0] * A % 1 == 0 and int(round(row[0] * A)) % max(1, A // 15) == 0:
+                print(f'   {row[0]:.3f} {row[1]:.4f} {row[2]:.4f} {row[3]:.3g}')
+        if D['H4'] is not None:
+            H4 = D['H4']; lamA = D['lamA']; L1 = int(math.floor(0.305 * A + 0.5))
+            F = H4[lamA:, :L1 + 1].sum(axis=(0, 1), dtype=np.float64)          # [p2][p3] after a fall p0 >= lamA, p1 <= L1
+            Fp1 = H4[lamA:, :L1 + 1].sum(axis=(0, 2, 3), dtype=np.float64); Fp0 = H4[lamA:, :L1 + 1].sum(axis=(1, 2, 3), dtype=np.float64)
+            n = F.sum(); pp = np.arange(A + 1); q1 = np.arange(L1 + 1); q0 = np.arange(lamA, A + 1)
+            p2 = F.sum(1) / n; p3 = F.sum(0) / n
+            print(f'   falls (p_t >= {lamA}, p_t+1 <= {L1}): rate {n / E:.4e} per face-generation (-ln/A {-math.log(n / E) / A:.4f}); mean p_t {(Fp0 * q0).sum() / n:.2f}, p_t+1 {(Fp1 * q1).sum() / n:.2f}, '
+                  f'p_t+2 {(p2 * pp).sum():.2f} (sd {math.sqrt((p2 * pp * pp).sum() - (p2 * pp).sum() ** 2):.2f}), p_t+3 {(p3 * pp).sum():.2f} (sd {math.sqrt((p3 * pp * pp).sum() - (p3 * pp).sum() ** 2):.2f})')
+            for frac in (0.25, 0.20, 0.15, 0.10, 0.05):
+                l = int(math.floor(frac * A + 0.5)); a2 = p2[:l + 1].sum(); a3 = p3[:l + 1].sum()
+                print(f'      P(p_t+2 <= {l:2d} = {frac:.2f} A | fall) {a2:.3e} (-ln/A {-math.log(a2) / A if a2 > 0 else float("nan"):.4f});  P(p_t+3 <= {l:2d} | fall) {a3:.3e} (-ln/A {-math.log(a3) / A if a3 > 0 else float("nan"):.4f})')
+
+
+def cmd_path(Rs):
+    for R in Rs:
+        D = load(R); A = D['A']; K = kernel1(D['H2']); pi, d = qsd1(K)
+        c, path, steps = minpath(K, pi, D['lamA'])
+        print(f'== R {R} A {A}: ln tau {-math.log(d):.4f} = {-math.log(d) / A:.4f} A; cheapest path cost {c:.4f} = {c / A:.4f} A')
+        print('   path (population): ' + ' -> '.join(str(x) for x in path))
+        print('   path (density):    ' + ' -> '.join(f'{x / A:.3f}' for x in path))
+        print('   step costs:        start ' + ', '.join(f'{s:.3f}' for s in steps) + '    per cell: ' + ', '.join(f'{s / A:.4f}' for s in steps))
+        m = mv(D['H2'], 50); md = {int(round(r[0] * A)): r for r in m}
+        zs = []
+        for i in range(len(path) - 1):
+            r = md.get(path[i])
+            if r is not None: zs.append(f'{(path[i + 1] - r[1] * A) / math.sqrt(r[2] * A):+.2f}')
+        print('   each step in standard deviations of its own row: ' + ', '.join(zs))
+
+
+def cmd_scale(R1, A2s, second=False):
+    D = load(R1); A1 = D['A']; K1 = kernel1(D['H2']); pi, d = qsd1(K1)
+    print(f'== from R {R1} (A {A1}), measured ln tau {math.log(D["E"] / D["deaths"]):.4f}, chain {-math.log(d):.4f}')
+    T1 = kernel2(D['H3'], K1) if second else None
+    if second: v, d2 = qsd2(T1); print(f'   second-order chain at its own size (shrunk, KAPPA {KAPPA}): {-math.log(d2):.4f}')
+    for A2 in A2s:
+        K2 = scale1(K1, A2); pi2, dd = qsd1(K2)
+        lamA2 = int(math.floor(0.496 * A2 + 0.5)); c, path, steps = minpath(K2, pi2, lamA2)
+        s = f'   A2 {A2:4d}: first order ln tau {-math.log(dd):8.4f} ({-math.log(dd) / A2:.4f} A2); proportional rule {math.log(D["E"] / D["deaths"]) * A2 / A1:8.4f}; cheapest path {c / A2:.4f} A2 [{"-".join(str(x) for x in path)}]'
+        if second:
+            T2 = scale2(T1, A2); v2, d3 = qsd2(T2); s += f'; second order ln tau {-math.log(d3):8.4f}'
+        print(s, flush=True)
+
+
+def cmd_gauss(R1, A2s):
+    D = load(R1); A1 = D['A']; m = mv(D['H2'], 2000)
+    print(f'== Gaussian steps from m(x), v(x) of R {R1} (A {A1}), rows x in [{m[0, 0]:.3f}, {m[-1, 0]:.3f}]')
+    for A2 in A2s:
+        K = gauss_kernel(m, A2); pi, d = qsd1(K)
+        print(f'   A2 {A2:4d}: ln tau {-math.log(d):8.4f} ({-math.log(d) / A2:.4f} A2)')
+
+
+if __name__ == '__main__':
+    mode = sys.argv[1]
+    if mode == 'tab': cmd_tab([int(x) for x in sys.argv[2:]])
+    elif mode == 'path': cmd_path([int(x) for x in sys.argv[2:]])
+    elif mode == 'scale': cmd_scale(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])
+    elif mode == 'scale2': cmd_scale(int(sys.argv[2]), [int(x) for x in sys.argv[3:]], True)
+    elif mode == 'gauss': cmd_gauss(int(sys.argv[2]), [int(x) for x in sys.argv[3:]])

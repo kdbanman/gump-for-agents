@@ -1,0 +1,9 @@
+R=9 d=1: ofHull real 45, coins 99; of those coins, real in A: 93, real in B: 39; ofHull real cells reading one of them: A 45, B 27; ofHull real cells that are coins in B: 0
+R=9 d=2: ofHull real 90, coins 108; of those coins, real in A: 96, real in B: 72; ofHull real cells reading one of them: A 81, B 60; ofHull real cells that are coins in B: 0
+R=9 d=3: ofHull real 144, coins 111; of those coins, real in A: 93, real in B: 93; ofHull real cells reading one of them: A 84, B 84; ofHull real cells that are coins in B: 0
+R=9 d=4: ofHull real 198, coins 114; of those coins, real in A: 96, real in B: 108; ofHull real cells reading one of them: A 87, B 99; ofHull real cells that are coins in B: 0
+R=11 d=1: ofHull real 63, coins 138; of those coins, real in A: 120, real in B: 48; ofHull real cells reading one of them: A 60, B 33; ofHull real cells that are coins in B: 0
+R=11 d=2: ofHull real 126, coins 150; of those coins, real in A: 123, real in B: 90; ofHull real cells reading one of them: A 105, B 75; ofHull real cells that are coins in B: 0
+R=11 d=3: ofHull real 201, coins 156; of those coins, real in A: 120, real in B: 120; ofHull real cells reading one of them: A 108, B 108; ofHull real cells that are coins in B: 0
+R=11 d=4: ofHull real 276, coins 162; of those coins, real in A: 123, real in B: 144; ofHull real cells reading one of them: A 111, B 132; ofHull real cells that are coins in B: 0
+hull R=5 d=4, 300 lives from a 0.35 soup, coins 0.42: {'death': 297, 'firewall_then_death': 1, 'frozen': 0, 'cap': 2}; mean length of ended lives 50.7

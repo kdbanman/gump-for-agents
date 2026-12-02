@@ -141,9 +141,15 @@ def eps_of(kind, args):
         r1, r2 = args
         q = r1 * r1 * r2
         et = (1 - 2 * q + r1 ** 3 * r2 ** 2)
-        return (math.sqrt(et) if not isinstance(et, Fr) else et), q, (1 - r1) ** 2 * (1 - r2)
+        if isinstance(et, Fr):
+            n, d = math.isqrt(et.numerator), math.isqrt(et.denominator)
+            assert n * n == et.numerator and d * d == et.denominator, 'eps~^2 not a rational square'
+            return Fr(n, d), q, (1 - r1) ** 2 * (1 - r2)
+        return math.sqrt(et), q, (1 - r1) ** 2 * (1 - r2)
     if kind == 'pperc':
         e2 = args[0]
+        if isinstance(e2, Fr):
+            return Fr(math.isqrt(e2.numerator), math.isqrt(e2.denominator)), 1 - e2, e2
         return math.sqrt(e2), 1 - e2, e2
 
 

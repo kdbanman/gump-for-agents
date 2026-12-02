@@ -39,7 +39,7 @@ grow too: about +0.03 at 84, +0.06 at 108, +0.1 at 135. d = 6 should be gump to 
 1.1 hit, 1.2 hit, 1.3 hit, 1.4 hit, 1.5 hit, 1.6 not run, 1.7 hit. 2.1, 2.2 undecided (84 cells, d = 4:
 +0.031 ± 0.052); 2.3–2.10 not reached; 2.11, 2.12 missed.
 
-## Block 3 (2026-12-02 06:02 UTC, successor agent; before any redraw, replay, fate or coin result has been looked at)
+## Block 3 (2026-12-02, committed 05:49 UTC at 16573a2 — the header first said 06:02, a misread clock; successor agent; before any redraw, replay, fate or coin result has been looked at)
 
 Definitions (fixed now). P̄ = gump's mean watched population (21.60, 31.25, 42.45 at 45, 63, 84 cells; `data/dens_R*.txt`).
 **Fall at t**: F(t−1) ≥ ⌈P̄⌉ and F(t) ≤ ⌊0.65 P̄⌋ (22 → ≤ 14, 32 → ≤ 20, 43 → ≤ 27), both generations exposure.

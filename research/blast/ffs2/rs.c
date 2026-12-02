@@ -330,9 +330,11 @@ static void spawn(const u64 *st, int a, int b, int F) {
    last at F >= FREC (or born): 64 copies of X(t), fresh coins, until each copy dies (watched face empty, or
    another face) or recovers (F >= FREC), at most 400 generations; the main lane's own outcome (NAT) is reported
    too. "min" = the previous minimum (999 if none): the event is the first passage to <= L for F(t) <= L < min.
-   DEATH lines: F over the 40 generations before each counted watched death of a main lane (age > 241).
+   DEATH lines: F over the 40 generations before each counted watched death of a main lane (age > 241). DFALL: the
+   death's largest one-generation drop F(s-1) - F(s) in the 25 generations before death, with the real layers'
+   populations at lags 0..KM before s, and REDRAW jobs (ids >= 2000000) from X(s-k), k = 1..KM, evaluated at s.
    HIST2: counts of (F(t-1), F(t)) over counted pairs of main generations. */
-#define HB 8
+#define HB 32
 #define KM 6
 typedef struct { int type, k, fid, Fa, Fb, fresh; u64 *st; int nst; int *Fst; u64 *cn; } Job;
 enum { J_REDRAW = 1, J_REPLAY, J_CONTROL, J_SELF, J_FATE };
@@ -359,7 +361,7 @@ static int fallsmode(int argc, char **argv) {
     for (int j = 0; j < NR; j++) { int k = dep[0][realc[j]]; if (k < ndr) rdep[k][nrd_[k]++] = realc[j]; }
     printf("REALDEPTHS"); for (int k = 0; k < ndr; k++) printf(" %d:%d", k, nrd_[k]); printf("\n");
     for (int l = 0; l < LANES; l++) { soup(M.S, l); age[l] = 0; fresh[l] = 1; npend[l] = 0; mprev[l] = 999; }
-    long t = 0, nfall = 0, nfate = 0, nrd = 0; double expo = 0, dwatch = 0, dany = 0;
+    long t = 0, nfall = 0, nfate = 0, nrd = 0, ndeathf = 0; double expo = 0, dwatch = 0, dany = 0;
     int wjob[W], wstep[W]; u64 wdone[W], wdead[W]; for (int w = 0; w < W; w++) wjob[w] = -1;
     static Job wj[W];
     int resW[W], resO[W], resR[W];
@@ -447,7 +449,19 @@ static int fallsmode(int argc, char **argv) {
                 if (counted) { dany += 1; if (watched) dwatch += 1; }
                 for (int i = 0; i < npend[l]; i++) printf("NAT %d %s\n", pend[l][i], watched ? "watched" : "other");
                 npend[l] = 0;
-                if (counted && watched && age[l] > 241) { printf("DEATH t %ld lane %d age %d F", t, l, age[l]); for (int i = 40; i >= 0; i--) printf(" %d", Fh[l][(t - i) & 63]); printf("\n"); }
+                if (counted && watched && age[l] > 241) { printf("DEATH t %ld lane %d age %d F", t, l, age[l]); for (int i = 40; i >= 0; i--) printf(" %d", Fh[l][(t - i) & 63]); printf("\n");
+                    /* the death's fall: the largest one-generation drop F(s-1) - F(s), s in [t-25, t-1] (latest on ties); redraw it */
+                    long sb = t - 1; for (long s2 = t - 1; s2 >= t - 25; s2--) if (Fh[l][(s2 - 1) & 63] - Fh[l][s2 & 63] > Fh[l][(sb - 1) & 63] - Fh[l][sb & 63]) sb = s2;
+                    int did = (int)(2000000 + ndeathf++);
+                    printf("DFALL %d t %ld s %ld prev %d now %d isfall %d pop(lag:depth:live)", did, t, sb, Fh[l][(sb - 1) & 63], Fh[l][sb & 63], Fh[l][(sb - 1) & 63] >= FHI && Fh[l][sb & 63] <= FLO);
+                    for (int lag = 0; lag <= KM; lag++) { const u64 *sr = sring + (size_t)((sb - lag) % HB) * SW;
+                        for (int k = 0; k < ndr; k++) { int cc = 0; for (int i = 0; i < nrd_[k]; i++) cc += (sr[W * rdep[k][i] + (l >> 6)] >> (l & 63)) & 1; printf(" %d:%d:%d", lag, k, cc); } }
+                    printf("\n");
+                    for (int k = 1; k <= KM; k++) {
+                        Job J = {0}; J.type = J_REDRAW; J.k = k; J.fid = did; J.Fa = Fh[l][(sb - k) & 63]; J.Fb = Fh[l][sb & 63];
+                        J.st = malloc(8 * NRW + 8); extract(sring + (size_t)((sb - k) % HB) * SW, l, J.st); pushjob(J);
+                    }
+                }
                 soup(M.S, l); age[l] = 0; fresh[l] = 1; mprev[l] = 999; continue;
             }
             int Fprev = Fh[l][(t - 1) & 63];

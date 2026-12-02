@@ -10,7 +10,7 @@ import sys, math, re, collections
 f = sys.argv[1]
 Ls = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else [4, 6, 8, 10, 12, 14]
 setup = {}; coindep = {}; red = collections.defaultdict(list); rep = {}; ctl = {}; selfok = []; falls = {}
-fates = {}; nat = {}; deaths = []; summ = None; pops = {}; uncond = {}; realdep = {}
+fates = {}; nat = {}; deaths = []; summ = None; pops = {}; uncond = {}; realdep = {}; dfall = {}; dred = collections.defaultdict(list); hist2 = {}
 for l in open(f):
     t = l.split()
     if not t: continue
@@ -32,7 +32,14 @@ for l in open(f):
         if jp < len(t):
             pops[fid] = {(int(a), int(b)): int(v) for a, b, v in (x.split(":") for x in t[jp + 1:])}
     elif k == "REDRAW":
-        red[int(t[3])].append((int(t[1]), int(t[5]), int(t[7]), int(t[9])))
+        (dred if int(t[1]) >= 2000000 else red)[int(t[3])].append((int(t[1]), int(t[5]), int(t[7]), int(t[9])))
+    elif k == "DFALL":
+        jp = t.index("pop(lag:depth:live)")
+        dfall[int(t[1])] = dict(prev=int(t[7]), now=int(t[9]), isfall=int(t[11]),
+                                pop={(int(a), int(b)): int(v) for a, b, v in (x.split(":") for x in t[jp + 1:])})
+    elif k == "HIST2":
+        for x in t[4:]:
+            a, b, v = x.split(":"); hist2[(int(a), int(b))] = float(v)
     elif k == "REPLAY":
         rep[int(t[1])] = (int(t[5]), int(t[9]))
     elif k == "CONTROL":
@@ -108,6 +115,26 @@ if pops and uncond:
     for d in sorted(uncond):
         row = [ms([p[(lag, d)] for p in pops.values()]) for lag in range(0, 7)]
         print(f"  depth {d} ({realdep.get(d, '?')} cells): " + " ".join(f"{m:6.2f}" for m, s, n in row) + f"   uncond {uncond[d]:6.2f}   (se <= {max(s for m, s, n in row):.2f})")
+if dfall and dred:
+    nd = len(dfall); nf = sum(d["isfall"] for d in dfall.values())
+    print(f"deaths' own falls (largest one-generation drop in the 25 generations before death): {nd} deaths, mean {ms([d['prev'] for d in dfall.values()])[0]:.2f} -> {ms([d['now'] for d in dfall.values()])[0]:.2f}; {nf} of them are falls by the definition")
+    tot = sum(hist2.values()) if hist2 else 0
+    def ulow(x):  # unconditional P(F(t) <= x) and P(F(t-1)-F(t) >= dr, F(t) <= x)
+        return sum(v for (a, b), v in hist2.items() if b <= x) / tot
+    def udrop(x, dr):
+        return sum(v for (a, b), v in hist2.items() if b <= x and a - b >= dr) / tot
+    print("  redraw of the death's fall from X(s-k): P(F'(s) <= F(s)) +- se; baseline: a random state's P(F <= F(s)), averaged; P(fall by definition | isfall)")
+    for k in sorted(dred):
+        xs = [(i, nf_, lo) for i, nf_, lo, mf in dred[k] if i in dfall]
+        lo = ms([lo / 64 for i, nf_, lo in xs])
+        base = ms([ulow(dfall[i]["now"]) for i, nf_, lo in xs])[0] if tot else float("nan")
+        fa = ms([nf_ / 64 for i, nf_, lo in xs if dfall[i]["isfall"]])
+        print(f"  k {k}: n {lo[2]}  low {lo[0]:.4f} +- {lo[1]:.4f}  baseline {base:.4f}  ratio {lo[0] / base if base > 0 else float('nan'):.1f}   fall (isfall subset, n {fa[2]}) {fa[0]:.4f} +- {fa[1]:.4f}")
+    if uncond:
+        print("  real layers before the death's fall: mean live cells by depth at lag 0..6 before s, and the unconditional mean")
+        for d in sorted(uncond):
+            row = [ms([x["pop"][(lag, d)] for x in dfall.values()]) for lag in range(0, 7)]
+            print(f"  depth {d}: " + " ".join(f"{m:6.2f}" for m, s_, n in row) + f"   uncond {uncond[d]:6.2f}   (se <= {max(s_ for m, s_, n in row):.2f})")
 if fates:
     # q(L): first passages to <= L since the last visit to >= FREC: events with now <= L < min
     print("q(L) = P(watched death before return to >= FREC | first passage to <= L); copies (64 per passage) and the main lane's own outcome (NAT)")

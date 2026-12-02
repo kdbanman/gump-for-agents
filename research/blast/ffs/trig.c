@@ -8,6 +8,8 @@
  *     KR   generations of history kept and written per event (default 6, at most 32).
  *   env TRIG_NRP=n (default 0): replay tests at the first n counted falls (below); TRIG_KS="3,4,5": their lookbacks.
  *       TRIG_FSUB=f: write one fall in f (default 1). TRIG_CTRL=1: one control line per written fall.
+ *       TRIG_OWNX=x: own_fresh runs x batches of 512 copies (default 1). TRIG_FULLV=0: only own_own, own_fresh, oth_own,
+ *       oth_fresh. LF = 0 makes every counted death of an armed lane a "fall" (replays of deaths).
  *
  * Time convention: X_s = the real cells at time s, C_s = the coins drawn just before the step s -> s+1 (they are read
  * by that step only). sring_[s % KR] holds (X_s, C_s) for every lane. A fall at time t is made by X_{t-k} and
@@ -115,7 +117,8 @@ int main(int argc, char **argv) {
   if (argc > 8) KR = atoi(argv[8]);
   if (KR < 2 || KR > KRMAX) return 2;
   int NRP = getenv("TRIG_NRP") ? atoi(getenv("TRIG_NRP")) : 0, FSUB = getenv("TRIG_FSUB") ? atoi(getenv("TRIG_FSUB")) : 1, CTRL = getenv("TRIG_CTRL") ? atoi(getenv("TRIG_CTRL")) : 1;
-  int KS[8], nks = 0; { char buf[64]; strncpy(buf, getenv("TRIG_KS") ? getenv("TRIG_KS") : "3,4,5", 63); buf[63] = 0; for (char *t = strtok(buf, ","); t; t = strtok(0, ",")) KS[nks++] = atoi(t); }
+  int OWNX = getenv("TRIG_OWNX") ? atoi(getenv("TRIG_OWNX")) : 1, FULLV = getenv("TRIG_FULLV") ? atoi(getenv("TRIG_FULLV")) : 1;
+  int KS[16], nks = 0; { char buf[64]; strncpy(buf, getenv("TRIG_KS") ? getenv("TRIG_KS") : "3,4,5", 63); buf[63] = 0; for (char *t = strtok(buf, ","); t && nks < 16; t = strtok(0, ",")) KS[nks++] = atoi(t); }
   for (int q = 0; q < nks; q++) if (KS[q] > KR) { fprintf(stderr, "lookback > KR\n"); return 2; }
   geom_init(R_, dw, dov); parse_bias_t(argv[4]);
   char *isN = calloc(n + 1, 1); for (int j = 0; j < nN; j++) isN[Ncell[j]] = 1;
@@ -168,9 +171,11 @@ int main(int argc, char **argv) {
           for (int m = 0; m < NL; m++) elig[m] = (m != l && age[m] > (long)k + 1 && age[m] - k > 200 && armh[(t - k) % KR][m] && popof(sring_[(t - k) % KR], fcells, A, m) > LF);
           int x = 1; for (int j = 1; j < k; j++) if (popof(sring_[(t - j) % KR], fcells, A, l) <= LF) x = 0;      /* l itself fell at exactly step k */
           int s = replay(t, l, k, 1, -1, -1, 0, elig, &ne); printf("RP %llu %ld %d %d own_own %d %d x %d\n", (unsigned long long)seed, t, l, k, s, ne, x); if (s != (x ? ne : 0)) nmis++;
-          s = replay(t, l, k, 1, -1, -1, 1, elig, &ne); printf("RP %llu %ld %d %d own_fresh %d %d\n", (unsigned long long)seed, t, l, k, s, ne);
+          { int ss = 0, nn = 0; for (int xx = 0; xx < OWNX; xx++) { ss += replay(t, l, k, 1, -1, -1, 1, elig, &ne); nn += ne; }
+            printf("RP %llu %ld %d %d own_fresh %d %d\n", (unsigned long long)seed, t, l, k, ss, nn); }
           s = replay(t, l, k, 0, -1, -1, 0, elig, &ne); printf("RP %llu %ld %d %d oth_own %d %d\n", (unsigned long long)seed, t, l, k, s, ne);
           s = replay(t, l, k, 0, -1, -1, 1, elig, &ne); printf("RP %llu %ld %d %d oth_fresh %d %d\n", (unsigned long long)seed, t, l, k, s, ne);
+          if (!FULLV) continue;
           for (int J = 1; J <= k; J++) { s = replay(t, l, k, 1, J, -1, 0, elig, &ne); printf("RP %llu %ld %d %d own_lag%d %d %d\n", (unsigned long long)seed, t, l, k, J, s, ne); }
           for (int D = 4; D <= 6; D++) { s = replay(t, l, k, 1, -1, D, 0, elig, &ne); printf("RP %llu %ld %d %d own_d%d %d %d\n", (unsigned long long)seed, t, l, k, D, s, ne); }
         } }
