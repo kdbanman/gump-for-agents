@@ -152,6 +152,21 @@ slopes rank hull > wrapped > tube. Only the hull's
 order is the same in all three: on the wrapped faces and the tube the law of one size does not carry to the next
 (item 5; "Relations").
 
+**The three slopes 84 → 108 split into the fixed law and the drift [measured; the split is an identity]**: slope =
+[L_108(K_84) − L_84(K_84)]/24 (= V) + [(gump_108 − L_108(K_84)) − (gump_84 − L_84(K_84))]/24 (= drift), with the 84-cell
+laws pooled over two seeds (`fx.py vee f13:11 g84:w63 k84:w63`; anchors 18.141/23.3392, 17.5387/22.5405 ((6,0),(0,6)),
+17.3175/22.1557):
+
+| vessel | L_84(K_84) | L_108(K_84) | V | drift | slope (gump) |
+|---|---|---|---|---|---|
+| hull | 18.090 | 23.167 | 0.2115 | +0.0050 | 0.2166 |
+| wide wrapped (1,4),(0,28) | 17.465 | 22.455 | 0.2079 | +0.0005 | 0.2084 |
+| tube (1,12),(0,28) | 17.201 | 22.179 | 0.2074 | −0.0058 | 0.2016 |
+
+The laws at equal size separate the hull from both wrapped vessels (by 0.0036–0.0041); they do not separate the tube
+from the wide face. The drifts separate all three: the hull's law gains with size (the rim leaving the thin face),
+the wide face's barely moves (its thin rows rise, its ramp weakens), the tube's loses (its ramp weakens fastest).
+
 ## Relations: the tangent estimate and the sweep price (successor)
 
 - **Tangent estimate [proved as algebra; numbers measured].** c = λρ − λ²s²/2 is exactly ∫₀^ρ min(λ, (ρ − x)/s²) dx:
@@ -181,8 +196,8 @@ order is the same in all three: on the wrapped faces and the tube the law of one
   against 0.2087). Two things are left of the sweep: at equal area the tube's ramp (x ≥ 0.3) is the cheaper
   one (Σ_{x≥0.25} θ/A 0.1076 against 0.1146 on the living rows), and rule P with the tube's own living rows and the
   wide 63-cell thin rows gives the tube's discount at 84 cells, Pt84 − Pw84 = −0.194 against gump's −0.221; and the
-  tube's law loses worth with length (L_108 of the 84-cell tube law 22.306 against gump's 22.156), the opposite of the
-  hull's drift. So the sweep price, if right, is in how a tube's law changes with its length (bands can start
+  tube's law loses worth with length (drift −0.0058 per cell against the wide face's +0.0005 and the hull's +0.0050;
+  table in "The three laws at 84 cells"). So the sweep price, if right, is in how a tube's law changes with its length (bands can start
   anywhere: an entropy the population chain carried at equal density does not hold), not in the roots of one law.
   Rule P on the tube (block 15): Pt84 = 17.056 (−0.262), Pt108 = 21.622 ((1,16),(0,36), 1,500,000 generations of
   living rows; gump 22.1557: −0.534), slope 0.1903 against 0.2016 (forecasts 66, 67 false; below the wide faces'
