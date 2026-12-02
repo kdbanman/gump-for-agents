@@ -20,7 +20,7 @@ at 63, 84, 96 cells**; clone look-aheads see the hidden climb and their caps gro
 120-cell question needs. Perturbing real cells at the branch point biases the rate by a factor 0.56–0.72 (63 cells); a uniform
 coin tilt finds nothing (0.018 nats). None of the open numbers was reached; they need exposure on an independent code
 (section "The 120-cell tube"). Measured on the way: four real layers are not enough on a wrapped face (+0.067 ± 0.009 at
-63 cells, +0.086 ± 0.029 at 84), five are (−0.006 ± 0.013, −0.007 ± 0.025; plain running at 96 cells 19.62 ± 0.10
+63 cells, +0.086 ± 0.029 at 84), five are (−0.006 ± 0.013, −0.007 ± 0.025; plain running at 96 cells 19.675 ± 0.071
 against 19.74); splitting rows whose replications hold few deaths' worth read high by half their variance (+0.46 at
 one death's worth, 400 replications), which explains the 96- and 108-cell rows; the loop² 9 tube rows measure
 firewalls, not face deaths; an empty band in a living tube costs 0.213 per cell; the loop² 12 anchors fit
@@ -145,7 +145,8 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
   200000 13 10 0.75`).
   - *The chain is gump there.* Plain running of the same chain on the 96-cell tube (the basin of the 96-cell q-paths,
     `ffsw 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 …`: 100 deaths in 64,867,143 generations × 512 lanes,
-    exposure counted as 512 × (generations − 232)) gives 19.62 ± 0.10 against gump's 19.7405; on the 84-cell tube four
+    exposure counted as 512 × (generations − 232)) gives 19.62 ± 0.10, and with the second seed (215: 100 deaths in
+    72,114,477 generations) **19.675 ± 0.071** against gump's 19.7405; on the 84-cell tube four
     plain runs of the chain (the death movies, the two q-path seeds, the commitment table: 552 deaths) pool to 17.308 ±
     0.043 against 17.3175.
   - *A replication that holds few deaths' worth of exposure reads ln τ too high, though its rate is unbiased.* 400
@@ -353,13 +354,14 @@ spends its effort on.
 |---|---|---|---|
 | face population next generation (`ffs`), any level | ≤ 2.3 ± 0.1 | ≤ 2.8 ± 0.2 | 130–140 / 440–1050 |
 | cluster score Φ of the next face (`ffsphi`), any level | ≤ 2.3 ± 0.1 | ≤ 2.8 ± 0.2 | 130–140 / 430–910 |
-| the same two at the 96-cell tube | | ≤ 3.4 ± 0.4 | 550–760 |
+| the same two at the 96-cell tube (seeds 213 / 215) | | ≤ 3.4 ± 0.4 / 3.5 ± 0.4 | 550–760 / 1015 |
 | face two generations ahead ≥ θ (the boom), θ = 0.54–0.67 A | ≤ 24 | ≤ 52 | 260–300 / 430–550 |
 | fitted score of Result 5, θ = −8 / −5 / −3 | ≤ 11 / 3.7 / 2.4 | ≤ 14 / 4.1 / 2.7 | 96 / 135 at θ = −8; 16 / 117 at −5 |
 | share of 16 clones that die within the window (binomial from the measured q; clones free) | ≤ 4.5 ± 0.2 | ≤ 4.3 ± 0.4 | 3.8 / 3.4 |
 | one clone's smallest face over 6 generations (`ffslook`; arm ≥ 0.35 A, cross ≤ 0.22 A) | ≤ 11.8 ± 1.1 | ≤ 22.5 ± 3.6 (second seed 22.6 ± 4.2) | |
 | share of 16 clones that bust (face ≤ 0.22 A within 6 generations) ≥ 1/16 / ≥ 8/16 (the predecessor's proposed ladder) | ≤ 69 ± 11 / 12 ± 1 | ≤ 135 ± 60 / 26 ± 3 (second seed 270 ± 68 / 25 ± 4) | |
-| at the 96-cell tube: one clone / 16 clones bust ≥ 1/16 / 16-clone death share / exact committor e^−8, e^−6 | | ≤ 27 ± 7 / 235 ± 108 / 4.3 ± 0.4 / 78 ± 18, 22 ± 4 | |
+| at the 96-cell tube: one clone / 16 clones bust ≥ 1/16 / 16-clone death share / exact committor e^−8, e^−6 (seed 213) | | ≤ 27 ± 7 / 235 ± 108 / 4.3 ± 0.4 / 78 ± 18, 22 ± 4 | |
+| the same, second seed 215 (`ffsw 1 17 32 qpath 215 …`, `data/q*_1_17_32_s215.txt`) | | ≤ 32 ± 9 / 390 ± 200 / 4.3 ± 0.4 / 70 ± 21 | |
 | the exact committor, θ = e^−8 / e^−6 / e^−4 (not computable) | ≤ 127 / 29 / 8.1 | ≤ 61 / 23 / 8.7 | 7.4 / 12.6 at e^−8; 4.1 / 3.4 at e^−6 |
 
 - **[measured] The bound agrees with the measured gains:** 1.0 (population, λ_0 = 11), 1.0 and 0.4 (Φ at 4 and 6) at 63

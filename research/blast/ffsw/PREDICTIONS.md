@@ -238,3 +238,5 @@ against the 12.64 seen.
     the eight new ones' mean ln τ̂ below 19.90: 55%.
 | 37. 84 cells, 24 replications each: L4 − L5 in [+0.03, +0.13] / L4 − gump above +0.04 / L5 within ± 0.04 of gump | 70% / 75% / 75% | **true** (+0.093 ± 0.038) / **true** (+0.086 ± 0.029) / **true** (−0.007 ± 0.025) |
 | 38. 96 cells: redraw ratio at j = 2 below 0.050 / below 0.12 | 55% / 85% | **true** (0.024) / **true** |
+| 36. 96 cells, second seed within 1.5 combined errors, row by row | 80% each | population/Φ 3.5 vs 3.4, one clone 32 vs 27, death share 4.3 vs 4.3, 16-clone bust 390 ± 200 vs 235 ± 108, exact e^−8 70 vs 78: **all true** |
+| 36. all rows at both sizes | 40% | **true**, with the 84-cell bust row exactly at the edge (1.50) |
