@@ -11,8 +11,8 @@ stated; Lean files with `cd research/blast/lean/mathlib && lake env lean /home/u
 
 | group | the Lean statement against its row and the paper | status |
 |---|---|---|
-| 1. The objects: `line_step`, `row_step_Y`, `row_step_X`, `rowR_next`, `coinPt_inj`, `coinR_inj`, `line_cfg_periodic`, `row_cfg_periodic` | **the same as the paper's Lemma 1 and geometry, in the one-period quotient.** Lean's real and coin lists (L ≤ 6, N ≤ 4) equal the cells found from the oracle's offsets, coin order and biases included; the 12 neighbours of every real cell through `red` equal the oracle's as multisets; Lean's `next` tables (line L ≤ 3, row N ≤ 2, every (x, ω): 4,616 + 16,512 entries) equal `oracle.step` and the closed form; the closed form equals `oracle.step` for every (x, ω) at L ≤ 4, N ≤ 2 and on 3,000 random pairs for L ≤ 12, N ≤ 6 (negative controls fail). `step` commutes with the period (proved here, `RefRowPeriodic.lean`). **Line: the dead rest of the layer is not an imposition** (no non-vessel cell has more than 2 vessel neighbours, so gump's own step never makes one alive). **Row: it is** (D2). | holds; D2 |
-| 2. Peierls: `line_peierls2`, `line_peierls_cert`, `dead_le2`, `ET_full_ge`, `row_peierls2` | **the same** as Corollary 3 / Thm 1 (P(T = t) ≤ (2ε)^L(1 + L/4), E_full T ≥ (2ε)^−L/(8(1 + L/4))) and Thm 2's survival bound, for every t; **more** in L (every L ≥ 1, the paper L ≥ 3); `L / 4` is real division (elaborated statements, `RefRowStatements.out`). Only rational densities (D1). Numbers: no violation; truth/bound ≤ 7.3·10⁻⁴ (line) and ≤ 1.2·10⁻⁶ (row) over L ≤ 12 and 15 densities. | holds; D1 |
+| 1. The objects: `line_step`, `row_step_Y`, `row_step_X`, `rowR_next`, `coinPt_inj`, `coinR_inj`, `line_cfg_periodic`, `row_cfg_periodic` | **the same as the paper's Lemma 1 and geometry, in the one-period quotient.** Lean's real and coin lists (L ≤ 6, N ≤ 4) equal the cells found from the oracle's offsets, coin order and biases included; the 12 neighbours of every real cell through `red` equal the oracle's as multisets; Lean's `next` tables (line L ≤ 3, row N ≤ 2, every (x, ω): 4,368 + 16,512 entries) equal `oracle.step` and the closed form; the closed form equals `oracle.step` for every (x, ω) at L ≤ 4, N ≤ 2 and on 3,000 random pairs for L ≤ 12, N ≤ 6 (negative controls fail). `step` commutes with the period (proved here, `RefRowPeriodic.lean`). **Line: the dead rest of the layer is not an imposition** (no non-vessel cell has more than 2 vessel neighbours, so gump's own step never makes one alive). **Row: it is** (D2). | holds; D2 |
+| 2. Peierls: `line_peierls2`, `line_peierls_cert`, `dead_le2`, `ET_full_ge`, `row_peierls2` | **the same** as Corollary 3 / Thm 1 (P(T = t) ≤ (2ε)^L(1 + L/4), E_full T ≥ (2ε)^−L/(8(1 + L/4))) and Thm 2's survival bound, for every t; **more** in L (every L ≥ 1, the paper L ≥ 3); `L / 4` is real division (elaborated statements, `RefRowStatements.out`). Only rational densities (D1). Numbers: no violation; truth/bound ≤ 7.3·10⁻⁴ (`line_peierls2`), ≤ 1.5·10⁻³ (certificate bounds), ≤ 1.2·10⁻⁶ (row) over L ≤ 12 and 15 densities, the largest at L = 1. | holds; D1 |
 | 3. Lifetime: `lntau_paper`, `lntau_simple`, `lntau_rate`, `lntau_cert` and the six instances, `lntau_wide`, `lntau_row` | **the same as Theorem 1 / Theorem 2 with the paper's constants, for rational densities; less than the paper for irrational ones** (D1). τ = `lifetime μ` = Σ_t P_μ(T > t) = E_μ T, T = first generation with every ring cell dead (`killed … L` / `killed … (2N)`: F = A); for every quasi-stationary law (∀ μ lam, IsQSD μ lam → …), with existence of a dominant one. `lntau_rate`'s L₀ depends on η only (`exists_nat_gt (144/η² + 4/η + 3)`, RowLifeCor.lean). Junk values excluded: ρ < 1 gives β > 0, so λ < 1 and the tsum converges; every log argument is positive. Hypotheses satisfiable at the thresholds (kernel-checked instances, `RefRowInstances.lean`: q = 4/5 exactly with (9/10, 80/81); q = 793/1000 with (9/10, 793/810); the row at 193/200). Numbers: no violation at L ≤ 12. | holds; D1, D3 |
 | 4. Uniqueness: `line_qsd_unique`, `row_qsd_unique` | **absolute** uniqueness (∀ ν lam', IsQSD ν lam' → ν = μ ∧ lam' = lam), μ > 0 on every living state, λ > 0, for 0 < ρ1, ρ2 < 1. The same as the paper's §4. | holds |
 | 5. `osp_peierls`, `I_of_classes`, `osp_cor7` | **the same as their rows, less than Corollary 7** (as the rows say: the comparison chain only; no domination of an arbitrary process, no mean). The row law `w` is not required to sum to 1; (I) at S = ∅ makes it a sub-probability, so nothing is lost. | holds |
@@ -24,13 +24,14 @@ stated; Lean files with `cd research/blast/lean/mathlib && lake env lean /home/u
 break).** [proved by enumeration over one period; frequencies measured] Every cube of the row contributes a third
 face in the layer, the Z face (2k, −2k, 1), whose neighbours include r_{2k}, r_{2k+1} and the two private one-layer-in
 coins 5k + 1, 5k + 3 (`python3 objects.py potential row N`, N = 1…6: one cell per pair with 4 vessel neighbours;
-listed by the snippet in README). `Row.row` (RowLifeKagome.lean:47-50, through `Skin.cfg`) holds it dead, as the paper's
+listed by `python3 objects.py bearable row 3`). `Row.row` (RowLifeKagome.lean:47-50, through `Skin.cfg`) holds it dead, as the paper's
 "two in-layer neighbours in the vessel" does. Gump's own step from the vessel's configuration makes it alive whenever
 all four are alive: along the vessel chain at ρ = 0.965 (Theorem 2's range), 5.58 of the 6 such cells per generation
 at N = 6 (5.76 at ρ = 0.98; 0.47 at gump's (0.44, 0.42)) (`python3 objects.py wall row 6 2000 0.965 0.965`). Were it
 alive, it would be a fourth in-layer neighbour of both pair cells: n = 6 for a live pair cell with s = 3 and b = 3,
 which then dies, so Lemma 1 and (O) fail. For the line the opposite holds: every non-vessel cell, in or above the
-layer, has at most 2 vessel neighbours for every L (`potential line L`, L = 1…12), so the dead complement is
+layer, has at most 2 vessel neighbours (`potential line L`, enumerated at L = 1–5, 8, 12; for L ≥ 3 a cell's
+neighbours span less than one period, so the count is the same for every L ≥ 3), so the dead complement is
 invariant under `Gump.step` and the line chain is gump's step on (line ∪ fresh coins) with nothing held
 (`outside line 4`: 65,536 pairs, no live cell outside the line in layers ≥ 1; `wall line 6`: 0). That property needs
 the coins to be only the cells beneath the line: with full coin layers an in-layer neighbour could reach 4
@@ -59,7 +60,7 @@ or real biases in `Skin.P`.
   `oracle.step` on the periodic configuration (`lean_compare.out`). At L = 1 the upper bound is an equality:
   ln τ = ln(1/β) [proved: the one cell has s = 3 and dies iff b = 0; measured 8.9996 = 9.000 at (9/10, 80/81)].
 - **R2. The array torus.** In the oracle's own torus H = 2L the closed form fails at L = 2 (site collisions) and
-  L = 4 (1,553 of 3,000), and for the row at H = 2N = 4 (2,611 of 3,000); it holds at L = 3, 5…12 and N = 3…5
+  L = 4 (1,553 of 3,000), and for the row at H = 2N = 4 (2,611 of 3,000); it holds at L = 3, 5…12 and N = 3…6
   (`objects.out`). The Lean objects are the quotient objects, as the notes say; ref-b2 F1 is reproduced.
 - **R3. The certificate condition** of `Wseq_gf`/`lntau_cert`, (1 + Q(1 + u + u²))/(1 − u − Qu³) ≤ 1 + f, is the
   paper's Ψ(f) ≤ f times (1 − u)(1 − u − Qu³) [proved here by expansion: both are u(1 − u) + Q(1 − u⁴) ≤
@@ -67,7 +68,7 @@ or real biases in `Skin.P`.
   at the instantiated certificates it is the smaller (0.1 against 0.25 at (5/2, 5); 0.3506 against 0.512 at (7.9, 9)).
 - **R4. How loose the bounds are** [measured, L ≤ 12]. At q = 4/5, L = 12 (ρ = (9/10, 80/81)): ln τ = 69.31 against
   `lntau_paper`'s 5.40 … 108.0; true per-cell slope ≈ 5.5 against the proved 0.916 and ln(1/β) = 9.0. The Peierls
-  probability is 10⁻⁴ to 10⁻³⁰ of its bound. No inequality is close to binding anywhere in the tested range, so these
+  probabilities are between 1.5·10⁻³ (L = 1) and 10⁻⁷³ of their bounds. No inequality is close to binding anywhere in the tested range, so these
   numbers test the reading of the definitions, not the sharpness of the proofs.
 - **R5.** `line_cfg_periodic` states only that the configuration repeats; that the next configuration repeats too is
   `line_step_periodic` / `row_step_periodic` here (from `Gump.step_act` with the identity of O_h; standard axioms).
@@ -88,7 +89,7 @@ or real biases in `Skin.P`.
 4. **Numbers** (`lifenum.py run 12` → `lifenum_run12.out`, condensed by `summary.py` → `summary.out`): exact
    chains from the closed form (dense kernels, 2^L states), quasi-stationary λ by power iteration with 1 − λ =
    Σ μ(x)P(x, ∅) from positive terms; checked against 50-digit decimal arithmetic at L = 3, 4 (`lifenum.py mp 3 0`,
-   `mp 4 11`: ln τ to 1·10⁻¹², inc_max to 2·10⁻¹⁰ relative) and against b2free's published values (line ρ = 0.9655,
+   `mp 4 11`: ln τ to 1·10⁻¹² absolute, inc_max to 7·10⁻¹⁰ relative) and against b2free's published values (line ρ = 0.9655,
    L = 12: 14.431 ≤ 92.044 ≤ 121.205; row ρ = 0.965: 6.162 ≤ 77.808 ≤ 120.687; line ρ = 0.965: 91.516). Densities:
    q = 4/5 exactly (four splits from ρ1 = 0.8945 to 0.999), q = 0.793 exactly (two), q = 17/20, 9/10, 19/20, 49/50,
    99/100 exactly, and equal ρ = 0.9284, 0.965, 0.9655, 0.98; L = 1…12, row 2N = 2…12. Every applicable bound of
