@@ -1837,6 +1837,69 @@ theorem line_lifetime {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 �
 - **Meant to be:** PROOF.md Theorem 1: both bounds, and 0 < ln(1/(2ε)) ≤ liminf ln τ/L ≤ limsup ln τ/L ≤ ln(1/β): the lifetime is exponential in the size of the face.
 - **Difference:** Both bounds for every quasi-stationary law, with existence of a dominant one (`IsDominantQSD`). The liminf/limsup statement is not written as a limit; it follows from the two bounds.
 
+### `root2_le` (`mathlib/GumpMath/RowLifeRoot.lean`)
+
+```lean
+theorem root2_le {ε : ℝ} (hε : 0 ≤ ε) (P : σ → σ → ℝ) (hP0 : ∀ x y, 0 ≤ P x y) [Fintype σ] (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) → ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card) (y : σ) (hy : ∃ i, live y i = true) : ∑ x, P y x * ind (∀ i, dry live x i) ≤ ε ^ L + ∑ a : ZMod L, ∑ i ∈ range (L - 3), evalS live y (rootTerms ε a i)
+```
+
+- **Meant to be:** PROOF.md Lemma 3, the root: P(T = t) ≤ ε^L + L·Σ_{r ≥ 1} Σ Π ε^{c_i} W(ℓ_i + 2) (no parent, or a chosen first parent read from the start of its interior).
+- **Difference:** Same reading of the ring: from a state y with a live cell, the ring is read from the start a of a run of inE y; the parent (a − 1, ℓ + 2) is a maximal gap of y, the three sites after the run and the three before a are own sites, and the L − ℓ − 6 sites between are a segment for `pal`. Bounds P(all dead next) by ε^L + Σ_a Σ_{i < L−3} (value of `rootTerms ε a i` in y). Sharper than the paper's sum in one respect: the last parent is followed by at least three own sites by construction, and the length of the part after the first parent is fixed (not summed over).
+
+### `death2_le` (`mathlib/GumpMath/RowLifeRoot.lean`)
+
+```lean
+theorem death2_le {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hP0 : ∀ x y, 0 ≤ P x y) (hD : ∀ y x, P y x ≠ 0 → ∀ i, inE live y i → dry live x i) (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) → ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card) (x₀ : σ) (hx₀ : ∀ i, live x₀ i = true) (t : ℕ) : ∑ y, (P ^ t) x₀ y * (ind (∃ i, live y i = true) * ∑ x, P y x * ind (∀ i, dry live x i)) ≤ ε ^ L + L * ∑ i ∈ range (L - 3), Wseq ε t (i + 1 + 2) * rootW ε (Wseq ε t) L i
+```
+
+- **Meant to be:** PROOF.md Lemma 3 with the root, every t.
+- **Difference:** P(alive at t, dead at t + 1) ≤ ε^L + L·Σ_{i < L−3} W_t(i + 3)·rootW_t(i) (abstract ring process with (D), (H)).
+
+### `death2_gf` (`mathlib/GumpMath/RowLifeRoot.lean`)
+
+```lean
+theorem death2_gf {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f) (hu1 : ε * z ≤ 1) (hden : 0 < 1 - ε * z - f / z ^ 2 * (ε * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε * z + (ε * z) ^ 2) ≤ (1 + f) * (1 - ε * z - f / z ^ 2 * (ε * z) ^ 3)) (t : ℕ) : (∑ i ∈ range (L - 3), Wseq ε t (i + 1 + 2) * rootW ε (Wseq ε t) L i) * z ^ L ≤ f / z ^ 2 * max ((ε * z) ^ 3) ((ε * z) ^ 6 * (1 + f))
+```
+
+- **Meant to be:** PROOF.md Proposition 2: the coefficient of z^L is at most z^{−L} times the value of the series.
+- **Difference:** (Σ_{i < L−3} W_t(i + 3)·rootW_t(i))·z^L ≤ (f/z²)·max(u³, u⁶(1 + f)) under the certificate; at (1/(2ε), 5) this is 20ε²/8 (the paper's κf/(1 − κf) = 5ε²/(1 − 5ε²) is larger).
+
+### `line_peierls2` (`mathlib/GumpMath/RowLifeSharp.lean`)
+
+```lean
+theorem line_peierls2 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (t : ℕ) : ∑ y, (PL (L := L) ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L * (1 + L / 4)
+```
+
+- **Meant to be:** PROOF.md Corollary 3 / Theorem 1: from the full line P(T = t) ≤ (2ε)^L (1 + L/4) for every t ≥ 1, if ρ1²ρ2 ≥ 4/5.
+- **Difference:** Same, for every L ≥ 1 (P(alive at t, dead at t + 1) with the line kernel's powers; 4/5 ≤ ρ1²ρ2 < 1). The proof gives the stronger ε^L + (5/2)ε²·L·(2ε)^L.
+
+### `dead_le2` (`mathlib/GumpMath/RowLifeSharp.lean`)
+
+```lean
+theorem dead_le2 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (n : ℕ) : deadP (L := L) ρ1 ρ2 n ≤ n * ((2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L * (1 + L / 4))
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (i): P(T ≤ n) ≤ nδ₁.
+- **Difference:** P_full(dead at n) ≤ n·(2ε)^L·(1 + L/4).
+
+### `lntau_of_dead` (`mathlib/GumpMath/RowLifeSharp.lean`)
+
+```lean
+theorem lntau_of_dead {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 0 < ρ1 ^ 2 * ρ2) {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 4) (hdead : ∀ n, deadP (L := L) ρ1 ρ2 n ≤ n * δ) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : -Real.log δ - Real.log (4 * Real.log 2 + 4 * ((L / 2 : ℕ) : ℝ) * L * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (ii): if δ₁ ≤ 1/4 then ln τ ≥ ln(1/δ₁) − ln(4 ln 2 + 4 s₀ L ln(1/q)).
+- **Difference:** Same, for any δ ∈ (0, 1/4] with P_full(dead at n) ≤ nδ for all n, every quasi-stationary law (ρ1, ρ2 < 1, q > 0).
+
+### `lntau_paper` (`mathlib/GumpMath/RowLifeSharp.lean`)
+
+```lean
+theorem lntau_paper {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hL3 : 3 ≤ L) : (∃ μ lam, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsDominantQSD μ lam) ∧ ∀ {μ : (line L).Living L → ℝ} {lam : ℝ}, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam → (L : ℝ) * Real.log (1 / (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) - Real.log (1 + L / 4) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ∧ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ≤ L * Real.log (1 / (((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ) : ℝ))
+```
+
+- **Meant to be:** PROOF.md Theorem 1: if ρ1²ρ2 ≥ 4/5 then for every L ≥ 3, L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(Λ_L) ≤ L·ln(1/β).
+- **Difference:** **Same statement**, for every quasi-stationary law of the line killed at its death, with ρ1, ρ2 < 1 (β > 0; the paper takes 0 < ρ < 1), plus existence of a dominant law. τ = E_μ T. The realisation is the one-period quotient (see `line_step`).
+
 ## The skin chain: gump's own rule over fresh coins (BRIEF-2026-12-02 item 1; mathlib/GumpMath/SkinDef.lean, SkinChain.lean, SkinRate.lean)
 
 ### `weight_cylinder` (`mathlib/GumpMath/SkinDef.lean`)
@@ -2381,6 +2444,89 @@ theorem hull75_fw_lambda_one : (∀ ω, (ofHull 7 5).next Hull75Frozen.x ω = Hu
 
 - **Meant to be:** The same at depth 5.
 - **Difference:** In `ofHull 7 5`: a hexagon ring in the hull's adjacent face −x + y + z = 7 crossing layers 0, 1, 2 (the band at d = 5 is layers 2 to 4). Only R = 7, d = 5 is kernel-checked; SAT finds such states at d = 6 (R = 9) and d = 7 (R = 11) as well (not checked in Lean).
+
+## Item 4 of the brief and the vertex cube for every R (2026-12-02, successor; SkinCorner.lean, SkinUnique.lean, SkinUniqueSmall.lean, SkinTorus1014FwUnique.lean)
+
+### `ofHull4_fw_lambda_one` (`mathlib/GumpMath/SkinCorner.lean`)
+
+```lean
+theorem ofHull4_fw_lambda_one (R : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) : ∀ μ lam, ((ofHull R 4).killedBy bias ((ofHull R 4).fwKill (hFace R) d111 ((R : ℤ) - 2 * 4)) bias_nonneg bias_le_one).IsDominantQSD μ lam → lam = 1
+```
+
+- **Meant to be:** If a still life survives even in the firewall chain, exhibit it (for every hull face, not one).
+- **Difference:** For every odd R ≥ 5: in `ofHull R 4` the six faces of the cube centred at (0, 0, R − 1), at the hull's vertex (`vcube_fixed`: every coin pattern fixes it, R ≥ 7 by a proof in the frame of the vertex plus a kernel check on a 7 × 7 × 7 box, `local_check`; R = 5 by `hull54_fw_lambda_one`) is a living state of the firewall chain (`vcube_living`: alive in the face and in layer 1, which is in the band), so every dominant quasi-stationary law has λ = 1. d = 4 only: for d ≥ 5 the cube lies above the band, and other states do the same job (SAT, d = 5, 6, 7; `hull75_fw_lambda_one` in Lean).
+
+### `vcube_fixed` (`mathlib/GumpMath/SkinCorner.lean`)
+
+```lean
+theorem vcube_fixed (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) (ω : ℕ) : (ofHull R 4).next (vcubeState R) ω = vcubeState R
+```
+
+- **Meant to be:** The vertex cube is untouched by every coin pattern.
+- **Difference:** `(ofHull R 4).next (vcubeState R) ω = vcubeState R` for every ω and every odd R ≥ 7.
+
+### `OneClass.qsd_unique` (`mathlib/GumpMath/SkinUnique.lean`)
+
+```lean
+theorem OneClass.qsd_unique (h : K.OneClass cl dn r) {ν ν' : σ → ℝ} {l l' : ℝ} (hν : K.IsQSD ν l) (hν' : K.IsQSD ν' l') (hl : 0 < l) (hl' : 0 < l') : ν = ν' ∧ l = l'
+```
+
+- **Meant to be:** Uniqueness of the quasi-stationary law on the chaotic class (KilledChain.one_class, generalised).
+- **Difference:** For any finite killed chain with one irreducible class C, transitions out of C going to 'downstream' states that never return to C, and a rank that drops along every transition outside C: any two quasi-stationary laws with λ > 0 are equal (and have equal λ). States outside C that lead into C ('upstream') are allowed; `qsd_exists_unique` needed every state outside C to die in one step. `OneClass.dominant`: with a state of C that returns to itself in one step, the dominant law has λ > 0, is the only one with λ > 0, and is positive on C.
+
+### `Data.oneClass_of` (`mathlib/GumpMath/SkinUnique.lean`)
+
+```lean
+theorem Data.oneClass_of (h : c.tabOK K = true) (cl dn : ℕ → Bool) (r dt df pr nt nf : ℕ → ℕ) (u : {x // q x}) (hu : cl u.1 = true) (hpair : ∀ x < 2 ^ K.A, c.pairOK kl K.A K.M cl dn r x = true) (htree : ∀ x < 2 ^ K.A, c.treeOK kl K.A K.M u.1 cl dt df pr nt nf x = true) : C.OneClass (fun x => cl x.1) (fun x => dn x.1) (fun x => r x.1)
+```
+
+- **Meant to be:** The skin-chain certificate for `OneClass`.
+- **Difference:** For a skin chain whose living states are given by a test (face chains and `killedBy` chains alike) and whose matrix is P with coins of bias 21/50: the kernel checks `pairOK` (every pair (living x, coin pattern ω) with y = next x ω living satisfies the conditions on the class marks, downstream marks and ranks) and `treeOK` (two spanning trees of C at a root) give `OneClass`. The marks are data; the checks are against `Gump.step` through `tabOK`.
+
+### `torus1011U_unique` (`mathlib/GumpMath/SkinUniqueSmall.lean`)
+
+```lean
+theorem torus1011U_unique : ∃ μ lam, ((ofTorus 1 0 1 1).faceChain 3).IsDominantQSD μ lam ∧ 0 < lam ∧ ∀ ν l, ((ofTorus 1 0 1 1).faceChain 3).IsQSD ν l → 0 < l → ν = μ ∧ l = lam
+```
+
+- **Meant to be:** Uniqueness for the thin wrapped face, d = 1 (face chain).
+- **Difference:** Every quasi-stationary law with λ > 0 is the dominant one; the dominant one has λ > 0. `torus1011U_unique_lambda`: every such law has λ in the interval of `torus1011_rate`.
+
+### `torus1012U_unique` (`mathlib/GumpMath/SkinUniqueSmall.lean`)
+
+```lean
+theorem torus1012U_unique : ∃ μ lam, ((ofTorus 1 0 1 2).faceChain 3).IsDominantQSD μ lam ∧ 0 < lam ∧ ∀ ν l, ((ofTorus 1 0 1 2).faceChain 3).IsQSD ν l → 0 < l → ν = μ ∧ l = lam
+```
+
+- **Meant to be:** The same, d = 2.
+- **Difference:** Same clauses; C has 39 of the 56 living states.
+
+### `torus1013U_unique` (`mathlib/GumpMath/SkinUniqueSmall.lean`)
+
+```lean
+theorem torus1013U_unique : ∃ μ lam, ((ofTorus 1 0 1 3).faceChain 3).IsDominantQSD μ lam ∧ 0 < lam ∧ ∀ ν l, ((ofTorus 1 0 1 3).faceChain 3).IsQSD ν l → 0 < l → ν = μ ∧ l = lam
+```
+
+- **Meant to be:** The same, d = 3.
+- **Difference:** Same clauses; C has 192 of the 448 living states, 232 downstream, 24 upstream (ranks up to 2).
+
+### `hull11U_unique` (`mathlib/GumpMath/SkinUniqueSmall.lean`)
+
+```lean
+theorem hull11U_unique : ∃ μ lam, ((ofHull 1 1).faceChain 3).IsDominantQSD μ lam ∧ 0 < lam ∧ ∀ ν l, ((ofHull 1 1).faceChain 3).IsQSD ν l → 0 < l → ν = μ ∧ l = lam
+```
+
+- **Meant to be:** The same for the hull face of radius 1, d = 1.
+- **Difference:** Same clauses; C has 4 of the 7 living states.
+
+### `torus1014FwU_unique` (`mathlib/GumpMath/SkinTorus1014FwUnique.lean`)
+
+```lean
+theorem torus1014FwU_unique : ∃ μ lam, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).IsDominantQSD μ lam ∧ 0 < lam ∧ ∀ ν l, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).IsQSD ν l → 0 < l → ν = μ ∧ l = lam
+```
+
+- **Meant to be:** Uniqueness for the firewall chain of item 1 on the thin wrapped face, d = 4.
+- **Difference:** The chain killed by `fwKill` (stated with it; the kernel checks use the cheap test, equal by `kl_eq`): every quasi-stationary law with λ > 0 is the dominant one; `torus1014FwU_unique_lambda`: its λ lies in the interval of `torus1014Fw_rate`.
 
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 

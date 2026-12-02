@@ -102,7 +102,8 @@ theorem OneClass.mass_C (h : K.OneClass cl dn r) {ν : σ → ℝ} {l : ℝ} (h�
   · exact h0
   exfalso
   have hC : ∀ x, cl x = true → ν x = 0 := fun x hx =>
-    (sum_eq_zero_iff_of_nonneg (fun a _ => hν.nonneg a)).mp h0.symm ⟨x, hx⟩ (mem_univ _)
+    (sum_eq_zero_iff_of_nonneg (s := (univ : Finset {x // cl x = true})) (f := fun a => ν a)
+      (fun a _ => hν.nonneg a)).mp h0.symm ⟨x, hx⟩ (mem_univ _)
   have hall : ∀ y, ν y = 0 := by
     by_contra hc
     push Not at hc
@@ -154,15 +155,16 @@ theorem OneClass.qsd_unique (h : K.OneClass cl dn r) {ν ν' : σ → ℝ} {l l'
     simp only [μ', ← sum_div]; exact div_self hs'.ne'⟩
   have he : μ ᵥ* K.block p = l • μ := by
     funext b
-    simp only [Matrix.vecMul, dotProduct, block, μ, Pi.smul_apply, smul_eq_mul]
+    simp only [Matrix.vecMul, dotProduct, block, μ, Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div]
     rw [← sum_div, h.eigen_C hν hl b b.2]
     ring
   have he' : μ' ᵥ* K.block p = l' • μ' := by
     funext b
-    simp only [Matrix.vecMul, dotProduct, block, μ', Pi.smul_apply, smul_eq_mul]
+    simp only [Matrix.vecMul, dotProduct, block, μ', Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div]
     rw [← sum_div, h.eigen_C hν' hl' b b.2]
     ring
-  obtain ⟨hll, hμμ⟩ := left_eigen_unique (fun a b => K.nonneg a b) h.irr hμ hμ' he he'
+  haveI := hNe
+  obtain ⟨hll, hμμ⟩ := left_eigen_unique (A := K.block p) (fun a b => K.nonneg a b) h.irr hμ hμ' he he'
   set c := s' / s
   have hC : ∀ x, cl x = true → ν' x = c * ν x := by
     intro x hx
@@ -232,7 +234,8 @@ theorem OneClass.dominant [Nonempty σ] (h : K.OneClass cl dn r) (u : σ) (hu : 
     push Not at hn
     have : ∑ a : {x // cl x = true}, μ a ≤ 0 := sum_nonpos fun a _ => hn a
     linarith
-  exact left_eigen_pos (fun a b => K.nonneg a b) h.irr (fun a => hd.qsd.nonneg a) hpos he ⟨x, hx⟩
+  exact left_eigen_pos (A := K.block (fun x => cl x = true)) (fun a b => K.nonneg a b) h.irr
+    (fun a => hd.qsd.nonneg a) hpos he ⟨x, hx⟩
 
 /-- Irreducibility of a block from paths to and from one state. -/
 theorem irreducible_of_root (K : KilledChain σ) (p : σ → Prop) [DecidablePred p] (u : {x // p x})
@@ -245,22 +248,24 @@ theorem irreducible_of_root (K : KilledChain σ) (p : σ → Prop) [DecidablePre
   rw [pow_add, Matrix.mul_apply]
   exact lt_of_lt_of_le (mul_pos h1 h2)
     (single_le_sum (f := fun w => (K.block p ^ k1) a w * (K.block p ^ k2) w b)
-      (fun w _ => mul_nonneg (pow_entry_nonneg (fun a b => K.nonneg a b) k1 _ _)
-        (pow_entry_nonneg (fun a b => K.nonneg a b) k2 _ _)) (mem_univ u))
+      (fun w _ => mul_nonneg (pow_entry_nonneg (A := K.block p) (fun a b => K.nonneg a b) k1 _ _)
+        (pow_entry_nonneg (A := K.block p) (fun a b => K.nonneg a b) k2 _ _)) (mem_univ u))
 
 theorem pow_pos_step_left (K : KilledChain σ) (p : σ → Prop) [DecidablePred p] {a b c : {x // p x}} {k : ℕ}
     (hab : 0 < K.block p a b) (hbc : 0 < (K.block p ^ k) b c) : 0 < (K.block p ^ (k + 1)) a c := by
   rw [pow_succ', Matrix.mul_apply]
   exact lt_of_lt_of_le (mul_pos hab hbc)
     (single_le_sum (f := fun w => K.block p a w * (K.block p ^ k) w c)
-      (fun w _ => mul_nonneg (K.nonneg _ _) (pow_entry_nonneg (fun a b => K.nonneg a b) k _ _)) (mem_univ b))
+      (fun w _ => mul_nonneg (K.nonneg _ _) (pow_entry_nonneg (A := K.block p) (fun a b => K.nonneg a b) k _ _))
+      (mem_univ b))
 
 theorem pow_pos_step_right (K : KilledChain σ) (p : σ → Prop) [DecidablePred p] {a b c : {x // p x}} {k : ℕ}
     (hab : 0 < (K.block p ^ k) a b) (hbc : 0 < K.block p b c) : 0 < (K.block p ^ (k + 1)) a c := by
   rw [pow_succ, Matrix.mul_apply]
   exact lt_of_lt_of_le (mul_pos hab hbc)
     (single_le_sum (f := fun w => (K.block p ^ k) a w * K.block p w c)
-      (fun w _ => mul_nonneg (pow_entry_nonneg (fun a b => K.nonneg a b) k _ _) (K.nonneg _ _)) (mem_univ b))
+      (fun w _ => mul_nonneg (pow_entry_nonneg (A := K.block p) (fun a b => K.nonneg a b) k _ _) (K.nonneg _ _))
+      (mem_univ b))
 
 end KilledChain
 end Chain
