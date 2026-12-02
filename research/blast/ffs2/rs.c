@@ -434,6 +434,8 @@ int main(int argc, char **argv) {
         for (int k = 1; k <= 30; k++) { double vt = s2[k] / nn[k] - (s1[k] / nn[k]) * (s1[k] / nn[k]); printf("DIVERGE k %d var_among_copies %.3f var_unrelated %.3f ratio %.3f\n", k, vin[k] / nn[k], vt, vin[k] / nn[k] / vt); }
         return 0;
     }
+    if (!strcmp(mode, "falls")) return fallsmode(argc, argv);
+    if (!strcmp(mode, "is")) return ismode(argc, argv);
     int pilot = !strcmp(mode, "pilot");
     if (strcmp(mode, "run") && !pilot) { fprintf(stderr, "unknown mode\n"); return 1; }
     if (argc < 9) { fprintf(stderr, "see header\n"); return 1; }
