@@ -5,81 +5,60 @@ local statistics" (a set G of states with P(X′ ∉ G | x) ≤ e^(−cA) on G).
 route is proved impossible, in three forms; the area law is reduced to one finite statement S, which is measured
 but far from certifiable.** Everything is in `PROOF.md`; this file lists results, commands and what was not checked.
 
-## Second task: the sweep price on gump (successor, from 06:38 UTC; current state)
+## Second task: the sweep price on gump (successor, 06:38–11:05 UTC)
 
-The PI's test: is a tube's price per unit length the Cramér–Lundberg root κ* of its front? Full account in
-`SWEEP.md` (definitions, every test, labels). State at this commit:
-1. **Cloning finds no root on gump** (predecessor; SWEEP.md §5 Result 1): Λ ≈ −0.4 from 0.15 to 0.27 per cell.
-2. **Compound model** (smooth advance + independent die-backs, geometric tail read at 18–60 cells; `lundberg.py`;
-   pre-registered thresholds): loop² 12: κ* = 0.2008 per cell (0.1961 … 0.2055; six runs one at a time 0.2014 ±
-   0.0037) against the lifetime slope 0.2016–0.2020 [measured inputs, modelled tail]; loop² 16 (`data_tail16.txt`,
-   `python3 lundberg.py 2 ../../scratch/blast/b2drift/tail16_*.txt`): 0.2030 (0.1983 … 0.2079; one at a time 0.2027 ±
-   0.0053) against the loop² 16 price 0.2072 (54–84 cells). More than a third (loop² 16) to a half (loop² 12) of the
-   die-back term at the root is the geometric law continued beyond the largest die-back seen.
-3. **New: the ruin curve** ψ(x) = P(front retreats x units before advancing a = 3) (`ruin.py`; SWEEP.md §7; its slope
-   tends to κ* with no model of the increments). Forecasts R1–R10 frozen first (PREDICTIONS.md). Stepper:
-   `ruin.py fast`/`plain` (`FastSkin`, cell-major numpy), bit-exact against `reference/oracle.py` with every step
-   lifted with its coins, 1000 generations × 3 lanes on (2,2),(0,10) and (4,0),(0,6), negative controls fail
-   (`data_ruin_validate.txt`; the predecessor's `skin.py validate` re-run too).
-   - Surrogate [measured, splitting; SWEEP.md §7.3]: tube (1,1), 11 replications: slope of −ln ψ over x = 8…20 =
-     0.665 ± 0.022 per unit (lifetime slope 0.674 at D = 14→16; cloned κ* 0.72 ± 0.03); tube (2,0), 8 replications:
-     1.564 ± 0.046 over x = 6…16 (lifetime slopes 1.51–1.60; cloned 1.6 ± 0.1). The front's exponent IS the tube's
-     price on the surrogate, three estimators agreeing, nothing fitted. `python3 ruinsum.py 3 8 20 …/ruin_d11_*.txt`,
-     `python3 ruinsum.py 6 6 16 …/ruin_d20_*.txt` (data: `data_ruin_dice.txt`).
-   - Gump, splitting: collapses to one ancestor by level 4–8 (ffsw's obstruction); not usable
-     (`data_ruin_gump_split.txt`). R1–R4, R6 not scorable as posed.
-   - Gump, plain counting [measured: fourteen runs of 20000 free fronts × 140 generations, 2.3·10⁷ starts;
-     `run_plain*.sh`; `python3 compound.py 3 3 ../../scratch/blast/b2drift/s2/plain12_*.txt`; SWEEP.md §7.4 is
-     generated from the runs by `./compose.sh`]: slope of −ln ψ over x = 3…8 units (18–48 cells) **κ_R = 1.174 ±
-     0.008 per unit of s = 0.1956 ± 0.0014 per cell**; local slopes 0.267 (6–18 cells), 0.236, then 0.196, 0.196,
-     0.195, 0.195 ± 0.009 (18–48 cells): flat. **Below the lifetime slope 0.2016–0.2020 by 0.006 per cell (4.5σ)** and
-     below the compound κ* of the same runs, 0.2028 ± 0.0006 (`lundberg.py 3 …/plain12_1*.txt`). Band of two independent fronts: same exponent, approached from above. A fresh edge
-     of old living tube is pushed back half as often at 1–2 units (0.49 ± 0.01, 0.58 ± 0.01), 0.8 at 3–6: a factor, not an exponent.
-     The face 2–3 units behind the free front is over-full (0.5615, 0.5373 against bulk 0.5154), but die-backs are
-     preceded by thinning (density of the 4 units behind the front 0.156, 0.303, 0.411, 0.468, 0.495, 0.509 at 1…6
-     generations before a retreat ≥ 3 units, against 0.524), not by a boom: the front retreats by thinning, a ring
-     dies by boom and bust (ffsw). Two mechanisms, two prices.
-   - Verdict (SWEEP.md §7.5): on the surrogate the front's exponent is the tube price (two tubes); on gump it is the
-     price at loop² 16 (0.2064 against 0.2072) and 0.006 below it at loop² 12 (0.1956 against 0.2018, 4.5σ), where the
-     measured tubes (84–108 cells) die by a flash of the whole ring (ffsw's boom and bust), not by a sweep. [conjectured, argued] The front bounds the
-     long-tube price from above, so the loop² 12 price must keep falling towards ≈ 0.195 (the card's 108→120 chord
-     0.1957 ± 0.0016 is already there).
-   - Other girths (SWEEP.md §7.7; `X1=2 X2=5 python3 compound.py 2 3 …/plain16_20*.txt`): loop² 16, four runs: front
-     **0.2064 ± 0.0030 per cell** over 24–60 cells against its tubes' price 0.2072 (54–84 cells): the conjecture holds
-     there within 0.001; the tighter girth's front is cheaper by 0.011 ± 0.003 at 24–48 cells, the direction of the
-     lifetimes. Girth 6 ((6,0), one run, stepper validated on (6,0),(0,4)): 0.1846 ± 0.0010 over 18–54 cells, but a
-     fresh cut is pushed back one unit 150 times less often than the free front: the shallow curve of a wide front
-     measures the raggedness of its leading unit (face density 0.18 there), not the bulk; no statement on the wide
-     price 0.2087 [reading conjectured]. Surrogate girth 3 ((3,0), splitting, two replications, ancestors collapse
-     to 2–3): front 3.98 ± 0.12 per unit against the tube's 2.22–2.34: there the tube dies by a flash and the front is
-     irrelevant; so the predecessor's "κ* is at most every local price" is false (a stretch with living bulk on one
-     side is refilled from it; a ring is not). Loop² 13 (two attempts aborted: a 3-unit wall is too thin on that
-     lattice; rerun with a 12-unit wall under way) and surrogate girth 6 under way.
-   - Lifetimes (`tubemodel.py`; SWEEP.md §7.6): ten loop² 12 tubes (60–132 cells) fit "flash of the ring +
-     nucleate-and-sweep at a fixed price κ" with χ² 6.1 on 7 at κ = 0.180, but only because of the card's 120-cell
-     value; without it, or with the CPU code's, every κ from 0.17 to 0.20 fits. Lifetimes up to 132 cells do not
-     measure the sweep price. An estimate from measured parts (`crossover.py`: band cut at ffsw's rate, fresh edges,
-     the measured two-front curve) gives the sweep 3% of the death rate at 84 cells, 8% at 132, one half near 260
-     cells [conjectured, e^{±2}]: the measured tubes die by the flash (as ffsw saw), and their fall from 0.2044 to
-     0.2016 is the flash's own.
+The PI's test: is a tube's price per unit length the Cramér–Lundberg root κ* of its front (the exponent with which
+the front of an empty band, drifting closed on average, nonetheless runs back the whole length)? Full account:
+`SWEEP.md` (§1 definitions, including the Markov-additive form of the root equation; §7 the successor's tests; §8 not
+checked). Forecasts and scores: `PREDICTIONS.md` (R1–R19).
 
-### State and next steps (second task)
+**Estimator.** The ruin curve ψ(x) = P(the front runs back x units before advancing a units), whose slope tends to κ*
+for any Markov additive front, with no model of the increments. `ruin.py plain` counts it over every generation of
+20000 free fronts × 140 generations a run (gump's skin chain, five real layers over fresh coins, the chain of
+`blast/ffsw`); `ruin.py dice` splits it on the surrogate. The stepper `FastSkin` is bit-exact against
+`reference/oracle.py` (every step lifted with its coins; 1000 generations × 3 lanes on (2,2),(0,10), (4,0),(0,6),
+(6,0),(0,4), (1,3),(0,10); negative controls fail; `data_ruin_validate.txt`). Data: `data_plain.txt`,
+`data_ruin_dice.txt`, `data_ruin_gump_split.txt`.
 
-- Done: κ of gump's loop² 12 front, model-free, 0.1956 ± 0.0014 per cell (1.174 per unit of s) over 18–48 cells,
-  fourteen runs; surrogate agreement (two tubes); splitting's failure on gump; the mechanism difference (front:
-  thinning; ring: boom and bust); the lifetime fits and the crossover estimate.
-- Running or queued at this commit (scripts `run_plain2.sh`, `run_plain3.sh`, `run_plain4.sh`, `run_dice_wide.sh`,
-  started one after another by waiter scripts under `research/scratch/blast/b2drift/s2/after*.sh`): loop² 16 (three
-  to four runs), the girth-6 tube (6,0) (validation on (6,0),(0,4) first), the loop² 13 tube (1,3) (validation on
-  (1,3),(0,7) first), surrogate tubes (3,0) and (6,0) by splitting. Forecasts R8, R9, R14–R19 wait for them.
-- Next, in order: (1) the front's curve beyond 54 cells needs an estimator that beats plain counting; splitting
-  fails because crossing states differ by orders of magnitude in their chance to go on; a first stage of thousands
-  of independent plain-run crossings at depth 5 might keep enough ancestors; (2) the ring's flash price as a
-  function of length (why 0.2044 → 0.2016) is the open half of the tube problem; (3) the bound "long-tube price ≤
-  κ_R" needs the two-front independence and the endgame checked.
-- SWEEP.md sections 7.4–8 are generated: edit the templates `research/scratch/blast/b2drift/s2/tmpl_74.md`,
-  `tail76.md`, `tail8.md` and run `./compose.sh` (it reads every `plain12_1*.txt`); if the scratch is gone, edit
-  SWEEP.md by hand.
+**Results.**
+1. [measured] **Gump, loop² 12 tube (2,2): κ_R = 1.174 ± 0.008 per unit of s = 0.1956 ± 0.0014 per cell** (slope of
+   −ln ψ over 18–48 cells; local slopes 0.196, 0.196, 0.195 from 18 to 42 cells; fourteen runs, 2.3·10⁷ starts; the
+   same window run by run: sd 0.0059, error of the mean 0.0016; a fresh cut into old tube gives the same slope,
+   0.194 ± 0.010). `python3 compound.py 3 3 ../../scratch/blast/b2drift/s2/plain12_1*.txt`.
+   Against the tubes' price 0.2016–0.2020 (84–108 cells): **0.006 lower, 4.5σ**. Within the brief's 0.01, but not equal.
+2. [measured] Other girths (`compound.py` windows in SWEEP.md §7.7): loop² 13: 0.2021 ± 0.0055 (one run, 18–42 cells) against 0.2060;
+   **loop² 16: 0.2064 ± 0.0030 (four runs, 24–60 cells) against 0.2072** (equal within 0.001); girth 6 ((6,0)): 0.1854 ± 0.0009 at 18–54 cells, but
+   there the free front's leading unit is ragged (a fresh cut is pushed back one unit 100 times less often), so the
+   shallow curve measures fingers, not bulk: no statement on the wide price 0.2087.
+3. [measured] Surrogate (splitting works there): tube (1,1): 0.665 ± 0.022 per unit against the tube's 0.674; (2,0):
+   1.564 ± 0.046 against 1.51–1.60; (3,0): 3.98 ± 0.12 against 2.22–2.34 (that tube dies by a flash; so "κ* is at
+   most every local price", reason 2 of §2, is false: a stretch with living bulk beside it is refilled, a ring is
+   not). `python3 ruinsum.py 3 8 20 …/ruin_d11_*.txt`, `… 6 6 16 …/ruin_d20_*.txt`, `… 9 3 10 …/ruin_d30_*.txt`.
+4. [measured] Mechanism: the gump front dies back by thinning (face density of the 4 units behind it 0.156, 0.303,
+   0.411, 0.468 at 1–4 generations before a retreat ≥ 3 units, against 0.524), with no boom; a whole ring dies by
+   boom and bust (ffsw). The free front's face is over-full 2–3 units behind it (0.5615, 0.5373 against 0.5154).
+5. [measured] What failed on gump: splitting (one ancestor by level 4–8: crossing states differ by orders of
+   magnitude in their chance to go on); the predecessor's cloning (no root); the compound model of `lundberg.py`
+   overestimates the front's resistance (0.2028 ± 0.0006 on these runs' 3.9·10⁷ front-generations, against the
+   measured 0.1956): a die-back is a thinning over several generations, not independent jumps.
+6. [fits; conjectured readings] Lifetimes (`tubemodel.py`): the loop² 12 tubes of 60–132 cells bend (a straight line
+   fails at χ² 64 on 7 without the 120-cell tube); "flash + sweep at a fixed κ" fits them for any κ from 0.17 to 0.20
+   unless the card's 120-cell value is kept (then 0.180, Δχ² = 1: 0.168–0.191). Lifetimes up to 132 cells do not
+   measure the sweep price. From measured parts (`crossover.py`) the sweep carries ~3% of the death rate at 84 cells,
+   8% at 132, half near 260 cells [e^{±2}]: the measured tubes die by the flash, and the fall 0.2044 → 0.2016 is the
+   flash's own. [argued, not proved] The front bounds the long-tube price from above (a band cut anywhere whose
+   fronts run back is always a route), so long loop² 12 tubes must fall towards ≈ 0.195 if the front's curve keeps its
+   slope beyond 54 cells (not measured).
+
+**State and next steps.** (1) The front's curve beyond 54 cells: plain counting stops there; splitting fails; a first
+stage of thousands of independent plain-run crossings at depth 5, then clones, might keep enough ancestors. (2) The
+ring's flash price as a function of length (why 0.2044 → 0.2016) is the open half of the tube problem. (3) The bound
+needs the two fronts' independence and the endgame checked. SWEEP.md §7.4–8 are generated by `./compose.sh` from the
+runs and templates under `research/scratch/blast/b2drift/s2/` (`tmpl_74.md`, `tail76.md`, `tail77.md`, `tail8.md`); if
+the scratch is gone, edit SWEEP.md by hand.
+
+**Bearing on the owner's journal (2026-11-18, two ways of dying):** a tube has both, in one vessel: its front fades
+(thinning) and its ring booms and crashes; the cheaper per cell is the fade, the commoner at the measured sizes the crash.
 
 ## Results (first task)
 
