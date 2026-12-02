@@ -27,3 +27,12 @@ under the other faces; +0.004 +- 0.007 against gump's 9.8177 +- 0.0036) at the r
 ## 3. 2026-12-02 06:32 UTC, before the d = 2 run
 
 - F4: ln tau(C, d = 2) − 9.818 > +1.0 (column A at d = 2: +0.342): **55%**; > +0.6: **80%**.
+- F4 (06:37 UTC, `clife.py run 9 2 120000 13`, `clife_R9d2.out`): ln tau(C, d = 2) = 10.0262 +- 0.0105, i.e. +0.208
+  from gump (column A at d = 2: +0.342): **"> +1.0" (55%): false; "> +0.6" (80%): false.** C is not monotone in d.
+- d = 3 repeated with another seed (`clife.py run 9 3 120000 14`, `clife_R9d3_s14.out`): 10.5816 +- 0.0137; no lane
+  periodic over its last 64 generations; 277 of 2,048 lanes older than 2 tau (e^-2 of 2,048 = 277): exponential lives,
+  no debris.
+
+## 4. 2026-12-02 06:44 UTC, before the d = 1 run
+
+- F5: ln tau(C, d = 1) − 9.818 > +0.5 (column A at d = 1: +0.564; B: +2.338): **55%**.
