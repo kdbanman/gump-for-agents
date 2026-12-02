@@ -17,9 +17,7 @@ for m in re.finditer(r'([^\n;]*?)(?:\br|\bf|\bw|run\.sh row) ([A-Za-z0-9_\-]+) (
     exp[(tag, int(seed))] = (R, int(DW), int(DO), int(gens), opts.strip(), pre)
 for m in re.finditer(r'run\.sh dens (s[\d\-]+|\d+) (\d+) (\d+)', body):
     exp[('gump_R' + m.group(1), int(m.group(2)))] = (m.group(1), 0, 0, int(m.group(3)), '', '')
-for sd in (13003, 13004, 13005, 13006):                 # the two loops of the list
-    exp[('gump_R13', sd)] = ('13', 0, 0, 60000000, '', '')
-for L in (3, 4, 5):
+for L in (3, 4, 5):                                   # the one loop of the list
     exp[(f'T45_L{L}_theirs', 4560 + L)] = ('s1-4-15', L, 0, 1000000, '', 'SK_NOGUARD=1 SK_ONLY0=1')
 raw = [l for l in open(os.path.join(HERE, 'rows.txt')) if l.startswith('ROW')]
 rows = [C.parse(l) for l in raw]
