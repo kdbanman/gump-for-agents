@@ -11,6 +11,9 @@ from ingredients that need no death of that face, and its lifetime.
     python3 research/blast/price/fx.py eqd BIG SMALL X0 X1       theta of BIG's rows against SMALL's at equal density
                                                                  (interpolated), rows with >= 2,000 counts, X0 <= x <= X1
     python3 research/blast/price/fx.py ramp NAME [NAME ...]      ramp (x >= 0.25) and thin parts of sum theta / A
+    python3 research/blast/price/fx.py account NAME [NAME ...]   the law carried to 84, 108, 135 cells: slope of sum theta
+                                                                 (the ladder price), slope of ln tau (V), their difference
+                                                                 (the finite-step loss), and the ramp part at the law's size
     python3 research/blast/price/fx.py falls NAME [NAME ...]     -ln(rate) of one-generation falls from >= lamA to <= y A
     NAME for vee: a face with all rows measured (9, 11, w48, w63), or LONG:SMALL (e.g. b13:11) = rows >= 6 from the long
     run LONG, rows <= 5 from SMALL at equal population.
@@ -97,6 +100,31 @@ def law(name):
 def qsd_eig(K):
     M = K[1:, 1:]; w, v = np.linalg.eig(M.T); i = int(np.argmax(w.real)); pi = np.abs(v[:, i].real); pi /= pi.sum()
     return pi, float(pi @ K[1:, 0])
+
+
+def carried(Kb, AT):
+    Ab = Kb.shape[0] - 1; L = np.log(np.maximum(Kb, 1e-300)); K = np.zeros((AT + 1, AT + 1)); K[0, 0] = 1
+    for p in range(1, AT + 1):
+        if p <= 5: K[p, :min(Ab, AT) + 1] = Kb[p, :min(Ab, AT) + 1]; K[p] /= K[p].sum()
+        else:
+            pb = int(round(max(p * Ab / AT, FLOOR))); K[p] = scaled_row(L, pb, p / pb, AT, p)
+    return K
+
+
+def cmd_account(names, Bs=(84, 108, 135)):
+    for nm in names:
+        Kb = law(nm); A = Kb.shape[0] - 1; out = []
+        for B in Bs:
+            K = carried(Kb, B); out.append((sum(root(K[p], p) for p in range(1, B + 1)), -math.log(qsd_eig(K)[1])))
+        th = [root(Kb[p], p) for p in range(1, A + 1)]; ramp = sum(t for p, t in enumerate(th, 1) if p / A >= 0.25) / A
+        res = []
+        for i in range(len(Bs) - 1):
+            d = Bs[i + 1] - Bs[i]; ls = (out[i + 1][0] - out[i][0]) / d; v = (out[i + 1][1] - out[i][1]) / d
+            res.append(f'{Bs[i]}-{Bs[i + 1]}: ladder {ls:.4f}, V {v:.4f}, finite steps {ls - v:.4f}')
+        print(f'law of {nm} (A {A}): ramp {ramp:.4f};  ' + ';  '.join(res), flush=True)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'account': cmd_account(sys.argv[2:])
 
 
 def fixed_chain(Kb, AT):
