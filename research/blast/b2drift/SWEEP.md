@@ -385,9 +385,11 @@ The fast stepper passed the oracle on (4,0),(0,6), (6,0),(0,4) and (1,3),(0,10) 
 | (2,2) loop² 12 | 6 | 14 | **0.1956 ± 0.0014** (18–48 cells) | 0.267, 0.236, 0.196, 0.196, 0.195 (6–18 … 30–42) | 0.205 ± 0.003 | 0.49, 0.58 | 0.2028 ± 0.0006 | 0.2016–0.2020 (84–108), 0.2044 (54–84) |
 | (4,0) loop² 16 | 12 | 4 | **0.2064 ± 0.0030** (24–60 cells) | 0.248 (12–36), 0.206 (24–48), 0.197 ± 0.010 (36–60) | 0.213 ± 0.002 | 0.14, 0.28 | 0.1987 ± 0.0015 | 0.2072 (54–84 cells) |
 | (6,0) girth 6, loop² 36 | 18 | 2 | 0.1854 ± 0.0009 (18–54 cells); 0.167 ± 0.003 (36–72) | 0.177 (18–54), 0.179 (36–72; 9 events at 72) | 0.152 ± 0.001 | 0.010 (21 events), — | 0.198 (G0 = 1; flicker) | wide line 0.2087 (63–126 cells) |
-| (1,3) loop² 13 | 3 | 1 | **0.2021 ± 0.0055** (18–42 cells; a = 6 units = 18 cells, wall 12 units) | 0.244 (12–24), 0.2015 (24–36), 0.209 ± 0.017 (30–42) | 0.205 ± 0.009 | 0.74, 0.72 at 1, 2 units (3, 6 cells) | — | 0.2060 (57–75 cells) |
+| (1,3) loop² 13 | 3 | 2 | **0.1992 ± 0.0052** (18–42 cells; a = 6 units = 18 cells, wall 12 units) | 0.243 (12–24), 0.197 (18–36), 0.207 ± 0.007 (24–42) | 0.203 ± 0.005 | 0.76, 0.70 at 1, 2 units (3, 6 cells) | — | 0.2060 (57–75 cells) |
 
 Readings:
+- The fronts' exponents follow the girths' order at loop² 12 < 13 < 16 (0.1956, 0.1992, 0.2064), as the tubes'
+  prices do (0.2044, 0.2060, 0.2072 at 54–84 cells), with three times the spread.
 - The loop² 16 front's exponent equals the loop² 16 tubes' price (0.2064 ± 0.0030 against 0.2072, measured on
   tubes of 54–84 cells); the loop² 12 front's is 0.006 below its tubes' price; the front is cheaper for the tighter
   girth by 0.011 ± 0.003 per cell at 24–48 cells, the direction of the lifetimes (0.0028 at 54–84 cells, 0.0054
