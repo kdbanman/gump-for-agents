@@ -225,8 +225,9 @@ def lemma3_rhs(L, t, eps, Ws, B, N):
 
 
 # ------------------------------------------------------------------ commands
-def cmd_exhaust():
-    cases = [(L, t) for t in (1, 2, 3) for L in range(3, 10)] + [(L, 4) for L in range(3, 8)] + [(4, 5), (5, 5), (4, 6)]
+def cmd_exhaust(cases=None):
+    if cases is None:
+        cases = [(L, t) for t in (1, 2, 3) for L in range(3, 10)] + [(L, 4) for L in range(3, 8)] + [(4, 5), (5, 5), (4, 6)]
     print("# L  t   trajectories   distinct S   max nodes   sizes |S| seen (count of distinct S : Lemma 3 coefficient)   verdict")
     bad = 0
     for L, t in cases:
@@ -365,6 +366,8 @@ def cmd_cert():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[0] == "exhaust": sys.exit(1 if cmd_exhaust() else 0)
+    if a[0] == "exhaust":                                            # optional: explicit cases  L,t L,t ...
+        cs = [tuple(int(v) for v in c.split(",")) for c in a[1:]] or None
+        sys.exit(1 if cmd_exhaust(cs) else 0)
     elif a[0] == "chainrule": sys.exit(1 if cmd_chainrule() else 0)
     elif a[0] == "cert": sys.exit(1 if cmd_cert() else 0)
