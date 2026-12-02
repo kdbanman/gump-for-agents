@@ -112,12 +112,12 @@ section).**
   in-layer neighbours per cell, and not at gump's densities, where these rows die in O(1) generations; for tubes of
   the surrogate only a reduction to a finite game, which no exactly solvable block satisfies at any density scanned.
 - **How a hull face dies, on the four-layer skin chain [measured; unrefereed]: not by its noise.** The coins that
-  enter before a fall or a death are ordinary coins (two codes; at most about 3·10⁻⁴ nats per face cell against the
-  0.21 a death costs per cell), and a fall's own coins replayed on other living states do nothing. The warning is in
+  enter before a fall or a death are ordinary coins (two codes; by one of them, at most about 3·10⁻⁴ nats per face
+  cell against the 0.21 a death costs per cell), and a fall's own coins replayed on other living states do nothing. The warning is in
   the face's own configuration: a death is decided over 15 to 25 generations, the size dependence is already in the
   state ten generations before death, and the four real layers (the face and the three under it) carry 83–93% of the
-  warning (one code). So no tilt of the coins chosen without looking at the state can speed up the sampling [proved
-  bound], and setting every coin beneath the four layers dead, full or random moves ln τ by at most 0.13 at 45 cells
+  warning (one code). So no product tilt of the coins chosen without looking at the state can speed up the sampling
+  by more than a few per cent, and no open-loop coin law by more than about 1.3 [bound proved, inputs measured], and setting every coin beneath the four layers dead, full or random moves ln τ by at most 0.13 at 45 cells
   (about 0.3 at 63; 0.48 at 84 with every coin at 0.02): about 5% of the price per cell. That a face's death rate is
   the escape rate of the thin shell's own deterministic chaos is conjectured.
 
