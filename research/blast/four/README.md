@@ -1,6 +1,6 @@
 # research/blast/four: why four layers, and why a cliff
 
-Agent `four`, 2026-12-02 (04:14–08:45 UTC). Question: with every cell from depth d down a fresh coin each generation,
+Agent `four`, 2026-12-02 (04:14–06:20 UTC; the deadline was moved up from 08:45). Question: with every cell from depth d down a fresh coin each generation,
 a hull face's ln τ exceeds gump's by +0.56, +0.34, +0.169, +0.004 (45 cells) for d = 1 … 4. Why does the fourth real
 layer remove everything, and what do layers 1–3 give a face that coins do not?
 
@@ -19,15 +19,15 @@ tie within two generations and nothing else carries it: a layer's own past, its 
 another hull cost exactly what coins cost (+0.193 ± 0.003 against +0.197; section 3). A coin stands under a thin
 spot as often as anywhere, so the cells that read it are propped up when gump would let them go, and the face above,
 which leans on what is under it mostly while it is low (three fifths of layer 3's effect falls in the 9% of the time
-the face has ≤ 15 of its 45 cells; section 5), is harder to kill. What a coin costs goes with how strongly the face answers the STATE of its cell,
-and that answer has the cliff in it [measured, `NZD_DAMAGE`, section 9c]: at the first generation a flip can
+the face has ≤ 15 of its 45 cells; section 5), is harder to kill. What a coin costs goes with how strongly the
+face answers the STATE of its cell, and that answer has the cliff in it [measured, `NZD_DAMAGE`, section 9c]: at the first generation a flip can
 arrive, the face's population answers one cell of layer 1, 2, 3, 4 by 0.106, 0.085, 0.033, 0.0028 (all time) and by
 0.25, 0.08, 0.044, 0.0015 (face low), against a cost per coin cell of 0.121, 0.076, 0.021, 0.0013. The cause is
 reading [proved]: the face reads layers 1 and 2 and nothing else; layers 3 and 4 both need two generations, but
 layer 3 arrives by four shortest walks through both layers the face reads and layer 4 by ONE walk of two corner
 links (the tip of the cone), and every link passes on only the rule's weak mean answer to one more live neighbour
-(−0.08 [measured]). The product of mean answers explains a factor 3.3 of the measured 12 between layers 3 and 4
-(and with it the first three layers to 25%); the rest is not explained. For the 2D relative the same product sum,
+(−0.08 [measured]). The product of those mean answers along the walks gives a factor 3.3 between layers 3 and
+4 where 12 is measured; the rest is not explained. For the 2D relative the same product sum,
 computed from its own law before any of its coin rows, put the cliff one row deeper, and it is there (section 9a).
 **Why layer 4 gives almost nothing:** it reaches the cells the face reads through one link
 only, layer 2's corner link, the one link that closes no triangle [proved]; that is worth +0.027 for nine cells,
@@ -256,13 +256,13 @@ cells have autocorrelation 1.0000 at every lag (`xcfrozen`).
   0.09 (3←4): it falls with the depth of the READER by 1.5 from layer 1 to layer 2 and by 5 from layer 2 to layer 3,
   and with the depth of the cell read as well (2.3 from layer 3 to layer 4 for the same reader).
 
-## 7. Why the reader's depth decides: the importance of a cell's state [derived from gump's measured law; tests in 8]
+## 7. Why the reader's depth decides: a sum of products of mean answers [a model, no fitted number; tested in section 9]
 
 The rule's exact mean answer of a cell c to one more live neighbour is A = P(c dead, S = 3) + P(c alive, S = 2) −
 P(S = 5). In gump (`python3 research/blast/four/answer.py`) A = −0.075 to −0.085 on every link of every layer from 1
 down (one more neighbour mostly crowds), and for the face −0.053 (layer 1) and −0.085 (layer 2) over all time but
-**+0.124 and +0.082 while the face has ≤ 15 cells**: a low face is the only place where a live cell underneath
-helps. Summing the answers over all walks from a cell to the face (I = a + B I: a_k = (face cells reading a layer-k
+**+0.124 and +0.082 while the face has ≤ 15 cells**: a low face is the only reader whose mean answer to one more
+live neighbour is positive. Summing the answers over all walks from a cell to the face (I = a + B I: a_k = (face cells reading a layer-k
 cell) × A, B_kj = (layer-j cells reading it) × A plus the cell's own persistence P(n = 3) = 0.124), the importance
 of the STATE of a layer-k cell for the face is, relative to layer 2:
 
@@ -279,8 +279,8 @@ links) ≈ a fifth. No parameter is fitted. **The signs of this sum are not to b
 negatively, and the sum's layer-4 size is 2.5 times the measured one; it is a product of mean answers and ignores
 how successive answers along a walk depend on each other. The sum gives the 1.4–1.6 : 1 : 0.2–0.3 of the
 first three layers; from layer 3 to layer 4 it gives a factor 5 where the coin rows show 16 ± 4, so the linear sum
-explains a cliff but not all of this one (not explained: the rest of that factor, and why coins in layers 4, 5 and
-6 together, +0.0046, cost less than coins in layer 4 alone, +0.0114).
+explains a cliff but not all of this one (the rest of that factor is not explained; why coins in layers 4, 5 and 6
+together cost less than coins in layer 4 alone is the subject of section 8).
 
 ## 8. Layer 4: seen a little, and nearly cancelled in the chain [measured]
 
@@ -328,8 +328,8 @@ less than coins in the first of them alone (+0.100 against +0.110; +0.0665 again
 **(b) Gump's link costs from δ** (forecasts 16, 17 and section 6): `E12` predicted +0.096, measured +0.122 ± 0.004;
 δ(2←3) in the chain where layer 3 cannot hear layer 2: 0.50 of gump's (forecast: between 0.3 and 0.75).
 
-**(c) The face's answer to one cell** (`NZD_DAMAGE`; forecasts 33, 34): the mean signed change of the watched face's population t generations
-after ONE core cell of layer k is made alive rather than dead, over all counted lanes and over those whose face had
+**(c) The face's answer to one cell** (`NZD_DAMAGE`; forecasts 33, 34): the mean signed change of the watched
+face's population t generations after ONE core cell of layer k is made alive rather than dead, over all counted lanes and over those whose face had
 ≤ 15 cells; the run itself is not disturbed (`python3 research/blast/four/damage.py`; `dmg1` … `dmg4`):
 
 | layer | 1 | 2 | 3 | 4 |
@@ -346,7 +346,8 @@ At one link the product is an identity and holds to three digits. At two links i
 layer 4, and the wrong sign at both while the face is low. **The face's own answer has the cliff: layer 3 : layer 4
 = 12 (all time), 29 (face low), 3.7 (summed over 8 generations, where the flip has begun to spread as any flip does
 in chaos); the coin rows: 16 ± 4.** Before the first arrival the answer is exactly zero (layer 3 at t = 1: 0.00000),
-as S3 says.
+as S3 says. (The errors of the 8-generation sums add the generations in quadrature and ignore their correlation.
+Flips: 2.2 × 10⁶, 2.2 × 10⁶, 8.8 × 10⁶, 1.5 × 10⁷ for layers 1 … 4, a tenth of them under a low face.)
 
 **(d) Forcing a layer's cells** (`NZD_PROP`: each core cell set alive with probability 0.02 per generation; forecasts
 27–30; only two of ten rows ran, 10⁶ generations): layer 1 (3 cells) **+0.0435 ± 0.0067**, layer 3 (9 cells) +0.0029 ±
