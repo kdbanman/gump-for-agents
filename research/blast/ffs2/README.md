@@ -315,7 +315,24 @@ P_x(life ends at T ∈ [WA, WB] by the watched face), and the stationarity step 
 (A sequential Monte Carlo with one survivor; its weakness is the variance of the weight product, which grows with
 the window unless G is close to the committor.)
 
-PENDING_SEL
+*Result [measured]: it fails.* K = 8 children, forecast LK = 4, deaths scored at 6–30 (`rs 9 sel 4801 20 2000 4 $(cat
+…bias_R9.txt) 5 8 8 BETA 4 6 30`; 63 cells `rs 11 sel 6801 8 10000 4 … 5 8 8 BETA 4 6 30`; `data/is/sel.sum`):
+
+| cells, β | ln τ | sd of one replication | largest share of one lineage | relative variance × CPU s (brute force) |
+|---|---|---|---|---|
+| 45, 0.1 | 9.989 ± 0.068 | 0.30 | 0.50 | 0.063 (0.00135) |
+| 45, 0.2 | 10.026 ± 0.087 | 0.39 | 0.45 | 0.10 |
+| 63, 0.15 | 13.69 ± 0.36 | 1.02 | 0.86 | 6.8 (0.107) |
+| 63, 0.3 | 13.71 ± 0.39 | 1.11 | 0.73 | 8.5 |
+
+The lineages do reach death (361–1,377 scored at 45 cells against about 26 expected by plain copies of the same
+cost), but the weights are so dispersed that single lineages carry half a replication's score; the 45-cell values sit
+2.4σ high (the signature of a heavy-tailed estimator read from too few large weights, not of bias). 50–80 times worse
+than brute force. The obstruction: the weight product accumulates the selection's log-ratio every generation, and a
+4-generation fixed-field forecast is far from the committor (the other code finds that populations carry at most a
+fifth of the warning and that the warning sits in the face's configuration), so most of the selection is wasted
+noise. A committor learnt from configurations (the other code's next step) is what this sampler needs; it is not
+attempted here.
 
 *84 cells by Part B's RESTART with the forecast importance* (`RS_LOOK=4 RSBIN=… sh research/blast/ffs2/row.sh r84_d4 13
 4 30,27,24,21,18,15,12,9,6,3,0 8401 10000 60 8000 8`; d = 6: `RS_LOOK=5 … r84_d6 13 6 … 8601 …`):
