@@ -36,3 +36,5 @@ under the other faces; +0.004 +- 0.007 against gump's 9.8177 +- 0.0036) at the r
 ## 4. 2026-12-02 06:44 UTC, before the d = 1 run
 
 - F5: ln tau(C, d = 1) − 9.818 > +0.5 (column A at d = 1: +0.564; B: +2.338): **55%**.
+- F5 (06:49 UTC, `clife.py run 9 1 120000 15`, `clife_R9d1.out`): ln tau(C, d = 1) = 9.0293 +- 0.0042, i.e. −0.789
+  from gump (A: +0.564, B: +2.338): **"> +0.5" (55%): false.** Wrong in sign.

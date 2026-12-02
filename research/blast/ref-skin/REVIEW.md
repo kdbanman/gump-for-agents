@@ -32,13 +32,25 @@ rim`, `rim_freeze.out`):
 | 11 (63) | 4 | 162 | 123 / 144 | A: 111 of 276; B: 132 |
 
 (At R = 9, d = 4, B's only coins are the six faces of the central cube: depth ≥ 4 under every face ⇔ |x|+|y|+|z| ≤ 1.)
-**Its effect on the lifetime is small at 45 cells and d = 4** [measured]: `python3 research/blast/ref-skin/clife.py run 9 4
-120000 11` (`clife_R9d4.out`; a 2,048-lane bit-sliced stepper of `ofHull`, checked against `oracle.step` on 150 random
-(x, ω) per depth with a mutant that fails, `clife_check.out`; protocol of `nz.c`/`slab.c`: soup 0.35, 200 generations
-of ageing, τ = exposure/deaths; forecast F1 in `PREDICTIONS.md` committed before the run): ln τ = **9.797 ± 0.010**
-(13,494 deaths; error from 8 lane groups) against gump's 9.8177 ± 0.0036 and column A's 9.822 ± 0.007: C is 0.021 ±
-0.011 below gump. D1 is therefore a definitional defect with a measured cost of ~0.02 here; at other sizes and
-depths it is not measured (at d = 1 A and B differ by 1.8, so the rim matters there). DTHREE_RESULT
+**What it costs: the Lean hull skin lives like gump at d = 4 and unlike the measured chains at d ≤ 3** [measured].
+The face of `ofHull 9 d` (45 cells, coins 0.42) run with `clife.py` (2,048 lanes, bit-sliced; checked against
+`oracle.step` on 150 random (x, ω) at each d with a mutant that fails, and along 150-generation trajectories of 3
+lanes, `clife_check.out`; protocol of `nz.c`/`slab.c`: soup 0.35, 200 generations of ageing, τ = exposure/deaths,
+error from 8 lane groups; forecasts in `PREDICTIONS.md`, each committed before its run):
+
+| d | ln τ of `ofHull 9 d` (chain C) | C − gump (9.8177 ± 0.0036) | column A − gump | column B − gump | command, output |
+|---|---|---|---|---|---|
+| 1 | 9.0293 ± 0.0042 (28,707 deaths) | **−0.789** | +0.564 ± 0.009 | +2.338 ± 0.020 | `clife.py run 9 1 120000 15`, `clife_R9d1.out` |
+| 2 | 10.0262 ± 0.0105 (10,755) | **+0.208** | +0.342 ± 0.008 | +0.884 ± 0.010 | `run 9 2 120000 13`, `clife_R9d2.out` |
+| 3 | 10.5875 ± 0.0094; 10.5816 ± 0.0137 (two seeds) | **+0.767** | +0.169 ± 0.008 | = A | `run 9 3 120000 12` and `14` |
+| 4 | 9.7971 ± 0.0100 (13,494) | **−0.021 ± 0.011** | +0.004 ± 0.007 | −0.006 ± 0.007 | `run 9 4 120000 11`, `clife_R9d4.out` |
+
+So at d = 4 the Lean object is, to 0.02 at 45 cells, a face of gump, and the claim survives there; at d = 1, 2, 3
+it is a different chain from every measured one, off by −1.35, −0.13, +0.60 from column A and not even monotone in
+d. Any future Lean rate for `ofHull R d` with d ≤ 3 must not be compared with BRIEF item 1's numbers. (Caveat: gump's
+and A's numbers come from the 8-face vessel, where another face's death ends a life; chain C has no other face. The
+differences at d ≤ 3 are far beyond what that could explain; at d = 4 it is not excluded. One lane of the d = 4 run
+was frozen, alive and unchanged at the end, see D2.) 63 cells and other sizes: not measured.
 `ofTorus` has no rim and is the slab chain of `density/slab.c` (layers ≥ L coins, the top layer the face), up to the
 per-depth biases [checked by reading `slab.c`'s header only]. Fix: call `ofHull` a third chain in the notes and rows
 ("C: the watched face's d layers real, everything under them coins, no other face"), or define A and B in Lean.
