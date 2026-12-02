@@ -17,23 +17,6 @@ import cp
 from cp import C, W, E1, T0, LINE, CALL
 import base
 
-T = cp.Tally()
-LEAN = os.path.join(cp.ROOT, 'research', 'scratch', 'blast-wt3', 'research', 'blast', 'lean', 'Gump')
-
-# 1 -- the data
-src = open(os.path.join(LEAN, 'CallData.lean'), encoding='utf-8').read()
-
-
-def pts(name):
-    m = re.search(r'def %s : List Pt := \[(.*?)\]\n' % name, src, re.S)
-    return [tuple(int(v) for v in t) for t in re.findall(r'⟨(-?\d+), (-?\d+), (-?\d+)⟩', m.group(1))]
-
-
-cross = int(re.search(r'def cross : Int := (\d+)', src).group(1))
-T.say(frozenset(pts('line')) == LINE and len(pts('line')) == 162 and pts('callCells') == CALL and cross == C,
-      f'1  CallData.lean: line = the 162 cells of call9.json run 0 extra; callCells = {pts("callCells")} = its ops[3]; cross = {cross}')
-
-
 # 2 -- VW k n u, transcribed from Gump/CallProof.lean lines 21-45 (crossing at unit 0; letters as numbers)
 def Vg(k, n, u):
     if u <= n - 3: return 11 if (3 - n <= u and (u - (3 - n)) % 2 == 0) else 7
@@ -66,26 +49,45 @@ def VW(k, n, u):
     return Vg(k, n, u) if n <= k else Ve1(k, u) if n == k + 1 else Ve2(k, u) if n == k + 2 else Vf(k, n, u)
 
 
-bad = []; first_train = {}; wbad = []
-for k in range(1, 41):
-    nmax = k + 8
-    tend = 28 + 2 * nmax
-    out, collar, first, last = base.vrun(k, tend, nL=nmax + 12, nR=10)
-    assert collar
-    for n in range(2, nmax + 1):
-        word = ''.join('%x' % VW(k, n, u - C) for u in range(first, last + 1))
-        if out[28 + 2 * n] != cp.wire(word, first):
-            bad.append((k, n))
-        if set(word) <= set('7b') and k not in first_train:
-            first_train[k] = n
-        if n >= 8 and not all(VW(k, n, u) in (7, 11) for u in range(-60, 6)):
-            wbad.append((k, n))
-    # the standing store before the event (Lean: V k t = run (storeAt k) t for t < 29)
-    if any(out[t] != out[t % 2] for t in range(29)):
-        bad.append((k, 'standing'))
-T.say(not bad, f'2  V_k(28 + 2n) is the hex word VW k n of Gump/CallProof.lean, whole state on the capped wire, k = 1..40, n = 2..k + 8 '
-      f'(cp stepper); failures {bad[:5]}')
-T.say(all(first_train[k] == k + 3 for k in first_train) and len(first_train) == 40 and not wbad,
-      f'3  in the closed form the first n at which VW k n is a word over {{7, b}} is k + 3 (t = 2k + 34) for every k = 1..40; '
-      f'for n >= 8 (t >= 44) every unit <= c + 5 holds 7 or b (the review\'s W(k)); failures {wbad[:5]}')
-sys.exit(T.end())
+
+if __name__ == '__main__':
+    T = cp.Tally()
+    LEAN = os.path.join(cp.ROOT, 'research', 'scratch', 'blast-wt3', 'research', 'blast', 'lean', 'Gump')
+
+    # 1 -- the data
+    src = open(os.path.join(LEAN, 'CallData.lean'), encoding='utf-8').read()
+
+
+    def pts(name):
+        m = re.search(r'def %s : List Pt := \[(.*?)\]\n' % name, src, re.S)
+        return [tuple(int(v) for v in t) for t in re.findall(r'⟨(-?\d+), (-?\d+), (-?\d+)⟩', m.group(1))]
+
+
+    cross = int(re.search(r'def cross : Int := (\d+)', src).group(1))
+    T.say(frozenset(pts('line')) == LINE and len(pts('line')) == 162 and pts('callCells') == CALL and cross == C,
+          f'1  CallData.lean: line = the 162 cells of call9.json run 0 extra; callCells = {pts("callCells")} = its ops[3]; cross = {cross}')
+
+
+    bad = []; first_train = {}; wbad = []
+    for k in range(1, 41):
+        nmax = k + 8
+        tend = 28 + 2 * nmax
+        out, collar, first, last = base.vrun(k, tend, nL=nmax + 12, nR=10)
+        assert collar
+        for n in range(2, nmax + 1):
+            word = ''.join('%x' % VW(k, n, u - C) for u in range(first, last + 1))
+            if out[28 + 2 * n] != cp.wire(word, first):
+                bad.append((k, n))
+            if set(word) <= set('7b') and k not in first_train:
+                first_train[k] = n
+            if n >= 8 and not all(VW(k, n, u) in (7, 11) for u in range(-60, 6)):
+                wbad.append((k, n))
+        # the standing store before the event (Lean: V k t = run (storeAt k) t for t < 29)
+        if any(out[t] != out[t % 2] for t in range(29)):
+            bad.append((k, 'standing'))
+    T.say(not bad, f'2  V_k(28 + 2n) is the hex word VW k n of Gump/CallProof.lean, whole state on the capped wire, k = 1..40, n = 2..k + 8 '
+          f'(cp stepper); failures {bad[:5]}')
+    T.say(all(first_train[k] == k + 3 for k in first_train) and len(first_train) == 40 and not wbad,
+          f'3  in the closed form the first n at which VW k n is a word over {{7, b}} is k + 3 (t = 2k + 34) for every k = 1..40; '
+          f'for n >= 8 (t >= 44) every unit <= c + 5 holds 7 or b (the review\'s W(k)); failures {wbad[:5]}')
+    sys.exit(T.end())

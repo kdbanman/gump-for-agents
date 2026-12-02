@@ -42,6 +42,7 @@ def vrun(k, tend=TEND, nL=NL, nR=NR, line=False):
     sides were those of the undisturbed object at every generation; first, last"""
     wc, first, last = cp.store(k, nL, nR)
     if line:
+        lf()                                   # sets LINE_ALL, the cells ever live in Lf (taken out of the collar test)
         start = wc | LINE | frozenset(CALL)
         out = cp.orbit(start, tend)
     else:
