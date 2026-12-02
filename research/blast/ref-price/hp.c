@@ -153,8 +153,7 @@ static void setfloor(void) {
         for (int w = 0; w < W; w++) S[c * W + w] = fmode == 1 ? 0 : fmode == 2 ? ~0ULL : coinword();
 }
 static void soup(int l) {
-    for (int c = 0; c < NC; c++) setb(c, l, (uint32_t)(rng() >> 32) < 1503238554u && !isfloor[c]);
-    if (fmode == 0) return;
+    for (int c = 0; c < NC; c++) setb(c, l, (uint32_t)(rng() >> 32) < 1503238554u && (fmode == 0 || !isfloor[c]));
 }
 static void counts(const int *cells, int n, int *out) {   /* per-lane live counts of a cell set */
     for (int w = 0; w < W; w++) {
