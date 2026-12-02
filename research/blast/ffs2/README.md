@@ -471,13 +471,16 @@ that splitting on F would fail; I would have given it 20%.
 
 ## Not checked (Part A)
 
-- Whether my "fall" is the handed claim's fall (its definition was not read before these numbers were committed):
-  my death's fall, 35.9 → 19.0 at 63 cells, matches its 33.7 → 19.1, but its redraw criterion may differ.
-- The layer populations before falls at 63 and 84 cells (only 45 cells has them so far), the coin analysis by
-  position within a depth (only depth totals were tested; the replay test covers every pattern at once).
-- q(L) at 84 cells beyond a partial run; d = 5, 6 lifetimes (assumed equal to d = 4's from the earlier codes).
-- The `falls` mode's worker bookkeeping beyond the SELF replays and the agreement of copies with the main lanes'
-  own outcomes (NAT) and of ν(L)·q(L) with the brute-force rate.
+- Bit-exactness of the new modes beyond their own checks: `falls` replays a fall lane's recorded coins exactly
+  (SELF), its copies agree with the main lanes' own outcomes (NAT) and ν(L)q(L) with the brute rate; `is` and `sel`
+  were validated only by agreement with brute force (45, 63 cells); the stepper they call is the validated one.
+- The coins by position within a depth (depth totals, the replay test and the other code's rim classes cover it).
+- d = 5, 6 lifetimes on this code (taken from the earlier codes: equal to d = 4's within their errors).
+- The coin-law scan at 63 cells beyond b = 0, 0.02, 0.98, 1, and at 84 cells at all; whether the floor's leverage
+  keeps growing with the face (0.13 → 0.3 nats from 45 to 63 cells).
+- The stationarity hypothesis of `is`/`sel` beyond the agreement of the α = 0 rows with brute force (0.7 se at 45
+  cells, 0.4 se at 63).
+- The literature on supertransients was cited from memory, not read today.
 
 ## Not checked (Part B)
 
