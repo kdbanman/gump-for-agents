@@ -148,7 +148,22 @@ So the review's "308 (31 ends) or 304 (82)" is reproduced, and it is not two kin
 4 × (units of train) + 4**, and an end one unit longer leaves one unit less of train under the same N. ("Heals a
 hole" is the push's census column; it equals my own test on the line, one H at unit 40, for all 125.)
 
-PENDING-ENDS37
+**Every end at C ≤ 37.** The list of receiving ends was made again with the review's enumerator
+(`cd ../signals7 && python3 enum7.py fb 37 --minutes 30 --out $S/fb_37_enum7.json`, 112 s: 753 solutions,
+complete). `python3 sg36.py ends37 $S/fb_37_enum7.json` (101 s): 741 distinct ends, each mirrored and placed as the
+review places them; every line with gun 723 and N = 80 has period 4 from generation 0. E alone at unit 32:
+
+| the end | ends | after E alone |
+|---|---|---|
+| heals a hole (my test on the line: one H, the run equal to the line alone within 300 generations) | **599** | **a clock, 599 of 599**: period 300 (318 ends), 304 (249), 308 (32) |
+| does not | 142 | wire B between the caps with units of B′ (12, the caps that do not heal); debris under 100 cells (55); a standing object of period 1 (40), 2 (10), 5 (1), 6 (12), 40 (1); no period up to 520 by generation 1,680 (11) |
+
+In all 599 the period is **4n + 4, n = the number of units of the line alone that are the plain train at all four
+generations** (n = 74, 75, 76; 167 ends that are 4 units long by their cells at generation 0 leave 75 such units,
+not 76, and have period 304). 599 is also the census's number of ends that heal a hole (REVIEW-signals-7 §4), found
+here by another test. The review ran 153 healing ends (113 caps and a sample of 40); this is all of them at this
+bound. `python3 sg36.py cross $S/fb_37_enum7.json` (CROSSTIME): each of the other 33 guns with 24 healing ends drawn
+at random (seed 5), 792 lines: CROSSRESULT
 
 ### 1.4 What differs from the row
 
@@ -219,12 +234,98 @@ not stand (43 change the oscillator, 6 leave the gun not of period 4).
 
 ### 3.2 The catalogue sample
 
-PENDING-SG27
+**The producer's sample, placement for placement.** `python3 sg27.py replay --K 150 --seed 3 --out
+$S/replay_mid.jsonl` (187 s) and `python3 sg27.py replay --K 100 --seed 4 --zone 0,2 --out $S/replay_end.jsonl`
+(103 s) reproduce the random stream of `research/signals/gapstream.py` (the same generator, the same draws in the
+same order, the same acceptance test), so the placements are the producer's, and run them with my stepper and my
+code. (On a small part, `--K 3 --part 0/30`, the replay and `gapstream.py` itself print the same tallies.)
+
+| | README §28, as relabelled by its review | replay, own stepper |
+|---|---|---|
+| mid-wire: placements / lost within 2P + 8 / gap runs | 14,850 / 4,190 / 21,320 | 14,850 / 4,190 / 21,320 |
+| healed within 200 generations | 20,813 | 20,813 |
+| no rake to remove (gun already disturbed) | 412 | 412 |
+| the gap destroys the oscillator | 58 | 58 |
+| oscillator kept, gun dead in the gapped run | 28, one of them with the gun dead in the plain run too | 28, one of them |
+| oscillator lost later in the plain run | 9 | 9 |
+| oscillator and gun alive in both runs, states different | **0** | **0** |
+| beside the receiving end: placements / lost / gap runs | 9,900 / 4,988 / 9,824 | 9,900 / 4,988 / 9,824 |
+| healed | 9,483 | 9,483 |
+| no rake | 285 | 285 |
+| the gap destroys the oscillator | 11 | 11 |
+| the gap kills the gun, oscillator kept | 18 | 18 (38 with the gun dead in the gapped run, 20 of them dead in the plain run too) |
+| gun or oscillator lost in the plain run later | 21 + 2 | 21 (those 20 and 1 more) + 2 |
+| labelled `LISTENER?` by the script's gun test | 4 (C20.29a, C20.33a, two gaps each): not listeners | 4, the same; in none of the four do rakes still reach units 10, 11 in the plain run: the line is already burnt, as the README says |
+
+Every number is the README's. So the row's counts no longer rest on one code: 31,144 gap runs, the same placements,
+a different stepper and different bookkeeping, the same tallies.
+
+**One thing the counts hide.** For an oscillator of odd period the script's two gaps per placement are one
+experiment. The first is `hole_start` removed at unit 11 at generation 2P + 9, the second `hole_start` removed at
+unit 10 two generations later, and that is the same rake: four generations after the first gap the two runs are the
+same state (`python3 sg27.py dup --K 40 --seed 9`, 11 s: 583 of 583 kept placements of the 21 odd-period
+oscillators; and in the replay's records the two gaps of an odd-period placement have the same verdict in 11 of 11
+placements with two records). For even periods the two gaps are on consecutive rakes, 4 generations apart, as the
+README says. The kept placements are 2,325 odd and 8,335 even mid-wire, 1,065 and 3,847 beside the end, so **the
+21,320 and 9,824 gap runs are 18,995 and 8,759 different runs**. Nothing in the verdicts changes.
+
+**A different sample.** `python3 sg27.py sample` draws its own placements (numpy's generator, other seeds; the same
+rule for what a placement is), puts the hole on each of up to four consecutive rakes at unit 11 (four arrival
+times, 4 generations apart, all different runs), and counts a gun as alive only if rakes still reach unit 10 or 11.
+
+| sample | placements | lost early | gap runs | healed | no rake | gap destroys the oscillator | gap kills the gun, oscillator kept | lost in the plain run later (oscillator / gun) | listener |
+|---|---|---|---|---|---|---|---|---|---|
+| mid-wire, `--K 16 --seed 11` (47 s) | 1,584 | 443 | 4,562 | 4,424 | 116 | 8 | 8 | 6 / 0 | **0** |
+| end, `--K 10 --seed 12 --zone 0,2` (18 s) | 990 | 472 | 2,072 | 2,016 | 48 | 0 | 4 | 0 / 4 | **0** |
+BIGROWS
+
+The proportions are the producer's (lost early 28 % and 48 to 50 %; healed 97 %; a fraction of a percent destroyed
+or with the gun killed). **No run of either sample leaves oscillator and gun alive in a state different from the
+plain run's.**
+
+**What the samples cover, and what they do not.** 99 oscillators (periods 8 to 52, 21 of them odd), the line at
+N = 12 only, placements whose halo touches the halo of units 4..7 (or of units 0..2 and the cap) and of no other
+part of the line, one hole of one cell on one rake, runs judged 1,400 generations after a hole that did not heal
+in 200. The README puts the full list of such placements at some 10⁴ per oscillator and zone; the producer drew 150
+and 100 of them, this audit SAMPLECOUNT more. Not covered: placements touching two parts of the line, other N,
+other places along the wire, words of holes, two oscillators, oscillators outside the catalogue, and the
+"healed" criterion itself beyond 200 generations (a run that differs for more than 200 generations and then
+heals is classed by its state at 1,400). **"None found" is a statement about these samples; it is not "none
+exists".**
 
 ## 4. Wording proposed for the rows
 
-PENDING-WORDING
+- **SG36.** "Of the 867 guns at C ≤ 39, 34 survive the echo E changed: by generation 141 each stands in another
+  state of period 4 and from then on fires a hole with every rake (the same after N1 and EE; U kills them). No
+  other gun is left firing anything, and none of the 67 at C ≤ 37 survives. With one of the 34 and an end that
+  heals a hole, E alone turns the line into a clock of period 4n + 4, n the units of plain train between end and
+  gun (4N − 12 with end 70 at every N tried from 40 to 300; all 599 healing ends at C ≤ 37 at N = 80)."
+  Tag: measured (the 34 changed guns and the clock at N = 80: exact orbits on the oracle; the counts: two steppers,
+  each checked against the oracle). Level: A (this audit: own stepper and tests; the list of guns by the review's
+  enumerator re-run).
+- **SG41.** Replace "a call then destroys reader, line and wire" by "a call then destroys reader and wire, and in 7
+  of the 10 placements tried the line too (with the reader on the last unit of the stretch, k = 5, 6, 7, the line's
+  cells are all still there 800 generations on)"; "13 or more units" by "13 to 30 units"; "17 words at 17 offsets"
+  by "17 words on the empty wire and at 16 offsets (at offset 0 the store is released and nothing is compared)".
+  Level: A (the three scenarios equal to the oracle at every generation with a second stepper; the tables
+  identical).
+- **SG27.** After the two counts add "(18,995 and 8,759 different runs: for the 21 odd-period oscillators the two
+  gaps of a placement are the same hole)" and "a second sample with other placements, SAMPLERUNS gap runs, finds
+  none either". Level: A for the counts and for the divider (re-derived by other code; the sample replayed
+  placement for placement); the claim stays a negative from sampling.
 
 ## 5. Not checked
 
-PENDING-NOT
+- **SG36.** The list of guns by an enumeration of my own (the review's `enum7.py` was re-run; the push's solver and
+  the review's had already agreed on it). The 833 non-survivors further than 76 units below the gun, and under N1
+  and EE after generation 600 (1 and 19 guns not settled there; under E all were followed to 2,400). All 867 guns
+  on the oracle itself. Lines with the other 33 guns at N other than 80 and with ends other than 70 at N other than
+  80; ends at C = 39; lines with a gun that is not one of the 34 (the review's "with gun 4: debris"). The review's
+  `where` (E, N1, EE at other places and times; E followed by holes) and the riders of S. Whether anything turns a
+  changed gun back. Why these 34.
+- **SG41.** Nothing beyond the review's own arrangements, except the three inside placements followed to 800
+  generations. 8b's other 22 placements and its reader b8; readers of wire C; a reader more than 30 units from the
+  wall; k above 7. The final fate of the line in the three placements where its cells survive.
+- **SG27.** The producer's command itself was not re-run in full (its sample was replayed with other code instead;
+  a part of 12 placements was run both ways). `divgap.py` at N other than 16. Everything listed under "what the
+  samples cover" above.
