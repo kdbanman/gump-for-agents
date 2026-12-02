@@ -287,7 +287,6 @@ theorem kl_eq : ({skin}).fwKill {F} d111 (1 - 2 * {d}) = {kl} := by
       have := band_cells i hi
       simp only [decide_eq_decide] at this
       exact this.mpr (h i hi hb)
-  push_cast at h1
   rw [Bool.eq_iff_iff, h1, h3, h2, decide_eq_true_iff]
 
 {sc.chunks('rows', rowpred, A, 64)}

@@ -48,7 +48,6 @@ theorem kl_eq : (ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4) = (fun x => x % 2 ^ 
       have := band_cells i hi
       simp only [decide_eq_decide] at this
       exact this.mpr (h i hi hb)
-  push_cast at h1
   rw [Bool.eq_iff_iff, h1, h3, h2, decide_eq_true_iff]
 
 theorem rows_0 : Data.rowsFrom (data.rowK (fun x => x % 2 ^ 3 == 0 || decide (x % 2 ^ 12 < 2 ^ 3)) 12 6 155 Lup Mten Llo Mten (Data.pk 128 Vup) (Data.pk 128 Vlo)) 0 64 = true := by
