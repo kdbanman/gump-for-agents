@@ -14,6 +14,7 @@
     python3 sg36.py clock [N ...]        the line gun 723 + N units + end 70 with E alone: least period of the whole
                                          array and its onset (states compared); default: every even N from 80 to 120
     python3 sg36.py clockguns            N = 80: each of the 34 guns with end 70; gun 723 with the 125 caps
+    python3 sg36.py ends37 LIST.json     N = 80: gun 723 with every distinct end of a list of receiving ends
 
 A gun is given as its cells of units >= 6 at generation 0 with the (5f) train on units < 6.  Signals are put on at
 generation 1 at unit -18 (24 units down the stream), as the push and the review did.  The train is cut at unit ulo and
@@ -376,21 +377,29 @@ def M(c):
     return (c[2] - 4, c[1], c[0] + 4)
 
 
-def mirrored_end(cap):
+def mirrored_end(cap, how='train4'):
     """A receiving end (absorber frame: the (fb) train on units < 6, cap = cells of units >= 6 at generation 0) as an
-    end at the low end of the (5f) train at its generation 0: mirror, then the generation and the shift at which ten
-    units above it are train0('5f'), searched.  Placed so that the train starts at unit 4.  Returns (cells, 3)."""
+    end at the low end of the (5f) train at its generation 0: mirror, then the generation and the place at which ten
+    units above it are train0('5f'), searched.  Two generations fit, one unit apart.  how='train4': the one whose
+    train starts at an even unit, moved so that the train starts at unit 4 (every end then has the same number of
+    train units for a given N).  how='low0': the one whose lowest unit is even, moved so that the lowest unit is 0
+    (the review's placement: the train starts where the end stops).  Returns (cells, utop): the train starts at utop + 1."""
     tb = T.Tube(-70, 40)
-    s = tb.arr(objs.train0('fb', -60, KS) | frozenset(tuple(c) for c in cap))
+    s = tb.arr(objs.train0('fb', -60, KS) | frozenset(tuple(c) for c in cap)); found = []
     for t in range(4):
         m = frozenset(M(c) for c in tb.ucells(s, -40, 40))          # the cut tail at -60 cannot reach -40 in 3 steps
         lo = min(T.unit(c) for c in m)
-        for a in range(lo, lo + 14):                                # first unit of the train: units a..a+9 are train0
-            if a % 2 == 0 and frozenset(c for c in m if a <= T.unit(c) < a + 10) == objs.train0('5f', a, a + 10) \
+        for a in range(lo + 1, lo + 14):                            # first unit of the train: units a..a+9 are train0
+            if frozenset(c for c in m if a <= T.unit(c) < a + 10) == objs.train0('5f', a, a + 10) \
                     and frozenset(c for c in m if T.unit(c) == a - 1) != objs.train0('5f', a - 1, a):
-                return frozenset(T.tr(c, 4 - a) for c in m if T.unit(c) < a), 3
+                found.append((a, lo, frozenset(c for c in m if T.unit(c) < a))); break
         s = tb.step(s)
-    raise AssertionError('no alignment')
+    assert len(found) == 2 and found[0][0] % 2 != found[1][0] % 2, 'alignment'
+    if how == 'train4':
+        a, lo, cells = next(f for f in found if f[0] % 2 == 0)
+        return frozenset(T.tr(c, 4 - a) for c in cells), 3
+    a, lo, cells = next(f for f in found if f[1] % 2 == 0)
+    return frozenset(T.tr(c, -lo) for c in cells), a - 1 - lo
 
 
 FAM_ST = [(0, 1, 2), (0, 1, 4)]; FAM_SITES = [(1, 0, 0), (1, 0, 2), (1, 0, 4), (0, 2, 3)]
@@ -421,19 +430,59 @@ def after_E(cap, end, N):
     return f'another standing object (period {P})'
 
 
+def heals(cap, end, N):
+    """One hole (the kind H at unit 40, generation 1) on the line: is the run equal to the line alone within 300 generations?"""
+    y0 = make_line(cap, N, end); tb = T.Tube(-8, N + 20); a = tb.step(tb.arr(y0)); b = a.copy()
+    tb.flip(b, [T.tr(c, 40) for c in objs.kinds5f()['H']])
+    for g in range(300):
+        a = tb.step(a); b = tb.step(b)
+        if np.array_equal(a, b):
+            return True
+    return False
+
+
 def clockguns(N=80):
     t0 = time.time(); guns = objs.guns34(); w = objs.caps()['receiving']
     e70 = mirrored_end(next(e['cap'] for e in w if e['i'] == 70))
-    assert e70 == objs.push_line_end(), 'my mirrored end 70 is not the end of the push\'s line record'
+    assert e70 == objs.push_line_end() and e70 == mirrored_end(next(e['cap'] for e in w if e['i'] == 70), 'low0'), 'my mirrored end 70 is not the end of the push\'s line record'
     res = Counter(r for r in (after_E(cap, e70, N) for i, cap in guns))
     print(f'N = {N}, E alone at unit 32, the 34 guns with end 70 (my mirrored end 70 is cell for cell the end of the push\'s line record): {dict(res)}')
-    res = Counter()
-    for e in w:
-        heal = 'heals a hole' if e['out'][0] == 'healed' else 'does not heal a hole'
-        res[(heal, after_E(guns[0][1], mirrored_end(e['cap']), N))] += 1
-    print(f'gun {guns[0][0]} with the {len(w)} caps of wireB_caps.json ("heals a hole": the push\'s own census column for the first hole):')
+    for how, txt in (('train4', 'every end placed so that the train starts at unit 4: N - 4 units of train'),
+                     ('low0', 'the review\'s placement, the end\'s lowest unit at 0: N - (length of the end) units of train')):
+        res = Counter()
+        for e in w:
+            end = mirrored_end(e['cap'], how)
+            heal = 'heals a hole' if e['out'][0] == 'healed' else 'does not heal a hole'
+            assert heals(guns[0][1], end, N) == (e['out'][0] == 'healed'), 'the push\'s census column and my hole test disagree'
+            res[(heal, f'end {end[1] + 1} units long' if how == 'low0' else '', after_E(guns[0][1], end, N))] += 1
+        print(f'gun {guns[0][0]} with the {len(w)} caps of wireB_caps.json, {txt} ("heals a hole": the push\'s census column, equal to my own test on the line for every cap):')
+        for k, v in sorted(res.items()):
+            print(f'   {v:4d}  cap that {k[0]}{", " + k[1] if k[1] else ""}: {k[2]}')
+    print(f'{time.time() - t0:.0f} s')
+
+
+def ends37(listfile, N=80):
+    """Gun 723 with every distinct receiving end of a list (the output of the review's enum7.py fb 37), E alone."""
+    d = json.load(open(listfile)); assert d['complete'] and d['frame'] == 'fb'
+    t0 = time.time(); i, cap = objs.guns34()[0]; ends = {}
+    for e in d['list']:
+        end = mirrored_end(e)
+        ends.setdefault(end[0], (end, mirrored_end(e, 'low0')))
+    capset = {mirrored_end(e['cap'])[0] for e in objs.caps()['receiving']}
+    res = Counter(); n_heal = 0; n_clock = 0; law = Counter()
+    for cells, (end, endlow) in ends.items():
+        h = heals(cap, end, N); out = after_E(cap, end, N); outlow = after_E(cap, endlow, N)
+        res[('heals a hole' if h else 'does not heal a hole', 'caps wire B (in wireB_caps.json)' if cells in capset else 'not in wireB_caps.json', out)] += 1
+        if h:
+            n_heal += 1; n_clock += out.startswith('CLOCK')
+            law[(f'end {endlow[1] + 1} units long', outlow)] += 1
+    print(f'{len(d["list"])} list entries at C <= {d["C"]}, {len(ends)} distinct ends (as mirrored cell sets, the train starting at unit 4); gun {i}, N = {N}, E alone at unit 32:')
     for k, v in sorted(res.items()):
-        print(f'   {v:4d}  cap that {k[0]}: {k[1]}')
+        print(f'   {v:4d}  end that {k[0]}, {k[1]}: {k[2]}')
+    print(f'ends that heal a hole: {n_heal}; of them a clock after E alone: {n_clock}')
+    print('the same healing ends in the review\'s placement (lowest unit of the end at 0):')
+    for k, v in sorted(law.items()):
+        print(f'   {v:4d}  {k[0]}: {k[1]}')
     print(f'{time.time() - t0:.0f} s')
 
 
@@ -457,6 +506,8 @@ def main():
         clock([int(x) for x in sys.argv[2:]] or list(range(80, 122, 2)))
     elif mode == 'clockguns':
         clockguns()
+    elif mode == 'ends37':
+        ends37(sys.argv[2])
 
 
 if __name__ == '__main__':
