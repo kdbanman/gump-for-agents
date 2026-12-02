@@ -263,30 +263,30 @@ recorded generations, 1.62·10⁶ starts (`run_plain.sh A`, `run_plain2.sh`, `ru
 with `X1=… X2=…`; pooled lines in `data_plain12.txt`). Errors: jackknife over ten groups of replicas (a group holds
 every tenth replica of every run). No censoring occurred (every start was decided within 60 generations).
 
-7 runs, 11340000 starts (one front), 4860000 (bands).
+8 runs, 12960000 starts (one front), 5670000 (bands).
 
 | x (units) | cells | ln ψ, one front | events | local slope per cell (x−1…x+1) | ln ψ₂, band | events |
 |---|---|---|---|---|---|---|
-| 1 | 6 | -2.513 | 918477 |  | -2.615 | 355484 |
-| 2 | 12 | -4.141 | 180324 | 0.2669 ± 0.0004 | -4.079 | 82274 |
-| 3 | 18 | -5.664 | 39337 | 0.2364 ± 0.0013 | -5.523 | 19418 |
-| 4 | 24 | -6.836 | 12181 | 0.1962 ± 0.0018 | -6.792 | 5458 |
-| 5 | 30 | -8.025 | 3711 | 0.1952 ± 0.0030 | -8.005 | 1623 |
-| 6 | 36 | -9.158 | 1195 | 0.1910 ± 0.0042 | -9.172 | 505 |
-| 7 | 42 | -10.333 | 369 | 0.1923 ± 0.0118 | -10.291 | 165 |
-| 8 | 48 | -11.440 | 122 | 0.1836 ± 0.0322 | -11.485 | 50 |
-| 9 | 54 | -12.530 | 41 | 0.1696 ± 0.0717 | -12.624 | 16 |
-| 10 | 60 | -13.411 | 17 | 0.1037 ± 0.1390 | -14.010 | 4 |
+| 1 | 6 | -2.514 | 1049334 |  | -2.616 | 414601 |
+| 2 | 12 | -4.140 | 206420 | 0.2667 ± 0.0003 | -4.078 | 96045 |
+| 3 | 18 | -5.663 | 44979 | 0.2365 ± 0.0011 | -5.524 | 22624 |
+| 4 | 24 | -6.836 | 13929 | 0.1963 ± 0.0017 | -6.792 | 6366 |
+| 5 | 30 | -8.027 | 4231 | 0.1969 ± 0.0023 | -8.007 | 1888 |
+| 6 | 36 | -9.185 | 1329 | 0.1947 ± 0.0045 | -9.210 | 567 |
+| 7 | 42 | -10.376 | 404 | 0.1947 ± 0.0120 | -10.347 | 182 |
+| 8 | 48 | -11.495 | 132 | 0.1854 ± 0.0314 | -11.490 | 58 |
+| 9 | 54 | -12.593 | 44 | 0.1680 ± 0.0673 | -12.660 | 18 |
+| 10 | 60 | -13.433 | 19 | 0.1083 ± 0.1295 | -14.164 | 4 |
 
 Readings:
 - The local slope falls from 0.267 (6–18 cells) to 0.196 (18–30 cells) and then stays at 0.19–0.195 to 54 cells.
-  Over 18–48 cells, **κ_R = 1.171 ± 0.011 per unit of s = 0.1951 ± 0.0019 per cell**; over 24–54 cells 0.1940 ± 0.0041.
-- It is BELOW the lifetime slope of the loop² 12 tubes (0.2016–0.2020 at 84–108 cells) by 0.0067 per cell, and
+  Over 18–48 cells, **κ_R = 1.176 ± 0.010 per unit of s = 0.1960 ± 0.0017 per cell**; over 24–54 cells 0.1960 ± 0.0040.
+- It is BELOW the lifetime slope of the loop² 12 tubes (0.2016–0.2020 at 84–108 cells) by 0.0058 per cell, and
   below the compound model's κ* (0.2008 ± 0.005; its own ruin curve has slope 0.201–0.203 from 18 cells on): the
   compound model overestimates the front's resistance; the free front's ruin needs no tail continued, and its curve
   is steeper than the model's only at x ≤ 2 (the flicker of the leading edge, which the model's Gaussian part
   ignores).
-- A band whose ends are two independent fronts (PSI2): 0.2050 ± 0.0027 per cell over 18–48 cells, local 0.209 → 0.190:
+- A band whose ends are two independent fronts (PSI2): 0.2059 ± 0.0025 per cell over 18–48 cells, local 0.209 → 0.190:
   the same exponent approached from above.
 - Rare deep events: single die-backs reaching 10–13 units (60–78 cells) occurred (one in run 104 reached 13 units);
   they make the curve beyond x ≈ 9 a few clustered events, not a slope.
@@ -295,14 +295,16 @@ Readings:
   (FRESH lines). The free front is weaker than old bulk by a factor of about 2, not by an exponent.
 - **The front's profile** (pooled PROFILE lines): the face density is 0.280 in the leading unit, 0.479, then
   **0.5615 and 0.5373 two and three units behind the front** against the bulk 0.5154 (layer 1: 0.516 under the
-  leading unit, 0.431 at two units against 0.434): the regrowing front overshoots, as a booming face does before
-  its bust (ffsw, Result 5). 
+  leading unit, 0.431 at two units against 0.434): the regrowing front overshoots. But the die-backs are not
+  busts of that over-full wake: Before a one-generation retreat of ≥ 3 units (pooled WAKE lines, 1 runs), the mean face density of the four units behind the front, k generations earlier, is 0.157 (k = 1), 0.304 (k = 2), 0.410 (k = 3), 0.467 (k = 4), 0.493 (k = 5), 0.509 (k = 6), 0.518 (k = 7), 0.522 (k = 8), 0.523 (k = 9), 0.523 (k = 10), against 0.5240 over all generations. The front dies back by a thinning that
+  starts about six generations earlier, with no boom before it; a whole ring dies by a boom and a bust (ffsw,
+  Result 5). Two mechanisms, two prices (§7.6).
 
 ### 7.5 Verdict on the conjecture for gump [measured, with the reading labelled]
 
-- Per unit of s (6 cells): κ_R = 1.171 ± 0.011 against the lifetime slope 1.210 (0.2016–0.2020 per cell). Per cell:
-  0.1951 ± 0.0019 against 0.2018. The test of the brief ("within 0.01 per cell of 0.2018") passes numerically, but the
-  difference, 0.0067 per cell, is 3.5 standard errors: the free front of gump is cheaper to sweep back than the
+- Per unit of s (6 cells): κ_R = 1.176 ± 0.010 against the lifetime slope 1.210 (0.2016–0.2020 per cell). Per cell:
+  0.1960 ± 0.0017 against 0.2018. The test of the brief ("within 0.01 per cell of 0.2018") passes numerically, but the
+  difference, 0.0058 per cell, is 3.4 standard errors: the free front of gump is cheaper to sweep back than the
   measured tubes are to kill.
 - On the surrogate the same comparison agrees with nothing fitted (§7.3). The assumption that fails on gump is
   that tubes of 84–108 cells die by sweeping: ffsw's committor study shows the 84-cell tube dies by a boom and bust
@@ -315,3 +317,54 @@ Readings:
   retreats that matter; the endgame of a short living droplet costs O(1)).
 - The card's chord 108→120 cells, 0.1957 ± 0.0016 per cell, already lies there; its CPU code's 0.2029 ± 0.0035
   does not. Lifetimes alone do not measure the sweep price (`tubemodel.py`, §7.6).
+
+### 7.6 What the front says about the fall of the price with tube length [fits; reading conjectured]
+
+`python3 tubemodel.py KAPPA [AMIN [POW]]` fits the loop² 12 tubes of 60–132 cells (the audit loader's pooled values,
+the card's 120-cell value, the 126- and 132-cell tubes) with
+TWO: ln τ = −ln(e^{−a_F − θ_F A} + (A/6)^{POW}·e^{−a_S − κA}): a flash of the whole ring at θ_F per cell and a
+nucleate-and-sweep route at a FIXED price κ (three fitted numbers).
+
+| form | χ² (dof), ten tubes 60–132 | at 162 / 240 cells |
+|---|---|---|
+| a + cA | 118.6 (8) | 33.17 / 49.04 |
+| a + cA + ln A (ffsw's) | 33.2 (8) | 32.82 / 48.04 |
+| TWO, POW = 1, κ = 0.150 / 0.165 / 0.180 / 0.190 / 0.200 / 0.2018 | 12.1 / 7.6 / 6.1 / 7.0 / 10.8 / 12.3 (7) | (κ = 0.180) 32.62 / 46.74 |
+| TWO, POW = 0, κ = 0.150 / 0.170 / 0.180 / 0.190 / 0.200 | 9.6 / 6.2 / 6.4 / 8.3 / 19.1 (7) | |
+| TWO, POW = 1, without the 120-cell tube (A120=none), κ = 0.160 … 0.2018 | 5.9, 3.5, 2.1, 1.7, 2.8, 3.4 (6) at 0.16, 0.17, 0.18, 0.19, 0.20, 0.2018 | (κ = 0.1945) 32.85 / 47.94 |
+| the same with the CPU code's 120-cell value (A120=cpu) | 7.2, 4.8, 3.2, 2.6, 3.4, 3.8 (7) | |
+
+Readings:
+- The bending of the loop² 12 lifetimes is fitted well by a flash at θ_F ≈ 0.206–0.215 per cell giving way to a
+  sweep, and badly by a straight line. With the card's 120-cell value the sweep price is pinned near 0.18
+  (Δχ² = 1: 0.168–0.191); without it, or with the CPU code's value, every κ from 0.17 to 0.20 fits: **lifetimes up to
+  132 cells do not measure the sweep price**, and the front's κ_R (§7.4) is the only direct measurement.
+- With κ fixed at κ_R ≈ 0.195 and the 120-cell tube left out, TWO says 24.558 at 120 cells (card 24.5086 ± 0.0169,
+  CPU 24.594 ± 0.040: it does not decide), and the sweep's share of the death rate is 0.43 at 120 cells, 0.66 at
+  162, 0.90 at 240: tubes of 84–108 cells are in the crossover, which is why their slope (0.2016–0.2020) sits between
+  the flash price and κ_R, and why it falls with length (0.2044 at 54–84 cells).
+- [conjectured] The theory's statement about the fall: the price per cell of a loop² 12 tube falls from the flash
+  price (≈ 0.206–0.21; ffsw's static band price 0.213 at 66–78 cells is this price) towards κ_R ≈ 0.19–0.195 per
+  cell, reaching it at a few hundred cells; the 0.191 of ffsw's fit τ ∝ A·e^{0.191A} is the same limit read from a
+  prefactor. Not a forecast anyone can check soon: ln τ at 162 cells is 32.6–32.9 under every form here.
+- On the surrogate the crossover is early (κ* = 0.665 against a die-back tail rate θ ≈ 0.80–0.82 per unit; the
+  slopes of ln τ reach κ* by D ≈ 14), on gump it is late (κ_R ≈ 0.195 against a flash at 0.206–0.214, a gap of 5%).
+
+## 8. Not checked (successor)
+
+- `FastSkin` is bit-exact against the oracle on (2,2),(0,10), (4,0),(0,6) (and (6,0),(0,4) if `validate_fast_60.txt`
+  says PASSED), 1000 generations × 3 lanes; not on the long tubes (D = 84–160) themselves.
+- Plain counting: one barrier a = 3 and one horizon (60 generations; no start was censored); starts are drawn 20–100
+  generations after the band was cut (the FRESH lines are the only other start law tried); beyond x ≈ 9 units the
+  counts are a few clustered deep events.
+- Two fronts are two independent replicas: in a real band they share the hidden layers under the empty face, which
+  was not modelled.
+- The upper bound of §7.5 is an argument, not a proof: the endgame of a short living stretch, the independence of the
+  two fronts and the nucleation of the band are assumed.
+- `tubemodel.py`: TWO is one bending form among many; the 54-cell tube (second loop² 21) is left out; the pooled
+  lifetimes' errors are taken as given; the 120-cell card/CPU discrepancy is not resolved.
+- Splitting on gump was tried only with unit levels and M = 5000; larger first stages or coarser levels were not.
+- Surrogate ruin curves: one tube length (D = 110), M = 5000, a = 3; the cloned roots are the predecessor's.
+- The cloned Λ on gump (§5) and the compound model are not re-run by the successor beyond `lundberg.py` on the
+  predecessor's files and the COUNTS1 lines of the new runs.
+- Nothing here is proved, and nothing is in Lean.
