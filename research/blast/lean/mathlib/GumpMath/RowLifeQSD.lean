@@ -132,7 +132,7 @@ theorem dead_iff (x : St L) : (x : ℕ) % 2 ^ L = 0 ↔ ∀ i, dry liveL x i := 
 /-- The coin pattern with every coin heads. -/
 def allHeads (L : ℕ) : ℕ := 2 ^ (line L).M - 1
 
-theorem weight_allHeads : (line L).weight (bias ρ1 ρ2) (allHeads L) = (ρ1 ^ 2 * ρ2) ^ L := by
+theorem weight_allHeads (ρ1 ρ2 : ℚ) : (line L).weight (bias ρ1 ρ2) (allHeads L) = (ρ1 ^ 2 * ρ2) ^ L := by
   simp only [Skin.weight, allHeads, Nat.testBit_two_pow_sub_one]
   rw [prod_congr rfl (fun j hj => by rw [if_pos (by simpa using hj)]), line_M, prod_range_three,
     show (ρ1 ^ 2 * ρ2) ^ L = ∏ i ∈ range L, (ρ1 ^ 2 * ρ2) by simp]
@@ -193,7 +193,7 @@ theorem killed_pow : ∀ (n : ℕ) (x y : (line L).Living L),
 
 theorem P_dil (y : St L) : ((((ρ1 ^ 2 * ρ2) ^ L : ℚ)) : ℝ) ≤ PL ρ1 ρ2 y (dil y) := by
   simp only [PL]
-  rw [← weight_allHeads h1 h1' h2 h2']
+  rw [← weight_allHeads ρ1 ρ2]
   have hle := single_le_sum (s := range (2 ^ (line L).M))
     (f := fun ω => if (line L).next y ω = ((dil y : St L) : ℕ) then (line L).weight (bias ρ1 ρ2) ω else 0)
     (fun ω _ => by
