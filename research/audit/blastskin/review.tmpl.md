@@ -353,26 +353,41 @@ biases are this directory's densities (0.4301, 0.4094, 0.4149, … by depth unde
 
 ## What weakens the reading, in one place
 
-- "Four real layers give gump's rate" is true to 0.3% at 45 cells and to 2% at 63, and false at the 5% level at
-  84 cells: the depth needed for a given accuracy grows with the face [measured]. For the faces the blast report
-  cares about (108 and 135 cells) a four-layer skin is not shown to be gump, and the trend says it is not
-  [conjectured].
-- "A finite Markov chain for each face" is not what was measured. The chain that agrees keeps four layers under
-  every face of the hull and replaces only its core; with the rim in the bath the excess is 5 to 9% [measured].
-- The wrapped face does not corroborate it [measured].
-- What stands: three real layers are not enough anywhere (+0.16 to +0.4), the decay from three to four layers is
-  steep, the bath's density within ± 0.01 does not matter at four layers, and the way of dying at four layers is
-  gump's to the precision reached.
+- "Four real layers give gump's rate" is true to 0.3% at 45 cells. At 63 cells there is an excess of 2%
+  ({D8:B11_d4}; {DD8:B11_d4|B11_d5} against the five-layer row with no control entering): their own +0.016 ± 0.012
+  was it. At 84 cells the eight-face chain is {D8:B13_d4} off [measured].
+- At 84 cells more real layers do not help: every core of coins tried, down to six cells, leaves +0.03 to +0.05
+  ({D8:B13_d456} for the three rows pooled). If that holds, a skin of any fixed depth over a memoryless bath is not
+  gump for a face of 84 cells, and the question "how deep" has no answer there [measured at about four errors for
+  the pool, two to four for each row; mechanism unknown].
+- "A finite Markov chain for each face" is not what was measured. The chain that agrees at 45 and 63 cells keeps
+  four layers under every face of the hull and replaces only its core; with the rim in the bath as well the excess
+  is 5 to 9% [measured].
+- The wrapped face does not corroborate it: the agreement at 45 cells came from settled hulls in the reference
+  [measured].
+- Column A, the claim's own, is the weaker instrument: one face's deaths, seven other faces that are a different
+  chain, and at 45 cells a protocol bias of about −0.0007 (section 6.3). At 84 cells it reads {D:A13_d4}.
+- What stands: three real layers are not enough at any size (+0.16 to +0.46); the fall from three layers to four
+  is steep; the bath's density within ± 0.01 does not matter at four layers; at 45 cells the way of dying is
+  gump's; the density control.
 
-Bearing on the owner's note on isolation (`docs/OWNER-JOURNAL.md`, "The isolation"): the faces of a hull are not
-quite deaf to its centre. Replacing the six central cells of the 45-cell hull by coins already lengthens every face's
-life by 0.3%, and the share grows with the hull.
+Bearing on the owner's note on isolation (`docs/OWNER-JOURNAL.md`, "The isolation": "with the coins six layers down
+nothing is left", measured at 63 cells). At 63 cells this review agrees: the six central cells as coins change
+nothing ({D8:B11_d5}). At 45 cells the same six cells, four layers down, lengthen every face's life by 0.3% (five
+errors). At 84 cells the rows here say the faces are not deaf to the centre: six coins six layers under every face
+read {D8:B13_d6}, 36 coins five layers down {D8:B13_d5}. That is a measurement at two to three errors a row, new,
+and not explained; CLAIMS X4 has +0.027 ± 0.038 for the same size with coins under one face.
 
 ## Not checked
 
-- Faces above 84 cells; d = 6 at 84 cells; column B at d = 1, 2; column A at 84 cells beyond the deaths shown.
-- Whether the excess per replaced cell at four layers (about 5 × 10⁻⁴) continues: three sizes only.
-- The bias shifts at 84 cells; coins at face-conditioned densities; darts (ε < 1) from depth 4; a bath with memory.
+- Faces above 84 cells. Column A at d = 5 on the 84-cell hull (the eight-face rows were run instead: eight times
+  the deaths). The F rows at 84 cells. The bias shifts at 63 and 84 cells.
+- **Why the 84-cell coin rows sit above gump whatever the depth.** Not looked at: what the centre of the gump hull
+  does before a death; a single coin cell; coins with memory; a second binary for the coin rows at this size (the
+  coin chain is validated bit for bit at 84 cells for 120 to 300 generations, and the life bookkeeping by recount
+  at 45 cells only).
+- Whether the excess at four layers keeps growing beyond 84 cells.
+- Coins at face-conditioned densities; darts (ε < 1) from depth 4.
 - The wrapped faces beyond the two tori and the rows shown; a thicker slab, which would remove the far-face floor;
   their excursion statistics on the wrapped face; their `slab.c` was read only for its protocol and never run.
 - Their other rows (the 0.385 coincidence, the 84-cell row on coins alone, clustering): not touched.
@@ -380,7 +395,9 @@ life by 0.3%, and the share grows with the hull.
 - The settled-hull guard cannot see a frozen face whose period divides neither 840 nor 792 (13, 16, 17, …); no row
   shows the deficit of deaths at old ages that such hulls would leave.
 - Errors are counting errors only; the densities used as biases carry no error bar (correlated samples; the shifts of
-  section 4 show it does not matter).
+  section 4 bound what that can do).
+- `rows.txt` was checked line by line against the `all` list of `run.sh` (`checkrows.py`: vessel, region, seed,
+  generations, options; no run recorded twice). The files under `research/scratch/audit_skin/out` are not kept.
 
 ## Reproduce
 

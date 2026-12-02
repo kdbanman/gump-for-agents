@@ -314,3 +314,35 @@ if len(pts) == 4:
     f9 = HULL[8][0] + 27 * (a - b / 81); f10 = f9 + 30 * (a - b / 100)
     r9 = HULL[8][0] + d8 + (d8 - d7); r10 = r9 + d8 + 2 * (d8 - d7)
     print(f'  faces of 135 and 165 cells: strip law {f9:.3f}, {f10:.3f} | the second difference repeats {r9:.3f}, {r10:.3f} | strips/README 29.20 ± 0.03, 35.72 ± 0.07')
+
+print('\n== I. numbers the review derives from the rows (mine and theirs pooled unless said)')
+P = lambda w, L, x='pooled': comb([(1, S(w + 1, L, x)), (-1, S(w, L, x))], 3 * L)
+tube = lambda g, a: ((LEAD[tuple(sorted((g, a + 1)))][0] - LEAD[tuple(sorted((g, a)))][0]) / (3 * g),
+                     math.hypot(LEAD[tuple(sorted((g, a + 1)))][1], LEAD[tuple(sorted((g, a)))][1]) / (3 * g))
+dif = lambda u, v: (u[0] - v[0], math.hypot(u[1], v[1]))
+sg = lambda t: f'{t[0]:+.4f} ± {t[1]:.4f} ({t[0] / t[1]:+.1f} sigma)'
+if all(S(w, L, 'pooled') for w, L in [(4, 6), (5, 6), (6, 5), (5, 5), (4, 5)]):
+    p46, p45, p44, p43, p55, p54, p53 = P(4, 6), P(4, 5), P(4, 4), P(4, 3), P(5, 5), P(5, 4), P(5, 3)
+    print(f'  row price 4->5 at L = 6: {fm(p46)}; minus tube of girth 6 at lengths 5->6 ({fm(tube(6, 5))}): {sg(dif(p46, tube(6, 5)))}; '
+          f'at lengths 4->5 ({fm(tube(6, 4))}): {sg(dif(p46, tube(6, 4)))}; minus wrapped 0.2086 ± 0.0001: {sg(dif(p46, (0.2086, 0.0001)))}')
+    print(f'  tube minus strip: girth 4 (5->6) {sg(dif(tube(4, 5), p44))} and {sg(dif(tube(4, 5), p54))}; girth 5 (5->6) {sg(dif(tube(5, 5), p45))} and {sg(dif(tube(5, 5), p55))}')
+    print(f'  steps of the 4->5 row price per unit of loop: {p44[0] - p43[0]:+.4f}, {p45[0] - p44[0]:+.4f}, {sg(dif(p46, p45))}; of the 5->6 row price: {p54[0] - p53[0]:+.4f}, {sg(dif(p55, p54))}')
+    b2 = (p54[0] - p53[0]) / (1 / 9 - 1 / 16); a2 = p54[0] + b2 / 16
+    print(f'  5->6 pair, 1/L^2 through L = 3, 4: {a2:.4f} - {b2:.3f} / L^2, at L = 5: {a2 - b2 / 25:.4f}; measured minus that: {sg((p55[0] - a2 + b2 / 25, p55[1]))}')
+    pts = [(L, P(4, L)[0], P(4, L)[1]) for L in (3, 4, 5, 6)]
+    a, ea, b, c = fit(pts, lambda L: 1 / L ** 2)
+    need = S(5, 5, 'pooled')[0] + 15 * (a - b / 25)
+    for x in ('pooled', 'mine', 'theirs'):
+        print(f'  if 5->6 rows cost the 4->5 law at L = 5 ({a - b / 25:.4f}), (6, 5) = {need:.4f}; {x}: {fm(S(6, 5, x))}, {sg((S(6, 5, x)[0] - need, math.hypot(S(6, 5, x)[1], S(5, 5, "pooled")[1])))}')
+    t56 = S(5, 6, 'pooled')
+    print(f'  (6 rows, L = 6) from (5, 6) = {fm(t56)}: 5->6 price levelled at its L = 5 value {t56[0] + 18 * p55[0]:.3f}; depth difference of L = 5 carried over '
+          f'{t56[0] + 18 * (p46[0] + p55[0] - p45[0]):.3f}; rows alike {t56[0] + 18 * p46[0]:.3f}; 0.2087 a cell {t56[0] + 18 * 0.2087:.3f}')
+    for x in ('pooled', 'mine', 'theirs'):
+        m = comb([(1, S(6, 5, x)), (-1, S(6, 4, x)), (-1, S(5, 5, x)), (1, S(5, 4, x))], 3)
+        print(f'  marginal price of the 5->6 pair (L 4->5), {x}: {fm(m)}; minus the hull 0.2307 ± 0.0047: {sg(dif(m, (0.2307, 0.0047)))}; minus 0.2087: {sg(dif(m, (0.2087, 0.0001)))}')
+    for x in ('pooled', 'mine', 'theirs'):
+        ls = [comb([(1, S(4, L + 1, x)), (-1, S(4, L, x))], 12) for L in (3, 4, 5, 6)]
+        print(f'  4-row length price, {x}: ' + ', '.join(fm(t) for t in ls) + '; steps ' + ', '.join(f'{ls[i + 1][0] - ls[i][0]:+.4f}' for i in range(3))
+              + f' (last ± {math.hypot(ls[3][1], ls[2][1]):.4f})')
+    d65 = pool['prism_11_5']['D_t3'] + 927; d55 = pool['prism_9_5']['D_t3'] + 10768
+    print(f'  deaths in hand: (6, 5) {int(d65)}, (5, 5) {int(d55)}; for ± 0.010 and ± 0.005: 10000 and 40000')
