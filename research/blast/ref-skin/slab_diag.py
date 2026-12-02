@@ -38,9 +38,10 @@ assert d in s
 s = s.replace(d, d + " still[l] = 0;")
 e = '  printf("\\nREC H %d :", H);'
 assert e in s
-s = s.replace(e, '  for (int l = 0; l < NL; l++) if (still[l] >= 4096) nset_end++;\n'
-                 '  printf(" SETTLED lanes_at_end %ld exposure_settled %.6e lntau_without %.4f", nset_end, Eset, '
-                 'n0 ? log((E - Eset) / n0) : 0.0);\n' + e)
+s = s.replace(e, '  long nband = 0; for (int l = 0; l < NL; l++) if (still[l] >= 4096) { nset_end++; '
+                 'if (q1[l] == 0 && q2[l] == 0 && q3[l] == 0) nband++; }\n'
+                 '  printf(" SETTLED lanes_at_end %ld (band dead %ld) exposure_settled %.6e lntau_without %.4f", '
+                 'nset_end, nband, Eset, n0 ? log((E - Eset) / n0) : 0.0);\n' + e)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w").write(s)
 print("written", OUT)
