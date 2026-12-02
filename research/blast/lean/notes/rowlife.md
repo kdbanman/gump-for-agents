@@ -26,7 +26,7 @@ space: an induction over time on families of gaps, §2) and on the way proves th
 (ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4)).
 
 Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
-`[propext, Classical.choice, Quot.sound]` for 49 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
+`[propext, Classical.choice, Quot.sound]` for 53 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
 Labels: **[proved]** = kernel-checked Lean theorem. Not refereed.
 
 ## 1. The object (`RowLifeDef.lean`)

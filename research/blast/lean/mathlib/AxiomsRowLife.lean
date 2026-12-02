@@ -1,5 +1,6 @@
 import GumpMath.RowLifeSharp
 import GumpMath.RowLifeKagomeQSD
+import GumpMath.RowLifeCert
 open Gump Gump.RowLife Gump.RowLife.Peierls
 #print axioms RowLife.line_step
 #print axioms RowLife.line_next_testBit
@@ -51,3 +52,7 @@ open Gump Gump.RowLife Gump.RowLife.Peierls
 #print axioms Row.hazard_geR
 #print axioms Row.lntau_of_deadR
 #print axioms Row.lntau_row
+#print axioms RowLife.cert_mono
+#print axioms RowLife.line_peierls_cert
+#print axioms RowLife.lntau_cert
+#print axioms RowLife.lntau_tenth
