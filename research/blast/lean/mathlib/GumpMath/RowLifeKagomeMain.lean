@@ -102,8 +102,9 @@ theorem row_peierls2 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 
       have : ρ1 ^ 4 * ρ2 ^ 2 ≤ ρ1 ^ 3 * ρ2 ^ 2 := by
         have : ρ1 ^ 4 ≤ ρ1 ^ 3 := pow_le_pow_of_le_one h1 h1' (by norm_num)
         exact mul_le_mul_of_nonneg_right this (by positivity)
-      have : 0 < (1 - ρ1 ^ 2 * ρ2) ^ 2 := by have : 0 < 1 - ρ1 ^ 2 * ρ2 := by linarith
-                                              positivity
+      have h3 : 0 < (1 - ρ1 ^ 2 * ρ2) ^ 2 := by
+        have : 0 < 1 - ρ1 ^ 2 * ρ2 := by linarith
+        positivity
       nlinarith
     exact Real.sqrt_pos.mpr (by exact_mod_cast hx)
   obtain ⟨hden, hcert⟩ := cert_fifth hε0 hε
