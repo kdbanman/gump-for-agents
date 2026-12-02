@@ -138,6 +138,13 @@ for v in names:
         r = p['walls'] / p['E_t3'] / Lr
         print(f'              wall rate per generation and unit of length: {r:.3e} ± {100 / math.sqrt(p["walls"]):.0f}%  (-ln = {-math.log(r):.2f})'
               + (f';  any sealed set (periodic search): {p["sealed_periodic"] / p["E_k"] / Lr:.3e}' if p['pk'] and p['sealed_periodic'] else ''))
+    if p['pk']:
+        late = sum(c for j, c in hk.items() if j >= 6)          # sealed set found >= 32 generations before the death, no wall ever
+        D32 = p['D_t3'] - late
+        if D32 > 0:
+            v32 = (math.log(p['nf'] * p['E_k'] / D32), 1 / math.sqrt(D32)); p['lt_k32'] = v32
+            print(f'              booking "cut": a life is censored at the first wall or at the first sealed set found by the search; a death counts unless a wall '
+                  f'came before it or a sealed set was found 32 or more generations before it: {fm(v32)} ({int(D32)} deaths; {late} deaths moved); cut - wall {v32[0] - w[0]:+.4f}')
     print(f'              wall -> death delays: {sh(hd)};  sealed set (no wall) -> death with no wall ever: {sh(hk)};  sealed set -> first wall: {sh(hw)}')
     print(f'              first seed: delay_log2 {d0["delay_log2"]}  fwmin mean {d0["fwmin_mean"]} q10 {d0["fwmin_q10"]} q50 {d0["fwmin_q50"]}; '
           f'ordmin mean {d0["ordmin_mean"]} q01 {d0["ordmin_q01"]} q10 {d0["ordmin_q10"]} q50 {d0["ordmin_q50"]}')
