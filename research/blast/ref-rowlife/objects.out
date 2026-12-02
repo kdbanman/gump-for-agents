@@ -16,3 +16,10 @@ row 3 cell 3 (3, -2, 0) +4:dead +0:dead +0:dead -4:coin9 +2:dead +0:real4 +2:dea
 row 3 cell 4 (4, -3, 0) +4:dead +0:dead +0:dead -4:coin12 +2:dead +0:real3 +2:dead +0:dead +0:real5 -2:coin11 +0:dead -2:coin10
 row 3 cell 5 (5, -4, 0) +4:dead +0:dead +0:dead -4:coin14 +2:dead +0:real0 +2:dead +0:dead +0:real4 -2:coin13 +0:dead -2:coin10
 line n=1 H=12 A=1 M=3: exhaustive 16 pairs, oracle.step vs closed form mismatches = 0
+line n=1: negative control (cell 0 reads a coin of cell 1) mismatches = 0 / 2000
+line n=2 H=12 A=2 M=6: exhaustive 256 pairs, oracle.step vs closed form mismatches = 0
+line n=2: negative control (cell 0 reads a coin of cell 1) mismatches = 234 / 2000
+line n=2 in the oracle's array torus H=4: site collisions 2; closed-form mismatches 2214 / 3000
+line n=3 H=12 A=3 M=9: exhaustive 4096 pairs, oracle.step vs closed form mismatches = 0
+line n=3: negative control (cell 0 reads a coin of cell 1) mismatches = 315 / 2000
+line n=3 in the oracle's array torus H=6: site collisions 0; closed-form mismatches 0 / 3000

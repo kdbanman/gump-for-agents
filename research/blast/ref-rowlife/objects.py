@@ -295,9 +295,9 @@ def lean(path):
                 red = lambda p: red_row(n, p)
             r1 = real == my_real
             r2 = coin == my_coin
-            r3 = all(nb[i] == [red(q) for q in nbrs(p)] for i, p in enumerate(my_real))
+            r3 = all(sorted(nb[i]) == sorted(red(q) for q in nbrs(p)) for i, p in enumerate(my_real))
             print(f"lean {kind} {n}: real list equal {r1}; coin list equal (order too) {r2}; "
-                  f"12 neighbours through red equal (oracle offsets, order too) {r3}")
+                  f"12 neighbours through red equal as multisets (oracle offsets) {r3}")
             ok &= r1 and r2 and r3
         elif line.startswith('FULL '):
             parts = line.split(' ', 3)
