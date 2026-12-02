@@ -469,5 +469,30 @@ theorem lntau_ge {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ
   rw [h4C, hlog1]
   linarith
 
+/-- **Theorem 1 of the paper, both sides, machine-checked.** On the line of L ≥ 5 cells of gump over fresh coins,
+0 ≤ ρ1, ρ2 < 1 and q = ρ1²ρ2 ≥ 4/5: the line killed at its death has a dominant quasi-stationary law, and every
+quasi-stationary law (μ, λ) has
+  L·ln(1/(2ε)) - ln((5/2)·L) - ln(4 ln 2 + 4·⌊L/2⌋·L·ln(1/q)) ≤ ln τ ≤ L·ln(1/β),
+ε = 1 - q, β = (1 - ρ1)²(1 - ρ2), τ = E_μ T. -/
+theorem line_lifetime {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1)
+    (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hL5 : 5 ≤ L) :
+    (∃ μ lam, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2)
+      (bias_le_one h1'.le h2'.le)).IsDominantQSD μ lam) ∧
+    ∀ {μ : (line L).Living L → ℝ} {lam : ℝ},
+      ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam →
+      (L : ℝ) * Real.log (1 / (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) - Real.log (5 / 2 * L) -
+          Real.log (4 * Real.log 2 + 4 * ((L / 2 : ℕ) : ℝ) * L * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤
+        Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ∧
+      Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ≤
+        L * Real.log (1 / (((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ) : ℝ)) := by
+  refine ⟨?_, fun hμ => ⟨lntau_ge h1 h1' h2 h2' hq hL5 hμ, ?_⟩⟩
+  · haveI : Nonempty ((line L).Living L) := ⟨fullL⟩
+    exact (line L).exists_dominant _ _ _ _
+  · have hβ : (0 : ℚ) < (1 - ρ1) ^ 2 * (1 - ρ2) := by
+      have : 0 < 1 - ρ1 := by linarith
+      have : 0 < 1 - ρ2 := by linarith
+      positivity
+    exact (lifetime_le (NeZero.pos L) h1 h1'.le h2 h2'.le hβ hμ).2
+
 end RowLife
 end Gump
