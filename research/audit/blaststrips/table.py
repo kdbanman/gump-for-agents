@@ -126,6 +126,19 @@ for v in names:
           f'same {int(p["same"])}  sealed/no wall before a death {int(p["sealed_before_death_no_wall"])}  '
           f'sealed found in the periodic search {int(p["sealed_periodic"])} (no wall yet: {int(p["sealed_periodic_no_wall"])})  '
           f'delay mean {dl:.0f} (n {int(p["delay_n"])})  periodic {int(p["periodic"])}')
+    hd = defaultdict(int); hk = defaultdict(int); hw = defaultdict(int)
+    for d in seeds[v]:
+        for nm, h in (('delay_log2', hd), ('kdelay_nowall_log2', hk), ('k2wall_log2', hw)):
+            for t in d.get(nm, '').strip(',').split(','):
+                if t: h[int(t.split(':')[0])] += int(t.split(':')[1])
+    sh = lambda h: (f'{sum(c for j, c in h.items() if j <= 5)} of {sum(h.values())} under 32 generations, '
+                    f'{sum(c for j, c in h.items() if j >= 9)} over 255') if h else 'none'
+    Lr = int(v.split('_')[-1]) if v.startswith('prism') else None
+    if Lr and p['walls']:
+        r = p['walls'] / p['E_t3'] / Lr
+        print(f'              wall rate per generation and unit of length: {r:.3e} ± {100 / math.sqrt(p["walls"]):.0f}%  (-ln = {-math.log(r):.2f})'
+              + (f';  any sealed set (periodic search): {p["sealed_periodic"] / p["E_k"] / Lr:.3e}' if p['pk'] and p['sealed_periodic'] else ''))
+    print(f'              wall -> death delays: {sh(hd)};  sealed set (no wall) -> death with no wall ever: {sh(hk)};  sealed set -> first wall: {sh(hw)}')
     print(f'              first seed: delay_log2 {d0["delay_log2"]}  fwmin mean {d0["fwmin_mean"]} q10 {d0["fwmin_q10"]} q50 {d0["fwmin_q50"]}; '
           f'ordmin mean {d0["ordmin_mean"]} q01 {d0["ordmin_q01"]} q10 {d0["ordmin_q10"]} q50 {d0["ordmin_q50"]}')
 
