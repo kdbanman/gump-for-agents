@@ -4689,3 +4689,64 @@ $S/sf $S/slab_5_0_4.bin life 29 1000 100000000 500 0.4 16`
 (read `lt_t3`, `lt_k`, `sealed_before_death_no_wall`, `walls`; the slab vessels are written by
 `python3 research/audit/blaststrips/vessel.py slab 4 0 4` and `… slab 5 0 4`).
 
+## 2026-12-02: the other session's row-lifetime theorems, refereed from outside: the mathematics stands; it is a one-row chain over coins at densities gump never has
+
+The first outside review of that session's results of 2026-12-02 (its branch was merged as it stands earlier today;
+`research/blast/b2free/PROOF.md`). Referee: a subagent of the lead with its own code from `docs/AUTOMATON.md` and
+`reference/oracle.py`, who read the proof and listed its gaps before opening the session's own referee's report.
+Report: `research/audit/REVIEW-blast-rowproof.md`; code and outputs: `research/audit/blastrow/`.
+
+**The object** [proved by the referee; checked against the oracle]. A ring of L cells of one orientation along a
+line of a {111} layer; the three cells beneath each cell are redrawn every generation as independent coins of
+densities ρ1, ρ1, ρ2; every other cell is dead. Gump's rule then reads X′(j) = 1{X(j−1) + X(j) + X(j+1) + b_j ≥ 4},
+b_j the number of the cell's three coins that are alive, and τ is the mean lifetime from the quasi-stationary law.
+On the lattice periodic under (0, 2L, −2L) the line exists for every L ≥ 3; in the oracle's torus of side 2L it
+exists for every L except 4. `oracle.step` agrees with the closed form in 1,500 random generations each at L = 3, 5,
+6, 7, 8, 11, and the whole transition kernel through `oracle.step` equals it at L = 3 and 5.
+
+**Theorem 1 stands** [proved; re-derived line by line by two referees, one outside the session]. If ρ1²ρ2 ≥ 4/5 then
+L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ ≤ L·ln(1/β) for every L ≥ 3, with q = ρ1²ρ2, ε = 1 − q,
+β = (1 − ρ1)²(1 − ρ2). No step is wrong; one detail is supplied (the wrap-around on the ring in Lemma 2 (b)). The
+counting lemmas were tested on every trajectory for 36 pairs (L, t) up to L = 16. Against exact chains: 140 grid
+rows for L = 3 to 12 and 18,000 random points for L = 3 to 8, at, inside and just outside the hypothesis, with no
+violation.
+
+| L | ρ1 | ρ2 | lower bound | exact ln τ (referee) | exact ln τ (the lead) | upper bound |
+|---|---|---|---|---|---|---|
+| 3 | 0.92832 | 0.92832 | 0.274 | 18.099 | 18.100 | 23.720 |
+| 8 | 0.92832 | 0.92832 | 2.787 | 44.070 | 44.071 | 63.252 |
+| 8 | 0.90 | 0.98765 | 2.787 | 47.152 | 47.151 | 71.997 |
+| 8 | 0.96549 | 0.96549 | 8.988 | 62.105 | 62.106 | 80.796 |
+| 8 | 0.92443 | 0.92443 | 2.347 | 42.748 | 42.747 | 61.986 |
+| 12 | 0.44 | 0.42 | −15.273 | 0.423 | 0.423 | 20.452 |
+
+The lead's column is its own check: a short program that shares nothing with the referee's
+(`research/audit/blastrow/lead_exact.py`; the differences in the last digit are the rounding of the densities). The
+lower bound is far from sharp (2.8 against 44 at the edge of the hypothesis), which the theorem does not claim to be.
+
+**The other statements** [the referee's verdicts]. Theorem 1′ (sharper rates by certificates) stands as stated in
+the proof's section 5; its summary omits the hypothesis δ₁ ≤ 1/4 and rounds three rates up (one above what the
+method can give, 4.585 for a supremum of 4.584963). Theorem 2 (a kagome row over shared coins) stands for the
+closed-form chain; **as gump it needs a wall**: the third face of each cube lies in the row's own layer and gump's
+rule gives it birth (six births in one `oracle.step` at L = 12), which the session's first referee missed and its
+Lean referee found. Corollary 7 and Proposition 6 stand as mathematics; Corollary 7 is applied to nothing.
+
+**Scope** [measured, the densities; the rest is reading]. The hypothesis needs ρ1²ρ2 ≥ 0.8, a density of 0.93 or
+more under the row. Gump's layers run at 0.41 to 0.43, where ρ1²ρ2 is 0.07 to 0.08 and this same chain dies in about
+one generation at every length (exact ln τ 0.34 to 0.42, flat in L). The coins are independent in space and time and
+the row does not act back on them; the vessel is one row. So this is a correct Peierls argument for a relative of
+gump with coins in place of the cells beneath, in the same family as the tape theorem of 2026-11-15, and it says
+nothing about gump's faces. The session says as much in its own section 7.
+
+**The Lean statement** [read, not built]. `lntau_paper` (`research/blast/lean/mathlib/GumpMath/RowLifeSharp.lean`)
+states the same theorem for `Gump.step` on the periodic lattice, with one more hypothesis: ρ1 and ρ2 rational, so
+the proof's own example (4/5)^(1/3) is not an instance of it. No `sorry`, `axiom`, `native_decide` or `admit` in
+the 18 files or the 14 modules they import (grep). That it builds is the session's claim (CLAIMS LN1).
+
+**Not checked**: the Lean build and the proofs inside the Lean files; Corollary 7 numerically; exact chains beyond
+L = 12; the full kernel through the oracle beyond L = 3 and 5; the session's remarks on a threshold between 0.66 and
+0.70, which its own referee calls a conjecture.
+
+Reproduce: `python3 research/audit/blastrow/lead_exact.py` (20 s: the lead's column); the referee's commands are
+in section 5 of its report, run from `research/audit/blastrow/` (`python3 chain.py …`, `python3 geom.py exist 14`).
+
