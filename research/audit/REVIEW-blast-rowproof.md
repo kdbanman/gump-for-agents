@@ -15,7 +15,7 @@ computation of mine; **[session's claim]** = not verified by me.
 | Theorem 1′ | **stands as stated in §5**; §0's wording needs two small repairs (hypothesis δ₁ ≤ 1/4; three quoted rates are rounded up, one above what the method can give) | six certificates re-checked in exact rationals; (i), (ii) against exact chains, L = 3…10 |
 | Theorem 2 | **stands as a statement about the closed-form chain**; as a statement about gump it needs a wall in the row's own layer that gump's rule breaks (§1) | (0), the domination and the proof re-derived; sharing pattern re-derived from the oracle; no violation, L = 4…12 |
 | Corollary 7 | **stands** (statement meaningful; §0's wording of the independence to be repaired) | key steps re-derived; not tested numerically; applied to nothing |
-| Proposition 6 | **stands** | re-derived by hand; not tested numerically |
+| Proposition 6 | **stands** | re-derived by hand; the constants on a grid of densities; the inclusion ζ_t ⊂ X_t not simulated |
 
 No inequality of any theorem was violated in any computation. Nothing in these theorems is about gump's own
 dynamics or gump's own densities (§6).
@@ -109,8 +109,10 @@ the closed-form chain, repair at L = 4" is incomplete for Theorem 2: see the wal
    at ε = 1/100, which is 4.584963. A lower bound should be rounded down: 2.066, 2.887, 4.584. [checked:
    `python3 peierls.py cert`, exact rationals, `out_cert.txt`]
 3. §0 states Theorem 1′ without the hypothesis δ₁ ≤ 1/4 of §5. For the six certificates it holds from L = 3
-   [checked, same command]; for a certificate near ε = 0.2071 it fails for small L, and then "L ln z − O(ln L)" holds
-   only because finitely many L are absorbed in the constant.
+   [checked, same command]. It can fail for a valid certificate at small L: ε = 3/20, (z, f) = (2, 50) has κf = 0.482,
+   Ψ(f) = 49.69 ≤ 50 and δ₁ = 0.3525 at L = 3 [checked, exact rationals: `out_misc.txt` (a)]; the displayed bound of §5
+   is then not proved by the text (it is below 0.37 there, so nothing of substance is lost, and §0's
+   "L ln z − O(ln L)" survives because ln τ ≥ 0).
 4. The Lean statements (it checked none): §7.
 
 ## 3. Theorem 1, step by step
@@ -149,8 +151,8 @@ Repairs to §0: add the hypothesis; round the rates down (§2, item 2).
 ρ1³ρ2²; both closed = 1 − 2q + ρ1³ρ2² by inclusion–exclusion; ε ≤ ε̃ iff q² ≤ ρ1³ρ2² iff ρ1 ≤ 1. Sites of different
 cubes or different times read disjoint coins (sharing pattern from the oracle, §1), so P(S closed) ≤ ε̃^{|S|} and
 P(S open) ≥ q^{|S|}; Lemmas 3, 4, Proposition 2 go through with ε̃ (Lemma 4 is analysis in one variable); Lemma 5
-(b) with q; (iii) with (1 − ρ1)^{3L/2}(1 − ρ2)^L ≥ β^L. ε̃ ≤ 1/5 at equal densities iff ρ ≥ 0.96465 [checked:
-0.040055 at 0.9646, 0.03994 at 0.9647]. As gump: needs the wall of §1.
+(b) with q; (iii) with (1 − ρ1)^{3L/2}(1 − ρ2)^L ≥ β^L. ε̃ ≤ 1/5 at equal densities iff ρ ≥ 0.964652 [checked:
+1 − 2ρ³ + ρ⁵ is decreasing, 0.040066 at 0.9646, 0.039940 at 0.9647; `out_misc.txt` (b)]. As gump: needs the wall of §1.
 
 **Corollary 7 [proved in the text; key steps re-derived].** The statement is meaningful: sets 𝓗_n and events O(J, n)
 on one probability space with the sure implication (O′) and the joint bound (I). The comparison set ξ_n (defined
@@ -166,7 +168,9 @@ have to be proved directly.
 values with k ≤ 5 and (s,k) ≠ (0,0) are at least min(P(b=0), P(b=3)) (for a(0,3) = P(b ∈ {1,2}): otherwise P(b=0) and
 P(b=3) would both exceed 1/3, against their product ≤ 1/64). α₋ = m, α₊ = 1 − m, m ≤ 1/8. Along a path the events
 at successive times read different variables except that the dead neighbour of j_{s+1} cannot be j_s, which
-replaces 1 − α₊⁶ by 1 − α₊⁵; 7m(1 − (1 − m)⁶) ≤ 0.4823. The statement excludes one comparison process, as it says.
+replaces 1 − α₊⁶ by 1 − α₊⁵; 7m(1 − (1 − m)⁶) ≤ 0.4823. The values of α₋, α₊ and the constant 0.482304 hold on a
+199 × 199 grid of densities [checked: `out_misc.txt` (d)]; ζ_t ⊂ X_t was not simulated by me. The statement excludes
+one comparison process, as it says.
 
 ## 5. Numerical tests (attempts to break)
 
@@ -203,9 +207,11 @@ These reproduce the session's table where they overlap (23.163, 33.623, 44.064 a
 0.9655; 0.770, 0.510, 0.424 at gump's densities; row 77.808 at ρ = 0.965, L = 12) with a code written separately:
 the session's "one floating-point code" caveat is lifted for these entries.
 
-The lower bound is never close: at the edge it claims e^{0.27} generations for L = 3 where the truth is e^{18.1}.
-A violation of the lower bound would need an error of the proof at the level of the Peierls count, and that count
-is the part tested exhaustively and found tight. The upper bound is within 10–35 % in ln τ.
+The lower bound is never close: at the edge it claims e^{0.27} generations for L = 3 where the truth is e^{18.1};
+over the 80 rows inside the hypothesis lower/exact lies between 0.011 and 0.25 and exact/upper between 0.46 and
+0.90 (`out_misc.txt` (c)). A violation of the lower bound would need an error of the proof at the level of the
+Peierls count, and that count is the part tested exhaustively and found tight (on the percolation chain, for which
+it is sharp).
 
 ## 6. Scope: what this says about gump
 
@@ -293,7 +299,7 @@ held dead (a wall gump's rule would break)".
 ## 9. Not checked
 
 - Lean: nothing built; the proofs inside the Lean files were not read, only statements and definitions.
-- Proposition 6 and Corollary 7: no numerical test of mine (hand derivation only).
+- Corollary 7: no numerical test of mine (hand derivation only). Proposition 6: only its constants were computed.
 - The session's §7 "sandwich chain floods" and §8 "threshold between 0.66 and 0.70": not examined (not part of any
   theorem; `ref-b2` F2 calls the second a conjecture and I agree with its reasoning without recomputing).
 - "the line is the set of X cells of the girth-one tube (1,0),(0,L) of `rigour/geom.py`": not checked.
