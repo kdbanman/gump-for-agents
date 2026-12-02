@@ -14,8 +14,9 @@ reached, and the exact-game route is closed at every size an exact game can reac
 1. **[computed] No coin density makes a 12-cell block (u = 2) or an 18-cell block (u = 3) of the tube (1,1)
    satisfy S with any useful ε.** The necessary value nec (§2, Lemma M (d)) is ≥ 0.328 on 128 densities of
    [0,1]² for T ≤ 8 (≥ 0.497 for T ≥ 2), and the least ε for which ANY good set exists, ε*, exceeds 0.8 at the
-   three best (density, T) pairs at 12 cells. At 18 cells nec ≥ 0.233 (best of four densities, T = 4). The girth-one
-   tube (1,0) is worse (nec ≥ 0.420 at 12 cells). Table in §4.
+   three best (density, T) pairs at 12 cells. At 18 cells nec ≥ 0.218 at the four densities tried (0.218 at
+   (0.8, 0.3), T = 1; 0.233 at (0.6, 0.5), T = 4). The girth-one tube (1,0) is worse (nec ≥ 0.420 at 12 cells).
+   Tables in §4.
 2. **[proved] Lemma M**: S is monotone in the terminal function, good sets are closed under union, the largest good
    set is found by deletion, and nec ≤ ε* — so the scan's negative answer covers every good set H, not only the
    ones tried.
@@ -28,9 +29,9 @@ reached, and the exact-game route is closed at every size an exact game can reac
    into an exponential lifetime needs ε < ε_c ≈ 0.2945 (independent closures satisfy the hypothesis and are
    subcritical above it); 12-cell blocks (nec ≥ 0.328) are excluded for every such lemma, not only for Theorem B.
 
-The densities closest to working are near (0.6, 0.5) (12 cells) and (0.6, 0.5)–(0.5, 0.7) (18 cells), not far from
-gump's (0.44, 0.42); the extreme densities (any ρ within 0.1 of 0 or 1) are worse, the four deterministic corners
-worst (nec = 1 for T ≥ 2: the adversary empties a half for certain).
+For T ≥ 2 the densities closest to working are near (0.5–0.6, 0.5–0.6) (12 cells) and (0.6, 0.5)–(0.5, 0.7)
+(18 cells), not far from gump's (0.44, 0.42); the four deterministic corners are worst (nec = 1 at every T: the
+adversary empties a half for certain).
 
 ## 1. Tools (all in this directory)
 
@@ -136,8 +137,8 @@ everywhere, T ≤ 24–30 on the rows ρ1 ∈ {0, 0.1, 0.9, 1}). Minimum over de
 | at (ρ1, ρ2) | (0.1, 0.6) | (0.5, 0.5) | (0.6, 0.5) | (0.6, 0.5) | (0.6, 0.5) | (0.6, 0.5) | (0.6, 0.6) | (0.6, 0.6) |
 
 At gump's (0.44, 0.42): 0.442, 0.521, 0.606, 0.664, …, 0.835 (T = 1…8). At the four deterministic corners nec = 1
-for T ≥ 1 or T ≥ 2. Beyond T ≈ 2 nec only grows: the optimal outside empties a 12-cell segment at about 0.16 per
-generation (`PROOF.md` §6) while a half needs one or two generations to be refilled.
+at every T. From T = 2 on the minimum over densities only grows: the optimal outside empties a 12-cell segment at
+about 0.16 per generation (`PROOF.md` §6) while a half needs one or two generations to be refilled.
 
 **ε* at 12 cells** (`python3 game18.py star 4 1 T lo hi iters ρ1 ρ2`; `data/star.txt`): at (0.1, 0.6), T = 1 no
 good set exists for ε = 0.8; at (0.6, 0.5), T = 2 and at (0.44, 0.42), T = 1 none for ε = 0.9. The deletion of
@@ -145,9 +146,9 @@ Lemma M (c) empties H_0 completely: every candidate set contains half-states fro
 leave the set with probability > 0.9 within T. So ε*(2, T) > 0.8 where nec is smallest; nec is a weak bound.
 
 **Girth one, tube (1,0) (range 1, a Z cell is its own neighbour twice; `python3 game2.py scan 4 0 16 …`,
-`data/scan12_K0.txt`, ρ1 ∈ {0.7, …, 1}, stopped at the PI's request):** min nec 0.420 at (0.7, 0.6), T = 4. Only
-five cells are exposed, but a half is refilled slowly (nec = 1 for T ≤ 2 at every density: the far unit of the
-other half is out of reach).
+`data/scan12_K0.txt`, ρ1 ∈ {1, 0.95, 0.9, 0.85, 0.8, 0.7} and four points at 0.6, stopped at the PI's request):**
+min nec 0.420 at (0.7, 0.6), T = 4 (0.796, 0.551, 0.467 at T = 1, 2, 3). Only five cells are exposed, but a half is
+refilled slowly (range 1: the far unit of the other half is two generations away).
 
 **18 cells, tube (1,1) (u = 3)** (`python3 game18.py nec 6 1 12 ρ1 ρ2`; `data/nec18.txt`):
 
@@ -173,8 +174,8 @@ Nothing smaller than (1,1) exposes fewer cells per block of a given size except 
 
 - **b2free's Corollary 7** needs a block event O(J, n) of probability ≥ 124/125 that makes J good whenever a
   neighbour was good, *whatever the rest of the state*, independent across residue classes: with the dice as the
-  randomness this is the game of §4 against an outside that also sees the future coins, so its failure is at least
-  the game's (> 0.8 at 12 cells) and its threshold is 1/125 instead of 1/9. Worse on both counts.
+  randomness this is a block statement of the same kind as S against an outside that also sees the future coins,
+  with failure allowed 1/125 instead of 1/9. Stronger hypothesis, smaller threshold; not tried.
 - **A wider good set:** none can beat f_0 (Lemma M (d)); the computed nec is over all good sets at once.
 - **T larger:** nec grows with T beyond T = 1–2 (12 cells) and T = 4 (18 cells) at every density scanned.
 - **Another small girth:** §4 (the girth-one tube is worse; (2,−1) is (1,1)).
@@ -191,7 +192,7 @@ Not attempted as a computation; two structural facts decide its shape:
   + κe^{−θcL} for all x" reduces to "no cyclic configuration has both Σψ_b > 0 and Σχ_b > 0" for two local weights,
   i.e. (by convexity of the cycle means) one weight λψ + (1−λ)χ with non-positive maximum cycle mean; the empty
   configuration forces λ = 1, and then a healthy window (φ at its maximum, ψ > 0 unless healthy windows never
-  change) makes a long healthy stretch inside an empty tube violate it. [proved, sketch]
+  change) makes a long healthy stretch inside an empty tube violate it. [a sketch, not a written proof]
 - **Inside a block** the condition is needed only for 0 < Φ < cap, but any configuration that the outside can
   empty with probability p in one step needs Φ ≤ θ⁻¹ ln(1/p)-small; from §4, the optimal outside empties a
   half of 18 cells from the best start with probability 0.115 in four generations, so Φ must vanish on everything

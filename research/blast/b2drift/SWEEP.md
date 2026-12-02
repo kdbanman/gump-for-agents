@@ -69,12 +69,15 @@ and the stationary frequency of an empty band of width w in a longer living tube
 
 ## 4. The surrogate [measured]
 
-`sh run_sweep.sh`; `data_clone.txt`, `data_life_10.txt`, `data_tube_11.txt`; lifetimes from `rigour/data/mc.csv`.
+`sh run_sweep.sh` (first replication of each tube), `sh run_rep.sh` (second and third of (1,1) and (2,0));
+`data_clone.txt`, `data_clone_rep.txt`, `data_life_10.txt`, `data_tube_11.txt`; lifetimes from `rigour/data/mc.csv`.
+The replications scatter more than their own block errors say (one of three shows no root inside its grid on each
+tube): the cloned roots are good to about 5%, and biased upward.
 
 | tube | cells a unit | lag-1 root | cloned κ* per unit (per cell) | slope of ln τ per unit, largest sizes | verdict |
 |---|---|---|---|---|---|
-| (1,1),(0,D) | 3 | 0.63–0.64 | SURR11 | 0.694, 0.680, 0.674 at D = 12→13, 13→14, 14→16 (falling) | agrees within the error |
-| (2,0),(0,D) | 6 | 1.56 | SURR20 | 1.60, 1.67, 1.58, 1.51 ± 0.03 at D = 3→4 … 6→7; 1.21 ± 0.13 at 7→8 | agrees within the error |
+| (1,1),(0,D) | 3 | 0.63–0.64 | 0.699 ± 0.026, none below 0.74, 0.711 ± 0.037 (three runs); pooled Λ: −0.010 ± 0.011 at 0.70, +0.013 ± 0.019 at 0.74: **0.72 ± 0.03 (0.24)**; compound model 0.69–0.70 | 0.694, 0.680, 0.674 at D = 12→13, 13→14, 14→16 (falling) | agrees within the error |
+| (2,0),(0,D) | 6 | 1.56 | 1.552 ± 0.042, 1.576 ± 0.103, none below 1.75 (three runs); pooled Λ: −0.001 ± 0.025 at 1.60, 0.000 ± 0.025 at 1.75: **1.6 ± 0.1 (0.27)** | 1.60, 1.67, 1.58, 1.51 ± 0.03 at D = 3→4 … 6→7; 1.21 ± 0.13 at 7→8 | agrees within the error |
 | (3,0),(0,D) | 9 | 3.0 | no root: Λ(2.9) = −0.25 ± 0.05 (one run) | 2.22 ± 0.02, 2.34 ± 0.07 at D = 3→4, 4→5 | flash-limited: the price is below every root the cloning sees |
 | (1,0),(0,D) | 3 | 0.10–0.13 | 0.059 ± 0.004 (one run) | 0.194 … 0.074 ± 0.004, 0.062 ± 0.003 at D = 8→12 … 40→56, still falling | void: no full living phase (density 0.36 → 0.27 with length) |
 

@@ -1,0 +1,26 @@
+clone: tube (1,1),(0,330), M = 3000, burn 40, T = 120; front after burn at 268.1 +- 4.1
+  kappa 0.450: Lambda = -0.09502 +- 0.00426   final front 267.6 (min 230 max 310)   mean effective sample per step 1902
+  kappa 0.600: Lambda = -0.06123 +- 0.02059   final front 244.4 (min 198 max 285)   mean effective sample per step 1051
+  kappa 0.660: Lambda = -0.05961 +- 0.00526   final front 211.5 (min 178 max 270)   mean effective sample per step 825
+  kappa 0.700: Lambda = -0.00820 +- 0.00986   final front 181.0 (min 168 max 235)   mean effective sample per step 635
+  kappa 0.740: Lambda = -0.00411 +- 0.00737   final front 176.7 (min 151 max 215)   mean effective sample per step 579
+clone: tube (1,1),(0,330), M = 3000, burn 40, T = 120; front after burn at 268.2 +- 4.0
+  kappa 0.450: Lambda = -0.09642 +- 0.00167   final front 263.9 (min 229 max 311)   mean effective sample per step 1939
+  kappa 0.600: Lambda = -0.05415 +- 0.01508   final front 212.0 (min 190 max 258)   mean effective sample per step 980
+  kappa 0.660: Lambda = -0.03794 +- 0.01550   final front 187.9 (min 164 max 243)   mean effective sample per step 812
+  kappa 0.700: Lambda = -0.01156 +- 0.02065   final front 186.5 (min 165 max 224)   mean effective sample per step 691
+  kappa 0.740: Lambda = +0.02918 +- 0.03758   final front 180.6 (min 167 max 213)   mean effective sample per step 631
+  root: kappa* = 0.7113 +- 0.0369 per unit of length (3 cells): 0.2371 per cell
+clone: tube (2,0),(0,330), M = 2000, burn 40, T = 120; front after burn at 261.7 +- 2.1
+  kappa 1.100: Lambda = -0.12274 +- 0.00547   final front 261.7 (min 250 max 280)   mean effective sample per step 1039
+  kappa 1.400: Lambda = -0.06953 +- 0.00782   final front 230.5 (min 222 max 261)   mean effective sample per step 580
+  kappa 1.500: Lambda = -0.06240 +- 0.01732   final front 216.5 (min 212 max 244)   mean effective sample per step 467
+  kappa 1.600: Lambda = +0.01984 +- 0.08450   final front 220.4 (min 209 max 234)   mean effective sample per step 489
+  kappa 1.750: Lambda = -0.00679 +- 0.02063   final front 221.9 (min 219 max 236)   mean effective sample per step 364
+  root: kappa* = 1.5759 +- 0.1027 per unit of length (6 cells): 0.2626 per cell
+clone: tube (2,0),(0,330), M = 2000, burn 40, T = 120; front after burn at 261.7 +- 2.0
+  kappa 1.100: Lambda = -0.10888 +- 0.00900   final front 254.0 (min 242 max 277)   mean effective sample per step 1060
+  kappa 1.400: Lambda = -0.09611 +- 0.00788   final front 231.1 (min 222 max 254)   mean effective sample per step 597
+  kappa 1.500: Lambda = -0.05716 +- 0.01788   final front 230.2 (min 221 max 258)   mean effective sample per step 574
+  kappa 1.600: Lambda = -0.04956 +- 0.01716   final front 237.8 (min 225 max 252)   mean effective sample per step 397
+  kappa 1.750: Lambda = -0.04007 +- 0.03015   final front 224.3 (min 218 max 247)   mean effective sample per step 408
