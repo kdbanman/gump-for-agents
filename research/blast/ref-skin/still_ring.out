@@ -1,0 +1,22 @@
+D. the ring alone in an empty lattice (no coins), oracle.step on an array torus
+  R=5: step(ring) == ring: True, population 6
+  R=7: step(ring) == ring: True, population 6
+  R=9: step(ring) == ring: True, population 6
+  R=11: step(ring) == ring: True, population 6
+  live neighbours of each ring cell: [3, 3, 3, 3, 3, 3]
+  most live neighbours of a dead cell next to the ring: 2
+A. ring state (every other real cell dead) under fresh coins
+  R=5 d=4: face 18 cells, real 78, coins 36; ring fixed every generation: True
+  R=5 d=5: face 18 cells, real 96, coins 18; ring fixed every generation: True
+  R=7 d=4: face 30 cells, real 132, coins 72; ring fixed every generation: True
+  R=7 d=5: face 30 cells, real 168, coins 66; ring fixed every generation: True
+  R=9 d=4: face 45 cells, real 198, coins 114; ring fixed every generation: True
+  R=9 d=5: face 45 cells, real 255, coins 111; ring fixed every generation: True
+C. d = 3 (two dead real layers only): does some coin pattern move the ring state?
+  R=5 d=3: 255/400 one-generation coin draws change the real state (200 at 0.42, 200 all heads)
+  R=7 d=3: 265/400 one-generation coin draws change the real state (200 at 0.42, 200 all heads)
+  R=9 d=3: 270/400 one-generation coin draws change the real state (200 at 0.42, 200 all heads)
+B. ring + random live cells (density 0.42) in the real layers below the face (not the theorem's state)
+  R=5 d=4: after 300 generations, ring intact in 0/40 runs, face dead in 39/40
+  R=7 d=4: after 300 generations, ring intact in 1/40 runs, face dead in 13/40
+  R=9 d=4: after 300 generations, ring intact in 0/40 runs, face dead in 2/40

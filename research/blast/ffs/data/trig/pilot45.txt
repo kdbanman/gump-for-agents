@@ -1,0 +1,4 @@
+cp45.txt: face 45, layer 1 45, layer 2 54 cells; 426 neighbour pairs; 3124 events
+k 6 (3000 deaths; var of y 2.90): pops (4) R^2 0.092  cells (193) R^2 0.081  pairs (619) R^2 0.076
+k 8 (3000 deaths; var of y 3.71): pops (4) R^2 0.248  cells (193) R^2 0.241  pairs (619) R^2 0.234
+k 10 (3000 deaths; var of y 2.76): pops (4) R^2 0.276  cells (193) R^2 0.262  pairs (619) R^2 0.259

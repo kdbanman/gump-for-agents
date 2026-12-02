@@ -1,0 +1,6 @@
+ca45 (45 cells, 1,500 deaths): the dying lane coins of its last k generations imposed on its eligible independent living lanes; P(D) = 5.4635e-05
+k  4: deaths 1500, trials 708201, successes with the dying coins 21 (expected under no information 38.7; enrichment 0.54 +- 0.12); with fresh coins 20 of 708201 (enrichment 0.52)
+k  8: deaths 1500, trials 707045, successes with the dying coins 46 (expected under no information 38.6; enrichment 1.19 +- 0.18); with fresh coins 38 of 707045 (enrichment 0.98)
+k 12: deaths 1500, trials 705914, successes with the dying coins 44 (expected under no information 38.6; enrichment 1.14 +- 0.17); with fresh coins 48 of 705914 (enrichment 1.24)
+k 16: deaths 1500, trials 704842, successes with the dying coins 40 (expected under no information 38.5; enrichment 1.04 +- 0.16); with fresh coins 37 of 704842 (enrichment 0.96)
+k 24: deaths 1500, trials 702638, successes with the dying coins 44 (expected under no information 38.4; enrichment 1.15 +- 0.17); with fresh coins 30 of 702638 (enrichment 0.78)

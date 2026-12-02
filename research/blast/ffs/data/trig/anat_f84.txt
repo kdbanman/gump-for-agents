@@ -1,0 +1,56 @@
+R 13 A 84 DW 4 LF 23.00 KR 6 coins 207; LEVELS mean 42.506 sd 5.909 lamA 43 LF 23.00
+END seed 7701 exposure 1.013453e+07 falls 10264 written 10264 deaths 0 lntau_brute -1.0000 nu_fall 1.012775e-03 replays 1000 own_own_mismatch 0 sec 9.7
+
+== F: 10264 events
+lag           6      5      4      3      2      1      0
+face      41.11  40.62  39.63  38.69  36.25  29.89  21.84
+L1        36.01  35.55  34.88  33.96  32.36  29.59  30.10
+L2        44.11  43.84  43.44  43.02  42.44  41.54  42.84
+L3        44.25  44.15  43.87  43.72  43.58  43.72  44.31
+coins: excess of live coins over the bias, cells per event (z) by lag and depth group
+  depth 4  ( 30) -0.029( -1.1) -0.012( -0.4) +0.047( +1.8) -0.017( -0.6) -0.006( -0.2) +0.009( +0.3)   lags 6..1
+  depth 5  ( 36) +0.056( +1.9) -0.008( -0.3) +0.006( +0.2) +0.035( +1.2) -0.027( -0.9) -0.026( -0.9)   lags 6..1
+  depth 6+ (141) -0.018( -0.3) +0.092( +1.6) +0.099( +1.7) +0.050( +0.9) +0.059( +1.0) -0.070( -1.2)   lags 6..1
+  by distance from the rim (dmo), depths 4-5 only, excess per coin (z):
+    dmo  3 ( 30) +0.000( +0.5) -0.001( -0.6) +0.001( +1.4) -0.001( -0.7) +0.001( +1.3) -0.000( -0.3)
+    dmo  4 ( 24) +0.001( +0.5) -0.001( -1.1) -0.000( -0.5) +0.001( +1.0) -0.002( -1.6) -0.001( -0.6)
+    dmo  5 ( 12) +0.000( +0.0) +0.002( +1.4) +0.002( +1.6) +0.001( +0.8) -0.003( -1.8) +0.000( +0.3)
+  pushes: H = sum_i (c_i - p_i) e_i (e_i = the coin's effect on its readers' next states; > 0 helps), mean (z) by lag
+    H depth 2  +0.027( +1.8) -0.037( -2.4) -0.027( -1.8) +0.000( +0.0) +0.000( +0.0) +0.006( +0.4)   lags 6..1
+    H depth 3  +0.016( +0.4) -0.040( -1.1) -0.011( -0.3) -0.066( -1.8) -0.001( -0.0) -0.080( -2.1)   lags 6..1
+    H other    +0.058( +0.7) -0.026( -0.3) -0.102( -1.2) +0.113( +1.3) +0.013( +0.1) +0.072( +0.8)   lags 6..1
+    pivotal    125.86 126.05 125.89 125.84 125.78 126.17   lags 6..1
+    harmful     56.99  57.26  57.20  57.09  57.10  57.22   lags 6..1
+  D_prod by lag (nats, bias-corrected): 6:0.0008 5:0.0005 4:0.0001 3:0.0014 2:0.0009 1:0.0005
+  D_prod total 0.0041 nats = 0.00005 per face cell; lags >= 2: 0.0037
+
+== C: 10262 events
+lag           6      5      4      3      2      1      0
+face      42.44  42.46  42.38  42.45  42.53  42.44  42.42
+L1        37.25  37.24  37.20  37.31  37.24  37.27  37.26
+L2        44.82  44.68  44.74  44.79  44.77  44.82  44.74
+L3        44.66  44.68  44.70  44.67  44.60  44.67  44.65
+coins: excess of live coins over the bias, cells per event (z) by lag and depth group
+  depth 4  ( 30) -0.004( -0.1) +0.008( +0.3) +0.011( +0.4) +0.029( +1.1) +0.059( +2.2) +0.031( +1.2)   lags 6..1
+  depth 5  ( 36) -0.008( -0.3) +0.014( +0.5) -0.013( -0.4) +0.050( +1.7) -0.010( -0.4) +0.017( +0.6)   lags 6..1
+  depth 6+ (141) -0.020( -0.3) +0.039( +0.7) +0.039( +0.7) -0.051( -0.9) -0.020( -0.3) -0.038( -0.7)   lags 6..1
+  by distance from the rim (dmo), depths 4-5 only, excess per coin (z):
+    dmo  3 ( 30) +0.001( +0.6) +0.001( +0.8) -0.001( -0.7) +0.001( +1.3) +0.002( +2.1) +0.002( +1.7)
+    dmo  4 ( 24) -0.001( -0.8) +0.001( +0.7) +0.000( +0.4) +0.000( +0.5) +0.000( +0.0) +0.000( +0.3)
+    dmo  5 ( 12) -0.001( -0.6) -0.001( -1.0) +0.000( +0.3) +0.003( +2.0) -0.001( -0.4) -0.000( -0.2)
+  pushes: H = sum_i (c_i - p_i) e_i (e_i = the coin's effect on its readers' next states; > 0 helps), mean (z) by lag
+    H depth 2  -0.014( -0.9) -0.003( -0.2) -0.018( -1.2) -0.009( -0.6) +0.019( +1.2) -0.015( -1.0)   lags 6..1
+    H depth 3  +0.005( +0.1) +0.068( +1.8) +0.033( +0.9) +0.056( +1.5) -0.036( -1.0) -0.042( -1.1)   lags 6..1
+    H other    -0.056( -0.6) -0.009( -0.1) -0.057( -0.7) -0.058( -0.7) +0.083( +1.0) +0.193( +2.2)   lags 6..1
+    pivotal    126.12 126.07 125.99 126.07 126.26 126.10   lags 6..1
+    harmful     57.15  57.09  57.11  57.21  57.12  57.02   lags 6..1
+  D_prod by lag (nats, bias-corrected): 6:-0.0004 5:-0.0009 4:0.0001 3:-0.0002 2:0.0005 1:0.0016
+  D_prod total 0.0007 nats = 0.00001 per face cell; lags >= 2: -0.0009
+
+== replays: mean fraction falling at exactly step k (own variants: falls with x = 1 only)
+k 3 (1000 falls): own_own 1.0000  own_fresh 0.4146  oth_own 0.0010  oth_fresh 0.0011  own_lag1 1.0000  own_lag2 0.8217  own_lag3 0.4221  own_d4 0.4330  own_d5 0.6937  own_d6 1.0000
+   P(F_k) = 0.00108 (-ln 6.830); coins alone: mean phi = 0.0010, enrichment 0.9, phi = 0 in 600/1000; E[-ln phi] = 6.433; D(P(C|F)||P(C)) = 0.397 nats
+k 4 (1000 falls): own_own 1.0000  own_fresh 0.1265  oth_own 0.0011  oth_fresh 0.0011  own_lag1 1.0000  own_lag2 0.8221  own_lag3 0.4209  own_d4 0.1482  own_d5 0.3085  own_d6 0.8626  own_lag4 0.1376
+   P(F_k) = 0.00114 (-ln 6.778); coins alone: mean phi = 0.0011, enrichment 0.9, phi = 0 in 581/1000; E[-ln phi] = 6.408; D(P(C|F)||P(C)) = 0.370 nats
+k 5 (1000 falls): own_own 1.0000  own_fresh 0.0285  oth_own 0.0010  oth_fresh 0.0010  own_lag1 1.0000  own_lag2 0.8211  own_lag3 0.4212  own_d4 0.0354  own_d5 0.0930  own_d6 0.5470  own_lag4 0.1383  own_lag5 0.0338
+   P(F_k) = 0.00095 (-ln 6.958); coins alone: mean phi = 0.0010, enrichment 1.1, phi = 0 in 601/1000; E[-ln phi] = 6.425; D(P(C|F)||P(C)) = 0.533 nats

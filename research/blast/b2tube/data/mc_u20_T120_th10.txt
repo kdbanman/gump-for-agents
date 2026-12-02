@@ -1,0 +1,16 @@
+u 20 T 120 theta 10.00: 100 starts with score in [theta, theta+2.00) (from 20000 candidates)
+right empty outside dead : mean failure 0.0031, largest over starts 0.0200 (start 9, live 12)
+right empty outside alive: mean failure 0.0007, largest over starts 0.0067 (start 2, live 9)
+right empty outside coin : mean failure 0.0003, largest over starts 0.0067 (start 22, live 9)
+right empty outside copy : mean failure 0.0032, largest over starts 0.0133 (start 7, live 11)
+right full  outside dead : mean failure 0.0017, largest over starts 0.0267 (start 5, live 13)
+right full  outside alive: mean failure 0.0008, largest over starts 0.0133 (start 8, live 19)
+right full  outside coin : mean failure 0.0009, largest over starts 0.0133 (start 65, live 8)
+right full  outside copy : mean failure 0.0025, largest over starts 0.0200 (start 91, live 51)
+right coin  outside dead : mean failure 0.0013, largest over starts 0.0133 (start 44, live 18)
+right coin  outside alive: mean failure 0.0007, largest over starts 0.0067 (start 31, live 9)
+right coin  outside coin : mean failure 0.0008, largest over starts 0.0067 (start 4, live 14)
+right coin  outside copy : mean failure 0.0013, largest over starts 0.0067 (start 1, live 9)
+pooled law of the score at time T: P(e < q) for q = [0.5, 1, 2, 3, 4, 5, 6, 8, 10] : 0.0004 0.0004 0.0005 0.0005 0.0005 0.0005 0.0005 0.0006 0.0009
+WORST failure frequency 0.0267 (reps 150 per start, so its own noise is about 0.013) at ('full', 'dead', '000000000011000010000000100000000000000011000010001100011110')
+MEAN failure over starts and policies 0.0014

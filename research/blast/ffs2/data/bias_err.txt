@@ -1,0 +1,5 @@
+# R 9: max |first half - second half| 0.00005, max |depth k - depth R-k| 0.00002
+# R 11: max |first half - second half| 0.00003, max |depth k - depth R-k| 0.00001
+# R 13: max |first half - second half| 0.00003, max |depth k - depth R-k| 0.00002
+# R 15: max |first half - second half| 0.00004, max |depth k - depth R-k| 0.00001
+# R 17: max |first half - second half| 0.00003, max |depth k - depth R-k| 0.00002

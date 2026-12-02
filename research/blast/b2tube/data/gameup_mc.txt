@@ -1,0 +1,6 @@
+outside dead  T  2: P(empty) from all-X, game.py 0.04607, simulation 0.04666 +- 0.00033
+outside dead  T  5: P(empty) from all-X, game.py 0.17249, simulation 0.17231 +- 0.00060
+outside dead  T 10: P(empty) from all-X, game.py 0.24966, simulation 0.24904 +- 0.00068
+outside alive T  2: P(empty) from all-X, game.py 0.04615, simulation 0.04611 +- 0.00033
+outside alive T  5: P(empty) from all-X, game.py 0.00659, simulation 0.00656 +- 0.00013
+outside alive T 10: P(empty) from all-X, game.py 0.00674, simulation 0.00658 +- 0.00013

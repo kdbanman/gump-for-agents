@@ -1,0 +1,67 @@
+SETUP R 9 NC 510 face 45 seed 41031 gens 4000000 FULL 4-4 (3 cells) IMG - SRC - (0 image cells, 0 edges) JT 0
+GROUPS core: 0 0 0 0 3 3 0 0 0 0
+BIAS 0:0.500000 1:0.427970 2:0.410390 3:0.414480 4:0.416770 5:0.416770 6:0.414480 7:0.500000 8:0.500000
+RESULT R 9 seed 41031 gens 500000 expo 234592275 deaths 12888 lntau 9.80931 err 0.00881 deaths_any8 101840 maxage 29782
+FACE mean 21.6020 sd 4.5537
+DENS core 1 n 0 0.00000
+DENS core 2 n 0 0.00000
+DENS core 3 n 0 0.00000
+DENS core 4 n 3 0.43343
+DENS core 5 n 3 0.44088
+DENS core 6 n 0 0.00000
+RESULT R 9 seed 41031 gens 1000000 expo 469338205 deaths 25606 lntau 9.81625 err 0.00625 deaths_any8 203394 maxage 29782
+FACE mean 21.6025 sd 4.5539
+DENS core 1 n 0 0.00000
+DENS core 2 n 0 0.00000
+DENS core 3 n 0 0.00000
+DENS core 4 n 3 0.43340
+DENS core 5 n 3 0.44087
+DENS core 6 n 0 0.00000
+RESULT R 9 seed 41031 gens 1500000 expo 704079816 deaths 38348 lntau 9.81794 err 0.00511 deaths_any8 304894 maxage 29782
+FACE mean 21.6027 sd 4.5538
+DENS core 1 n 0 0.00000
+DENS core 2 n 0 0.00000
+DENS core 3 n 0 0.00000
+DENS core 4 n 3 0.43339
+DENS core 5 n 3 0.44087
+DENS core 6 n 0 0.00000
+RESULT R 9 seed 41031 gens 2000000 expo 938840174 deaths 51045 lntau 9.81969 err 0.00443 deaths_any8 406321 maxage 32176
+FACE mean 21.6026 sd 4.5538
+DENS core 1 n 0 0.00000
+DENS core 2 n 0 0.00000
+DENS core 3 n 0 0.00000
+DENS core 4 n 3 0.43338
+DENS core 5 n 3 0.44086
+DENS core 6 n 0 0.00000
+RESULT R 9 seed 41031 gens 2500000 expo 1173502469 deaths 63751 lntau 9.82052 err 0.00396 deaths_any8 508209 maxage 38004
+FACE mean 21.6026 sd 4.5540
+DENS core 1 n 0 0.00000
+DENS core 2 n 0 0.00000
+DENS core 3 n 0 0.00000
+DENS core 4 n 3 0.43339
+DENS core 5 n 3 0.44085
+DENS core 6 n 0 0.00000
+RESULT R 9 seed 41031 gens 3000000 expo 1408156917 deaths 76626 lntau 9.81886 err 0.00361 deaths_any8 610245 maxage 38004
+FACE mean 21.6025 sd 4.5540
+DENS core 1 n 0 0.00000
+DENS core 2 n 0 0.00000
+DENS core 3 n 0 0.00000
+DENS core 4 n 3 0.43338
+DENS core 5 n 3 0.44085
+DENS core 6 n 0 0.00000
+RESULT R 9 seed 41031 gens 3500000 expo 1642890322 deaths 89381 lntau 9.81906 err 0.00334 deaths_any8 711808 maxage 38004
+FACE mean 21.6022 sd 4.5541
+DENS core 1 n 0 0.00000
+DENS core 2 n 0 0.00000
+DENS core 3 n 0 0.00000
+DENS core 4 n 3 0.43338
+DENS core 5 n 3 0.44085
+DENS core 6 n 0 0.00000
+RESULT R 9 seed 41031 gens 4000000 expo 1877636246 deaths 101902 lntau 9.82151 err 0.00313 deaths_any8 813306 maxage 38004
+FACE mean 21.6025 sd 4.5539
+DENS core 1 n 0 0.00000
+DENS core 2 n 0 0.00000
+DENS core 3 n 0 0.00000
+DENS core 4 n 3 0.43338
+DENS core 5 n 3 0.44085
+DENS core 6 n 0 0.00000

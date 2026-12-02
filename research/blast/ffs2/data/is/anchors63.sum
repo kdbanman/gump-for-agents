@@ -1,0 +1,3 @@
+research/scratch/blast/ffs2/is/b63_d5.txt: R 11 coin bias(es) 0.41490 0.41570 0.41660 0.50000: ln tau 13.672 +- 0.027 (1416 watched deaths, 9545 life ends, exposure 1.23e+09)
+research/scratch/blast/ffs2/is/b63_d6.txt: R 11 coin bias(es) 0.41490 0.41570 0.41660 0.50000: ln tau 13.644 +- 0.026 (1456 watched deaths, 9897 life ends, exposure 1.23e+09)
+research/scratch/blast/ffs2/is/b63_gump.txt: R 11 coin bias(es) 0.50000: ln tau 13.646 +- 0.026 (1453 watched deaths, 11625 life ends, exposure 1.23e+09)

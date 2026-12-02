@@ -1,0 +1,4 @@
+analytic: max_u u(1-u)/(1+u^2) = 0.2071068 at u = 0.414214; (sqrt2-1)/2 = 0.2071068
+grid bisection: last certified eps = 0.2071063
+best rate at eps=0.1: u* = 0.79470, ln z* = 2.0728
+best rate at eps=0.2: u* = 0.50000, ln z* = 0.9163

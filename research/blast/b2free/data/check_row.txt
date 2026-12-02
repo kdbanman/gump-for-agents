@@ -1,0 +1,11 @@
+row, shared coins, rho=0.965 (eps~=0.1989) L=4: max_t P(T=t) comparison chain 1.5868e-03, row chain 1.7768e-12; delta_1 2.6271e-02; ratios 0.0604 0.0000
+row, shared coins, rho=0.965 (eps~=0.1989) L=6: max_t P(T=t) comparison chain 6.8287e-05, row chain 4.7025e-18; delta_1 5.9267e-03; ratios 0.0115 0.0000
+row, shared coins, rho=0.965 (eps~=0.1989) L=8: max_t P(T=t) comparison chain 3.1056e-06, row chain 1.5640e-23; delta_1 1.2400e-03; ratios 0.0025 0.0000
+row, shared coins, rho=0.965 (eps~=0.1989) L=10: max_t P(T=t) comparison chain 1.4775e-07, row chain 4.9059e-29; delta_1 2.4491e-04; ratios 0.0006 0.0000
+row, shared coins, rho=0.965 (eps~=0.1989) L=12: max_t P(T=t) comparison chain 7.2937e-09, row chain 1.6153e-34; delta_1 4.6496e-05; ratios 0.0002 0.0000
+row, shared coins, rho=0.98 (eps~=0.1468) L=4: max_t P(T=t) comparison chain 4.6620e-04, row chain 7.9882e-15; delta_1 4.0462e-03; ratios 0.1152 0.0000
+row, shared coins, rho=0.98 (eps~=0.1468) L=6: max_t P(T=t) comparison chain 1.0343e-05, row chain 1.1435e-21; delta_1 4.7291e-04; ratios 0.0219 0.0000
+row, shared coins, rho=0.98 (eps~=0.1468) L=8: max_t P(T=t) comparison chain 2.3423e-07, row chain 2.3874e-28; delta_1 5.3388e-05; ratios 0.0044 0.0000
+row, shared coins, rho=0.98 (eps~=0.1468) L=10: max_t P(T=t) comparison chain 5.4045e-09, row chain 4.3937e-35; delta_1 5.7305e-06; ratios 0.0009 0.0000
+row, shared coins, rho=0.98 (eps~=0.1468) L=12: max_t P(T=t) comparison chain 1.2693e-10, row chain 8.7908e-42; delta_1 5.9202e-07; ratios 0.0002 0.0000
+PASS (largest ratio 0.1152)

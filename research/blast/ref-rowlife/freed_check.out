@@ -1,0 +1,6 @@
+freed N=2: generic stepper vs oracle.step 0 / 1000 mismatches; negative control 177
+freed N=2: non-vessel neighbours of real cells, max vessel neighbours by layer offset {-4: 1, 0: 2, 2: 2, 4: 1} (closed)
+freed N=3: generic stepper vs oracle.step 0 / 1000 mismatches; negative control 181
+freed N=3: non-vessel neighbours of real cells, max vessel neighbours by layer offset {-4: 1, 0: 2, 2: 2, 4: 1} (closed)
+freed N=4: generic stepper vs oracle.step 0 / 1000 mismatches; negative control 166
+freed N=4: non-vessel neighbours of real cells, max vessel neighbours by layer offset {-4: 1, 0: 2, 2: 2, 4: 1} (closed)

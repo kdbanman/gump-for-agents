@@ -1,0 +1,13 @@
+# FFS_FORCEK=1 FFS_K=2 ffs 11 4 3 4:0.4165,5:0.4157,6:0.4157,7:0.4165,8:0.4150 8001 1 5000 30000 1500   (diagnostic: a clone started 2 generations before a crossing, fresh coins; how often and by how much the face's population at the parent's crossing differs; 'above the level' = the clone does not cross)
+REPLAY stage 1: replays 30788 differing 10626 (0.345) of which above the level 2872 (0.093) mean |difference| 1.11
+REPLAY stage 2: replays 29809 differing 9344 (0.313) of which above the level 3302 (0.111) mean |difference| 1.10
+REPLAY stage 3: replays 30138 differing 8520 (0.283) of which above the level 3193 (0.106) mean |difference| 1.09
+REPLAY stage 4: replays 30891 differing 6527 (0.211) of which above the level 2888 (0.093) mean |difference| 1.09
+REPLAY stage 5: replays 31312 differing 5812 (0.186) of which above the level 3317 (0.106) mean |difference| 1.08
+REPLAY stage 6: replays 23427 differing 1914 (0.082) of which above the level 1471 (0.063) mean |difference| 1.02
+# FFS_FORCEK=1 FFS_K=3 ffs 11 4 3 4:0.4165,5:0.4157,6:0.4157,7:0.4165,8:0.4150 8001 1 5000 30000 1500   (diagnostic: a clone started 3 generations before a crossing, fresh coins; how often and by how much the face's population at the parent's crossing differs; 'above the level' = the clone does not cross)
+REPLAY stage 1: replays 30724 differing 25691 (0.836) of which above the level 12930 (0.421) mean |difference| 2.46
+REPLAY stage 2: replays 29677 differing 24738 (0.834) of which above the level 14820 (0.499) mean |difference| 2.47
+REPLAY stage 3: replays 29786 differing 24040 (0.807) of which above the level 14881 (0.500) mean |difference| 2.36
+REPLAY stage 4: replays 30181 differing 22658 (0.751) of which above the level 13794 (0.457) mean |difference| 2.18
+REPLAY stage 5: replays 31487 differing 18567 (0.590) of which above the level 10415 (0.331) mean |difference| 1.85

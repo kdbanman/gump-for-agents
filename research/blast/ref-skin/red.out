@@ -1,0 +1,5 @@
+RED torus 1 0 1 3: 300 points; Lean's red(p) differs from p by a lattice vector in the same layer: 300/300
+RED torus 2 1 3 3: 300 points; Lean's red(p) differs from p by a lattice vector in the same layer: 300/300
+RED torus 3 2 2 2: 300 points; Lean's red(p) differs from p by a lattice vector in the same layer: 300/300
+RED torus 4 3 2 1: 300 points; Lean's red(p) differs from p by a lattice vector in the same layer: 300/300
+red mismatches: 0

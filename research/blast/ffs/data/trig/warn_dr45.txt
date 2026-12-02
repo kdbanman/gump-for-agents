@@ -1,0 +1,19 @@
+k 2: 1500 falls; P(F_k) = 0.00006; P_X mean 0.9849 median 1.0000 quartiles 1.0000 1.0000; P_X = 0 in 0 (4096 copies); attempts per acceptance >= 1.0 (1/P(F_k) = 18034); I_state = 9.78 nats (ln of mean 9.78)
+   ln P_X ~ populations (face, L1, L2, L3 at t-k; their changes from t-k-1): R^2 = 0.006; coefficients -0.003 -0.000 -0.000 -0.000 -0.002 +0.001 -0.001 +0.000
+k 3: 1500 falls; P(F_k) = 0.00006; P_X mean 0.7956 median 1.0000 quartiles 0.5879 1.0000; P_X = 0 in 0 (4096 copies); attempts per acceptance >= 1.7 (1/P(F_k) = 18034); I_state = 9.48 nats (ln of mean 9.57)
+   ln P_X ~ populations (face, L1, L2, L3 at t-k; their changes from t-k-1): R^2 = 0.007; coefficients -0.000 -0.005 +0.007 -0.003 +0.002 -0.004 -0.002 +0.002
+k 4: 1500 falls; P(F_k) = 0.00006; P_X mean 0.4366 median 0.3647 quartiles 0.1821 0.6526; P_X = 0 in 0 (4096 copies); attempts per acceptance >= 9.3 (1/P(F_k) = 18034); I_state = 8.61 nats (ln of mean 8.97)
+   ln P_X ~ populations (face, L1, L2, L3 at t-k; their changes from t-k-1): R^2 = 0.008; coefficients -0.004 +0.001 +0.010 +0.003 +0.003 -0.011 +0.009 -0.006
+k 6: 1500 falls; P(F_k) = 0.00006; P_X mean 0.0542 median 0.0330 quartiles 0.0093 0.0723; P_X = 0 in 38 (4096 copies); attempts per acceptance >= 409.6 (1/P(F_k) = 18034); I_state = 5.96 nats (ln of mean 6.88)
+   ln P_X ~ populations (face, L1, L2, L3 at t-k; their changes from t-k-1): R^2 = 0.077; coefficients -0.055 -0.016 +0.010 +0.004 +0.009 +0.006 +0.008 +0.002
+k 8: 1500 falls; P(F_k) = 0.00006; P_X mean 0.0078 median 0.0027 quartiles 0.0002 0.0115; P_X = 0 in 301 (4096 copies); attempts per acceptance >= 2234.3 (1/P(F_k) = 18034); I_state = 3.60 nats (ln of mean 4.95)
+   ln P_X ~ populations (face, L1, L2, L3 at t-k; their changes from t-k-1): R^2 = 0.184; coefficients -0.099 -0.038 -0.008 +0.002 +0.036 +0.013 +0.011 -0.004
+k 10: 1500 falls; P(F_k) = 0.00006; P_X mean 0.0022 median 0.0002 quartiles 0.0000 0.0022; P_X = 0 in 603 (4096 copies); attempts per acceptance >= 4144.8 (1/P(F_k) = 18034); I_state = 2.30 nats (ln of mean 3.68)
+   ln P_X ~ populations (face, L1, L2, L3 at t-k; their changes from t-k-1): R^2 = 0.188; coefficients -0.081 -0.046 -0.006 +0.003 +0.007 +0.007 +0.018 -0.001
+k 13: 1500 falls; P(F_k) = 0.00006; P_X mean 0.0005 median 0.0000 quartiles 0.0000 0.0002; P_X = 0 in 921 (4096 copies); attempts per acceptance >= 5986.9 (1/P(F_k) = 18034); I_state = 1.41 nats (ln of mean 2.25)
+   ln P_X ~ populations (face, L1, L2, L3 at t-k; their changes from t-k-1): R^2 = 0.186; coefficients -0.046 -0.054 -0.015 -0.023 +0.013 +0.012 +0.009 +0.019
+k 16: 1500 falls; P(F_k) = 0.00006; P_X mean 0.0002 median 0.0000 quartiles 0.0000 0.0002; P_X = 0 in 1118 (4096 copies); attempts per acceptance >= 6914.2 (1/P(F_k) = 18034); I_state = 1.08 nats (ln of mean 1.20)
+   ln P_X ~ populations (face, L1, L2, L3 at t-k; their changes from t-k-1): R^2 = 0.060; coefficients -0.015 -0.035 -0.006 +0.003 +0.006 +0.020 -0.000 +0.007
+k 20: 1500 falls; P(F_k) = 0.00006; P_X mean 0.0001 median 0.0000 quartiles 0.0000 0.0000; P_X = 0 in 1180 (4096 copies); attempts per acceptance >= 7236.0 (1/P(F_k) = 18034); I_state = 0.97 nats (ln of mean 0.22)
+   ln P_X ~ populations (face, L1, L2, L3 at t-k; their changes from t-k-1): R^2 = 0.015; coefficients -0.006 -0.015 +0.006 +0.000 +0.006 +0.005 -0.004 +0.003
+k 24: 1500 falls; P(F_k) = 0.00006; P_X mean 0.0001 median 0.0000 quartiles 0.0000 0.0000; P_X = 0 in 1190 (4096 copies); attempts per acceptance >= 7286.3 (1/P(F_k) = 18034); I_state = 0.95 nats (ln of mean 0.04)

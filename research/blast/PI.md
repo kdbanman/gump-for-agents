@@ -74,7 +74,40 @@ after its own check; the PI never merges it.
   without warning: after every milestone bring this file up to date ("State"), and within 60,000 tokens of the
   threshold do it at once.
 
-## State (overwritten; last written 04:25 UTC 2026-12-02)
+## State (overwritten; last written 12:30 UTC 2026-12-02)
+
+**The blast of 2026-12-02 is finished and recorded; nothing is running.** The record: `REPORT.md`, entry "The blast
+of 2026-12-02" (what stands, what was withdrawn, a correction to the entry of 2026-11-24, the last two referees'
+final verdicts) and the short version; `lean/README.md` (tables "Added on 2026-12-02", what is not proved, refereed
+paragraph); `PREDICTIONS.md` block 8 scored; reviews `ref-{b2,four,skin,rowlife,price}/REVIEW.md`; `rh/README.md`
+and `rh/CORE.md` (the map of the RH archive the owner shared). `check.sh --mathlib` and `--long` pass at the tip
+(57 core and 124 Mathlib modules; 214 + 437 axiom lines; 381 statement rows). Comment for the lead posted on PR 39
+at 12:29 UTC (`pi/COMMENT-DRAFT-1202.md`). The usage window reset at 11:00 UTC (it ended at Fable 0.94, all-model
+0.88); **the standing rule is back: subagents allowed, no big pushes.** The branch carries about 400 "safety
+snapshot" commits from that day's background job.
+**Lessons for whoever runs the next blast:** eight Fable agents at the highest effort burn about 40 Fable points an
+hour: read usage after 20 minutes, not 80; a hand-back or a hook firing costs the PI about a tenth of a point with
+a full context; never start successors while the predecessors' queued jobs still run (load 24 on 4 cores); tell
+simulation agents to write live output under scratch; a first agent's striking claim must be re-measured by a
+second code before the PI repeats it to the owner (three of mine that morning were wrong).
+**What stands, in one paragraph:** a death of a hull face is decided over 15 to 25 generations in the face's own
+configuration and the hidden arrangement of a few layers, with ordinary coins (bath) before it; splitting cannot
+reach 135 cells; four real layers leave +0.02 at 63 cells on hull faces and are not enough on wrapped faces (five
+are); exponential lifetime is proved, refereed and kernel-checked for a LINE of gump's rule over coins of rational
+density with ρ1²ρ2 ≥ 0.793 (the kagome-row version is about a clamped row); tubes: a correct reduction to a finite
+game, no theorem; the front of gump's loop² 12 tube sweeps at 0.1956 ± 0.0014 per cell, below the measured tubes'
+0.2016–0.2020, and the measured tubes die by flash; the population-chain account of the constant reproduces
+numerically but is neither an identity nor lifetime-free.
+**Next, when the owner says:** (1) a learned committor on face configurations as the splitting coordinate (the one
+route to 108 and 135 cells that three agents named independently); (2) the front's ruin curve beyond 54 cells, to
+see whether long loop² 12 tubes fall to about 0.195; (3) a potential certificate at block size 12 to 14 for the
+tube game, towards a six-neighbour face; (4) the Lean object for a hull face that IS the measured vessel (the
+"surround skin"), and λ < 1 for the deaf-killed chain.
+Left for the owner: an empty stray file `/overlap.log` at the filesystem root (an agent's mistyped redirect; a
+safety check refuses its removal to me); the unpacked RH archive, 1.9 GB, in the session scratchpad under `rh/`.
+The paragraphs below are older states and stand only where this one does not replace them.
+
+### State of 04:25 UTC 2026-12-02 (the plan of that morning)
 
 **A new blast is running, on the owner's word of 2026-12-02** (after sharing a formally verified proof of the
 Riemann Hypothesis made with Claude, `https://alpo.ge/remark.pdf`, whose Lean archive I downloaded and audited by
@@ -92,6 +125,13 @@ chain in Lean, `notes/skin.md`), `rh` (a map of the RH archive). Ids under "Sess
 **Owed when they return:** referees for every claimed proof and headline number (second wave, about 08:45–10:00),
 REPORT entry, block 8 scored, `check.sh --mathlib`, commits by path, push, a comment on PR 39, the owner; all before
 11:00 UTC. The paragraphs below are the state of 2026-11-24 and stand where today's do not replace them.
+
+**05:35 UTC, usage.** Fable 0.59 and all-model 0.31 at 05:30 (from 0.03 at 03:51): eight Fable xhigh agents burn
+about 40 Fable points an hour, three times my estimate. Opus agents do not count against the Fable window. So:
+`ffs`, `ffs2`, `ffsw` told to hand over by 05:45; `b2tube`, `b2drift` by 06:15; `b2free`, `four`, `leanskin` by
+06:20; each leaves "State and next steps" in its README. **Successors and referees run on Opus (xhigh)** in the same
+directories from the hand-backs until about 10:00 UTC; my own turns need the last few Fable points (I stop the
+blast at 0.95 on either reading). `rh` finished at 05:00 (three passes: `rh/README.md`, `rh/CORE.md`).
 
 ### State of 17:20 UTC 2026-11-24
 
@@ -229,6 +269,72 @@ product-kernel ones do not, because cells share coins).
   the PI once briefed an agent to redo what `rim/` had done.
 
 ## Session-private ids (valid only in this session; an agent resumed by id keeps its context)
+
+Blast of 2026-12-02 (Fable, xhigh; launched 04:12 UTC; all stop by 08:45 UTC, `rh` by 08:00; hand-backs of 25
+lines): ffs af2bc6dad3beceb41 · ffs2 a76574c982c525c87 · ffsw a08e3d24c45635c9d · b2tube a4c13cf123c954fda ·
+b2drift a975af69ce630657b · b2free aae28bc6513bae648 (I called it `b2glue` in State; its directory is `b2free`) ·
+four a39389159d4057615 · leanskin ad84369954ce09e69 · rh a42bd6219ccbe3132.
+Second wave (Opus, xhigh; successors continue in the same directories from the READMEs): ffsw-successor
+aea6ef5e9d371a9e8 (05:35, to 09:30) · ffs-successor a367fdd28473a513a (05:37, to 09:40: the trigger's anatomy and
+importance sampling over the coins) · ffs2-successor (05:45, to 09:40: the same on the second code) · ref-b2 (05:45,
+to 09:30: b2free's theorems, then b2tube's and b2drift's).
+05:35–05:45 hand-backs: `ffsw` (2093218): splitting gains nothing on wrapped faces (clones share their fate: boom
+then bust; coins cannot act for 1–2 generations); FOUR layers are NOT enough on the 63-cell wrapped face
+(+0.067 ± 0.009; five and six −0.006 ± 0.013); an immortal still life exists. `ffs` (3198e9c): forward flux valid at
+45, 63; 84 cells d = 4 18.153 ± 0.068; cannot reach 108; **a death starts with a one-generation fall made by the
+coins drawn 3–4 generations earlier (redraw test), and P(death | fall) hardly depends on size**. `ffs2` (c5b4a03):
+independent code; d = 4 −0.001 ± 0.006 at 45, +0.026 ± 0.020 at 63; same wall. `b2free` (3994c78): Theorems 1, 2
+(exponential lifetime of a line / a kagome row of gump's rule over coins, coin density ≥ 0.93 / 0.96), Corollary 7
+(finite-size criterion), Proposition 6 (no-go); at gump's densities these rows are subcritical.
+More ids (Opus): ffs2-successor aa242dbd4ada2f619 · ref-b2 ab384a1f29e8fd540 · leanskin-successor a3add3eca4adcf66e
+(to 09:40) · ref-skin a1ce8a8af15b48818 (to 08:30) · b2tube-successor a11d3a28397609cff (to 09:40: an unconditional
+tube theorem at some coin density by the exact game) · leanrow (05:50, to 09:40: b2free's Theorem 1 in Lean,
+`GumpMath/RowLife*.lean`).
+05:40–05:50: `leanskin` (0626f6d/d353469): skin chain through `Gump.step`; ∅ absorbing and dead face closed for
+every hull and wrapped face; **dominant λ = 1 for d ≥ 4 (a six-cell ring still life behind a firewall of three dead
+real layers)**; four certified rates. `b2tube` (ab57087): Theorem R (reduction of ln τ ≥ c·L on the tube (1,1),(0,L)
+to a finite game statement S, ε ≤ 0.09017), S measured only (0.035–0.044 at 96 cells), Proposition L (logarithmic,
+unconditional). Usage 05:42: Fable 0.67, all-model 0.35. Still on Fable to 06:15–06:20: `b2drift`, `four`. After
+them about 15 Fable points remain for one or two Fable agents to 08:00 (candidates: the price of the trigger as a
+relative entropy; why four = the firewall) and my own turns.
+05:50–06:00: `b2drift` (b195537): NOT proved; no-go theorems N1–N3 (return sets, local-frequency sets and product
+test functions cannot give an area law), reduction R with an absurd threshold, and **the sweep price: a tube's
+price per unit length = the Cramér–Lundberg root of its front, 0.699 ± 0.026 against 0.674–0.694 and 1.552 ± 0.042
+against 1.51–1.60 on two girths of the dice surrogate, nothing fitted**. Resumed on Fable to 07:40 to test it on
+gump's loop² 12 tubes (0.2016–0.2020 per cell) through the five-layer wrapped skin chain (`SWEEP.md`). `four`
+(416014e): the cliff is layer 3's own (one coin layer alone: +0.364, +0.227, +0.185, +0.0114, +0.003 for layers
+1–5 at 45 cells); texture out of step is worth nothing; four layers suffice by a near-cancellation (+0.0046 at 45);
+`Four.lean`; reading conjectured, a factor 12–16 unexplained; 25 of 50 forecast clauses true. Not the firewall.
+ref-four (Opus, to 09:15) started. Across four codes the d = 4 hull excess at 63 cells is about +0.02 ± 0.007:
+small, real, and not zero; use five or six layers where precision matters.
+More ids: ref-four af3ab5e4dd89d7d3b (Opus, to 09:15) · leanrow ab031a7172fe06e2c (Opus, to 09:40) · price
+a353e69778a610c5f (Fable, to 07:45: where the hull face's constant comes from; `research/blast/price/`).
+**ref-b2 back (1521a0d), about 06:15: no counterexample anywhere.** b2free's Theorems 1, 1′, 2, Corollary 7,
+Proposition 6 correct as stated (three defects of scope and wording: the L = 4 line is not realisable in the
+oracle's torus; "threshold between 0.66 and 0.70" is conjecture, not measurement; a wording in §0); b2tube's
+Theorem R, B, Lemma A, Proposition L and the successor's B* (threshold 1/9) correct; b2drift's N1–N3 and R correct
+(R given a quoted planar fact). The kagome row is not a hull face's edge row. A background loop (bntvwri32)
+snapshots and pushes every 20 s until about 07:55. Machine overloaded at 06:00 (load 24): agents told to cut back.
+
+**06:40 UTC: FABLE AT 0.94, all-model 0.53. I GO QUIET UNTIL THE RESET (11:00 UTC).** `b2drift` and `price` (the
+last Fable agents) stopped with TaskStop at 06:37; Opus successors continue in their directories. Every Opus agent
+is told to work until 11:05 and NOT to hand back before (each hand-back costs a Fable turn of mine): ffs-s, ffs2-s,
+ffsw-s, leanskin-s, ref-skin, b2tube-s, leanrow, ref-four, b2drift-s, price-s. Snapshot-and-push loop bhtplkze6 runs
+to about 08:38 (its end wakes me: restart it once, for two hours, and say nothing else).
+**After 11:00 UTC (new window; the standing rule returns: no big pushes):** read the hand-backs; one Opus integrator
+for REPORT.md, lean README, STATEMENTS, block 8 scores; `check.sh --mathlib --long`; a comment on PR 39; the owner.
+Results so far are summarised in my messages to the owner and in the lines above; nothing is in REPORT.md yet.
+
+**11:20 UTC, after the reset (new window, 0.01; standing rule: subagents, no big pushes).** All ten Opus agents
+handed back at 11:05. Final positions are in their READMEs; block 8 is scored in `PREDICTIONS.md`. Running now
+(Opus): integrator a0c74ef03c165fd04 (REPORT entry "The blast of 2026-12-02", short version, index, lean README,
+`check.sh --mathlib` and `--long`, `pi/COMMENT-DRAFT-1202.md`; two hours); ref-rowlife aea3ba264b4c63b9c (the row
+theorems in Lean, 90 minutes); ref-price aae06bf0515e691b3 (the constant's account and "the floor has no leverage",
+two hours). Snapshot loop bmbp0wfns to about 12:40.
+**Owed:** read the integrator's REPORT entry and comment draft; add the two referees' verdicts; post the comment on
+PR 39 (`gh api -X POST repos/kdbanman/gump-for-agents/issues/39/comments -F body=@…`); tell the owner. Withdrawn
+readings of mine that must not survive anywhere: "a fall is made by the coins / the price is a coin fluctuation";
+"four layers" on wrapped faces; "texture is worth nothing"; "the layer leads the face".
 
 Second-phase Lean agents (Opus): lean-thickness a4e16ed4e4f3a8c9b · lean-link a27ca9c827a98f418.
 

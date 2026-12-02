@@ -1,0 +1,7 @@
+ca45 + ca45b (45 cells, 3,000 deaths): the dying coins of the last k generations on independent living lanes, against fresh coins on the same lanes
+k  4: dying coins 40 of 1410483, fresh coins 42 of 1410483: ratio 0.95 +- 0.21
+k  8: dying coins 72 of 1408206, fresh coins 63 of 1408206: ratio 1.14 +- 0.20
+k 12: dying coins 78 of 1405949, fresh coins 76 of 1405949: ratio 1.03 +- 0.17
+k 16: dying coins 71 of 1403783, fresh coins 78 of 1403783: ratio 0.91 +- 0.15
+k 24: dying coins 87 of 1399388, fresh coins 64 of 1399388: ratio 1.36 +- 0.22
+pooled k >= 8: 308 against 281: ratio 1.096 +- 0.090

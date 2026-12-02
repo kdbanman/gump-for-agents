@@ -1,0 +1,14 @@
+SETUP R 13 NC 1386 face 84 D 4 real 1152 coins-read 207 coins-unread 27 seed 1312 gens 10000 reps 8 coin32 0 lookahead 8
+BIAS 0:0.50000 1:0.50000 2:0.50000 3:0.41500 4:0.41650 5:0.41560 6:0.41570 7:0.41570 8:0.41560 9:0.41650 10:0.41500 11:0.50000 12:0.50000 13:0.50000
+REP 0 expo 5017600 score 2.066600232e-02 lntau 19.3077 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 91254 cut_work 0 wgens 12358 worker_lanegens 6155694 loads 5738973 maxstack 804 secs 16.6
+LEVELS rep 0: 30:129348 27:129365 24:128841 21:133569 18:129037 15:132941 12:137252 9:245064 6:433741 3:84995 0:87287
+DFROM rep 0 (deaths by depth before the fatal step: count, share of the score): 11:91254:1.0000
+REP 1 expo 5017600 score 9.524695821e-02 lntau 17.7797 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 420578 cut_work 0 wgens 29562 worker_lanegens 15134016 loads 13514123 maxstack 813 secs 33.9
+LEVELS rep 1: 30:129254 27:129284 24:131205 21:133976 18:137378 15:145510 12:150178 9:483429 6:510098 3:748507 0:1444757
+DFROM rep 1 (deaths by depth before the fatal step: count, share of the score): 11:420578:1.0000
+REP 2 expo 5017395 score 6.935364897e-02 lntau 18.0970 deaths_main 1 lntau_brute 15.4284 any_main 1 deaths_work 306241 cut_work 0 wgens 17071 worker_lanegens 8695392 loads 7612237 maxstack 691 secs 21.0
+LEVELS rep 2: 30:129070 27:128604 24:128958 21:131871 18:132394 15:136385 12:109547 9:268288 6:226056 3:312951 0:596583
+DFROM rep 2 (deaths by depth before the fatal step: count, share of the score): 11:306242:1.0000
+REP 3 expo 5017600 score 2.542429648e-02 lntau 19.1005 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 112265 cut_work 0 wgens 13705 worker_lanegens 7010144 loads 6577062 maxstack 634 secs 17.9
+LEVELS rep 3: 30:129699 27:129798 24:128896 21:134012 18:133001 15:142849 12:142218 9:359471 6:252235 3:127747 0:183965
+DFROM rep 3 (deaths by depth before the fatal step: count, share of the score): 11:112265:1.0000

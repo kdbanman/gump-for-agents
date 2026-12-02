@@ -1,0 +1,21 @@
+FULL hull 1 1: 64 (x, w) pairs, 0 differ from oracle.step
+FULL torus 1 0 1 1: 512 (x, w) pairs, 64 differ from oracle.step
+FULL torus 1 0 1 2: 4096 (x, w) pairs, 800 differ from oracle.step
+FULL torus 1 0 1 3: 32768 (x, w) pairs, 9340 differ from oracle.step
+SAMP hull 3 1: 120 pairs (95 with y != x), 15 differ from oracle.step
+SAMP hull 3 2: 120 pairs (112 with y != x), 22 differ from oracle.step
+SAMP hull 5 1: 120 pairs (114 with y != x), 41 differ from oracle.step
+SAMP hull 5 4: 120 pairs (120 with y != x), 85 differ from oracle.step
+SAMP hull 7 2: 120 pairs (120 with y != x), 82 differ from oracle.step
+SAMP hull 9 4: 120 pairs (120 with y != x), 109 differ from oracle.step
+SAMP torus 1 0 1 4: 120 pairs (101 with y != x), 34 differ from oracle.step
+SAMP torus 2 0 2 1: 120 pairs (110 with y != x), 52 differ from oracle.step
+SAMP torus 1 1 3 2: 120 pairs (110 with y != x), 40 differ from oracle.step
+SAMP torus 3 2 2 2: 120 pairs (118 with y != x), 75 differ from oracle.step
+SAMP torus 2 1 3 3: 120 pairs (120 with y != x), 84 differ from oracle.step
+SAMP torus 4 3 2 1: 120 pairs (117 with y != x), 71 differ from oracle.step
+total: 38880 (x, w) pairs, 10914 differences
+
+real	1m29.680s
+user	0m27.596s
+sys	0m0.086s

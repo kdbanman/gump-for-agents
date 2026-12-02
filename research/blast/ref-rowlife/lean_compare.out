@@ -1,0 +1,17 @@
+lean line 1: real list equal True; coin list equal (order too) True; 12 neighbours through red equal as multisets (oracle offsets) True
+lean line 2: real list equal True; coin list equal (order too) True; 12 neighbours through red equal as multisets (oracle offsets) True
+lean line 3: real list equal True; coin list equal (order too) True; 12 neighbours through red equal as multisets (oracle offsets) True
+lean line 4: real list equal True; coin list equal (order too) True; 12 neighbours through red equal as multisets (oracle offsets) True
+lean line 5: real list equal True; coin list equal (order too) True; 12 neighbours through red equal as multisets (oracle offsets) True
+lean line 6: real list equal True; coin list equal (order too) True; 12 neighbours through red equal as multisets (oracle offsets) True
+lean row 1: real list equal True; coin list equal (order too) True; 12 neighbours through red equal as multisets (oracle offsets) True
+lean row 2: real list equal True; coin list equal (order too) True; 12 neighbours through red equal as multisets (oracle offsets) True
+lean row 3: real list equal True; coin list equal (order too) True; 12 neighbours through red equal as multisets (oracle offsets) True
+lean row 4: real list equal True; coin list equal (order too) True; 12 neighbours through red equal as multisets (oracle offsets) True
+lean BIAS [1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2] BIASR [1, 1, 2, 1, 2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 2]
+lean next table line 1: 2x8 entries; vs oracle.step 0 mismatches; vs closed form 0
+lean next table line 2: 4x64 entries; vs oracle.step 0 mismatches; vs closed form 0
+lean next table line 3: 8x512 entries; vs oracle.step 0 mismatches; vs closed form 0
+lean next table row 1: 4x32 entries; vs oracle.step 0 mismatches; vs closed form 0
+lean next table row 2: 16x1024 entries; vs oracle.step 0 mismatches; vs closed form 0
+LEAN COMPARISON PASS

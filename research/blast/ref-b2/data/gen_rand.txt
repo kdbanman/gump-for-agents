@@ -1,0 +1,8 @@
+rand L=12 t=6: 2000 random sequences, violations 0
+PASS
+rand L=16 t=8: 1000 random sequences, violations 0
+PASS
+rand L=20 t=10: 500 random sequences, violations 0
+PASS
+rand L=9 t=12: 1000 random sequences, violations 0
+PASS

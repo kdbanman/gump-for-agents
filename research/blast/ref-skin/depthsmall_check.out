@@ -1,0 +1,6 @@
+R=5 d=2: W1 cell (-1, 0, 4) in layer 1, real: True, born: True
+R=5 d=3: W1 cell (-2, 1, 2) in layer 2, real: True, born: True
+R=5 d=3: W2 cell (-1, 0, 4) in layer 1, born: True
+R=7 d=2: W1 cell (-1, 0, 6) in layer 1, real: True, born: True
+R=7 d=3: W1 cell (-2, 1, 4) in layer 2, real: True, born: True
+R=7 d=3: W2 cell (-1, 0, 6) in layer 1, born: True

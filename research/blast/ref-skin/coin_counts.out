@@ -1,0 +1,4 @@
+R=9 d=1: bottom real layer (45 cells) by number of coin neighbours: {2: 3, 3: 42}
+R=9 d=2: bottom real layer (45 cells) by number of coin neighbours: {2: 9, 3: 36}
+R=9 d=3: bottom real layer (54 cells) by number of coin neighbours: {2: 6, 3: 48}
+R=9 d=4: bottom real layer (54 cells) by number of coin neighbours: {2: 18, 3: 36}

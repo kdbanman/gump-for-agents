@@ -1,0 +1,36 @@
+ok   gump R=9 seed 101: 3 soups x 1200 generations equal oracle.step 
+ok   gump R=9 seed 202: 3 soups x 1200 generations equal oracle.step 
+ok   negative control RF_NEGCTL=1 must disagree with the oracle (first at lane 0 gen 1)
+ok   IMG 0-2:3-99 coin: Python step with the stated replacement gives rf's next state 
+ok   IMG 0-2:3-99 coin: coin images (512 lanes): bias |z|max 2.02; corr z time -0.33 cell -0.55 lane -0.96 real state +1.80 
+ok   IMG 0-2:3-99 coin: negative control, bias + 0.01 must fail (|z|min 5.9) 
+ok   IMG 0-2:3-99 coin: negative control, Python step with readers 0-1 must fail 
+ok   IMG 0-2:3-99 del:1: Python step with the stated replacement gives rf's next state 
+ok   IMG 0-2:3-99 del:1: images are the real states 1 generations before 
+ok   IMG 0-2:3-99 del:1: negative control, delay 2 must fail 
+ok   IMG 0-2:3-99 del:1: negative control, Python step with readers 0-1 must fail 
+ok   IMG 0-2:3-99 del:2: Python step with the stated replacement gives rf's next state 
+ok   IMG 0-2:3-99 del:2: images are the real states 2 generations before 
+ok   IMG 0-2:3-99 del:2: negative control, delay 3 must fail 
+ok   IMG 0-2:3-99 del:2: negative control, Python step with readers 0-1 must fail 
+ok   IMG 0-2:3-99 del:64: Python step with the stated replacement gives rf's next state 
+ok   IMG 0-2:3-99 del:64: images are the real states 64 generations before 
+ok   IMG 0-2:3-99 del:64: negative control, delay 65 must fail 
+ok   IMG 0-2:3-99 del:64: negative control, Python step with readers 0-1 must fail 
+ok   IMG 2-2:4-4 coin: Python step with the stated replacement gives rf's next state 
+ok   IMG 2-2:4-4 coin: coin images (512 lanes): bias |z|max 2.70; corr z time -0.26 cell -0.66 lane -0.34 real state -1.50 
+ok   IMG 2-2:4-4 coin: negative control, bias + 0.01 must fail (|z|min 5.2) 
+ok   IMG 2-2:4-4 coin: negative control, Python step with readers 2-3 must fail 
+ok   FULL 3-3: Python step with the stated replacement gives rf's next state 
+ok   FULL 3-3: replaced cells (lanes 0..2): bias z +0.17, corr z over time +0.93 
+ok   FULL 3-3: negative control, Python step with replaced set 4-4 must fail 
+ok   FULL 4-4: Python step with the stated replacement gives rf's next state 
+ok   FULL 4-4: replaced cells (lanes 0..2): bias z +0.16, corr z over time +0.81 
+ok   FULL 4-4: negative control, Python step with replaced set 5-5 must fail 
+ok   FULL 4-99: Python step with the stated replacement gives rf's next state 
+ok   FULL 4-99: replaced cells (lanes 0..2): bias z -0.55, corr z over time +0.83 
+ok   FULL 4-99: negative control, Python step with replaced set 5-100 must fail 
+ok   FULL 1-1: Python step with the stated replacement gives rf's next state 
+ok   FULL 1-1: replaced cells (lanes 0..2): bias z +0.17, corr z over time -1.04 
+ok   FULL 1-1: negative control, Python step with replaced set 2-2 must fail 
+VALIDATION PASSED

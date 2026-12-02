@@ -1,0 +1,14 @@
+DENSRUN R 15 NC 2064 face 108 seed 9004 gens 60000 expo 30617600 deaths 0 any 0 facemean 55.1955
+DENS 0 n 18 first 0.51675 second 0.51675 all 0.51675
+DENS 1 n 30 first 0.43197 second 0.43194 all 0.43196
+DENS 2 n 30 first 0.40808 second 0.40805 all 0.40807
+DENS 3 n 45 first 0.41510 second 0.41506 all 0.41508
+DENS 4 n 45 first 0.41642 second 0.41641 all 0.41642
+DENS 5 n 54 first 0.41557 second 0.41557 all 0.41557
+DENS 6 n 54 first 0.41567 second 0.41565 all 0.41566
+DENS 7 n 57 first 0.41563 second 0.41563 all 0.41563
+DENS 8 n 57 first 0.41564 second 0.41563 all 0.41563
+DENS 9 n 54 first 0.41567 second 0.41568 all 0.41567
+DENS 10 n 54 first 0.41556 second 0.41555 all 0.41556
+DENS 11 n 45 first 0.41641 second 0.41644 all 0.41643
+DENS 12 n 45 first 0.41509 second 0.41506 all 0.41507

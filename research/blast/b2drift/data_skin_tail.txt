@@ -1,0 +1,27 @@
+skin chain L=5 on (2,2),(0,160): 1500 replicas x 120 generations of a free front; speed 0.5180, variance per generation 0.2109 (lag 20)
+  lag  1: 178500 increments, mean 0.518 var 0.578; P(retreat >= g): 1: 5.53e-02  2: 8.95e-03  3: 1.41e-03  4: 3.53e-04  5: 7.28e-05; root of the sample moment 1.258
+          tail rate of the retreats (fit g >= 2): 1.582 per unit of s = 0.2636 per cell
+  lag  3: 58500 increments, mean 1.554 var 1.062; P(retreat >= g): 1: 2.42e-02  2: 5.57e-03  3: 1.25e-03  4: 2.74e-04; root of the sample moment 1.597
+          tail rate of the retreats (fit g >= 2): 1.507 per unit of s = 0.2512 per cell
+  lag  6: 28500 increments, mean 3.108 var 1.657; P(retreat >= g): 1: 7.02e-03  2: 1.86e-03  3: 6.67e-04  4: 2.46e-04; root of the sample moment 1.987
+          tail rate of the retreats (fit g >= 2): 1.012 per unit of s = 0.1687 per cell
+  lag 10: 16500 increments, mean 5.180 var 2.375; P(retreat >= g): 1: 1.64e-03  2: 4.85e-04; root of the sample moment 2.945
+  lag 20: 7500 increments, mean 10.368 var 4.139; P(retreat >= g): ; root of the sample moment nan
+skin chain L=5 on (2,2),(0,160): 1500 replicas x 120 generations of a free front; speed 0.5191, variance per generation 0.2116 (lag 20)
+  lag  1: 178500 increments, mean 0.519 var 0.582; P(retreat >= g): 1: 5.55e-02  2: 9.15e-03  3: 1.42e-03  4: 4.03e-04  5: 1.18e-04  6: 4.48e-05; root of the sample moment 1.198
+          tail rate of the retreats (fit g >= 2): 1.313 per unit of s = 0.2188 per cell
+  lag  3: 58500 increments, mean 1.558 var 1.077; P(retreat >= g): 1: 2.53e-02  2: 5.28e-03  3: 1.47e-03  4: 5.81e-04  5: 2.39e-04  6: 8.55e-05; root of the sample moment 1.298
+          tail rate of the retreats (fit g >= 2): 1.006 per unit of s = 0.1677 per cell
+  lag  6: 28500 increments, mean 3.117 var 1.655; P(retreat >= g): 1: 7.02e-03  2: 2.14e-03  3: 9.12e-04  4: 3.86e-04; root of the sample moment 1.408
+          tail rate of the retreats (fit g >= 2): 0.856 per unit of s = 0.1427 per cell
+  lag 10: 16500 increments, mean 5.193 var 2.374; P(retreat >= g): 1: 2.12e-03  2: 5.45e-04  3: 3.03e-04; root of the sample moment 2.196
+  lag 20: 7500 increments, mean 10.398 var 4.248; P(retreat >= g): ; root of the sample moment 4.453
+skin chain L=5 on (2,2),(0,160): 1500 replicas x 120 generations of a free front; speed 0.5192, variance per generation 0.2147 (lag 20)
+  lag  1: 178500 increments, mean 0.519 var 0.588; P(retreat >= g): 1: 5.60e-02  2: 9.58e-03  3: 1.57e-03  4: 5.04e-04  5: 1.23e-04  6: 3.36e-05; root of the sample moment 1.188
+          tail rate of the retreats (fit g >= 2): 1.385 per unit of s = 0.2308 per cell
+  lag  3: 58500 increments, mean 1.557 var 1.096; P(retreat >= g): 1: 2.60e-02  2: 5.93e-03  3: 1.50e-03  4: 4.79e-04  5: 1.71e-04; root of the sample moment 1.488
+          tail rate of the retreats (fit g >= 2): 1.179 per unit of s = 0.1964 per cell
+  lag  6: 28500 increments, mean 3.115 var 1.687; P(retreat >= g): 1: 7.30e-03  2: 2.18e-03  3: 8.77e-04  4: 1.75e-04; root of the sample moment 1.607
+          tail rate of the retreats (fit g >= 2): 1.259 per unit of s = 0.2098 per cell
+  lag 10: 16500 increments, mean 5.194 var 2.445; P(retreat >= g): 1: 1.88e-03  2: 7.88e-04; root of the sample moment 2.905
+  lag 20: 7500 increments, mean 10.384 var 4.345; P(retreat >= g): ; root of the sample moment nan

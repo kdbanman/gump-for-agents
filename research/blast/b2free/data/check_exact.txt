@@ -1,0 +1,9 @@
+eps=1/5 L=3: max_t P_full(T=t) = 8.000000e-03 (exact, t=1); delta_1 = 5.600000e-02; ratio 0.1429
+eps=1/5 L=4: max_t P_full(T=t) = 1.769734e-03 (exact, t=3); delta_1 = 2.720000e-02; ratio 0.0651
+eps=1/5 L=5: max_t P_full(T=t) = 4.149352e-04 (exact, t=5); delta_1 = 1.312000e-02; ratio 0.0316
+eps=1/5 L=6: max_t P_full(T=t) = 1.015138e-04 (exact, t=7); delta_1 = 6.208000e-03; ratio 0.0164
+eps=1/10 L=3: max_t P_full(T=t) = 1.000000e-03 (exact, t=1); delta_1 = 2.263158e-03; ratio 0.4419
+eps=1/10 L=4: max_t P_full(T=t) = 1.032952e-04 (exact, t=3); delta_1 = 4.368421e-04; ratio 0.2365
+eps=1/10 L=5: max_t P_full(T=t) = 1.084966e-05 (exact, t=4); delta_1 = 9.421053e-05; ratio 0.1152
+eps=1/10 L=6: max_t P_full(T=t) = 1.156926e-06 (exact, t=6); delta_1 = 2.121053e-05; ratio 0.0545
+PASS (largest ratio 0.4419)

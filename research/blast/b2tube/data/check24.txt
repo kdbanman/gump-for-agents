@@ -1,0 +1,5 @@
+# python3 check24.py 3
+state 3539661: direct 0.500681761338  gamec 0.500681761338
+state 8289118: direct 0.502367950077  gamec 0.502367950077
+state 6488334: direct 0.505068383330  gamec 0.505068383330
+24-cell girth-one segment, 3 random states, all 32 outside patterns: largest |direct - gamec| = 5.55e-16

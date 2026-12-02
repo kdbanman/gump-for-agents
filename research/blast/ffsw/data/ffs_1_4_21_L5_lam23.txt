@@ -1,0 +1,24 @@
+FFS 1 4 21 A 63 L 5 biases 0.40576 0.43457 seed 1 reps 8 G0 400000 M 100000 pilot_mu 32.602 pilot_sd 4.944 lamA 28 lam0 23 dlam 2 stages 12
+  basin: exposure 2.0472e+08 crossings 4841741 stored 400000 deaths 399 flux 2.365053e-02
+  stage  0 lam  23.00 ->  21.00 pool  400000 P 0.43441 cum_lnP   -0.8338 dur_succ    0.38 dur_fail    2.65 mean_time_since_lam0     0.21 roots 38519
+  stage  1 lam  21.00 ->  19.00 pool   43441 P 0.41647 cum_lnP   -1.7097 dur_succ    0.50 dur_fail    3.12 mean_time_since_lam0     0.49 roots 14853
+  stage  2 lam  19.00 ->  17.00 pool   41647 P 0.40046 cum_lnP   -2.6248 dur_succ    0.56 dur_fail    3.63 mean_time_since_lam0     0.81 roots 6217
+  stage  3 lam  17.00 ->  15.00 pool   40046 P 0.39498 cum_lnP   -3.5538 dur_succ    0.68 dur_fail    4.17 mean_time_since_lam0     1.15 roots 2779
+  stage  4 lam  15.00 ->  13.00 pool   39498 P 0.42371 cum_lnP   -4.4125 dur_succ    0.65 dur_fail    4.67 mean_time_since_lam0     1.42 roots 1439
+  stage  5 lam  13.00 ->  11.00 pool   42371 P 0.43042 cum_lnP   -5.2555 dur_succ    0.76 dur_fail    5.22 mean_time_since_lam0     1.63 roots 794
+  stage  6 lam  11.00 ->   9.00 pool   43042 P 0.45669 cum_lnP   -6.0392 dur_succ    0.97 dur_fail    5.81 mean_time_since_lam0     1.88 roots 463
+  stage  7 lam   9.00 ->   7.00 pool   45669 P 0.44140 cum_lnP   -6.8570 dur_succ    0.94 dur_fail    6.47 mean_time_since_lam0     2.15 roots 297
+  stage  8 lam   7.00 ->   5.00 pool   44140 P 0.41991 cum_lnP   -7.7247 dur_succ    0.86 dur_fail    7.33 mean_time_since_lam0     2.45 roots 206
+  stage  9 lam   5.00 ->   3.00 pool   41991 P 0.44721 cum_lnP   -8.5295 dur_succ    1.57 dur_fail    8.48 mean_time_since_lam0     3.07 roots 155
+  stage 10 lam   3.00 ->   1.00 pool   44721 P 0.53953 cum_lnP   -9.1465 dur_succ    1.97 dur_fail    9.99 mean_time_since_lam0     4.16 roots 137
+  stage 11 lam   1.00 ->   0.00 pool   53953 P 0.85224 cum_lnP   -9.3064 dur_succ    2.07 dur_fail   11.88 mean_time_since_lam0     5.57 roots 134
+  lane-generations in trials 4.1963e+06
+REP 0 seed 1 flux 2.365053e-02 lntau 13.05078
+REP 1 seed 1000004 flux 2.363017e-02 lntau 13.10959
+REP 2 seed 2000007 flux 2.365164e-02 lntau 13.42303
+REP 3 seed 3000010 flux 2.362875e-02 lntau 13.32674
+REP 4 seed 4000013 flux 2.364513e-02 lntau 13.14726
+REP 5 seed 5000016 flux 2.364926e-02 lntau 13.04511
+REP 6 seed 6000019 flux 2.365151e-02 lntau 13.24719
+REP 7 seed 7000022 flux 2.365719e-02 lntau 12.77177
+RESULT 1 4 21 A 63 L 5 reps 8 finite 8 mean_lntau 13.14018 sd_rep 0.20000 sem 0.07071 | ln_tau_of_mean_rate 13.12226 +- 0.07372

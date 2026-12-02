@@ -1,0 +1,20 @@
+FFSLOOK 1 4 21 A 63 L 5 biases 0.40576 0.43457 seed 11 reps 8 G0 400000 M 100000 LAMA 22 LAM0 14 DLAM 2 LK 6 stages 8
+  basin: exposure 2.0472e+08 crossings 345226 stored 345226 deaths 408 flux 1.686346e-03
+  stage  0 lam  14.00 ->  12.00 pool  345226 P 0.41192 cum_lnP   -0.8869 dur_succ    0.20 dur_fail    2.89 mean_time_since_lam0     0.20 roots 36322
+  stage  1 lam  12.00 ->  10.00 pool   41192 P 0.42011 cum_lnP   -1.7542 dur_succ    0.21 dur_fail    3.45 mean_time_since_lam0     0.39 roots 16042
+  stage  2 lam  10.00 ->   8.00 pool   42011 P 0.41814 cum_lnP   -2.6261 dur_succ    0.24 dur_fail    4.13 mean_time_since_lam0     0.60 roots 8535
+  stage  3 lam   8.00 ->   6.00 pool   41814 P 0.41721 cum_lnP   -3.5003 dur_succ    0.24 dur_fail    4.79 mean_time_since_lam0     0.80 roots 5040
+  stage  4 lam   6.00 ->   4.00 pool   41721 P 0.41340 cum_lnP   -4.3836 dur_succ    0.31 dur_fail    5.59 mean_time_since_lam0     1.10 roots 3326
+  stage  5 lam   4.00 ->   2.00 pool   41340 P 0.43249 cum_lnP   -5.2218 dur_succ    0.38 dur_fail    6.64 mean_time_since_lam0     1.51 roots 2483
+  stage  6 lam   2.00 ->   0.00 pool   43249 P 0.48107 cum_lnP   -5.9535 dur_succ    0.61 dur_fail    7.18 mean_time_since_lam0     2.38 roots 2144
+  stage  7 lam   0.00 ->  -1.00 pool   48107 P 0.43714 cum_lnP   -6.7810 dur_succ    5.08 dur_fail    9.13 mean_time_since_lam0     8.15 roots 1936
+  particle-generations in trials 2.7982e+06 (each costs 1 + LK = 7 steps); trials ended by the time limit so far 0
+REP 0 seed 11 flux 1.686346e-03 lntau 13.16624
+REP 1 seed 1000014 flux 1.687072e-03 lntau 13.19185
+REP 2 seed 2000017 flux 1.682155e-03 lntau 13.13627
+REP 3 seed 3000020 flux 1.683021e-03 lntau 13.20340
+REP 4 seed 4000023 flux 1.690563e-03 lntau 13.11883
+REP 5 seed 5000026 flux 1.681199e-03 lntau 13.12905
+REP 6 seed 6000029 flux 1.685682e-03 lntau 13.13286
+REP 7 seed 7000032 flux 1.683176e-03 lntau 13.10798
+RESULT 1 4 21 A 63 L 5 reps 8 finite 8 mean_lntau 13.14831 sd_rep 0.03485 sem 0.01232 | ln_tau_of_mean_rate 13.14778 +- 0.01221

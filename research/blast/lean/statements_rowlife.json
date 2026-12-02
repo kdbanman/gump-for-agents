@@ -1,0 +1,402 @@
+[
+ {
+  "section": "The line face: exponential lifetime of gump's rule over coins, machine-checked (research/blast/b2free/PROOF.md, Theorem 1; mathlib/GumpMath/RowLife*.lean)",
+  "rows": [
+   [
+    "line_step",
+    "PROOF.md §1, Lemma 1: under gump's rule the next state of the line is x'_j = 1 iff x[j−1] + x[j] + x[j+1] + b_j ≥ 4, b_j the number of live cells beneath p_j.",
+    "Proved against `Gump.step` itself, for every L ≥ 1 (the paper takes L ≥ 3). The realisation is the skin `line L`: the configuration of the whole lattice periodic under the one translation (0, 2L, −2L) (the one-period quotient), real cells p_0 … p_{L−1}, coins the 3L cells beneath (reduced), every other point dead. It is NOT the oracle's array torus H = 2L: the paper's referee found that at L = 4 the array torus H = 8 puts a coin above each line cell (ref-b2/REVIEW.md), and nothing here is about array tori."
+   ],
+   [
+    "line_cfg_periodic",
+    "ref-b2/REVIEW.md F1 repair: the line is realised in the quotient of the lattice by the single period (0, 2L, −2L).",
+    "The skin's configuration of the whole lattice repeats under (0, 2L, −2L) at every point; `row_cfg_periodic` the same for the row under (2N, −2N, 0). So `next` is `Gump.step` on a periodic configuration of the infinite lattice."
+   ],
+   [
+    "dry_stays",
+    "PROOF.md §1 (D): if X_{t−1} vanishes on {j−1, j, j+1} then X_t(j) = 0.",
+    "Same, for every coin pattern."
+   ],
+   [
+    "open_lives",
+    "PROOF.md §1 (O): if (j, t) is open and X_{t−1} does not vanish on {j−1, j, j+1} then X_t(j) = 1.",
+    "Same."
+   ],
+   [
+    "weight_heads",
+    "PROOF.md §1: the sites are independent, each open with probability q = ρ1²ρ2.",
+    "The probability that every cell of a set A has its three coins heads is q^|A|, from the skin's product weights (`Skin.weight`)."
+   ],
+   [
+    "dead_set_le",
+    "PROOF.md §2 (1) with Lemma 3's P(all of S closed) = ε^|S|: the sites of the line that must be closed have probability ε^|S|.",
+    "Stated as used: from any state x and any set S of cells each with a live cell in its closed neighbourhood, P(every cell of S dead next) ≤ ε^|S|, ε = 1 − ρ1²ρ2."
+   ],
+   [
+    "lifetime_le",
+    "PROOF.md Theorem 1′ (iii): for every quasi-stationary pair, 1 − λ ≥ β^L, i.e. ln τ ≤ L ln(1/β).",
+    "Same, for every quasi-stationary law of `(line L).killed (bias ρ1 ρ2) L` (killed when all L cells are dead), with τ = E_μ T = the library's `lifetime`; β = (1−ρ1)²(1−ρ2) > 0 assumed."
+   ],
+   [
+    "pal",
+    "PROOF.md Lemma 2 (a), (b) and the encoding of §3, at one node: a gap is its own (closed) sites and the interiors of its parents, interiors separated by at least three own sites.",
+    "Restated as a scanning lemma about one state y and one segment whose two neighbouring sites are outside E(y): ε^(own sites) ≤ the sum over shapes of the segment (`shapesF`) of ε^(own) × Π 1{parent is a maximal gap of y}. No genealogy tree is built: the induction is over time (`bound_all`)."
+   ],
+   [
+    "maxgap_overlap",
+    "PROOF.md Lemma 2 (c): own sites of different nodes are different sites (distinct gaps are disjoint).",
+    "Two maximal gaps of one state that share a site are the same arc."
+   ],
+   [
+    "one_step",
+    "PROOF.md §2 (1) for a family of gaps: E(G_{t−1}) ⊂ G_t and every site of G_t ∖ E(G_{t−1}) is closed.",
+    "From a fixed state y, for a list of pairwise disjoint arcs: P(all are maximal gaps next) ≤ Π (shape sums in y). Abstract: any kernel with (D) and (H)."
+   ],
+   [
+    "bound_all",
+    "PROOF.md Lemma 3 below the root (with the weights W_d of §3): the probability that the genealogy of a gap has a given shape is bounded by its weight.",
+    "Proved as an induction over time on families: from x₀ all alive, for every s and every list Γ of distinct arcs, P(every arc of Γ is a maximal gap at time s) ≤ Π W_s(|γ|), W_0 = 0, W_{s+1} = the shape sum with weights W_s (`Wseq`). This replaces the paper's union bound over genealogy encodings; it uses the Markov property one step at a time (matrix powers), no path space."
+   ],
+   [
+    "root_le",
+    "PROOF.md Lemma 3, the root: either no parent (ε^L) or a chosen first parent read from its interior (L choices).",
+    "Different root: the ring is cut at a site b outside E(y) (one exists when y has a live cell), giving P(all dead next) ≤ ε·Σ_b (shape sum of the L − 1 sites after b). This costs a constant: ε·L·W(L−1) instead of ε^L + L z^{−L} κf/(1 − κf)."
+   ],
+   [
+    "death_le",
+    "PROOF.md Proposition 2: from the full line, P(T = t) ≤ δ₁ for every t.",
+    "With δ = ε·L·W_{t+1}(L − 1) (abstract ring process with (D) and (H)); P(T = t + 1) is written as P(alive at t, all dead at t + 1) with the unkilled kernel's powers."
+   ],
+   [
+    "Wseq_gf",
+    "PROOF.md Lemma 4 (certificate): if Ψ(f) ≤ f then F_d(z) ≤ f for every d.",
+    "Same certificate condition in the form (1 + Q(1 + u + u²))/(1 − u − Qu³) ≤ 1 + f, u = εz, Q = f/z² (algebraically the paper's Ψ(f) ≤ f), for the partial sums Σ_{1 ≤ m ≤ N} W_s(m) z^m, every s and N. Proof by partial sums and a self-bounding inequality, no power series."
+   ],
+   [
+    "line_hyps",
+    "PROOF.md §1: (D) and the independence of the sites hold for the line.",
+    "(D) and (H) for the line skin's kernel `PL` read on ℤ/L (`liveL`), from `dry_stays`, `dead_set_le`."
+   ],
+   [
+    "line_peierls",
+    "PROOF.md Theorem 1: from the full line P(T = t) ≤ (2ε)^L (1 + L/4) for every t ≥ 1, if ρ1²ρ2 ≥ 4/5.",
+    "Weaker constant: P(alive at t, dead at t + 1) ≤ (5/2)·L·(2ε)^L for every t, every L ≥ 2, 4/5 ≤ ρ1²ρ2 < 1 (same rate 2ε; the factor (5/2)L replaces (1 + L/4) because of the root cut, `root_le`)."
+   ],
+   [
+    "dead_le",
+    "PROOF.md Theorem 1′ (i): from the full line P(T ≤ n) ≤ n δ₁.",
+    "P(the line is dead at generation n) ≤ n·(5/2)·L·(2ε)^L (the dead line is absorbing: `dead_stays`)."
+   ],
+   [
+    "reach_full",
+    "PROOF.md Lemma 5 (b): from every x ≠ ∅, P_x(X_{s₀} = full) ≥ q^{s₀ L}, s₀ = ⌊L/2⌋.",
+    "Same (all coins heads for ⌊L/2⌋ generations spreads any live cell over the ring)."
+   ],
+   [
+    "killed_pow",
+    "(implicit in PROOF.md §4) the killed kernel Q is P on the non-empty states.",
+    "The powers of `(line L).killed` equal those of the line kernel on living states."
+   ],
+   [
+    "lam_pow_ge",
+    "PROOF.md Theorem 1′ (ii), first display: λ^{s₀+n} ≥ Σ_x μ(x) P_x(X_{s₀} = full) P_full(T > n).",
+    "λ^{⌊L/2⌋ + n} ≥ q^{L⌊L/2⌋}·(1 − P_full(dead at n)), every quasi-stationary law."
+   ],
+   [
+    "lntau_ge",
+    "PROOF.md Theorem 1, lower bound: L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ for every L ≥ 3.",
+    "For every L ≥ 5 (needed for (5/2)L(2/5)^L ≤ 1/4): L·ln(1/(2ε)) − ln((5/2)L) − ln(4 ln 2 + 4⌊L/2⌋L ln(1/q)) ≤ ln τ, every quasi-stationary law, 4/5 ≤ ρ1²ρ2, ρ1, ρ2 < 1. The second term is worse than the paper's by at most ln 10; the third is at least as good (4⌊L/2⌋L ≤ 2L²)."
+   ],
+   [
+    "line_lifetime",
+    "PROOF.md Theorem 1: both bounds, and 0 < ln(1/(2ε)) ≤ liminf ln τ/L ≤ limsup ln τ/L ≤ ln(1/β): the lifetime is exponential in the size of the face.",
+    "Both bounds for every quasi-stationary law, with existence of a dominant one (`IsDominantQSD`). The liminf/limsup statement is not written as a limit; it follows from the two bounds."
+   ],
+   [
+    "root2_le",
+    "PROOF.md Lemma 3, the root: P(T = t) ≤ ε^L + L·Σ_{r ≥ 1} Σ Π ε^{c_i} W(ℓ_i + 2) (no parent, or a chosen first parent read from the start of its interior).",
+    "Same reading of the ring: from a state y with a live cell, the ring is read from the start a of a run of inE y; the parent (a − 1, ℓ + 2) is a maximal gap of y, the three sites after the run and the three before a are own sites, and the L − ℓ − 6 sites between are a segment for `pal`. Bounds P(all dead next) by ε^L + Σ_a Σ_{i < L−3} (value of `rootTerms ε a i` in y). Sharper than the paper's sum in one respect: the last parent is followed by at least three own sites by construction, and the length of the part after the first parent is fixed (not summed over)."
+   ],
+   [
+    "death2_le",
+    "PROOF.md Lemma 3 with the root, every t.",
+    "P(alive at t, dead at t + 1) ≤ ε^L + L·Σ_{i < L−3} W_t(i + 3)·rootW_t(i) (abstract ring process with (D), (H))."
+   ],
+   [
+    "death2_gf",
+    "PROOF.md Proposition 2: the coefficient of z^L is at most z^{−L} times the value of the series.",
+    "(Σ_{i < L−3} W_t(i + 3)·rootW_t(i))·z^L ≤ (f/z²)·max(u³, u⁶(1 + f)) under the certificate; at (1/(2ε), 5) this is 20ε²/8 (the paper's κf/(1 − κf) = 5ε²/(1 − 5ε²) is larger)."
+   ],
+   [
+    "line_peierls2",
+    "PROOF.md Corollary 3 / Theorem 1: from the full line P(T = t) ≤ (2ε)^L (1 + L/4) for every t ≥ 1, if ρ1²ρ2 ≥ 4/5.",
+    "Same, for every L ≥ 1 (P(alive at t, dead at t + 1) with the line kernel's powers; 4/5 ≤ ρ1²ρ2 < 1). The proof gives the stronger ε^L + (5/2)ε²·L·(2ε)^L."
+   ],
+   [
+    "dead_le2",
+    "PROOF.md Theorem 1′ (i): P(T ≤ n) ≤ nδ₁.",
+    "P_full(dead at n) ≤ n·(2ε)^L·(1 + L/4)."
+   ],
+   [
+    "lntau_of_dead",
+    "PROOF.md Theorem 1′ (ii): if δ₁ ≤ 1/4 then ln τ ≥ ln(1/δ₁) − ln(4 ln 2 + 4 s₀ L ln(1/q)).",
+    "Same, for any δ ∈ (0, 1/4] with P_full(dead at n) ≤ nδ for all n, every quasi-stationary law (ρ1, ρ2 < 1, q > 0)."
+   ],
+   [
+    "lntau_paper",
+    "PROOF.md Theorem 1: if ρ1²ρ2 ≥ 4/5 then for every L ≥ 3, L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(Λ_L) ≤ L·ln(1/β).",
+    "**Same statement for rational densities only** (ρ1, ρ2 are rationals in `SkinDef.lean`; the paper's own example ρ = (4/5)^{1/3} is irrational and is not covered; `ref-rowlife` D1), for every quasi-stationary law of the line killed at its death, with ρ1, ρ2 < 1 (β > 0; the paper takes 0 < ρ < 1), plus existence of a dominant law. τ = E_μ T. The realisation is the one-period quotient (see `line_step`)."
+   ],
+   [
+    "cert_mono",
+    "(implicit in PROOF.md Theorem 1′: a certificate for ε works for smaller ε.)",
+    "A certificate (z, f) at ε₀ is one at every ε ∈ [0, ε₀]."
+   ],
+   [
+    "line_peierls_cert",
+    "PROOF.md Theorem 1′ / Proposition 2 with a certificate (z, f) of Lemma 4: P(T = t) ≤ δ₁ = ε^L + L z^{−L} κf/(1 − κf).",
+    "With this file's certificate condition (algebraically the paper's Ψ(f) ≤ f): P(alive at t, dead at t + 1) ≤ z^{−L}(u₀^L + L·(f/z²)·max(u₀³, u₀⁶(1 + f))), u₀ = ε₀z, for every ε ≤ ε₀ and L ≥ 1."
+   ],
+   [
+    "lntau_cert",
+    "PROOF.md Theorem 1′ (ii): ln τ ≥ L ln z − ln(L κf/(1−κf) + u^L) − ln(4 ln 2 + 2L² ln(1/q)).",
+    "Same form with this file's δ: L·ln z − ln(u₀^L + L·Q·M₀) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ, if δ ≤ 1/4, every quasi-stationary law."
+   ],
+   [
+    "lntau_tenth",
+    "PROOF.md Theorem 1′: certificates checked in exact arithmetic give the rate ln z = 2.067 at ε = 1/10.",
+    "The instance (z, f) = (79/10, 9) at ε₀ = 1/10: for ρ1²ρ2 ≥ 9/10 and every L ≥ 1, ln τ ≥ L·ln(7.9) − ln((0.79)^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)). ln 7.9 = 2.0669. The other rates of the paper are instantiated by `lntau_3_20`, `lntau_1_20`, `lntau_1_50`, `lntau_1_100` (1.504, 2.885, 3.870, 4.575; two slightly below the paper's 2.888 and 4.585, from coarser certificates); `python3` search over this condition reproduces them to the third digit (notes/rowlife.md)."
+   ],
+   [
+    "lntau_simple",
+    "PROOF.md Theorem 1, 'in particular': ln τ(Λ_L) ≥ 0.916·L − 3 ln L − 2 at ε = 1/5 (ln(1 + L/4) + ln(2.78 + 0.447L²) ≤ 3 ln L + 2 for L ≥ 3).",
+    "Stronger in form: L·ln(1/(2ε)) − 3 ln L − 2 ≤ ln τ ≤ L·ln(1/β) for every ε ≤ 1/5, every L ≥ 3, every quasi-stationary law (at ε = 1/5, ln(1/(2ε)) = ln(5/2) = 0.9163)."
+   ],
+   [
+    "lntau_rate",
+    "PROOF.md Theorem 1: 0 < ln(1/(2ε)) ≤ liminf ln τ/L: the lifetime is exponential in the size of the face.",
+    "As an explicit limit statement: for every η > 0 there is L₀ with ln τ ≥ (ln(1/(2ε)) − η)·L for all L ≥ L₀ and all quasi-stationary laws (L₀ > 144/η² + 4/η + 3). The limsup ≤ ln(1/β) half is `lntau_simple`'s upper bound."
+   ],
+   [
+    "full_to_all",
+    "PROOF.md Lemma 5 (a): from the full line every state has positive one-step probability.",
+    "Same, for 0 < ρ1, ρ2 < 1 (coin 3i heads iff the target cell i is alive, all other coins tails)."
+   ],
+   [
+    "line_qsd_unique",
+    "PROOF.md §4: the killed kernel is irreducible and aperiodic, so there is exactly one quasi-stationary law μ, and it charges every non-empty state (Darroch and Seneta; in this repository `KilledChain.one_class`).",
+    "Same, for 0 < ρ1, ρ2 < 1: exactly one quasi-stationary law (the λ > 0 of `one_class` is shown for every law: all coins heads keeps a live cell), positive on every living state. The bounds of `lntau_paper` do not need it."
+   ],
+   [
+    "lntau_wide",
+    "ref-b2/REVIEW.md (remark; F-R1): the certificate works for ε ≤ u(1 − u)/(1 + u²), i.e. up to ε = (√2 − 1)/2 ≈ 0.2071; the line is supercritical for ρ1²ρ2 > 0.79289.",
+    "For ρ1²ρ2 ≥ 793/1000 (ε ≤ 0.207) and every L ≥ 1: ln τ ≥ L·ln 2 − ln((207/500)^L + L·(9/8)·max((207/500)³, (207/500)⁶·(11/2))) − ln(4 ln 2 + 2L² ln(1/q)); certificate (z, f) = (2, 9/2) at ε₀ = 207/1000. Beyond the paper's 4/5; not the referee's full range (0.79289)."
+   ],
+   [
+    "lntau_inst",
+    "PROOF.md Theorem 1′ with a certificate checked in exact arithmetic.",
+    "`lntau_cert` with δ ≤ 1/4 reduced to two linear checks on the numbers (`delta_le`, Bernoulli), every L ≥ 1."
+   ],
+   [
+    "lntau_3_20",
+    "PROOF.md Theorem 1′: rate ln z = 1.504 at ε = 3/20.",
+    "Same rate (ln 4.5 = 1.5041), certificate (9/2, 289/50), every L ≥ 1, ρ1²ρ2 ≥ 17/20."
+   ],
+   [
+    "lntau_1_20",
+    "PROOF.md Theorem 1′: rate 2.888 at ε = 1/20.",
+    "Rate ln 17.9 = 2.8848 (slightly below the paper's 2.888: a coarser certificate), (179/10, 721/50), every L ≥ 1, ρ1²ρ2 ≥ 19/20."
+   ],
+   [
+    "lntau_1_100",
+    "PROOF.md Theorem 1′: rate 4.585 at ε = 1/100.",
+    "Rate ln 97 = 4.5747 (below the paper's 4.585: this file's certificate condition does not reach it on the grid searched), (97, 747/20), every L ≥ 1, ρ1²ρ2 ≥ 99/100."
+   ],
+   [
+    "lntau_1_50",
+    "PROOF.md Theorem 1′: rate 3.870 at ε = 1/50.",
+    "Same rate (ln 47.95 = 3.8702), certificate (959/20, 199/5), every L ≥ 1, ρ1²ρ2 ≥ 49/50."
+   ],
+   [
+    "surv_full_le",
+    "(used for E T < ∞) from every non-empty state the line dies next with probability ≥ β^L.",
+    "P_full(T > t) ≤ (1 − β^L)^t, the survival of the killed chain from the point mass at the full line."
+   ],
+   [
+    "ET_full_ge",
+    "PROOF.md Theorem 1: from the full line … E T ≥ (2ε)^{−L}/(8(1 + L/4)).",
+    "Same, for every L ≥ 3, 0 ≤ ρ1, ρ2 < 1, ρ1²ρ2 ≥ 4/5; E_full T is the killed chain's `lifetime` of the point mass at the full line (Σ_t P_full(T > t), summable by `surv_full_le`)."
+   ],
+   [
+    "line_next_testBit",
+    "PROOF.md Lemma 1, for the chain's next state.",
+    "`line_step` read through `Skin.next` (bit i of the next state)."
+   ],
+   [
+    "P_empty_ge",
+    "PROOF.md Theorem 1′ (iii): whatever the state, a cell is dead next when b = 0, so P(x, ∅) ≥ β^L.",
+    "Same: P(x, ∅) ≥ ((1 − ρ1)²(1 − ρ2))^L from every state (the all-tails coin pattern)."
+   ],
+   [
+    "Wseq_le",
+    "PROOF.md Lemma 4 consequence: W_d(m) ≤ f z^{−m}.",
+    "W_s(m + 1)·z^{m+1} ≤ f for every s, m, under the certificate."
+   ],
+   [
+    "line_death_le",
+    "PROOF.md Proposition 2 for the line, before the certificate.",
+    "P(alive at t, dead at t + 1) ≤ ε·L·W_{t+1}(L − 1) (the first, crude root)."
+   ],
+   [
+    "log_terms_le",
+    "PROOF.md §5: ln(1 + L/4) + ln(2.78 + 0.447 L²) ≤ 3 ln L + 2 for L ≥ 3.",
+    "Same inequality with ln(1/q) ≤ 1/4 (q ≥ 4/5) in place of 0.2231: (1 + L/4)(4 ln 2 + 2L² ln(1/q)) ≤ e²L³."
+   ],
+   [
+    "delta_le",
+    "(arithmetic for Theorem 1′) δ₁ ≤ 1/4.",
+    "(u^L + L c)/z^L ≤ 1/4 for every L ≥ 1 when 4u + 4c ≤ z and 4c ≤ z − 1 (Bernoulli)."
+   ],
+   [
+    "surv_full_eq",
+    "(definitions) P_full(T > t) = 1 − P_full(T ≤ t).",
+    "The killed chain's survival from the point mass at the full line is 1 − P_full(dead at t)."
+   ]
+  ]
+ },
+ {
+  "section": "The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)",
+  "rows": [
+   [
+    "row_step_Y",
+    "PROOF.md §1, the row: Lemma 1 holds verbatim (k ≤ 2, b ≤ 3) with b_m = the number of live cells among the three beneath p_m, two cells of one cube sharing one cell beneath.",
+    "Proved against `Gump.step` for the y-oriented cells r_{2k} of the row r_m = (m, 1 − m, 0), every N ≥ 1 (L = 2N), in the one-period quotient by (2N, −2N, 0) (`redR`); the row is the paper's shifted by one cell, so the sharing pairs are (r_{2k}, r_{2k+1}). Coins 5k + r, r = 0 shared."
+   ],
+   [
+    "row_step_X",
+    "The same for the x-oriented cells.",
+    "r_{2k+1}: coins 5k + 3, 5k, 5k + 4."
+   ],
+   [
+    "coinR_inj",
+    "PROOF.md §1: 2.5·L distinct cells beneath; only one cell per pair shared.",
+    "The 5N coins (2.5·L) are distinct cells; that each is beneath exactly the cells the formula says is `row_step_Y`/`row_step_X` (every one of the twelve neighbours computed)."
+   ],
+   [
+    "rowR_open",
+    "PROOF.md §1 (O) for the row.",
+    "Same (headsR = all three coins of the cell heads)."
+   ],
+   [
+    "blocks",
+    "PROOF.md §1: the b_{m,t} are independent for different cubes.",
+    "E[Π_k G_k(block k)] = Π_k E[G_k] for functions of the five coins of each pair, under the skin's product weights."
+   ],
+   [
+    "block_E",
+    "PROOF.md (0): P(both closed) = 1 − 2q + ρ1³ρ2², P(one given site closed) = ε.",
+    "Same: the expectation of the product of (1 − heads) over the cells of one pair that lie in S is 1, 1 − ρ1²ρ2 or 1 − 2ρ1²ρ2 + ρ1³ρ2²."
+   ],
+   [
+    "rowR_dead_le",
+    "PROOF.md (0) and the remark on dependent sites: P(all of S closed) ≤ ε̃^|S|.",
+    "P(every cell of S dead next) ≤ Π_k E_k(S), for every S whose cells have a live cell in their closed neighbourhood."
+   ],
+   [
+    "prod_Ek_le",
+    "PROOF.md (0): hence P(all of S closed) ≤ ε̃^|S| (ε ≤ ε̃).",
+    "Same, with ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²)."
+   ],
+   [
+    "row_hyps",
+    "PROOF.md §6, proof of Theorem 2: Lemma 1, (D), (O), §2 and §3 do not involve the law of the coins; with (0), Proposition 2 holds with ε̃.",
+    "(D) and (H) with ε̃ for the row's kernel `PR` read on ℤ/2N."
+   ],
+   [
+    "row_peierls2",
+    "PROOF.md Theorem 2: if ε̃ ≤ 1/5 then from the full row P(T = t) ≤ (2ε̃)^L (1 + L/4) for every t ≥ 1, every even L ≥ 4.",
+    "Same, for every L = 2N ≥ 2, with ρ1²ρ2 < 1 (so ε̃ > 0)."
+   ],
+   [
+    "reach_fullR",
+    "PROOF.md §6, Lemma 5 (b) for the row: by (0), P(all of a set of sites open) ≥ q^(number of sites).",
+    "P(full row after N = L/2 generations) ≥ (ρ1³ρ2²)^(N·N) (all coins heads); ρ1³ρ2² ≥ q², so this is ≥ q^(L·L/2), the paper's bound."
+   ],
+   [
+    "hazard_geR",
+    "PROOF.md §6, (iii) for the row: when all coins are dead every cell is dead next, probability (1−ρ1)^{3L/2}(1−ρ2)^L ≥ β^L.",
+    "The death rate from every quasi-stationary law is ≥ ((1−ρ1)³(1−ρ2)²)^N; `lntau_row` uses ≥ β^{2N}."
+   ],
+   [
+    "lntau_of_deadR",
+    "PROOF.md Theorem 1′ (ii) for the row.",
+    "Same as `lntau_of_dead` with (ρ1³ρ2²)^(N·N) in place of q^(L·⌊L/2⌋)."
+   ],
+   [
+    "lntau_row",
+    "PROOF.md Theorem 2: if ε̃ ≤ 1/5 then for every even L ≥ 4, L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(R_L) ≤ L·ln(1/β).",
+    "**Same statement for rational densities only** (`ref-rowlife` D1), about a row whose third cube faces are HELD dead: gump's rule would make most of them alive, and with them free the lifetime collapses (ln τ 52.5 → 5.1 at 2N = 8, ρ = 0.965; `ref-rowlife` D2), so this is a theorem about the clamped row, not about gump's free dynamics, for every quasi-stationary law of the row killed at its death, L = 2N ≥ 4, with 0 ≤ ρ1, ρ2 < 1 and q > 0, plus existence of a dominant law; ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²). Realisation: the one-period quotient by (2N, −2N, 0) (the paper's own check used the oracle's torus H = L)."
+   ],
+   [
+    "fullR_to_all",
+    "PROOF.md §6, Lemma 5 (a) for the row: from the full row a cell is alive next iff one of its three coins is; for a pair of one cube all four patterns have positive probability.",
+    "Same: every state of the row has positive one-step probability from the full row, 0 < ρ1, ρ2 < 1."
+   ],
+   [
+    "row_qsd_unique",
+    "PROOF.md §4 and §6: the quasi-stationary law of the row is unique.",
+    "Same, for 0 < ρ1, ρ2 < 1, positive on every living state."
+   ],
+   [
+    "rowR_next",
+    "PROOF.md Lemma 1 for the row, for the chain's next state.",
+    "`row_step_Y`/`row_step_X` read through `Skin.next`, one formula for every cell (b_m = `bR`)."
+   ],
+   [
+    "rowR_dry",
+    "PROOF.md (D) for the row.",
+    "Same, for every coin pattern."
+   ],
+   [
+    "dead_leR",
+    "PROOF.md Theorem 1′ (i) for the row.",
+    "P_full(dead at n) ≤ n·(2ε̃)^L(1 + L/4), L = 2N."
+   ],
+   [
+    "lam_pow_geR",
+    "PROOF.md Theorem 1′ (ii), first display, for the row.",
+    "λ^(N + n) ≥ (ρ1³ρ2²)^(N·N)·(1 − P_full(dead at n)) for every quasi-stationary law."
+   ],
+   [
+    "row_cfg_periodic",
+    "ref-b2 F1 repair for the row: the quotient by (L, −L, 0).",
+    "The row skin's configuration repeats under (2N, −2N, 0) at every point."
+   ]
+  ]
+ },
+ {
+  "section": "Oriented site percolation on a cylinder with a general row law (PROOF.md, 'Remark (generality)'; the comparison process of Corollary 7; mathlib/GumpMath/RowLifeOSP.lean)",
+  "rows": [
+   [
+    "osp_hyps",
+    "PROOF.md, Remark (generality): §2–§3 use only (D), (O) and P(all of S closed) ≤ ε^|S|.",
+    "The chain ξ' = {J ∈ O : ξ meets {J−1, J, J+1}}, O drawn from any row law w with (I) row by row (P(O misses S) ≤ ε^|S| for every S), satisfies (D) and (H) with ε."
+   ],
+   [
+    "osp_peierls",
+    "PROOF.md, Remark (generality): for oriented site percolation with three parents on a cylinder, P(no open path from row 0 to row t, some open path to row t − 1) ≤ δ₁; Corollary 7's comparison process ξ.",
+    "From ξ₀ = ℤ/N, P(ξ_t ≠ ∅, ξ_{t+1} = ∅) ≤ (2ε)^N(1 + N/4) for every t, every N ≥ 1, ε ∈ (0, 1/5], every row law with (I). Corollary 7 itself (any dominated process; (I) from independence within residue classes mod 3) is not formalised."
+   ],
+   [
+    "I_of_classes",
+    "PROOF.md Corollary 7: (I) holds with ε̃ = ε^{1/3} if … for each n the events O(J, n) with J in one residue class mod 3 are independent; in each time row at least a third of the sites of S lie in one residue class.",
+    "Row by row: if P(O misses S) ≤ ε^|S| for every S inside one residue class mod 3 (val % 3), then P(O misses S) ≤ (ε^{1/3})^|S| for every S. 3 ∣ N is not needed for this step (it is needed in the paper for the independence of the blocks' events, which is here a hypothesis on w)."
+   ],
+   [
+    "osp_cor7",
+    "PROOF.md Corollary 7: ε ≤ 1/125 suffices; P(H_m = ∅ for some m ≤ n) ≤ n(2ε̃)^N(1 + N/4).",
+    "For the comparison chain ξ itself: with P(O misses S) ≤ (1/125)^|S| on every S inside a residue class mod 3, P(ξ_t ≠ ∅, ξ_{t+1} = ∅) ≤ (2/5)^N(1 + N/4) at every t. The domination H ⊇ ξ of an arbitrary process and the mean (5/2)^N/(8(1 + N/4)) are not formalised."
+   ]
+  ]
+ }
+]

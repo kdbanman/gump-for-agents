@@ -628,6 +628,41 @@ _Last updated 2026-11-14 by the lead._
   A 114, B 99, C 13, D 1. Owed next: pull request 43 merged once CI passes; the site's skin tiles and Version 21
   of the overview; the other session's results of 2026-12-02 when it names a commit (one agent at a time).
 
+  **11:44 UTC 2026-12-02: pull request 43 merged (main is c41b6fd); the overview is at Version 21.** Main now holds the day's
+  reviews (signals SG36/SG41/SG27, Z13/Q4, the other session's skin and strips, the Lean reading), the ledger at 227 claims
+  and the other session's commit 2acf2af under `research/blast/`. The site's plate "What lies beneath a face" has two new
+  tiles and a new "Open" line (four layers are not a threshold; independence, not density; `site/collect/REFRESHES.md`,
+  refresh of 2026-12-02), and the essay's "Coins will do" has a paragraph on the same. Version 21 of the overview was
+  published 11:43 UTC from that source. Pull request 39 (the other session's) is open and not merged as it stands; the
+  findings are in its comment 7344121804 and no reply had come by 11:43 UTC. Owed next: the other session's results of
+  2026-12-02 when it names a commit (one agent at a time); a second program on the 84-cell rows with five and six real
+  layers (CLAIMS X8, the B− part); the owner told of the Fable window running out at about 07:30 UTC.
+
+  **In flight since 11:45 UTC 2026-12-02 (one agent, due 14:00 UTC):** a second program on the 84-cell hull with five and
+  six real layers under every face, using the other session's own chain (`research/blast/density/nzd.c`) or its referee's
+  (`research/blast/ref-density/rd.c`), which the outside review did not run. It writes `research/audit/REVIEW-skin-84.md`
+  and `research/audit/blastskin84/`. When it reports: the lead's own check of one row, then CLAIMS X8 (its B− part), the
+  notebook, the site's tile on the plate "What lies beneath a face" (chip "B− at 84"), pull request 44.
+
+  **13:55 UTC 2026-12-02: the second program on the 84-cell rows is back** (`research/audit/REVIEW-skin-84.md`,
+  `research/audit/blastskin84/`; the other session's own `nzd.c`, unmodified, validated against the oracle). Four real
+  layers leaving about 6% stands on two programs (+0.057 ± 0.009 pooled). Five and six layers: about 2%, not 3 to 4%
+  (pooled +0.025 ± 0.007 and +0.017 ± 0.007; together +0.021 ± 0.006, 3.5 errors; on the second program alone +0.013
+  ± 0.007). The lead recomputed the table from the raw rows and is extending the nzd rows with new seeds (d = 5,
+  d = 6, two streams of gump; `blastskin84/lead_chunks.sh`, rows in `blastskin84/rows_lead.txt`, ending about 15:50
+  UTC). Posted on pull request 39. **Owed when the lead's rows are in:** the notebook entry; CLAIMS X8 reworded (the
+  84-cell part at five and six layers); the site's tile on the plate "What lies beneath a face" (it still says +0.037
+  and +0.029, one program) and the essay's paragraph if its "6 percent at 84" needs nothing more; Version 22; the
+  totals posted on pull request 39; pull request 44 merged after CI.
+
+  **14:50 UTC 2026-12-02: the other session's whole branch merged, at the owner's word** ("i feel like that agent's
+  work should be getting merged more often", `LEAD.md`, "Other sessions": the routine is there). Its commit 8632428
+  ("the blast of 2026-12-02 finished and recorded", 12:30 UTC; 1,042 commits, 1,045 files, 9.8 MB, all under
+  `research/blast/`) is in the lead's branch as merge 009cbe4. Merged as it stands: of its results of 2026-12-02
+  (prices, the forward-flux samplers `ffs*`, "why four layers" in `four/`, the `b2*` directories, `rh/`, the Lean
+  `Skin*` files) **none has been reviewed from outside yet**; that review is owed, one agent at a time, starting
+  after the lead's 84-cell rows finish (about 15:50 UTC). `CLAUDE.md` now says what `research/blast/` is.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,

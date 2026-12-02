@@ -1,0 +1,4 @@
+# cross-checks: rd.c's full replacement (ref-density row full9_A_d4_s9604 at 500,000: expo 236806775 deaths 12756) and the image route
+xfull4_s9604 9604 500000 RF_FULL=4-99 RF_BIAS=4:0.41678,5:0.41677,6:0.41448
+ximg4_s9604 9604 500000 RF_IMG=0-99:4-99 RF_SRC=coin RF_BIAS=4:0.41678,5:0.41677,6:0.41448
+ximgdel0_s9601 9601 500000 RF_IMG=0-2:3-99 RF_SRC=del:0

@@ -1,0 +1,78 @@
+# surrogate ruin curves by splitting: python3 ruin.py dice H K 110 5000 KLEV 3 SEED [x1 x2]; one LNPSI line per replication (ln psi at x = 0..KLEV)
+## ruin_d11_1.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 1; start fronts 63.1 +- 4.0 (min 43 max 78)
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.5711 per unit = 0.19035 per cell (3 cells a unit)
+LNPSI 0.00000 -1.57794 -2.62377 -3.38648 -4.04195 -4.72911 -5.36891 -6.10080 -6.66608 -7.32928 -7.81899 -8.31756 -8.69707 -8.88195 -9.02536 -9.07078 -10.50040 -11.63360 -12.43790 -13.11991 -13.79286 -14.50499 -15.10976 -15.84582 -16.63415 -17.37272
+## ruin_d11_10.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 10; start fronts 63.2 +- 4.0 (min 39 max 75
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.7060 per unit = 0.23532 per cell (3 cells a unit)
+LNPSI 0.00000 -1.65968 -2.63254 -3.41386 -4.01352 -4.76854 -5.44858 -5.99676 -6.86616 -7.80572 -8.53388 -9.17938 -9.87373 -10.69017 -11.42999 -12.14171 -12.75125 -13.41445 -14.35350 -14.80731 -15.24737 -15.92583 -16.65522 -17.02890 -17.30333 -18.68484 -19.62389 -20.12246 -20.81841 -21.84507 -22.66106
+## ruin_d11_11.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 11; start fronts 63.3 +- 4.0 (min 47 max 75
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.7199 per unit = 0.23997 per cell (3 cells a unit)
+LNPSI 0.00000 -1.61144 -2.58695 -3.39081 -3.95257 -4.51434 -4.99399 -6.08107 -6.70918 -7.46719 -8.28454 -8.96339 -9.46724 -10.44169 -11.26585 -11.84139 -12.76774 -13.47579 -13.93276 -14.40822 -15.40735 -16.19349 -16.80414 -17.46346 -17.81700 -18.33317 -18.91693 -19.33123 -19.72131 -19.97029 -20.08122
+## ruin_d11_12.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 12; start fronts 63.2 +- 4.0 (min 46 max 74
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.7263 per unit = 0.24209 per cell (3 cells a unit)
+LNPSI 0.00000 -1.65339 -2.65633 -3.49890 -4.18488 -4.79111 -5.41885 -6.13301 -6.87032 -7.62110 -8.22148 -9.17288 -9.94811 -10.89537 -11.59978 -12.14520 -12.95354 -13.65029 -14.36732 -14.91723 -15.27391 -16.56344 -17.50659 -18.23060 -18.86511 -19.35515 -19.82260 -20.20885 -20.75082 -21.29555 -21.95449
+## ruin_d11_2.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 2; start fronts 63.1 +- 4.0 (min 44 max 75)
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.6351 per unit = 0.21170 per cell (3 cells a unit)
+LNPSI 0.00000 -1.62151 -2.60234 -3.38804 -3.98044 -4.69747 -5.42728 -6.18486 -6.98248 -7.70773 -8.49872 -9.23185 -9.78942 -10.31977 -10.91144 -11.53843 -12.15129 -12.84924 -13.49627 -14.13797 -14.75786 -15.46470 -15.99064 -16.49582 -17.44257 -18.24687
+## ruin_d11_3.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 3; start fronts 63.2 +- 4.0 (min 36 max 74)
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.6939 per unit = 0.23130 per cell (3 cells a unit)
+LNPSI 0.00000 -1.61949 -2.58760 -3.50489 -4.19804 -4.91016 -5.65756 -6.48538 -7.21560 -7.68657 -8.48241 -9.05193 -9.88848 -10.62537 -11.16907 -11.83655 -12.56511 -13.39339 -14.01589 -14.71104 -15.45675 -15.99872 -17.07871 -17.92594 -18.56308 -19.14899
+## ruin_d11_4.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 4; start fronts 63.1 +- 4.0 (min 42 max 76)
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.7296 per unit = 0.24320 per cell (3 cells a unit)
+LNPSI 0.00000 -1.64093 -2.60379 -3.45616 -4.08203 -4.80977 -5.57634 -6.27511 -6.81433 -7.54747 -7.89731 -8.50501 -9.07842 -9.58360 -10.31924 -11.62635 -12.34256 -13.14107 -13.89567 -14.57728 -15.34214 -15.93526 -16.63121 -17.22108 -17.80268 -18.21155
+## ruin_d11_5.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 5; start fronts 63.1 +- 4.1 (min 40 max 75)
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.7118 per unit = 0.23726 per cell (3 cells a unit)
+LNPSI 0.00000 -1.64299 -2.61904 -3.40518 -4.02025 -4.72547 -5.43191 -6.07322 -6.72063 -7.26329 -8.02729 -8.59751 -9.12820 -9.76044 -10.74769 -11.62958 -12.26182 -12.84414 -13.73184 -14.42539 -15.06065 -15.67609 -16.09373 -16.65060 -17.26568 -18.19911 -19.01194 -19.76145 -20.32955 -20.81276 -21.55889
+## ruin_d11_6.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 6; start fronts 63.1 +- 4.0 (min 47 max 77)
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.6882 per unit = 0.22941 per cell (3 cells a unit)
+LNPSI 0.00000 -1.57697 -2.54455 -3.36100 -3.99701 -4.68179 -5.25591 -5.94308 -6.58022 -7.12288 -7.93752 -8.50562 -8.91660 -9.59861 -10.26687 -10.86362 -11.47242 -12.50244 -13.30809 -14.16375 -14.94770 -15.65942 -16.41529 -17.01677 -18.11040 -18.86287 -19.59726 -20.10078 -20.64619 -21.14312 -22.24213
+## ruin_d11_7.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 7; start fronts 63.1 +- 4.0 (min 44 max 75)
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.7190 per unit = 0.23965 per cell (3 cells a unit)
+LNPSI 0.00000 -1.56160 -2.57330 -3.40940 -4.06563 -4.68665 -5.47103 -5.94264 -6.42229 -7.11944 -8.21187 -9.01796 -9.62383 -10.07796 -10.89396 -11.61509 -12.54295 -13.29840 -13.92913 -14.46596 -14.92768 -15.29498 -15.58053 -15.87356 -17.75219 -18.62638 -19.33362 -19.90031 -20.36171 -21.02181 -21.75412
+## ruin_d11_8.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 8; start fronts 63.0 +- 4.1 (min 44 max 74)
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.6400 per unit = 0.21333 per cell (3 cells a unit)
+LNPSI 0.00000 -1.60346 -2.61681 -3.42156 -4.01976 -4.55045 -4.99892 -5.55824 -6.03854 -6.76338 -7.40888 -8.17632 -8.75650 -9.23712 -9.75530 -10.69691 -11.03603 -11.43055 -12.21013 -13.31940 -14.15734 -14.93430 -15.56279 -16.09688 -17.10968 -17.74042 -18.25793 -18.80542 -19.24641 -20.13363 -21.05292
+## ruin_d11_9.txt: ruin: dice surrogate on (1,1),(0,110), 3 cells a unit, M = 5000, a = 3, seed 9; start fronts 63.2 +- 4.0 (min 41 max 74)
+RESULT dice (1,1) levels 8..20: slope of -ln psi = 0.4998 per unit = 0.16660 per cell (3 cells a unit)
+LNPSI 0.00000 -1.64093 -2.61326 -3.45259 -4.16553 -4.80003 -5.30521 -6.11264 -6.85961 -7.36181 -7.86104 -8.23733 -8.36244 -8.65413 -8.77970 -8.83902 -9.84305 -10.84272 -11.74363 -12.51409 -13.31127 -13.92968 -14.71846 -15.25187 -15.72027 -16.22677 -16.97290 -17.51076 -18.26706 -18.92484 -19.89084
+## ruin_d20_1.txt: ruin: dice surrogate on (2,0),(0,110), 6 cells a unit, M = 5000, a = 3, seed 1; start fronts 56.7 +- 2.1 (min 46 max 64)
+RESULT dice (2,0) levels 6..16: slope of -ln psi = 1.2711 per unit = 0.21186 per cell (6 cells a unit)
+LNPSI 0.00000 -2.11528 -4.03532 -5.53411 -6.91165 -8.53316 -10.22164 -11.81816 -13.28784 -13.89959 -14.37601 -16.78841 -18.70031 -20.14763 -21.25750 -21.74266 -22.10105
+## ruin_d20_2.txt: ruin: dice surrogate on (2,0),(0,110), 6 cells a unit, M = 5000, a = 3, seed 2; start fronts 56.7 +- 2.0 (min 47 max 63)
+RESULT dice (2,0) levels 6..16: slope of -ln psi = 1.5694 per unit = 0.26157 per cell (6 cells a unit)
+LNPSI 0.00000 -2.18569 -3.98508 -5.34220 -6.50184 -8.34827 -9.52852 -11.17670 -12.60215 -14.65632 -15.85763 -17.07705 -18.84666 -20.35354 -21.83283 -23.99739 -25.38369
+## ruin_d20_3.txt: ruin: dice surrogate on (2,0),(0,110), 6 cells a unit, M = 5000, a = 3, seed 3; start fronts 56.8 +- 2.1 (min 46 max 64)
+RESULT dice (2,0) levels 6..16: slope of -ln psi = 1.5716 per unit = 0.26193 per cell (6 cells a unit)
+LNPSI 0.00000 -2.11528 -3.81683 -5.19913 -6.56015 -7.90645 -10.23950 -11.83208 -13.36548 -14.12008 -15.66186 -17.53787 -19.29697 -20.67450 -22.72555 -24.46966 -25.73906
+## ruin_d20_4.txt: ruin: dice surrogate on (2,0),(0,110), 6 cells a unit, M = 5000, a = 3, seed 4; start fronts 56.7 +- 2.1 (min 48 max 62)
+RESULT dice (2,0) levels 6..16: slope of -ln psi = 1.5487 per unit = 0.25812 per cell (6 cells a unit)
+LNPSI 0.00000 -2.06989 -3.78247 -5.17197 -6.81289 -8.48847 -10.41674 -12.03018 -13.43424 -15.12272 -16.74727 -17.91587 -19.91687 -21.09909 -22.33903 -24.57209 -26.08804
+## ruin_d20_5.txt: ruin: dice surrogate on (2,0),(0,110), 6 cells a unit, M = 5000, a = 3, seed 5; start fronts 56.7 +- 2.0 (min 49 max 65)
+RESULT dice (2,0) levels 6..16: slope of -ln psi = 1.7178 per unit = 0.28629 per cell (6 cells a unit)
+LNPSI 0.00000 -2.07784 -3.87120 -5.28425 -6.46191 -8.35238 -9.92164 -11.91088 -13.73847 -15.91884 -17.52329 -19.23255 -20.49133 -22.42511 -23.96316 -25.84835 -27.23145
+## ruin_d20_6.txt: ruin: dice surrogate on (2,0),(0,110), 6 cells a unit, M = 5000, a = 3, seed 6; start fronts 56.7 +- 2.0 (min 47 max 63)
+RESULT dice (2,0) levels 6..16: slope of -ln psi = 1.6300 per unit = 0.27166 per cell (6 cells a unit)
+LNPSI 0.00000 -2.13538 -3.89100 -5.36941 -7.05897 -7.98531 -9.98779 -12.01426 -13.79212 -15.19130 -17.20420 -18.76962 -20.08267 -21.95477 -23.45715 -25.18087 -26.23356
+## ruin_d20_7.txt: ruin: dice surrogate on (2,0),(0,110), 6 cells a unit, M = 5000, a = 3, seed 7; start fronts 56.7 +- 2.1 (min 48 max 64)
+RESULT dice (2,0) levels 6..16: slope of -ln psi = 1.6261 per unit = 0.27102 per cell (6 cells a unit)
+LNPSI 0.00000 -2.05573 -3.73989 -5.44364 -7.04809 -8.77518 -10.10245 -11.22638 -13.15465 -14.74625 -16.88671 -18.24306 -19.85651 -21.37519 -22.33230 -24.79976 -26.26597
+## ruin_d20_8.txt: ruin: dice surrogate on (2,0),(0,110), 6 cells a unit, M = 5000, a = 3, seed 8; start fronts 56.7 +- 2.0 (min 47 max 66)
+RESULT dice (2,0) levels 6..16: slope of -ln psi = 1.5752 per unit = 0.26254 per cell (6 cells a unit)
+LNPSI 0.00000 -2.15244 -3.90460 -5.42237 -7.02483 -8.09836 -8.60685 -11.69910 -13.36299 -14.96050 -16.56994 -17.91471 -19.48300 -20.99622 -22.13067 -23.58225 -25.49821
+## ruin_d30_1.txt: ruin: dice surrogate on (3,0),(0,110), 9 cells a unit, M = 5000, a = 3, seed 1; start fronts 58.0 +- 1.6 (min 52 max 64)
+RESULT dice (3,0) levels 3..10: slope of -ln psi = 3.8554 per unit = 0.42838 per cell (9 cells a unit)
+LNPSI 0.00000 -2.73954 -6.34408 -11.72578 -14.70171 -18.97041 -22.99896 -26.51221 -30.09493 -34.16947 -38.81546
+## ruin_d30_2.txt: ruin: dice surrogate on (3,0),(0,110), 9 cells a unit, M = 5000, a = 3, seed 2; start fronts 58.0 +- 1.5 (min 52 max 64)
+RESULT dice (3,0) levels 3..10: slope of -ln psi = 4.0995 per unit = 0.45550 per cell (9 cells a unit)
+LNPSI 0.00000 -2.75514 -5.77927 -9.14318 -13.35630 -16.59538 -20.59079 -25.92993 -30.45813 -34.12330 -36.79985
+## ruin_d30_3.txt: ruin: dice surrogate on (3,0),(0,110), 9 cells a unit, M = 5000, a = 3, seed 3; start fronts 58.0 +- 1.5 (min 52 max 63)
+RESULT dice (3,0) levels 3..10: slope of -ln psi = 3.8642 per unit = 0.42935 per cell (9 cells a unit)
+LNPSI 0.00000 -2.66499 -5.33575 -9.74206 -13.90255 -17.69235 -21.70974 -22.40729 -28.28543 -33.36864 -37.56834
+## ruin_d60_1.txt: ruin: dice surrogate on (6,0),(0,110), 18 cells a unit, M = 5000, a = 3, seed 1; start fronts 58.9 +- 1.2 (min 55 max 63
+  level 4: no success; stop
+RESULT dice (6,0) levels 2..6: slope of -ln psi = 2.0907 per unit = 0.11615 per cell (18 cells a unit)
+LNPSI 0.00000 -2.89679 -6.43725 -8.52796
+## ruin_d60_2.txt: ruin: dice surrogate on (6,0),(0,110), 18 cells a unit, M = 5000, a = 3, seed 2; start fronts 58.9 +- 1.2 (min 53 max 65
+  level 4: no success; stop
+RESULT dice (6,0) levels 2..6: slope of -ln psi = 2.9488 per unit = 0.16382 per cell (18 cells a unit)
+LNPSI 0.00000 -2.83702 -6.70982 -9.65867

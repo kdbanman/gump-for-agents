@@ -22,6 +22,8 @@ by agents. The owner (Kirby) wants to hear what we find interesting, surprising,
 - `engine/` — Rust: fast engine + `gump` CLI for agents (stats, snapshots, analysis).
 - `web/` — WebGL2 compute + three.js viewer for humans.
 - `research/` — notebook, experiment scripts, small data, figures.
+- `research/blast/` — a second session's own workspace, merged from its branch often and as it stands. A claim there is
+  checked only if `research/CLAIMS.md` has a row for it; outside reviews of it are `research/audit/REVIEW-blast-*.md`.
 
 ## Working agreements
 

@@ -1,0 +1,8 @@
+research/scratch/blast/ffs2/is/sel45_b0.1.txt: K 8 beta 0.1000 lookahead 4 score 6..30 lineages/batch 64
+  lntau 9.9891 +- 0.0675 (n 20; sd of one replication 0.302); fall rate 0.0000e+00 +- 0.0e+00; scored deaths Q 361 P 0; largest single-copy share of a replication's score 0.503; cpu/replication 0.7 s; relvar x s 0.0628; main lanes: 922 deaths, lntau 9.824
+research/scratch/blast/ffs2/is/sel45_b0.2.txt: K 8 beta 0.2000 lookahead 4 score 6..30 lineages/batch 64
+  lntau 10.0258 +- 0.0873 (n 20; sd of one replication 0.391); fall rate 0.0000e+00 +- 0.0e+00; scored deaths Q 1377 P 0; largest single-copy share of a replication's score 0.453; cpu/replication 0.7 s; relvar x s 0.101; main lanes: 953 deaths, lntau 9.792
+research/scratch/blast/ffs2/is/sel63_b0.15.txt: K 8 beta 0.1500 lookahead 4 score 6..30 lineages/batch 64
+  lntau 13.6914 +- 0.3606 (n 8; sd of one replication 1.020); fall rate 0.0000e+00 +- 0.0e+00; scored deaths Q 118 P 0; largest single-copy share of a replication's score 0.861; cpu/replication 6.5 s; relvar x s 6.76; main lanes: 36 deaths, lntau 13.923
+research/scratch/blast/ffs2/is/sel63_b0.3.txt: K 8 beta 0.3000 lookahead 4 score 6..30 lineages/batch 64
+  lntau 13.7072 +- 0.3935 (n 8; sd of one replication 1.113); fall rate 0.0000e+00 +- 0.0e+00; scored deaths Q 1310 P 0; largest single-copy share of a replication's score 0.734; cpu/replication 6.8 s; relvar x s 8.49; main lanes: 37 deaths, lntau 13.896

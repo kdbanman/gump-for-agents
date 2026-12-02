@@ -20,14 +20,20 @@ program outside Lean becomes a theorem once Lean has checked its certificate.
 
 `sh research/blast/lean/check.sh` (`--long` adds the 4,218-generation log, the differential test and the census;
 `--mathlib` builds and checks the Mathlib package, after `cd research/blast/lean/mathlib && lake exe cache get` once:
-Mathlib v4.36.0, 7 GB on disk). **Last run, 2026-11-24 by the integration, in the shared tree with most modules
-built and nothing else building:** `--mathlib` from 15:48:40 UTC, 193 s wall (it rebuilt `DiceBound3` after a
-comment edit, and the modules that import it); then `--long` from 15:53:16 UTC, 331 s (differential test 185 s,
-census 70 s). Both end `lean: all checks passed`: 52 core modules and 73 Mathlib modules build; `STATEMENTS.md` is
-current (205 rows); 187 `#print axioms` lines in the core package and 221 in the Mathlib package (220 with
-`[propext, Classical.choice, Quot.sound]`, one with `[propext, Quot.sound]`), none beyond the standard three; the
-2012 logs of sides 8 to 11 identical; three soups equal to the oracle for 60 generations; the differential test
-passes with every mutant caught; 1,307 of 1,307 catalogue objects certified. From an empty `.lake` the core check
+Mathlib v4.36.0, 7 GB on disk). **Last run, 2026-12-02 by the integration, in the shared tree with every module
+already built and no other build running:** `--mathlib` from 11:08:39 UTC, 60 s wall; then `--long` from 11:09:48 UTC,
+330 s (differential test 183 s, census 73 s). Both end `lean: all checks passed`: 57 core modules (`Gump/*.lean`) and
+124 Mathlib modules (`mathlib/GumpMath/*.lean`, 31 of them `Skin*`, 18 `RowLife*`) build; `STATEMENTS.md` is current
+(381 rows); 214 `#print axioms` lines in the core package (177 with `[propext, Classical.choice, Quot.sound]`, 6 with
+`[propext, Quot.sound]`, 28 with `[propext]`, 3 with none) and 437 in the Mathlib package (432 with the three, 3 with
+`[propext, Quot.sound]`, 2 with `[propext]`; 120 of them from `AxiomsSkin.lean`, 77 from `AxiomsRowLife.lean`), none
+beyond the standard three; the 2012 logs of sides 8 to 11 identical; three soups equal to the oracle for 60
+generations; the differential test passes with every mutant caught; 1,307 of 1,307 catalogue objects certified. A
+referee's one-file `lake env lean` probe (`research/blast/ref-rowlife/RefRowEval.lean`, 11:10:47–11:10:58 by its file
+times) overlapped the start of that `--long` run, so both were run again with no other Lean process alive (checked
+every 5 s): `--mathlib` from 11:27:24 UTC, 44 s, and `--long` from 11:28:08 UTC, 380 s (differential test 203 s,
+census 93 s, under load from referees' simulations), with the same final line and the same counts. The run of 2026-11-24 (193 s and 331 s; 52 core
+and 73 Mathlib modules, 205 rows, 187 and 221 axiom lines) passed the same way. From an empty `.lake` the core check
 took 852 s at load 12 to 14 on 4 cores (`notes/tape.md`, 14:15 UTC, before the tape agent's third task); the Dice
 exit modules peak near 7 GB and must be built one at a time.
 
@@ -142,12 +148,98 @@ chain, with Perron–Frobenius built here because Mathlib has none):
 | **U meets K0: both vanish**, from every distance 3 + 2n: the plain train exactly from generation 2n + 4 | `Signals.meet_U_K0` | `Gump/TapeMeet.lean` | `ref-tape`, fourth review |
 | **The fronts of §31, for ever, from every distance**: U–H and E–H give wire B between a lower edge running down and an upper edge running up; E–K0 gives the holed train behind an upward puncher; from generation 2n + g four generations move the configuration two units down below a seam and two units up above it, the medium holding at the seam (E–H's upper edge carries a three-unit inclusion that U–H's has not: the table's "the same two edges" is corrected) | `Signals.meet_UH`, `meet_EH`, `meet_EK`, `stateUH`/`EH`/`EK`, `rigid_front` | `Gump/TapeMeetFront.lean`, `TapeMeetFronts.lean`, `TapeMeetData.lean` (`tape_meet.py`) | `ref-tape`, fourth review |
 
-### What is not proved (as of 2026-11-24)
+### Added on 2026-12-02
+
+**The skin chain: lifetime theorems about gump's own rule** (`mathlib/GumpMath/Skin*.lean`; d real layers evolving by
+`Gump.step` itself over cells that are fresh independent coins every generation, the chain the measurements of
+2026-11-24 identify with a face of gump; account in `notes/skin.md`, rows in `STATEMENTS.md`; kernel tier, axioms in
+`mathlib/AxiomsSkin.lean`; refereed by `research/blast/ref-skin/REVIEW.md`, which rebuilt every certified kernel entry
+from `reference/oracle.py` and broke no theorem; its defects D1–D6 are in "Refereed on 2026-12-02" below):
+
+| statement | Lean name | file | refereed |
+|---|---|---|---|
+| The definition: P(x, y) = total weight of the coin patterns ω with `Gump.step (cfg x ω)` = y on the real cells; rows sum to 1; the coins are independent (every cylinder has the product of its coins' probabilities) | `Skin.P`, `Skin.next`, `Skin.cfg`; `skin_rows_sum_one`, `weight_cylinder`, `P_eq_filter`; entries are probabilities: `skin_kernel_nonneg` | `GumpMath/SkinDef.lean`, `SkinGeom.lean` | yes (`ref-skin`: every entry of the four certified kernels equals the oracle's; `weight_cylinder` is full independence) |
+| The empty state is absorbing whenever each real cell has at most three coin neighbours; T2 and T3 for the skin: a state dead above a level stays so whatever the coins show; live cells more than three layers above the coins never feel them | `empty_of_three`, `Layered.dead_above`, `Layered.empty_absorbing`, `Layered.face_closed`, `Layered.next_of_firewall`, `Layered.still_of_firewall`; at most three coin neighbours above the coins' level: `Layered.coin_nbrs_le_three` | `GumpMath/SkinDef.lean`, `SkinGeom.lean` | yes (`ref-skin`) |
+| The skin as a killed chain (killed at the face's death, or at the empty skin) with a dominant quasi-stationary law; certificates: the table stepper is `Gump.step`, an upper vector bounds every quasi-stationary λ and survival from every state, a lower vector bounds the dominant λ | `Skin.killed`, `exists_dominant`, `skin_face_death`; `Data.next_eq`, `qsd_le`, `surv_le`, `dominant_ge`, `Data.rate`, `Data.surv`; ln τ = −ln(1 − λ) when λ < 1: `log_lifetime` | `GumpMath/SkinChain.lean`, `SkinRate.lean` | yes (`ref-skin`; D4: at λ = 1 a point mass on debris is a quasi-stationary law and Lean's `lifetime` is 0 there) |
+| **Under every hull face and every wrapped face, every depth d ≥ 1**: at most three coin neighbours per real cell, P(∅, ∅) = 1, a dead face stays dead | `ofHull_three`, `ofHull_empty`, `ofHull_face_closed`, `ofTorus_three`, `ofTorus_empty`, `ofTorus_face_closed` (`mem_octCells`, `ofHull_layered`, `ofTorus_layered`) | `GumpMath/SkinFaces.lean`, `SkinGeom.lean` | yes (`ref-skin`; D1: `ofHull R d` is not the hull chain that was measured, see below; D4: even R and H = 0 or D = 0 give an empty skin, so "every R" is every odd R) |
+| **Death is not certain from depth four on**: under the hull face of every odd radius R ≥ 5 with d ≥ 4 real layers, a six-cell hexagon ring in the face (a still life of gump) is fixed by every coin pattern; from it the face never dies, and the dominant λ of the face chain is exactly 1 | `ring_still`, `ringCfg_iff`, `ofHull_ring_fixed`, `ofHull_ring_forever`, `ofHull_lambda_one`; the ring state has a live face cell: `ringState_living` | `GumpMath/SkinGeom.lean` | yes (`ref-skin`; D3: the theorem is about the one state "ring alive, every other real cell dead"; D2: it is not the only such debris, see the vertex cube below) |
+| **Four certified rates** (coins of bias 21/50, killed at the face's death): thinnest wrapped face with d = 1, 2, 3 real layers, ln τ ∈ (0.9105163793, …94), (0.7879116403, …04), (0.9068830454, …55); the hull face of radius 1 with d = 1, ln τ ∈ (0.5991114581, …82); λ to 19 digits for every dominant law; survival ≤ C·r^t from every state (death certain) | `torus1011_rate`, `torus1012_rate`, `torus1013_rate`, `hull11_rate` | `GumpMath/SkinTorus1011.lean`, `SkinTorus1012.lean`, `SkinTorus1013.lean`, `SkinHull11.lean` (`skin_cert.py`) | yes (`ref-skin`: every certified digit agrees with its own 30-digit computation from the oracle's kernel; six corrupted certificates rejected) |
+| The skin chain killed at any closed set of states: a `KilledChain` whose killing set is absorbing; the firewall set "the three real layers above the coins are dead" is closed whatever the coins and the cells above do, and behind it every coin pattern gives the same step; "face dead or band dead" is closed; a living state fixed by every coin pattern forces λ = 1; a kernel test for such states | `killedBy`, `ClosedBy`, `closed_absorbing`, `killedBy_death`, `Layered.band_closed`, `Layered.deaf`, `Layered.fw_closed`, `fixed_lambda_one`, `killedBy_fixed`, `frozen_spec` | `GumpMath/SkinKill.lean` (successor of `leanskin`, `notes/skin.md` §9) | yes (`ref-skin`, Part 2) |
+| **Three real layers against four, every wrapped face and every hull face**: with d ≥ 4 the band (layers d − 3 … d − 1) lies below the face, stays dead once dead whatever the coins and the face do, and the skin then reads no coin; with d = 2, 3 no nonempty set of real layers below the face is closed (all coins heads: a birth in it from a state with it dead); a closed such set exists iff d ≥ 4 (hull: odd R ≥ 9 for the d ≤ 3 half) | `ofTorus_firewall`, `ofHull_firewall`, `ofTorus_fw_closed`, `ofHull_fw_closed`, `ofTorus_no_firewall`, `ofHull_no_firewall`, `ofTorus_firewall_iff`, `ofHull_firewall_iff`, `countP_offsets_dot` | `GumpMath/SkinDepth.lean` | yes (`ref-skin`, Part 2: witnesses re-checked on the oracle at R = 5, 7, 9, 11 and five tori) |
+| **The firewall chain on the thin wrapped face, d = 4** (4,096 states, killed when the face is dead or the band is dead): λ ∈ [0.9287984539159817, 0.9287984539170896] for every dominant law, ln τ ∈ (2.6422407461, 2.6422407462), the killing set reached with probability 1 from every state; one kernel pass over the coin patterns for both vectors | `torus1014Fw_rate`, `Data.rateK` | `GumpMath/SkinTorus1014Fw.lean`, `SkinKillCert.lean` (`skin_fwcert.py`) | yes (`ref-skin`, Part 2: its own λ = 0.928798453916001212365 lies inside) |
+| **On hull faces the firewall chain still has λ = 1**: coin-proof states with a live face and a live band, the six faces of the cube at the hull's vertex in `ofHull 5 4` and a hexagon ring on the adjacent hull face in `ofHull 7 5` (SAT finds such states for d = 4 … 7, not in Lean) | `hull54_fw_lambda_one`, `hull75_fw_lambda_one` | `GumpMath/SkinHullFrozen.lean` (`skin_frozen.py`) | yes (`ref-skin`, Part 2; found independently as its D2) |
+| **At depth four, for every hull face**: for every odd R ≥ 5 the six faces of the cube at the hull's vertex (0, 0, R) are fixed by every coin pattern in `ofHull R 4` and alive in the face and the band, so the firewall chain has λ = 1 (R ≥ 7 by a proof in the vertex's frame and a kernel check on a box of 7³ points; R = 5 by the instance above) | `ofHull4_fw_lambda_one`, `vcube_fixed`, `vcube_living`, `local_check`; the vertex cube is a still life: `vcube_still` | `GumpMath/SkinCorner.lean` | yes (`ref-skin`, Part 2: exhaustive oracle check R = 5 … 17; not re-proved) |
+| **One returning class ⇒ one quasi-stationary law with λ > 0** (any finite killed chain: one irreducible class C, the states it reaches never return, a rank dropping outside C; states leading into C allowed); the kernel certificate for skin chains | `OneClass.qsd_unique`, `OneClass.dominant`, `Data.oneClass_of` | `GumpMath/SkinUnique.lean` | yes (`ref-skin`, Part 2; one wording slip in rows 62 and 66 of `statements_skin.json`: the states outside C and outside the downstream set need not lead into C) |
+| **Uniqueness for the five certified skin chains**: every quasi-stationary law with λ > 0 is the dominant one, so it has λ in the certified interval (thin wrapped face d = 1, 2, 3 and the firewall chain at d = 4; hull face R = 1) | `torus1011U_unique`, `torus1012U_unique`, `torus1013U_unique`, `hull11U_unique`, `torus1014FwU_unique` and their `_unique_lambda` | `GumpMath/SkinUniqueSmall.lean`, `SkinTorus1014FwUnique.lean` (`skin_unique.py`) | yes (`ref-skin`, Part 2: the class structure recounted by Tarjan) |
+| **The skin at d = 1 against the dice surrogate**: for every skin the product of its one-cell marginals has its one-cell marginals; on the hull face of radius 1 and on the thinnest wrapped face that product is the dice arm's `Face.P` entry for entry, while the skin's own kernel differs (exact entries given) | `Pd_marg`, `Pd_rows`, `hull1_dice`, `hull1_ne`, `torus1_dice`, `torus1_ne` | `GumpMath/SkinDice.lean` | yes (`ref-skin`, Part 2: the four exact entries recomputed from the oracle) |
+| **Equal one-cell marginals in general**: the heads among any set of coins of one bias are binomial; hence a skin cell whose coin neighbours are m distinct coins has the one-cell law of a dice cell with m private coins, which is the dice surrogate's `aliveProb` (every skin with checked tables) | `sum_heads`, `Data.marg_binom`, `aliveProb_eq`, `Data.marg_dice` | `GumpMath/SkinMarg.lean` | statements read by `ref-skin` (Part 2), not attacked |
+| **The dice surrogate is the product of the skin's one-cell marginals** on the dice arm's 9-cell faces (hull triangle R = 3, tori (1,1),(0,3) and (1,0),(0,3)), at one bias 21/50 for both depths; general form under a kernel-checked table test | `pd_eq_faceP`, `hull3_pd_dice`, `torus113_pd_dice`, `torus103_pd_dice` | `GumpMath/SkinDiceAll.lean` | statements read by `ref-skin` (Part 2); in its final axiom sweep |
+| **The dice arm's certified surrogate, at its own densities 11/25 and 21/50, is the product of gump's skin's one-cell marginals** on the 9-cell hull triangle and tori (coins of those densities one and two layers under the face): the chain of `hull3_tau` is the product chain of the one-layer skin | `sum_heads2`, `Data.marg_two`, `pd_eq_faceP2`, `hull3_pd_dice2`, `torus113_pd_dice2`, `torus103_pd_dice2`; also `hull5_pd_dice2`, `hull7_pd_dice2`, `torus202_pd_dice2` | `GumpMath/SkinMarg2.lean`, `SkinMarg2More.lean` | statements read by `ref-skin` (Part 2); the product kernel's ln τ from the oracle, 2.483715746333, lies inside `hull3_tau`'s interval |
+| **The next closed set**: deaf states (the skin's whole future the same for every coin sequence) stay deaf; they contain the coin-proof states and the dead-band states; "face dead or deaf" is closed and contains the firewall chain's killing set; the vertex cube is deaf | `deaf_closed`, `deaf_of_fixed`, `Layered.deaf_of_band`, `deafKill_closed`, `fw_le_deaf`, `vcube_deaf`, `ring_deaf`, `hull54_deaf`, `hull75_deaf`; decidable: `deaf_iff_upTo`, `deafKillB_eq` | `GumpMath/SkinDeaf.lean`, `SkinDeafB.lean` | statements read by `ref-skin` (Part 2), not attacked; `ring_deaf`, `hull54_deaf`, `hull75_deaf` only in its final axiom sweep |
+| Three real layers against four on the hull faces of radius 5 and 7 (completing the iff to every odd R ≥ 5) | `ofHull_firewall_iff5`, `ofHull_no_firewall_of`, `ofHull_band_levels` | `GumpMath/SkinDepthSmall.lean` | yes (`ref-skin`, Part 2: witness cells at R = 5, 7 born under all heads; false at R = 3 as the notes say, 0 of 262,144 pairs revive) |
+
+Not proved for the skin chain: ~~uniqueness of its quasi-stationary law~~ (proved on 2026-12-02 for every chain with
+one returning class, `OneClass.qsd_unique`, and for the five certified chains; not proved for any infinite family of
+skins); that death is certain for d ≤ 3 beyond the four certified skins; the eigenvalue of the chaotic class for d ≥ 4
+(the dominant one is 1); λ < 1 for the firewall chain on any wrapped face but the thinnest, and for the chain killed at
+"face dead or deaf" on any hull skin; that `ofTorus`'s reduction is exactly the quotient by the period lattice; any rate
+beyond 4,096 states (`notes/skin.md`, sections 4, 6 and 9.6). And `ofHull R d` is not the hull chain that was measured
+(`ref-skin` D1; below).
+
+**Exponential lifetime on the line face and the kagome row, machine-checked** (`mathlib/GumpMath/RowLife*.lean`, agent
+`leanrow`; Theorems 1, 1′, 2 of `research/blast/b2free/PROOF.md`, no hole found, refereed on paper in `ref-b2/REVIEW.md`; account in `notes/rowlife.md`,
+rows in `STATEMENTS.md` from `statements_rowlife.json`; kernel tier, axioms in `mathlib/AxiomsRowLife.lean`; the Lean
+files refereed by `research/blast/ref-rowlife/REVIEW.md`, no theorem broken, defects D1–D3 in "Refereed on 2026-12-02"
+below):
+
+| statement | Lean name | file | refereed |
+|---|---|---|---|
+| The line of L cells of one orientation along a {111} line, closed by the single period (0, 2L, −2L) (the one-period quotient, not the oracle's array torus), coins the 3L cells beneath, as a skin; **Lemma 1 against `Gump.step`**: alive next iff x[j−1] + x[j] + x[j+1] + b_j ≥ 4, every L ≥ 1; (D), (O) | `line`, `line_step`, `line_next_testBit`, `coinPt_inj`, `dry_stays`, `open_lives`; `line_cfg_periodic`, `row_cfg_periodic` (the configurations repeat under the period); sites open independently with probability q = ρ1²ρ2: `weight_heads` | `GumpMath/RowLifeDef.lean`, `RowLifePeriodic.lean` | yes (`ref-rowlife`: the objects equal the oracle's cells, neighbours and `next` tables; D2 for the row's vessel, below) |
+| **The Peierls bound as an induction over time**, for any ring process with (D) and (H): P(every arc of a list of distinct arcs is a maximal gap at time s) ≤ Π W_s(\|γ\|); the root (a cut outside E; then read from a parent, `RowLifeRoot.lean`); Lemma 4 (certificate) on partial sums | `pal`, `one_step`, `bound_all`, `root_le`, `death_le`, `Wseq_gf`, `Wseq_le`; distinct maximal gaps are disjoint (Lemma 2 (c)): `maxgap_overlap` | `GumpMath/RowLifePeierls.lean` | yes (`ref-rowlife`; the internal definitions `Wseq`, `Tf`, `shapesF`, `rootTerms`, `rootW` not re-derived) |
+| (first version, superseded below) **The survival bound for gump's line**: ρ1²ρ2 ≥ 4/5, from the full line, P(alive at t, dead at t + 1) ≤ (5/2)·L·(2ε)^L at every t, every L ≥ 2 (the paper: (1 + L/4)(2ε)^L) | `line_hyps`, `line_peierls`, `dead_le`; the first, crude root: `line_death_le` | `GumpMath/RowLifeMain.lean`, `RowLifeQSD.lean` | yes (`ref-rowlife`) |
+| (first version, superseded below) **Theorem 1, both sides, every quasi-stationary law**: L·ln(1/(2ε)) − ln((5/2)L) − ln(4 ln 2 + 4⌊L/2⌋L ln(1/q)) ≤ ln τ ≤ L·ln(1/β), L ≥ 5, 4/5 ≤ ρ1²ρ2, ρ1, ρ2 < 1, a dominant law exists: **the lifetime is exponential in L** | `lifetime_le`, `reach_full`, `lam_pow_ge`, `lntau_ge`, `line_lifetime`; P(every cell of S dead next) ≤ ε^\|S\|: `dead_set_le`; P(x, ∅) ≥ β^L: `P_empty_ge`; the killed kernel's powers: `killed_pow` | `GumpMath/RowLifeUpper.lean`, `RowLifeQSD.lean` | yes (`ref-rowlife`) |
+| **Theorem 1 as stated in the paper**: the root read from a parent gives P(alive at t, dead at t + 1) ≤ (2ε)^L(1 + L/4) at every t (every L ≥ 1), and for every L ≥ 3 and every quasi-stationary law L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ ≤ L·ln(1/β) (supersedes the two rows above) | `root2_le`, `death2_le`, `death2_gf`, `line_peierls2`, `dead_le2`, `lntau_of_dead`, `lntau_paper` | `GumpMath/RowLifeRoot.lean`, `RowLifeSharp.lean` | yes (`ref-rowlife`: the paper's constants, for rational densities only, D1) |
+| **Theorem 1′ (sharper rates)**: with any certificate (z, f), P(alive at t, dead at t + 1) ≤ z^{−L}(u₀^L + L·Q·M₀) and ln τ ≥ L·ln z − ln(u₀^L + L·Q·M₀) − ln(4 ln 2 + 2L² ln(1/q)); instance: ρ1²ρ2 ≥ 9/10 gives ln τ ≥ L·ln 7.9 − ln(0.79^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)) for every L ≥ 1 (the paper's rate 2.067) | `cert_mono`, `line_peierls_cert`, `lntau_cert`, `lntau_inst`, `lntau_3_20`, `lntau_tenth`, `lntau_1_20`, `lntau_1_50`, `lntau_1_100` (rates 1.504, 2.067, 2.885, 3.870, 4.575), `lntau_wide` (beyond the paper: ρ1²ρ2 ≥ 0.793 still gives ln τ ≥ L·ln 2 − O(ln L)); the arithmetic δ₁ ≤ 1/4: `delta_le` | `GumpMath/RowLifeCert.lean` | yes (`ref-rowlife`; rational densities, D1; D3: a stale sentence in the `lntau_tenth` row) |
+| **The lifetime is exponential in L, as a limit**: L·ln(1/(2ε)) − 3 ln L − 2 ≤ ln τ for L ≥ 3 (0.916·L − 3 ln L − 2 at ε = 1/5), and for every η > 0, ln τ ≥ (ln(1/(2ε)) − η)·L for all large L | `lntau_simple`, `lntau_rate`; (1 + L/4)(4 ln 2 + 2L² ln(1/q)) ≤ e²L³: `log_terms_le` | `GumpMath/RowLifeCor.lean` | yes (`ref-rowlife`; rational densities, D1) |
+| From the full line, E T ≥ (2ε)^{−L}/(8(1 + L/4)) (Theorem 1's last clause), L ≥ 3 | `surv_full_le`, `ET_full_ge`, `surv_full_eq` | `GumpMath/RowLifeET.lean` | yes (`ref-rowlife`) |
+| **Oriented site percolation on a cylinder, any row law** with P(O misses S) ≤ ε^\|S\| (the paper's "remark on generality", Corollary 7's comparison process): from the full row, P(alive at t, empty at t + 1) ≤ (2ε)^N(1 + N/4), ε ≤ 1/5 | `osp_hyps`, `osp_peierls`; Corollary 7's residue-class step and threshold 1/125 for this chain: `I_of_classes`, `osp_cor7` | `GumpMath/RowLifeOSP.lean` | yes (`ref-rowlife`: the comparison chain only, as the row says) |
+| **The quasi-stationary law is unique** and positive, for the line and for the row (Lemma 5 (a), (b) and `one_class`), 0 < ρ1, ρ2 < 1 | `full_to_all`, `line_qsd_unique`; the same for the row: `fullR_to_all`, `row_qsd_unique` | `GumpMath/RowLifeUnique.lean`, `RowLifeKagomeUnique.lean` | yes (`ref-rowlife`: absolute uniqueness) |
+| **Theorem 2: the kagome row over gump's real shared coins** (pairs of cells of one cube share a coin): the row as a skin and Lemma 1 against `Gump.step`; independence of the pairs; identity (0); if ε̃ = (1 − 2ρ1²ρ2 + ρ1³ρ2²)^{1/2} ≤ 1/5, P(alive at t, dead at t + 1) ≤ (2ε̃)^L(1 + L/4) at every t; and **Theorem 2 as stated**: for every even L ≥ 4 and every quasi-stationary law, L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ ≤ L·ln(1/β) | `Row.row`, `row_step_Y`, `row_step_X`, `coinR_inj`, `blocks`, `block_E`, `rowR_dead_le`, `prod_Ek_le`, `row_hyps`, `row_peierls2`, `reach_fullR`, `lntau_row`; Lemma 1, (D), (O) through `Skin.next`: `rowR_next`, `rowR_dry`, `rowR_open`; Theorem 1′ (i)–(iii) for the row: `dead_leR`, `lam_pow_geR`, `hazard_geR`, `lntau_of_deadR` | `GumpMath/RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`, `RowLifeKagomeQSD.lean` | yes (`ref-rowlife`; rational densities, D1; D2: the third face of each cube in the layer is held dead) |
+
+### What is not proved (as of 2026-12-02; the list of 2026-11-24, with that day's and this day's changes marked)
 
 - **The price per cell.** The limit of ln τ/A is proved to exist only under hypotheses (gluing inequalities with
   defects, `price_exists_of_sub`; or pointwise convergence of the per-cell tilted energy, `price_of_pointwise`); no
-  gluing inequality is known for the surrogate. **No lower bound** ln τ ≥ c·A (B2 of `THEOREMS.md`) for any infinite
-  family; the upper bounds above are all there is, and they sit well above the truth.
+  gluing inequality is known for the surrogate. ~~**No lower bound** ln τ ≥ c·A (B2 of `THEOREMS.md`) for any infinite
+  family~~ **(2026-12-02) The first lower bounds are proved, for one-row faces only**: the line and the kagome row of
+  gump's own rule over coins, ln τ ≥ c·L − O(ln L) for every L, at coin densities with ρ1²ρ2 ≥ 4/5 (≥ 0.793 with
+  `lntau_wide`) on the line and ε̃ ≤ 1/5 (ρ ≥ 0.9647 at equal densities) on the row (`lntau_paper`, `lntau_row`,
+  `lntau_rate`; table above). For every face with more than two in-layer neighbours per cell there is still no lower
+  bound, and the upper bounds above are all there is, well above the truth.
+- **(2026-12-02) Any face with six in-layer neighbours per cell**, in Lean or on paper: no ln τ ≥ c·A and no
+  ln τ ≥ c·L for any family of hull faces, wrapped faces or tubes, of gump or of the surrogate. The obstacles are
+  facts, refereed on paper (`research/blast/ref-b2/REVIEW.md`) and not in Lean: every one-step comparison that
+  certifies its own dead neighbours is subcritical on such a face at every coin density (`b2free` Proposition 6); return
+  sets with bounded look-ahead, frequency sets and product test functions cannot give an area law (`b2drift` N1–N3);
+  the tube's bound reduces to a finite game statement S (`b2tube` Theorem R, threshold 1/9 by Theorem B*, 0.135 by the
+  unrefereed computer certificate B**), and no exactly solvable block (12, 18, 24 cells) satisfies S at any coin
+  density scanned (`b2tube/PROOF2.md`, unrefereed beyond Lemma M and B*; at 24 cells by upper bounds, not a proof).
+- **(2026-12-02) Gump's densities.** The row theorems need coin densities near 0.93 or above; at gump's 0.42–0.44 the
+  line and the row die in O(1) generations (ln τ = 0.423 and 0.495 for L = 8 … 12, `b2free` claim 6 [measured]).
+- **(2026-12-02) Irrational densities, and the row without its wall.** The RowLife theorems take rational ρ1, ρ2 only
+  (`ref-rowlife` D1); no monotonicity or continuity in ρ is proved that would reach the rest. Theorem 2's row holds
+  the third face of each cube dead (D2); whether the row with that face free under gump's rule still lives
+  exponentially long is not known.
+- **(2026-12-02) Corollary 7 of `b2free/PROOF.md` for arbitrary processes.** Formalised: its comparison process for
+  any row law (`osp_peierls`) and its residue-class step and threshold (`I_of_classes`, `osp_cor7`). Missing: the
+  domination of an arbitrary process by that comparison process (a coupling on path space) and the mean
+  (5/2)^N/(8(1 + N/4)). The RowLife theorems are on the one-period quotient, not on the oracle's array torus
+  (where L = 4 is not even realised, `ref-b2` F1).
+- **(2026-12-02) The skin chain as measured, and its rate beyond the certified cases.** `ofHull R d` is not the hull chain behind the skin-depth
+  measurements (its rim is coins and it has no other face; `ref-skin` D1); the measured chains A and B are not defined
+  in Lean. λ < 1 for the chain killed at "face dead or deaf" is not proved on any hull skin (`ofHull 5 4` has 78 real
+  cells, beyond enumeration), nor for the firewall chain on any wrapped face but the thinnest; on hull skins the
+  firewall chain has λ = 1 for every odd R ≥ 5 at d = 4 (`ofHull4_fw_lambda_one`).
 - ~~Uniqueness on hull faces beyond R = 13~~ **proved after the integration**: `HullGen.hull_lemma0` gives `Lemma0F (hull R)`
   for every R with A > 0 by a general argument, so `hull_full_every` has no hypothesis, and `rot_aut`, `refl_aut` give the
   triangle's symmetries for every R (table "Added after the integration" above; refereed, `ref-chain` fifth review).
@@ -165,7 +257,10 @@ chain, with Perron–Frobenius built here because Mathlib has none):
 - **That the surrogate is gump.** `Face.P` gives each cell private coins; gump over coins on its own cells beneath
   shares each coin between face cells. From the full R = 3 hull face the one-step laws differ by total variation
   0.33 (`ref-dice`, defect 5, measured exactly), and 12 of the 15 cells beneath that face lie on the hull's other
-  faces. Every lifetime theorem here is about the surrogate.
+  faces. Every Dice and Link theorem is about the surrogate. ~~Every lifetime theorem here is about the surrogate.~~
+  Since 2026-12-02 the Skin and RowLife theorems are about gump's own rule over coins, and `pd_eq_faceP2`
+  (`SkinMarg2.lean`) proves that the dice arm's certified 9-cell chains are the product of the one-cell marginals of
+  gump's one-layer skin; the skin's own joint law differs (`hull1_ne`, `torus1_ne`).
 - (SSM), the hypothesis of Theorem 3, is not proved (the chain agent's judgment, with reasons, is that it is false as
   stated: `notes/chain.md`). From 2026-11-18 and still open: T5 on tori; that 36 is the least two-layer sealed set;
   `gumpcheck`'s file parsing and printing.
@@ -184,7 +279,7 @@ neighbours for each orientation, 238 soups over nine densities, catalogued objec
 wire C, the rake gun), and the oracle's torus at seven sizes; 15 mutants of the rule (offsets, birth and survival
 sets, parity tests) are each caught.
 
-`STATEMENTS.md` (written by `statements.py`; 205 rows on 2026-11-24) puts each headline theorem's Lean statement,
+`STATEMENTS.md` (written by `statements.py`; 205 rows on 2026-11-24, 381 on 2026-12-02) puts each headline theorem's Lean statement,
 verbatim, next to the sentence it is meant to be and says where the two differ in strength. `check.sh` fails if it is
 stale (`python3 statements.py --check`: writes nothing, exits 1 on any difference; a referee had found it stale and
 the check silent). Several proofs use `decide +kernel` (the kernel evaluates a decision procedure; no axiom is
@@ -242,6 +337,60 @@ Three more referees read the day's new files, each with its own code from `refer
   R ≥ 15 (nobody claims it), `lntau_le_hull_all` (the dice referee's second review covers it), the rebuilt
   `LinkHullCert.olean` (it re-elaborated the source).
 
+**Refereed on 2026-12-02** (`research/blast/ref-skin/REVIEW.md`: the Skin modules at d353469, the successor's at
+2ceef39 and db46bdc, the axioms of all 31 Skin modules at 15bd178; everything rebuilt from `reference/oracle.py` and
+the prose of `notes/skin.md`, the agents' Python not run). **No theorem broken; the Lean skin is gump's rule.** P is
+`Gump.step` on `cfg x ω`: 38,880 (state, coin pattern) pairs, every pair of the four certified skins and 120 random
+pairs on each of twelve larger skins, agree with `oracle.step` (a mutant with one doubled offset differs on 10,914);
+every certified digit of the four rates and of the d = 4 firewall rate lies inside the referee's own 30-digit
+computation; six corrupted certificates are rejected; 1,805 constants use no axiom beyond the standard three, and no
+`sorry` or `native_decide` appears. Defects, ranked by the referee:
+- **D1 (major, hull faces): `ofHull R d` is not the hull chain that was measured.** It makes every hull cell at depth
+  d and d + 1 under the watched face a coin, rim included, and has no other face; the measured chains (`density/`,
+  columns A and B) keep all eight faces real. Run by the referee, the Lean hull skin lives like gump at d = 4
+  (−0.021 ± 0.011 at 45 cells, +0.041 ± 0.050 at 63) and unlike every measured chain at d ≤ 3 (−0.79, +0.21, +0.77
+  against gump at d = 1, 2, 3, not monotone in d). A Lean rate for `ofHull R d` with d ≤ 3 must not be compared with
+  the measured skin rows. `ofTorus` is the measured slab chain (identical neighbour lists under a lattice symmetry).
+- **D2 (major, for the notes' reading): debris that no coin reaches does not need three dead layers.** The six faces
+  of the cube at the hull's vertex (three cells in the face, three in the layer under it) are fixed by every coin
+  pattern at d ≥ 4 and are reached from soups; so the notes' proposed repair (kill at "face dead or band dead", then
+  λ < 1) is false on hull faces. Found independently by the successor (`SkinHullFrozen`, `SkinCorner`).
+- D3 (minor): the ring theorem is about one state ("ring alive, every other real cell dead"); with random cells
+  beneath, the ring was intact in 0 to 1 of 40 runs. D4 (minor): even R and degenerate tori give empty skins, so those
+  instances are vacuous; at λ = 1 the point mass on the ring is a quasi-stationary law with Lean's `lifetime` = 0, so
+  the ring row's "E T = ∞" in `statements_skin.json` is prose; the OneClass rows' word "upstream" is a slip. Neither
+  row was corrected by the time of this integration. D5 (hygiene): two `.olean` files older than their sources; the
+  committed sources re-check from scratch.
+- **D6 (major, a defect of the measuring code, not of Lean): `research/blast/density/slab.c` has no guard against
+  frozen lanes**, so the 45-cell wrapped-face rows of 2026-11-24 count exposure of lanes that never die. With the face
+  guard the hull code uses, skin − gump at 45 cells is +0.245 (three real layers), +0.075 (four), +0.025 (five),
+  against the +0.150, +0.003, −0.016 reported then; the 63-cell rows hold no frozen lane and stand
+  (`research/blast/REPORT.md`, entry of 2026-12-02).
+Not checked by it: D1 at 63 cells for d ≤ 3 and at other sizes; coin-proof oscillators; a kernel proof of D2 beyond
+R = 5 (`SkinCorner` has it at d = 4); the proofs of `SkinMarg` and `SkinDeaf` (statements read only); that `red` is
+the quotient in general; `ChainExist.lean` (refereed in `ref-chain/`).
+
+**The RowLife modules** (`research/blast/ref-rowlife/REVIEW.md`, at 200fc4c; the files and their import closure
+unchanged since; every script written from `reference/oracle.py` and the definitions). **No theorem broken.** The
+objects are the paper's in the one-period quotient: Lean's cell lists, neighbours through `red` and full `next` tables
+(line L ≤ 3, row N ≤ 2) equal the oracle's, and the closed form of Lemma 1 equals `oracle.step` exhaustively at
+L ≤ 4, N ≤ 2 and on 3,000 random pairs up to L = 12, N = 6 (negative controls fail); every bound holds on exact chains
+for L ≤ 12 at fifteen densities, far from binding; uniqueness is absolute; 879 constants use no axiom beyond the
+standard three; the 77 names of `AxiomsRowLife.lean` and the 77 rows are the same set. Defects:
+- **D1 (scope): every theorem is for rational densities only** (`Skin.P` takes biases in ℚ). The paper's own example
+  ρ1 = ρ2 = (4/5)^{1/3} is not an instance of `lntau_paper`, and the rows of `lntau_paper` and `lntau_row` say "Same
+  statement" without the restriction.
+- **D2 (interpretation of Theorem 2): the row is gump's rule on a vessel with a dead wall that gump's rule would
+  break.** The third face of each cube in the layer is held dead; gump's own step would make it alive whenever its
+  four vessel neighbours are (5.58 of the 6 such cells per generation at N = 6, ρ = 0.965), and alive it would break
+  Lemma 1. The line has no such wall (no outside cell has more than two vessel neighbours). The mathematics is
+  unaffected; the rows and notes should say so.
+- D3 (stale row): the `lntau_tenth` row says the paper's other rates are not instantiated; they are.
+The repairs D1–D3 are wording in `statements_rowlife.json` and `notes/rowlife.md`; they were not made by the time of
+this integration (the integrator may not edit those files). Not checked by it: the internal definitions of the
+Peierls induction, `check.sh` (run by the integration above), numbers beyond L = 12, Corollary 7 and Proposition 6
+(not formalised), and whether the row with the wall removed still lives exponentially long.
+
 Not checked: the proofs are the kernel's. Every file of 2026-11-24 has been read by a referee. Nobody has checked these statements against the sources but their authors, the PI and the referees
 named above. `set36` was found by a fresh SAT run; `ref-lean` compared it with `sealed.py minsat 2 7 36`'s set: the same up to the slab's
 symmetries and even in-layer translations (`ref-lean/set36_compare.py`), not checked literally cell for cell.
@@ -295,8 +444,8 @@ smaller goal; where a tool is missing from Lean's libraries, building it is part
    with its geometry and one price per orientation on every wrapped face; on hull faces under `Lemma0F`,
    kernel-checked to R = 13; Lemma R; the seam identity (its modelling step a hypothesis); Theorem 3 as an
    implication, and a weaker hypothesis (pointwise convergence of the per-cell tilted energy) proved sufficient.
-   Open: `Lemma0F (hull R)` for every R (the certificate's construction is uniform in R; its formalisation is the
-   next move), Lemma 0 on strips, and (SSM) itself.
+   Open: ~~`Lemma0F (hull R)` for every R (the certificate's construction is uniform in R; its formalisation is the
+   next move)~~ (proved later on 2026-11-24, `hull_full_every`), Lemma 0 on strips, and (SSM) itself.
 5. **Both exits as theorems.** That a wrapped face of the surrogate dies by the bust and a rimmed one by the fade
    is measured and exactly computed at small sizes. Prove it for all sizes: a lower bound on the bust's share on
    wrapped faces, an upper bound on rimmed ones.
@@ -310,6 +459,13 @@ smaller goal; where a tool is missing from Lean's libraries, building it is part
    the tilted energy (`price_of_pointwise`), and no gluing inequality is known for the surrogate; the lower bound B2
    is open for every density. The surrogate of these theorems gives each cell private coins: it is not gump over
    shared coins (total variation 0.33 in one step from the full 9-cell hull face, `ref-dice`).
+   **State on 2026-12-02:** gump's own rule is now in the lifetime theorems. The skin chain (d real layers of
+   `Gump.step` over fresh coins) is defined, refereed as gump's rule, and has four certified rates and the d = 4
+   firewall rate on small skins; on hull skins its dominant λ is 1 from depth four on (a ring, the vertex cube). The
+   first lower bounds are kernel-checked, for one-row faces at rational coin densities near 0.93 and above
+   (`lntau_paper`, `lntau_row`; refereed by `ref-rowlife`). The obstacle to the next step, a face with six in-layer neighbours per cell, is stated in "What is not
+   proved" as facts proved on paper: one-step comparisons are subcritical there at every density, and the tube's bound
+   reduces to a finite game that no exactly solvable block satisfies at any density scanned.
 7. **The summit.** The face law for gump with its constant, and why a hull face and a wrapped face pay different
    prices at the sizes measured, as theorems.
 

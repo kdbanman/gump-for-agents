@@ -1,0 +1,27 @@
+SETUP R 9 NC 510 face 45 seed 41009 gens 1500000 FULL - (0 cells) IMG 0-2:3-99 SRC del:2 (18 image cells, 36 edges) JT 0
+GROUPS core: 0 3 3 9 9 9 9 0 0 0
+BIAS 0:0.500000 1:0.500000 2:0.500000 3:0.500000 4:0.500000 5:0.500000 6:0.500000 7:0.500000 8:0.500000
+RESULT R 9 seed 41009 gens 500000 expo 235676743 deaths 11262 lntau 9.94878 err 0.00942 deaths_any8 96819 maxage 30683
+FACE mean 21.6718 sd 4.5245
+DENS core 1 n 3 0.42933
+DENS core 2 n 3 0.42123
+DENS core 3 n 9 0.42356
+DENS core 4 n 9 0.41776
+DENS core 5 n 9 0.41571
+DENS core 6 n 9 0.41459
+RESULT R 9 seed 41009 gens 1000000 expo 471619813 deaths 22450 lntau 9.95264 err 0.00667 deaths_any8 192816 maxage 36838
+FACE mean 21.6712 sd 4.5249
+DENS core 1 n 3 0.42935
+DENS core 2 n 3 0.42125
+DENS core 3 n 9 0.42356
+DENS core 4 n 9 0.41776
+DENS core 5 n 9 0.41573
+DENS core 6 n 9 0.41459
+RESULT R 9 seed 41009 gens 1500000 expo 707444451 deaths 33527 lntau 9.95706 err 0.00546 deaths_any8 289405 maxage 36838
+FACE mean 21.6707 sd 4.5250
+DENS core 1 n 3 0.42935
+DENS core 2 n 3 0.42126
+DENS core 3 n 9 0.42356
+DENS core 4 n 9 0.41776
+DENS core 5 n 9 0.41573
+DENS core 6 n 9 0.41459

@@ -1,0 +1,16 @@
+ok   gump R=9 seed 101: 3 soups x 1200 generations equal oracle.step 
+ok   gump R=9 seed 202: 3 soups x 1200 generations equal oracle.step 
+ok   negative control RF_NEGCTL=1 must disagree with the oracle (first at lane 0 gen 1)
+ok   FULL 4-4 RF_CORE=4-99: Python step with the stated replacement gives rf's next state 
+ok   FULL 4-4 RF_CORE=4-99: replaced cells: bias z -0.05, corr z over time -1.64 
+ok   FULL 4-4 RF_CORE=4-99: negative control, Python step with the complementary core cells replaced must fail 
+ok   FULL 4-4 RF_CORE=3-3: Python step with the stated replacement gives rf's next state 
+ok   FULL 4-4 RF_CORE=3-3: replaced cells: bias z -0.62, corr z over time +0.22 
+ok   FULL 4-4 RF_CORE=3-3: negative control, Python step with the complementary core cells replaced must fail 
+ok   IMG 2-2:4-4 coin RF_CORE=4-99: Python step with the stated replacement gives rf's next state 
+ok   IMG 2-2:4-4 coin RF_CORE=4-99: coin images: bias |z|max 2.20, corr z time -2.00 cell -0.00 lane -0.36 real -1.09 
+ok   IMG 2-2:4-4 coin RF_CORE=4-99: negative control, Python step with the complementary core cells as images must fail 
+ok   IMG 2-2:4-4 coin RF_CORE=3-3: Python step with the stated replacement gives rf's next state 
+ok   IMG 2-2:4-4 coin RF_CORE=3-3: coin images: bias |z|max 2.00, corr z time +0.27 cell -0.57 lane -0.99 real -0.45 
+ok   IMG 2-2:4-4 coin RF_CORE=3-3: negative control, Python step with the complementary core cells as images must fail 
+VALIDATION PASSED

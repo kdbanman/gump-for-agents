@@ -1,0 +1,7 @@
+fw chain torus 1 0 1 4: living 3577, killed-set exits 0, classes 2666, classes with a cycle 1, dominant 912 states, next radius 0.000000; residual 4.5e-70
+   lambda = 0.928798453916001212365218407982
+   ln tau = 2.642240746137062528355338791079
+
+real	4m9.552s
+user	1m23.384s
+sys	0m0.221s

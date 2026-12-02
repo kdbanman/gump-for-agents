@@ -1,0 +1,12 @@
+18 RowLife modules; import closure within GumpMath/Gump: 32 modules
+  GumpMath.ChainCoins              last commit 111272c 2026-11-24T12:04:46+00:00 lean: chain arm report (notes/chain.md); the coin lemma'
+  GumpMath.ChainExist              last commit 529af1d 2026-11-24T13:51:59+00:00 lean: chain repairs D1-D4, D6: the dominant QSD (exists_
+  GumpMath.ChainInst               last commit 529af1d 2026-11-24T13:51:59+00:00 lean: chain repairs D1-D4, D6: the dominant QSD (exists_
+  GumpMath.ChainPerron             last commit 548c048 2026-11-24T11:34:14+00:00 lean: Perron-Frobenius by Wielandt (existence, positivit
+  GumpMath.ChainRate               last commit 529af1d 2026-11-24T13:51:59+00:00 lean: chain repairs D1-D4, D6: the dominant QSD (exists_
+  GumpMath.ChainTilt               last commit 2c70b0d 2026-11-24T11:29:56+00:00 lean: ChainTilt compiles
+  GumpMath.SkinChain               last commit 332df83 2026-12-02T05:26:18+00:00 lean: skin chain as a killed chain, certificates, skins 
+  GumpMath.SkinDef                 last commit 4ede87a 2026-12-02T04:37:24+00:00 lean: the skin chain defined through Gump.step; rows sum
+Skin modules in the closure: ['GumpMath.SkinChain', 'GumpMath.SkinDef']
+uncommitted changes in the closure: none
+diff of the 32 closure files between 200fc4c and HEAD: none

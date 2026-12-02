@@ -1,0 +1,25 @@
+torus 1 0 1 1 face chain (F = 3): living 7, classes 2, dominant class 6 states (next class radius 0.000000); residual 8.9e-79, min Perron entry 1.46e-01
+   lambda = 0.597683577498862441271875149383
+   ln tau = 0.910516379330518615002084760689
+torus 1 0 1 2 face chain (F = 3): living 56, classes 18, dominant class 39 states (next class radius 0.000000); residual 3.9e-77, min Perron entry 1.52e-02
+   lambda = 0.545206423219640145719809861744
+   ln tau = 0.787911640379719793595709834690
+torus 1 0 1 3 face chain (F = 3): living 448, classes 257, dominant class 192 states (next class radius 0.000000); residual 4.7e-75, min Perron entry 6.49e-04
+   lambda = 0.596219168897780335264348055774
+   ln tau = 0.906883045497606644887013656287
+hull 1 1 face chain (F = 3): living 7, classes 4, dominant class 4 states (next class radius 0.000000); residual 5.6e-80, min Perron entry 1.10e-01
+   lambda = 0.450700505080451238600121089530
+   ln tau = 0.599111458132348878098518283506
+torus 1 0 1 1 killed at the empty skin (F = A = 3): living 7, classes 2, dominant class 6 states (next class radius 0.000000); residual 8.9e-79, min Perron entry 1.46e-01
+   lambda = 0.597683577498862441271875149383
+   ln tau = 0.910516379330518615002084760689
+torus 1 0 1 2 killed at the empty skin (F = A = 6): living 63, classes 20, dominant class 6 states (next class radius 0.545206); residual 8.9e-79, min Perron entry 1.46e-01
+   lambda = 0.597683577498862441271875149383
+   ln tau = 0.910516379330518615002084760689
+torus 1 0 1 3 killed at the empty skin (F = A = 9): living 511, classes 277, dominant class 6 states (next class radius 0.596219); residual 8.9e-79, min Perron entry 1.46e-01
+   lambda = 0.597683577498862441271875149383
+   ln tau = 0.910516379330518615002084760689
+
+real	2m3.934s
+user	0m39.429s
+sys	0m0.044s

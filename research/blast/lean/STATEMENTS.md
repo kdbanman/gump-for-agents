@@ -1646,6 +1646,1504 @@ theorem hull_prices_sym (R : ℕ) (hA : 0 < (Gump.Dice.hull R).A) (μ : {x : Fin
 - **Meant to be:** THEOREMS.md, Theorem 2, on every hull face: equal prices along the triangle's six symmetries.
 - **Difference:** Every R with A > 0, every QSD with λ > 0 (the unique one): c_j = c_i when cell j is the rotation or the reflection of cell i (they generate the six symmetries). No hypothesis.
 
+## The line face: exponential lifetime of gump's rule over coins, machine-checked (research/blast/b2free/PROOF.md, Theorem 1; mathlib/GumpMath/RowLife*.lean)
+
+### `line_step` (`mathlib/GumpMath/RowLifeDef.lean`)
+
+```lean
+theorem line_step {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) : step ((line L).cfg x ω) (lcell i) = decide (4 ≤ bit x ((i + L - 1) % L) + bit x i + bit x ((i + 1) % L) + (bit ω (3 * i) + bit ω (3 * i + 1) + bit ω (3 * i + 2)))
+```
+
+- **Meant to be:** PROOF.md §1, Lemma 1: under gump's rule the next state of the line is x'_j = 1 iff x[j−1] + x[j] + x[j+1] + b_j ≥ 4, b_j the number of live cells beneath p_j.
+- **Difference:** Proved against `Gump.step` itself, for every L ≥ 1 (the paper takes L ≥ 3). The realisation is the skin `line L`: the configuration of the whole lattice periodic under the one translation (0, 2L, −2L) (the one-period quotient), real cells p_0 … p_{L−1}, coins the 3L cells beneath (reduced), every other point dead. It is NOT the oracle's array torus H = 2L: the paper's referee found that at L = 4 the array torus H = 8 puts a coin above each line cell (ref-b2/REVIEW.md), and nothing here is about array tori.
+
+### `line_cfg_periodic` (`mathlib/GumpMath/RowLifePeriodic.lean`)
+
+```lean
+theorem line_cfg_periodic (L x ω : ℕ) (p : Pt) : (line L).cfg x ω (p + ⟨0, 2 * L, -(2 * L)⟩) = (line L).cfg x ω p
+```
+
+- **Meant to be:** ref-b2/REVIEW.md F1 repair: the line is realised in the quotient of the lattice by the single period (0, 2L, −2L).
+- **Difference:** The skin's configuration of the whole lattice repeats under (0, 2L, −2L) at every point; `row_cfg_periodic` the same for the row under (2N, −2N, 0). So `next` is `Gump.step` on a periodic configuration of the infinite lattice.
+
+### `dry_stays` (`mathlib/GumpMath/RowLifeDef.lean`)
+
+```lean
+theorem dry_stays {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) (h : ¬ nbLive L x i) : ((line L).next x ω).testBit i = false
+```
+
+- **Meant to be:** PROOF.md §1 (D): if X_{t−1} vanishes on {j−1, j, j+1} then X_t(j) = 0.
+- **Difference:** Same, for every coin pattern.
+
+### `open_lives` (`mathlib/GumpMath/RowLifeDef.lean`)
+
+```lean
+theorem open_lives {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) (h : nbLive L x i) (h0 : ω.testBit (3 * i) = true) (h1 : ω.testBit (3 * i + 1) = true) (h2 : ω.testBit (3 * i + 2) = true) : ((line L).next x ω).testBit i = true
+```
+
+- **Meant to be:** PROOF.md §1 (O): if (j, t) is open and X_{t−1} does not vanish on {j−1, j, j+1} then X_t(j) = 1.
+- **Difference:** Same.
+
+### `weight_heads` (`mathlib/GumpMath/RowLifeDef.lean`)
+
+```lean
+theorem weight_heads (L : ℕ) (ρ1 ρ2 : ℚ) (A : Finset ℕ) (hA : A ⊆ range L) : ∑ ω ∈ range (2 ^ (line L).M), (line L).weight (bias ρ1 ρ2) ω * ∏ i ∈ A, heads3 ω i = (ρ1 ^ 2 * ρ2) ^ A.card
+```
+
+- **Meant to be:** PROOF.md §1: the sites are independent, each open with probability q = ρ1²ρ2.
+- **Difference:** The probability that every cell of a set A has its three coins heads is q^|A|, from the skin's product weights (`Skin.weight`).
+
+### `dead_set_le` (`mathlib/GumpMath/RowLifeUpper.lean`)
+
+```lean
+theorem dead_set_le {L : ℕ} (hL : 0 < L) {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (x : ℕ) (S : Finset ℕ) (hS : S ⊆ range L) (hlive : ∀ i ∈ S, nbLive L x i) : ∑ ω ∈ range (2 ^ (line L).M), (line L).weight (bias ρ1 ρ2) ω * (if ∀ i ∈ S, ((line L).next x ω).testBit i = false then 1 else 0) ≤ (1 - ρ1 ^ 2 * ρ2) ^ S.card
+```
+
+- **Meant to be:** PROOF.md §2 (1) with Lemma 3's P(all of S closed) = ε^|S|: the sites of the line that must be closed have probability ε^|S|.
+- **Difference:** Stated as used: from any state x and any set S of cells each with a live cell in its closed neighbourhood, P(every cell of S dead next) ≤ ε^|S|, ε = 1 − ρ1²ρ2.
+
+### `lifetime_le` (`mathlib/GumpMath/RowLifeUpper.lean`)
+
+```lean
+theorem lifetime_le {L : ℕ} (hL : 0 < L) {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (hβ : 0 < (1 - ρ1) ^ 2 * (1 - ρ2)) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).IsQSD μ lam) : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).lifetime μ ≤ ((((1 - ρ1) ^ 2 * (1 - ρ2)) ^ L : ℚ) : ℝ)⁻¹ ∧ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).lifetime μ) ≤ L * Real.log (1 / (((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ) : ℝ))
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (iii): for every quasi-stationary pair, 1 − λ ≥ β^L, i.e. ln τ ≤ L ln(1/β).
+- **Difference:** Same, for every quasi-stationary law of `(line L).killed (bias ρ1 ρ2) L` (killed when all L cells are dead), with τ = E_μ T = the library's `lifetime`; β = (1−ρ1)²(1−ρ2) > 0 assumed.
+
+### `pal` (`mathlib/GumpMath/RowLifePeierls.lean`)
+
+```lean
+theorem pal {ε : ℝ} (hε : 0 ≤ ε) (y : σ) : ∀ f (p : ZMod L) n, n ≤ f → n < L → ¬ inE live y (p - 1) → ¬ inE live y (p + n) → ε ^ cnt live y p n ≤ evalS live y (shapesF ε f p n)
+```
+
+- **Meant to be:** PROOF.md Lemma 2 (a), (b) and the encoding of §3, at one node: a gap is its own (closed) sites and the interiors of its parents, interiors separated by at least three own sites.
+- **Difference:** Restated as a scanning lemma about one state y and one segment whose two neighbouring sites are outside E(y): ε^(own sites) ≤ the sum over shapes of the segment (`shapesF`) of ε^(own) × Π 1{parent is a maximal gap of y}. No genealogy tree is built: the induction is over time (`bound_all`).
+
+### `maxgap_overlap` (`mathlib/GumpMath/RowLifePeierls.lean`)
+
+```lean
+theorem maxgap_overlap {y : σ} {a a' : ZMod L} {m m' : ℕ} (h : maxgap live y a m) (h' : maxgap live y a' m') {k k' : ℕ} (hk : k < m) (hk' : k' < m') (he : a + k = a' + k') : a = a' ∧ m = m'
+```
+
+- **Meant to be:** PROOF.md Lemma 2 (c): own sites of different nodes are different sites (distinct gaps are disjoint).
+- **Difference:** Two maximal gaps of one state that share a site are the same arc.
+
+### `one_step` (`mathlib/GumpMath/RowLifePeierls.lean`)
+
+```lean
+theorem one_step {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hP0 : ∀ x y, 0 ≤ P x y) (hD : ∀ y x, P y x ≠ 0 → ∀ i, inE live y i → dry live x i) (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) → ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card) (y : σ) (Γ : List (ZMod L × ℕ)) (hlen : ∀ γ ∈ Γ, γ.2 < L) (hdisj : Γ.Pairwise disj) : ∑ x, P y x * (Γ.map (fun γ => ind (maxgap live x γ.1 γ.2))).prod ≤ (Γ.map (fun γ => evalS live y (shapesF ε γ.2 γ.1 γ.2))).prod
+```
+
+- **Meant to be:** PROOF.md §2 (1) for a family of gaps: E(G_{t−1}) ⊂ G_t and every site of G_t ∖ E(G_{t−1}) is closed.
+- **Difference:** From a fixed state y, for a list of pairwise disjoint arcs: P(all are maximal gaps next) ≤ Π (shape sums in y). Abstract: any kernel with (D) and (H).
+
+### `bound_all` (`mathlib/GumpMath/RowLifePeierls.lean`)
+
+```lean
+theorem bound_all {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hP0 : ∀ x y, 0 ≤ P x y) (hD : ∀ y x, P y x ≠ 0 → ∀ i, inE live y i → dry live x i) (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) → ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card) (x₀ : σ) (hx₀ : ∀ i, live x₀ i = true) : ∀ s, Bound live (fun y => (P ^ s) x₀ y) (Wseq ε s)
+```
+
+- **Meant to be:** PROOF.md Lemma 3 below the root (with the weights W_d of §3): the probability that the genealogy of a gap has a given shape is bounded by its weight.
+- **Difference:** Proved as an induction over time on families: from x₀ all alive, for every s and every list Γ of distinct arcs, P(every arc of Γ is a maximal gap at time s) ≤ Π W_s(|γ|), W_0 = 0, W_{s+1} = the shape sum with weights W_s (`Wseq`). This replaces the paper's union bound over genealogy encodings; it uses the Markov property one step at a time (matrix powers), no path space.
+
+### `root_le` (`mathlib/GumpMath/RowLifePeierls.lean`)
+
+```lean
+theorem root_le {ε : ℝ} (hε : 0 ≤ ε) (hP0 : ∀ x y, 0 ≤ P x y) (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) → ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card) (y : σ) (hy : ∃ i, live y i = true) : ∑ x, P y x * ind (∀ i, dry live x i) ≤ ε * ∑ b : ZMod L, evalS live y (shapesF ε (L - 1) (b + 1) (L - 1))
+```
+
+- **Meant to be:** PROOF.md Lemma 3, the root: either no parent (ε^L) or a chosen first parent read from its interior (L choices).
+- **Difference:** Different root: the ring is cut at a site b outside E(y) (one exists when y has a live cell), giving P(all dead next) ≤ ε·Σ_b (shape sum of the L − 1 sites after b). This costs a constant: ε·L·W(L−1) instead of ε^L + L z^{−L} κf/(1 − κf).
+
+### `death_le` (`mathlib/GumpMath/RowLifePeierls.lean`)
+
+```lean
+theorem death_le {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hP0 : ∀ x y, 0 ≤ P x y) (hD : ∀ y x, P y x ≠ 0 → ∀ i, inE live y i → dry live x i) (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) → ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card) (x₀ : σ) (hx₀ : ∀ i, live x₀ i = true) (t : ℕ) : ∑ y, (P ^ t) x₀ y * (ind (∃ i, live y i = true) * ∑ x, P y x * ind (∀ i, dry live x i)) ≤ ε * L * Wseq ε (t + 1) (L - 1)
+```
+
+- **Meant to be:** PROOF.md Proposition 2: from the full line, P(T = t) ≤ δ₁ for every t.
+- **Difference:** With δ = ε·L·W_{t+1}(L − 1) (abstract ring process with (D) and (H)); P(T = t + 1) is written as P(alive at t, all dead at t + 1) with the unkilled kernel's powers.
+
+### `Wseq_gf` (`mathlib/GumpMath/RowLifePeierls.lean`)
+
+```lean
+theorem Wseq_gf {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f) (hden : 0 < 1 - ε * z - f / z ^ 2 * (ε * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε * z + (ε * z) ^ 2) ≤ (1 + f) * (1 - ε * z - f / z ^ 2 * (ε * z) ^ 3)) : ∀ s N, ∑ m ∈ range N, Wseq ε s (m + 1) * z ^ (m + 1) ≤ f
+```
+
+- **Meant to be:** PROOF.md Lemma 4 (certificate): if Ψ(f) ≤ f then F_d(z) ≤ f for every d.
+- **Difference:** Same certificate condition in the form (1 + Q(1 + u + u²))/(1 − u − Qu³) ≤ 1 + f, u = εz, Q = f/z² (algebraically the paper's Ψ(f) ≤ f), for the partial sums Σ_{1 ≤ m ≤ N} W_s(m) z^m, every s and N. Proof by partial sums and a self-bounding inequality, no power series.
+
+### `line_hyps` (`mathlib/GumpMath/RowLifeMain.lean`)
+
+```lean
+theorem line_hyps {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) : (∀ x y, 0 ≤ PL (L := L) ρ1 ρ2 x y) ∧ (∀ y x, PL (L := L) ρ1 ρ2 y x ≠ 0 → ∀ i, inE liveL y i → dry liveL x i) ∧ (∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE liveL y i) → ∑ x, PL ρ1 ρ2 y x * ind (∀ i ∈ S, dry liveL x i) ≤ ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ^ S.card)
+```
+
+- **Meant to be:** PROOF.md §1: (D) and the independence of the sites hold for the line.
+- **Difference:** (D) and (H) for the line skin's kernel `PL` read on ℤ/L (`liveL`), from `dry_stays`, `dead_set_le`.
+
+### `line_peierls` (`mathlib/GumpMath/RowLifeMain.lean`)
+
+```lean
+theorem line_peierls {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (hL2 : 2 ≤ L) (t : ℕ) : ∑ y, (PL (L := L) ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ 5 / 2 * L * (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L
+```
+
+- **Meant to be:** PROOF.md Theorem 1: from the full line P(T = t) ≤ (2ε)^L (1 + L/4) for every t ≥ 1, if ρ1²ρ2 ≥ 4/5.
+- **Difference:** Weaker constant: P(alive at t, dead at t + 1) ≤ (5/2)·L·(2ε)^L for every t, every L ≥ 2, 4/5 ≤ ρ1²ρ2 < 1 (same rate 2ε; the factor (5/2)L replaces (1 + L/4) because of the root cut, `root_le`).
+
+### `dead_le` (`mathlib/GumpMath/RowLifeQSD.lean`)
+
+```lean
+theorem dead_le (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (hL2 : 2 ≤ L) (n : ℕ) : deadP (L := L) ρ1 ρ2 n ≤ n * (5 / 2 * L * (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (i): from the full line P(T ≤ n) ≤ n δ₁.
+- **Difference:** P(the line is dead at generation n) ≤ n·(5/2)·L·(2ε)^L (the dead line is absorbing: `dead_stays`).
+
+### `reach_full` (`mathlib/GumpMath/RowLifeQSD.lean`)
+
+```lean
+theorem reach_full {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (y : St L) (hy : ∃ i, liveL y i = true) : ((((ρ1 ^ 2 * ρ2) ^ L : ℚ)) : ℝ) ^ (L / 2) ≤ (PL ρ1 ρ2 ^ (L / 2)) y (full L)
+```
+
+- **Meant to be:** PROOF.md Lemma 5 (b): from every x ≠ ∅, P_x(X_{s₀} = full) ≥ q^{s₀ L}, s₀ = ⌊L/2⌋.
+- **Difference:** Same (all coins heads for ⌊L/2⌋ generations spreads any live cell over the ring).
+
+### `killed_pow` (`mathlib/GumpMath/RowLifeQSD.lean`)
+
+```lean
+theorem killed_pow : ∀ (n : ℕ) (x y : (line L).Living L), (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).Q ^ n) x y = (PL ρ1 ρ2 ^ n) x.1 y.1
+```
+
+- **Meant to be:** (implicit in PROOF.md §4) the killed kernel Q is P on the non-empty states.
+- **Difference:** The powers of `(line L).killed` equal those of the line kernel on living states.
+
+### `lam_pow_ge` (`mathlib/GumpMath/RowLifeQSD.lean`)
+
+```lean
+theorem lam_pow_ge {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).IsQSD μ lam) (n : ℕ) : ((((ρ1 ^ 2 * ρ2) ^ L : ℚ)) : ℝ) ^ (L / 2) * (1 - deadP (L := L) ρ1 ρ2 n) ≤ lam ^ (L / 2 + n)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (ii), first display: λ^{s₀+n} ≥ Σ_x μ(x) P_x(X_{s₀} = full) P_full(T > n).
+- **Difference:** λ^{⌊L/2⌋ + n} ≥ q^{L⌊L/2⌋}·(1 − P_full(dead at n)), every quasi-stationary law.
+
+### `lntau_ge` (`mathlib/GumpMath/RowLifeQSD.lean`)
+
+```lean
+theorem lntau_ge {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hL5 : 5 ≤ L) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : (L : ℝ) * Real.log (1 / (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) - Real.log (5 / 2 * L) - Real.log (4 * Real.log 2 + 4 * ((L / 2 : ℕ) : ℝ) * L * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1, lower bound: L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ for every L ≥ 3.
+- **Difference:** For every L ≥ 5 (needed for (5/2)L(2/5)^L ≤ 1/4): L·ln(1/(2ε)) − ln((5/2)L) − ln(4 ln 2 + 4⌊L/2⌋L ln(1/q)) ≤ ln τ, every quasi-stationary law, 4/5 ≤ ρ1²ρ2, ρ1, ρ2 < 1. The second term is worse than the paper's by at most ln 10; the third is at least as good (4⌊L/2⌋L ≤ 2L²).
+
+### `line_lifetime` (`mathlib/GumpMath/RowLifeQSD.lean`)
+
+```lean
+theorem line_lifetime {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hL5 : 5 ≤ L) : (∃ μ lam, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsDominantQSD μ lam) ∧ ∀ {μ : (line L).Living L → ℝ} {lam : ℝ}, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam → (L : ℝ) * Real.log (1 / (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) - Real.log (5 / 2 * L) - Real.log (4 * Real.log 2 + 4 * ((L / 2 : ℕ) : ℝ) * L * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ∧ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ≤ L * Real.log (1 / (((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ) : ℝ))
+```
+
+- **Meant to be:** PROOF.md Theorem 1: both bounds, and 0 < ln(1/(2ε)) ≤ liminf ln τ/L ≤ limsup ln τ/L ≤ ln(1/β): the lifetime is exponential in the size of the face.
+- **Difference:** Both bounds for every quasi-stationary law, with existence of a dominant one (`IsDominantQSD`). The liminf/limsup statement is not written as a limit; it follows from the two bounds.
+
+### `root2_le` (`mathlib/GumpMath/RowLifeRoot.lean`)
+
+```lean
+theorem root2_le {ε : ℝ} (hε : 0 ≤ ε) (P : σ → σ → ℝ) (hP0 : ∀ x y, 0 ≤ P x y) [Fintype σ] (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) → ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card) (y : σ) (hy : ∃ i, live y i = true) : ∑ x, P y x * ind (∀ i, dry live x i) ≤ ε ^ L + ∑ a : ZMod L, ∑ i ∈ range (L - 3), evalS live y (rootTerms ε a i)
+```
+
+- **Meant to be:** PROOF.md Lemma 3, the root: P(T = t) ≤ ε^L + L·Σ_{r ≥ 1} Σ Π ε^{c_i} W(ℓ_i + 2) (no parent, or a chosen first parent read from the start of its interior).
+- **Difference:** Same reading of the ring: from a state y with a live cell, the ring is read from the start a of a run of inE y; the parent (a − 1, ℓ + 2) is a maximal gap of y, the three sites after the run and the three before a are own sites, and the L − ℓ − 6 sites between are a segment for `pal`. Bounds P(all dead next) by ε^L + Σ_a Σ_{i < L−3} (value of `rootTerms ε a i` in y). Sharper than the paper's sum in one respect: the last parent is followed by at least three own sites by construction, and the length of the part after the first parent is fixed (not summed over).
+
+### `death2_le` (`mathlib/GumpMath/RowLifeRoot.lean`)
+
+```lean
+theorem death2_le {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hP0 : ∀ x y, 0 ≤ P x y) (hD : ∀ y x, P y x ≠ 0 → ∀ i, inE live y i → dry live x i) (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) → ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card) (x₀ : σ) (hx₀ : ∀ i, live x₀ i = true) (t : ℕ) : ∑ y, (P ^ t) x₀ y * (ind (∃ i, live y i = true) * ∑ x, P y x * ind (∀ i, dry live x i)) ≤ ε ^ L + L * ∑ i ∈ range (L - 3), Wseq ε t (i + 1 + 2) * rootW ε (Wseq ε t) L i
+```
+
+- **Meant to be:** PROOF.md Lemma 3 with the root, every t.
+- **Difference:** P(alive at t, dead at t + 1) ≤ ε^L + L·Σ_{i < L−3} W_t(i + 3)·rootW_t(i) (abstract ring process with (D), (H)).
+
+### `death2_gf` (`mathlib/GumpMath/RowLifeRoot.lean`)
+
+```lean
+theorem death2_gf {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f) (hu1 : ε * z ≤ 1) (hden : 0 < 1 - ε * z - f / z ^ 2 * (ε * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε * z + (ε * z) ^ 2) ≤ (1 + f) * (1 - ε * z - f / z ^ 2 * (ε * z) ^ 3)) (t : ℕ) : (∑ i ∈ range (L - 3), Wseq ε t (i + 1 + 2) * rootW ε (Wseq ε t) L i) * z ^ L ≤ f / z ^ 2 * max ((ε * z) ^ 3) ((ε * z) ^ 6 * (1 + f))
+```
+
+- **Meant to be:** PROOF.md Proposition 2: the coefficient of z^L is at most z^{−L} times the value of the series.
+- **Difference:** (Σ_{i < L−3} W_t(i + 3)·rootW_t(i))·z^L ≤ (f/z²)·max(u³, u⁶(1 + f)) under the certificate; at (1/(2ε), 5) this is 20ε²/8 (the paper's κf/(1 − κf) = 5ε²/(1 − 5ε²) is larger).
+
+### `line_peierls2` (`mathlib/GumpMath/RowLifeSharp.lean`)
+
+```lean
+theorem line_peierls2 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (t : ℕ) : ∑ y, (PL (L := L) ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L * (1 + L / 4)
+```
+
+- **Meant to be:** PROOF.md Corollary 3 / Theorem 1: from the full line P(T = t) ≤ (2ε)^L (1 + L/4) for every t ≥ 1, if ρ1²ρ2 ≥ 4/5.
+- **Difference:** Same, for every L ≥ 1 (P(alive at t, dead at t + 1) with the line kernel's powers; 4/5 ≤ ρ1²ρ2 < 1). The proof gives the stronger ε^L + (5/2)ε²·L·(2ε)^L.
+
+### `dead_le2` (`mathlib/GumpMath/RowLifeSharp.lean`)
+
+```lean
+theorem dead_le2 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (n : ℕ) : deadP (L := L) ρ1 ρ2 n ≤ n * ((2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L * (1 + L / 4))
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (i): P(T ≤ n) ≤ nδ₁.
+- **Difference:** P_full(dead at n) ≤ n·(2ε)^L·(1 + L/4).
+
+### `lntau_of_dead` (`mathlib/GumpMath/RowLifeSharp.lean`)
+
+```lean
+theorem lntau_of_dead {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 0 < ρ1 ^ 2 * ρ2) {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 4) (hdead : ∀ n, deadP (L := L) ρ1 ρ2 n ≤ n * δ) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : -Real.log δ - Real.log (4 * Real.log 2 + 4 * ((L / 2 : ℕ) : ℝ) * L * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (ii): if δ₁ ≤ 1/4 then ln τ ≥ ln(1/δ₁) − ln(4 ln 2 + 4 s₀ L ln(1/q)).
+- **Difference:** Same, for any δ ∈ (0, 1/4] with P_full(dead at n) ≤ nδ for all n, every quasi-stationary law (ρ1, ρ2 < 1, q > 0).
+
+### `lntau_paper` (`mathlib/GumpMath/RowLifeSharp.lean`)
+
+```lean
+theorem lntau_paper {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hL3 : 3 ≤ L) : (∃ μ lam, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsDominantQSD μ lam) ∧ ∀ {μ : (line L).Living L → ℝ} {lam : ℝ}, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam → (L : ℝ) * Real.log (1 / (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) - Real.log (1 + L / 4) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ∧ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ≤ L * Real.log (1 / (((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ) : ℝ))
+```
+
+- **Meant to be:** PROOF.md Theorem 1: if ρ1²ρ2 ≥ 4/5 then for every L ≥ 3, L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(Λ_L) ≤ L·ln(1/β).
+- **Difference:** **Same statement for rational densities only** (ρ1, ρ2 are rationals in `SkinDef.lean`; the paper's own example ρ = (4/5)^{1/3} is irrational and is not covered; `ref-rowlife` D1), for every quasi-stationary law of the line killed at its death, with ρ1, ρ2 < 1 (β > 0; the paper takes 0 < ρ < 1), plus existence of a dominant law. τ = E_μ T. The realisation is the one-period quotient (see `line_step`).
+
+### `cert_mono` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem cert_mono {ε ε₀ z f : ℝ} (hε : 0 ≤ ε) (hεε : ε ≤ ε₀) (hz : 0 < z) (hf : 0 ≤ f) (hden : 0 < 1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε₀ * z + (ε₀ * z) ^ 2) ≤ (1 + f) * (1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3)) : 0 < 1 - ε * z - f / z ^ 2 * (ε * z) ^ 3 ∧ 1 + f / z ^ 2 * (1 + ε * z + (ε * z) ^ 2) ≤ (1 + f) * (1 - ε * z - f / z ^ 2 * (ε * z) ^ 3)
+```
+
+- **Meant to be:** (implicit in PROOF.md Theorem 1′: a certificate for ε works for smaller ε.)
+- **Difference:** A certificate (z, f) at ε₀ is one at every ε ∈ [0, ε₀].
+
+### `line_peierls_cert` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem line_peierls_cert {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) {ε₀ z f : ℝ} (hz : 0 < z) (hf : 0 ≤ f) (hu₀ : ε₀ * z ≤ 1) (hden : 0 < 1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε₀ * z + (ε₀ * z) ^ 2) ≤ (1 + f) * (1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3)) (hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ ε₀) (t : ℕ) : ∑ y, (PL (L := L) ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ ((ε₀ * z) ^ L + L * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f)))) / z ^ L
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ / Proposition 2 with a certificate (z, f) of Lemma 4: P(T = t) ≤ δ₁ = ε^L + L z^{−L} κf/(1 − κf).
+- **Difference:** With this file's certificate condition (algebraically the paper's Ψ(f) ≤ f): P(alive at t, dead at t + 1) ≤ z^{−L}(u₀^L + L·(f/z²)·max(u₀³, u₀⁶(1 + f))), u₀ = ε₀z, for every ε ≤ ε₀ and L ≥ 1.
+
+### `lntau_cert` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_cert {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 0 < ρ1 ^ 2 * ρ2) {ε₀ z f : ℝ} (hz : 0 < z) (hf : 0 ≤ f) (hu₀ : ε₀ * z ≤ 1) (hden : 0 < 1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε₀ * z + (ε₀ * z) ^ 2) ≤ (1 + f) * (1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3)) (hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ ε₀) (hδ : ((ε₀ * z) ^ L + L * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f)))) / z ^ L ≤ 1 / 4) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log z - Real.log ((ε₀ * z) ^ L + L * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (ii): ln τ ≥ L ln z − ln(L κf/(1−κf) + u^L) − ln(4 ln 2 + 2L² ln(1/q)).
+- **Difference:** Same form with this file's δ: L·ln z − ln(u₀^L + L·Q·M₀) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ, if δ ≤ 1/4, every quasi-stationary law.
+
+### `lntau_tenth` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_tenth {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 9 / 10 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log (79 / 10) - Real.log ((79 / 100 : ℝ) ^ L + L * (900 / 6241 * max ((79 / 100) ^ 3) ((79 / 100) ^ 6 * 10))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′: certificates checked in exact arithmetic give the rate ln z = 2.067 at ε = 1/10.
+- **Difference:** The instance (z, f) = (79/10, 9) at ε₀ = 1/10: for ρ1²ρ2 ≥ 9/10 and every L ≥ 1, ln τ ≥ L·ln(7.9) − ln((0.79)^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)). ln 7.9 = 2.0669. The other rates of the paper are instantiated by `lntau_3_20`, `lntau_1_20`, `lntau_1_50`, `lntau_1_100` (1.504, 2.885, 3.870, 4.575; two slightly below the paper's 2.888 and 4.585, from coarser certificates); `python3` search over this condition reproduces them to the third digit (notes/rowlife.md).
+
+### `lntau_simple` (`mathlib/GumpMath/RowLifeCor.lean`)
+
+```lean
+theorem lntau_simple {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hL3 : 3 ≤ L) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : (L : ℝ) * Real.log (1 / (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) - 3 * Real.log L - 2 ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ∧ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ≤ L * Real.log (1 / (((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ) : ℝ))
+```
+
+- **Meant to be:** PROOF.md Theorem 1, 'in particular': ln τ(Λ_L) ≥ 0.916·L − 3 ln L − 2 at ε = 1/5 (ln(1 + L/4) + ln(2.78 + 0.447L²) ≤ 3 ln L + 2 for L ≥ 3).
+- **Difference:** Stronger in form: L·ln(1/(2ε)) − 3 ln L − 2 ≤ ln τ ≤ L·ln(1/β) for every ε ≤ 1/5, every L ≥ 3, every quasi-stationary law (at ε = 1/5, ln(1/(2ε)) = ln(5/2) = 0.9163).
+
+### `lntau_rate` (`mathlib/GumpMath/RowLifeCor.lean`)
+
+```lean
+theorem lntau_rate {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) {η : ℝ} (hη : 0 < η) : ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L → ∀ {μ : (line L).Living L → ℝ} {lam : ℝ}, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam → (Real.log (1 / (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) - η) * L ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1: 0 < ln(1/(2ε)) ≤ liminf ln τ/L: the lifetime is exponential in the size of the face.
+- **Difference:** As an explicit limit statement: for every η > 0 there is L₀ with ln τ ≥ (ln(1/(2ε)) − η)·L for all L ≥ L₀ and all quasi-stationary laws (L₀ > 144/η² + 4/η + 3). The limsup ≤ ln(1/β) half is `lntau_simple`'s upper bound.
+
+### `full_to_all` (`mathlib/GumpMath/RowLifeUnique.lean`)
+
+```lean
+theorem full_to_all {ρ1 ρ2 : ℚ} (h1 : 0 < ρ1) (h1' : ρ1 < 1) (h2 : 0 < ρ2) (h2' : ρ2 < 1) (y : St L) : 0 < (line L).P (bias ρ1 ρ2) (full L) y
+```
+
+- **Meant to be:** PROOF.md Lemma 5 (a): from the full line every state has positive one-step probability.
+- **Difference:** Same, for 0 < ρ1, ρ2 < 1 (coin 3i heads iff the target cell i is alive, all other coins tails).
+
+### `line_qsd_unique` (`mathlib/GumpMath/RowLifeUnique.lean`)
+
+```lean
+theorem line_qsd_unique {ρ1 ρ2 : ℚ} (h1 : 0 < ρ1) (h1' : ρ1 < 1) (h2 : 0 < ρ2) (h2' : ρ2 < 1) : ∃ μ lam, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1.le h2.le) (bias_le_one h1'.le h2'.le)).IsQSD μ lam ∧ 0 < lam ∧ (∀ x, 0 < μ x) ∧ ∀ ν lam', ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1.le h2.le) (bias_le_one h1'.le h2'.le)).IsQSD ν lam' → ν = μ ∧ lam' = lam
+```
+
+- **Meant to be:** PROOF.md §4: the killed kernel is irreducible and aperiodic, so there is exactly one quasi-stationary law μ, and it charges every non-empty state (Darroch and Seneta; in this repository `KilledChain.one_class`).
+- **Difference:** Same, for 0 < ρ1, ρ2 < 1: exactly one quasi-stationary law (the λ > 0 of `one_class` is shown for every law: all coins heads keeps a live cell), positive on every living state. The bounds of `lntau_paper` do not need it.
+
+### `lntau_wide` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_wide {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 793 / 1000 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log 2 - Real.log ((207 / 500 : ℝ) ^ L + L * (9 / 8 * max ((207 / 500) ^ 3) ((207 / 500) ^ 6 * (11 / 2)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** ref-b2/REVIEW.md (remark; F-R1): the certificate works for ε ≤ u(1 − u)/(1 + u²), i.e. up to ε = (√2 − 1)/2 ≈ 0.2071; the line is supercritical for ρ1²ρ2 > 0.79289.
+- **Difference:** For ρ1²ρ2 ≥ 793/1000 (ε ≤ 0.207) and every L ≥ 1: ln τ ≥ L·ln 2 − ln((207/500)^L + L·(9/8)·max((207/500)³, (207/500)⁶·(11/2))) − ln(4 ln 2 + 2L² ln(1/q)); certificate (z, f) = (2, 9/2) at ε₀ = 207/1000. Beyond the paper's 4/5; not the referee's full range (0.79289).
+
+### `lntau_inst` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_inst {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 0 < ρ1 ^ 2 * ρ2) {ε₀ z f : ℝ} (hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ ε₀) (hε₀ : 0 ≤ ε₀) (hz : 1 ≤ z) (hf : 0 ≤ f) (hu₀ : ε₀ * z ≤ 1) (hden : 0 < 1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε₀ * z + (ε₀ * z) ^ 2) ≤ (1 + f) * (1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3)) (hc1 : 4 * (ε₀ * z) + 4 * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f))) ≤ z) (hc2 : 4 * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f))) ≤ z - 1) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log z - Real.log ((ε₀ * z) ^ L + L * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ with a certificate checked in exact arithmetic.
+- **Difference:** `lntau_cert` with δ ≤ 1/4 reduced to two linear checks on the numbers (`delta_le`, Bernoulli), every L ≥ 1.
+
+### `lntau_3_20` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_3_20 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 17 / 20 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log (9 / 2) - Real.log ((3 / 20 * (9 / 2) : ℝ) ^ L + L * ((289 / 50) / (9 / 2) ^ 2 * max ((3 / 20 * (9 / 2)) ^ 3) ((3 / 20 * (9 / 2)) ^ 6 * (1 + 289 / 50)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′: rate ln z = 1.504 at ε = 3/20.
+- **Difference:** Same rate (ln 4.5 = 1.5041), certificate (9/2, 289/50), every L ≥ 1, ρ1²ρ2 ≥ 17/20.
+
+### `lntau_1_20` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_1_20 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 19 / 20 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log (179 / 10) - Real.log ((1 / 20 * (179 / 10) : ℝ) ^ L + L * ((721 / 50) / (179 / 10) ^ 2 * max ((1 / 20 * (179 / 10)) ^ 3) ((1 / 20 * (179 / 10)) ^ 6 * (1 + 721 / 50)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′: rate 2.888 at ε = 1/20.
+- **Difference:** Rate ln 17.9 = 2.8848 (slightly below the paper's 2.888: a coarser certificate), (179/10, 721/50), every L ≥ 1, ρ1²ρ2 ≥ 19/20.
+
+### `lntau_1_100` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_1_100 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 99 / 100 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log 97 - Real.log ((1 / 100 * 97 : ℝ) ^ L + L * ((747 / 20) / 97 ^ 2 * max ((1 / 100 * 97) ^ 3) ((1 / 100 * 97) ^ 6 * (1 + 747 / 20)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′: rate 4.585 at ε = 1/100.
+- **Difference:** Rate ln 97 = 4.5747 (below the paper's 4.585: this file's certificate condition does not reach it on the grid searched), (97, 747/20), every L ≥ 1, ρ1²ρ2 ≥ 99/100.
+
+### `lntau_1_50` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_1_50 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 49 / 50 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log (959 / 20) - Real.log ((1 / 50 * (959 / 20) : ℝ) ^ L + L * ((199 / 5) / (959 / 20) ^ 2 * max ((1 / 50 * (959 / 20)) ^ 3) ((1 / 50 * (959 / 20)) ^ 6 * (1 + 199 / 5)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′: rate 3.870 at ε = 1/50.
+- **Difference:** Same rate (ln 47.95 = 3.8702), certificate (959/20, 199/5), every L ≥ 1, ρ1²ρ2 ≥ 49/50.
+
+### `surv_full_le` (`mathlib/GumpMath/RowLifeET.lean`)
+
+```lean
+theorem surv_full_le (t : ℕ) : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).survival (Pi.single fullL 1) t ≤ (1 - ((((1 - ρ1) ^ 2 * (1 - ρ2)) ^ L : ℚ) : ℝ)) ^ t
+```
+
+- **Meant to be:** (used for E T < ∞) from every non-empty state the line dies next with probability ≥ β^L.
+- **Difference:** P_full(T > t) ≤ (1 − β^L)^t, the survival of the killed chain from the point mass at the full line.
+
+### `ET_full_ge` (`mathlib/GumpMath/RowLifeET.lean`)
+
+```lean
+theorem ET_full_ge {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hL3 : 3 ≤ L) : 1 / (8 * ((2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L * (1 + L / 4))) ≤ ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime (Pi.single fullL 1)
+```
+
+- **Meant to be:** PROOF.md Theorem 1: from the full line … E T ≥ (2ε)^{−L}/(8(1 + L/4)).
+- **Difference:** Same, for every L ≥ 3, 0 ≤ ρ1, ρ2 < 1, ρ1²ρ2 ≥ 4/5; E_full T is the killed chain's `lifetime` of the point mass at the full line (Σ_t P_full(T > t), summable by `surv_full_le`).
+
+### `line_next_testBit` (`mathlib/GumpMath/RowLifeDef.lean`)
+
+```lean
+theorem line_next_testBit {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) : ((line L).next x ω).testBit i = decide (4 ≤ bit x ((i + L - 1) % L) + bit x i + bit x ((i + 1) % L) + (bit ω (3 * i) + bit ω (3 * i + 1) + bit ω (3 * i + 2)))
+```
+
+- **Meant to be:** PROOF.md Lemma 1, for the chain's next state.
+- **Difference:** `line_step` read through `Skin.next` (bit i of the next state).
+
+### `P_empty_ge` (`mathlib/GumpMath/RowLifeUpper.lean`)
+
+```lean
+theorem P_empty_ge {L : ℕ} (hL : 0 < L) {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (x : Fin (2 ^ (line L).A)) : ((1 - ρ1) ^ 2 * (1 - ρ2)) ^ L ≤ (line L).P (bias ρ1 ρ2) x ⟨0, by positivity⟩
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (iii): whatever the state, a cell is dead next when b = 0, so P(x, ∅) ≥ β^L.
+- **Difference:** Same: P(x, ∅) ≥ ((1 − ρ1)²(1 − ρ2))^L from every state (the all-tails coin pattern).
+
+### `Wseq_le` (`mathlib/GumpMath/RowLifePeierls.lean`)
+
+```lean
+theorem Wseq_le {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f) (hden : 0 < 1 - ε * z - f / z ^ 2 * (ε * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε * z + (ε * z) ^ 2) ≤ (1 + f) * (1 - ε * z - f / z ^ 2 * (ε * z) ^ 3)) (s m : ℕ) : Wseq ε s (m + 1) * z ^ (m + 1) ≤ f
+```
+
+- **Meant to be:** PROOF.md Lemma 4 consequence: W_d(m) ≤ f z^{−m}.
+- **Difference:** W_s(m + 1)·z^{m+1} ≤ f for every s, m, under the certificate.
+
+### `line_death_le` (`mathlib/GumpMath/RowLifeMain.lean`)
+
+```lean
+theorem line_death_le {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (t : ℕ) : ∑ y, (PL (L := L) ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) * L * Wseq ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) (t + 1) (L - 1)
+```
+
+- **Meant to be:** PROOF.md Proposition 2 for the line, before the certificate.
+- **Difference:** P(alive at t, dead at t + 1) ≤ ε·L·W_{t+1}(L − 1) (the first, crude root).
+
+### `log_terms_le` (`mathlib/GumpMath/RowLifeCor.lean`)
+
+```lean
+theorem log_terms_le {q : ℝ} (hq : 4 / 5 ≤ q) (hq1 : q ≤ 1) {L : ℝ} (hL : 3 ≤ L) : Real.log (1 + L / 4) + Real.log (4 * Real.log 2 + 2 * L ^ 2 * Real.log (1 / q)) ≤ 3 * Real.log L + 2
+```
+
+- **Meant to be:** PROOF.md §5: ln(1 + L/4) + ln(2.78 + 0.447 L²) ≤ 3 ln L + 2 for L ≥ 3.
+- **Difference:** Same inequality with ln(1/q) ≤ 1/4 (q ≥ 4/5) in place of 0.2231: (1 + L/4)(4 ln 2 + 2L² ln(1/q)) ≤ e²L³.
+
+### `delta_le` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem delta_le {u c z : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) (hc : 0 ≤ c) (hz : 1 ≤ z) (h1 : 4 * u + 4 * c ≤ z) (h2 : 4 * c ≤ z - 1) {L : ℕ} (hL : 1 ≤ L) : (u ^ L + L * c) / z ^ L ≤ 1 / 4
+```
+
+- **Meant to be:** (arithmetic for Theorem 1′) δ₁ ≤ 1/4.
+- **Difference:** (u^L + L c)/z^L ≤ 1/4 for every L ≥ 1 when 4u + 4c ≤ z and 4c ≤ z − 1 (Bernoulli).
+
+### `surv_full_eq` (`mathlib/GumpMath/RowLifeET.lean`)
+
+```lean
+theorem surv_full_eq (t : ℕ) : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1' h2')).survival (Pi.single fullL 1) t = 1 - deadP (L := L) ρ1 ρ2 t
+```
+
+- **Meant to be:** (definitions) P_full(T > t) = 1 − P_full(T ≤ t).
+- **Difference:** The killed chain's survival from the point mass at the full line is 1 − P_full(dead at t).
+
+## The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)
+
+### `row_step_Y` (`mathlib/GumpMath/RowLifeKagome.lean`)
+
+```lean
+theorem row_step_Y {N : ℕ} (hN : 0 < N) (x ω : ℕ) {k : ℕ} (hk : k < N) : step ((row N).cfg x ω) (rc (2 * k : ℕ)) = decide (4 ≤ bit x ((2 * k + 2 * N - 1) % (2 * N)) + bit x (2 * k) + bit x ((2 * k + 1) % (2 * N)) + (bit ω (5 * k + 1) + bit ω (5 * k) + bit ω (5 * k + 2)))
+```
+
+- **Meant to be:** PROOF.md §1, the row: Lemma 1 holds verbatim (k ≤ 2, b ≤ 3) with b_m = the number of live cells among the three beneath p_m, two cells of one cube sharing one cell beneath.
+- **Difference:** Proved against `Gump.step` for the y-oriented cells r_{2k} of the row r_m = (m, 1 − m, 0), every N ≥ 1 (L = 2N), in the one-period quotient by (2N, −2N, 0) (`redR`); the row is the paper's shifted by one cell, so the sharing pairs are (r_{2k}, r_{2k+1}). Coins 5k + r, r = 0 shared.
+
+### `row_step_X` (`mathlib/GumpMath/RowLifeKagome.lean`)
+
+```lean
+theorem row_step_X {N : ℕ} (hN : 0 < N) (x ω : ℕ) {k : ℕ} (hk : k < N) : step ((row N).cfg x ω) (rc (2 * k + 1 : ℕ)) = decide (4 ≤ bit x (2 * k) + bit x (2 * k + 1) + bit x ((2 * k + 2) % (2 * N)) + (bit ω (5 * k + 3) + bit ω (5 * k) + bit ω (5 * k + 4)))
+```
+
+- **Meant to be:** The same for the x-oriented cells.
+- **Difference:** r_{2k+1}: coins 5k + 3, 5k, 5k + 4.
+
+### `coinR_inj` (`mathlib/GumpMath/RowLifeKagome.lean`)
+
+```lean
+theorem coinR_inj (N : ℕ) (hN : 0 < N) {j j' : ℕ} (hj : j < 5 * N) (hj' : j' < 5 * N) (h : coinR N j = coinR N j') : j = j'
+```
+
+- **Meant to be:** PROOF.md §1: 2.5·L distinct cells beneath; only one cell per pair shared.
+- **Difference:** The 5N coins (2.5·L) are distinct cells; that each is beneath exactly the cells the formula says is `row_step_Y`/`row_step_X` (every one of the twelve neighbours computed).
+
+### `rowR_open` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem rowR_open {N : ℕ} (hN : 0 < N) (x ω : ℕ) {m : ℕ} (hm : m < 2 * N) (h : nbLiveR N x m) (hh : headsR ω m = 1) : ((row N).next x ω).testBit m = true
+```
+
+- **Meant to be:** PROOF.md §1 (O) for the row.
+- **Difference:** Same (headsR = all three coins of the cell heads).
+
+### `blocks` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem blocks (W : ℕ → Bool → ℚ) (G : ℕ → (ℕ → Bool) → ℚ) (hG : ∀ k (f f' : ℕ → Bool), (∀ r < 5, f r = f' r) → G k f = G k f') : ∀ n : ℕ, ∑ ω ∈ range (2 ^ (5 * n)), (∏ j ∈ range (5 * n), W j (ω.testBit j)) * ∏ k ∈ range n, G k (fun r => ω.testBit (5 * k + r)) = ∏ k ∈ range n, ∑ v ∈ range (2 ^ 5), (∏ r ∈ range 5, W (5 * k + r) (v.testBit r)) * G k (fun r => v.testBit r)
+```
+
+- **Meant to be:** PROOF.md §1: the b_{m,t} are independent for different cubes.
+- **Difference:** E[Π_k G_k(block k)] = Π_k E[G_k] for functions of the five coins of each pair, under the skin's product weights.
+
+### `block_E` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem block_E (ρ1 ρ2 : ℚ) (S : Finset ℕ) (k : ℕ) : ∑ v ∈ range (2 ^ 5), (∏ r ∈ range 5, Wb ρ1 ρ2 r (v.testBit r)) * Gk S k (fun r => v.testBit r) = Ek ρ1 ρ2 S k
+```
+
+- **Meant to be:** PROOF.md (0): P(both closed) = 1 − 2q + ρ1³ρ2², P(one given site closed) = ε.
+- **Difference:** Same: the expectation of the product of (1 − heads) over the cells of one pair that lie in S is 1, 1 − ρ1²ρ2 or 1 − 2ρ1²ρ2 + ρ1³ρ2².
+
+### `rowR_dead_le` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem rowR_dead_le {N : ℕ} (hN : 0 < N) {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (x : ℕ) (S : Finset ℕ) (hS : S ⊆ range (2 * N)) (hlive : ∀ m ∈ S, nbLiveR N x m) : ∑ ω ∈ range (2 ^ (row N).M), (row N).weight (biasR ρ1 ρ2) ω * (if ∀ m ∈ S, ((row N).next x ω).testBit m = false then 1 else 0) ≤ ∏ k ∈ range N, Ek ρ1 ρ2 S k
+```
+
+- **Meant to be:** PROOF.md (0) and the remark on dependent sites: P(all of S closed) ≤ ε̃^|S|.
+- **Difference:** P(every cell of S dead next) ≤ Π_k E_k(S), for every S whose cells have a live cell in their closed neighbourhood.
+
+### `prod_Ek_le` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem prod_Ek_le {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (N : ℕ) (S : Finset ℕ) (hS : S ⊆ range (2 * N)) : ((∏ k ∈ range N, Ek ρ1 ρ2 S k : ℚ) : ℝ) ≤ epsT ρ1 ρ2 ^ S.card
+```
+
+- **Meant to be:** PROOF.md (0): hence P(all of S closed) ≤ ε̃^|S| (ε ≤ ε̃).
+- **Difference:** Same, with ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²).
+
+### `row_hyps` (`mathlib/GumpMath/RowLifeKagomeMain.lean`)
+
+```lean
+theorem row_hyps {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) : (∀ x y, 0 ≤ PR (N := N) ρ1 ρ2 x y) ∧ (∀ y x, PR (N := N) ρ1 ρ2 y x ≠ 0 → ∀ i, inE liveR y i → dry liveR x i) ∧ (∀ y (S : Finset (ZMod (2 * N))), (∀ i ∈ S, ¬ inE liveR y i) → ∑ x, PR ρ1 ρ2 y x * ind (∀ i ∈ S, dry liveR x i) ≤ epsT ρ1 ρ2 ^ S.card)
+```
+
+- **Meant to be:** PROOF.md §6, proof of Theorem 2: Lemma 1, (D), (O), §2 and §3 do not involve the law of the coins; with (0), Proposition 2 holds with ε̃.
+- **Difference:** (D) and (H) with ε̃ for the row's kernel `PR` read on ℤ/2N.
+
+### `row_peierls2` (`mathlib/GumpMath/RowLifeKagomeMain.lean`)
+
+```lean
+theorem row_peierls2 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (hq1 : ρ1 ^ 2 * ρ2 < 1) (hε : epsT ρ1 ρ2 ≤ 1 / 5) (t : ℕ) : ∑ y, (PR (N := N) ρ1 ρ2 ^ t) (fullR N) y * (ind (∃ i, liveR y i = true) * ∑ x, PR ρ1 ρ2 y x * ind (∀ i, dry liveR x i)) ≤ (2 * epsT ρ1 ρ2) ^ (2 * N) * (1 + ((2 * N : ℕ) : ℝ) / 4)
+```
+
+- **Meant to be:** PROOF.md Theorem 2: if ε̃ ≤ 1/5 then from the full row P(T = t) ≤ (2ε̃)^L (1 + L/4) for every t ≥ 1, every even L ≥ 4.
+- **Difference:** Same, for every L = 2N ≥ 2, with ρ1²ρ2 < 1 (so ε̃ > 0).
+
+### `reach_fullR` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem reach_fullR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (y : StR N) (hy : ∃ i, liveR y i = true) : ((((ρ1 ^ 3 * ρ2 ^ 2) ^ N : ℚ)) : ℝ) ^ (N) ≤ (PR ρ1 ρ2 ^ (N)) y (fullR N)
+```
+
+- **Meant to be:** PROOF.md §6, Lemma 5 (b) for the row: by (0), P(all of a set of sites open) ≥ q^(number of sites).
+- **Difference:** P(full row after N = L/2 generations) ≥ (ρ1³ρ2²)^(N·N) (all coins heads); ρ1³ρ2² ≥ q², so this is ≥ q^(L·L/2), the paper's bound.
+
+### `hazard_geR` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem hazard_geR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) {μ : (row N).Living (2 * N) → ℝ} {lam : ℝ} (hμ : ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1' h2')).IsQSD μ lam) : ((((1 - ρ1) ^ 3 * (1 - ρ2) ^ 2) ^ N : ℚ) : ℝ) ≤ ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1' h2')).hazard μ
+```
+
+- **Meant to be:** PROOF.md §6, (iii) for the row: when all coins are dead every cell is dead next, probability (1−ρ1)^{3L/2}(1−ρ2)^L ≥ β^L.
+- **Difference:** The death rate from every quasi-stationary law is ≥ ((1−ρ1)³(1−ρ2)²)^N; `lntau_row` uses ≥ β^{2N}.
+
+### `lntau_of_deadR` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem lntau_of_deadR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 0 < ρ1 ^ 3 * ρ2 ^ 2) {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 4) (hdead : ∀ n, deadPR (N := N) ρ1 ρ2 n ≤ n * δ) {μ : (row N).Living (2 * N) → ℝ} {lam : ℝ} (hμ : ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).IsQSD μ lam) : -Real.log δ - Real.log (4 * Real.log 2 + 4 * (N : ℝ) * N * Real.log (1 / ((ρ1 ^ 3 * ρ2 ^ 2 : ℚ) : ℝ))) ≤ Real.log (((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (ii) for the row.
+- **Difference:** Same as `lntau_of_dead` with (ρ1³ρ2²)^(N·N) in place of q^(L·⌊L/2⌋).
+
+### `lntau_row` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem lntau_row {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hε : epsT ρ1 ρ2 ≤ 1 / 5) (hq0 : 0 < ρ1 ^ 2 * ρ2) (hN2 : 2 ≤ N) : (∃ μ lam, ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).IsDominantQSD μ lam) ∧ ∀ {μ : (row N).Living (2 * N) → ℝ} {lam : ℝ}, ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).IsQSD μ lam → ((2 * N : ℕ) : ℝ) * Real.log (1 / (2 * epsT ρ1 ρ2)) - Real.log (1 + ((2 * N : ℕ) : ℝ) / 4) - Real.log (4 * Real.log 2 + 2 * ((2 * N : ℕ) : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).lifetime μ) ∧ Real.log (((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).lifetime μ) ≤ ((2 * N : ℕ) : ℝ) * Real.log (1 / (((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ) : ℝ))
+```
+
+- **Meant to be:** PROOF.md Theorem 2: if ε̃ ≤ 1/5 then for every even L ≥ 4, L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(R_L) ≤ L·ln(1/β).
+- **Difference:** **Same statement for rational densities only** (`ref-rowlife` D1), about a row whose third cube faces are HELD dead: gump's rule would make most of them alive, and with them free the lifetime collapses (ln τ 52.5 → 5.1 at 2N = 8, ρ = 0.965; `ref-rowlife` D2), so this is a theorem about the clamped row, not about gump's free dynamics, for every quasi-stationary law of the row killed at its death, L = 2N ≥ 4, with 0 ≤ ρ1, ρ2 < 1 and q > 0, plus existence of a dominant law; ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²). Realisation: the one-period quotient by (2N, −2N, 0) (the paper's own check used the oracle's torus H = L).
+
+### `fullR_to_all` (`mathlib/GumpMath/RowLifeKagomeUnique.lean`)
+
+```lean
+theorem fullR_to_all {ρ1 ρ2 : ℚ} (h1 : 0 < ρ1) (h1' : ρ1 < 1) (h2 : 0 < ρ2) (h2' : ρ2 < 1) (y : StR N) : 0 < (row N).P (biasR ρ1 ρ2) (fullR N) y
+```
+
+- **Meant to be:** PROOF.md §6, Lemma 5 (a) for the row: from the full row a cell is alive next iff one of its three coins is; for a pair of one cube all four patterns have positive probability.
+- **Difference:** Same: every state of the row has positive one-step probability from the full row, 0 < ρ1, ρ2 < 1.
+
+### `row_qsd_unique` (`mathlib/GumpMath/RowLifeKagomeUnique.lean`)
+
+```lean
+theorem row_qsd_unique {ρ1 ρ2 : ℚ} (h1 : 0 < ρ1) (h1' : ρ1 < 1) (h2 : 0 < ρ2) (h2' : ρ2 < 1) : ∃ μ lam, ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1.le h2.le) (biasR_le_one h1'.le h2'.le)).IsQSD μ lam ∧ 0 < lam ∧ (∀ x, 0 < μ x) ∧ ∀ ν lam', ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1.le h2.le) (biasR_le_one h1'.le h2'.le)).IsQSD ν lam' → ν = μ ∧ lam' = lam
+```
+
+- **Meant to be:** PROOF.md §4 and §6: the quasi-stationary law of the row is unique.
+- **Difference:** Same, for 0 < ρ1, ρ2 < 1, positive on every living state.
+
+### `rowR_next` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem rowR_next {N : ℕ} (hN : 0 < N) (x ω : ℕ) {m : ℕ} (hm : m < 2 * N) : ((row N).next x ω).testBit m = decide (4 ≤ bit x ((m + 2 * N - 1) % (2 * N)) + bit x m + bit x ((m + 1) % (2 * N)) + bR ω m)
+```
+
+- **Meant to be:** PROOF.md Lemma 1 for the row, for the chain's next state.
+- **Difference:** `row_step_Y`/`row_step_X` read through `Skin.next`, one formula for every cell (b_m = `bR`).
+
+### `rowR_dry` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem rowR_dry {N : ℕ} (hN : 0 < N) (x ω : ℕ) {m : ℕ} (hm : m < 2 * N) (h : ¬ nbLiveR N x m) : ((row N).next x ω).testBit m = false
+```
+
+- **Meant to be:** PROOF.md (D) for the row.
+- **Difference:** Same, for every coin pattern.
+
+### `dead_leR` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem dead_leR (hq1 : ρ1 ^ 2 * ρ2 < 1) (hε : epsT ρ1 ρ2 ≤ 1 / 5) (n : ℕ) : deadPR (N := N) ρ1 ρ2 n ≤ n * ((2 * epsT ρ1 ρ2) ^ (2 * N) * (1 + ((2 * N : ℕ) : ℝ) / 4))
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (i) for the row.
+- **Difference:** P_full(dead at n) ≤ n·(2ε̃)^L(1 + L/4), L = 2N.
+
+### `lam_pow_geR` (`mathlib/GumpMath/RowLifeKagomeQSD.lean`)
+
+```lean
+theorem lam_pow_geR {μ : (row N).Living (2 * N) → ℝ} {lam : ℝ} (hμ : ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1' h2')).IsQSD μ lam) (n : ℕ) : ((((ρ1 ^ 3 * ρ2 ^ 2) ^ N : ℚ)) : ℝ) ^ (N) * (1 - deadPR (N := N) ρ1 ρ2 n) ≤ lam ^ (N + n)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ (ii), first display, for the row.
+- **Difference:** λ^(N + n) ≥ (ρ1³ρ2²)^(N·N)·(1 − P_full(dead at n)) for every quasi-stationary law.
+
+### `row_cfg_periodic` (`mathlib/GumpMath/RowLifePeriodic.lean`)
+
+```lean
+theorem row_cfg_periodic (N x ω : ℕ) (p : Pt) : (Row.row N).cfg x ω (p + ⟨2 * N, -(2 * N), 0⟩) = (Row.row N).cfg x ω p
+```
+
+- **Meant to be:** ref-b2 F1 repair for the row: the quotient by (L, −L, 0).
+- **Difference:** The row skin's configuration repeats under (2N, −2N, 0) at every point.
+
+## Oriented site percolation on a cylinder with a general row law (PROOF.md, 'Remark (generality)'; the comparison process of Corollary 7; mathlib/GumpMath/RowLifeOSP.lean)
+
+### `osp_hyps` (`mathlib/GumpMath/RowLifeOSP.lean`)
+
+```lean
+theorem osp_hyps {w : (ZMod N → Bool) → ℝ} {ε : ℝ} (hw0 : ∀ O, 0 ≤ w O) (hI : ∀ S : Finset (ZMod N), ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ ε ^ S.card) : (∀ x y, 0 ≤ Pw w x y) ∧ (∀ y x, Pw w y x ≠ 0 → ∀ i, inE liveO y i → dry liveO x i) ∧ (∀ y (S : Finset (ZMod N)), (∀ i ∈ S, ¬ inE liveO y i) → ∑ x, Pw w y x * ind (∀ i ∈ S, dry liveO x i) ≤ ε ^ S.card)
+```
+
+- **Meant to be:** PROOF.md, Remark (generality): §2–§3 use only (D), (O) and P(all of S closed) ≤ ε^|S|.
+- **Difference:** The chain ξ' = {J ∈ O : ξ meets {J−1, J, J+1}}, O drawn from any row law w with (I) row by row (P(O misses S) ≤ ε^|S| for every S), satisfies (D) and (H) with ε.
+
+### `osp_peierls` (`mathlib/GumpMath/RowLifeOSP.lean`)
+
+```lean
+theorem osp_peierls {w : (ZMod N → Bool) → ℝ} {ε : ℝ} (hw0 : ∀ O, 0 ≤ w O) (hI : ∀ S : Finset (ZMod N), ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ ε ^ S.card) (hε : 0 < ε) (hε5 : ε ≤ 1 / 5) (t : ℕ) : ∑ y, (Pw w ^ t) (fun _ => true) y * (ind (∃ i, liveO y i = true) * ∑ x, Pw w y x * ind (∀ i, dry liveO x i)) ≤ (2 * ε) ^ N * (1 + N / 4)
+```
+
+- **Meant to be:** PROOF.md, Remark (generality): for oriented site percolation with three parents on a cylinder, P(no open path from row 0 to row t, some open path to row t − 1) ≤ δ₁; Corollary 7's comparison process ξ.
+- **Difference:** From ξ₀ = ℤ/N, P(ξ_t ≠ ∅, ξ_{t+1} = ∅) ≤ (2ε)^N(1 + N/4) for every t, every N ≥ 1, ε ∈ (0, 1/5], every row law with (I). Corollary 7 itself (any dominated process; (I) from independence within residue classes mod 3) is not formalised.
+
+### `I_of_classes` (`mathlib/GumpMath/RowLifeOSP.lean`)
+
+```lean
+theorem I_of_classes {w : (ZMod N → Bool) → ℝ} {ε : ℝ} (hw0 : ∀ O, 0 ≤ w O) (hε0 : 0 < ε) (hε1 : ε ≤ 1) (hIc : ∀ S : Finset (ZMod N), (∀ J ∈ S, ∀ J' ∈ S, J.val % 3 = J'.val % 3) → ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ ε ^ S.card) (S : Finset (ZMod N)) : ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ (ε ^ ((1 : ℝ) / 3)) ^ S.card
+```
+
+- **Meant to be:** PROOF.md Corollary 7: (I) holds with ε̃ = ε^{1/3} if … for each n the events O(J, n) with J in one residue class mod 3 are independent; in each time row at least a third of the sites of S lie in one residue class.
+- **Difference:** Row by row: if P(O misses S) ≤ ε^|S| for every S inside one residue class mod 3 (val % 3), then P(O misses S) ≤ (ε^{1/3})^|S| for every S. 3 ∣ N is not needed for this step (it is needed in the paper for the independence of the blocks' events, which is here a hypothesis on w).
+
+### `osp_cor7` (`mathlib/GumpMath/RowLifeOSP.lean`)
+
+```lean
+theorem osp_cor7 {w : (ZMod N → Bool) → ℝ} (hw0 : ∀ O, 0 ≤ w O) (hIc : ∀ S : Finset (ZMod N), (∀ J ∈ S, ∀ J' ∈ S, J.val % 3 = J'.val % 3) → ∑ O, w O * ind (∀ J ∈ S, O J = false) ≤ (1 / 125 : ℝ) ^ S.card) (t : ℕ) : ∑ y, (Pw w ^ t) (fun _ => true) y * (ind (∃ i, liveO y i = true) * ∑ x, Pw w y x * ind (∀ i, dry liveO x i)) ≤ (2 / 5 : ℝ) ^ N * (1 + N / 4)
+```
+
+- **Meant to be:** PROOF.md Corollary 7: ε ≤ 1/125 suffices; P(H_m = ∅ for some m ≤ n) ≤ n(2ε̃)^N(1 + N/4).
+- **Difference:** For the comparison chain ξ itself: with P(O misses S) ≤ (1/125)^|S| on every S inside a residue class mod 3, P(ξ_t ≠ ∅, ξ_{t+1} = ∅) ≤ (2/5)^N(1 + N/4) at every t. The domination H ⊇ ξ of an arbitrary process and the mean (5/2)^N/(8(1 + N/4)) are not formalised.
+
+## The skin chain: gump's own rule over fresh coins (BRIEF-2026-12-02 item 1; mathlib/GumpMath/SkinDef.lean, SkinChain.lean, SkinRate.lean)
+
+### `weight_cylinder` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem weight_cylinder (ρ : ℕ → ℚ) (c : ℕ → Option Bool) : ∑ ω ∈ range (2 ^ K.M), (if ∀ j ∈ range K.M, ∀ b, c j = some b → ω.testBit j = b then K.weight ρ ω else 0) = ∏ j ∈ range K.M, (match c j with | none => 1 | some b => bern (ρ j) b)
+```
+
+- **Meant to be:** The coin cells are independent coins, coin j heads with probability ρ_j, fresh every generation.
+- **Difference:** Stated on the finite space of coin patterns (bit masks ω < 2^M) with weight(ω) = Π_j (ρ_j or 1 − ρ_j): for any choice of faces for any of the coins, the total weight of the patterns that agree is the product of those coins' probabilities. That is independence with the given one-coin laws; no measure-theoretic space is built (the patterns are a finite set with weights). 'Fresh every generation' is the Markov property, which is how the matrix P is used (powers of P); a path space is not constructed.
+
+### `P_eq_filter` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem P_eq_filter (ρ : ℕ → ℚ) (x y : Fin (2 ^ K.A)) : K.P ρ x y = ∑ ω ∈ (range (2 ^ K.M)).filter (fun ω => K.next x ω = y), K.weight ρ ω
+```
+
+- **Meant to be:** P(x, y) is the probability that the real cells are in state y one generation after x: the law of `Gump.step` on the real cells and the coins, read at the real cells.
+- **Difference:** P(x, y) = the total weight of the coin patterns ω with `next x ω = y`, where `next x ω` is `Gump.step (cfg x ω)` read at the real cells and `cfg x ω` is the configuration of the whole lattice with real cell i alive iff bit i of x, coin j alive iff bit j of ω, everything else dead (a point is read through its representative `red`). Nothing is transcribed: the definition calls `Gump.step`. A state is a bit mask in the order of the list of real cells.
+
+### `skin_rows_sum_one` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem skin_rows_sum_one (K : Skin) (ρ : ℕ → ℚ) (x : Fin (2 ^ K.A)) : ∑ y, K.P ρ x y = 1
+```
+
+- **Meant to be:** The rows of the kernel sum to 1.
+- **Difference:** Same, for every skin (any two lists of points, any `red`) and any biases, in ℚ.
+
+### `skin_kernel_nonneg` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem skin_kernel_nonneg (K : Skin) {ρ : ℕ → ℚ} (h0 : ∀ j, 0 ≤ ρ j) (h1 : ∀ j, ρ j ≤ 1) (x y : Fin (2 ^ K.A)) : 0 ≤ K.P ρ x y
+```
+
+- **Meant to be:** The entries are probabilities.
+- **Difference:** Non-negative when every bias is in [0, 1].
+
+### `empty_of_three` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem empty_of_three (h : ∀ i < K.A, K.isCoin (K.red (K.cell i)) = false ∧ (nbrs (K.cell i)).countP (fun q => K.isCoin (K.red q)) ≤ 3) (ω : ℕ) : K.next 0 ω = 0
+```
+
+- **Meant to be:** The empty state is absorbing whenever every real cell has at most three coin neighbours (a birth needs four or five live neighbours).
+- **Difference:** Same, with the hypothesis written out: no real cell's representative is a coin cell, and at most three of its twelve neighbours have a coin cell as representative (counted with multiplicity). Conclusion: every coin pattern sends ∅ to ∅.
+
+### `Layered.coin_nbrs_le_three` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem Layered.coin_nbrs_le_three {K : Skin} {δ : Diag} {L : ℤ} (h : K.Layered δ L) {p : Pt} (hp : L < δ.dot p) : (nbrs p).countP (fun q => K.isCoin (K.red q)) ≤ 3
+```
+
+- **Meant to be:** The geometric fact: under a face, a real cell has at most three coin neighbours (two one layer down, one two layers down: T1).
+- **Difference:** For every skin whose coins lie at or below a level L along a body diagonal (`Layered`) and every point above L, from `Gump.below_le_three`. The skins under hull and wrapped faces are instances (`ofHull_three`, `ofTorus_three`).
+
+### `Layered.dead_above` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem Layered.dead_above {δ : Diag} {L : ℤ} (h : K.Layered δ L) {C : ℤ} (hC : L ≤ C) {x : ℕ} (hx : ∀ i < K.A, x.testBit i = true → δ.dot (K.cell i) ≤ C) (ω : ℕ) : ∀ i < K.A, (K.next x ω).testBit i = true → δ.dot (K.cell i) ≤ C
+```
+
+- **Meant to be:** T2 for the skin: a state with no live real cell above a level has none above it one generation later, whatever the coins show.
+- **Difference:** For any level C ≥ L (L the level of the highest coins). The proof is `Gump.above_sealed` and `Sealed.step_dead` applied to `cfg x ω`.
+
+### `Layered.empty_absorbing` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem Layered.empty_absorbing {δ : Diag} {L : ℤ} (h : K.Layered δ L) (hreal : ∀ i < K.A, L < δ.dot (K.cell i)) (ρ : ℕ → ℚ) : K.P ρ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ = 1
+```
+
+- **Meant to be:** P(∅, ∅) = 1.
+- **Difference:** For every layered skin whose real cells lie above its coins, all biases.
+
+### `Layered.face_closed` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem Layered.face_closed {δ : Diag} {L : ℤ} (h : K.Layered δ L) {C : ℤ} (hC : L ≤ C) {F : ℕ} (hlow : ∀ i < K.A, F ≤ i → δ.dot (K.cell i) ≤ C) (hhigh : ∀ i < K.A, i < F → C < δ.dot (K.cell i)) {x : ℕ} (hx : x % 2 ^ F = 0) (ω : ℕ) : K.next x ω % 2 ^ F = 0
+```
+
+- **Meant to be:** A face that is empty stays empty (so 'the face dies' is an absorbing event).
+- **Difference:** When the first F real cells are exactly the real cells above a level C ≥ L: x mod 2^F = 0 implies (next x ω) mod 2^F = 0 for every coin pattern.
+
+### `Layered.next_of_firewall` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem Layered.next_of_firewall {δ : Diag} {L : ℤ} (h : K.Layered δ L) (hreal : ∀ i < K.A, L < δ.dot (K.cell i)) {x : ℕ} (hx : ∀ i < K.A, x.testBit i = true → L + 6 < δ.dot (K.cell i)) (ω : ℕ) : K.next x ω = K.next x 0
+```
+
+- **Meant to be:** T3 for the skin: live cells more than three layers above the coins never feel the coins.
+- **Difference:** If every live cell of x lies at δ·p > L + 6, then next x ω = next x 0 for every ω (the real cells in the band L < s ≤ L + 6 are dead and stay dead; the others have no coin within reach).
+
+### `Layered.still_of_firewall` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem Layered.still_of_firewall {δ : Diag} {L : ℤ} (h : K.Layered δ L) (hreal : ∀ i < K.A, L < δ.dot (K.cell i)) (x : Fin (2 ^ K.A)) (hx : ∀ i < K.A, (x : ℕ).testBit i = true → L + 6 < δ.dot (K.cell i)) (hfix : K.next x 0 = x) (ρ : ℕ → ℚ) : K.P ρ x x = 1
+```
+
+- **Meant to be:** A still life above a firewall is fixed with probability 1.
+- **Difference:** If x is fixed when every coin shows tails and its live cells lie more than three layers above the coins, then P(x, x) = 1 for all biases.
+
+### `exists_dominant` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem exists_dominant (ρ : ℕ → ℚ) (F : ℕ) (h0 : ∀ j, 0 ≤ ρ j) (h1 : ∀ j, ρ j ≤ 1) [Nonempty (K.Living F)] : ∃ μ lam, (K.killed ρ F h0 h1).IsDominantQSD μ lam
+```
+
+- **Meant to be:** The chain is a killed chain in the sense of ChainTilt.lean, so `exists_qsd` gives a dominant quasi-stationary law for every skin.
+- **Difference:** `Skin.killed ρ F` is the `KilledChain` on the states with a live cell among the first F real cells (F = the face's size: killed at the face's death; F = A: killed at the empty skin). `IsDominantQSD` is the chain arm's: λ maximal among quasi-stationary laws, λ ≥ Q u u, and λ the decay rate of the longest-lived start. Needs one living state. Uniqueness of the law is not proved.
+
+### `skin_face_death` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem skin_face_death (K : Skin) (ρ : ℕ → ℚ) (F : ℕ) (h0 : ∀ j, 0 ≤ ρ j) (h1 : ∀ j, ρ j ≤ 1) (x : K.Living F) : (K.killed ρ F h0 h1).death x = ∑ y ∈ Finset.univ.filter (fun y : Fin (2 ^ K.A) => (y : ℕ) % 2 ^ F = 0), ((K.P ρ x.1 y : ℚ) : ℝ)
+```
+
+- **Meant to be:** The killing is the face's death.
+- **Difference:** The killed chain's death probability from x equals the total probability of the states whose first F cells are dead.
+
+### `log_lifetime` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem log_lifetime {σ : Type*} [Fintype σ] [DecidableEq σ] {C : KilledChain σ} {μ : σ → ℝ} {lam : ℝ} (h : C.IsQSD μ lam) (hl : lam < 1) : Real.log (C.lifetime μ) = -Real.log (1 - lam)
+```
+
+- **Meant to be:** ln τ = −ln(1 − λ) for a quasi-stationary law, τ = E_μ T.
+- **Difference:** τ is `KilledChain.lifetime` = Σ_t P_μ(T > t) (the chain arm's definition; the path space is not constructed). Needs λ < 1.
+
+### `next_eq` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem next_eq {K : Skin} (h : c.tabOK K = true) (x ω : ℕ) : K.next x ω = c.next K.A x ω
+```
+
+- **Meant to be:** (the tie of the certificates to gump) the stepper the kernel runs is the definition's.
+- **Difference:** If `Data.tabOK` holds (decided by the kernel: each real cell is a cell of the lattice, is its own representative and no other real or coin cell; each neighbour's representative is at most one real or coin cell; the table lists them), then the table stepper `Data.next` equals `Skin.next`, i.e. `Gump.step` on `cfg x ω`, for every x and ω.
+
+### `qsd_le` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem qsd_le (v : σ → ℝ) (lamU : ℝ) (hv : ∀ x, 0 < v x) (h : ∀ x, (C.Q *ᵥ v) x ≤ lamU * v x) {μ : σ → ℝ} {lam : ℝ} (hq : C.IsQSD μ lam) : lam ≤ lamU
+```
+
+- **Meant to be:** An upper certificate: Q v ≤ λ v with v > 0 bounds every quasi-stationary eigenvalue.
+- **Difference:** For any `KilledChain`; v must be positive on every living state.
+
+### `surv_le` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem surv_le (v : σ → ℝ) (lamU vmin : ℝ) (hlam : 0 ≤ lamU) (hmin : 0 < vmin) (hv : ∀ x, vmin ≤ v x) (h : ∀ x, (C.Q *ᵥ v) x ≤ lamU * v x) (t : ℕ) (x : σ) : C.survFrom t x ≤ v x / vmin * lamU ^ t
+```
+
+- **Meant to be:** The same vector bounds survival from every state for every t.
+- **Difference:** P_x(T > t) ≤ (v(x)/v_min) λ^t, with `survFrom` = (Q^t 1)(x).
+
+### `dominant_ge` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem dominant_ge (w : σ → ℝ) (mu0 wmax : ℝ) (hmu : 0 ≤ mu0) (hw : ∀ x, 0 ≤ w x) (hmax : ∀ x, w x ≤ wmax) (h : ∀ x, mu0 * w x ≤ (C.Q *ᵥ w) x) (x0 : σ) (hx0 : 0 < w x0) {μ : σ → ℝ} {lam : ℝ} (hd : C.IsDominantQSD μ lam) : mu0 ≤ lam
+```
+
+- **Meant to be:** A lower certificate: Q w ≥ μ w with w ≥ 0, w(x₀) > 0 bounds the dominant eigenvalue below.
+- **Difference:** For the dominant law only (through its decay clause); w may vanish on states that cannot reach the dominant class.
+
+### `Data.rate` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem Data.rate {K : Skin} (c : Data) (F : ℕ) (Vu Vl : ℕ → ℕ) (Lu Mu Ll Ml vmin wmax : ℕ) (h : c.tabOK K = true) (hup : ∀ x < 2 ^ K.A, c.rowUp F K.A K.M Lu Mu Vu x = true) (hlo : ∀ x < 2 ^ K.A, c.rowLo F K.A K.M Ll Ml Vl x = true) (hvu : ∀ x < 2 ^ K.A, Data.vecGe F Vu vmin x = true) (hvl : ∀ x < 2 ^ K.A, Data.vecLe F Vl wmax x = true) (hMu : 0 < Mu) (hMl : 0 < Ml) (hmin : 0 < vmin) (x0 : K.Living F) (hx0 : 0 < Vl x0.1) : (∀ μ lam, (c.chain F K h).IsQSD μ lam → lam ≤ (Lu : ℝ) / Mu) ∧ (∀ t x, (c.chain F K h).survFrom t x ≤ (Vu x.1 : ℝ) / vmin * ((Lu : ℝ) / Mu) ^ t) ∧ (∀ μ lam, (c.chain F K h).IsDominantQSD μ lam → (Ll : ℝ) / Ml ≤ lam ∧ lam ≤ (Lu : ℝ) / Mu)
+```
+
+- **Meant to be:** From a kernel-checked certificate to the rate of a skin.
+- **Difference:** The three conclusions for the chain with every coin of bias n/D, from row checks over all 2^A states (given as ∀ x < 2^A, so that the kernel can check them in chunks).
+
+### `Data.surv` (`mathlib/GumpMath/SkinRate.lean`)
+
+```lean
+theorem Data.surv {K : Skin} (c : Data) (F : ℕ) (Vs : ℕ → ℕ) (Ls Ms smin smax : ℕ) (h : c.tabOK K = true) (hs : ∀ x < 2 ^ K.A, c.rowUp F K.A K.M Ls Ms Vs x = true) (hG : ∀ x < 2 ^ K.A, Data.vecGe F Vs smin x = true) (hL : ∀ x < 2 ^ K.A, Data.vecLe F Vs smax x = true) (hMs : 0 < Ms) (hmin : 0 < smin) (t : ℕ) (x : K.Living F) : (c.chain F K h).survFrom t x ≤ (smax : ℝ) / smin * ((Ls : ℝ) / Ms) ^ t
+```
+
+- **Meant to be:** Survival from every state, with a readable constant.
+- **Difference:** P_x(T > t) ≤ (smax/smin)(Ls/Ms)^t from a third vector.
+
+## Skins under a hull face and under a wrapped face, every size and depth (mathlib/GumpMath/SkinFaces.lean, SkinGeom.lean)
+
+### `mem_octCells` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem mem_octCells (R : ℕ) (p : Pt) : p ∈ octCells R ↔ p.isCell = true ∧ p.x.natAbs + p.y.natAbs + p.z.natAbs ≤ R
+```
+
+- **Meant to be:** The real and coin cells of `ofHull R d` are cells of the hull |x| + |y| + |z| ≤ R.
+- **Difference:** The list `octCells R` holds exactly the cells with |x| + |y| + |z| ≤ R; layer j is its part with x + y + z = R − 2j (`mem_hLayer`). `ofHull R d` takes layers 0 … d − 1 as real (face first) and layers d, d + 1 as coins.
+
+### `ofHull_layered` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_layered (R d : ℕ) : (ofHull R d).Layered d111 ((R : ℤ) - 2 * (d : ℤ))
+```
+
+- **Meant to be:** Under a hull face the coins are the two layers beneath the real ones.
+- **Difference:** `Layered` at L = R − 2d along (1,1,1), every R and d.
+
+### `ofHull_empty` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_empty (R d : ℕ) (hd : 1 ≤ d) (ρ : ℕ → ℚ) : (∀ ω, (ofHull R d).next 0 ω = 0) ∧ (ofHull R d).P ρ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ = 1
+```
+
+- **Meant to be:** The empty state is absorbing under every hull face, every depth.
+- **Difference:** Every R, every d ≥ 1, all biases: every coin pattern sends ∅ to ∅ and P(∅, ∅) = 1. (For even R the face has no cells and the statement is about the deeper layers only.)
+
+### `ofHull_face_closed` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_face_closed (R d : ℕ) (hd : 1 ≤ d) {x : ℕ} (hx : x % 2 ^ hFace R = 0) (ω : ℕ) : (ofHull R d).next x ω % 2 ^ hFace R = 0
+```
+
+- **Meant to be:** A dead hull face stays dead.
+- **Difference:** Every R, d ≥ 1: x mod 2^(face size) = 0 is preserved by every coin pattern.
+
+### `ofHull_three` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_three (R d : ℕ) (hd : 1 ≤ d) {i : ℕ} (hi : i < (ofHull R d).A) : (nbrs ((ofHull R d).cell i)).countP (fun q => (ofHull R d).isCoin ((ofHull R d).red q)) ≤ 3
+```
+
+- **Meant to be:** Every real cell under a hull face has at most three coin neighbours.
+- **Difference:** Every R, d ≥ 1.
+
+### `ofTorus_layered` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofTorus_layered (H K D d : ℕ) : (ofTorus H K D d).Layered d111 (1 - 2 * (d : ℤ))
+```
+
+- **Meant to be:** Under a wrapped face the coins are the two layers beneath the real ones.
+- **Difference:** `ofTorus H K D d`: layer j is the dice arm's `gridCells H D` (the 3HD representatives of the layer x + y + z = 1 modulo the period lattice (H,K),(0,D)) moved by (−2j, 0, 0); a cell is read through `red`, the dice arm's `torus` reduction applied layer by layer. `Layered` at L = 1 − 2d, every H, K, D, d. Not proved here: that `red` identifies exactly the points that differ by the period lattice (the dice arm proves this for its layer, `DiceTorusReg.lean`), and no identification with the oracle's array torus.
+
+### `ofTorus_empty` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofTorus_empty (H K D d : ℕ) (hd : 1 ≤ d) (ρ : ℕ → ℚ) : (∀ ω, (ofTorus H K D d).next 0 ω = 0) ∧ (ofTorus H K D d).P ρ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ = 1
+```
+
+- **Meant to be:** The empty state is absorbing under every wrapped face, every depth.
+- **Difference:** Every H, K, D, every d ≥ 1, all biases.
+
+### `ofTorus_face_closed` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofTorus_face_closed (H K D d : ℕ) (hd : 1 ≤ d) {x : ℕ} (hx : x % 2 ^ wFace H D = 0) (ω : ℕ) : (ofTorus H K D d).next x ω % 2 ^ wFace H D = 0
+```
+
+- **Meant to be:** A dead wrapped face stays dead.
+- **Difference:** Every H, K, D, d ≥ 1.
+
+### `ofTorus_three` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofTorus_three (H K D d : ℕ) (hd : 1 ≤ d) {i : ℕ} (hi : i < (ofTorus H K D d).A) : (nbrs ((ofTorus H K D d).cell i)).countP (fun q => (ofTorus H K D d).isCoin ((ofTorus H K D d).red q)) ≤ 3
+```
+
+- **Meant to be:** Every real cell under a wrapped face has at most three coin neighbours.
+- **Difference:** Every H, K, D, d ≥ 1 (counted with multiplicity through `red`).
+
+## Death is not certain from depth four on: a still life in the face that no coin reaches (mathlib/GumpMath/SkinGeom.lean)
+
+### `ring_still` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ring_still (R : ℕ) (hR : R % 2 = 1) : step (ringCfg R) = ringCfg R
+```
+
+- **Meant to be:** A hexagon ring of six cells in one {111} layer is a still life of gump.
+- **Difference:** The six cells (R−5,1,4), (R−5,2,3), (R−4,0,4), (R−4,2,2), (R−3,0,3), (R−3,1,2) (`ringCfg_iff`), for every odd R, in the whole lattice: `Gump.step` fixes the configuration. By the kernel at R = 5 (`isOsc`) and `step_act`.
+
+### `ringCfg_iff` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ringCfg_iff (R : ℕ) (p : Pt) : ringCfg R p = true ↔ p = ⟨(R : ℤ) - 5, 1, 4⟩ ∨ p = ⟨(R : ℤ) - 5, 2, 3⟩ ∨ p = ⟨(R : ℤ) - 4, 0, 4⟩ ∨ p = ⟨(R : ℤ) - 4, 2, 2⟩ ∨ p = ⟨(R : ℤ) - 3, 0, 3⟩ ∨ p = ⟨(R : ℤ) - 3, 1, 2⟩
+```
+
+- **Meant to be:** The ring's cells.
+- **Difference:** The configuration `ringCfg R` is alive exactly at the six listed points.
+
+### `ofHull_ring_fixed` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_ring_fixed (R d : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) (h4 : 4 ≤ d) : (∀ ω, (ofHull R d).next (ringState R d) ω = ringState R d) ∧ ∀ ρ : ℕ → ℚ, (ofHull R d).P ρ (ringState R d) (ringState R d) = 1
+```
+
+- **Meant to be:** If death is not certain for some skin (a still life in the top layers that no coin can reach), exhibit it.
+- **Difference:** Exhibited for every odd R ≥ 5 and every d ≥ 4: in `ofHull R d` the state `ringState R d` (the ring's six face cells alive, every other real cell dead) is sent to itself by every coin pattern, and P(ring, ring) = 1 for all biases. Three dead real layers lie between the face and the coins; d = 4 is the least depth with room for them.
+
+### `ringState_living` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ringState_living (R d : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) : (ringState R d : ℕ) % 2 ^ hFace R ≠ 0
+```
+
+- **Meant to be:** The ring state has a live face cell.
+- **Difference:** So it is a living state of the chain killed at the face's death.
+
+### `ofHull_ring_forever` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_ring_forever (R d : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) (h4 : 4 ≤ d) (t : ℕ) : ((ofHull R d).faceChain (hFace R)).survFrom t (ringLiving R d hR h5) = 1
+```
+
+- **Meant to be:** From the ring the face never dies.
+- **Difference:** In the face chain (bias 21/50) P_ring(T > t) = 1 for every t. So 'death is certain' is false for these skins. (Lean does not state E T = ∞: at λ = 1 its `lifetime`, a `tsum`, evaluates to 0; `ref-skin`, minor.) The theorem covers one state: the ring with every other real cell dead.
+
+### `ofHull_lambda_one` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_lambda_one (R d : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) (h4 : 4 ≤ d) {μ : (ofHull R d).Living (hFace R) → ℝ} {lam : ℝ} (hd : ((ofHull R d).faceChain (hFace R)).IsDominantQSD μ lam) : lam = 1
+```
+
+- **Meant to be:** Hence λ = 1 for the dominant law.
+- **Difference:** Every dominant quasi-stationary law of the face chain of `ofHull R d` (odd R ≥ 5, d ≥ 4) has λ = 1 exactly. The rate measured on such skins (BRIEF-2026-12-02 item 1, d = 4) is therefore not the dominant eigenvalue of this chain: it belongs to the chaotic class, which this file does not isolate.
+
+## Certified rates of four small skins, coins of bias 21/50 (mathlib/GumpMath/SkinTorus1011.lean, SkinTorus1012.lean, SkinTorus1013.lean, SkinHull11.lean; skin_cert.py)
+
+### `torus1011_rate` (`mathlib/GumpMath/SkinTorus1011.lean`)
+
+```lean
+theorem torus1011_rate : (∃ μ lam, ((ofTorus 1 0 1 1).faceChain 3).IsDominantQSD μ lam) ∧ (∀ μ lam, ((ofTorus 1 0 1 1).faceChain 3).IsDominantQSD μ lam → (0.5976835774988624412 : ℝ) ≤ lam ∧ lam ≤ 0.5976835774988624413 ∧ 0.9105163793 < Real.log (((ofTorus 1 0 1 1).faceChain 3).lifetime μ) ∧ Real.log (((ofTorus 1 0 1 1).faceChain 3).lifetime μ) < 0.9105163794) ∧ (∀ μ lam, ((ofTorus 1 0 1 1).faceChain 3).IsQSD μ lam → lam ≤ 0.5976835774988624413) ∧ (∀ t x, ((ofTorus 1 0 1 1).faceChain 3).survFrom t x ≤ 45 * (0.62 : ℝ) ^ t)
+```
+
+- **Meant to be:** The thinnest wrapped face (three cells a layer), one real layer: λ and ln τ.
+- **Difference:** For the chain killed at the face's death: a dominant quasi-stationary law exists; every dominant law has 0.5976835774988624412 ≤ λ ≤ …413 and 0.9105163793 < ln τ < 0.9105163794; every quasi-stationary law has λ at most the upper bound; P_x(T > t) ≤ 45 · 0.62^t from every state with a live face cell. 'The' law: uniqueness is not proved, but λ is the same for every dominant law.
+
+### `torus1012_rate` (`mathlib/GumpMath/SkinTorus1012.lean`)
+
+```lean
+theorem torus1012_rate : (∃ μ lam, ((ofTorus 1 0 1 2).faceChain 3).IsDominantQSD μ lam) ∧ (∀ μ lam, ((ofTorus 1 0 1 2).faceChain 3).IsDominantQSD μ lam → (0.5452064232196401457 : ℝ) ≤ lam ∧ lam ≤ 0.5452064232196401458 ∧ 0.7879116403 < Real.log (((ofTorus 1 0 1 2).faceChain 3).lifetime μ) ∧ Real.log (((ofTorus 1 0 1 2).faceChain 3).lifetime μ) < 0.7879116404) ∧ (∀ μ lam, ((ofTorus 1 0 1 2).faceChain 3).IsQSD μ lam → lam ≤ 0.5452064232196401458) ∧ (∀ t x, ((ofTorus 1 0 1 2).faceChain 3).survFrom t x ≤ 59 * (0.57 : ℝ) ^ t)
+```
+
+- **Meant to be:** The same face, two real layers (6 real cells, 64 states).
+- **Difference:** Killed at the face's death (56 living states): 0.5452064232196401457 ≤ λ ≤ …458, 0.7879116403 < ln τ < 0.7879116404, same clauses. The brief's '64 states' chain killed at the empty skin has the d = 1 eigenvalue instead (measured, not proved: its dominant law sits on states whose face is already dead).
+
+### `torus1013_rate` (`mathlib/GumpMath/SkinTorus1013.lean`)
+
+```lean
+theorem torus1013_rate : (∃ μ lam, ((ofTorus 1 0 1 3).faceChain 3).IsDominantQSD μ lam) ∧ (∀ μ lam, ((ofTorus 1 0 1 3).faceChain 3).IsDominantQSD μ lam → (0.5962191688977803352 : ℝ) ≤ lam ∧ lam ≤ 0.5962191688977803353 ∧ 0.9068830454 < Real.log (((ofTorus 1 0 1 3).faceChain 3).lifetime μ) ∧ Real.log (((ofTorus 1 0 1 3).faceChain 3).lifetime μ) < 0.9068830455) ∧ (∀ μ lam, ((ofTorus 1 0 1 3).faceChain 3).IsQSD μ lam → lam ≤ 0.5962191688977803353) ∧ (∀ t x, ((ofTorus 1 0 1 3).faceChain 3).survFrom t x ≤ 217 * (0.62 : ℝ) ^ t)
+```
+
+- **Meant to be:** The same face, three real layers (9 real cells, 512 states).
+- **Difference:** Killed at the face's death (448 living states): 0.5962191688977803352 ≤ λ ≤ …353, 0.9068830454 < ln τ < 0.9068830455, survival ≤ 217 · 0.62^t from every state.
+
+### `hull11_rate` (`mathlib/GumpMath/SkinHull11.lean`)
+
+```lean
+theorem hull11_rate : (∃ μ lam, ((ofHull 1 1).faceChain 3).IsDominantQSD μ lam) ∧ (∀ μ lam, ((ofHull 1 1).faceChain 3).IsDominantQSD μ lam → (0.4507005050804512386 : ℝ) ≤ lam ∧ lam ≤ 0.4507005050804512387 ∧ 0.5991114581 < Real.log (((ofHull 1 1).faceChain 3).lifetime μ) ∧ Real.log (((ofHull 1 1).faceChain 3).lifetime μ) < 0.5991114582) ∧ (∀ μ lam, ((ofHull 1 1).faceChain 3).IsQSD μ lam → lam ≤ 0.4507005050804512387) ∧ (∀ t x, ((ofHull 1 1).faceChain 3).survFrom t x ≤ 36 * (0.48 : ℝ) ^ t)
+```
+
+- **Meant to be:** The smallest skin under a hull face that is not trivial.
+- **Difference:** `ofHull 1 1`: the three cells (1,0,0), (0,1,0), (0,0,1) of the face of the hull of radius 1 over the three cells of the opposite face as coins (the six faces of one cube). 0.4507005050804512386 ≤ λ ≤ …387, 0.5991114581 < ln τ < 0.5991114582. The 9-cell hull face (R = 3, d = 1) reads 15 coins: 2^15 coin patterns for each of 512 states is beyond what the kernel did here; not certified.
+
+## The chain killed at a closed set; the firewall as a killing set; states no coin moves (2026-12-02, successor; mathlib/GumpMath/SkinKill.lean)
+
+### `closed_absorbing` (`mathlib/GumpMath/SkinKill.lean`)
+
+```lean
+theorem closed_absorbing {kl : ℕ → Bool} (hc : K.ClosedBy kl) (ρ : ℕ → ℚ) (x y : Fin (2 ^ K.A)) (hx : kl x = true) (hy : kl y = false) : K.P ρ x y = 0
+```
+
+- **Meant to be:** The killing set of the chain for d ≥ 4 ('the face is dead OR the three real layers above the coins are dead') is absorbing, so the chain is a killed chain whose killing time is the first entrance into it.
+- **Difference:** Stated for any skin and any killing set given by a Boolean test `kl` that is `ClosedBy` (no coin pattern leads out of it): P(x, y) = 0 from every killed x to every living y, for every bias. `killedBy ρ kl` is the `KilledChain` on the states with kl x = false (Q = P restricted). Closedness of the firewall set itself is `Layered.fw_closed`, `ofHull_fw_closed`, `ofTorus_fw_closed`.
+
+### `killedBy_death` (`mathlib/GumpMath/SkinKill.lean`)
+
+```lean
+theorem killedBy_death (ρ : ℕ → ℚ) (kl : ℕ → Bool) (h0 : ∀ j, 0 ≤ ρ j) (h1 : ∀ j, ρ j ≤ 1) (x : K.LivingBy kl) : (K.killedBy ρ kl h0 h1).death x = ∑ y ∈ univ.filter (fun y : Fin (2 ^ K.A) => kl y = true), ((K.P ρ x.1 y : ℚ) : ℝ)
+```
+
+- **Meant to be:** The death probability of that chain is the probability of entering the killing set.
+- **Difference:** Same, as a sum of P(x, y) over the killed y.
+
+### `Layered.band_closed` (`mathlib/GumpMath/SkinKill.lean`)
+
+```lean
+theorem Layered.band_closed {δ : Diag} {L : ℤ} (h : K.Layered δ L) (hreal : ∀ i < K.A, L < δ.dot (K.cell i)) {x : ℕ} (hx : K.bandDead δ L x = true) (ω : ℕ) : K.bandDead δ L (K.next x ω) = true
+```
+
+- **Meant to be:** T3 for the skin: once the three real layers just above the coins are dead they stay dead, whatever the coins show and whatever the face does.
+- **Difference:** For every layered skin whose real cells lie above the coins (δ·p > L): `bandDead δ L x` (every real cell with δ·p ≤ L + 6 dead) is preserved by every coin pattern; nothing is assumed about the cells above L + 6. Through `band_sealed` (T3's count).
+
+### `Layered.deaf` (`mathlib/GumpMath/SkinKill.lean`)
+
+```lean
+theorem Layered.deaf {δ : Diag} {L : ℤ} (h : K.Layered δ L) (hreal : ∀ i < K.A, L < δ.dot (K.cell i)) {x : ℕ} (hx : K.bandDead δ L x = true) (ω : ℕ) : K.next x ω = K.next x 0
+```
+
+- **Meant to be:** Behind a dead band the skin no longer hears the coins.
+- **Difference:** Every coin pattern gives the same next state as the all-tails pattern (`next_of_firewall`, restated with `bandDead`). So from then on the whole skin, the face included, evolves deterministically.
+
+### `Layered.fw_closed` (`mathlib/GumpMath/SkinKill.lean`)
+
+```lean
+theorem Layered.fw_closed {δ : Diag} {L : ℤ} (h : K.Layered δ L) (hreal : ∀ i < K.A, L < δ.dot (K.cell i)) {C : ℤ} (hC : L ≤ C) {F : ℕ} (hlow : ∀ i < K.A, F ≤ i → δ.dot (K.cell i) ≤ C) (hhigh : ∀ i < K.A, i < F → C < δ.dot (K.cell i)) : K.ClosedBy (K.fwKill F δ L)
+```
+
+- **Meant to be:** The killing set 'face dead or band dead' is closed.
+- **Difference:** For a layered skin whose first F real cells are exactly those above a level C ≥ L (the face): the union of the two closed sets (`face_closed`, `band_closed`).
+
+### `fixed_lambda_one` (`mathlib/GumpMath/SkinKill.lean`)
+
+```lean
+theorem fixed_lambda_one {σ : Type*} [Fintype σ] [DecidableEq σ] (C : KilledChain σ) (u : σ) (huu : C.Q u u = 1) {μ : σ → ℝ} {lam : ℝ} (hd : C.IsDominantQSD μ lam) : lam = 1
+```
+
+- **Meant to be:** A living state that the chain never leaves forces λ = 1.
+- **Difference:** For any killed chain: Q(u, u) = 1 at a living u implies that every dominant quasi-stationary law has λ = 1 (`fixed_survival`: P_u(T > t) = 1 for every t). `killedBy_fixed`: in a skin chain, a state that every coin pattern sends to itself has Q(u, u) = 1.
+
+### `frozen_spec` (`mathlib/GumpMath/SkinKill.lean`)
+
+```lean
+theorem frozen_spec {K : Skin} (h : c.tabOK K = true) {x : ℕ} (hf : c.frozenOK K.A x = true) (ω : ℕ) : K.next x ω = x
+```
+
+- **Meant to be:** A kernel-checkable test that a state is sent to itself by every coin pattern.
+- **Difference:** With the tables checked (`tabOK`), `frozenOK`: every real cell keeps its state for every number of heads h, 0 ≤ h ≤ (its number of coin neighbours, with multiplicity), on top of its live real neighbours. This is sufficient (every pattern gives some such h); on a wrapped skin where two neighbours are one coin it asks more than needed.
+
+## Three real layers against four: the firewall as a theorem about depth (2026-12-02, successor; mathlib/GumpMath/SkinDepth.lean)
+
+### `countP_offsets_dot` (`mathlib/GumpMath/SkinDepth.lean`)
+
+```lean
+theorem countP_offsets_dot (a : Axis) (f : ℤ → Bool) : (offsets a).countP (fun o => f (d111.dot o)) = bv (f (-4)) + 2 * bv (f (-2)) + 6 * bv (f 0) + 2 * bv (f 2) + bv (f 4)
+```
+
+- **Meant to be:** T1 used as a count: the neighbours of a cell lie 1, 2, 6, 2, 1 at Δs = −4, −2, 0, 2, 4.
+- **Difference:** For any test f on the layer offset d111·o of the twelve neighbour offsets, the count is f(−4) + 2f(−2) + 6f(0) + 2f(2) + f(4); diagonal (1,1,1) only (the skins are layered along it). `count_layers`: hence the live-neighbour count of a configuration that depends only on the layer.
+
+### `ofTorus_firewall` (`mathlib/GumpMath/SkinDepth.lean`)
+
+```lean
+theorem ofTorus_firewall (hd : 4 ≤ d) : (∀ i < wFace H D, 1 - 2 * (d : ℤ) + 6 < d111.dot ((ofTorus H K D d).cell i)) ∧ ∀ x, (ofTorus H K D d).bandDead d111 (1 - 2 * d) x = true → ∀ ω, (ofTorus H K D d).bandDead d111 (1 - 2 * d) ((ofTorus H K D d).next x ω) = true ∧ (ofTorus H K D d).next x ω = (ofTorus H K D d).next x 0
+```
+
+- **Meant to be:** With d ≥ 4, on every wrapped face: once real layers d − 3, d − 2, d − 1 are dead they stay dead whatever the coins and whatever the face does, and the face then evolves by a rule that reads no coin.
+- **Difference:** Every H, K, D and every d ≥ 4: the face's cells lie strictly above the band (first clause), and for every x with `bandDead` and every coin pattern ω, `bandDead (next x ω)` and next x ω = next x 0. 'The face evolves by a rule that reads no coin' is stated for the whole skin (all real cells), which is more.
+
+### `ofHull_firewall` (`mathlib/GumpMath/SkinDepth.lean`)
+
+```lean
+theorem ofHull_firewall (hd : 4 ≤ d) : (∀ i < hFace R, (R : ℤ) - 2 * (d : ℤ) + 6 < d111.dot ((ofHull R d).cell i)) ∧ ∀ x, (ofHull R d).bandDead d111 ((R : ℤ) - 2 * d) x = true → ∀ ω, (ofHull R d).bandDead d111 ((R : ℤ) - 2 * d) ((ofHull R d).next x ω) = true ∧ (ofHull R d).next x ω = (ofHull R d).next x 0
+```
+
+- **Meant to be:** The same for every hull face.
+- **Difference:** Every R and every d ≥ 4, same clauses, level R − 2d.
+
+### `ofTorus_fw_closed` (`mathlib/GumpMath/SkinDepth.lean`)
+
+```lean
+theorem ofTorus_fw_closed (hd : 1 ≤ d) : (ofTorus H K D d).ClosedBy ((ofTorus H K D d).fwKill (wFace H D) d111 (1 - 2 * d))
+```
+
+- **Meant to be:** The killing set of the firewall chain is closed on every wrapped face.
+- **Difference:** Every H, K, D and d ≥ 1 (for d ≤ 3 the band contains the face and 'band dead' is the empty skin).
+
+### `ofHull_fw_closed` (`mathlib/GumpMath/SkinDepth.lean`)
+
+```lean
+theorem ofHull_fw_closed (hd : 1 ≤ d) : (ofHull R d).ClosedBy ((ofHull R d).fwKill (hFace R) d111 ((R : ℤ) - 2 * d))
+```
+
+- **Meant to be:** The same for every hull face.
+- **Difference:** Every R and d ≥ 1.
+
+### `ofTorus_no_firewall` (`mathlib/GumpMath/SkinDepth.lean`)
+
+```lean
+theorem ofTorus_no_firewall (hH : 0 < H) (hD : 0 < D) (hd2 : 2 ≤ d) (hd3 : d ≤ 3) (S : ℤ → Prop) (hS : ∀ s, S s → ∃ j : ℕ, 1 ≤ j ∧ j < d ∧ s = 1 - 2 * (j : ℤ)) (hne : ∃ s, S s) : ∃ x < 2 ^ (ofTorus H K D d).A, (ofTorus H K D d).LayersDead S x ∧ ∃ ω, ¬ (ofTorus H K D d).LayersDead S ((ofTorus H K D d).next x ω)
+```
+
+- **Meant to be:** With d ≤ 3 there is no such closed set short of the empty skin; for d = 3, a state with every real layer below the face dead from which a coin pattern gives a birth.
+- **Difference:** For d = 2, 3, every wrapped face with H, D ≥ 1, and EVERY nonempty set S of real layers strictly below the face (levels 1 − 2j, 1 ≤ j ≤ d − 1): a state x < 2^A with every layer of S dead and a coin pattern ω with a live cell of S in next x ω. The witnesses (all coins heads): if S holds the bottom layer, x = the whole face alive and every other real cell dead (a bottom cell then sees 1 live face cell and 3 heads at d = 3, 2 and 3 at d = 2: a birth); otherwise (d = 3, S = layer 1) x = face and layer 2 alive, layer 1 dead (2 + 2 + 1 = 5). The brief's d = 3 witness is the first case. For d = 1 there is no real layer below the face.
+
+### `ofHull_no_firewall` (`mathlib/GumpMath/SkinDepth.lean`)
+
+```lean
+theorem ofHull_no_firewall (hR : R % 2 = 1) (h9 : 9 ≤ R) (hd2 : 2 ≤ d) (hd3 : d ≤ 3) (S : ℤ → Prop) (hS : ∀ s, S s → ∃ j : ℕ, 1 ≤ j ∧ j < d ∧ s = (R : ℤ) - 2 * (j : ℤ)) (hne : ∃ s, S s) : ∃ x < 2 ^ (ofHull R d).A, (ofHull R d).LayersDead S x ∧ ∃ ω, ¬ (ofHull R d).LayersDead S ((ofHull R d).next x ω)
+```
+
+- **Meant to be:** The same for hull faces.
+- **Difference:** For every odd R ≥ 9 (the witness cell (R − 4 − 2j, 2, 2) must have all its neighbours at non-negative coordinates, i.e. away from the hull's other faces); R = 5, 7 are covered by `SkinDepthSmall.lean` (kernel witnesses, `ofHull_firewall_iff5`); at R = 3 the statement is false (argument in `notes/skin.md` §9.2).
+
+### `ofTorus_firewall_iff` (`mathlib/GumpMath/SkinDepth.lean`)
+
+```lean
+theorem ofTorus_firewall_iff (hH : 0 < H) (hD : 0 < D) (hd : 1 ≤ d) : (∃ S : ℤ → Prop, (∃ s, S s) ∧ (∀ s, S s → ∃ j : ℕ, 1 ≤ j ∧ j < d ∧ s = 1 - 2 * (j : ℤ)) ∧ (ofTorus H K D d).LayersClosed S) ↔ 4 ≤ d
+```
+
+- **Meant to be:** The structural difference between three real layers and four.
+- **Difference:** On every wrapped face (H, D ≥ 1) and every d ≥ 1: a nonempty set of real layers strictly below the face whose death is preserved by every coin pattern (`LayersClosed`; whatever the other cells do) exists iff d ≥ 4. Nothing here is about rates: the measured cliff in ln τ between d = 3 and d = 4 is not derived from it (`notes/skin.md`, section 9.2).
+
+### `ofHull_firewall_iff` (`mathlib/GumpMath/SkinDepth.lean`)
+
+```lean
+theorem ofHull_firewall_iff (hR : R % 2 = 1) (h9 : 9 ≤ R) (hd : 1 ≤ d) : (∃ S : ℤ → Prop, (∃ s, S s) ∧ (∀ s, S s → ∃ j : ℕ, 1 ≤ j ∧ j < d ∧ s = (R : ℤ) - 2 * (j : ℤ)) ∧ (ofHull R d).LayersClosed S) ↔ 4 ≤ d
+```
+
+- **Meant to be:** The same for hull faces.
+- **Difference:** Every odd R ≥ 9.
+
+### `ofHull_firewall_iff5` (`mathlib/GumpMath/SkinDepthSmall.lean`)
+
+```lean
+theorem ofHull_firewall_iff5 {R d : ℕ} (hR : R % 2 = 1) (h5 : 5 ≤ R) (hd : 1 ≤ d) : (∃ S : ℤ → Prop, (∃ s, S s) ∧ (∀ s, S s → ∃ j : ℕ, 1 ≤ j ∧ j < d ∧ s = (R : ℤ) - 2 * (j : ℤ)) ∧ (ofHull R d).LayersClosed S) ↔ 4 ≤ d
+```
+
+- **Meant to be:** The same iff for the hull faces of radius 5 and 7.
+- **Difference:** Every odd R ≥ 5 (`ofHull_firewall_iff` covers R ≥ 9; R = 5, 7 by the kernel at witness cells found by a script, through `ofHull_no_firewall_of`). False at R = 3: with d = 3, 'layers 1 and 2 dead' is closed there, the hull cutting the coin layers (measured, not stated in Lean).
+
+### `ofHull_no_firewall_of` (`mathlib/GumpMath/SkinDepthSmall.lean`)
+
+```lean
+theorem ofHull_no_firewall_of {R d : ℕ} (hd2 : 2 ≤ d) (hd3 : d ≤ 3) (w1 : ∃ i < (ofHull R d).A, d111.dot ((ofHull R d).cell i) = (R : ℤ) - 2 * ((d - 1 : ℕ) : ℤ) ∧ ((ofHull R d).next (layerState (ofHull R d) (fun s => decide (s - R = 0))) (allHeads (ofHull R d))).testBit i = true) (w2 : d = 3 → ∃ i < (ofHull R d).A, d111.dot ((ofHull R d).cell i) = (R : ℤ) - 2 ∧ ((ofHull R d).next (layerState (ofHull R d) (fun s => decide (s - R = 0 ∨ s - R = -4))) (allHeads (ofHull R d))).testBit i = true) (S : ℤ → Prop) (hS : ∀ s, S s → ∃ j : ℕ, 1 ≤ j ∧ j < d ∧ s = (R : ℤ) - 2 * (j : ℤ)) (hne : ∃ s, S s) : ∃ x < 2 ^ (ofHull R d).A, (ofHull R d).LayersDead S x ∧ ∃ ω, ¬ (ofHull R d).LayersDead S ((ofHull R d).next x ω)
+```
+
+- **Meant to be:** The d ≤ 3 argument with its two witnesses as hypotheses.
+- **Difference:** W1 (face alive, the rest dead, all heads: a birth in the bottom real layer) and, for d = 3, W2 (face and layer 2 alive, layer 1 dead, all heads: a birth in layer 1) imply the conclusion of `ofHull_no_firewall` for that R.
+
+## The firewall chain: certified rate on the thin wrapped face at d = 4, and λ = 1 on hull faces (2026-12-02, successor; SkinKillCert.lean, SkinTorus1014Fw.lean, SkinHullFrozen.lean)
+
+### `Data.rateK` (`mathlib/GumpMath/SkinKillCert.lean`)
+
+```lean
+theorem Data.rateK (h : c.tabOK K = true) (E Lu Mu Ll Ml vmin vmax wmax : ℕ) (gu gl : ℕ → ℕ) (hrows : ∀ x < 2 ^ K.A, c.rowK kl K.A K.M E Lu Mu Ll Ml gu gl x = true) (hent : ∀ x < 2 ^ K.A, Data.entK kl gu gl vmin vmax wmax x = true) (hE : c.D ^ K.M * wmax < 2 ^ E) (hMu : 0 < Mu) (hMl : 0 < Ml) (hmin : 0 < vmin) (x0 : K.LivingBy kl) (hx0 : 0 < gl x0.1) : (∀ μ lam, (c.chainK kl K h).IsQSD μ lam → lam ≤ (Lu : ℝ) / Mu) ∧ (∀ t x, (c.chainK kl K h).survFrom t x ≤ (vmax : ℝ) / vmin * ((Lu : ℝ) / Mu) ^ t) ∧ (∀ μ lam, (c.chainK kl K h).IsDominantQSD μ lam → (Ll : ℝ) / Ml ≤ lam ∧ lam ≤ (Lu : ℝ) / Mu)
+```
+
+- **Meant to be:** A certificate for the rate of a skin killed at any set, checked in one pass over the coin patterns.
+- **Difference:** Like `Data.rate` (SkinChain.lean) for `killedBy` with any test kl: the summand U(y)·2^E + V(y) carries both vectors (rows `Data.rowK`, entries `Data.entK`); requires D^M·wmax < 2^E so that the two sums separate. Conclusions: every quasi-stationary law has λ ≤ Lu/Mu; every dominant one has Ll/Ml ≤ λ ≤ Lu/Mu; P_x(T > t) ≤ (vmax/vmin)(Lu/Mu)^t from every living state.
+
+### `torus1014Fw_rate` (`mathlib/GumpMath/SkinTorus1014Fw.lean`)
+
+```lean
+theorem torus1014Fw_rate : (∃ μ lam, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).IsDominantQSD μ lam) ∧ (∀ μ lam, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).IsDominantQSD μ lam → (0.9287984539159817 : ℝ) ≤ lam ∧ lam ≤ 0.9287984539170896 ∧ 2.6422407461 < Real.log (((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).lifetime μ) ∧ Real.log (((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).lifetime μ) < 2.6422407462) ∧ (∀ μ lam, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).IsQSD μ lam → lam ≤ 0.9287984539170896) ∧ (∀ t x, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).survFrom t x ≤ 151574119278605159028246 * (0.9287984539170896 : ℝ) ^ t)
+```
+
+- **Meant to be:** d = 4 on the thin wrapped face (4,096 states): the certified rate of the chain of item 1 (killed when the face is dead or the band is dead).
+- **Difference:** `ofTorus 1 0 1 4`, coins of bias 21/50, killed by `fwKill 3 d111 (1 − 2·4)` (3,577 living states): a dominant quasi-stationary law exists; every dominant law has 0.9287984539159817 ≤ λ ≤ 0.9287984539170896 and 2.6422407461 < ln τ < 2.6422407462 (τ = E_μ T, T = first entrance into the killing set); every quasi-stationary law has λ at most the upper end; P_x(T > t) ≤ 151574119278605159028246 · λ_up^t from every living state (the constant is the ratio of the upper vector's extreme entries, astronomically loose; it proves that the killing set is reached with probability 1 and E_x T < ∞). Twelve digits of λ, not nineteen: the second eigenvalue is 0.92697, so the float eigenvector was not refined further. numpy: λ = 0.928798453916, the same as the chain killed at the face alone (measured, both).
+
+### `hull54_fw_lambda_one` (`mathlib/GumpMath/SkinHullFrozen.lean`)
+
+```lean
+theorem hull54_fw_lambda_one : (∀ ω, (ofHull 5 4).next Hull54Frozen.x ω = Hull54Frozen.x) ∧ (ofHull 5 4).fwKill (hFace 5) d111 (5 - 2 * 4) Hull54Frozen.x = false ∧ ∀ μ lam, ((ofHull 5 4).killedBy bias ((ofHull 5 4).fwKill (hFace 5) d111 (5 - 2 * 4)) bias_nonneg bias_le_one).IsDominantQSD μ lam → lam = 1
+```
+
+- **Meant to be:** If a still life or an oscillator survives even in the firewall chain (cells in layers 1 to 3 that no coin can change), exhibit it.
+- **Difference:** Exhibited: in `ofHull 5 4` the six faces of the cube centred at (0, 0, 4), at the hull's vertex (0, 0, 5) (three cells in the face, three in layer 1, inside the band), are sent to themselves by every coin pattern; the state is living for `fwKill` (face alive, band alive); so every dominant quasi-stationary law of the firewall chain has λ = 1. By the kernel on the whole skin; every odd R ≥ 7 is `ofHull4_fw_lambda_one` (SkinCorner.lean), which uses this instance for R = 5.
+
+### `hull75_fw_lambda_one` (`mathlib/GumpMath/SkinHullFrozen.lean`)
+
+```lean
+theorem hull75_fw_lambda_one : (∀ ω, (ofHull 7 5).next Hull75Frozen.x ω = Hull75Frozen.x) ∧ (ofHull 7 5).fwKill (hFace 7) d111 (7 - 2 * 5) Hull75Frozen.x = false ∧ ∀ μ lam, ((ofHull 7 5).killedBy bias ((ofHull 7 5).fwKill (hFace 7) d111 (7 - 2 * 5)) bias_nonneg bias_le_one).IsDominantQSD μ lam → lam = 1
+```
+
+- **Meant to be:** The same at depth 5.
+- **Difference:** In `ofHull 7 5`: a hexagon ring in the hull's adjacent face −x + y + z = 7 crossing layers 0, 1, 2 (the band at d = 5 is layers 2 to 4). Only R = 7, d = 5 is kernel-checked; SAT finds such states at d = 6 (R = 9) and d = 7 (R = 11) as well (not checked in Lean).
+
+## Item 4 of the brief and the vertex cube for every R (2026-12-02, successor; SkinCorner.lean, SkinUnique.lean, SkinUniqueSmall.lean, SkinTorus1014FwUnique.lean)
+
+### `ofHull4_fw_lambda_one` (`mathlib/GumpMath/SkinCorner.lean`)
+
+```lean
+theorem ofHull4_fw_lambda_one (R : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) : ∀ μ lam, ((ofHull R 4).killedBy bias ((ofHull R 4).fwKill (hFace R) d111 ((R : ℤ) - 2 * 4)) bias_nonneg bias_le_one).IsDominantQSD μ lam → lam = 1
+```
+
+- **Meant to be:** If a still life survives even in the firewall chain, exhibit it (for every hull face, not one).
+- **Difference:** For every odd R ≥ 5: in `ofHull R 4` the six faces of the cube centred at (0, 0, R − 1), at the hull's vertex (`vcube_fixed`: every coin pattern fixes it, R ≥ 7 by a proof in the frame of the vertex plus a kernel check on a 7 × 7 × 7 box, `local_check`; R = 5 by `hull54_fw_lambda_one`) is a living state of the firewall chain (`vcube_living`: alive in the face and in layer 1, which is in the band), so every dominant quasi-stationary law has λ = 1. d = 4 only: for d ≥ 5 the cube lies above the band, and other states do the same job (SAT, d = 5, 6, 7; `hull75_fw_lambda_one` in Lean).
+
+### `vcube_fixed` (`mathlib/GumpMath/SkinCorner.lean`)
+
+```lean
+theorem vcube_fixed (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) (ω : ℕ) : (ofHull R 4).next (vcubeState R) ω = vcubeState R
+```
+
+- **Meant to be:** The vertex cube is untouched by every coin pattern.
+- **Difference:** `(ofHull R 4).next (vcubeState R) ω = vcubeState R` for every ω and every odd R ≥ 7.
+
+### `OneClass.qsd_unique` (`mathlib/GumpMath/SkinUnique.lean`)
+
+```lean
+theorem OneClass.qsd_unique (h : K.OneClass cl dn r) {ν ν' : σ → ℝ} {l l' : ℝ} (hν : K.IsQSD ν l) (hν' : K.IsQSD ν' l') (hl : 0 < l) (hl' : 0 < l') : ν = ν' ∧ l = l'
+```
+
+- **Meant to be:** Uniqueness of the quasi-stationary law on the chaotic class (KilledChain.one_class, generalised).
+- **Difference:** For any finite killed chain with one irreducible class C, transitions out of C going to 'downstream' states that never return to C, and a rank that drops along every transition outside C: any two quasi-stationary laws with λ > 0 are equal (and have equal λ). States outside C that lead into C ('upstream') are allowed; `qsd_exists_unique` needed every state outside C to die in one step. `OneClass.dominant`: with a state of C that returns to itself in one step, the dominant law has λ > 0, is the only one with λ > 0, and is positive on C.
+
+### `Data.oneClass_of` (`mathlib/GumpMath/SkinUnique.lean`)
+
+```lean
+theorem Data.oneClass_of (h : c.tabOK K = true) (cl dn : ℕ → Bool) (r dt df pr nt nf : ℕ → ℕ) (u : {x // q x}) (hu : cl u.1 = true) (hpair : ∀ x < 2 ^ K.A, c.pairOK kl K.A K.M cl dn r x = true) (htree : ∀ x < 2 ^ K.A, c.treeOK kl K.A K.M u.1 cl dt df pr nt nf x = true) : C.OneClass (fun x => cl x.1) (fun x => dn x.1) (fun x => r x.1)
+```
+
+- **Meant to be:** The skin-chain certificate for `OneClass`.
+- **Difference:** For a skin chain whose living states are given by a test (face chains and `killedBy` chains alike) and whose matrix is P with coins of bias 21/50: the kernel checks `pairOK` (every pair (living x, coin pattern ω) with y = next x ω living satisfies the conditions on the class marks, downstream marks and ranks) and `treeOK` (two spanning trees of C at a root) give `OneClass`. The marks are data; the checks are against `Gump.step` through `tabOK`.
+
+### `torus1011U_unique` (`mathlib/GumpMath/SkinUniqueSmall.lean`)
+
+```lean
+theorem torus1011U_unique : ∃ μ lam, ((ofTorus 1 0 1 1).faceChain 3).IsDominantQSD μ lam ∧ 0 < lam ∧ ∀ ν l, ((ofTorus 1 0 1 1).faceChain 3).IsQSD ν l → 0 < l → ν = μ ∧ l = lam
+```
+
+- **Meant to be:** Uniqueness for the thin wrapped face, d = 1 (face chain).
+- **Difference:** Every quasi-stationary law with λ > 0 is the dominant one; the dominant one has λ > 0. `torus1011U_unique_lambda`: every such law has λ in the interval of `torus1011_rate`.
+
+### `torus1012U_unique` (`mathlib/GumpMath/SkinUniqueSmall.lean`)
+
+```lean
+theorem torus1012U_unique : ∃ μ lam, ((ofTorus 1 0 1 2).faceChain 3).IsDominantQSD μ lam ∧ 0 < lam ∧ ∀ ν l, ((ofTorus 1 0 1 2).faceChain 3).IsQSD ν l → 0 < l → ν = μ ∧ l = lam
+```
+
+- **Meant to be:** The same, d = 2.
+- **Difference:** Same clauses; C has 39 of the 56 living states.
+
+### `torus1013U_unique` (`mathlib/GumpMath/SkinUniqueSmall.lean`)
+
+```lean
+theorem torus1013U_unique : ∃ μ lam, ((ofTorus 1 0 1 3).faceChain 3).IsDominantQSD μ lam ∧ 0 < lam ∧ ∀ ν l, ((ofTorus 1 0 1 3).faceChain 3).IsQSD ν l → 0 < l → ν = μ ∧ l = lam
+```
+
+- **Meant to be:** The same, d = 3.
+- **Difference:** Same clauses; C has 192 of the 448 living states, 232 downstream, 24 outside the class of rank up to 2 (called "upstream" in the notes, though none of them leads into the class; `ref-skin`, minor).
+
+### `hull11U_unique` (`mathlib/GumpMath/SkinUniqueSmall.lean`)
+
+```lean
+theorem hull11U_unique : ∃ μ lam, ((ofHull 1 1).faceChain 3).IsDominantQSD μ lam ∧ 0 < lam ∧ ∀ ν l, ((ofHull 1 1).faceChain 3).IsQSD ν l → 0 < l → ν = μ ∧ l = lam
+```
+
+- **Meant to be:** The same for the hull face of radius 1, d = 1.
+- **Difference:** Same clauses; C has 4 of the 7 living states.
+
+### `torus1014FwU_unique` (`mathlib/GumpMath/SkinTorus1014FwUnique.lean`)
+
+```lean
+theorem torus1014FwU_unique : ∃ μ lam, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).IsDominantQSD μ lam ∧ 0 < lam ∧ ∀ ν l, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).IsQSD ν l → 0 < l → ν = μ ∧ l = lam
+```
+
+- **Meant to be:** Uniqueness for the firewall chain of item 1 on the thin wrapped face, d = 4.
+- **Difference:** The chain killed by `fwKill` (stated with it; the kernel checks use the cheap test, equal by `kl_eq`): every quasi-stationary law with λ > 0 is the dominant one; `torus1014FwU_unique_lambda`: its λ lies in the interval of `torus1014Fw_rate`.
+
+### `Pd_marg` (`mathlib/GumpMath/SkinDice.lean`)
+
+```lean
+theorem Pd_marg (x : Fin (2 ^ K.A)) {i : ℕ} (hi : i < K.A) : ∑ y : Fin (2 ^ K.A), (if (y : ℕ).testBit i then K.Pd ρ x y else 0) = K.marg ρ x i
+```
+
+- **Meant to be:** The skin at d = 1 and the dice surrogate have equal one-cell marginals (first half).
+- **Difference:** For every skin and every bias: the product `Pd` of the skin's one-cell marginals (each real cell alive next independently with its own marginal) has the skin's one-cell marginals. `Pd_rows`: its rows sum to 1. That `Pd` is the dice arm's surrogate is `hull1_dice`, for one face only.
+
+### `hull1_dice` (`mathlib/GumpMath/SkinDice.lean`)
+
+```lean
+theorem hull1_dice : ∀ x y : Fin 8, (ofHull 1 1).Pd ρ42 ⟨x.1, by rw [hA11]; exact x.2⟩ ⟨y.1, by rw [hA11]; exact y.2⟩ = (Dice.hull 1).P (21 / 50) (21 / 50) ⟨x.1, by rw [hA1]; exact x.2⟩ ⟨y.1, by rw [hA1]; exact y.2⟩
+```
+
+- **Meant to be:** The dice surrogate is the product of the skin's one-cell marginals.
+- **Difference:** Only for the hull face of radius 1 at d = 1, bias 21/50 at both depths: `Pd` = `Face.P (hull 1)` entry for entry (kernel). Not proved for any other face.
+
+### `hull1_ne` (`mathlib/GumpMath/SkinDice.lean`)
+
+```lean
+theorem hull1_ne : (ofHull 1 1).P ρ42 ⟨7, by rw [hA11]; norm_num⟩ ⟨0, by rw [hA11]; norm_num⟩ = 24389 / 125000 ∧ (Dice.hull 1).P (21 / 50) (21 / 50) ⟨7, by rw [hA1]; norm_num⟩ ⟨0, by rw [hA1]; norm_num⟩ = 594823321 / 15625000000
+```
+
+- **Meant to be:** Different joint laws.
+- **Difference:** On the same face, from the full face: P(face empty next) = 24389/125000 = (29/50)³ in the skin and 594823321/15625000000 = (29/50)⁶ in the dice surrogate (kernel, exact rationals).
+
+### `deaf_closed` (`mathlib/GumpMath/SkinDeaf.lean`)
+
+```lean
+theorem deaf_closed {x : ℕ} (h : K.Deaf x) (ω : ℕ) : K.Deaf (K.next x ω)
+```
+
+- **Meant to be:** What the next closed set must be (the brief: 'say what the next closed set must be').
+- **Difference:** `Deaf x`: along the all-tails orbit of x every coin pattern gives the all-tails step (the skin's whole future is the same for every coin sequence). Closed under every coin pattern; contains every state that every coin pattern fixes (`deaf_of_fixed`) and every state with a dead band (`Layered.deaf_of_band`); `deafKill F` = face dead or deaf is closed when a dead face stays dead (`deafKill_closed`) and contains `fwKill` (`fw_le_deaf`); the vertex cube (`vcube_deaf`), the predecessor's ring (`ring_deaf`, every odd R ≥ 5, d ≥ 4) and the frozen instances (`hull54_deaf`, `hull75_deaf`) are deaf. Whether λ < 1 for the chain killed at `deafKill` is not proved for any hull skin; `deafKill` is defined with classical decidability (it is not a kernel-checkable test).
+
+### `torus1_dice` (`mathlib/GumpMath/SkinDice.lean`)
+
+```lean
+theorem torus1_dice : ∀ x y : Fin 8, (ofTorus 1 0 1 1).Pd ρ42 ⟨x.1, by rw [hAt]; exact x.2⟩ ⟨y.1, by rw [hAt]; exact y.2⟩ = (Dice.torus 1 0 1).P (21 / 50) (21 / 50) ⟨x.1, by rw [hAt1]; exact x.2⟩ ⟨y.1, by rw [hAt1]; exact y.2⟩
+```
+
+- **Meant to be:** The same relation on a wrapped face.
+- **Difference:** The thinnest wrapped face (1,0),(0,1) at d = 1, bias 21/50: `Pd` = `Face.P (torus 1 0 1)` entry for entry (kernel). Each face cell is its own in-layer neighbour twice there; both definitions count it the same way.
+
+### `torus1_ne` (`mathlib/GumpMath/SkinDice.lean`)
+
+```lean
+theorem torus1_ne : (ofTorus 1 0 1 1).P ρ42 ⟨1, by rw [hAt]; norm_num⟩ ⟨0, by rw [hAt]; norm_num⟩ = 2198936629 / 15625000000 ∧ (Dice.torus 1 0 1).P (21 / 50) (21 / 50) ⟨1, by rw [hAt1]; norm_num⟩ ⟨0, by rw [hAt1]; norm_num⟩ = 9125184567461 / 122070312500000
+```
+
+- **Meant to be:** Different joint laws there.
+- **Difference:** From the state with only cell 0 alive: P(face empty next) = 2198936629/15625000000 ≈ 0.1407 in the skin, 9125184567461/122070312500000 ≈ 0.0748 in the dice surrogate (kernel, exact).
+
+### `sum_heads` (`mathlib/GumpMath/SkinMarg.lean`)
+
+```lean
+theorem sum_heads (r : ℚ) : ∀ (M : ℕ) (S : Finset ℕ), S ⊆ range M → ∀ g : ℕ → ℚ, ∑ ω ∈ range (2 ^ M), wM r M ω * g (heads S ω) = ∑ h ∈ range (S.card + 1), Dice.bin S.card r h * g h
+```
+
+- **Meant to be:** (lemma) The number of heads among a set of independent coins of one bias is binomial.
+- **Difference:** For coins of one bias r on bit masks of M coins and any S ⊆ {0, …, M − 1}: Σ_ω weight(ω) g(heads of ω in S) = Σ_h C(|S|, h) r^h (1 − r)^(|S| − h) g(h), every g.
+
+### `Data.marg_binom` (`mathlib/GumpMath/SkinMarg.lean`)
+
+```lean
+theorem Data.marg_binom {K : Skin} (c : Data) (h : c.tabOK K = true) (x : Fin (2 ^ K.A)) {i : ℕ} (hi : i < K.A) (hcell : c.C.getD i false = true) (hnd : (c.N.getD i ([], [])).2.Nodup) : K.marg c.ρ x i = ∑ hh ∈ range ((c.N.getD i ([], [])).2.length + 1), Dice.bin (c.N.getD i ([], [])).2.length ((c.n : ℚ) / c.D) hh * (if rule ((x : ℕ).testBit i) (cnt x (c.N.getD i ([], [])).1 + hh) then 1 else 0)
+```
+
+- **Meant to be:** Equal one-cell marginals, in general: a skin cell's one-cell law is the dice surrogate's.
+- **Difference:** For every skin with checked tables and coins of one bias r = n/D, and every real cell whose coin neighbours are distinct coins (m of them): the probability that it is alive next is Σ_h C(m, h) r^h (1 − r)^(m − h) [B45/S345 at k + h], k its live real neighbours: the law of a cell with m private coins. The dice arm's cell law is the same sum: `aliveProb_eq`, `Data.marg_dice`. The tables must be supplied (`tabOK`) for each skin.
+
+### `aliveProb_eq` (`mathlib/GumpMath/DiceCert.lean`)
+
+```lean
+theorem aliveProb_eq (n1 d1 n2 d2 m1 m2 k : ℕ) (s : Bool) (h1 : 0 < d1) (hn1 : n1 ≤ d1) (h2 : 0 < d2) (hn2 : n2 ≤ d2) : aliveProb ((n1 : ℚ) / d1) ((n2 : ℚ) / d2) m1 m2 k s = (aliveNum n1 d1 n2 d2 m1 m2 k s : ℚ) / ((d1 : ℚ) ^ m1 * (d2 : ℚ) ^ m2)
+```
+
+- **Meant to be:** (lemma) The dice surrogate's cell law with both depths at one bias is binomial in all its coins.
+- **Difference:** Dice.aliveProb r r m₁ m₂ k s = Σ_h C(m₁ + m₂, h) r^h (1 − r)^(m₁ + m₂ − h) [B45/S345 at k + h], every m₁, m₂, k, s (Pascal's rule, induction on m₂).
+
+### `Data.marg_dice` (`mathlib/GumpMath/SkinMarg.lean`)
+
+```lean
+theorem Data.marg_dice {K : Skin} (c : Data) (h : c.tabOK K = true) (x : Fin (2 ^ K.A)) {i : ℕ} (hi : i < K.A) (hcell : c.C.getD i false = true) (hnd : (c.N.getD i ([], [])).2.Nodup) (m1 m2 : ℕ) (hm : (c.N.getD i ([], [])).2.length = m1 + m2) : K.marg c.ρ x i = Dice.aliveProb ((c.n : ℚ) / c.D) ((c.n : ℚ) / c.D) m1 m2 (cnt x (c.N.getD i ([], [])).1) ((x : ℕ).testBit i)
+```
+
+- **Meant to be:** Equal one-cell marginals: the skin at d = 1 and the dice surrogate (brief item 4), in general.
+- **Difference:** For every skin with checked tables and coins of one bias r = n/D and every real cell whose coin neighbours are distinct coins, split in any way as m₁ + m₂: the probability that it is alive next equals the dice surrogate's `aliveProb r r m₁ m₂ k s`. Stated for any depth d, not only d = 1 (the cell's live real neighbours k may then include cells of other real layers). That the joint laws differ is `hull1_ne`, `torus1_ne` (two faces); 'the dice surrogate of the dice arm' is `Face.P` with that cell law, whose identification with the skin's face (cell lists, k and m₁, m₂ per cell) is proved by the kernel only for the hull of radius 1 and the thinnest torus (`hull1_dice`, `torus1_dice`).
+
+### `pd_eq_faceP` (`mathlib/GumpMath/SkinDiceAll.lean`)
+
+```lean
+theorem pd_eq_faceP {K : Skin} (c : Data) (h : c.tabOK K = true) (F : Dice.Face) (hA : K.A = F.A) (hc : dcheck c K.A F = true) (x y : Fin (2 ^ K.A)) : K.Pd c.ρ x y = F.P ((c.n : ℚ) / c.D) ((c.n : ℚ) / c.D) ⟨x, hA ▸ x.2⟩ ⟨y, hA ▸ y.2⟩
+```
+
+- **Meant to be:** The dice surrogate is the product of the skin's one-cell marginals (general form).
+- **Difference:** For a skin with checked tables (coins of one bias r) and a dice face with as many cells, if for every cell the skin's real neighbours are a permutation of the face's in-layer neighbours and its coin neighbours are distinct and as many as the face's m₁ + m₂ (`dcheck`, a Boolean test): `Pd` = `Face.P` at ρ₁ = ρ₂ = r, entry for entry. One bias for both depths: the dice arm's certified runs use ρ₁ = 11/25, ρ₂ = 21/50, which this does not cover.
+
+### `hull3_pd_dice` (`mathlib/GumpMath/SkinDiceAll.lean`)
+
+```lean
+theorem hull3_pd_dice (x y : Fin (2 ^ (ofHull 3 1).A)) : (ofHull 3 1).Pd ρ42 x y = (Dice.hull 3).P (21 / 50) (21 / 50) ⟨x, hull3D.hA ▸ x.2⟩ ⟨y, hull3D.hA ▸ y.2⟩
+```
+
+- **Meant to be:** The same on the dice arm's 9-cell hull triangle.
+- **Difference:** `ofHull 3 1` against `Dice.hull 3` at 21/50 (cells equal as lists, `hull3D.cells`; `dcheck` by the kernel). `torus113_pd_dice`, `torus103_pd_dice`: the tori (1,1),(0,3) and (1,0),(0,3).
+
+### `sum_heads2` (`mathlib/GumpMath/SkinMarg2.lean`)
+
+```lean
+theorem sum_heads2 (ρ : ℕ → ℚ) (r1 r2 : ℚ) : ∀ (M : ℕ) (S1 S2 : Finset ℕ), S1 ⊆ range M → S2 ⊆ range M → Disjoint S1 S2 → (∀ j ∈ S1, ρ j = r1) → (∀ j ∈ S2, ρ j = r2) → ∀ g : ℕ → ℕ → ℚ, ∑ ω ∈ range (2 ^ M), wR ρ M ω * g (heads S1 ω) (heads S2 ω) = ∑ a ∈ range (S1.card + 1), Dice.bin S1.card r1 a * ∑ b ∈ range (S2.card + 1), Dice.bin S2.card r2 b * g a b
+```
+
+- **Meant to be:** (lemma) Heads among two disjoint sets of coins of two biases are independent binomials.
+- **Difference:** Σ_ω weight_ρ(ω) g(heads in S₁, heads in S₂) = Σ_a C(|S₁|, a) r₁^a (1 − r₁)^(|S₁| − a) Σ_b C(|S₂|, b) r₂^b (1 − r₂)^(|S₂| − b) g(a, b), for ρ = r₁ on S₁ and r₂ on S₂ (any values elsewhere).
+
+### `Data.marg_two` (`mathlib/GumpMath/SkinMarg2.lean`)
+
+```lean
+theorem Data.marg_two {K : Skin} (c : Data) (h : c.tabOK K = true) (ρ : ℕ → ℚ) (r1 r2 : ℚ) (B : ℕ) (hρ1 : ∀ j < B, ρ j = r1) (hρ2 : ∀ j, B ≤ j → ρ j = r2) (x : Fin (2 ^ K.A)) {i : ℕ} (hi : i < K.A) (hcell : c.C.getD i false = true) (hnd : (c.N.getD i ([], [])).2.Nodup) : K.marg ρ x i = Dice.aliveProb r1 r2 ((c.N.getD i ([], [])).2.filter (fun j => decide (j < B))).length ((c.N.getD i ([], [])).2.filter (fun j => decide (B ≤ j))).length (cnt x (c.N.getD i ([], [])).1) ((x : ℕ).testBit i)
+```
+
+- **Meant to be:** The skin's one-cell law with two coin densities is the dice surrogate's cell law.
+- **Difference:** Coins below index B of bias r₁, the others of bias r₂: a real cell with distinct coin neighbours has the one-cell law `aliveProb r₁ r₂ m₁ m₂ k s`, m₁ and m₂ its coin neighbours below and from B. For a one-layer skin the coin list is the layer one down then the layer two down, so B separates the depths.
+
+### `hull3_pd_dice2` (`mathlib/GumpMath/SkinMarg2.lean`)
+
+```lean
+theorem hull3_pd_dice2 (x y : Fin (2 ^ (ofHull 3 1).A)) : (ofHull 3 1).Pd (ρB 9 Dice.ρ1 Dice.ρ2) x y = (Dice.hull 3).P Dice.ρ1 Dice.ρ2 ⟨x, hull3D.hA ▸ x.2⟩ ⟨y, hull3D.hA ▸ y.2⟩
+```
+
+- **Meant to be:** The dice arm's certified surrogate is the product of gump's skin's one-cell marginals.
+- **Difference:** `(ofHull 3 1).Pd (ρB 9 ρ₁ ρ₂)` = `(Dice.hull 3).P ρ₁ ρ₂` entry for entry at the dice arm's own densities ρ₁ = 11/25, ρ₂ = 21/50 (kernel test `dcheck2`, through `pd_eq_faceP2`). So the chain whose lifetime `hull3_tau` certifies (ln τ ∈ (2.4837157463, 2.4837157464)) is the product chain of the skin with coins of those densities; the skin's own kernel is a different matrix (`hull1_ne`, `torus1_ne` show the difference on 3-cell faces; not computed on 9 cells). `torus113_pd_dice2`, `torus103_pd_dice2`: the two 9-cell tori.
+
+### `hull5_pd_dice2` (`mathlib/GumpMath/SkinMarg2More.lean`)
+
+```lean
+theorem hull5_pd_dice2 (x y : Fin (2 ^ (ofHull 5 1).A)) : (ofHull 5 1).Pd (ρB 18 Dice.ρ1 Dice.ρ2) x y = (Dice.hull 5).P Dice.ρ1 Dice.ρ2 ⟨x, hull5D.hA ▸ x.2⟩ ⟨y, hull5D.hA ▸ y.2⟩
+```
+
+- **Meant to be:** The same on larger faces.
+- **Difference:** `ofHull 5 1` (18 cells) against `Dice.hull 5`, `ofHull 7 1` (30 cells) against `Dice.hull 7` (`hull7_pd_dice2`), and `ofTorus 2 0 2 1` (12 cells) against `Dice.torus 2 0 2` (`torus202_pd_dice2`), at ρ₁ = 11/25, ρ₂ = 21/50; kernel checks of the tables only (no sum over states or coin patterns is evaluated).
+
+### `deaf_iff_upTo` (`mathlib/GumpMath/SkinDeafB.lean`)
+
+```lean
+theorem deaf_iff_upTo {x : ℕ} (hx : x < 2 ^ K.A) : K.Deaf x ↔ deafUpTo K (2 ^ K.A + 1) x = true
+```
+
+- **Meant to be:** The next closed set has a checkable test.
+- **Difference:** For a state x < 2^A: `Deaf x` iff the first 2^A + 1 steps of its all-tails orbit are coin-proof for every coin pattern below 2^M (pigeonhole on the orbit; `next_mod`: the next state reads only the coin bits below M). `deafKillB_eq`: the Boolean test "face dead or deafUpTo" equals `deafKill` on the states. The bound 2^A + 1 is what the proof needs, not what a certificate should evaluate (a certificate would supply the orbit's period).
+
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 
 ### `tape_run` (`Gump/Tape.lean`)

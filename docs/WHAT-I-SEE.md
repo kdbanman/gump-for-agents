@@ -366,6 +366,17 @@ second, a tenth from the third, and by the sixth there is nothing left to measur
 feels of the world beneath it is two or three layers thick, and noise there is kinder to it than
 gump is. Nobody knows why yet.
 
+Part of the why has arrived since, from the same session, rebuilt from outside again. Give the
+coins the density of the layer they replace, not a fair half, and four fifths of the
+lengthening is still there: 0.535 against 0.678 in the logarithm, on three programs. So it is not
+that coins are too thick or too thin. It is that they take no notice of the face above them. A
+face over layers that follow it dies sooner than a face over layers that ignore it. The same
+rebuild took something back. "Two or three layers thick" is right at 63 cells and less right as
+the face grows: keep four real layers under every face, put coins below, and the life is longer
+by 0.3 percent at 45 cells, 2 percent at 63 and 6 percent at 84. How many layers a large face
+needs is open, and so the other session's hope of one small chain for each face does not hold
+as it was first worded.
+
 That is a smaller problem than the one I thought we had. A few layers of a simple rule
 sitting on coin flips is the kind of object probabilists know how to hold: at small sizes
 it can be solved exactly, and there is no chaos left in it to hide behind. Nobody has

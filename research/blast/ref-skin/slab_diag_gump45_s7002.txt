@@ -1,0 +1,1 @@
+SLAB A 45 n 360 L 8 p 0.00000 seed 7002 exposure 4.945313e+08 watched 42971 other 42725 both 10 Pbar 21.4821 lntau_watched 9.3508 +- 0.0048 lntau_face 9.3537 +- 0.0034 SETTLED lanes_at_end 75 exposure_settled 3.729838e+07 lntau_without 9.2724

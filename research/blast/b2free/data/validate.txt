@@ -1,0 +1,8 @@
+L=3 N=1500: formula vs oracle.step mismatches = 0; negative control mismatches = 395
+PASS
+L=5 N=1500: formula vs oracle.step mismatches = 0; negative control mismatches = 550
+PASS
+L=8 N=1500: formula vs oracle.step mismatches = 0; negative control mismatches = 725
+PASS
+L=11 N=1500: formula vs oracle.step mismatches = 0; negative control mismatches = 906
+PASS

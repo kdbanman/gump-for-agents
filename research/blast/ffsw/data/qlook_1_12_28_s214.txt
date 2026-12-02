@@ -1,0 +1,3 @@
+(1,12),(0,28) look-ahead LK = 6, arm U >= 29, cross U <= 19: paths with a crossing 150 of 150; G = 1/E_d[q] = 22.60 (spread over 8 clone sets 3.52; bootstrap over deaths 4.17); per step computed <= 3.23
+(1,12),(0,28) 16 clones, bust = face <= 19 within 6: share >= 1/16: G 274.1 +- 61.4 (150 paths); share >= 2/16: G 119.8 +- 27.5 (150 paths); share >= 4/16: G 72.9 +- 13.6 (150 paths); share >= 8/16: G 24.7 +- 4.0 (150 paths); per step computed: G / 97
+(1,12),(0,28) 16 clones, bust = face <= 19 within 6: share >= 1/16: G 265.3 +- 74.7 (150 paths); share >= 2/16: G 119.4 +- 45.6 (150 paths); share >= 4/16: G 58.3 +- 12.7 (150 paths); share >= 8/16: G 25.3 +- 4.0 (150 paths); per step computed: G / 97

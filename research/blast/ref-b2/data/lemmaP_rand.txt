@@ -1,0 +1,16 @@
+n=4 tmax=32: 15651 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 6.00; cases {'E': 15651, 'N': 0, 'N, a component reaches level 0': 0}
+PASS
+n=6 tmax=48: 6922 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 5.33; cases {'E': 6875, 'N': 47, 'N, a component reaches level 0': 0}
+PASS
+n=8 tmax=64: 3281 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 5.00; cases {'E': 3207, 'N': 74, 'N, a component reaches level 0': 0}
+PASS
+n=10 tmax=80: 1832 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 4.80; cases {'E': 1777, 'N': 55, 'N, a component reaches level 0': 0}
+PASS
+n=6 tmax=48: 2428 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 5.33; cases {'E': 1344, 'N': 1084, 'N, a component reaches level 0': 424}
+PASS
+n=8 tmax=64: 2829 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 5.00; cases {'E': 1063, 'N': 1766, 'N, a component reaches level 0': 809}
+PASS
+n=10 tmax=80: 1565 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 4.80; cases {'E': 367, 'N': 1198, 'N, a component reaches level 0': 602}
+PASS
+n=12 tmax=96: 820 bad (W_0, closure) instances checked; violations none; largest l_A/k_A (cases where 14 k_A is claimed) = 4.67; cases {'E': 169, 'N': 651, 'N, a component reaches level 0': 307}
+PASS

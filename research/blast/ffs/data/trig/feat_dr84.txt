@@ -1,0 +1,6 @@
+dr84.txt: A 84 LF 0.0 KR 12, 464 replayed events
+k  2: ln(mean P_X / P(D)) =  18.08 +- 0.01 (bootstrap, 464 events)
+k  4: ln(mean P_X / P(D)) =  17.00 +- 0.04 (bootstrap, 464 events)
+k  6: ln(mean P_X / P(D)) =  14.91 +- 0.07 (bootstrap, 464 events)
+k  8: ln(mean P_X / P(D)) =  13.05 +- 0.07 (bootstrap, 464 events)
+k 10: ln(mean P_X / P(D)) =  11.50 +- 0.10 (bootstrap, 464 events)

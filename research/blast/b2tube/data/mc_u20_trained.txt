@@ -1,0 +1,18 @@
+mode core; u 20 T 120 theta 10.00: 100 starts with score in [theta, theta+2.00) (from 20000 candidates)
+right empty outside dead        : mean failure 0.0032, largest over starts 0.0200 (start 5, live 51)
+right empty outside tr:kill-dead: mean failure 0.0041, largest over starts 0.0267 (start 79, live 14)
+right empty outside tr:pop-copy : mean failure 0.0038, largest over starts 0.0267 (start 99, live 11)
+right full  outside dead        : mean failure 0.0009, largest over starts 0.0133 (start 21, live 52)
+right full  outside tr:kill-dead: mean failure 0.0029, largest over starts 0.0467 (start 44, live 52)
+right full  outside tr:pop-copy : mean failure 0.0033, largest over starts 0.0200 (start 10, live 51)
+right coin  outside dead        : mean failure 0.0010, largest over starts 0.0133 (start 8, live 11)
+right coin  outside tr:kill-dead: mean failure 0.0018, largest over starts 0.0133 (start 12, live 11)
+right coin  outside tr:pop-copy : mean failure 0.0012, largest over starts 0.0067 (start 0, live 49)
+pooled law of the score at time T: P(e < q) for q = [0.5, 2, 4, 5, 6, 8, 10, 12, 14] : 0.0011 0.0011 0.0011 0.0011 0.0012 0.0013 0.0017 0.0030 0.0067
+WORST failure frequency 0.0467 (reps 150 per start, so its own noise is about 0.017) at ('full', 'tr:kill-dead', '111111111011001111111111011111111111011101111100111111111111')
+MEAN failure over starts and policies 0.0025
+RERUN start  44 right full  outside tr:kill-dead: first pass 0.0467, fresh 2000 replicas 0.0080 +- 0.0020   left half 111111111011001111111111011111111111011101111100111111111111
+RERUN start  99 right empty outside tr:pop-copy : first pass 0.0267, fresh 2000 replicas 0.0075 +- 0.0019   left half 000010000010001111110000010000000000000000000100000000010000
+RERUN start  79 right empty outside tr:kill-dead: first pass 0.0267, fresh 2000 replicas 0.0110 +- 0.0023   left half 010000001111111100000000000001000000010100000000000000100100
+RERUN start  57 right full  outside tr:pop-copy : first pass 0.0200, fresh 2000 replicas 0.0055 +- 0.0017   left half 111111111111010011111111100110111111111111101111111111001111
+RERUN start  10 right full  outside tr:pop-copy : first pass 0.0200, fresh 2000 replicas 0.0090 +- 0.0021   left half 111111110111011111100111011111111111111111100111111110101111

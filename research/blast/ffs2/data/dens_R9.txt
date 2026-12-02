@@ -1,0 +1,7 @@
+DENSRUN R 9 NC 510 face 45 seed 9001 gens 400000 expo 187696971 deaths 10228 any 81177 facemean 21.6018
+DENS 1 n 3 first 0.42796 second 0.42800 all 0.42798
+DENS 2 n 3 first 0.41037 second 0.41039 all 0.41038
+DENS 3 n 9 first 0.41450 second 0.41448 all 0.41449
+DENS 4 n 9 first 0.41675 second 0.41678 all 0.41676
+DENS 5 n 9 first 0.41672 second 0.41677 all 0.41674
+DENS 6 n 9 first 0.41448 second 0.41450 all 0.41449

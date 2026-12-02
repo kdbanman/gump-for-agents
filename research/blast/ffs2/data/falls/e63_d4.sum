@@ -1,0 +1,58 @@
+# research/scratch/blast/ffs2/falls/e63_d4.txt
+# R=11 face=63 D=4 coins-read=93 FHI=32 FLO=20 LFATE=0 FREC=32
+# FALLSUM gens 6000 expo 2967357 watched_deaths 0 any_deaths 12 lntau_brute 0.0000 falls 10367 (rate per counted lane-generation 3.4937e-03) fates 0
+unconditional fall rate per exposure lane-generation: 3.4937e-03 (1 in 286); brute ln tau nan +- nan (0 deaths)
+SELF replays (must all be exact): 20 of 20 exact
+redraw: lag k, falls tested, reproduction P(fall at t | X(t-k)) +- se, ratio to the unconditional rate, P(F'(t) <= F(t)), mean F'(t) - F(t)
+  k 1: n 3000  1.0000 +- 0.0000  (1 in 1.0)  ratio 286.23  low 1.000  meanF'-F -16.01
+  k 2: n 3000  0.8961 +- 0.0039  (1 in 1.1)  ratio 256.49  low 0.791  meanF'-F -16.01
+  k 3: n 3000  0.5010 +- 0.0058  (1 in 2.0)  ratio 143.41  low 0.344  meanF'-F -16.01
+  k 4: n 3000  0.1758 +- 0.0034  (1 in 5.7)  ratio 50.33  low 0.137  meanF'-F -16.01
+  k 5: n 3000  0.0480 +- 0.0012  (1 in 20.8)  ratio 13.75  low 0.054  meanF'-F -16.01
+  k 6: n 3000  0.0164 +- 0.0005  (1 in 60.9)  ratio 4.70  low 0.024  meanF'-F -16.01
+ENTRY definition (fall = first entry to <= 17 since >= 31); typical state (64 living lanes per fall, fresh coins): P(first entry at exactly step k)
+  k 1: 0.00696 +- 0.00020 (n 3000)
+  k 2: 0.00394 +- 0.00015 (n 3000)
+  k 3: 0.00376 +- 0.00014 (n 3000)
+  k 4: 0.00373 +- 0.00014 (n 3000)
+  k 5: 0.00381 +- 0.00014 (n 3000)
+  k 6: 0.00352 +- 0.00014 (n 3000)
+replay of the fall's coins C(t-6..t-1) on 64 independent living states: fall rate 3.4167e-03 +- 1.4e-04; same states, fresh coins 3.5156e-03 +- 1.4e-04; difference -9.90e-05 +- 2.0e-04; ratio 0.97 (n 3000 falls)
+  P(F' <= F(t) of the fall) after the replay 0.0000 +- 0.0000; fresh coins 0.0000 +- 0.0000
+coins before a fall: lag, depth, coins n, mean live (expected), z of the mean, mean per-fall deficit in binomial sd
+  lag 1 depth 4: n 18 mean 7.510 (7.499)  z +0.30  deficit +0.005
+  lag 1 depth 5: n 21 mean 8.776 (8.730)  z +1.12  deficit +0.021
+  lag 1 depth 6: n 18 mean 7.441 (7.483)  z -1.09  deficit -0.020
+  lag 1 depth 7: n 18 mean 7.546 (7.499)  z +1.23  deficit +0.022
+  lag 1 depth 8: n 18 mean 7.499 (7.468)  z +0.80  deficit +0.015
+  lag 2 depth 4: n 18 mean 7.477 (7.499)  z -0.58  deficit -0.011
+  lag 2 depth 5: n 21 mean 8.816 (8.730)  z +2.09  deficit +0.038
+  lag 2 depth 6: n 18 mean 7.464 (7.483)  z -0.49  deficit -0.009
+  lag 2 depth 7: n 18 mean 7.514 (7.499)  z +0.39  deficit +0.007
+  lag 2 depth 8: n 18 mean 7.330 (7.468)  z -3.62  deficit -0.066
+  lag 3 depth 4: n 18 mean 7.492 (7.499)  z -0.18  deficit -0.003
+  lag 3 depth 5: n 21 mean 8.818 (8.730)  z +2.13  deficit +0.039
+  lag 3 depth 6: n 18 mean 7.446 (7.483)  z -0.97  deficit -0.018
+  lag 3 depth 7: n 18 mean 7.492 (7.499)  z -0.18  deficit -0.003
+  lag 3 depth 8: n 18 mean 7.474 (7.468)  z +0.16  deficit +0.003
+  lag 4 depth 4: n 18 mean 7.515 (7.499)  z +0.42  deficit +0.008
+  lag 4 depth 5: n 21 mean 8.751 (8.730)  z +0.51  deficit +0.009
+  lag 4 depth 6: n 18 mean 7.443 (7.483)  z -1.04  deficit -0.019
+  lag 4 depth 7: n 18 mean 7.484 (7.499)  z -0.38  deficit -0.007
+  lag 4 depth 8: n 18 mean 7.488 (7.468)  z +0.53  deficit +0.010
+  lag 5 depth 4: n 18 mean 7.503 (7.499)  z +0.10  deficit +0.002
+  lag 5 depth 5: n 21 mean 8.772 (8.730)  z +1.03  deficit +0.019
+  lag 5 depth 6: n 18 mean 7.520 (7.483)  z +0.97  deficit +0.018
+  lag 5 depth 7: n 18 mean 7.457 (7.499)  z -1.10  deficit -0.020
+  lag 5 depth 8: n 18 mean 7.426 (7.468)  z -1.11  deficit -0.020
+  lag 6 depth 4: n 18 mean 7.564 (7.499)  z +1.71  deficit +0.031
+  lag 6 depth 5: n 21 mean 8.736 (8.730)  z +0.15  deficit +0.003
+  lag 6 depth 6: n 18 mean 7.499 (7.483)  z +0.43  deficit +0.008
+  lag 6 depth 7: n 18 mean 7.421 (7.499)  z -2.04  deficit -0.037
+  lag 6 depth 8: n 18 mean 7.397 (7.468)  z -1.85  deficit -0.034
+falls: mean F(t-1) 22.59, F(t) 16.01 (n 3000)
+real layers before a fall: mean live cells by depth (rows) at lag 0..6 (columns), and the unconditional mean
+  depth 0 (63 cells):  16.01  22.59  27.45  29.05  29.62  30.14  30.41   uncond  31.24   (se <= 0.12)
+  depth 1 (63 cells):  22.05  21.82  24.33  25.54  26.22  26.63  26.78   uncond  27.74   (se <= 0.12)
+  depth 2 (75 cells):  32.66  31.57  32.71  33.00  33.53  33.67  33.91   uncond  34.31   (se <= 0.11)
+  depth 3 (75 cells):  33.87  33.14  33.40  33.45  33.62  33.66  33.81   uncond  34.11   (se <= 0.10)

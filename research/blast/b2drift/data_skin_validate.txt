@@ -1,0 +1,7 @@
+gump on slab (2,2),(0,10), 480 cells: 1000 generations x 3 lanes against the oracle: ALL EQUAL
+   negative control (one neighbour replaced): fails at generation 1, as it must
+gump on slab (1,4),(0,21), 504 cells: 1000 generations x 3 lanes against the oracle: ALL EQUAL
+   negative control (one neighbour replaced): fails at generation 3, as it must
+skin chain L = 5 on (2,2),(0,10): 1000 generations x 3 lanes, each step checked in the oracle: ALL EQUAL; coin shares 0.4043 0.4334 (biases 0.4053 0.4341)
+   negative control (one neighbour of a cell of layer 4 replaced): fails at generation 1, as it must
+VALIDATION PASSED

@@ -1,0 +1,9 @@
+# python3 verifyB2.py exact eps x s0: the certificates with no floating point in the lower bounds
+lower bounds in integers (scale 2^-64, rounded down): G'^(s0)_1 >= 0.020576132 (float version 0.020576132), 0 s
+eps 1/9 x 9/4 s0 100: G'^(s0)_1 >= 0.020576, h_s0 <= 0.080477, g' = 0.080477, c2 g' = 0.0067, K = 0.0068: CERTIFIED (exact check of Psi(g') - eps x - x L <= x g')
+lower bounds in integers (scale 2^-64, rounded down): G'^(s0)_1 >= 0.015360138 (float version 0.015360138), 0 s
+eps 1/10 x 3 s0 100: G'^(s0)_1 >= 0.015360, h_s0 <= 0.088151, g' = 0.088151, c2 g' = 0.0113, K = 0.0115: CERTIFIED (exact check of Psi(g') - eps x - x L <= x g')
+lower bounds in integers (scale 2^-64, rounded down): G'^(s0)_1 >= 0.034296311 (float version 0.034296311), 1 s
+eps 13/100 x 12/5 s0 200: G'^(s0)_1 >= 0.034296, h_s0 <= 0.311473, g' = 0.311527, c2 g' = 0.0441, K = 0.0461: CERTIFIED (exact check of Psi(g') - eps x - x L <= x g')
+lower bounds in integers (scale 2^-64, rounded down): G'^(s0)_1 >= 0.040348742 (float version 0.040348770), 1 s
+eps 27/200 x 2 s0 200: G'^(s0)_1 >= 0.040349, h_s0 <= 0.258963, g' = 0.263148, c2 g' = 0.0263, K = 0.0270: CERTIFIED (exact check of Psi(g') - eps x - x L <= x g')

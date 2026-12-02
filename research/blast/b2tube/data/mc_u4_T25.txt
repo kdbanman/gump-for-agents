@@ -1,0 +1,6 @@
+u 4 T 25 reps 1000: law of the live count of a half at time T (all runs pooled):
+0:0.031 1:0.014 2:0.028 3:0.053 4:0.091 5:0.137 6:0.175 7:0.181 8:0.148 9:0.091 10:0.039 11:0.011 12:0.001
+H=[2,10]: worst failure frequency 0.4360 at start (3, 'rand', 'empty', 'dead')
+H=[3,10]: worst failure frequency 0.4710 at start (3, 'rand', 'empty', 'dead')
+H=[3,9]: worst failure frequency 0.5250 at start (3, 'rand', 'empty', 'dead')
+H=[4,10]: worst failure frequency 0.3930 at start (4, 'spread', 'empty', 'dead')

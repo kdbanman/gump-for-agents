@@ -1,0 +1,9 @@
+# girth-one tube (1,0), 24 cells (u = 4), rho = (0.6, 0.7), T = 14, eps = 0.135
+# float run: python3 game18.py H 8 0 14 0.135 0.6 0.7 (stopped after its first pass, 07:19-07:58 UTC, ~174 s per generation):
+  iteration 1: |H| = 4095, max over H of m = 1.00000, deleting 609
+# integer run (certified deletion), started 07:59 UTC: python3 game18.py Hup 8 0 14 27/200 3/5 7/10 <scratch>/H24_K0_up.npy
+pass 1 (3313 s): |H| = 4095, max over H of the upper bound 1.000000, deleting 609
+pass 2 (2800 s): |H| = 3486, max over H of the upper bound 0.648199, deleting 3486
+H emptied: no good set at eps = 27/200 (upper bounds; floats would agree to 1e-6)
+# the pass-2 set H_1 (3486 half-states, saved by the integer run) re-evaluated in floats, T = 14 (scratchpad m24.py: game2.f_of + 14 steps of game18.CGame + game2.worst_given_half):
+pass-2 set H_1 (3486 half-states), T = 14, float: m over H_1: min 0.5937, quantiles 0.01, 0.1, 0.5: 0.5946 0.5982 0.6094, max 0.6482

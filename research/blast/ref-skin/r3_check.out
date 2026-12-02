@@ -1,0 +1,5 @@
+hull 3 3: face 9, layers 1-2 18 cells, coins 9; states with layers 1-2 dead x coin patterns: 262144; transitions that make a cell of layers 1-2 alive: 0
+
+real	9m3.163s
+user	2m48.731s
+sys	0m0.139s

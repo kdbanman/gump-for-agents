@@ -185,6 +185,20 @@ job to keep it honest. What exists (2026-11-13):
   95% holds. (An earlier line of this file's state, that the other session's second phase was not covered by the
   owner's prompt, is superseded: that session quotes the owner's later word to it in `research/blast/PI.md`.)
 
+- **The owner, about 14:45 UTC 2026-12-02:** "that blast PR is getting large.  that's okay, but i feel like that
+  agent's work should be getting merged more often.  can you manage that?  or is that already one of your goals?"
+  The lead's reading (not the owner's words): the other session's work is to reach main often, and no longer waits
+  for a review. This supersedes "merging stays the lead's call after its own check" for that session's own
+  directory. **The routine:** whenever the lead is awake and that branch has moved (and at least every few hours
+  while it is being pushed to), `git fetch origin claude/exciting-hamilton-0h2tr1`, check that
+  `git diff --name-only origin/main...FETCH_HEAD` lists nothing outside `research/blast/` and no file of more than
+  a few megabytes, merge it into the lead's branch with `--no-ff`, run `research/check.sh`, push, and merge the
+  lead's pull request once CI passes. If it touches anything outside `research/blast/`, merge nothing and say so on
+  its pull request. Merging is not agreeing: a claim of that session is checked only when `research/CLAIMS.md` has
+  a row for it, and reviews go on separately, one agent at a time (`research/audit/REVIEW-blast-*.md`). If GitHub
+  marks its pull request merged because its head is in main, that is expected; the session opens a new one for
+  later work, and the lead looks for it with `gh api "repos/kdbanman/gump-for-agents/pulls?state=open"`.
+
 ## The swarm
 
 - 2026-11-13, the owner, on a swarm of Fable solvers with a critic (the lead proposed the area law as its problem):

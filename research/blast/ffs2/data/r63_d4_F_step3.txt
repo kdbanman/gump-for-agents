@@ -1,0 +1,27 @@
+SETUP R 11 NC 876 face 63 D 4 real 780 coins-read 93 coins-unread 3 seed 812 gens 20000 reps 12 coin32 0
+BIAS 0:0.50000 1:0.50000 2:0.50000 3:0.41490 4:0.41660 5:0.41570 6:0.41570 7:0.41660 8:0.41490 9:0.50000 10:0.50000 11:0.50000
+REP 0 expo 10123834 score 1.043119384e+01 lntau 13.7856 deaths_main 10 lntau_brute 13.8278 any_main 69 deaths_work 187253 cut_work 191 wgens 24253 worker_lanegens 10205336 loads 4731693 maxstack 1160 secs 8.9
+LEVELS rep 0: 21:200534 18:201246 15:203643 12:202748 9:204997 6:230646 3:262448
+REP 1 expo 10121379 score 1.463026221e+01 lntau 13.4471 deaths_main 11 lntau_brute 13.7323 any_main 81 deaths_work 259052 cut_work 300 wgens 25361 worker_lanegens 10719625 loads 4921027 maxstack 999 secs 9.0
+LEVELS rep 1: 21:201492 18:202320 15:203654 12:206306 9:218817 6:233607 3:312516
+REP 2 expo 10123184 score 9.161404493e+00 lntau 13.9153 deaths_main 13 lntau_brute 13.5654 any_main 72 deaths_work 158135 cut_work 299 wgens 22781 worker_lanegens 9009542 loads 4401477 maxstack 894 secs 8.2
+LEVELS rep 2: 21:201217 18:202125 15:204460 12:206298 9:197576 6:190712 3:199862
+REP 3 expo 10121481 score 1.102326401e+01 lntau 13.7302 deaths_main 12 lntau_brute 13.6453 any_main 80 deaths_work 193789 cut_work 5944 wgens 23333 worker_lanegens 9586802 loads 4542616 maxstack 958 secs 8.7
+LEVELS rep 3: 21:200802 18:202225 15:202114 12:206765 9:201629 6:201642 3:238005
+REP 4 expo 10120596 score 1.334797315e+01 lntau 13.5387 deaths_main 16 lntau_brute 13.3575 any_main 85 deaths_work 236627 cut_work 746 wgens 23497 worker_lanegens 9667366 loads 4545750 maxstack 1054 secs 8.9
+LEVELS rep 4: 21:201965 18:200825 15:203368 12:202646 9:203852 6:204094 3:235116
+REP 5 expo 10124815 score 1.098798107e+01 lntau 13.7337 deaths_main 14 lntau_brute 13.4914 any_main 64 deaths_work 198318 cut_work 145 wgens 23903 worker_lanegens 9776071 loads 4569808 maxstack 995 secs 8.9
+LEVELS rep 5: 21:201690 18:202635 15:203765 12:199750 9:193028 6:207648 3:260801
+REP 6 expo 10122236 score 1.471240738e+01 lntau 13.4416 deaths_main 11 lntau_brute 13.7323 any_main 77 deaths_work 260626 cut_work 722 wgens 23950 worker_lanegens 9774775 loads 4572354 maxstack 1048 secs 8.5
+LEVELS rep 6: 21:202175 18:202600 15:202300 12:200614 9:192065 6:200087 3:279981
+REP 7 expo 10119583 score 1.921779315e+01 lntau 13.1741 deaths_main 19 lntau_brute 13.1855 any_main 90 deaths_work 340481 cut_work 1080 wgens 24809 worker_lanegens 10387639 loads 4875489 maxstack 1087 secs 8.8
+LEVELS rep 7: 21:202202 18:203526 15:204334 12:205500 9:210818 6:227723 3:315966
+REP 8 expo 10124377 score 1.477344184e+01 lntau 13.4376 deaths_main 10 lntau_brute 13.8279 any_main 66 deaths_work 266931 cut_work 665 wgens 24585 worker_lanegens 10344042 loads 4783037 maxstack 1043 secs 8.7
+LEVELS rep 8: 21:201563 18:202457 15:201746 12:207157 9:205341 6:228761 3:283653
+REP 9 expo 10121508 score 9.190929008e+00 lntau 13.9120 deaths_main 7 lntau_brute 14.1843 any_main 79 deaths_work 164346 cut_work 430 wgens 23581 worker_lanegens 9739100 loads 4632231 maxstack 1064 secs 8.7
+LEVELS rep 9: 21:201699 18:202255 15:202951 12:206706 9:210617 6:216999 3:228083
+REP 10 expo 10123768 score 1.176424099e+01 lntau 13.6653 deaths_main 9 lntau_brute 13.9332 any_main 69 deaths_work 212629 cut_work 1112 wgens 24003 worker_lanegens 9928666 loads 4657119 maxstack 1188 secs 8.4
+LEVELS rep 10: 21:201511 18:201012 15:201287 12:198299 9:201764 6:218910 3:269171
+REP 11 expo 10121593 score 8.541511515e+00 lntau 13.9852 deaths_main 15 lntau_brute 13.4221 any_main 80 deaths_work 152838 cut_work 925 wgens 23292 worker_lanegens 9439254 loads 4454699 maxstack 962 secs 8.5
+LEVELS rep 11: 21:201376 18:202993 15:203624 12:198697 9:196702 6:199317 3:219413
+POOLED expo 121468354 score 1.477824027e+02 lntau 13.6194
