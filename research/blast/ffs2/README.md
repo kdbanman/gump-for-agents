@@ -1,26 +1,133 @@
-# research/blast/ffs2: a second, independent code for the skin chain, with RESTART splitting
+# research/blast/ffs2: a second, independent code for the skin chain; falls, coins, importance sampling
 
-Agent `ffs2`, 2026-12-02, 04:14–05:45 UTC (cut short by the PI at 05:45; planned to 08:45). The task: an independent
-second code for "d real layers of gump's rule over fresh coins under a hull face", with a splitting method other
-than fixed-interface forward flux, validated against brute force, to reach 84, 108 and 135 cells.
+Agents `ffs2` (04:14–05:45 UTC, Part B) and its successor (05:38–09:40 UTC, Part A), 2026-12-02. `rs.c` is written
+from `reference/oracle.py` and `research/blast/ref-density/rd.c` only (no code or README of `research/blast/ffs/` or
+`density/nzd.c` read before Part A's numbers were committed).
 
-**Where it stands.** The stepper, the chain and the estimator are written, validated and unbiased; brute-force rows at
-45 cells and splitting rows at 45 and 63 cells reproduce the known values. **The table at 84, 108, 135 cells does not
-exist**: only an 84-cell tuning value (18.172 ± 0.052, d = 4). The reason is a property of the chain, measured here:
-it is nearly deterministic over the time a face takes to die, so copies of one state die or recover together and
-splitting on the face population gains nothing over brute force at 63 cells. A forecast-based importance function
-gains a factor ≈ 50 at 84 cells; that is not enough for 135. Nothing here has been compared with
-`research/blast/ffs/` (not read, as instructed: my table was never committed).
+**Where it stands (successor).** The final source passes the 1,000-generation oracle validation. The claim handed to
+me ("a death starts with a one-generation fall made by the coins of 3–4 generations earlier on a state with no
+warning; the size dependence is all in how often falls happen") was tested with my own definitions. What holds:
+deaths are preceded by a large one-generation drop (16.9 cells, 35.9 → 19.0 at 63 cells), the layers beneath fall
+with it, and P(death | first passage to ≤ L) is size-independent for L ≤ 5 cells. What does not hold, at 45, 63 and
+84 cells: the state carries a strong warning 4–5 generations ahead (redrawing the coins from 4 generations before a
+fall reproduces it 0.19, 0.10, 0.054 of the time, 41, 65 and ≈ 100 times the unconditional rate); the coins before a
+fall are ordinary (every depth and lag within 0.06 binomial sd of its bias) and replaying a fall's own coins on
+independent living states gives the fresh-coin rate (ratio 1.01 ± 0.04, 0.95 ± 0.07, 1.09 ± 0.2): no class of coin
+patterns triggers a fall, so it has no price in nats. Deepening the skin moves the decision deeper in time (lag
+of 50% reproduction 2.9, 3.5, 4.3 at d = 4, 5, 6, 63 cells) at the same lifetime, so the lag is where the noise is
+injected, not a property of gump. With my definition of a fall, about a third of the size dependence of ln τ from 45
+to 63 cells is in the fall rate and two thirds in P(death | fall).
 
 ## Files
 
-- `rs.c`: everything (stepper, coins, life protocol, RESTART, forecast importance, validation modes). Header = usage.
+- `rs.c`: everything (stepper, coins, life protocol, RESTART, forecast importance, validation modes; Part A adds the
+  modes `falls` and `is`). Header and the comments above `fallsmode` and `ismode` = usage and definitions.
 - `validate.py`: bit-exact comparison with `reference/oracle.py`, gump and skin chain, with negative controls.
-- `bias.py`: bias string of a radius from a gump density run. `collect.py`: pools replications. `row.sh`: pilot + row.
-- `data/`: `validate_1000.txt`, `cointest.txt`, `dens_R*.txt`, `bias_R*.txt`, the rows quoted below.
-- `PREDICTIONS.md`: forecasts (blocks 1–2, committed at ce2905b before any row).
+- `falls.py`: tables from `rs R falls` output. `bias.py`, `collect.py`, `row.sh`: Part B (see there).
+- `data/`: `validate_final_1000.txt` (final source), `falls/*.sum` (Part A tables), `bias_R*.txt`, Part B's rows.
+- `PREDICTIONS.md`: blocks 1–2 (Part B, ce2905b), block 3 (Part A, 16573a2, before any Part A result).
 
-## State and next steps
+## Part A (successor): falls, coins, and importance sampling
+
+### A1. Validation of the final source [checked]
+
+`python3 research/blast/ffs2/validate.py BIN 1000` with `BIN` built from the source of commit 16573a2 (stepper,
+coins and chain unchanged since; only the modes `falls` and `is` were added after): gump identical to the oracle
+for 3 soups × 2 seeds × 1,000 generations at R = 9, 11, 13, 15, 17; skin chain d = 3, 4, 6 identical over 300
+generations; all negative controls fail at generation 1. `data/validate_final_1000.txt`. The `falls` mode adds
+its own exactness check: replaying a fall lane's recorded coins from its recorded state X(t−6) reproduces F(t−5..t)
+exactly in all 64 copies (`SELF`, 20 of 20 falls in every run).
+
+### A2. Definitions (frozen in `PREDICTIONS.md` block 3 before any result)
+
+P̄ = gump's mean watched population (21.60, 31.25, 42.45 at 45, 63, 84 cells; `data/dens_R*.txt`). F(t) = watched
+population after generation t; X(t) = the real cells; C(t) = the coins read by the step X(t) → X(t+1).
+- **Fall at t**: F(t−1) ≥ ⌈P̄⌉ and F(t) ≤ ⌊0.65 P̄⌋ (22 → ≤ 14, 32 → ≤ 20, 43 → ≤ 27), both generations exposure.
+- **Redraw at lag k**: 64 copies of X(t−k), k generations with fresh coins; reproduced iff the copy has a fall at t.
+- **Replay**: 64 independent living states (other lanes at t, age > 200) driven 6 generations by the fall lane's own
+  C(t−6..t−1), the same field in all 64; control: the same 64 states with fresh coins.
+- **q(L)** = P(watched death before F returns to ≥ ⌈P̄⌉ | first passage to ≤ L since F was last ≥ ⌈P̄⌉), from 64
+  fresh-coin copies of each passage state; the main lane's own outcome (NAT) is a second, independent estimate.
+- **The death's fall**: the largest one-generation drop F(s−1) − F(s) in the 25 generations before a watched death.
+- [proved] Lag k reproduces with probability 1 for k ≤ ⌊(d−1)/2⌋: a face cell reads depths ≤ 2 only (T1), so F(t)
+  is a function of the real cells at depths ≤ 2k at t−k, all real when 2k < d. (Observed: lag 1 at d = 4; lags 1–2 at
+  d = 5, 6: exactly 1.0000 in every run.)
+
+### A3. Redraw: the state warns 4–6 generations ahead [measured]
+
+P(fall at t | X(t−k)), mean over 4,000 falls (2,000 at 84 cells), ± se from the scatter over falls; in brackets the
+ratio to the unconditional fall rate (falls per exposure lane-generation: 4.69e-3, 1.53e-3, ≈ 5.4e-4).
+
+| cells, d | k = 2 | 3 | 4 | 5 | 6 | file |
+|---|---|---|---|---|---|---|
+| 45, d = 4 | 0.953 ± 0.002 | 0.582 ± 0.005 | 0.193 ± 0.003 (41) | 0.041 ± 0.001 (8.8) | 0.0111 ± 0.0003 (2.4) | `falls/f45_d4b.sum` (rerun `f45_d4.sum` agrees) |
+| 63, d = 4 | 0.888 ± 0.004 | 0.447 ± 0.005 | 0.099 ± 0.002 (65) | 0.0137 ± 0.0004 (9.0) | 0.0039 ± 0.0001 (2.5) | `falls/f63_d4.sum` |
+| 84, d = 4 | 0.814 ± 0.006 | 0.340 ± 0.007 | 0.054 ± 0.002 (≈ 100) | 0.0056 ± 0.0003 (≈ 10) | 0.0011 ± 0.0001 (≈ 2) | `falls/f84_d4.sum` |
+| 45, d = 5 | 1 | 0.829 ± 0.004 | 0.429 ± 0.005 | 0.131 ± 0.002 (28) | 0.029 ± 0.001 (6.2) | `falls/f45_d5.sum` |
+| 45, d = 6 | 1 | 0.9997 | 0.773 ± 0.005 | 0.388 ± 0.005 | 0.116 ± 0.002 (25) | `falls/f45_d6.sum` |
+| 63, d = 5 | 1 | 0.719 ± 0.005 | 0.276 ± 0.004 | 0.052 ± 0.001 (34) | 0.0081 ± 0.0002 (5.3) | `falls/f63_d5.sum` |
+| 63, d = 6 | 1 | 0.972 ± 0.002 | 0.624 ± 0.005 | 0.210 ± 0.004 | 0.036 ± 0.001 (23) | `falls/f63_d6.sum` |
+
+- The lag of 50% reproduction (logit interpolation): 63 cells 2.91, 3.49, 4.28 at d = 4, 5, 6; 45 cells 3.19, 3.85,
+  4.73. Deepening the skin by one layer delays the decision by 0.6–0.9 generation; the light cone alone would say
+  0 or 1 (d = 4 → 5: 1; 5 → 6: 0), "one depth per generation" would say 1 and 1.
+- The memory shortens with the face (lag 3: 0.58, 0.45, 0.34 at 45, 63, 84 cells, d = 4) but the ratio to the
+  unconditional rate at lags 5–6 is the same at all three sizes (≈ 9 and ≈ 2.4).
+- Before a fall the real layers swing: at 45 cells (d = 4, 4,000 falls, se ≤ 0.07 cells) layers 1, 2, 3 are low at
+  t−2 (17.9, 23.6, 23.8 against 19.6, 25.1, 24.9), high at t−1 (20.9, 26.4, 25.3; the face 24.9), and at t the face
+  falls to 13.2 with layers 1–3 at 15.0, 22.8, 24.1. At lags 3–6 the face and layer 1 sit 0.3–0.7 cells below their
+  means. A fall is the downswing of a swing that starts in layers 1–3, not a bolt from below.
+- Commands: `S=research/scratch/blast/ffs2; gcc -O3 -march=native -o $S/rsf research/blast/ffs2/rs.c -lm`, then
+  `$S/rsf 9 falls 9042 100000 4 $(cat research/blast/ffs2/data/bias_R9.txt) 22 14 0 22 4000 > f45.txt` (45 cells;
+  63: `11 falls 11041 500000 4 $(cat …bias_R11.txt) 32 20 14 32 4000`; 84: `13 falls 13041 200000 4 $(cat
+  …bias_R13.txt) 43 27 16 43 2000`; d = 5, 6: seeds 9051, 9061, 11051, 11061, 4,000 or 8,000 generations, LFATE 0),
+  `python3 research/blast/ffs2/falls.py f45.txt 2,3,4,5,6,8,10,12,14`. The d = 4 runs at 45 and 63 cells and the
+  d = 5, 6 runs were made by builds between 16573a2 and the commit of this README (ring of 8 generations, no layer
+  or death-fall lines); the current source reproduces them statistically (f45_d4 against f45_d4b above), not bit
+  for bit.
+
+### A4. Whose coins? Nobody's in particular [measured]
+
+- Live coins by depth under face 0 at each lag 1–6 before a fall, against their bias: every (lag, depth) mean is
+  within 0.06 binomial sd of one fall's draw (45 cells: |z| ≤ 1.7 over 18 cells of the table; 63 cells: largest
+  −0.057 sd at lag 4, depth 4, z = −3.6, and +0.038 at lag 3, depths 4–5, z = +2.4; d = 5, 6 and 84 cells likewise).
+  No drought, no glut.
+- Replaying the fall's own coins C(t−6..t−1) on 64 independent living states: fall rate / the same states' rate
+  with fresh coins = 1.01 ± 0.04 (45), 0.95 ± 0.07 (63), 1.09 ± 0.2 (84), 1.01, 1.00, 1.03, 0.99 (d = 5, 6). The
+  coins that made a fall do nothing to another state.
+- So the triggering coins are a pattern relative to the state, and the class "coins that trigger a fall" has no
+  state-independent probability. The prices that do exist, in nats: the fall itself, −ln(rate) = 5.36, 6.48, ≈ 7.5
+  at 45, 63, 84 cells (0.119, 0.103, ≈ 0.090 per face cell; slope ≈ 0.06 per cell); the coin sequence given the
+  state 6 generations before, −ln P(fall | X(t−6)) = 4.50, 5.55, ≈ 6.8 (0.100, 0.088, ≈ 0.081 per cell; slope
+  ≈ 0.06 per cell). Both are about 0.06 per cell of slope, a quarter to a third of gump's 0.21–0.23. [measured; 84-cell
+  values from 2,000 falls and a fall rate from the run's control replays: ± 0.15 in nats]
+
+### A5. Falls and death: where the size dependence sits [measured]
+
+- q(L) at 45 and 63 cells, d = 4 (± se over passages; the main lanes' own outcomes agree to 1–2 se everywhere):
+
+| L | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 14 |
+|---|---|---|---|---|---|---|---|---|---|
+| 45 | 0.463 ± 0.006 | 0.296 ± 0.004 | 0.187 ± 0.003 | 0.117 ± 0.002 | 0.0728 ± 0.0011 | 0.0287 ± 0.0004 | 0.0118 ± 0.0002 | 0.00523 ± 0.00007 | – |
+| 63 | 0.496 ± 0.019 | 0.305 ± 0.013 | 0.189 ± 0.008 | 0.114 ± 0.005 | 0.0647 ± 0.0029 | 0.0229 ± 0.0010 | 0.0085 ± 0.0004 | 0.00312 ± 0.00012 | 0.00121 ± 0.00004 |
+
+  Size-independent to the errors for L ≤ 5 cells; beyond, ln q(45) − ln q(63) = 0.12, 0.23, 0.33, 0.52 at L = 6, 8,
+  10, 12. The identity 1/τ = ν(L) q(L) (ν = first passages per exposure lane-generation) holds at every L
+  (45: 5.39–5.42e-5 against brute 5.44e-5; 63: 1.15–1.21e-6 against 1.21e-6) [proved as a counting identity: each
+  death has exactly one last first-passage; checked]. So "all the size dependence is in how often falls happen"
+  is true for falls to ≤ 5 cells, which are nearly deaths already (q ≥ 0.11), and false for the fall seen at the
+  start of a death.
+- The death's fall (largest one-generation drop in the last 25 generations): 26.2 → 13.8 (45 cells, 2,475 deaths),
+  35.9 → 19.0 (63, 308), a median 6–7 generations before death. Only 44% ± 1% (45) and 39% ± 3% (63) of deaths
+  have a fall by my definition in their last 25 generations; mean F before death: 21.5 at lag 25 (P̄ 21.6), 20.3 at
+  lag 14, 17.4 at 9, 11.4 at 5 (45 cells). At 45 cells the death's fall is as predictable as any fall: from 4
+  generations before, 0.29 of redraws land at or below it among those that are falls by definition (996 deaths)
+  against 0.19 for all falls; the layers swing the same way (layer 1: 17.8 at s−2, 22.4 at s−1, 11.5 at s).
+- With my fall: ln(rate) changes by −1.12 from 45 to 63 cells while ln τ changes by +3.81, so P(death | fall)
+  carries about 2.7 of the 3.8 nats (counting the fraction of deaths with a fall, 0.44 and 0.39).
+
+## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
+
 
 ### The chain as implemented [checked against the oracle]
 

@@ -8,7 +8,7 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
 1. **[measured] The coins that enter the skin before a fall or a death are ordinary coins.** 53,985 falls at 63 cells
    (first entries to <= 17 of 63 since the face was last at its mean), 145,629 at 45 cells (<= 12), 5,082 deaths at 45
    cells, 352 at 63: at every lag (1-6 before a fall, 1-24 before a death), at every depth (4, 5, deeper) and every
-   distance from the rim, the mean coin equals its bias (no |z| above 3.1; as many beyond 2 as chance gives). The
+   distance from the rim, the mean coin equals its bias (330 tests: largest |z| 3.2, 9 beyond 2 where chance gives 15). The
    relative entropy of the product of the conditioned coin marginals is D_prod = 0.0000 +- 0.0003 nats (falls, 63 cells,
    6 lags), 0.0013 +- 0.0035 (deaths, 45 cells, 24 lags), 0.02 +- 0.10 (deaths, 63 cells), against the 9.8 and 13.65
    nats a death costs. Even the coins' push on the cells that read them (alive where that helps the reader, or hurts
@@ -225,6 +225,121 @@ effective families): the largest one-generation fall is 10 cells (median) = 0.46
 the mean to 0.56; 9 generations (quartiles 6-13) from the last normal generation to empty; halves 3 generations
 apart; a plane explains 19% (3% shuffled). So far the fall is the same share of the face at 45 and 63 cells and the
 fade as long. 84 cells: run queued (below), not analysed.
+
+## The anatomy of a fall (`trig.c`, `anat.py`, `warn.py`; item 2 of the successor's brief) [measured]
+
+**Program.** `trig.c` runs the skin chain exactly as `ffs.c` does (it includes `../density/nzd.c` with `-DLIB`; the
+coins of every generation are drawn just before the step that reads them), keeps the last KR full states of all 512
+lanes (real cells X_s and the coins C_s drawn before the step s -> s+1), and at every counted FALL of lane l at time t
+(face population <= LF while armed; armed = at or above lamA = the rounded living mean since its last fall; LF = 0
+makes every death a fall) writes the populations of the face and of real layers 1-3 at lags KR..0, the bits of every
+coin cell that has a real neighbour (93 at 63 cells, 27 at 45) at lags KR..1, the face's bits, and the coins' pushes
+(for coin i, e_i = the number of its real readers whose next state is alive with the coin alive minus with it dead;
+H = sum_i (c_i - p_i) e_i by reader depth). A control line (C) = a uniformly drawn counted lane at the same time.
+**Replays** (first TRIG_NRP falls; the basin's state is saved and restored): the state at t - k is loaded into all
+512 lanes and run k steps; a lane "falls at exactly step k" if p > LF at steps 1..k-1, p <= LF at step k and no other
+face is empty. Variants: `own_own` (l's state and l's coins in every lane: must be all lanes; it is, in every one of the
+6,000 + 6,000 + 15,000 checks, `own_own_mismatch 0`), `own_fresh` (l's state, fresh coins), `oth_own` (the other
+eligible lanes' own states, l's coins), `oth_fresh` (the same lanes, fresh coins), `own_lagJ` (l's coins except lag J
+fresh), `own_dD` (l's coins except depth D fresh).
+
+**Lag 1 is a built-in control [proved]**: with d = 4 the face at t reads only depths <= 2 at t - 1, and coins (depth
+>= 4) reach depth 2 one step after they are drawn, so C_{t-1} cannot change p_t. Measured: `own_lag1` = 1.0000 at every
+k and both sizes; lag-1 coin means at the bias.
+
+Runs (`research/scratch/blast/ffs/trig/runA.sh`, `runB.sh`; 45 cells: biases 4:0.4168,5:0.4168,6:0.4145; 63 cells:
+4:0.4165,5:0.4157,6:0.4157,7:0.4165,8:0.4150; d = 4, DO = 3):
+```sh
+S=research/scratch/blast/ffs/trig; gcc -O3 -march=native -o $S/trig research/blast/ffs/trig.c -lm
+TRIG_NRP=2000 TRIG_KS=3,4,5 $S/trig 11 4 3 $B63 7001 30000 17 6 > f63.txt       # falls, 63 cells (and 9 ... 7101 30000 12 6: f45)
+TRIG_FSUB=1000 $S/trig 9 4 3 $B45 7211 200000 12 24 > d45p.txt                     # deaths, 45 cells, 24 lags
+TRIG_FSUB=20 $S/trig 11 4 3 $B63 7311 600000 17 24 > d63p.txt                      # deaths, 63 cells (then keep D lines)
+TRIG_NRP=1500 TRIG_KS=2,3,4,6,8,10,13,16,20,24 TRIG_OWNX=8 TRIG_FULLV=0 TRIG_CTRL=0 $S/trig 9 4 3 $B45 7501 60000 0 24 > dr45.txt
+python3 research/blast/ffs/anat.py f63.txt; python3 research/blast/ffs/warn.py f63.txt   # tables: data/trig/
+```
+
+**What comes before a fall** (63 cells, 53,985 falls; `data/trig/anat_f63.txt`): the face is 30.4, 30.1, 29.6, 29.0,
+27.5, 22.5 at lags 6..1 and 16.0 at the fall (controls 31.3 throughout); layer 1 26.9 -> 21.8 (controls 27.8); layers
+2 and 3 within 1.6 and 1.0 of normal. A slide over 3-4 generations ending in a fall of 5-6 cells, not a crash from an
+over-full face (the predecessor's carriers, a selected subset, did crash from 33.7). Coins: every depth-and-lag excess
+within 2.2 s.e. of zero (largest 0.028 cells per event), every rim class too; D_prod = -0.0003 +- 0.0003 nats (bias-
+corrected: sum over coins and lags of D(p'||p) minus #terms/2N). 45 cells (`anat_f45.txt`): the same.
+
+**Coins alone, state alone** (2,000 replayed falls at each size; `data/trig/warn_*.txt`):
+
+| | k = 3 | k = 4 | k = 5 |
+|---|---|---|---|
+| 63 cells: P(fall at k \| own state, fresh coins), mean (median) | 0.51 (0.49) | 0.18 (0.12) | 0.048 (0.029) |
+| 63 cells: P(fall at k \| other states, the fall's coins) / P(... fresh coins) | 1.0 | 1.0 | 1.0 |
+| 63 cells: typical state, fresh coins | 0.0036 | 0.0036 | 0.0035 |
+| 45 cells: own state / typical state | 0.61 / 0.011 | 0.26 / 0.011 | 0.087 / 0.011 |
+| 63 cells: own state, own coins except lag 2 / lag 3 / lag 4 fresh | 0.90 / 0.51 / - | 0.90 / 0.51 / 0.19 | |
+| 63 cells: own state, own coins except depth 4 / 5 / 6+ fresh | 0.53 / 0.76 / 1.00 | 0.20 / 0.40 / 0.91 | 0.06 / 0.15 / 0.61 |
+
+So given the state, the particular coins matter (depth 4 most, lags 3-4 most), but the same coins on another state
+are worth nothing, and the coins before falls have the product law: the fall is made by coins *in combination with*
+the configuration they land on. In information terms (63 cells, k = 4): -ln P(F) = 5.62 nats; E_{X|F} ln(P(F|X)/P(F))
+= 3.16 nats are in the state 4 generations before (ln of the mean enrichment 3.89); D(P(C|F)||P(C)) = -ln P(F) +
+E_{C|F} ln phi(C) = 0.03 nats are in the coins alone. Least squares of ln P(F|X_{t-k}) on the four populations at t - k
+and their changes from t - k - 1: R^2 = 0.004-0.010 at every k and both sizes.
+
+**What comes before a death** (45 cells: 5,082 deaths, `anat_d45p.txt`; 63 cells: 352 deaths, `anat_d63p.txt`, made
+from `d63p.txt` keeping the D lines and 2% of the C lines): the face fades from the mean over about 15 generations
+(45 cells: 21.3 at lag 24, 20.1 at 14, 18.1 at 10, 13.2 at 6, 6.5 at 3); layer 1 follows (19.3 -> 12.3); layers 2
+and 3 stay within 2.3 and 1.1 cells of normal. Coins: no depth, lag or rim excess beyond noise (largest |z| 3.1 of
+120 tests at 45 cells, 3.2 of 144 at 63); pushes H at chance at every lag; pivotal and harmful coins as in the
+controls (45 cells: 21.4 and 9.25 per generation in both). D_prod over 24 lags: 0.0013 +- 0.0035 nats (45 cells),
+0.02 +- 0.10 (63 cells).
+
+**How far ahead a death is decided** (45 cells, 1,500 deaths, 4,096 fresh-coin copies of each dying lane's state;
+`data/trig/warn_dr45.txt`; P(D) = 5.55e-5 the run's death rate per lane-generation):
+
+| k (generations before death) | 2 | 3 | 4 | 6 | 8 | 10 | 13 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| mean P(death at exactly k \| own state at t - k) | 0.985 | 0.80 | 0.44 | 0.054 | 0.0078 | 0.0022 | 5.2e-4 | 1.8e-4 | 6.9e-5 | 5.8e-5 |
+| ln(mean / P(D)) | 9.78 | 9.57 | 8.97 | 6.88 | 4.95 | 3.68 | 2.25 | 1.20 | 0.22 | 0.04 |
+| R^2 of ln P on the populations | 0.006 | 0.007 | 0.008 | 0.077 | 0.18 | 0.19 | 0.19 | 0.06 | 0.02 | |
+
+(The ln of the mean enrichment is ln E[P(D|X)^2]/P(D)^2, a collision information; the mean of ln is floored by
+P = 0 in 2-80% of the deaths at k >= 8 and is not quoted.) A 45-cell death is decided over about 16 generations, at
+0.65 nats a generation on average between k = 16 and 4 and 1.0 between 8 and 4; the populations explain at most a fifth
+of the warning, at k = 8-13 (fewer face cells, earlier death).
+
+## Importance sampling over the coins: the obstruction [proved; measured inputs]
+
+Setting: X_0 drawn from the stationary law of the basin; coins C = (C_is) of the coin cells i in generations
+s = 0..g-1, independent Bernoulli(p_i) under P; D an event (e.g. "the face dies at exactly step T") measurable in X_0,
+C and later coins. Q: the same, but C_is ~ Bernoulli(q_is), independent, q_is in (0,1) fixed in advance (any bias per
+coin and generation, any window). W = dP/dQ(C) = prod_is r_is(C_is), r(1) = p/q, r(0) = (1-p)/(1-q).
+
+*Unbiasedness.* E_Q[W 1_D] = E_P[1_D] = P(D) (change of measure; X_0 and later coins have the same law under both).
+
+*Bound.* E_Q[(W 1_D)^2] = E_P[W 1_D] = P(D) E_P[W | D] >= P(D) exp(E_P[ln W | D]) (Jensen) and
+E_P[ln W | D] = sum_is [p'_is ln(p_is/q_is) + (1-p'_is) ln((1-p_is)/(1-q_is))] = sum_is [D(p'_is||q_is) - D(p'_is||p_is)]
+>= -D_prod, with p'_is = P(C_is = 1 | D) and D_prod = sum_is D(p'_is||p_is). Hence the relative variance of one sample
+is at least e^(-D_prod)/P(D) - 1, against 1/P(D) - 1 for brute force (q = p); the cost of a sample is the same. **The
+gain of any such tilt is at most (1 - P(D))/(e^(-D_prod) - P(D)) ~ e^(D_prod).** Samples sharing X_0 only add
+non-negative covariances. ∎ The bound is attained only by a law whose coins are conditionally independent given D.
+
+*Inputs [measured].* For deaths at exactly step T with a window of the last 24 generations: D_prod = 0.0013 +- 0.0035
+(45 cells; < 0.012 at 2.5 errors, gain <= 1.012), 0.02 +- 0.10 (63 cells; gain <= 1.3). For falls (6 lags):
+0.0000 +- 0.0003 at both sizes. A cross-entropy search in this family converges to q = p' = p: no tilt.
+
+*Beyond product laws.* A tilt may depend on the state (a feedback law q_is = q(X_s); its likelihood ratio is just as
+exact). The natural feature, the coin's push on its readers, carries nothing: E[H | death] is zero at every lag (above),
+so the exponential family q = sigma(logit p + beta e_i) has its cross-entropy optimum at beta = 0 to first order. What
+would work is the Doob transform, a tilt proportional to the committor of the next state; it needs a model of the
+committor, i.e. of the configuration features that carry the warning (populations carry <= 20% of it). Not attempted.
+
+## The price per cell as a relative entropy (item 4) [measured; the conclusion is negative]
+
+The relative entropy of the death-conditioned law of everything that drives the chain is -ln P(D) (a tautology);
+the question was whether it is carried by a shift of the coins' law (a "cheapest coin fluctuation"). It is not:
+D_prod / A = 0.00003 +- 0.00008 nats per face cell (45 cells, 24 generations of 27 coins) and 0.0003 +- 0.0015
+(63 cells), against 0.217. 0.217 per cell is not the relative entropy of any product-form fluctuation of the coins;
+it is carried by correlations between the coins and the configuration they meet, accumulated over about 16
+generations (45 cells). Whether that horizon grows with the face (it would if the price per cell is a rate per
+generation times a duration set by the face's size) is the measurement running now (63 cells, `dr63`).
 
 ## Scores of `PREDICTIONS.md`
 
