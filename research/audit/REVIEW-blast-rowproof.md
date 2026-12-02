@@ -185,6 +185,7 @@ one comparison process, as it says.
 | Lemma 3's right-hand side against the exact percolation chain | `python3 peierls.py chainrule` (`out_chainrule.txt`) | P_full(T = t) ≤ RHS ≤ δ₁ for ε = 0.02…0.2, L = 3…10, t ≤ 40; equality at t = 1 |
 | Theorem 1′ with the session's certificates | `python3 peierls.py cert` (`out_cert.txt`) | 48 rows, L = 3…10: δ₁ ≤ 1/4, max_t P_full(T = t) ≤ δ₁, bound (ii) ≤ exact ln τ: 0 failures |
 | Theorem 2, both bounds | `python3 chain.py row 12` (`out_row.txt`), `out_row_edge.txt` | row over shared coins, L = 4…12: 0 violations, including ε̃ = 1/5 exactly (ρ = (32/33, 297/320)) |
+| the dependent-sites form of Proposition 2 (used by Theorem 2 and Corollary 7) on its extreme case | `python3 chain.py pperc` (`out_pperc.txt`) | percolation chain whose sites are closed in pairs together with probability ε̃² (so P(S closed) ≤ ε̃^{|S|} with equality on pairs), ε̃ = 0.2, 0.1, 0.05, 0.02, L = 4…12: max_t P_full(T = t) ≤ δ₁(ε̃), largest ratio 0.886 (ε̃ = 0.02, L = 4); 0 violations |
 | precision of "exact ln τ" | `python3 chain.py prec` (`out_prec.txt`) | the float method (power iteration to componentwise relative convergence, 1 − λ = Σ μ(x)P(x, ∅), a sum of positive terms) agrees with 60-digit decimal arithmetic to 2·10⁻¹³ in ln τ, L = 3…6 |
 | plain simulation at a larger L | `python3 sim.py big 16 0.2 20000 1000` (`out_sim_big.txt`) | L = 16, ε = 0.2, 2·10⁷ replica-generations from the full ring: 0 deaths for the line (smallest population seen 14) and 0 for the percolation chain (smallest 2); the theorem allows ≤ 43 in expectation — consistent, not a sharp test |
 
@@ -253,7 +254,9 @@ line 28), `RowLifeDef.lean` (`red`, `lcell`, `under`, `coinPt`, `line`, `bias`, 
   L, not the oracle's array torus.
 - τ: `lifetime μ = ∑' t, ∑ y, (μ Q^t) y` for **every** μ with `IsQSD μ lam` (μ ≥ 0, Σ μ = 1, μQ = lam μ) on the
   non-empty states: E_μ T, as in the paper (which speaks of the unique law; Lean adds that a dominant one exists and
-  proves uniqueness separately, `line_qsd_unique`, for 0 < ρ1, ρ2 < 1).
+  proves uniqueness separately, `line_qsd_unique`, for 0 < ρ1, ρ2 < 1). `lifetime` is a `tsum` (0 by convention if
+  the series diverged); `IsQSD.lifetime_eq` turns it into 1/hazard when the hazard is positive, which holds here
+  since ρ1, ρ2 < 1 (β > 0), so the convention does not bite.
 - Constants and range: `L * log (1/(2ε)) − log (1 + L/4) − log (4 log 2 + 2 L² log (1/q)) ≤ log τ ≤ L * log (1/β)`,
   `3 ≤ L`, `4/5 ≤ ρ1^2 * ρ2`: identical.
 - **Hypothesis the paper lacks: `ρ1 ρ2 : ℚ`.** Every Lean theorem here is for rational densities; the paper's own
@@ -276,8 +279,9 @@ same two bounds with L = 2N; extra explicit hypothesis `0 < ρ1^2 * ρ2`; ration
 **Corollary 7, Proposition 6:** not formalised (the session says so); only the comparison process
 (`RowLifeOSP.lean`).
 
-**Escape hatches [checked by grep].** In the 18 `RowLife*.lean` files and in the 32 project modules of their
-import closure (`Gump.Basic`, `Layers`, `Sealed`, `Skin*`, `Chain*`, `DiceDef`, `DiceCert`, `Certificate`): no
+**Escape hatches [checked by grep].** In the 18 `RowLife*.lean` files and the 14 further project modules they import,
+directly or not (`Gump.Basic`, `Layers`, `Sealed`, `SkinDef`, `SkinChain`, six `Chain*`, `DiceDef`, `DiceCert`,
+`Certificate`): no
 `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, `extern`. That the files compile
 and that `#print axioms` gives the standard three is **[session's claim]**; I did not build.
 
