@@ -232,6 +232,9 @@ the 45-cell hull the tip p + 2·far is a coin of the d = 4 chain for only 3 of t
 | 33 | `only6` > 0 by ≥ 2 σ (0.5) | yes, barely (2.05 σ) |
 | 34 | two seeds: E24r − E24c > 0 by ≥ 2 σ (0.6) | yes (3.4 σ) |
 | 35 | two seeds: E24c within 2 σ of 0 (0.75) | yes, barely (1.97 σ) |
+| 36 | `U3rnd` below my pooled `U3` by ≥ 2 σ (0.6) | pending (row running) |
+| 37 | `U3cell` within 2 σ of my pooled `U3` (0.55) | pending (row running) |
+| 38 | `U3rnd` < `U3cell` (0.65) | pending (row running) |
 
 ## Not checked
 

@@ -49,6 +49,8 @@ THEIRS = {  # tag: (value, error, what)
     "E23": (0.168, 0.005, "layer 2 alone reads coins at core 3 (triangle)"),
     "U33": (0.199, 0.004, "layers 0-2 read coins at core 3"),
     "only6": (0.014, 0.005, "core of layer 6 alone coins (layer 3 of the opposite face)"),
+    "U3rnd": (0.188, 0.005, "layers 0-2 read core >= 3 at a random past time (theirs 64-191, mine 64-127)"),
+    "U3cell": (0.201, 0.005, "layers 0-2 read core >= 3, each cell its own fixed delay (theirs up to 127 shifted, mine 64-127)"),
 }
 
 
@@ -72,7 +74,7 @@ def main():
     print(f"{'row':9s} {'theirs':>16s} {'mine':>16s} {'diff/σ':>7s}  gens   ln τ")
     out = {}
     for tag in ["only1", "only2", "only3", "only4", "only5", "only6", "A4", "E24", "U3", "U3del1", "U3del2", "U3del64", "E13", "E23", "U33",
-                "only4c", "only4r", "E24c", "E24r", "U3hi"]:
+                "only4c", "only4r", "E24c", "E24r", "U3hi", "U3rnd", "U3cell"]:
         if tag not in tags:
             continue
         r = pool(tags[tag])
@@ -100,6 +102,9 @@ def main():
     diff("E24c", "E24r", "—")
     diff("U3hi", "U3del64", "—")
     diff("U3", "U3hi", "—")
+    diff("U3", "U3rnd", "+0.009 ± 0.007")
+    diff("U3", "U3cell", "−0.004 ± 0.007")
+    diff("U3cell", "U3rnd", "+0.013 ± 0.007")
     if "A4R11" in tags:
         r = pool(tags["A4R11"])
         g11 = pool([os.path.join(RD, f) for f in ("gump_R11_s1001.txt", "gump_R11_s1206.txt")])
