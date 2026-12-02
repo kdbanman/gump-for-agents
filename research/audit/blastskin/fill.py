@@ -66,6 +66,8 @@ def tok(m):
     if x in ('D', 'D8', 'DI', 'DI8'):
         d = C.delta(pool, p, a8, x.startswith('DI'))
         return pm(d[0], d[1], True) if d else '(no control)'
+    if x in ('Z', 'Z8'):                  # Delta over its error
+        d = C.delta(pool, p, a8); return f'{d[0] / d[1]:.1f}'
     if x in ('DQ', 'DQ8'):                # 63 cells only: against the project's 13.633 +- 0.001 instead of this directory's control
         v, e, dd = C.lt(p, a8); return pm(v - 13.633, math.hypot(e, 0.001), True)
     if x == 'CUT':                        # share of the watched face's descents to <= 1 cell cut short by another face's death

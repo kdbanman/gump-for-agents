@@ -36,15 +36,23 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 | reading: "a finite Markov chain per face" (the face and three layers over a bath) | conjectured | with the rim in the bath too: {D:F9_d4} / {D:F11_d4} (45 / 63 cells) | **does not stand** as worded; what d = 4 keeps is the whole surface of the hull, four layers deep |
 | density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | {D:D11_fair} / {D:D11_mean} | **stands** |
 
-**The answer to "threshold or slow decay"** [measured]: neither word fits. From three real layers to four the excess
-falls steeply at every size (by a factor {RAT8:S9_d3|B9_d4}, {RAT8:S11_d3|B11_d4}, {RAT8:S13_d3|B13_d4} at 45, 63, 84 cells),
-but what four layers leave **grows with the face**: {D8:B9_d4}, {D8:B11_d4}, {D8:B13_d4} with four real layers under
-every face. At 63 cells a fifth layer removes it ({D8:B11_d5}). **At 84 cells it does not**: five layers leave
-{D8:B13_d5}, six leave {D8:B13_d6}, and six layers means that only the six cells at the centre of the hull are
-coins. The three 84-cell rows pooled read {D8:B13_d456} ({DI8:B13_d456} against controls that owe nothing to the
-other session). The claim's own column A at 84 cells, with fewer deaths, reads {D:A13_d4} and decides nothing.
-So at 84 cells no skin depth that the hull has room for gives gump's lifetime to better than about 4%, and the
-reason is not the skin's depth.
+**The answer to "threshold or slow decay"** [measured]: a steep fall from three real layers to four, then a tail,
+and the tail grows with the face. With d real layers under every face of the hull the excess reads
+
+| d | 45 cells | 63 cells | 84 cells |
+|---|---|---|---|
+| 3 | {D8:S9_d3} | {D8:S11_d3} | {D8:S13_d3} |
+| 4 | {D8:B9_d4} | {D8:B11_d4} | **{D8:B13_d4}** |
+| 5 | | {D8:B11_d5} | **{D8:B13_d5}** |
+| 6 | | | {D8:B13_d6} |
+
+(the last row of each column replaces only the six faces of the cube at the centre of the hull). Four layers leave
+0.3% at 45 cells, 2% at 63 and 6% at 84: **a growing excess is seen**, at {Z8:B9_d4}, {Z8:B11_d4} and {Z8:B13_d4}
+errors from zero. **At 84 cells four layers are not enough; five leave {D8:B13_d5}** ({Z8:B13_d5} errors from zero;
+{DI8:B13_d5} against controls that owe nothing to the session under review), **six leave {D8:B13_d6}**
+({Z8:B13_d6} errors): the fifth and sixth layers are not shown to be enough either (the two pooled:
+{D8:B13_d56}). The claim's own column A at 84 cells, with a fifth of the deaths, reads {D:A13_d4} and does not
+decide between zero and the eight-face value.
 
 ## What was claimed
 
@@ -160,26 +168,26 @@ coin code: against this directory's gump rows alone it reads {DD8:B13_d6|gump_R1
 **Reading of the 84-cell rows** [measured]:
 
 - **The claim's own column, A at d = 4: {D:A13_d4}** ({DI:A13_d4} against the independent control; {N:A13_d4}
-  deaths of the watched face in {GEN:A13_d4} generations). Zero lies within one error of it and so does the eight-face
-  value: the ± 0.03 asked for is met and does not decide.
+  deaths of the watched face in {GEN:A13_d4} generations). Zero lies within one error of it and the eight-face
+  value within two: the ± 0.03 asked for is met and does not decide.
 - **Eight faces, four real layers: {D8:B13_d4}** ({DI8:B13_d4} against the independent control,
-  {DD8:B13_d4|gump_R13} against this directory's own gump rows alone). Not gump's lifetime.
-- **Five and six real layers do not remove it**: {D8:B13_d5} and {D8:B13_d6}. The three rows do not differ among
-  themselves (four layers minus the pool of five and six: {DD8:B13_d4|B13_d56}); the pool of five and six reads
-  {L8:B13_d56} ({N8:B13_d56} deaths): {D8:B13_d56} above the anchor, {DI8:B13_d56} above the independent control,
-  {DD8:B13_d56|gump_R13} above this directory's own gump. All three eight-face rows pooled: {D8:B13_d456}
-  ({DI8:B13_d456}).
-- So at 84 cells the excess is not a matter of depth any more: **six coins at the centre of the hull, six layers
-  under every face, lengthen every face's life about as much as 114 coins do**. At 63 cells the six central cells do
-  nothing measurable ({D8:B11_d5}; four layers there minus five: {DD8:B11_d4|B11_d5}, no control entering), and at
-  45 cells they are the whole d = 4 row ({D8:B9_d4}).
+  {DD8:B13_d4|gump_R13} against this directory's own gump rows alone; {N8:B13_d4} deaths). **Not gump's lifetime.**
+- **Five real layers: {D8:B13_d5}** ({DI8:B13_d5}; {DD8:B13_d5|gump_R13} against this directory's gump alone).
+  **Six: {D8:B13_d6}** ({DI8:B13_d6}; {DD8:B13_d6|gump_R13}), and six real layers under every face means that only
+  the six faces of the central cube are coins. Differences between coin rows, no control entering: four layers
+  minus five {DD8:B13_d4|B13_d5}, five minus six {DD8:B13_d5|B13_d6}, four minus six {DD8:B13_d4|B13_d6}. The pool of
+  five and six reads {L8:B13_d56} ({N8:B13_d56} deaths): {D8:B13_d56} above the anchor, {DI8:B13_d56} above the
+  independent control.
+- Plainly: **at 84 cells a fifth real layer is not shown to be enough, nor a sixth**. Both rows sit above every
+  control; neither is three errors from the anchor by itself; together they are {Z8:B13_d56} errors from it. The
+  excess falls with depth more slowly than at 63 cells, where the fifth layer already gives {D8:B11_d5} (four layers
+  there minus five: {DD8:B11_d4|B11_d5}, no control entering).
 - What could make this wrong: the three controls (this chain's gump {L8:gump_R13}, `nb.c` 18.137 ± 0.009, the
   project's 18.141 ± 0.005) are three programs and agree; the coin rows and the gump rows of this directory are
   one binary and one protocol and differ only by the coins (the guards never fired in either); the chain with coins
-  is bit-exact against the slow reference at this size. What remains is chance: each coin row alone is two to four
-  errors from the control. [Conjectured, not tested: a bath can never fall quiet, and on the 84-cell hull the centre
-  is far enough from the faces for gump's own centre to do something a coin cannot. Nothing here looks at what the
-  centre of the gump hull does before a death.]
+  is bit-exact against the slow reference at this size. What remains is chance, at the sizes just given.
+  [Conjectured, not tested: a bath cannot fall quiet or hold a pattern, and the larger the hull the more its own
+  centre can do that a coin cannot. Nothing here looks at what the centre of the gump hull does before a death.]
 
 **The three sizes** [measured]. Δ with d real layers under every face (eight faces counted):
 
@@ -195,13 +203,14 @@ coin code: against this directory's gump rows alone it reads {DD8:B13_d6|gump_R1
 - **Four layers are not a threshold, and a growing excess is seen**: at four layers the excess is {D8:B9_d4},
   {D8:B11_d4}, {D8:B13_d4}: a factor {RAT8:B11_d4|B9_d4} from 45 to 63 cells and {RAT8:B13_d4|B11_d4} from 63 to 84.
   The step from 45 to 63 cells is also there in column A; the step from 63 to 84 is carried by the eight-face rows
-  (column A at 84 cells has a third of their deaths and is compatible with both sizes' values).
+  (column A at 84 cells has a fifth of their deaths and is compatible with both sizes' values).
 - **From three layers to four the fall is steep at every size**: a factor {RAT8:S9_d3|B9_d4} (45 cells),
-  {RAT8:S11_d3|B11_d4} (63), {RAT8:S13_d3|B13_d4} (84). **Beyond four layers it is not a decay**: at 63 cells the fifth
-  layer takes the excess to zero within ± 0.005; at 84 cells the fifth and the sixth take away nothing resolved.
-- Per replaced cell the eight-face excess at four layers is {PC8:B9_d4|}, {PC8:B11_d4|}, {PC8:B13_d4|} × 10⁻⁴ (6, 36,
-  114 cells): the same within errors, but the rows at five and six layers do not follow it ({PC8:B11_d5|},
-  {PC8:B13_d5|}, {PC8:B13_d6|} × 10⁻⁴), so it is no law.
+  {RAT8:S11_d3|B11_d4} (63), {RAT8:S13_d3|B13_d4} (84). **Beyond four layers there is a tail that lengthens with the
+  face**: at 63 cells the fifth layer takes the excess to {D8:B11_d5}; at 84 cells the fifth leaves {D8:B13_d5} and
+  the sixth {D8:B13_d6}.
+- Per replaced cell the eight-face excess is {PC8:B9_d4|}, {PC8:B11_d4|}, {PC8:B13_d4|} × 10⁻⁴ at four layers (6, 36,
+  114 cells), {PC8:B11_d5|} and {PC8:B13_d5|} × 10⁻⁴ at five (6, 36 cells), {PC8:B13_d6|} × 10⁻⁴ at six (6 cells): no
+  single number per cell fits [measured].
 
 ## 4. The coins' bias at d = 4 [measured]
 
@@ -356,10 +365,9 @@ biases are this directory's densities (0.4301, 0.4094, 0.4149, … by depth unde
 - "Four real layers give gump's rate" is true to 0.3% at 45 cells. At 63 cells there is an excess of 2%
   ({D8:B11_d4}; {DD8:B11_d4|B11_d5} against the five-layer row with no control entering): their own +0.016 ± 0.012
   was it. At 84 cells the eight-face chain is {D8:B13_d4} off [measured].
-- At 84 cells more real layers do not help: every core of coins tried, down to six cells, leaves +0.03 to +0.05
-  ({D8:B13_d456} for the three rows pooled). If that holds, a skin of any fixed depth over a memoryless bath is not
-  gump for a face of 84 cells, and the question "how deep" has no answer there [measured at about four errors for
-  the pool, two to four for each row; mechanism unknown].
+- At 84 cells a fifth and a sixth real layer are not shown to restore gump's lifetime ({D8:B13_d5}, {D8:B13_d6}).
+  The depth needed for a given accuracy grows with the face, and for the faces the blast report cares about (108
+  and 135 cells) a four-layer skin is not shown to be gump; the trend says it is not [conjectured].
 - "A finite Markov chain for each face" is not what was measured. The chain that agrees at 45 and 63 cells keeps
   four layers under every face of the hull and replaces only its core; with the rim in the bath as well the excess
   is 5 to 9% [measured].
@@ -374,15 +382,16 @@ biases are this directory's densities (0.4301, 0.4094, 0.4149, … by depth unde
 Bearing on the owner's note on isolation (`docs/OWNER-JOURNAL.md`, "The isolation": "with the coins six layers down
 nothing is left", measured at 63 cells). At 63 cells this review agrees: the six central cells as coins change
 nothing ({D8:B11_d5}). At 45 cells the same six cells, four layers down, lengthen every face's life by 0.3% (five
-errors). At 84 cells the rows here say the faces are not deaf to the centre: six coins six layers under every face
-read {D8:B13_d6}, 36 coins five layers down {D8:B13_d5}. That is a measurement at two to three errors a row, new,
-and not explained; CLAIMS X4 has +0.027 ± 0.038 for the same size with coins under one face.
+errors). At 84 cells the rows here read {D8:B13_d6} with six coins six layers under every face and {D8:B13_d5} with 36
+coins five layers down: an indication, at two errors or so for each row, that on the larger hull the faces are not
+quite deaf to the centre. New, not explained, and to be taken as an indication only; CLAIMS X4 has +0.027 ± 0.038
+at the same size with coins under one face.
 
 ## Not checked
 
 - Faces above 84 cells. Column A at d = 5 on the 84-cell hull (the eight-face rows were run instead: eight times
   the deaths). The F rows at 84 cells. The bias shifts at 63 and 84 cells.
-- **Why the 84-cell coin rows sit above gump whatever the depth.** Not looked at: what the centre of the gump hull
+- **Why the 84-cell coin rows at five and six layers still sit above gump, if they do.** Not looked at: what the centre of the gump hull
   does before a death; a single coin cell; coins with memory; a second binary for the coin rows at this size (the
   coin chain is validated bit for bit at 84 cells for 120 to 300 generations, and the life bookkeeping by recount
   at 45 cells only).
