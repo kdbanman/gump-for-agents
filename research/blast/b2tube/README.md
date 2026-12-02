@@ -1,12 +1,43 @@
 # blast/b2tube: a lower bound e^{cL} for the dice surrogate on tubes — reduced, not proved
 
-Agent `b2tube`, 2026-12-02, 04:13–06:15 UTC (deadline moved up by the PI). Object: the one-layer dice surrogate
-S (ρ1 = 0.44, ρ2 = 0.42) on the tubes (1,1),(0,L), three cells per unit of length. Target: ln τ ≥ c·L − C.
+Agent `b2tube`, 2026-12-02, 04:13–06:15 UTC (deadline moved up by the PI), then its successor from 05:43 UTC.
+Object: the one-layer dice surrogate S (ρ1 = 0.44, ρ2 = 0.42, and in the second part any (ρ1, ρ2)) on the tubes
+(1,1),(0,L), three cells per unit of length. Target: ln τ ≥ c·L − C.
 
 **The target theorem is not proved.** `PROOF.md` holds a complete proof of its reduction to one finite
-statement S(u, T, H, ε), an unconditional logarithmic bound, and the evidence for S. Nothing is refereed.
+statement S(u, T, H, ε), an unconditional logarithmic bound, and the evidence for S; the referee `ref-b2`
+(`../ref-b2/REVIEW.md`) found Theorem B, Lemma A, Claims 1–2, Theorem R, Lemma P and the Corollary correct as
+stated. `PROOF2.md` (second part) shows that **no coin density lets an exactly solvable block (12 or 18 cells)
+satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9** (Theorem B*, not refereed).
 
-## Results
+## Second part (`PROOF2.md`; results 7–11)
+
+7. **[computed, float64] 12-cell blocks fail at every coin density scanned.** The necessary value
+   nec(2, T) = min over half-states h of the worst T-step probability that some half is empty (a lower bound for
+   every good set H, Lemma M) is ≥ 0.328 over 128 densities of [0,1]² (grid 0.1 plus gump's values; T ≤ 8, and
+   T ≤ 24–30 on four rows); min 0.328 at (0.1, 0.6), T = 1; for T ≥ 2 min 0.497 at (0.5, 0.5). At gump's
+   densities 0.442. The least ε for which ANY good set exists exceeds 0.8 at the three best (density, T).
+   `python3 game2.py scan 4 1 Tmax ρ1s ρ2s` (`data/scan12_K1.txt`); `python3 game18.py star 4 1 T lo hi 6 ρ1 ρ2`
+   (`data/star.txt`). Girth-one tube (1,0): min nec 0.420 (`data/scan12_K0.txt`, ρ1 ≥ 0.7 only).
+8. **[computed, float64] 18-cell blocks (u = 3) fail too:** nec ≥ 0.218 at four densities ((0.6, 0.5): 0.233 at
+   T = 4; gump's: 0.281), and no good set exists at ε = 0.7 ((0.6, 0.5), T = 4) or ε = 0.8 (gump's, T = 2).
+   From the best 18-cell state the optimal outside empties a half within 4 generations with probability 0.115.
+   `python3 game18.py nec 6 1 12 ρ1 ρ2` (`data/nec18.txt`); `python3 game18.py star 6 1 4 0.2 0.7 5 0.6 0.5`.
+   Engine: `gamec.c` via `game18.py` (8–10 s per generation at 18 cells), equal to `game2.py` to 8·10⁻¹⁶
+   (`python3 game18.py check`); `game2.py` equals `game.py` to 3·10⁻¹⁶ and brute force over all outside patterns
+   in exact Fractions (`python3 certify.py --brute 4 1 1 11/25 21/50 30`).
+9. **[proved] Lemma M:** good sets are closed under union; the largest one is found by deletion; nec ≤ ε*. So
+   "a wider good set" cannot help, and the negative answers above hold for every H.
+10. **[proved; checked exactly on small rings] Theorem B*:** Theorem B with the eroded-set constraint kept in the
+   count; condition x(1 − εx) − (1 + εx + ε²x²) ≥ 2(εx)^{3/2}x^{1/2}, solvable iff ε ≤ 1/9 (equality at x = 9/4);
+   x(0.09) = 4.53 (was 2.78). Hence Theorem R holds for ε ≤ 1/9. `python3 verifyBstar.py` (2 min,
+   `data/verifyBstar.txt`, `ALL CHECKS PASSED`). The predecessor's worst measured failure at u = 12, 0.103 ± 0.007
+   (which the referee noted refutes S at u = 12 under φ⁻⁵), is below 1/9.
+11. **[proved given the literature value p_c^site ≈ 0.7055] The ceiling of the method:** no lemma with Theorem B's
+   hypothesis can work above ε ≈ 0.2945 (independent closures are subcritical there); 12-cell blocks are excluded
+   for every such lemma.
+
+## Results (first part, `PROOF.md`)
 
 1. **[proved] Theorem R (the reduction).** If the block statement S(u, T, H, ε) holds for some u ≥ 2, T, H and
    ε ≤ (v − 1)/(v²(v + 1)), v > 1 (the right side is at most φ⁻⁵ = 0.09017), then on every tube (1,1),(0,2un),
@@ -66,44 +97,46 @@ statement S(u, T, H, ε), an unconditional logarithmic bound, and the evidence f
 
 ## State and next steps (for a successor with only the repository)
 
-- **What remains between the reduction and the theorem:** exactly S(u, T, H, ε) with ε < 0.09017, for one
-  (u, T, H). Then Theorem R gives ln τ ≥ (ln x(ε)/2u)·L − 3 ln L − C with x(0.044) = 12, x(0.035) = 17.5.
-- **Numbers and margins:** against the adversaries tried, the worst failure is 0.035–0.044 at u = 16 (margin 2),
-  0.069 at u = 14 (margin 1.3), above threshold at u = 12. The true adversary is unknown; at 12 cells it is 2.7
-  times faster than the best myopic one.
-- **The exact computation that would close it by enumeration does not have a feasible cost:** S at u = 14–16 is a
-  game on 2^{84}–2^{96} states with 576 actions and T = 75–90 steps. The largest game that can be run exactly
-  (about 24 cells, 2^{24} states: of the order of 10^{13} operations with a transfer product, hours in C) would
-  only confirm failure there (measured 0.39–0.72 at 24 cells even against fixed outsides).
-- **So the next step is a method, not a run.** In order of my belief: (a) a potential certificate (route 2 of
-  `PROOF.md` §6): find a local "reproductive value" f of clumps and λ, κ < 1 with E[λ^{f(X′)}|x] ≤ κλ^{f(x)} for
-  all sparse block states and all outsides, checked as a joint-spectral-radius certificate that is valid for
-  every block length; first experiment: on the 12- and 15-cell games, take f = −ln(1 − V_T)/… from `game.py`
-  and test whether it is close to additive over separated clumps; (b) weaken S and re-prove Theorem B so that
-  spreading is asked with moderate probability and only persistence with high probability (lowers u, not the
-  nature of the problem); (c) a referee for §§2–5 (start with Lemma B2 (d) and Claim 1).
-- **Do not repeat:** the girth-one tube (item 6); enumeration of blocks ≤ 24 cells as a route to S (items 3, 4);
-  a one-step monotone minorant on 9-cell blocks (item 5); functionals of the form Π_blocks u(block state) as a
-  global certificate P U ≤ (1 − μ) + μU with 1 − μ exponentially small (they cannot work: in a long good run the
-  product loses a constant per block while growth is only at its two ends; `PROOF.md` uses Theorem B instead).
+- **What remains between the reduction and the theorem:** S(u, T, H, ε) with ε ≤ 1/9 (Theorem B*), for one
+  (u, T, H), at any coin density. Then Theorem R* gives ln τ ≥ (ln x(ε)/2u)·L − 3 ln L − C.
+- **Exact games cannot supply it** (results 7–8): at 12 and 18 cells no good set exists even at ε = 0.7, at every
+  density tried; the defect is geometric (5 of the 6 or 9 cells of a half touch the outside) and holds at all
+  densities. The measured block size where S might hold is u ≈ 12–16 (72–96 cells; result 3), against heuristic
+  adversaries only.
+- **So the next step is a method that certifies large blocks without enumerating them:** route 2 of `PROOF.md`
+  §6, reshaped by `PROOF2.md` §6: a potential that vanishes within a few units of the block's ends (the outside can
+  empty anything there), H defined by a core, the drift condition checked as a max-plus / joint-spectral-radius
+  computation on windows of 6–8 units with an adversary at both ends. Not started. A cheaper step first: optimal
+  one-sided adversaries of 18-cell segments (the C engine makes them cheap) as outside policies in `blockmc2.py`,
+  to learn whether u = 12 really sits below 1/9 against a strong adversary.
+- **Do not repeat:** exact games of ≤ 18 cells at any density (results 7–8); the girth-one tube; (2,−1) (it is
+  (1,1) with units paired, `PROOF2.md` §4); separate persistence/spreading failures (`PROOF2.md` §5); enumeration
+  of blocks ≤ 24 cells as a route to S (items 3, 4); a one-step monotone minorant on 9-cell blocks (item 5);
+  functionals of the form Π_blocks u(block state) as a global certificate P U ≤ (1 − μ) + μU with 1 − μ
+  exponentially small (they cannot work: in a long good run the product loses a constant per block while growth is
+  only at its two ends; `PROOF.md` uses Theorem B instead); global additive potentials (`PROOF2.md` §6).
 
-## Forecasts (`PREDICTIONS.md`, frozen in commit f8d9410 before the measurements)
+## Forecasts (`PREDICTIONS.md`, frozen in commit f8d9410 before the measurements; G1–G4 frozen in 6459deb)
 
 F1 right (0.11 per unit, forecast < 0.25). F2 right (≥ 0.07, forecast < 0.15; the L = 48 mean is censored).
 F3 wrong (no count-based H at u ≤ 12 came below 0.09: 0.21–0.34 at u = 8; with score-based H 0.10 at u = 12).
 F4 wrong. F5 right (0.39–0.72 at u = 4). F6 right at 12 cells, not 18 as written (factor 14 over the best fixed
-outside at T = 10; the 18-cell game was not run). 4 of 6.
+outside at T = 10; the 18-cell game was not run). 4 of 6. Second part: G1 wrong (no density near 0.09: 0.328),
+G2 wrong, G3 not scorable, G4 right for T ≤ 8. 1 of 3.
 
 ## Files
 
 `PROOF.md` (statement, definitions, every lemma); `tube.py` (the tube, exact a(s,k)); `verifyB.py`, `verifyP.py`
 (exact checks); `game.py` (the exact game, float64), `gameup.py` (integer upper bounds; `--mc`, `--brute`),
 `train.py` + `policies.npz` (one-sided optimal players); `blockmc.py`, `blockmc2.py`, `sim.py` (Monte Carlo);
-`onestep.py` (route-1 probe); `data/` (raw outputs).
+`onestep.py` (route-1 probe); `data/` (raw outputs). Second part: `PROOF2.md`; `game2.py` (the game at any
+densities and tube, numpy; `scan`, `H`), `gamec.c` + `game18.py` (the same in C, up to 21–24 cells; `check`, `nec`,
+`star`), `certify.py` (integer upper bounds for any densities and H; `--brute`), `verifyBstar.py` (Theorem B*).
 
 ## Not checked
 
-No referee. No exact game above 15 cells. The Monte Carlo has one seed per row, no adaptive adversary beyond the
+Second part: see `PROOF2.md` §8 (grids, not all densities; ε* at five (density, T) pairs only; p_c is a numerical
+value; Theorem B* not refereed). First part: no referee until `ref-b2`. No exact game above 15 cells. The Monte Carlo has one seed per row, no adaptive adversary beyond the
 12-cell players, no systematic search over starts, and H was tuned by hand (the score is not a potential). No
 stepper here was compared with `reference/oracle.py`: the object is the dice surrogate, whose kernel is taken
 from `rigour/geom.py` (itself checked against the oracle by `rigour/check_graph.py`, which I did not rerun) and
