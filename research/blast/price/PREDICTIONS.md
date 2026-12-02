@@ -258,3 +258,12 @@ Pt108 := `BASE5=w63 fx.py pred u84 t108` (thin rows from the long 84-cell tube r
 65. Pt84 within 0.25 of 17.3175: **35%**; below it: **70%**.
 66. Pt108 within 0.25 of 22.1557: **35%**.
 67. (Pt108 − Pt84)/24 within 0.01 of 0.2016: **40%**; below the wide wrapped formula's slope (Pw108 − Pw84)/24: **60%**.
+
+## Block 16 (successor, 07:24 UTC): pkr2 (law of a thin hull face given its live rim cells r), before its rows
+
+Seen: a 20,000-generation smoke test at 30 cells only (p = 6: E[p'] from 8.08 at r = 0 to 6.05 at r = 6).
+
+68. At fixed (p, r), 6 ≤ p ≤ 10, the mean next population agrees between 45 and 63 cells within 0.15 cells for every
+    (p, r) with ≥ 20,000 counts in both: **35%**; and between 63 and 84 cells: **45%**.
+69. Reweighting the 63-cell (p, r) means by the 84-cell distribution of r given p reproduces the 84-cell g(p) for
+    p = 6..10 within 0.008 on average (i.e. the drift of g is the rim share): **50%**.
