@@ -442,6 +442,24 @@ it is carried by correlations between the coins and the configuration they meet,
 generations at 45 cells and 20-25 at 63 cells; the size dependence of the lifetime is acquired more than ten
 generations before death (the table above).
 
+## What this means (interpretation; labelled)
+
+- **[measured]** On the skin chain a face is not killed by its noise. Conditioned on the face's death, the coins
+  that feed it are, in every statistic tried (means by depth, lag and rim distance; their push on the cells that read
+  them; their whole sequence over the last 3-5 generations tried on other states), the ordinary coins. The rare event
+  is made by the deterministic rule acting on the face's own configuration, which drifts, over 15-25 generations and
+  with ordinary noise beneath it, into a doomed region; the last ten generations of that drift cost the same at 45
+  and 63 cells.
+- **[conjectured]** The right analogy is escape from a chaotic saddle (escape rate = what the dynamics' instability
+  produces minus what the surviving trajectories still carry, as in the Kantz-Grassberger relation), not a
+  Freidlin-Wentzell large deviation of the noise: c = 0.217 per cell would then be a property of the top layers'
+  chaotic dynamics (the face and the two layers beneath carry 73-85% of the warning), to be computed from their
+  dynamics rather than from the coins' law. Not tested.
+- **[measured]** For the owner's note on the isolation of the layers (`docs/OWNER-JOURNAL.md`, the first note): the
+  isolation holds even for the rarest events. A face about to die carries its fate in its own configuration and the
+  layer under it; the deep layers, with a typical face on top, carry none of it, and the coins beneath it look like
+  any other coins.
+
 ## Scores of `PREDICTIONS.md`
 
 1 true (9.8234 ± 0.0095 vs 9.8189 ± 0.0070). 2 true (13.659 vs 13.649). 3 **false** (0.31; 0.078 needs 16 times
