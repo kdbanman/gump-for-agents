@@ -13,8 +13,9 @@ plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.136
 0.005, total 0.2166 = gump's slope. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
 living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2138/0.2160 and is low in level by one size step's
 drift (0.14). The drift on the hull is the rim leaving the thin face (shown 45 → 63). Rimmed against wrapped: the
-order comes out (frozen forecast), about half of the gap is in the laws at equal size (a cancellation of a costlier
-thin face against a cheaper ramp), the rest in opposite drifts; why the laws differ is not explained.
+order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is in the laws at equal size, whose
+ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
+(its crash: boom and bust); the rest is in opposite drifts. Why the laws differ is not explained.
 
 ## In brief (successor; state at 08:35 UTC; `dR15` and `pkr2` at 84 cells pending)
 
