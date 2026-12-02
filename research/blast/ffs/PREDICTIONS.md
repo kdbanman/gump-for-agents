@@ -137,3 +137,7 @@ Transplant of the dying state's face and layer 1, split by the rim: the outer ba
     by more than 0.3: **50%**. A layer-1 cell changes it less than a face cell: **55%**.
 42. 63 cells, 1,500 deaths, 16,384 copies: L(13), L(16), L(20) exceed the 45-cell values (2.25, 1.20, 0.22) by more
     than 2 nats each: **60%**.
+
+## Block 13, 2026-12-02 10:35 UTC (before re-measuring the 63-cell rim transplants with another seed, `rx63b`)
+
+43. With ~700 new deaths, the interior's L' exceeds the outer band's at k = 4, 6, 8 again: **85%**.
