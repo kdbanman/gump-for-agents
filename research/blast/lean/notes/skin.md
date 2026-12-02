@@ -305,7 +305,15 @@ neighbours are dead), so r = 0; every cell of layers d − 2 and d − 3 is a ne
 the band is dead. Oscillators of longer period and coin-dependent ("flickering") closed classes are not excluded
 by any argument here; that is what a general proof of λ < 1 on wrapped faces has to rule out.
 
-**Hull faces: the firewall chain still has λ = 1** [proved, two instances; measured, more]. `SkinHullFrozen.lean`:
+**Hull faces: the firewall chain still has λ = 1** [proved: every odd R at d = 4, one instance at d = 5;
+measured, more]. `SkinCorner.lean`, `SkinHullFrozen.lean`:
+- `ofHull4_fw_lambda_one`: **for every odd R ≥ 5**, in `ofHull R 4` the six faces of the cube centred at
+  (0, 0, R − 1) (`vcube R`) are fixed by every coin pattern (`vcube_fixed`) and alive in the face and in the band
+  (`vcube_living`), so every dominant law of the firewall chain has λ = 1. Proof: in the frame of the vertex,
+  u ↦ u + (0, 0, R − 1) (an even translation), the hull near the vertex does not depend on R (for u.z ≥ 1 − R,
+  |u + (0,0,R−1)|₁ ≤ R iff |u.x| + |u.y| + u.z ≤ 1, `frame_oct`); the kernel checks every real cell of the box
+  |u.x|, |u.y|, |u.z| ≤ 3 against every number of coin heads it can see (`local_check`); a real cell outside the
+  box has no live neighbour and at most three coins. R = 5 (where the box reaches z < 1 − R) is the instance below.
 - `hull54_fw_lambda_one`: in `ofHull 5 4` the six faces of the cube centred at (0, 0, 4), at the hull's vertex
   (0, 0, 5) (three cells in the face, three in layer 1, i.e. in the band), are fixed by every coin pattern. The
   one real cell of layer 3 that sees the cube has two coin neighbours, not three (the coin layers are cut by the
@@ -332,16 +340,42 @@ and E T = ∞ for the face chain; a simulated lifetime is then the time to death
 in debris, and it agrees with gump only if absorption is rare on the measured scale. Not checked: whether any
 run of `density/nzd.c` or `ref-density/rd.c` at d = 4 on a hull face was capped or ended in debris.
 
-### 9.4 Not done, not checked
+### 9.4 Uniqueness of the quasi-stationary law (brief item 4, first half) [proved]
 
-- Item 4 of the brief (uniqueness of the quasi-stationary law on the chaotic class; the dice relation at d = 1):
-  not started. For uniqueness the abstract lemma needed is "one aperiodic irreducible class C, the rest of the
-  living states with spectral radius 0": then ν_N = ν_C Q_CN (λ − Q_NN)⁻¹ and ν_C is the Perron vector of
-  Q_CC + Q_CN (λ − Q_NN)⁻¹ Q_NC, whose Perron root decreases in λ; `qsd_exists_unique` needs the stronger "the
-  rest dies in one step", which fails here (2,665 transient states at d = 4 on the thin face).
-- The corner cube at d = 4 for every odd R (only R = 5 in Lean; R = 7 … 13 by SAT). The vertex neighbourhood
-  is the same for all R ≥ 7 up to the translation (0, 0, 2) (it preserves the hull near the vertex and the layer
-  index), so a translation lemma plus the kernel check at R = 7 would give every R ≥ 7; not written.
+`SkinUnique.lean`: `OneClass.qsd_unique` for any finite killed chain with one irreducible class C, transitions out
+of C going to "downstream" states that never come back, and a rank dropping along every transition outside C
+(so no state outside C returns to itself): **any two quasi-stationary laws with λ > 0 are equal**. Upstream
+states (outside C, leading into C) are allowed, and states outside C may live many steps; the earlier
+`qsd_exists_unique` needed every state outside C to die in one step. The proof: a law with λ > 0 vanishes on the
+upstream states (the one of highest rank that it charges could only be fed by C or by downstream states, which
+cannot reach it); it charges C (else the downstream state of highest rank that it charges is fed by nothing); on
+C it is a left eigenvector of the irreducible block, fixed up to a factor by Perron's uniqueness; on the
+downstream states the eigen-equation fixes it by descending rank; the mass makes the factor 1. No matrix inverse
+and no spectral radius of the transient part is needed: the rank does the work. `OneClass.dominant` adds that the
+dominant law has λ > 0 (from a state of C that returns in one step) and is positive on C. `Data.oneClass_of` turns
+kernel checks (`pairOK` on every pair (state, coin pattern), `treeOK` for two spanning trees of C) into `OneClass`
+for a skin chain (`skin_unique.py` finds the marks by exact reachability).
+
+For the five certified chains (`SkinUniqueSmall.lean`, `SkinTorus1014FwUnique.lean`): `<name>U_unique`, every
+quasi-stationary law with λ > 0 is the dominant one; `<name>U_unique_lambda`, hence it has λ in the certified
+interval. So the λ intervals of §4 and §9.3 are those of THE quasi-stationary law with λ > 0.
+
+| chain | living | C | downstream | upstream | max rank |
+|---|---|---|---|---|---|
+| `ofTorus 1 0 1 1`, face | 7 | 6 | 1 | 0 | 0 |
+| `ofTorus 1 0 1 2`, face | 56 | 39 | 17 | 0 | 1 |
+| `ofTorus 1 0 1 3`, face | 448 | 192 | 232 | 24 | 2 |
+| `ofHull 1 1`, face | 7 | 4 | 3 | 0 | 0 |
+| `ofTorus 1 0 1 4`, firewall | 3,577 | 912 | FWDN | FWUP | FWRK |
+
+### 9.5 Not done, not checked
+
+- The dice relation at d = 1 (brief item 4, second half): not stated in Lean. What it takes: the product of a
+  skin's one-cell marginals has the skin's one-cell marginals (a sum-over-bits lemma like `weight_cylinder`); that
+  product equals `Face.P` of the dice arm when each real cell's coin neighbours are distinct coin cells (a binomial
+  lemma for the number of heads among distinct coins, and Vandermonde for the two depths at one bias; on the
+  thinnest wrapped face two neighbours can be one coin cell, so there it is not `Face.P`); and one entry where
+  the skin's kernel and the product differ (numpy, §6: largest row distance 0.17 to 0.25).
 - λ < 1 for the firewall chain on any wrapped face but the thinnest, and any general argument for it.
 - Whether the rates of the face chain and of the firewall chain coincide beyond the thin face (they do there to
   15 digits, numpy).
