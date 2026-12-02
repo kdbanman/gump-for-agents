@@ -49,7 +49,10 @@ statement S(u, T, H, ε), an unconditional logarithmic bound, and the evidence f
    one-step-myopic one, 0.047 with a dead outside, 0.007 with a live one; asymptotic rates 0.165, 0.06, 0.013 per
    generation. Checked: `python3 gameup.py --mc` (dead and alive outsides against simulation, within 2σ) and
    `python3 gameup.py --brute` (14 s; brute force over all 1024 outside patterns at 40 random states: agreement to 2·10⁻¹⁶).
-   `data/game_w5.txt` holds the 15-cell game as far as it ran.
+   At 15 cells (`python3 game.py 5 10 opt,dead,myopic`, 8 min; `data/game_w5.txt`): 0.390, 0.103, 0.026 at T = 10,
+   rates 0.084, 0.023, 0.006. So one more unit halves the optimal adversary's kill rate (0.165 → 0.084, a factor
+   e^{−0.68}, the tube's own price per unit); extrapolated from these two sizes only [conjectured], a half of u units
+   fails within T = 90 with probability about 90·0.165·e^{−0.68(u−4)}: 0.09 near u = 13, where the Monte Carlo crosses.
 5. **[computed, float64] A one-step monotone comparison does not exist at 9 cells** (`python3 onestep.py 3`,
    4 min): for blocks of 3 units the best set H found certifies "block in H between neighbours in H stays in H
    one generation later" with probability 0.30–0.31 only (pruning from five starting families; no set reaches

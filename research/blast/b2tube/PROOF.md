@@ -362,7 +362,10 @@ cases found so far (a crowded region with a crowded outside; a small clump at th
 players) were found by widening the search, not predicted. How strong a true adversary is, is known exactly only
 on a 12-cell segment [computed, `game.py 4 30`, float64; the "opt" column is also bounded rigorously by
 `gameup.py`]: the optimal adversary empties it at 0.165 per generation, the best myopic one at 0.06, dead outside
-at 0.013 (P(empty at T = 10) from the best start: 0.684 against 0.287 and 0.047). On a 96-cell region the
+at 0.013 (P(empty at T = 10) from the best start: 0.684 against 0.287 and 0.047). On a 15-cell segment
+(`game.py 5 10 opt,dead,myopic`) the three rates are 0.084, 0.023, 0.006: one more unit halves the optimal
+adversary's rate (a factor e^{−0.68}, the tube's own price per unit of length), and extrapolating these two sizes
+[conjectured] puts a failure of 0.09 within T = 90 near 13 units per half, where the Monte Carlo crosses. On a 96-cell region the
 adversary reaches only the edges, and the trained players raise the mean failure from 0.010 (dead outside) to
 0.015–0.019, not more; but this is the measured effect of *these* players.
 
@@ -406,5 +409,5 @@ worst-case outside forbids. So a proof of S must control large blocks without en
 - Proposition L's constants: `gameup.py` is integer arithmetic with upward rounding, but the graph bookkeeping it
   imports from `game.py` is checked only by simulation for two fixed outsides (`gameup.py --mc`) and by brute
   force over all 1024 outside patterns at 40 random states (`gameup.py --brute`), not by a second program.
-- S itself: see §6. No exact game was evaluated above 15 cells; the Monte Carlo has no adaptive adversary beyond
+- S itself: see §6. No exact game was evaluated above 15 cells (and at 15 cells only to T = 10); the Monte Carlo has no adaptive adversary beyond
   the trained 12-cell players and no systematic search over starts.
