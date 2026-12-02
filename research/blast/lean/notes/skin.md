@@ -4,7 +4,8 @@ Every earlier lifetime theorem here is about the dice surrogate (private coins; 
 chain that the measurements of 2026-11-24 say **is** a face of gump: d real layers evolving by gump's rule itself
 over cells that are fresh independent coins every generation. It is now a Lean object defined through `Gump.step`,
 with its first theorems. Files (all new): `mathlib/GumpMath/Skin*.lean` (13 modules), `mathlib/AxiomsSkin.lean`,
-`statements_skin.json` (39 rows in `STATEMENTS.md`, one for each theorem of `AxiomsSkin.lean`), `skin_lib.py`, `skin_cert.py`, `skin_numpy.py`, this note.
+`statements_skin.json` (39 rows in `STATEMENTS.md`, one for each theorem of `AxiomsSkin.lean`), `skin_lib.py`,
+`skin_cert.py`, `skin_numpy.py`, `skin_validate.py`, this note.
 
 Kernel tier only: every check is `decide +kernel`; no other decision tier, no new axiom; `lake env lean
 AxiomsSkin.lean` prints `[propext, Classical.choice, Quot.sound]` for each of its 39 theorems.
@@ -179,9 +180,12 @@ is not stated in Lean.
   layer-preservation is proved), and any identification with the oracle's array torus `Torus.tstep`.
 - That the chain killed at the empty skin has the d = 1 eigenvalue at d = 2, 3 on the thin face ([measured] only).
 - The dice relation (brief item 4) and every row of §6: numpy only.
-- `skin_lib.py` (the Python mirror) was not run against `reference/oracle.py`. Lean trusts it for nothing (the
-  kernel checks every table against `Gump.step`), and its eigenvalues agree with the certified ones to 10 digits
-  on the four skins; the [measured] rows for other skins rest on it.
+- `skin_lib.py` (the Python mirror; Lean trusts it for nothing, the kernel checks every table against
+  `Gump.step`) equals `reference/oracle.py` state for state **[measured]** (`python3 skin_validate.py`, 10 s: 300
+  random (state, coins) pairs each on the thin wrapped face at d = 1 to 4 and on hull skins R = 1, 3, 5, no
+  mismatch; with one neighbour index changed it fails on 36 to 64 pairs of 300). Wrapped faces other than the
+  thin one are not covered by that test; the [measured] rows for (1,0),(0,2) and the still-life counts rest on
+  the same code without it.
 - No referee has read these statements. New definitions to read first: `Skin.cfg`, `Skin.next`, `Skin.P`,
   `Skin.Living`, `Skin.killed`, `faceChain`, `ofHull`, `ofTorus`, `ringState`.
 
@@ -211,12 +215,14 @@ Next steps, in the order of what they would buy:
    coin two layers down gives each cell one free head; a two-generation argument is the first thing to try.
 6. **The dice relation in Lean**: Σ_{y ∋ i} P(x, y) = `Face.a` for d = 1 (use `P_mul` with an indicator and
    `aliveProb_eq`), and one entry where the two kernels differ.
-7. `ofTorus` periodicity from `Tr_shift`; `skin_lib.py` against `reference/oracle.py` with a negative control.
+7. `ofTorus` periodicity from `Tr_shift`; `skin_validate.py` for wrapped faces other than the thin one (they need
+   an array torus whose periods contain the face's lattice).
 
 ## Reproduce
 
     cd research/blast/lean
     python3 skin_cert.py torus 1 0 1 3        # certificate + theorem file; also torus 1 0 1 1, torus 1 0 1 2, hull 1 1
     python3 skin_numpy.py                     # floating-point λ and ln τ; --long, --still as in §3 and §6
+    python3 skin_validate.py                  # the Python mirror against reference/oracle.py, with a mutant
     cd mathlib && lake build GumpMath.SkinTorus1013 && lake env lean AxiomsSkin.lean   # one module at a time
     sh research/blast/lean/check.sh --mathlib
