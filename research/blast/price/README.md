@@ -333,6 +333,9 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
   cells). The quasi-stationary law is computed by power iteration (`fw.qsd1`) or eigenvectors (`fx.qsd_eig`); they agree
   where both were run (63, 84 cells), and the chains lose precision above about 160 cells (ln τ ≈ 35), so no V was
   read beyond 135 cells.
+- Rule P's floor (base rows ≥ 6) was fixed before any value; varied afterwards (5, 6, 7, 8): P84 17.965–17.992,
+  P108 23.025–23.097, slope 0.2097–0.2138, V(84-cell law) 0.2103–0.2125. The slope's pass at ± 0.01 survives every
+  floor; its −0.0034 does not mean more than ± 0.003.
 - Rows p ≤ 5 are taken from the 63-cell face at every size (they drift: q(5) 0.109 → 0.095 from 63 to 84 cells,
   ± 0.008); this costs −0.055 at 84 cells against the anchor (18.086 against 18.141) and is inside every V quoted.
 - The geometric continuation of the drift (items 4, 5; forecast 61) rests on three laws per target; it is a guess
