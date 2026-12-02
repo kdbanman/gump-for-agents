@@ -17,13 +17,15 @@ follows ("The predecessor's account"), its numbers unchanged.
    how much the law of the larger face is worth more). In Cramér–Lundberg form (1/A)Σ_p θ(p) = ramp (x = p/A ≥ 0.25)
    + thin (x < 0.25), θ(p) the root of E[e^(−θ(p'−p)) | p] = 1; V is that sum less a finite-step loss (a fall is one
    large step, not a ladder).
-2. **Where the hull face's constant comes from, in numbers [measured, one seed per size].** The law of the 84-cell face
-   (long run, 150 deaths) is worth **V = 0.2125** per cell (fixed-law slope 84 → 108; 0.2129 at 108 → 135) = ramp
-   0.0914 (the living state's pull back, θ = 0.09 at x = 0.5 to 0.49 at 0.25; converged: 0.089, 0.0914, 0.091, 0.091
-   at 63, 84, 108, 135 cells) + thin 0.1244 (the ruin of a thin face that multiplies: g ≈ 1.20–1.22 next-generation
-   cells per live cell with variance w ≈ 0.77–0.80, θ ≈ 2(g − 1)/w ≈ 0.57–0.61 per live cell lost) − 0.0033 (finite
-   steps). **Gump's slope 84 → 108, 0.2166, = 0.2125 + a drift of 0.0041; 63 → 84, 0.2147, = 0.2061 + 0.0086.** The
-   laws of the 45-, 63-, 84-cell faces are worth 0.2046, 0.2096, 0.2129 (slopes 108 → 135).
+2. **Where the hull face's constant comes from, in numbers [measured; two seeds at 84 cells, one elsewhere].** The law
+   of the 84-cell face (two long runs, 313 deaths, pooled ln τ 18.18 ± 0.06) is worth **V = 0.2116 ± 0.0008** per cell
+   (fixed-law slope 84 → 108; seeds 0.2125, 0.2109; 0.2124 at 108 → 135) = ramp 0.0914 (the living state's pull
+   back, θ = 0.09 at x = 0.5 to 0.49 at 0.25; converged: 0.089, 0.0914, 0.091, 0.091 at 63, 84, 108, 135 cells) + thin
+   0.1244 (the ruin of a thin face that multiplies: g ≈ 1.20–1.22 next-generation cells per live cell with variance
+   w ≈ 0.77–0.80, θ ≈ 2(g − 1)/w ≈ 0.57–0.61 per live cell lost; both seeds give 0.0914 and 0.1244 to four digits)
+   − 0.004 (finite steps: a fall is one large step, not a ladder). **Gump's slope 84 → 108, 0.2166, = 0.2116 + a
+   drift of 0.005; 63 → 84, 0.2147, = 0.2061 + 0.0086.** The laws of the 45-, 63-, 84-cell faces are worth 0.2046,
+   0.2096, 0.2124 (slopes 108 → 135).
 3. **Predictions, frozen before computing (rule P = the drift set to zero: the thin rows of the next smaller face).**
    P84 = **17.974** (gump 18.141 ± 0.005: −0.167); P108 = **23.091** (gump 23.3392 ± 0.0099: −0.248); **slope
    (P108 − P84)/24 = 0.2132 against gump's 0.2166: within 0.01 (forecast 40%: true; off by −0.0034)**. From the
@@ -31,7 +33,10 @@ follows ("The predecessor's account"), its numbers unchanged.
    longer: the rule unchanged; P108c frozen in block 13)**: P84' = 17.997 (−0.144; `fx.py pred 11 b13 11`), P108c =
    **23.214 (−0.126; forecast 60 true)**, slope **0.2174 against 0.2166 (+0.0008)**. The short runs' living rows were
    0.01 low in θ at x = 0.2–0.25. So the rule's deficit is a steady −0.13 to −0.14 per size step (two steps from 63
-   cells: 23.038, −0.30), and **the slope comes out to 0.001**; the level is low by one step's drift. With the
+   cells: 23.038, −0.30), and **the slope comes out to 0.001**; the level is low by one step's drift. With the two
+   84-cell seeds pooled (`pool.py fR13 bR13 cR13`): P84' = 18.006 (−0.135), P108 = 23.189 (−0.150), **slope 0.2160
+   against 0.2166 (−0.0006)**; the second seed alone: P84' = 18.016, P108 = 23.167, slope 0.2146; the first alone
+   17.997, 23.214, 0.2174. The seed scatter of the slope is ± 0.0014. With the
    calibration P63 = 13.507 (from 45 cells, p_c = 11; seen before block 10) and P45 = 9.637 (from 30) the rule's
    slopes are 0.2150, 0.2138, 0.2174 against gump's 0.2119, 0.2147, 0.2166 (45→63, 63→84, 84→108): within 0.003
    everywhere, the first step (from the all-rim 30-cell face) the worst.
