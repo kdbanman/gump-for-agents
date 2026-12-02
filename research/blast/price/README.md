@@ -183,9 +183,9 @@ ramp's restoring pull also keeps weakening with size (item 5). The handed-over s
 follows them" holds only if "a deep fall" means a first passage to ≤ 5 cells, i.e. includes the failed regrowth
 (and q(5) itself drifts a little: 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84).
 
-## Scores of blocks 8–13 (successor)
+## Scores of blocks 8–18 (successor)
 
-Commits 3518698, 3bd7945, dcf843c, 5785532 carry blocks 10–13; the clock times in their headers run 2–5 minutes ahead
+Commits 3518698, 3bd7945, dcf843c, 5785532, 0fb805e, b4de351, 7fb3b6e, 4284b6e, 6901e10 carry blocks 10–18; the clock times in their headers run 2–5 minutes ahead
 of the commits, and the commits count.
 
 Block 8 (84-cell long run, `pk 13 13002 3000000`: 150 deaths, ln τ 18.2212 ± 0.0816): 39 **true** (rows ≥ 2,000 counts
@@ -405,34 +405,33 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
 
 ## What a referee should re-measure first (successor)
 
-1. **The 84-cell laws, hull and wrapped, with new seeds and an independent stepper** (`pk 13 SEED 3000000`, 12 min;
-   `pkw 1 4 28 SEED 6000000`, 9 min): V(84) = 0.2125 (hull) and 0.2074 (wrapped) carry items 2, 3 and 5; each is one
-   seed (150 and 157 deaths; thin rows 6 ≤ p ≤ 10 with 2,800–19,000 counts). The successor's second hull seed is in
-   "Second seed" below if it finished.
-2. **The equal-density drift of the thin rows** (item 4): θ(x) for x < 0.15 at 63 and 84 cells from independent runs.
-   It is the whole of the deficit of rule P and of the hull–wrapped residual.
-3. **The fixed-law map** (`fx.py` `scaled_row`): that carrying a law to another size at equal density (branching
-   scaling, floor 6) keeps its Cramér roots (checked on synthetic Gaussian rows to 0.003, not on the measured rows
-   beyond the printed θ lists), and that V does not depend on the floor (6 was not varied).
-4. The predecessor's items below (bust map, route costs) still stand.
+1. **The 84-cell laws with an independent stepper** (hull: `pk 13 SEED 3000000`, 12–25 min; wrapped (1,4),(0,28):
+   `pkw 1 4 28 SEED 6000000`, 9–15 min), and V of each (`fx.py vee NAME:11`, `NAME:w63`): V(hull) − V(wrapped) =
+   0.0037 is the measured half of the rimmed–wrapped gap, and the two seeds of each scatter by ± 0.0009.
+2. **Rule P end to end** (`fx.py pred`): its three slopes 0.2150, 0.2138, 0.2160 against 0.2119, 0.2147, 0.2166. The
+   rule's choices that were fixed before its values: the floor 6, rows ≤ 5 from 63 cells, p_c = the lowest row with
+   ≥ 2,000 counts. Varying the floor (5–8) moves the slope within 0.2097–0.2138 (first seeds).
+3. **The rim mix** (`pkr2.c`, `rimlaw.py`): that the 45-cell (p, r) rows reweighted by the 63-cell r-distribution give
+   the 63-cell 2(g − 1)/w within 0.007. A referee's code should count rim cells by its own definition (a face cell
+   with fewer than six in-layer neighbours in the face).
+4. **The fixed-law map** (`fx.py scaled_row`): Cramér scaling at equal density keeps θ to 0.003 on synthetic Gaussian
+   rows; on measured rows only the printed θ lists were compared.
 
 ## Not checked (successor)
 
-- Every law is ONE seed; no error bars on V, on the drift or on rule P's values beyond the lifetimes' own (± 0.08 at 84
-  cells). The quasi-stationary law is computed by power iteration (`fw.qsd1`) or eigenvectors (`fx.qsd_eig`); they agree
-  where both were run (63, 84 cells), and the chains lose precision above about 160 cells (ln τ ≈ 35), so no V was
-  read beyond 135 cells.
-- Rule P's floor (base rows ≥ 6) was fixed before any value; varied afterwards (5, 6, 7, 8): P84 17.965–17.992,
-  P108 23.025–23.097, slope 0.2097–0.2138, V(84-cell law) 0.2103–0.2125. The slope's pass at ± 0.01 survives every
-  floor; its −0.0034 does not mean more than ± 0.003.
-- Rows p ≤ 5 are taken from the 63-cell face at every size (they drift: q(5) 0.109 → 0.095 from 63 to 84 cells,
-  ± 0.008); this costs −0.055 at 84 cells against the anchor (18.086 against 18.141) and is inside every V quoted.
-- The geometric continuation of the drift (items 4, 5; forecast 61) rests on three laws per target; it is a guess
-  with a rule, not a measurement. The limit 0.219 is the same guess.
-- Why a thin hull face is quieter than a thin wrapped face (w 0.75 against 0.95 at p = 8) and why a wrapped face's
-  ramp is steeper: not studied. The rim/inner regression (`pkr.c`) is a fit of next-generation counts on two counts
-  without intercept over 5 ≤ p ≤ 12; it attributes offspring, it does not follow them, and gives no variances.
-- Tubes: the long tube run (`uR84`) is queued (block 12); nothing about tubes here is measured yet.
+- Seeds: two at 84 cells (hull and wrapped), one everywhere else; errors of V are the scatter of two seeds.
+- The quasi-stationary law by power iteration (`fw.qsd1`) or eigenvectors (`fx.qsd_eig`) agree where both were run
+  (63, 84 cells); the chains lose precision above about 160 cells (ln τ ≈ 35), so no V was read beyond 135 cells.
+- Rows p ≤ 5 come from the 63-cell face of the same kind at every size (they drift: q(5) 0.109 → 0.095 from 63 to
+  84 cells, ± 0.008); this costs −0.05 at 84 cells against the anchor (18.090 against 18.141) and is inside every V.
+- The asymptotic price (0.216–0.220) is an extrapolation of three laws; whether the hull's and the wrapped face's
+  laws meet at infinite size is open. The 135-cell forecast (block 13) has nothing to be scored against here.
+- Why a thin hull face is quieter (w 0.75 against 0.95 at p = 8), why the wrapped and tube laws are flat in x and
+  their ramps weaken with size: not studied. The rim mix explains the hull's drift 45 → 63 only (84: block 18).
+- The tube: one long run at 84 cells and living rows at 108; the conjecture that the sweep is the ramp's weakening
+  with length is not tested against b2drift's front statistics.
+- Rule P on wrapped faces mixes lattices of different shapes ((1,4),(0,21) → (1,4),(0,28) → (6,0),(0,6)); the shape
+  dependence of a wrapped law at equal area was not separated from its size dependence.
 
 ## What a referee should re-measure first (predecessor)
 
@@ -469,8 +468,12 @@ sh research/blast/price/run_hull.sh; sh research/blast/price/run_wrap.sh; sh res
 F="python3 research/blast/price/fw.py"; $F tab 7 9 11 w48 w63; $F theta 7 9 11 13 w63; $F quasi 7 9 11 w48 w63
 $F gauss 11 63 84 108; $F scale 11 84 108; $F scale2 11 84; $F hybrid 11 13 15 17; $F ruin 9 11 w63
 $F routes 7 9 11 w48 w63; $F boom 9 11 w48 w63; $F hroutes 11 13 15 17; $F mv 11 13      # all run from data/ alone
-# successor: the long rows (one process at a time; about 70 min in all), then rule P, the fixed laws, the chimeras
-sh research/blast/price/run_q2.sh; sh research/blast/price/run_q3.sh; sh research/blast/price/run_q4.sh
+# successor: the long rows (one process at a time; about three hours in all at a third of a core), then rule P, the
+# fixed laws, the chimeras, the rim mix
+for q in 2 3 4 5 6 7 8; do sh research/blast/price/run_q$q.sh; done
+P=research/blast/price; python3 $P/pool.py fR13 bR13 cR13; python3 $P/pool.py gR84 xR84 yR84; python3 $P/pool.py eR15 bR15 dR15
+python3 $P/fx.py vee 9:11 11 f13:11 w63 g84:w63 u84:w63; python3 $P/fx.py pred 11 f13 11; python3 $P/fx.py pred f13 b15
+python3 $P/fx.py ramp f13 b15 17 g84 w108 u84 t108; python3 $P/fx.py eqd f13 11 0.07 0.13; python3 $P/rimlaw.py
 X="python3 research/blast/price/fx.py"; $X pred 11 13; $X pred 11 15; $X pred b13 15; BASE5=w63 $X pred w63 w84
 BASE5=w63 $X pred x84 w108; $X pred 11 b13 6; $X vee 7:11 9:11 11 b13:11 w48 w63 x84:w63; $X chim 11 w63 0.25
 python3 research/blast/price/fw.py theta 9 11 b13 15; python3 research/blast/price/fw.py quasi 11 b13
