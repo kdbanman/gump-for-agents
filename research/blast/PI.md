@@ -230,6 +230,11 @@ product-kernel ones do not, because cells share coins).
 
 ## Session-private ids (valid only in this session; an agent resumed by id keeps its context)
 
+Blast of 2026-12-02 (Fable, xhigh; launched 04:12 UTC; all stop by 08:45 UTC, `rh` by 08:00; hand-backs of 25
+lines): ffs af2bc6dad3beceb41 · ffs2 a76574c982c525c87 · ffsw a08e3d24c45635c9d · b2tube a4c13cf123c954fda ·
+b2drift a975af69ce630657b · b2free aae28bc6513bae648 (I called it `b2glue` in State; its directory is `b2free`) ·
+four a39389159d4057615 · leanskin ad84369954ce09e69 · rh a42bd6219ccbe3132.
+
 Second-phase Lean agents (Opus): lean-thickness a4e16ed4e4f3a8c9b · lean-link a27ca9c827a98f418.
 
 Last-day blast, wave 1 (Opus, started 11:20 UTC 2026-11-24; they run in the background and each wakes this session
