@@ -18,6 +18,13 @@ ancestors of each level's states, and the least-squares slope of -ln psi over x 
     python3 ruin.py dice H K D M Klev a seed [x1 x2]
         the one-layer dice surrogate (kern.py) on the tube (H,K),(0,D) as in `sweep.py clone`: wall b < 2 or
         b >= D - 2; start b in [2, 50) at density 1/2, 40 generations; r = largest occupied b.
+    python3 ruin.py plain H K D L M T Hh a seed thr1 thr2 [Xmax]
+        plain running of M free fronts with the fast stepper (docstring of run_plain): one-generation retreat counts
+        (COUNTS1, for lundberg.py) and the ruin counts psi(x) by direct counting, x = 1..Xmax, with group errors.
+    python3 ruin.py fast H K D L M Klev a seed thr1 thr2 [x1 x2]
+        the splitting of `gump`, with the fast stepper FastSkin (cell-major; validated by `fastvalidate`).
+    python3 ruin.py fastvalidate H K D [GENS]
+        FastSkin against reference/oracle.py, every step lifted with its coins, 3 lanes; negative control.
     python3 ruin.py validate H K D [GENS]
         gump on the slab (H,K),(0,D) against reference/oracle.py on the covering cubic torus (3 lanes, every cell,
         every generation) and the skin chain L = 5 (every step lifted into the oracle with its coins), each with a
@@ -212,6 +219,77 @@ def validate(H, K, D, gens):
     print('VALIDATION', 'PASSED' if ok else 'FAILED', flush=True)
 
 
+def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45, ngroups=10):
+    """Plain running of M free fronts (the design of `skin.py tail`, fast stepper): 70 generations from a 0.35 soup,
+    face emptied on s >= band0, 20 more generations, then T+1 recorded front positions. Prints the one-generation
+    retreat counts (a COUNTS1 line, the format lundberg.py reads) and the ruin counts: for every start t0 <= T - Hh,
+    depth = largest retreat r_t0 - r_t before the front first reaches r_t0 + a (within Hh generations; else censored);
+    PSI line: starts, censored, number with depth >= x for x = 1..Xmax; PSIG lines: the same for ngroups groups of
+    replicas (independent), for errors."""
+    rng = np.random.default_rng(seed)
+    fs = FastSkin(H, K, D, L, thr, rng)
+    A, W = fs.A, fs.W
+    ids = np.arange(A); ii, jj = (ids // 3) // D, (ids // 3) % D
+    g0 = gcd(H, K) if K else H
+    NB = H * D // g0
+    s = ((H * jj - K * ii) // g0) % NB
+    order = np.argsort(s, kind='stable'); per = A // NB
+    assert (np.bincount(s, minlength=NB) == per).all()
+    wall = np.flatnonzero(s < 3); band = np.flatnonzero(s >= band0)
+
+    def stp(X):
+        Xn = fs.step(X); Xn[wall] = 0
+        return Xn
+
+    def front(X):
+        occ = X[:A][order].reshape(NB, per, X.shape[1]).any(1)
+        return np.where(occ.any(0), NB - 1 - np.argmax(occ[::-1], axis=0), -10 ** 4)
+
+    Rs = []
+    for c0 in range(0, M, chunk):
+        m = min(chunk, M - c0)
+        X = (rng.random((W, m)) < 0.35).astype(np.uint8)
+        for _ in range(70):
+            X = stp(X)
+        X[band] = 0
+        for _ in range(20):
+            X = stp(X)
+        R = np.empty((T + 1, m), np.int32); R[0] = front(X)
+        for t in range(1, T + 1):
+            X = stp(X); R[t] = front(X)
+        Rs.append(R)
+    R = np.concatenate(Rs, axis=1).astype(np.int64)
+    assert R.max() < NB - 4 and R.min() > 3, 'front reached the end or the wall: enlarge D'
+    d1 = (R[1:] - R[:-1]).ravel()
+    v = (R[-1] - R[0]).mean() / T
+    var20 = (R[20:] - R[:-20]).var() / 20
+    print('plain (fast stepper): gump skin chain L=%d on (%d,%d),(0,%d), %d cells a unit, coins %d/4096 %d/4096, %d replicas x %d generations, seed %d; speed %.4f, variance per generation %.4f (lag 20)'
+          % (L, H, K, D, per, thr[0], thr[1], M, T, seed, v, var20), flush=True)
+    print('COUNTS1 cells_per_unit %d n %d v %.5f var20 %.5f var1 %.5f retreats>=g(1..20): %s'
+          % (per, len(d1), v, var20, d1.var(), ' '.join(str(int((d1 <= -g).sum())) for g in range(1, 21))), flush=True)
+    n0 = T - Hh + 1
+    base = R[:n0]
+    depth = np.zeros_like(base); stopped = np.zeros(base.shape, bool)
+    for h in range(1, Hh + 1):
+        cur = R[h:h + n0]
+        upd = ~stopped
+        depth = np.where(upd, np.maximum(depth, base - cur), depth)
+        stopped |= cur >= base + a
+    cens = ~stopped
+    grp = np.arange(M) % ngroups
+
+    def counts(mask):
+        dd = depth[:, mask]; cc = cens[:, mask]
+        return [dd.size, int(cc.sum())] + [int((dd >= x).sum()) for x in range(1, Xmax + 1)]
+    print('PSI a %d Hh %d: ' % (a, Hh) + ' '.join(str(v_) for v_ in counts(np.ones(M, bool))), flush=True)
+    for g in range(ngroups):
+        print('PSIG %d: ' % g + ' '.join(str(v_) for v_ in counts(grp == g)))
+    # one-generation retreats by size, and the largest multi-generation drawdown below the running maximum
+    run_max = np.maximum.accumulate(R, axis=0)
+    dd = (run_max - R)[20:].ravel()
+    print('DRAWDOWN (generations >= 20 of the record): ' + ' '.join(str(int((dd >= x).sum())) for x in range(1, Xmax + 1)) + ' of %d' % dd.size, flush=True)
+
+
 class FastSkin:
     """The skin chain in cell-major layout (rows = cells of the real layers, columns = replicas): the same chain as
     skin.coins + skin.step_real (the coins are drawn differently: 16-bit words of the generator's raw output masked to
@@ -334,6 +412,9 @@ if __name__ == '__main__':
         H, K, D, L, M, Klev, a, seed, t1, t2 = [int(v) for v in sys.argv[2:12]]
         x1, x2 = (int(sys.argv[12]), int(sys.argv[13])) if len(sys.argv) > 13 else (10, 20)
         run_fast(H, K, D, L, M, Klev, a, seed, (t1, t2), x1, x2)
+    elif sys.argv[1] == 'plain':
+        H, K, D, L, M, T, Hh, a, seed, t1, t2 = [int(v) for v in sys.argv[2:13]]
+        run_plain(H, K, D, L, M, T, Hh, a, seed, (t1, t2), Xmax=int(sys.argv[13]) if len(sys.argv) > 13 else 16)
     elif sys.argv[1] == 'dice':
         H, K, D, M, Klev, a, seed = [int(v) for v in sys.argv[2:9]]
         x1, x2 = (int(sys.argv[9]), int(sys.argv[10])) if len(sys.argv) > 10 else (8, 20)
