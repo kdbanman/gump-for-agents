@@ -93,3 +93,11 @@ their own cells elsewhere; fresh coins; L'(k) = ln(mean P(death at exactly step 
 29. Deaths at 45 cells, k = 6, 8, 10: face and layer 1 alone (mix3) keep more than half of L(k): **40%**; the four real
     layers under the face (mix15, depths 0-3) keep more than 80% of L(k): **60%**; depths >= 2 alone (mix28, the face and
     layer 1 from the other lane) keep less than a quarter: **55%**.
+
+## Block 7, 2026-12-02 06:16 UTC (before the rim transplants)
+
+Transplant of the dying state's face and layer 1, split by the rim: the outer band (rim distance 0: 42 of 90 cells at
+45, 51 of 126 at 63) or the interior (the rest), on independent living lanes; deaths, k = 4, 6, 8.
+30. The outer band's L' exceeds the interior's at both sizes and all three k: **45%**.
+31. Per cell (L' divided by the number of transplanted cells), the outer band carries more than the interior at both
+    sizes: **55%**.
