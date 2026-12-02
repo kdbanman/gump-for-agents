@@ -25,3 +25,14 @@ Claim set A.
 9. Measuring the target's rows down to p_c costs, in face deaths of the target observed in the same run, more than
    10% of what the anchor's own death count is: (at 84 cells, their run with p_c = 11 saw 150 deaths): stated, not
    forecast. Forecast: a run just long enough to give row p_c = 11 its 2,000 counts at 84 cells sees ≥ 20 deaths: **60%**.
+
+## Block 2 (11:20 UTC): a floor that really is everything under four layers, before it runs
+
+Seen since block 1: gump at 45 cells (ln τ 9.817 ± 0.004, 8 faces), the dead floor of ffs2's N at 45 cells (9.711 ±
+0.009, 2 settled lanes of 105,767 lives), and the cell counts: ffs2's N is 27 of 510 cells at 45 cells (96/876, 234/1386,
+465/2064 at 63, 84, 108), while 312 cells lie at depth ≥ 4 under face 0.
+Variant W (`HP_DO=0 HP_WATCH0=1`): floor = every cell at depth ≥ 4 under face 0 (312 cells), real = the four layers
+under face 0 (198 cells); a life ends only when face 0 is empty.
+10. W with a dead floor: ln τ below 9.0: **75%**; below 8.0: **50%**.
+11. W with coins at 0.4157: within 0.15 of 9.819: **45%**; below 9.819: **70%**.
+12. W with a full floor: below 9.0: **60%**.
