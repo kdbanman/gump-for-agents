@@ -21,3 +21,12 @@
   gen 105000: deaths 11756, exposure 212264924, 478s
   gen 110000: deaths 12344, exposure 222385687, 503s
   gen 115000: deaths 12939, exposure 232507376, 527s
+  gen 120000: deaths 13494, exposure 242634317, 550s
+hull 9 d=4 p=0.42 seed 11: 120000 generations x 2048 lanes, deaths 13494, exposure 242634317; ln tau = 9.7971 +- 0.0100 (8 groups); lanes unchanged for the last 1000 generations (frozen): 1; oldest lane 120000
+  lanes with age >= 1000 periodic over the last 64 generations: 1 (periods [1]); ages of the 10 oldest lanes [120000, 120000, 117923, 113139, 104974, 103949, 103714, 98891, 96461, 96174]; lanes older than 2 tau: 285
+  periodic lane 1776 (period 1): age 55882, live cells by layer {9: 3, 7: 3}: [(0, 8, 1), (0, 9, 0), (1, 8, 0), (-1, 8, 0), (0, 7, 0), (0, 8, -1)]
+  frozen lane 1776: age 55882, unchanged since generation 101816, live cells by layer {9: 3, 7: 3}: [(0, 8, 1), (0, 9, 0), (1, 8, 0), (-1, 8, 0), (0, 7, 0), (0, 8, -1)]
+
+real	9m11.016s
+user	2m47.310s
+sys	0m0.873s

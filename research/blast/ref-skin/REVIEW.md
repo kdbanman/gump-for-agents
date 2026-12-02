@@ -69,7 +69,8 @@ face, three in the layer under it) is fixed by **every** coin pattern in `ofHull
   `capped.py 400 11 2000`, `capped.out`); in a census of 1,500 more lives (`capped.py 1500 21 1000`, `census.out`)
   6 froze (0.4 ± 0.16%), each in a state fixed by every coin pattern: five single vertex cubes (all three vertices
   occur) and one 16-cell state with two vertex cubes joined along an edge; 1,492 died, 2 reached a firewall. At 45
-  cells one of the ~15,500 lives of the d = 4 run of D1 froze (FROZEN_R9). Every step of such a run has positive
+  cells one of the ~15,500 lives of the d = 4 run of D1 froze into the vertex cube at (0, 9, 0) (cells (0,9,0), (0,8,±1), (±1,8,0), (0,7,0)), at generation 101,816, after
+  37,700 generations of chaotic life (rerun of the same seed with the state printed, `clife_R9d4_rerun.out`). Every step of such a run has positive
   probability, so from those soup states P(T = ∞) > 0 and E T = ∞ [proved by the exhibited runs], not only from the
   ring.
 
