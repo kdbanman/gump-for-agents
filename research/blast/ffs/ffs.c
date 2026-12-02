@@ -2,8 +2,10 @@
  * research/blast/density/nzd.c (full replacement: every cell at depth >= DW under the watched face and >= DO under
  * the other seven is a fresh independent coin of its depth's bias every generation; all other cells follow gump).
  *
- * The stepper, the coins and the observation are nzd.c's, included verbatim (-DLIB): step(); noise_full(); observe().
- * Nothing of them is changed here. This file adds lane cloning and the bookkeeping of the estimator.
+ * The stepper, the coins and the observation are nzd.c's, included verbatim (-DLIB): noise_full(); step(); observe()
+ * (nzd.c's brute path calls step(); noise_full(); observe(): the same chain, the coins drawn just before the step
+ * that reads them instead of just after the one before). Nothing of the three functions is changed here. This file
+ * adds lane cloning and the bookkeeping of the estimator.
  *
  *   ffs R DW DO BIAS SEED NREP G0 M [MP PT]
  *     BIAS  "k:v,k:v,...,*:v" (depth:bias; "*" every depth not listed), or one number, or "f" (fair)
@@ -11,9 +13,10 @@
  *     NREP  number of independent replications (each prints its own RESULT line)
  *     G0    generations of the basin run (512 lanes; the first T0 = 200 are ageing-in)
  *     M     trials per stage;  MP pilot trials per stage (default M/20);  PT target stage probability (default 0.1)
- *   env FFS_K (0..3, default 1): lookback.  FFS_ALPHA (default 0), FFS_BETA (default 0): the progress coordinate is
- *   m_t = ALPHA m_{t-1} + (1 - ALPHA) (p_t + BETA p1_t), p = watched face's population, p1 = population of layer 1
- *   under it (ALPHA = BETA = 0: the population itself). The text below says "p" for m; death is always p == 0.  FFS_CA, FFS_C0 (default 0, 1.5): lamA = round(mean - CA sd),
+ *   env FFS_K (0..3, default 1): lookback.  FFS_ALPHA (default 0), FFS_W="w1,w2,.." (default none): the progress
+ *   coordinate is m_t = ALPHA m_{t-1} + (1 - ALPHA) (p_t + sum_j w_j p_j,t), p = the watched face's population, p_j =
+ *   the population of layer j under it (real layers only: j <= DW - 1; the lookback K needs j + 2K <= DW - 1).
+ *   The text below says "p" for m; death is always p == 0.  FFS_CA, FFS_C0 (default 0, 1.5): lamA = round(mean - CA sd),
  *   lam0 = round(mean - C0 sd) of the face population in generations 50..149; or FFS_LAMA, FFS_LAM0 (integers).
  *   FFS_LEVELS="l1,l2,...,0": fixed levels, no pilots.  FFS_PATHS=file, FFS_NPATH=k: write k death paths (pops and
  *   face frames every generation) of each replication to file.
@@ -53,36 +56,40 @@ typedef struct {
 } Store;
 static Store st[MAXST];
 static int Klook = 1, nbytes, abytes, recface = 0;
-static double lamA, lam0, ALPHA = 0, BETA = 0;
+static double lamA, lam0, ALPHA = 0;
 static long nmismatch = 0;
 #define KMAX 3
 static u64 *sring[KMAX]; static long gstep = 0;      /* sring[g % K] = the state K generations before generation g */
 static double mcur[NL], mring[NL][KMAX];
-static int pop1[NL], *l1cell, nl1;
-static void observe1(void) {      /* population of layer 1 under the watched face, every lane */
-  if (BETA == 0) return;
-  vec cc[NB]; for (int k = 0; k < NB; k++) cc[k] = (vec){0};
-  for (int j = 0; j < nl1; j++) { vec x; memcpy(&x, a + (size_t)l1cell[j] * W, 64); for (int k = 0; k < NB; k++) { vec t = cc[k] & x; cc[k] ^= x; x = t; } }
-  u64 c[NB][W]; for (int k = 0; k < NB; k++) memcpy(c[k], &cc[k], 64);
-  for (int l = 0; l < NL; l++) { int p = 0; for (int k = 0; k < NB; k++) p |= (int)((c[k][l >> 6] >> (l & 63)) & 1) << k; pop1[l] = p; }
+#define NLAY 5
+static double WL[NLAY + 1]; static int JMAX = 0;      /* m uses p + sum_j WL[j] * (population of layer j under the face), j = 1..JMAX */
+static int popl[NLAY + 1][NL], *lcell[NLAY + 1], nlc[NLAY + 1];
+static void observe1(void) {      /* populations of layers 1..JMAX under the watched face, every lane */
+  for (int j = 1; j <= JMAX; j++) { if (WL[j] == 0) continue;
+    vec cc[NB]; for (int k = 0; k < NB; k++) cc[k] = (vec){0};
+    for (int q = 0; q < nlc[j]; q++) { vec x; memcpy(&x, a + (size_t)lcell[j][q] * W, 64); for (int k = 0; k < NB; k++) { vec t = cc[k] & x; cc[k] ^= x; x = t; } }
+    u64 c[NB][W]; for (int k = 0; k < NB; k++) memcpy(c[k], &cc[k], 64);
+    for (int l = 0; l < NL; l++) { int p = 0; for (int k = 0; k < NB; k++) p |= (int)((c[k][l >> 6] >> (l & 63)) & 1) << k; popl[j][l] = p; } }
 }
 /* one generation of every lane; afterwards past() is the state K generations ago and mpast(l) the coordinate then */
 static inline const u64 *past(void) { return Klook ? sring[gstep % Klook] : a; }
 static inline double mpast(int l) { return Klook ? mring[l][gstep % Klook] : mcur[l]; }
-static void advance(void) { step(); noise_full(); observe(); observe1(); gstep++; }
+/* fresh coins on every replaced cell, then one generation of gump: the real cells after it are a function of the real
+   cells before it and of these coins; what the rule writes into the replaced cells is never read (they are redrawn
+   before the next step and no observation looks at them) */
+static void advance(void) { noise_full(); step(); observe(); observe1(); gstep++; }
 static void remember(void) { if (Klook) { memcpy(sring[gstep % Klook], a, (size_t)(n + 1) * W * 8); for (int l = 0; l < NL; l++) mring[l][gstep % Klook] = mcur[l]; } }
-static inline double mupdate(int l) { double v = pop[l] + BETA * pop1[l]; mcur[l] = mcur[l] < 0 ? v : ALPHA * mcur[l] + (1 - ALPHA) * v; return mcur[l]; }
+static inline double mupdate(int l) { double v = pop[l]; for (int j = 1; j <= JMAX; j++) v += WL[j] * popl[j][l]; mcur[l] = mcur[l] < 0 ? v : ALPHA * mcur[l] + (1 - ALPHA) * v; return mcur[l]; }
 
 static inline long urand(long m) { return (long)(((rnd() >> 32) * (u64)m) >> 32); }
+static int *rcell, nreal;      /* the real (not replaced) cells: all that is stored of a state */
 static void lane_store_from(const u64 *src, int l, uint8_t *dst) {
   int w = l >> 6, k = l & 63; memset(dst, 0, nbytes);
-  for (int i = 0; i < n; i++) dst[i >> 3] |= (uint8_t)(((src[(size_t)i * W + w] >> k) & 1) << (i & 7));
+  for (int j = 0; j < nreal; j++) dst[j >> 3] |= (uint8_t)(((src[(size_t)rcell[j] * W + w] >> k) & 1) << (j & 7));
 }
-static void lane_load(int l, const uint8_t *src) {     /* the real cells from src, the replaced cells fresh coins */
-  int w = l >> 6, k = l & 63; u64 bit = 1ULL << k;
-  for (int i = 0; i < n; i++) { u64 *x = a + (size_t)i * W + w; if ((src[i >> 3] >> (i & 7)) & 1) *x |= bit; else *x &= ~bit; }
-  for (int j = 0; j < nN; j++) { int c = Ncell[j], d = dep0[c]; u64 thr = ckind[d] == 1 ? cthr[d] : 32768;
-    u64 *x = a + (size_t)c * W + w; if (bits16() < thr) *x |= bit; else *x &= ~bit; }
+static void lane_load(int l, const uint8_t *src) {     /* the real cells from src; the replaced cells are redrawn by the next advance() */
+  int w = l >> 6, k = l & 63; u64 nbit = ~(1ULL << k);
+  for (int j = 0; j < nreal; j++) { u64 *x = a + (size_t)rcell[j] * W + w; *x = (*x & nbit) | ((u64)((src[j >> 3] >> (j & 7)) & 1) << k); }
 }
 static void face_frame(int l, uint8_t *dst) {   /* the watched face (cells 0..A-1) of lane l, state a */
   int w = l >> 6, k = l & 63; memset(dst, 0, abytes);
@@ -161,7 +168,8 @@ int main(int argc, char **argv) {
   int nrep = atoi(argv[6]); long G0 = atol(argv[7]), M = atol(argv[8]), MP = argc > 9 ? atol(argv[9]) : M / 20; double PT = argc > 10 ? atof(argv[10]) : 0.1;
   if (getenv("FFS_K")) Klook = atoi(getenv("FFS_K"));
   if (getenv("FFS_ALPHA")) ALPHA = atof(getenv("FFS_ALPHA"));
-  if (getenv("FFS_BETA")) BETA = atof(getenv("FFS_BETA"));
+  if (getenv("FFS_BETA")) { WL[1] = atof(getenv("FFS_BETA")); JMAX = 1; }
+  if (getenv("FFS_W")) { char buf[256]; strncpy(buf, getenv("FFS_W"), 255); buf[255] = 0; int j = 1; for (char *t = strtok(buf, ","); t && j <= NLAY; t = strtok(0, ","), j++) { WL[j] = atof(t); if (WL[j] != 0) JMAX = j; } }
   double CA = getenv("FFS_CA") ? atof(getenv("FFS_CA")) : 0.0, C0 = getenv("FFS_C0") ? atof(getenv("FFS_C0")) : 1.5;
   double M1F = getenv("FFS_M1F") ? atof(getenv("FFS_M1F")) : 1.0;   /* stage i runs M * max(1, M1F / 2^(i-1)) trials */
   double fixlev[MAXST]; int nfix = 0;
@@ -170,13 +178,16 @@ int main(int argc, char **argv) {
   recface = pf != 0;
   FILE *featf = getenv("FFS_FEAT") ? fopen(getenv("FFS_FEAT"), "w") : 0;   /* features of the basin crossings and their death counts */
   geom_init(R_, dw, dov); parse_bias_ffs(argv[4]);
-  int kmax = (dw - 1 - (BETA != 0)) / 2; if (dov < 3 && kmax > 0) kmax = 0;
+  int kmax = (dw - 1 - JMAX) / 2; if (dov < 3 && kmax > 0) kmax = 0;
+  if (JMAX > dw - 1) { fprintf(stderr, "the coordinate may use real layers only (1..%d)\n", dw - 1); return 2; }
+  if (NB < 10 && R_ > 21) { fprintf(stderr, "layer too large for the counter\n"); return 2; }
   if (Klook > kmax || Klook > KMAX) { fprintf(stderr, "K = %d is not exact here (at most %d)\n", Klook, kmax < KMAX ? kmax : KMAX); return 2; }
-  nbytes = (n + 7) / 8; abytes = (A + 7) / 8;
+  { char *isN = calloc(n + 1, 1); for (int j = 0; j < nN; j++) isN[Ncell[j]] = 1; rcell = malloc(sizeof(int) * n); nreal = 0; for (int i = 0; i < n; i++) if (!isN[i]) rcell[nreal++] = i; free(isN); }
+  nbytes = (nreal + 7) / 8; abytes = (A + 7) / 8;
   for (int k = 0; k < Klook; k++) sring[k] = aligned_alloc(64, (size_t)(n + 1) * W * 8);
-  l1cell = malloc(sizeof(int) * n); nl1 = 0; for (int i = 0; i < n; i++) if (dep0[i] == 1) l1cell[nl1++] = i;
+  for (int j = 1; j <= NLAY; j++) { lcell[j] = malloc(sizeof(int) * n); nlc[j] = 0; for (int i = 0; i < n; i++) if (dep0[i] == j) lcell[j][nlc[j]++] = i; }
   if (recface) t_faces = malloc((size_t)NL * SEGMAX * abytes);
-  printf("GEOM R %d A %d n %d DW %d DO %d nN %d K %d alpha %.4f beta %.3f G0 %ld M %ld M1F %.1f MP %ld PT %.3f CA %.2f C0 %.2f bias :", R, A, n, DW, DO, nN, Klook, ALPHA, BETA, G0, M, M1F, MP, PT, CA, C0);
+  printf("GEOM R %d A %d n %d DW %d DO %d nN %d K %d alpha %.4f W %.3f,%.3f,%.3f,%.3f G0 %ld M %ld M1F %.1f MP %ld PT %.3f CA %.2f C0 %.2f bias :", R, A, n, DW, DO, nN, Klook, ALPHA, WL[1], WL[2], WL[3], WL[4], G0, M, M1F, MP, PT, CA, C0);
   for (int d = DW; d <= R; d++) { int any = 0; for (int j = 0; j < nN; j++) if (dep0[Ncell[j]] == d) any++; if (any) printf(" %d(%d):%.5f", d, any, cbias[d]); }
   printf("\n");
   if (pf) { fprintf(pf, "GEOM R %d A %d DW %d DO %d\n", R, A, DW, DO); for (int i = 0; i < A; i++) fprintf(pf, "CELL %d %d %d %d\n", i, co[3 * i], co[3 * i + 1], co[3 * i + 2]); }
@@ -196,7 +207,7 @@ int main(int argc, char **argv) {
       for (int l = 0; l < NL; l++) mupdate(l);
       if (g >= 50 && g < 150) for (int l = 0; l < NL; l++) if (pop[l]) { ps += mcur[l]; pss += mcur[l] * mcur[l]; pn += 1; }
       if (g == 149) { mean0 = ps / pn; sd0 = sqrt(pss / pn - mean0 * mean0);
-        if (!havelam) { lamA = mean0 - CA * sd0; lam0 = mean0 - C0 * sd0; if (ALPHA == 0 && BETA == 0) { lamA = floor(lamA + 0.5); lam0 = floor(lam0 + 0.5); } }
+        if (!havelam) { lamA = mean0 - CA * sd0; lam0 = mean0 - C0 * sd0; if (ALPHA == 0 && JMAX == 0) { lamA = floor(lamA + 0.5); lam0 = floor(lam0 + 0.5); } }
         st[0].lam = lam0; }
       int hq = (int)(g % HB), fq = (int)(g % HBF);
       for (int l = 0; l < NL; l++) {
@@ -263,7 +274,7 @@ int main(int argc, char **argv) {
       for (long j = 0; j < f->cnt; j++) { long x = j; for (int s = ns_; s > 0; s--) x = st[s].parent[x]; c[x]++; }
       long *c1 = calloc(st[0].cnt + 1, sizeof(long)); for (long j = 0; j < st[1].cnt; j++) c1[st[1].parent[j]]++;
       for (long j = 0; j < st[0].cnt; j++) { if (!c[j] && !c1[j] && urand(100) >= 2) continue;
-        int dp[8] = {0}; const uint8_t *q = st[0].cfg + (size_t)j * nbytes; for (int i = 0; i < n; i++) if (dep0[i] < 8 && ((q[i >> 3] >> (i & 7)) & 1)) dp[dep0[i]]++;
+        int dp[8] = {0}; const uint8_t *q = st[0].cfg + (size_t)j * nbytes; for (int i = 0; i < nreal; i++) if (dep0[rcell[i]] < 8 && ((q[i >> 3] >> (i & 7)) & 1)) dp[dep0[rcell[i]]]++;
         fprintf(featf, "F %llu %ld deaths %ld succ1 %ld cp %.2f layers", (unsigned long long)seed, j, c[j], c1[j], st[0].cp[j]); for (int d = 0; d < 8; d++) fprintf(featf, " %d", dp[d]);
         fprintf(featf, " hist"); { const uint8_t *h = st[0].segpop + st[0].segoff[j]; int len = st[0].seglen[j]; for (int t = len > 40 ? len - 40 : 0; t < len; t++) fprintf(featf, " %d", h[t]); }
         fprintf(featf, "\n"); }
