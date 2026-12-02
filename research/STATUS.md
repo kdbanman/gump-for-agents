@@ -728,6 +728,7 @@ _Last updated 2026-11-14 by the lead._
   (the front's exponent 0.1956 ± 0.0014 a cell against the tubes' 0.2016 to 0.2020; one Fable agent, due 23:45 UTC,
   writes `research/audit/REVIEW-blast-sweep.md` and `research/audit/blastsweep/`). After it: `price`, then whether
   the REPORT entry quotes its sources correctly. The other session's branch has not moved since 12:29 UTC.
+  22:00 UTC: pull request 46 merged after CI (main 1ab1fd4); pull request 47 is open for what follows.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
