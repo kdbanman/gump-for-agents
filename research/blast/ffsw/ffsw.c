@@ -19,6 +19,9 @@
  *        M trials each, every trial started from a uniformly drawn stored crossing state of the previous interface
  *        and run until pop <= next interface (stored) or pop >= lamA (failed). rate = flux * prod(successes/M).
  *        lamA = round(mu - ZA*sd), lam0 = round(mu - Z0*sd) from one pilot run (seed 99991, the same for every REP).
+ *   ffsw H K D ffslook SEED REPS L BIASES G0 M LAMA LAM0 DLAM LK [LM LB]   look-ahead coordinate (README, "The estimator")
+ *   ffsw H K D commit SEED GENS L BIASES NDEATH R; ffsw H K D qpath SEED GENS L BIASES NDEATH WIN CMAX SMIN [OUT];
+ *   ffsw H K D cpath SEED GENS L BIASES NDEATH OUT        commitment tables, committor along death paths, coins under them
  *   -DLIB: the stepper, the coins and the lane tools for validate.py.
  */
 #include <math.h>
@@ -483,9 +486,10 @@ int main(int argc, char **argv) {
     return 0; }
   if (!strcmp(argv[4], "ffslook") && argc >= 15) {    /* ffsw H K D ffslook SEED REPS L BIASES G0 M LAMA LAM0 DLAM LK */
     int reps = atoi(argv[6]); Lr = atoi(argv[7]); parse_bias(argv[8]); long G0 = atol(argv[9]), M = atol(argv[10]); coord = 2; LA = atof(argv[11]); L0 = atof(argv[12]); double dl = atof(argv[13]); LK = atoi(argv[14]);
+    if (argc > 16) { LM = atoi(argv[15]); LB = atoi(argv[16]); }      /* [LM LB]: the coordinate is LM - (clones that bust to <= LB) */
     nst = 0; LV[0] = L0; while (LV[nst] > 0) { LV[nst + 1] = LV[nst] - dl > 0 ? LV[nst] - dl : 0; nst++; } LV[nst + 1] = -1; nst++;
-    printf("FFSLOOK %s %s %s A %d L %d biases %.5f %.5f seed %llu reps %d G0 %ld M %ld LAMA %.0f LAM0 %.0f DLAM %.0f LK %d stages %d\n", argv[1], argv[2], argv[3], A, Lr,
-           Lr < 8 ? cth[Lr] / (double)(1 << CB) : -1, Lr < 7 ? cth[Lr + 1] / (double)(1 << CB) : -1, (unsigned long long)seed, reps, G0, M, LA, L0, dl, LK, nst);
+    printf("FFSLOOK %s %s %s A %d L %d biases %.5f %.5f seed %llu reps %d G0 %ld M %ld LAMA %.0f LAM0 %.0f DLAM %.0f LK %d stages %d clones %d bust_level %d\n", argv[1], argv[2], argv[3], A, Lr,
+           Lr < 8 ? cth[Lr] / (double)(1 << CB) : -1, Lr < 7 ? cth[Lr + 1] / (double)(1 << CB) : -1, (unsigned long long)seed, reps, G0, M, LA, L0, dl, LK, nst, LM, LB);
     double s1 = 0, s2 = 0, r1 = 0, r2 = 0; int ok = 0;
     for (int r = 0; r < reps; r++) { double flux; double lt = ffs_look(seed + 1000003ULL * (u64)r, G0, M, r == 0, &flux);
       printf("REP %d seed %llu flux %.6e lntau %.5f\n", r, (unsigned long long)(seed + 1000003ULL * (u64)r), flux, lt); fflush(stdout);
