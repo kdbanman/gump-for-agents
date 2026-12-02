@@ -220,6 +220,13 @@ full partner (0.477). Deleting the lone cells makes "some half is a lone cell at
 and the deletion then empties H: every good set must contain states that die. 0.49 > ε_c: excluded for every
 lemma.
 
+**24 cells, girth-one tube (u = 4): the largest exact game, run as a certificate** (`python3 game18.py Hup 8 0 14
+27/200 3/5 7/10 …`, `data/H24_K0.txt`; about 55 min per pass of T = 14 generations on the loaded machine). The
+deletion of Lemma M (c) carried out in integer arithmetic rounded up (`gamecup.c`): if it stopped at a non-empty H,
+the last pass would itself prove S(4, 14, H, 0.135), hence (Theorem R on the girth-one tube, Theorem B**) an
+exponential lifetime on (1,0),(0,8n) at ρ = (3/5, 7/10). Pass 1 (H = all 4095 non-empty half-states): 609 deleted
+(the float run deleted the same 609). Later passes: see `data/H24_K0.txt` and the README.
+
 **18 cells, tube (1,1) (u = 3)** (`python3 game18.py nec 6 1 12 ρ1 ρ2`; `data/nec18.txt`):
 
 | (ρ1, ρ2) | nec at T = 1 … 6 | min |

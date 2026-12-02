@@ -33,6 +33,12 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    (`data/scan18_K0.txt`), `python3 game18.py star 6 0 14 0.1 0.9 7 0.6 0.7` (`data/star18_K0.txt`). What binds
    (`data/diag18_K0.txt`): a lone live cell at the outer end of a half whose partner is empty (failure 0.49):
    deleting such states from H makes the deletion empty H, so every good set must contain states that die.
+8b. **[computing] The largest exact game, 24 cells of the girth-one tube, run as a certificate:** the deletion of
+   Lemma M in integer arithmetic rounded up at ε = 27/200, T = 14, ρ = (3/5, 7/10) (`python3 game18.py Hup 8 0 14
+   27/200 3/5 7/10 <file.npy>`; 55 min per pass): pass 1 deletes 609 of the 4095 non-empty half-states. If it stops
+   at a non-empty H, that pass proves S(4, 14, H, 0.135) and with it an exponential lifetime on (1,0),(0,8n).
+   State of the run: `data/H24_K0.txt`. The same machinery certified S(3, 14, H, 1/2) at 18 cells
+   (`data/cert18_K0.txt`, a test: 1/2 is above every threshold).
 9. **[proved] Lemma M:** good sets are closed under union; the largest one is found by deletion; nec ≤ ε*. So
    "a wider good set" cannot help, and the negative answers above hold for every H.
 10. **[proved; checked exactly on small rings] Theorem B*:** Theorem B with the eroded-set constraint kept in the
@@ -120,13 +126,17 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
   density tried; the defect is geometric (5 of the 6 or 9 cells of a half touch the outside) and holds at all
   densities. The measured block size where S might hold is u ≈ 12–16 (72–96 cells; result 3), against heuristic
   adversaries only.
+- **The girth-one tube (1,0) is the one place where exact games come closest** (5 exposed cells; 18 cells cost
+  under 1 s per generation, 24 cells about 3–4 min): ε* = 0.49 at 18 cells, bound by lone live cells; at 24 cells
+  the certified deletion at ε = 0.135 was running at the end (result 8b). If it emptied H, exact games are closed
+  on every tube; if not, its saved H is a certificate.
 - **So the next step is a method that certifies large blocks without enumerating them:** route 2 of `PROOF.md`
   §6, reshaped by `PROOF2.md` §6: a potential that vanishes within a few units of the block's ends (the outside can
   empty anything there), H defined by a core, the drift condition checked as a max-plus / joint-spectral-radius
   computation on windows of 6–8 units with an adversary at both ends. Not started. A cheaper step first: optimal
   one-sided adversaries of 18-cell segments (the C engine makes them cheap) as outside policies in `blockmc2.py`,
   to learn whether u = 12 really sits below 1/9 against a strong adversary.
-- **Do not repeat:** exact games of ≤ 18 cells at any density (results 7–8); the girth-one tube; (2,−1) (it is
+- **Do not repeat:** exact games of ≤ 18 cells at any density and either tube (results 7–8a); (2,−1) (it is
   (1,1) with units paired, `PROOF2.md` §4); separate persistence/spreading failures (`PROOF2.md` §5); enumeration
   of blocks ≤ 24 cells as a route to S (items 3, 4); a one-step monotone minorant on 9-cell blocks (item 5);
   functionals of the form Π_blocks u(block state) as a global certificate P U ≤ (1 − μ) + μU with 1 − μ
