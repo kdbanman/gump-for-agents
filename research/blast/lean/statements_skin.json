@@ -405,7 +405,7 @@
    [
     "deaf_closed",
     "What the next closed set must be (the brief: 'say what the next closed set must be').",
-    "`Deaf x`: along the all-tails orbit of x every coin pattern gives the all-tails step (the skin's whole future is the same for every coin sequence). Closed under every coin pattern; contains every state that every coin pattern fixes (`deaf_of_fixed`) and every state with a dead band (`Layered.deaf_of_band`); `deafKill F` = face dead or deaf is closed when a dead face stays dead (`deafKill_closed`) and contains `fwKill` (`fw_le_deaf`); the vertex cube is deaf (`vcube_deaf`). Whether λ < 1 for the chain killed at `deafKill` is not proved for any hull skin; `deafKill` is defined with classical decidability (it is not a kernel-checkable test)."
+    "`Deaf x`: along the all-tails orbit of x every coin pattern gives the all-tails step (the skin's whole future is the same for every coin sequence). Closed under every coin pattern; contains every state that every coin pattern fixes (`deaf_of_fixed`) and every state with a dead band (`Layered.deaf_of_band`); `deafKill F` = face dead or deaf is closed when a dead face stays dead (`deafKill_closed`) and contains `fwKill` (`fw_le_deaf`); the vertex cube (`vcube_deaf`), the predecessor's ring (`ring_deaf`, every odd R ≥ 5, d ≥ 4) and the frozen instances (`hull54_deaf`, `hull75_deaf`) are deaf. Whether λ < 1 for the chain killed at `deafKill` is not proved for any hull skin; `deafKill` is defined with classical decidability (it is not a kernel-checkable test)."
    ],
    [
     "torus1_dice",

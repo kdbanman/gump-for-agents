@@ -9,11 +9,13 @@ obstruction must contain every state from which the skin's whole future is the s
   `Layered.deaf_of_band`  a state with a dead band is deaf (the firewall set is inside);
   `deafKill`, `deafKill_closed`  "the face is dead, or the skin is deaf": a closed killing set containing the
                       firewall chain's (`fw_le_deaf`).
-  `vcube_deaf`        the vertex cube of `ofHull R 4` (every odd R ≥ 7) is deaf: the chain killed at `deafKill`
-                      no longer has it as a living state.
+  `vcube_deaf`, `ring_deaf`, `hull54_deaf`, `hull75_deaf`  the vertex cube (every odd R ≥ 7), the predecessor's
+                      ring (every odd R ≥ 5, d ≥ 4) and the two frozen instances are deaf: the chain killed at
+                      `deafKill` has none of them as a living state.
 Whether the chain killed at `deafKill` has λ < 1 on hull skins is open; it is the next object to certify.
 -/
 import GumpMath.SkinCorner
+import GumpMath.SkinHullFrozen
 
 set_option linter.unusedSectionVars false
 
@@ -90,6 +92,17 @@ theorem fw_le_deaf {δ : Diag} {L : ℤ} (h : K.Layered δ L) (hreal : ∀ i < K
 /-- **The vertex cube is deaf** (`vcube_fixed`): the next killing set removes it. -/
 theorem vcube_deaf (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) : (ofHull R 4).Deaf (vcubeState R) :=
   deaf_of_fixed (vcube_fixed R hR h7)
+
+/-- **The predecessor's ring is deaf** (`ofHull_ring_fixed`, every odd R ≥ 5, d ≥ 4): `deafKill` removes it too. -/
+theorem ring_deaf (R d : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) (h4 : 4 ≤ d) : (ofHull R d).Deaf (ringState R d) :=
+  deaf_of_fixed (ofHull_ring_fixed R d hR h5 h4).1
+
+/-- The coin-proof states of `SkinHullFrozen.lean` are deaf. -/
+theorem hull54_deaf : (ofHull 5 4).Deaf Hull54Frozen.x :=
+  deaf_of_fixed fun ω => Hull54Frozen.data.frozen_spec Hull54Frozen.tab Hull54Frozen.frozen ω
+
+theorem hull75_deaf : (ofHull 7 5).Deaf Hull75Frozen.x :=
+  deaf_of_fixed fun ω => Hull75Frozen.data.frozen_spec Hull75Frozen.tab Hull75Frozen.frozen ω
 
 end Skin
 end Gump

@@ -134,3 +134,6 @@ open Gump Gump.Skin
 #print axioms Skin.hull5_pd_dice2
 #print axioms Skin.hull7_pd_dice2
 #print axioms Skin.torus202_pd_dice2
+#print axioms Skin.ring_deaf
+#print axioms Skin.hull54_deaf
+#print axioms Skin.hull75_deaf

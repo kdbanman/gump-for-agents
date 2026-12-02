@@ -345,7 +345,8 @@ it. The natural candidate is D = {x : along the all-tails orbit x = x₀, x₁, 
 `deaf_closed` (deaf states stay deaf under every coin pattern), `deaf_of_fixed` (coin-proof fixed states are
 deaf), `Layered.deaf_of_band` (dead-band states are deaf), `deafKill_closed` ("face dead or deaf" is closed
 whenever a dead face stays dead), `fw_le_deaf` (it contains the firewall chain's killing set), `vcube_deaf` (the
-vertex cube is deaf, every odd R ≥ 7). `deafKill` uses classical decidability; a kernel-checkable test would
+vertex cube is deaf, every odd R ≥ 7), `ring_deaf` (the ring of §3, every odd R ≥ 5, d ≥ 4), `hull54_deaf`,
+`hull75_deaf`. `deafKill` uses classical decidability; a kernel-checkable test would
 follow the all-tails orbit until it repeats (finite skin), not written. Whether λ < 1 for that chain on hull
 skins is open.
 
