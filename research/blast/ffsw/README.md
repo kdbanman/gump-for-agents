@@ -522,7 +522,10 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 
 ## State and next steps (successor, kept current; last update in the commit message)
 
-**Running:** nothing (10:20 UTC); every job has finished and is folded in.
+**Running** (from 10:20 UTC, to be read at about 10:55 whatever its length): a fourth batch of the 84-cell L-test,
+`ffsw 1 4 28 ffsphi 27 12 4 0.41582,0.40564 2000000 100000 9 6 0.75` and `… ffsphi 28 12 5 0.40564,0.43455 …`
+(forecast 43; outputs `research/scratch/blast/ffsw/out2/ffsphi_1_4_28_L*_s2[78]_phi6.txt`; each REP line is one
+finished replication, so a partial file can be pooled). Everything else has finished and is folded in.
 
 **Done since the stop of 06:00 UTC:** the 96-cell q-paths (two seeds), the second 84-cell seed, the coins under death
 paths, the perturbation tables at 84 and 96 cells, the few-deaths bias test, the 84-cell L-test's second batch.
