@@ -80,7 +80,9 @@ pooled 84-cell law carried to 84/108/135 cells gives ln τ 18.0812, 23.1447, 28.
 0.2100; the 0.0002–0.0005 differences are their 0.5-count fill, which I do not use).
 
 **My own law [measured]**: PENDING_V84_BLOCK. My 63-cell law (two seeds pooled, `vee g63a+g63b 63 84 108 135`): V =
-0.2065, 0.2086, 0.2103 against theirs (`iR11`) 0.2062, 0.2084, 0.2100: +0.0002 ± ≈0.0010.
+0.2065, 0.2086, 0.2103 against theirs (`iR11`) 0.2062, 0.2084, 0.2100: +0.0002 ± ≈0.0010. The laws themselves
+reproduce: Σθ/A at the face's own size, ramp + thin, is 0.0893 + 0.1199 (mine, 63 cells) against 0.0893 + 0.1197 (`iR11`),
+0.0823 + 0.1120 (mine, 45) against 0.0823 + 0.1122 (`R9`); θ(8), θ(11), θ(16) agree to 0.001.
 
 **What the decomposition is [proved by reading `fx.py account`].** Only V (slope of ln τ of the carried law), the
 ladder (slope of Σθ of the carried law) and the ramp (Σ_{x ≥ 0.25} θ/A of the law at its own size) are computed;
@@ -229,7 +231,7 @@ only when face 0 is empty):
 
 | floor | dead | 0.2 | 0.4157 | 0.8 | full |
 |---|---|---|---|---|---|
-| ln τ of face 0 | chaos ends in ~10² generations: 70,715 of 146,024 lives settle, 98% of exposure is in settled lanes; with the cycling exposure removed 5.2–6.9 (`HP_CHK=128 HP_PER=64`, `w45c_dead`) | 7.59 (frozen real cells in most lanes; an upper bound) | **9.793 ± 0.013** | 9.005 ± 0.009 | 7.245 ± 0.004 |
+| ln τ of face 0 | chaos ends in ~10² generations (mean life 140): 70,715 of 146,024 lives settle, about 75,000 end by face 0's death before age 200, 98% of exposure is in settled lanes; with the cycling exposure removed 5.2–6.9 (`HP_CHK=128 HP_PER=64`, `w45c_dead`) | 7.59 (frozen real cells in most lanes; an upper bound) | **9.793 ± 0.013** | 9.005 ± 0.009 | 7.245 ± 0.004 |
 
 So the four layers alone over a dead floor are not a long-lived chaotic system: they settle into a cycle long before
 a face would die in gump; what keeps them alive is coins at gump's density (−0.03, the known d = 4 result). The
