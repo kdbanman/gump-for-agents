@@ -169,3 +169,4 @@ against the 12.64 seen.
 30. 63 cells, 300 deaths, chain L = 5: the largest |mean z| of a coin layer's density at any j = 0 … 8 before the boom
     is below 0.5: **60%**. The information in the coin densities (sum over j = 0 … 8 of mean z² / 2, both coin layers)
     is below 0.5 nats, i.e. a uniform tilt of the coins could raise the death rate by less than a factor 1.6: **70%**.
+| 29. 90 cells below the 81-cell value / within 0.15 of it | 70% / 70% | **true / true**: 12.5941 ± 0.0035, −0.068 ± 0.006 |
