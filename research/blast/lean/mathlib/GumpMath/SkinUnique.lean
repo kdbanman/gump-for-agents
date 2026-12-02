@@ -102,7 +102,7 @@ theorem OneClass.mass_C (h : K.OneClass cl dn r) {ν : σ → ℝ} {l : ℝ} (h�
   · exact h0
   exfalso
   have hC : ∀ x, cl x = true → ν x = 0 := fun x hx =>
-    (sum_eq_zero_iff_of_nonneg (s := (univ : Finset {x // cl x = true})) (f := fun a => ν a)
+    (sum_eq_zero_iff_of_nonneg (s := (univ : Finset {x // cl x = true})) (f := fun a : {x // cl x = true} => ν a)
       (fun a _ => hν.nonneg a)).mp h0.symm ⟨x, hx⟩ (mem_univ _)
   have hall : ∀ y, ν y = 0 := by
     by_contra hc
