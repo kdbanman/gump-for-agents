@@ -143,6 +143,10 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
   the earlier 84-cell tube rows the splitting estimates there pool to 17.378 ± 0.031 (+0.061 ± 0.032), while plain
   running of the same chain on that tube gives 17.326 ± 0.081 (153 deaths, Result 9): [measured] at most a small
   excess at 84 cells.
+- **[measured] The chain is gump at 96 cells; the splitting row is not.** Plain running of the same chain on the 96-cell
+  tube (the basin of the 96-cell q-paths, `ffsw 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 …`: 100 deaths in
+  64,867,143 generations × 512 lanes, exposure counted as 512 × (generations − 232)) gives ln τ = 19.62 ± 0.10 against
+  gump's 19.7405; the splitting row is 0.55 ± 0.17 above that. So the excess of the 96-cell row is the estimator's.
 - **The 96-cell row is 0.43 ± 0.13 above gump's 19.7405** (replications 20.05, 19.86, 20.40, 20.38; `ffsw 1 17 32
   ffsphi 41 4 5 0.40533,0.43402 4000000 200000 12 9 0.75`, `data/ffsphi_1_17_32_L5_s41_phi9.txt`). With an error
   taken from four numbers (3 degrees of freedom) a t of 3.3 has p = 0.046, so this is a two-sigma-like excursion or a
