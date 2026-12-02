@@ -92,3 +92,12 @@
    8   96  -18.7610 669.1888          1   
   slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2130 +- 0.0006   U 0.2037 +- 0.0022   C 0.2040 +- 0.0023
   W slope file by file: mean 0.2129, sd 0.0013, error of the mean 0.0005 (6 files)
+ONEGEN n 741888000 speed 0.30387 var1 0.27341 var20/20 0.06750
+RETREAT>= 8 1 1.3479e-09
+RETREAT>= 7 5 6.7396e-09
+RETREAT>= 6 32 4.3133e-08
+RETREAT>= 5 337 4.5425e-07
+RETREAT>= 4 3723 5.0183e-06
+RETREAT>= 3 46627 6.2849e-05
+RETREAT>= 2 734050 9.8944e-04
+RETREAT>= 1 21327955 2.8748e-02
