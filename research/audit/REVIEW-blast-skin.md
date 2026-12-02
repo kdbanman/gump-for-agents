@@ -418,7 +418,7 @@ For the lead to use or change; every number is this review's (rows named in the 
 - [measured] Stands as claimed: d = 1, 2, 3 at 45 and 63 cells; gump's density by depth; a shift of ± 0.01 in the
   coins' bias at d = 4 (45 cells); death from one cell at 45 cells (0.7718 ± 0.0005 against 0.7717 ± 0.0004); the density
   control (fair +0.678 ± 0.016, matched +0.535 ± 0.015).
-- [conjectured] Why the excess outlasts the fourth layer on the larger hull is not known.
+- Not known, and nothing here tests it: why the excess outlasts the fourth layer on the larger hull.
 
 ## Not checked
 
