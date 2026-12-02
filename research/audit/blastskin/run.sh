@@ -74,12 +74,14 @@ all)   # every row of rows.txt, as it was run (about 9 core-hours; each line is 
   w T45_L6 s1-4-15 6 0 4526 12000000; w T45_L7 s1-4-15 7 0 4527 12000000
   w T63_L4 s1-4-21 4 0 6304 32000000; w T63_L5 s1-4-21 5 0 6305 32000000
   # the same without the guard against settled and frozen hulls (what research/blast/density/slab.c does):
-  SK_NF=2 SK_NOGUARD=1 r gump45w_noguard s1-4-15 0 0 4551 1000000; SK_NF=2 SK_NOGUARD=1 r gump45w_noguard s1-4-15 0 0 4552 1000000
-  SK_NOGUARD=1 w T45_L4_kept s1-4-15 4 0 4504 12000000; SK_NOGUARD=1 w T45_L5_kept s1-4-15 5 0 4505 12000000
+  SK_NF=2 SK_NOGUARD=1 sh $A/run.sh row gump45w_noguard s1-4-15 0 0 4551 1000000
+  SK_NF=2 SK_NOGUARD=1 sh $A/run.sh row gump45w_noguard s1-4-15 0 0 4552 1000000
+  SK_NOGUARD=1 SK_ONLY0=1 SK_RELEVANT=1 sh $A/run.sh row T45_L4_kept s1-4-15 4 0 4504 12000000
+  SK_NOGUARD=1 SK_ONLY0=1 SK_RELEVANT=1 sh $A/run.sh row T45_L5_kept s1-4-15 5 0 4505 12000000
   #   (the two _kept rows of rows.txt were made by an earlier build that counted the frozen hulls without replacing them;
   #    with SK_NOGUARD=1 the lifetimes are the same and the frozen column reads 0)
   # the density control: darts at eps = 1/4 (M = 256 on B = 1,024) from depth 1, 63 cells
-  SK_M=256 r D11_fair 11 1 3 11501 12000000 --fair; SK_M=256 r D11_mean 11 1 3 11502 12000000
+  SK_M=256 sh $A/run.sh row D11_fair 11 1 3 11501 12000000 --fair; SK_M=256 sh $A/run.sh row D11_mean 11 1 3 11502 12000000
   ;;
 *) echo "usage: see the head of run.sh" ;;
 esac
