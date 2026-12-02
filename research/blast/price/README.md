@@ -134,6 +134,13 @@ down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055)
   last line). `pkw.c`: the same bookkeeping as `pk.c` on the slab (both faces). Its ln τ: 9.9222 ± 0.0032 (4×4 torus,
   anchor 9.9251), 13.1623 ± 0.0092 ((1,4),(0,21), anchor 13.1622).
 - `fw.py`: everything else (header = the definitions). `run_hull.sh`, `run_wrap.sh`, `run_big.sh`, `run_tube.sh`: the rows.
+- Successor: `fx.py` (rule P, `pred`; Cramér roots, `roots`; the price of a fixed law, `vee`), `run_q2.sh`, `run_q3.sh`,
+  `run_q4.sh` (the queued rows, one process at a time). Validations re-run by the successor on the final sources:
+  `validate_nzd.py 1200` → VALIDATION PASSED (`research/scratch/blast/price/validate_nzd_1200_succ.txt`);
+  `validate_ffsw.py 1000 1,4,21 4,0,4:1` → VALIDATION PASSED (`…/validate_ffsw_1000_succ.txt`; the predecessor's own
+  run had passed too: `…/validate_ffsw_1000.txt`, last line); the lattices (1,4),(0,28), (6,0),(0,6) and (1,12),(0,28)
+  are validated in `run_q3.sh`/`run_q4.sh` (`…_q3.txt`, `…_q4.txt`). `pkr.c` adds only counting to `nzd.c` and checks
+  rim + inner = `observe()` every generation.
 
 ## The chain, exactly
 
