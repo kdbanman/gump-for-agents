@@ -6,6 +6,9 @@
     python3 game18.py check                               gamec against game2 on 12-cell segments, 3 densities, 6 steps
     python3 game18.py nec w K Tmax rho1 rho2              f0 = 1[some half empty]: lo, nec, hi for T = 1..Tmax
     python3 game18.py H w K T eps rho1 rho2               the largest H by deletion (game2.largest_H with this engine)
+    python3 game18.py star w K T lo hi iters rho1 rho2    eps*(T) = the least eps for which some H gives S(w/2, T, H, eps),
+                                                          by bisection on eps (the largest H for eps is a subset of the
+                                                          largest H for any larger eps, so each run starts from the last)
 """
 import os, sys, ctypes, subprocess, time
 import numpy as np
@@ -79,6 +82,27 @@ if __name__ == '__main__':
             m = game2.worst_given_half(C.G, V)
             print('T %2d  lo %.5f  nec %.5f  hi %.5f   (%.0f s)' % (T, V[1:].min(), m[1:].min(), V[1:].max(), time.time() - t0),
                   flush=True)
+    elif cmd == 'star':
+        w, K, T, lo, hi, iters = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]), int(sys.argv[7])
+        r1, r2 = float(sys.argv[8]), float(sys.argv[9])
+        C = CGame(w, K, game2.alive_table(r1, r2))
+        C.G.step = C.step
+        print('tube (1,%d), %d cells, u = %d, T = %d, rho = (%g, %g): bisection for eps*' % (K, C.n, w // 2, T, r1, r2), flush=True)
+        Hm, V, it = game2.largest_H(C.G, T, hi)
+        if not Hm.any():
+            print('no H at eps = %g: eps* > %g' % (hi, hi)); sys.exit()
+        best = (game2.worst_given_half(C.G, V)[Hm].max(), Hm)
+        print('eps %.4f: |H| = %d, achieved %.5f (%d iterations)' % (hi, Hm.sum(), best[0], it), flush=True)
+        for _ in range(iters):
+            mid = (lo + hi) / 2
+            H2, V2, it = game2.largest_H(C.G, T, mid, Hmask=best[1].copy())
+            if H2.any():
+                hi = mid; best = (game2.worst_given_half(C.G, V2)[H2].max(), H2)
+                print('eps %.4f: |H| = %d, achieved %.5f (%d iterations)' % (mid, H2.sum(), best[0], it), flush=True)
+            else:
+                lo = mid
+                print('eps %.4f: no H (%d iterations)' % (mid, it), flush=True)
+        print('eps* in (%.4f, %.5f]; H achieving %.5f: %s' % (lo, best[0], best[0], ','.join(str(i) for i in np.flatnonzero(best[1]))), flush=True)
     elif cmd == 'H':
         w, K, T, eps, r1, r2 = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7])
         C = CGame(w, K, game2.alive_table(r1, r2))

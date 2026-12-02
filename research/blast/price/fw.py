@@ -354,6 +354,16 @@ def cmd_hybrid(Rb, Rts):
         out = []
         for nm, (mm, vv) in (('H', (mH, vH)), ("H'", (mP, vP)), ('collapse', (mb, vb))):
             _, d = qsd1(gauss_kernel_f(mm, vv, A2)); out.append(f'{nm}: {-math.log(d):.4f} - offset = {-math.log(d) - off:.4f}')
+        # rule H2 (written after H was scored at 84 cells): thin rows transferred at equal POPULATION p, not equal density
+        pc = int(round(xc * A2)); Ab = Db['A']; K = np.zeros((A2 + 1, A2 + 1)); K[0, 0] = 1
+        for p in range(1, A2 + 1):
+            if p >= pc: K[p] = gfill(A2 * float(mt(p / A2)), A2 * float(vt(p / A2)), A2)
+            else: K[p] = gfill(Ab * float(mb(p / Ab)), Ab * float(vb(p / Ab)), A2)
+        _, d = qsd1(K); out.append(f'H2 (equal p below p_c = {pc}): {-math.log(d):.4f} - offset = {-math.log(d) - off:.4f}')
+        # H3: as H2, but the thin rows are the base face's MEASURED rows (not Gaussian), again at equal p
+        K3 = K.copy()
+        for p in range(1, min(pc, Ab)): K3[p] = 0; K3[p, :Ab + 1] = Kb[p]; K3[p] /= K3[p].sum()
+        _, d = qsd1(K3); out.append(f'H3 (measured rows below p_c): {-math.log(d):.4f}')
         print(f'   target R {Rt} A {A2}: x_c = {xc:.4f} (p = {xc * A2:.0f}); ratios at x_c: drift {rm:.4f}, variance {rv:.4f};  ' + ';  '.join(out), flush=True)
 
 
