@@ -122,14 +122,14 @@ at 63 cells (`falls/f63_d4b.sum`, seed 11042, current source) gives 0.878, 0.433
   −0.057 sd at lag 4, depth 4, z = −3.6, and +0.038 at lag 3, depths 4–5, z = +2.4; d = 5, 6 and 84 cells likewise).
   No drought, no glut.
 - Replaying the fall's own coins C(t−6..t−1) on 64 independent living states: fall rate / the same states' rate
-  with fresh coins = 1.01 ± 0.04 (45), 0.95 ± 0.07 (63), 1.09 ± 0.2 (84), 1.01, 1.00, 1.03, 0.99 (d = 5, 6). The
+  with fresh coins = 1.01 ± 0.04 (45), 0.95 ± 0.07 (63), 1.09 ± 0.19 (84), 1.01, 1.00, 1.03, 0.99 (d = 5, 6). The
   coins that made a fall do nothing to another state.
 - So the triggering coins are a pattern relative to the state, and the class "coins that trigger a fall" has no
-  state-independent probability. The prices that do exist, in nats: the fall itself, −ln(rate) = 5.36, 6.48, ≈ 7.5
-  at 45, 63, 84 cells (0.119, 0.103, ≈ 0.090 per face cell; slope ≈ 0.06 per cell); the coin sequence given the
-  state 6 generations before, −ln P(fall | X(t−6)) = 4.50, 5.55, ≈ 6.8 (0.100, 0.088, ≈ 0.081 per cell; slope
-  ≈ 0.06 per cell). Both are about 0.06 per cell of slope, a quarter to a third of gump's 0.21–0.23. [measured; 84-cell
-  values from 2,000 falls and a fall rate from the run's control replays: ± 0.15 in nats]
+  state-independent probability. The prices that do exist, in nats: the fall itself, −ln(rate) = 5.36, 6.48, 7.58
+  at 45, 63, 84 cells (0.119, 0.103, 0.090 per face cell; slope 0.062 and 0.052 per cell); the coin sequence given
+  the state 6 generations before, −ln P(fall | X(t−6)) = 4.50, 5.55, 6.81 (0.100, 0.088, 0.081 per cell; slope 0.058
+  and 0.060 per cell). Both are about 0.06 per cell of slope, a quarter of gump's 0.21–0.23. [measured; errors under
+  0.01 nats at 45 and 63 cells, about 0.1 at 84 for the second]
 
 ### A5. Falls and death: where the size dependence sits [measured]
 
@@ -150,7 +150,8 @@ at 63 cells (`falls/f63_d4b.sum`, seed 11042, current source) gives 0.878, 0.433
   is true for falls to ≤ 5 cells, which are nearly deaths already (q ≥ 0.11), and false for the fall seen at the
   start of a death.
 - The death's fall (largest one-generation drop in the last 25 generations): 26.2 → 13.8 (45 cells, 2,475 deaths),
-  35.9 → 19.0 (63, 308), a median 6–7 generations before death. Only 44% ± 1% (45) and 39% ± 3% (63) of deaths
+  35.9 → 19.0 (63, 308), on average 10 generations before death (among deaths that have a fall by my definition,
+  the last such fall comes a median 6–7 generations before death). Only 44% ± 1% (45) and 39% ± 3% (63) of deaths
   have a fall by my definition in their last 25 generations; mean F before death: 21.5 at lag 25 (P̄ 21.6), 20.3 at
   lag 14, 17.4 at 9, 11.4 at 5 (45 cells). At 45 cells the death's fall is no less predictable than any fall: when
   it is a fall by definition (996 of 2,475 deaths) redraws from 4 generations before reproduce it 0.29 ± 0.01 of the
