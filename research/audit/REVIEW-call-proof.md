@@ -58,10 +58,10 @@ t ≥ max(2k + 34, 42) the whole state is LINE and plain wire B carrying exactly
 one at unit lead(t)**, and one generation later the step of that. For k = 1, 2, 3 the train is exact at 36, 38, 40
 while the pair is still on the line; the whole state is "train + line at rest" from 42.
 
-What the section states and what its steps establish are the same theorem. Three readings that are *not* in it:
+What the section states and what its steps establish are the same theorem. Readings that are *not* in it:
 
-- "exact from 2k + 34 **and at no earlier generation**": measured (review: k ≤ 40; here k ≤ 128), and it follows
-  from the closed form of section 5; the review says it is not part of the theorem.
+- "exact from 2k + 34 **and at no earlier generation**": measured (review: k ≤ 40; here k = 1 .. 64, 80, 100, 128,
+  200, 333), and it follows from the closed form of section 5; the review says it is not part of the theorem.
 - a finite store wire (the cell with its caps), a seed at another unit of the line, k = 0, anything else on the
   wire: not covered. Every hypothesis is fixed except k.
 - **the phase is a hypothesis, and a necessary one.** Wire and line are two objects of period 2 that do not
@@ -92,7 +92,7 @@ two adjacent units. Hence two states that agree on units ≤ U (or ≥ U) agree 
 | fin | a finite capped run is the run of the infinite wire on its inner units | at every generation the four end units on each side are those of the standing capped object (D, E, F) | sound; needs also that those end units are plain infinite wire at both phases, which the text does not say: `base.py G` |
 | D | (b) for k ≤ 13 from 2k + 34 to 124; W(k): V_k(t) is a word over {7, b} on all units ≤ c + 5 at even t ≥ 44 | direct runs; A continues both for ever | re-derived, k ≤ 20 |
 | E | H(12): a path m(t), t ≥ 31, steps ≤ 1, m(t) ≤ m(t − 2) + 1, w + 3 ≤ m(31) ≤ w + 7, m(44) ≥ w + 3, lead + 2 ≤ m ≤ lead + 22 at even t ≥ 60, on which V_12(t) = τV_12(t − 2) on units m − 1 .. m + 1 | a search on V_12 to 124; after 124 the tape theorem | re-derived (my search finds another path; the review's own path also passes my test); the odd generations after 124 are not argued in the text: one line, section 7; checked to 160 |
-| glue | Y(t) = V_k(t) on units ≤ m + 1, τV_k(t − 2) on units ≥ m, is an orbit from 31 on | H(k); locality; τV_k(t − 2) is an orbit only for t − 2 ≥ 29 (e1 is forced at 29), which is why the path starts at 31 | sound (*read*): a unit ≤ m(t) has its neighbourhood in the left chart and is ≤ m(t + 1) + 1; a unit ≥ m(t) + 1 has it in the right chart and is ≥ m(t + 1). The overlap of two units (m, m + 1) is exactly what a three-unit neighbourhood and a seam step ≤ 1 need; H asks agreement on three units, one more than needed |
+| glue | Y(t) = V_k(t) on units ≤ m + 1, τV_k(t − 2) on units ≥ m, is an orbit from 31 on | H(k); locality; τV_k(t − 2) is an orbit only for t − 2 ≥ 29 (e1 is forced at 29), which is why the path starts at 31 | sound (*read*): a unit ≤ m(t) has its neighbourhood in the left chart and is ≤ m(t + 1) + 1; a unit ≥ m(t) + 1 has it in the right chart and is ≥ m(t + 1). The overlap of two units (m, m + 1) is exactly what a three-unit neighbourhood and a seam step ≤ 1 need; H asks agreement on three units, one more than the gluing or the passage to k + 1 uses |
 | start | Y(31) = V_{k+1}(31) | S; locality: V_k, V_{k+1} differ at 28 on units ≥ w + k, at 31 on units ≥ w + k − 3; e1 has reached units ≤ w + 1; beyond it both are the standing store, whose letters from unit w + 1 on are those of τS_k | sound. Needs w + 2 ≤ m(31) ≤ w + k − 5; the text asks w + 3 ≤ m(31) ≤ w + K0 − 5 |
 | H(k+1) | the same path serves V_{k+1} | m(t) ≤ m(t − 2) + 1 for t ≥ 33; for t = 31, 32 locality: needs m(31) ≤ w + k − 2 and m(32) ≤ w + k − 3 | sound |
 | (b), k+1 | at even t ≥ 2k + 36 both charts are trains (b at lead + 2j and at lead + 2 + 2j, j < k) and glue to k + 1 pulses | (b) for k at t and t − 2; the seam between lead − 1 and lead + 2k | sound (the path's bound lead + 2 .. lead + 22 is inside that range for k ≥ 12) |
@@ -200,9 +200,9 @@ The smallest base, above. The lemma the text does not cite (S) is true.
 
 ## 5 A second proof of (b), and the Lean files
 
-**The closed form.** `Gump/CallProof.lean` (read-only checkout `research/scratch/blast-wt3/research/blast/lean/`;
-nothing built, Lean is not installed here) proves (b) by an induction on **time**, not on k. With the crossing at
-unit 0, V_k(28 + 2n) is for 2 ≤ n ≤ k the word
+**The closed form** (the Lean session's, not this report's). `Gump/CallProof.lean` (read-only checkout
+`research/scratch/blast-wt3/research/blast/lean/`; nothing built, Lean is not installed here) proves (b) by an
+induction on **time**, not on k. With the crossing at unit 0, V_k(28 + 2n) is for 2 ≤ n ≤ k the word
 
     … 7 7 [b at 3 − n, 5 − n, .., n − 3, with 7 between]  f b 9  [d on n + 1 .. k]  f  7 7 …
                                                           (units n − 2, n − 1, n)       (unit k + 1)
@@ -229,10 +229,11 @@ even generation from 32, hence "at no earlier even generation than 2k + 34" (the
 
 **The Lean statement** (`Gump/Call.lean`, `CallLaw`; `call_law` in `Gump/CallUnionLocal.lean`): the same theorem.
 Same rule (`Gump/Basic.lean`: the twelve offsets, B45/S345); same wire (`storeAt k`: `d` = 13 on units 36 .. 35 + k,
-`f` = 15 on 36 + k, `7` elsewhere, on all of ℤ; unit = x / 2, floor); same line and CALL, both in the state of
-generation 0; same V_k (`run (storeAt k) t` for t < 29, e1 = (71, 2, −70) added to the state of generation 29, then
-run); (a) for every t with disjointness; (b) for every n ≥ k + 17 at t = 2n with lead c + 3 − (n − 14); k ≥ 1.
-`LineRest` is "Lf(2n) = line for n ≥ 21". Nothing in it about earlier generations, a finite wire or other seeds.
+`f` = 15 on 36 + k, `7` elsewhere, on all of ℤ; unit = x / 2 rounded down, as its lemma `unitOf_shiftPt` needs); same
+line and CALL, both in the state of generation 0, hence the same relative phase; same V_k (`run (storeAt k) t` for
+t < 29, e1 = (71, 2, −70) added to the state of generation 29, then run); (a) for every t with disjointness; (b) for
+every n ≥ k + 17 at t = 2n with lead c + 3 − (n − 14); k ≥ 1. `LineRest` is "Lf(2n) = line for n ≥ 21". Nothing in it
+about earlier generations, a finite wire or other seeds.
 
 **Is the Lean proof an independent check?** For (b), yes: a different induction (time, on an explicit front) with
 different finite facts (local windows; one start run), sharing with the review's proof only the rule's locality;
@@ -249,7 +250,7 @@ the files compile was not checked here (`research/audit/REVIEW-blast-lean.md`, s
    (`research/signals/push8/README.md`, section 1). Stated and proved in section 7; base `base.py S`.
 2. **Finite runs.** Add: the collar units are plain infinite wire at both phases (`base.py G`), so the glued
    configuration is a state of the infinite wire.
-3. **The seam after 124.** Add the odd generations: both charts are trains at even t ≥ 122 and agree on units
+3. **The seam after 124.** Add the odd generations: both charts are trains at every even t ≥ 60 and agree on units
    lead + 1 .. lead + 23, hence one generation later on lead + 2 .. lead + 22, which contains m − 1 .. m + 1 for
    m = lead + 3.
 4. **Statement.** Say that S_k is taken at its letter phase and LINE at the phase of the file, and that at the
@@ -351,15 +352,19 @@ the files compile was not checked here (`research/audit/REVIEW-blast-lean.md`, s
 > phases of `call9.json`, given the finite runs S, A to G, T2 and locality.
 >
 > **What is left.** (ii) The finite cell: that the left cap takes a train of any length. (iii) Other seed places and
-> the shortened lines: direct runs only. (iv) "At no earlier generation": measured to k = 128; it follows from the
-> closed form of V_k (`REVIEW-call-proof.md`, section 5).
+> the shortened lines: direct runs only. (iv) "At no earlier generation": measured (k = 1 .. 64 and five larger
+> counts to 333); it follows from the closed form of V_k (`REVIEW-call-proof.md`, section 5). (v) The other relative
+> phase of wire and line: nothing is released there (k = 1, 2, 3, 5, 8); no theorem.
 
 ## 8 Bearing on the owner's journal
 
-The entry of 2026-11-18 ("a memory": two pulses on a wire laid across the store "do the same without a hand
-(measured to 40 … under review)"): the count comes out exactly for every count, and the argument has now been read
-and rebuilt by a second agent. The closed form adds a picture the review did not have: the release is a three-unit
-front `f b 9` that walks through the stretch at pulse speed and leaves one pulse behind for every unit it passes.
+The entry of 2026-11-18 ("a memory"): "two pulses on a wire laid across it do the same without a hand (rebuilt by a
+reviewer and proved for every count, the proof not yet refereed; the pair itself is still made by a hand)". The
+proof is now refereed: it stands, the count comes out exactly for every count, and its finite facts were rebuilt
+with other code. Two things to add to that sentence. The call needs wire and line in step: laid one generation
+apart, the same pair passes and nothing comes out. And the Lean session's closed form, confirmed here by runs to
+k = 40, shows how the count leaves: a three-unit front `f b 9` walks through the stretch at pulse speed and leaves
+one pulse behind for every unit it passes.
 
 ## 9 Not checked
 
