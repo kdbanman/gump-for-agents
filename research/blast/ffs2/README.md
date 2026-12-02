@@ -538,6 +538,16 @@ death per 10 s.
    `collect.py research/scratch/blast/ffs2/tune13b_K8_i4_D6.txt` (scratch; the summary is quoted only here).
 3. The rest of that list (84-cell rows at d = 4, 5, 6 to ± 0.02, 108, 135, a fitted committor): see Part A's status.
 
+## Next steps (successor's view, in order)
+
+1. A d = 6 row at 108 cells with 80 replications (≈ 30 CPU-min; `RS_LOOK=5 sh research/blast/ffs2/row.sh r108_d6 15 6
+   42,39,…,3,0 SEED 10000 40 8000 10`, twice): is the +0.10 ± 0.04 of d = 4 at 108 cells real?
+2. The floor's share at 108 cells (every coin 0.02, RESTART as A7): does it stay at ≈ 0.010 per cell?
+3. A committor learnt from configurations (the other code's labelled pairs), used as RESTART's importance or as the
+   potential of the selection sampler (A9); no state-independent coin law can help (A6, A7).
+4. Theory: the deterministic four-layer shell over a dead floor carries ≈ 95% of the price; a supertransient escape
+   rate of that finite deterministic system is the object to explain.
+
 ## Forecasts scored, block 3 (Part A; `PREDICTIONS.md`, commit 16573a2)
 
 3.1 miss (lag 2 at 45 cells 0.953 ± 0.002, just above 0.95). 3.2 miss (0.582). 3.3 miss (ratio 41). 3.4 miss (lag 3
@@ -575,6 +585,9 @@ against 18.1797 ± 0.0197).
 - The stationarity hypothesis of `is`/`sel` beyond the agreement of the α = 0 rows with brute force (0.7 se at 45
   cells, 0.4 se at 63).
 - The literature on supertransients was cited from memory, not read today.
+- The 108-cell rows' tails: two seeds of 40 replications agree (23.462, 23.420), but single replications scatter by
+  0.37 and a heavy tail can bias such means upward; d = 6 at 108 cells only from 20 replications.
+- The floor's leverage at 108 cells; the coin-law scan at 84 cells beyond b = 0.02.
 
 ## Not checked (Part B)
 
