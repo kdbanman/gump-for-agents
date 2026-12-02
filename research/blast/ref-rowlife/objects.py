@@ -333,3 +333,45 @@ if __name__ == '__main__':
         free(kind, n, s, float(sys.argv[5]), float(sys.argv[6]))
     elif cmd == 'lean':
         lean(sys.argv[2])
+
+
+def outside(kind, n, samples=None, seed=5):
+    """Does oracle.step, from (x, coins) with everything else dead, make any cell alive OUTSIDE the real cells?
+    Classified by layer relative to the real cells (0: in-layer non-vessel cells; +: above; -: below)."""
+    V = Vessel(kind, n)
+    A, M = len(V.real), len(V.coin)
+    H = V.H
+    realsites = set().union(*V.rimg)
+    s0 = LAYER(V.real[0])
+    lay = np.zeros((H,) * 3, np.int64)
+    # layer of a torus site, taken from its nearest preimage: the strip lies within |layer - s0| <= 8
+    idx = np.indices((H,) * 3)
+    lay = (idx[0] + idx[1] + idx[2])
+    if samples is None:
+        pairs = itertools.product(range(2 ** A), range(2 ** M))
+    else:
+        rnd = random.Random(seed)
+        pairs = ((rnd.randrange(2 ** A), rnd.randrange(2 ** M)) for _ in range(samples))
+    from collections import Counter
+    cnt = Counter()
+    steps = 0
+    bad = 0
+    mask_real = np.zeros((H,) * 3, bool)
+    for q in realsites:
+        mask_real[q] = True
+    for x, w in pairs:
+        steps += 1
+        _, h, nxt = V.oracle_next(x, w)
+        out = nxt.astype(bool) & ~mask_real
+        if out.any():
+            bad += 1
+            for q in zip(*np.nonzero(out)):
+                d = (int(lay[q]) - s0) % H
+                d = d - H if d > H // 2 else d
+                cnt[d] += 1
+    print(f"{kind} n={n} H={H}: {steps} (x, coins) pairs {'exhaustive' if samples is None else 'random'}; "
+          f"steps with a live cell outside the real cells after oracle.step: {bad}; by layer offset {dict(cnt)}")
+
+
+if __name__ == '__main__' and sys.argv[1] == 'outside':
+    outside(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else None)

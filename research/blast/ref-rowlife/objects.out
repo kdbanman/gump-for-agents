@@ -23,3 +23,47 @@ line n=2 in the oracle's array torus H=4: site collisions 2; closed-form mismatc
 line n=3 H=12 A=3 M=9: exhaustive 4096 pairs, oracle.step vs closed form mismatches = 0
 line n=3: negative control (cell 0 reads a coin of cell 1) mismatches = 315 / 2000
 line n=3 in the oracle's array torus H=6: site collisions 0; closed-form mismatches 0 / 3000
+line n=4 H=16 A=4 M=12: exhaustive 65536 pairs, oracle.step vs closed form mismatches = 0
+line n=4: negative control (cell 0 reads a coin of cell 1) mismatches = 313 / 2000
+line n=4 in the oracle's array torus H=8: site collisions 0; closed-form mismatches 1553 / 3000
+line n=5 H=20 A=5 M=15: random 3000 pairs, oracle.step vs closed form mismatches = 0
+line n=5: negative control (cell 0 reads a coin of cell 1) mismatches = 326 / 2000
+line n=5 in the oracle's array torus H=10: site collisions 0; closed-form mismatches 0 / 3000
+line n=6 H=12 A=6 M=18: random 3000 pairs, oracle.step vs closed form mismatches = 0
+line n=6: negative control (cell 0 reads a coin of cell 1) mismatches = 315 / 2000
+line n=6 in the oracle's array torus H=12: site collisions 0; closed-form mismatches 0 / 3000
+line n=7 H=14 A=7 M=21: random 3000 pairs, oracle.step vs closed form mismatches = 0
+line n=7: negative control (cell 0 reads a coin of cell 1) mismatches = 331 / 2000
+line n=7 in the oracle's array torus H=14: site collisions 0; closed-form mismatches 0 / 3000
+line n=8 H=16 A=8 M=24: random 3000 pairs, oracle.step vs closed form mismatches = 0
+line n=8: negative control (cell 0 reads a coin of cell 1) mismatches = 303 / 2000
+line n=8 in the oracle's array torus H=16: site collisions 0; closed-form mismatches 0 / 3000
+line n=9 H=18 A=9 M=27: random 3000 pairs, oracle.step vs closed form mismatches = 0
+line n=9: negative control (cell 0 reads a coin of cell 1) mismatches = 307 / 2000
+line n=9 in the oracle's array torus H=18: site collisions 0; closed-form mismatches 0 / 3000
+line n=10 H=20 A=10 M=30: random 3000 pairs, oracle.step vs closed form mismatches = 0
+line n=10: negative control (cell 0 reads a coin of cell 1) mismatches = 321 / 2000
+line n=10 in the oracle's array torus H=20: site collisions 0; closed-form mismatches 0 / 3000
+line n=11 H=22 A=11 M=33: random 3000 pairs, oracle.step vs closed form mismatches = 0
+line n=11: negative control (cell 0 reads a coin of cell 1) mismatches = 321 / 2000
+line n=11 in the oracle's array torus H=22: site collisions 0; closed-form mismatches 0 / 3000
+line n=12 H=24 A=12 M=36: random 3000 pairs, oracle.step vs closed form mismatches = 0
+line n=12: negative control (cell 0 reads a coin of cell 1) mismatches = 279 / 2000
+line n=12 in the oracle's array torus H=24: site collisions 0; closed-form mismatches 0 / 3000
+row n=1 H=12 A=2 M=5: exhaustive 128 pairs, oracle.step vs closed form mismatches = 0
+row n=1: negative control (cell 0 reads a coin of cell 1) mismatches = 264 / 2000
+row n=2 H=12 A=4 M=10: exhaustive 16384 pairs, oracle.step vs closed form mismatches = 0
+row n=2: negative control (cell 0 reads a coin of cell 1) mismatches = 294 / 2000
+row n=2 in the oracle's array torus H=4: site collisions 0; closed-form mismatches 2611 / 3000
+row n=3 H=12 A=6 M=15: random 3000 pairs, oracle.step vs closed form mismatches = 0
+row n=3: negative control (cell 0 reads a coin of cell 1) mismatches = 322 / 2000
+row n=3 in the oracle's array torus H=6: site collisions 0; closed-form mismatches 0 / 3000
+row n=4 H=16 A=8 M=20: random 3000 pairs, oracle.step vs closed form mismatches = 0
+row n=4: negative control (cell 0 reads a coin of cell 1) mismatches = 321 / 2000
+row n=4 in the oracle's array torus H=8: site collisions 0; closed-form mismatches 0 / 3000
+row n=5 H=20 A=10 M=25: random 3000 pairs, oracle.step vs closed form mismatches = 0
+row n=5: negative control (cell 0 reads a coin of cell 1) mismatches = 328 / 2000
+row n=5 in the oracle's array torus H=10: site collisions 0; closed-form mismatches 0 / 3000
+row n=6 H=12 A=12 M=30: random 3000 pairs, oracle.step vs closed form mismatches = 0
+row n=6: negative control (cell 0 reads a coin of cell 1) mismatches = 288 / 2000
+row n=6 in the oracle's array torus H=12: site collisions 0; closed-form mismatches 0 / 3000
