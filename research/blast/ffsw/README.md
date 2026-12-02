@@ -552,17 +552,21 @@ below that, so the floor is a resolution, not a value.
 
 ## Not checked
 
-- Nothing above 84 cells by splitting or by q-paths (the 96-cell q-paths were stopped); none of the brief's open
-  numbers (120, 126, 132 cells, long tubes, wide faces beyond 126).
-- The q-paths are 300 deaths at 63 cells and 150 at 84 (one tube lattice), one seed each; the window k + 20 stands for
-  "before returning to the living state"; the 16-clone ladder's bound uses a binomial draw from the measured q with
-  that window, not a run of the ladder with its own look-ahead (a shorter look-ahead would lower q at the crossing's
-  partners and the bound further).
-- The perturbation table is 63 cells only; its "bias of a perturbing splitting" is a product of per-branching ratios,
-  not a run.
-- The coin-tilt importance sampler (Result 7): not tried, not even the coins' excess under a breath measured.
-- 45 cells; L = 6 beyond 63 cells; whether the four-layer excess grows with the face (84 cells: +0.077 ± 0.036, too
-  coarse).
+- None of the brief's open numbers (120, 126, 132 cells, long tubes, wide faces beyond 126). Splitting above 84
+  cells only on the 96- and 108-cell tubes, where its rows are biased as Result 1 explains; q-paths only up to 96 cells.
+- The q-paths are 300 deaths at 63 cells, 2 × 150 at 84, 100 (+ a second seed of 100, see "Running") at 96, one tube
+  lattice per size above 63; the window k + 20 stands for "before returning to the living state"; the caps of clone
+  ladders come from clones drawn on the stored death-path states, not from runs of those ladders (the 16-clone bust
+  ladder was implemented, `ffslook … LM LB`, but not run: one replication holding ten deaths' worth at 84 cells costs
+  about 40 core-minutes, and its cap per step computed is about 2).
+- The bound of Result 6 assumes crossings independent and Poisson (H1); not tested beyond its agreement with the
+  measured gains.
+- The perturbing-splitting bias (0.56–0.72 in the rate) is a product of per-branching ratios at 63 cells, not a run.
+- The coin-tilt idea is closed only for a uniform tilt; a tilt conditioned on the real layers was not considered.
+- The 96-cell splitting rows' remaining +0.19 ± 0.08 (Result 1) is unexplained.
+- 45 cells; L = 6 beyond 63 cells; whether the four-layer excess grows with the face (Result 2).
+- The loop² 9 reading (firewalls) rests on another code's firewall counts and lifetimes on other lattices of the same
+  girth; `dens` was not given a firewall test.
 - The band-hole spectrum is one lattice, two seeds; its rise beyond 75 cells (2 σ) and its girth dependence are open.
 - The fit of Result 4 uses the project's anchors as given, on tori of different twist; α is not established.
 - This program's gump at 63 cells is 13.1524 ± 0.0075, 1.3 errors below the anchor 13.1622; one of its two seeds
