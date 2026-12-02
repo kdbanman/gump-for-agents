@@ -394,6 +394,27 @@ k = 4: 0.075 against 0.062 nats per transplanted cell), and the two together car
 parts: the warning is spread over the whole face and is not localised at the rim or at a patch (the face's four
 sub-triangles' densities add nothing to a regression either: `feat.py`, set "regions").
 
+**How deep the noise takes part: shallow skins** (`runG.sh`: `TRIG_FSUB=1000 trig 9 d 3
+1:0.4280,2:0.4104,3:0.4145,4:0.4168,5:0.4168,6:0.4145 758d 200000 12 24`, d = 1, 2, 3; deaths 2,868, 3,622, 4,464;
+`data/trig/anat_sd45_d*.txt`). With the coins directly under the face's interior (d = 1: 3 coins in layer 1 at 45 cells,
+3 in layer 2) the coins before a death are NOT ordinary: in the last five generations the layer-1 coins are short by
+0.06-0.11 cells per event (z = -3.5 to -6.7; bias 0.428), the layer-2 coins by 0.03-0.08 (z down to -4.9), deeper coins
+nothing; D_prod = 0.033 nats. d = 2: the layer-2 coins short by 0.03-0.06 at lags 1-4 (z down to -4.4); D_prod 0.0035.
+d = 3: no mean shift (D_prod 0.0044), but the coins push their depth-2 readers the wrong way two generations before
+death (H = -0.145 per event, z = -5.6; at d = 4: nothing beyond 2.5). **[measured]** The noise takes part in a death
+only within two layers of the face, and even there it carries a few hundredths of a nat of the 10.0-10.4 the death
+costs (ln tau = 10.40, 10.17, 9.96 at d = 1, 2, 3, as in `density/README.md`).
+
+**A learnable committor? (pilot)** (`runG.sh`: `TRIG_LBITS=1 TRIG_NRP=3000 TRIG_KS=6,8,10 TRIG_OWNX=8 ... trig 9 4 3 $B45
+7591 120000 0 12`, 3,124 deaths at 45 cells with the bits of the face and layers 1-2; `OPENBLAS_NUM_THREADS=1 python3
+research/blast/ffs/pilot.py cp45.txt`, `data/trig/pilot45.txt`). Ridge regression of ln P(death at exactly step k | the
+state at t - k), cross-validated R^2: populations (4 features) 0.092, 0.248, 0.276 (k = 6, 8, 10); + every cell's bit
+of face, layer 1, layer 2 and the face's next-generation bits (193) 0.081, 0.241, 0.262; + products of all 426
+neighbouring pairs (619) 0.076, 0.234, 0.259. **[measured]** The part of the warning that the configuration carries
+beyond its counts (transplants: the face alone carries half of it) is invisible to linear and pairwise-local models:
+the committor is a strongly nonlinear function of the configuration. A splitting coordinate learnt this simply will
+not beat the population.
+
 **The crash inside a death** (brute deaths; `d63p_D.txt`, `dr63.txt`, `d45p.txt`; largest one-generation drop of the
 face in the last 24 generations): 63 cells, median 17 (quartiles 13-21; 352 deaths) and 16 (396), about 8-9
 generations before death, from a face of 37 (above the mean, 31); control windows: 11 (9-13) from 38. 45 cells: 12
@@ -427,6 +448,30 @@ the gain is at most exp(D(P_D^C||P)), the information the coins alone carry abou
 0.00, -0.01, -0.03 (45 cells), phi from about 400 lanes each (Poisson-noisy, 1.4 and 4.4 expected successes): no
 open-loop coin law over the last five generations gains more than about 8% for a fall. For deaths over 24 generations
 this information was not measured (P(D) is too small for `oth_own`).
+
+*Coins alone before deaths* (`runG.sh`: `TRIG_NRP=1500 TRIG_KS=4,8,12,16,24 TRIG_FULLV=0 TRIG_CTRL=0 trig 9 4 3 $B45 7571
+60000 0 24`, `data/trig/ca45.txt`): the dying lane's coins of its last k generations imposed on its ~470 eligible
+independent living lanes kill them at exactly step k 21, 46, 44, 40, 44 times (k = 4, 8, 12, 16, 24; about 705,000
+trials each) against 20, 38, 48, 37, 30 with fresh coins on the same lanes (and 38.6 expected from P(D) = 5.46e-5;
+step 4 is too early for a typical state): ratios 1.05, 1.21, 0.92, 1.08, 1.47, pooled over k >= 8 1.14 +- 0.12. So the
+coins of a death's last 24 generations carry at most a chi-square of about 0.3 about it (2 errors): no open-loop coin
+law gains more than about 1.3 for a death either.
+
+*Check by simulation* (`isd.c`; `runG.sh`: `isd 9 4 3 $B45 SEED 10 4000 8 12 10 DELTA4 DELTA5`, 10 replications of
+4,000 trials each, deaths at exactly step 12 of a trial started from the basin; `python3 research/blast/ffs/isan.py
+is45_*.txt`; `data/trig/isd45.txt`):
+
+| tilt of the depth-4 and depth-5 coins in the last 10 of 12 steps | estimate of P(death at exactly 12) | from untilted | scoring lanes | gain |
+|---|---|---|---|---|
+| none | 5.51e-5 +- 0.25e-5 | | 1,045 | 1 |
+| -0.05, -0.05 | 5.25e-5 +- 0.36e-5 | -0.6 errors | 1,048 | 0.28 |
+| +0.05, +0.05 | 5.25e-5 +- 0.44e-5 | -0.5 | 966 | 0.13 |
+| -0.10, 0 | 4.53e-5 +- 0.52e-5 | -1.7 | 1,026 | 0.08 |
+| 0, -0.10 | 4.45e-5 +- 0.47e-5 | -2.0 | 1,037 | 0.10 |
+
+**[measured]** Unbiased within errors (the basin's own death rate is 5.39e-5), and every tilt loses (gain 0.08-0.28):
+the tilts do not even change how often the face dies (1,026-1,048 scoring lanes against 1,045; 966 for +0.05), they
+only spread the weights.
 
 *Beyond product laws.* A tilt may depend on the state (a feedback law q_is = q(X_s); its likelihood ratio is just as
 exact). The natural feature, the coin's push on its readers, carries nothing: E[H | death] is zero at every lag (above),
@@ -476,6 +521,11 @@ Block 5: 26 **false** as stated (every |z| < 3.5 held, but D_prod = 0.004 +- 0.0
 0.002; both are consistent with zero: the threshold was tighter than the samples could resolve). 27 true (0.8-1.1).
 28 **false** (0.13 at 84 cells, 0.088 at 108); its second part true (0.26, 0.18, 0.13, 0.088).
 Block 7: 30 **false**, 31 **false** (the interior carries more, also per cell).
+Block 9: 34 true (largest deviation 2.0 combined errors), 35 true (gain 0.08-0.28). Block 10: 37 **false** (d = 1
+shows |z| up to 6.7 but D_prod = 0.033 < 0.05; d = 2's D_prod is 0.0035), 38 true (0.0044). 36 (block 8's addendum)
+**false as stated**: against P(D) the ratio at k = 4 is 0.54 (a typical state cannot die in 4 steps; fresh coins on
+the same lanes give 0.52), within [0.7, 1.4] at k = 8-24 except 1.47... no: 1.15 at k = 24 against P(D); all ratios
+against fresh coins on the same lanes lie in 0.9-1.5.
 Block 6: 29 true in all three parts (face + layer 1: 0.63-0.66 of L; depths 0-3: 0.83-0.87; depths >= 2: ~0).
 
 ## State and next steps (successor; written at 06:05 UTC)
