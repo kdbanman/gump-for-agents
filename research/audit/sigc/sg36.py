@@ -575,7 +575,7 @@ def main():
         sigs = sys.argv[4].split(',') if len(sys.argv) > 4 else ['E', 'N1', 'EE', 'U']
         classify_all(sys.argv[2], G, sigs)
     elif mode == 'late':
-        late(sys.argv[2], int(sys.argv[3]), *(sys.argv[4:5]))
+        late(sys.argv[2], int(sys.argv[3]), *(sys.argv[4:6]))
     elif mode == 'c37':
         c37(sys.argv[2], *(sys.argv[3:4]))
     elif mode == 'clock':

@@ -28,11 +28,11 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 | d = 2 | +0.342 ± 0.008 / +0.694 ± 0.029 | {D:A9_d2} / {D:A11_d2} | **stands** |
 | d = 3 | +0.169 ± 0.008 / +0.295 ± 0.023 | A: {D:A9_d3} / {D:A11_d3}; 8: {D8:S9_d3} / {D8:S11_d3} / {D8:S13_d3} | **stands**; 84 cells is new |
 | d = 4: "gump's lifetime" | +0.004 ± 0.007 / +0.016 ± 0.012 | A: {D:A9_d4} / {D:A11_d4} / {D:A13_d4}; 8: {D8:B9_d4} / {D8:B11_d4} / {D8:B13_d4} | **the rows stand, the reading does not**: an excess their errors hid, resolved here and growing with the face |
-| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | A: {D:A11_d5} / {D:A13_d5}; 8: {D8:B11_d5} / {D8:B13_d5} | not resolved from zero at 63 or 84 cells |
-| bias ± 0.01 at d = 4 changes nothing | 45: +0.003, +0.001 ± 0.004; 63 (+0.01): +0.019 ± 0.021 | 45: {D:A9_d4m}, {D:A9_d4p}; 63: {D:A11_d4m}, {D:A11_d4p} | **stands** at ± 0.01; not at ± 0.05 (below) |
+| d = 5 | 63 cells: +0.027 ± 0.021 (A), −0.012 ± 0.020 (B) | 63 cells: {D:A11_d5} (A), {D8:B11_d5} (8); 84 cells: {D8:B13_d5} (8) | not resolved from zero at 63 or 84 cells |
+| bias ± 0.01 at d = 4 changes nothing | 45: +0.003, +0.001 ± 0.004; 63 (+0.01): +0.019 ± 0.021 | 45: {D:A9_d4m}, {D:A9_d4p}; 63: not run | **stands** at ± 0.01; not at ± 0.05 (below) |
 | death "from one cell" at d = 4 is gump's | 0.771 / 0.770 against 0.772 / 0.769 | {P1:A9_d4} / {P1:A11_d4} against {P1:gump_R9} / {P1:gump_R11} | **stands** to ± 0.005 |
 | the wrapped face agrees | +0.003 ± 0.005 / +0.029 ± 0.023 | {D:T45_L4} / {D:T63_L4} | **does not stand**: their 45-cell reference holds settled hulls that never die |
-| reading: "a finite Markov chain per face" (the face and three layers over a bath) | conjectured | with the rim in the bath too: {D:F9_d4} / {D:F11_d4} / {D:F13_d4} | **does not stand** as worded; what d = 4 keeps is the whole surface of the hull, four layers deep |
+| reading: "a finite Markov chain per face" (the face and three layers over a bath) | conjectured | with the rim in the bath too: {D:F9_d4} / {D:F11_d4} (45 / 63 cells) | **does not stand** as worded; what d = 4 keeps is the whole surface of the hull, four layers deep |
 | density control (darts, ε = 1/4, d = 1, 63 cells): fair / matched | +0.678 ± 0.016, +0.653 ± 0.020 / +0.532 ± 0.011, +0.535 ± 0.026 | {D:D11_fair} / {D:D11_mean} | **stands** |
 
 **The answer to "threshold or slow decay": a decay, steep in depth and growing with the face** [measured]. With
@@ -145,7 +145,6 @@ below, with the Δ against the independent control beside it where it matters. S
 | **8, d = 5** [B13_d5] | 36 | {N8:B13_d5} | {L8:B13_d5} | **{D8:B13_d5}** | {DI8:B13_d5} |
 | 8, d = 6 [B13_d6] | 6 | {N8:B13_d6} | {L8:B13_d6} | {D8:B13_d6} | {DI8:B13_d6} |
 | **A, d = 4** [A13_d4] | 234 | {N:A13_d4} | {L:A13_d4} | **{D:A13_d4}** | {DI:A13_d4} |
-| the face and three layers over a bath, F [F13_d4] | 1,020 | {N:F13_d4} | {L:F13_d4} | {D:F13_d4} | {DI:F13_d4} |
 
 Seeds: B13_d4 χ² {CHI8:B13_d4}, B13_d5 {CHI8:B13_d5}, A13_d4 {CHI:A13_d4}, gump {CHI8:gump_R13}. Hazard by the hull's age
 (bins from 3 × 10⁴ generations up, ratio to the pooled rate), B13_d4: {HAZ:B13_d4}; B13_d5: {HAZ:B13_d5}. No control
@@ -179,14 +178,14 @@ coin code: against this directory's gump rows alone it reads {DD8:B13_d6|gump_R1
 
 ## 4. The coins' bias at d = 4 [measured]
 
-| column A, d = 4 | 45 cells | 63 cells |
-|---|---|---|
-| gump's density (0.4145 to 0.4168) | {D:A9_d4} | {D:A11_d4} |
-| every bias − 0.01 [A9_d4m, A11_d4m] | {D:A9_d4m} | {D:A11_d4m} |
-| every bias + 0.01 [A9_d4p, A11_d4p] | {D:A9_d4p} | {D:A11_d4p} |
-| every bias − 0.05 [A9_d4m5] | {D:A9_d4m5} | |
-| every bias + 0.05 [A9_d4p5] | {D:A9_d4p5} | |
-| fair coins, 0.5 [A9_d4f, A11_d4f] | {D:A9_d4f} | {D:A11_d4f} |
+| column A, d = 4, 45 cells (27 coins) | Δ | deaths | against the row at gump's density |
+|---|---|---:|---|
+| gump's density (0.4145 to 0.4168) [A9_d4] | {D:A9_d4} | {N:A9_d4} | |
+| every bias − 0.01 [A9_d4m] | {D:A9_d4m} | {N:A9_d4m} | {DD:A9_d4m|A9_d4} |
+| every bias + 0.01 [A9_d4p] | {D:A9_d4p} | {N:A9_d4p} | {DD:A9_d4p|A9_d4} |
+| every bias − 0.05 [A9_d4m5] | {D:A9_d4m5} | {N:A9_d4m5} | {DD:A9_d4m5|A9_d4} |
+| every bias + 0.05 [A9_d4p5] | {D:A9_d4p5} | {N:A9_d4p5} | {DD:A9_d4p5|A9_d4} |
+| fair coins, 0.5 [A9_d4f] | {D:A9_d4f} | {N:A9_d4f} | {DD:A9_d4f|A9_d4} |
 
 Their claim (± 0.01 changes nothing measurable) stands. The bath's density is not irrelevant, though: see the rows
 at ± 0.05 and at 0.5.
@@ -253,11 +252,11 @@ this directory's short gump row only (79 deaths of face 0) and says nothing.
    And the claim's reading taken literally, **the watched face and d − 1 layers under it real, every other cell of
    the hull a fresh coin at its own gump density, only the watched face looked at** ("F" rows; `SK_ONLY0=1`):
 
-   | F, real layers | 45 cells | 63 cells | 84 cells |
-   |---|---|---|---|
-   | 3 [F9_d3] | {D:F9_d3} | | |
-   | 4 [F9_d4, F11_d4, F13_d4] | {D:F9_d4} | {D:F11_d4} | {D:F13_d4} |
-   | 5 [F9_d5, F11_d5, F13_d5] | {D:F9_d5} | {D:F11_d5} | {D:F13_d5} |
+   | F, real layers | 45 cells | 63 cells |
+   |---|---|---|
+   | 3 [F9_d3] | {D:F9_d3} | |
+   | 4 [F9_d4, F11_d4] | {D:F9_d4} | {D:F11_d4} |
+   | 5 [F9_d5, F11_d5] | {D:F9_d5} | {D:F11_d5} |
 
    **A face and three layers under it over a memoryless bath does not have gump's lifetime**: it lives 5% (45 cells)
    and 9% (63 cells) longer, as soon as the bath also replaces what lies beside and beyond the face's own rim. The
@@ -283,7 +282,7 @@ against the oracle on a covering torus):
 | 45 cells, L = 6, L = 7: Δ | {D:T45_L6}, {D:T45_L7} | | |
 | 63 cells, gump: ln τ | {L8:gump_Rs1-4-21} ({SET:gump_Rs1-4-21} settled) | | 13.159 ± 0.013 |
 | **63 cells, L = 4: Δ** | **{D:T63_L4}** | | +0.029 ± 0.023 |
-| 63 cells, L = 5, L = 7: Δ | {D:T63_L5}, {D:T63_L7} | | −0.002 ± 0.023 (L = 5) |
+| 63 cells, L = 5: Δ | {D:T63_L5} | | −0.002 ± 0.023 |
 
 - **`slab.c` has no guard against settled hulls** [read: no such code in it; measured: the column in the middle].
   On the 45-cell slab a hull settles (three dead layers cut a face off, T3, and the face freezes in a still life or

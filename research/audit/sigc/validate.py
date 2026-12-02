@@ -9,8 +9,9 @@
     python3 validate.py gun       gun 723 on 50 units of train, E put on at generation 1: the open tube against
                                   oracle.step on a rectangular array where nothing wraps (margins asserted dead), 110
                                   generations, every cell
-    python3 validate.py line [G]  the line gun 723 + 80 units + end 70 with E alone, G generations (default 700: the
-                                  onset and more than one period of the clock), the same way
+    python3 validate.py line [G [N]]
+                                  the line gun 723 + N units (default 80) + end 70 with E alone, G generations (default
+                                  700: the onset and more than one period of the clock at N = 80), the same way
     python3 validate.py linewrong the line again with the rule S34 in my stepper: must be noticed
 
 oracle.step is called unchanged.  For the rectangular array its masks are built as oracle.masks builds them (parity of
@@ -135,12 +136,12 @@ def gun():
     return compare(tb, cells, {1: [T.tr(c, -18) for c in E]}, 110, label=f'gun {i} on the train of units -50..5, E at unit -18 at generation 1')
 
 
-def line(G=700, rule=T.GUMP):
+def line(G=700, rule=T.GUMP, N=80):
     i, cap = objs.guns34()[0]
     E = objs.kinds5f()['E']
-    tb = T.Tube(-8, 100)
-    cells = objs.line(cap, 80)
-    return compare(tb, cells, {1: [T.tr(c, 32) for c in E]}, G, rule, label=f'line: gun {i}, 80 units, end 70, E alone at unit 32' + ('' if rule == T.GUMP else ' WITH THE RULE B45/S34'))
+    tb = T.Tube(-8, N + 20)
+    cells = objs.line(cap, N)
+    return compare(tb, cells, {1: [T.tr(c, 32) for c in E]}, G, rule, label=f'line: gun {i}, {N} units, end 70, E alone at unit 32' + ('' if rule == T.GUMP else ' WITH THE RULE B45/S34'))
 
 
 if __name__ == '__main__':
@@ -152,6 +153,6 @@ if __name__ == '__main__':
     elif mode == 'gun':
         sys.exit(0 if gun() is None else 1)
     elif mode == 'line':
-        sys.exit(0 if line(int(sys.argv[2]) if len(sys.argv) > 2 else 700) is None else 1)
+        sys.exit(0 if line(int(sys.argv[2]) if len(sys.argv) > 2 else 700, N=int(sys.argv[3]) if len(sys.argv) > 3 else 80) is None else 1)
     elif mode == 'linewrong':
         sys.exit(0 if line(60, (0x30, 0x18)) is not None else 1)
