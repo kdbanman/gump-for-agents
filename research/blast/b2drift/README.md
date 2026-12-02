@@ -68,15 +68,23 @@ fronts are pushed back round the tube; κ* is at most any other local price, sin
 with ln τ ≈ κ*·length − ln(length) + C if holes start anywhere. κ* is measured in runs of 160 generations by cloning,
 with no lifetime observed. `sh run_sweep.sh` (25 min), outputs under `research/scratch/blast/b2drift/`:
 
-| tube | cells per unit of length | root if increments were independent (lag 1) | cloned κ* | slope of ln τ per unit of length, rigour's largest sizes (`rigour/data/mc.csv`) |
+| tube | cells per unit of length | root if increments were independent (lag 1) | cloned κ* (`data_clone.txt`) | slope of ln τ per unit of length |
 |---|---|---|---|---|
-| (1,1),(0,D) | 3 | 0.624 | 0.699 ± 0.026 | 0.694, 0.680, 0.674 at D = 12→13, 13→14, 14→16 (falling); "starve" branch 0.585 |
-| (1,0),(0,D) | 3 | 0.127 | 0.059 ± 0.004 | 0.25, 0.22, 0.17 at D = 7→8, 8→10, 10→12 (falling); own long tubes: PENDING10 |
-| (2,0),(0,D) | 6 | 1.56 | PENDING20 | 1.60, 1.67, 1.58, 1.51 ± 0.03, 1.21 ± 0.13 at D = 3→4 … 7→8 |
-| (3,0),(0,D) | 9 | 3.0 | PENDING30 | 2.22 ± 0.02, 2.34 ± 0.07 at D = 3→4, 4→5 |
+| (1,1),(0,D) | 3 | 0.624 | 0.699 ± 0.026 | 0.694, 0.680, 0.674 at D = 12→13, 13→14, 14→16 (rigour's `mc.csv`; falling); "starve" branch 0.585 |
+| (2,0),(0,D) | 6 | 1.56 | 1.552 ± 0.042 | 1.60, 1.67, 1.58, 1.51 ± 0.03, 1.21 ± 0.13 at D = 3→4 … 7→8 (rigour) |
+| (3,0),(0,D) | 9 | 3.0 | none found: Λ < 0 up to κ = 2.9 (−0.25 ± 0.05) | 2.22 ± 0.02, 2.34 ± 0.07 at D = 3→4, 4→5 (rigour) |
+| (1,0),(0,D) | 3 | 0.127 | 0.059 ± 0.004 | 0.194, 0.143, 0.119, 0.101, 0.084, 0.074 ± 0.004, 0.062 ± 0.003 at D = 8→12 … 40→56 (`data_life_10.txt`, own runs) |
 
+Reading [measured]: on the two thin tubes that carry a full living phase, (1,1) and (2,0), the cloned root is within
+4% of the measured slope, with nothing fitted. On (3,0) the measured price (2.2–2.3) is BELOW every root the
+cloning can see: there the exponential moment must diverge first, i.e. the front retreats by die-backs of any size
+at the "flash" rate, which 1500 replicas never sample; the conjecture then only says "price = rate of the die-back
+tail" and is untested. So in the surrogate thin tubes are sweep-limited and girth ≥ 3 (and wide faces) flash-limited.
+On the girth-one tube the slope reaches the cloned 0.059 at D = 40→56 but is still falling (it fits 0.03 + 1.6/D),
+and the living density falls with length (0.36 → 0.27): that tube has no full living phase, the test is void.
 Errors of the cloned roots are from blocks of 20 generations; the weights exp(κ·die-back) are heavy-tailed near the
-root, so the roots may be biased upward by die-backs too rare to be sampled.
+root, so every cloned Λ is biased downward and every root upward by die-backs too rare to be sampled.
+`life.py` reproduces rigour's ln τ of (1,0),(0,8): 5.539 ± 0.005 against 5.529; of (1,0),(0,12): 6.313 against 6.308.
 
 Front of the tube (1,1) (`python3 sweep.py tube 1 1 420 300 3000 2`): speed 0.354 units of length a generation,
 variance 0.396; the Gaussian value 2v/D = 1.78 is three times too large because the front dies back in jumps:
@@ -129,7 +137,8 @@ enters only through a quantity that can be bounded (none found).
 
 ## Files
 
-`kern.py` (exact table, graph, stepper; `python3 kern.py check` prints ALL OK: graph = `rigour/geom.py` on 8 tori,
+`sweep.py` (front statistics, cloning), `life.py` (Fleming–Viot lifetimes), `run_sweep.sh`, `data_clone.txt`,
+`data_life_10.txt`, `data_front.txt`; `kern.py` (exact table, graph, stepper; `python3 kern.py check` prints ALL OK: graph = `rigour/geom.py` on 8 tori,
 stepper counts = graph with a negative control, dense kernel = `rigour/dense.py` to 1e-15, ln τ = 2.6946266059 and
 3.9818365883), `peel.py`, `n1check.py`, `checks.py`, `percheck.py`, `front.py`, `run_drop.sh`, `droptab.py`,
 `PROOF.md`, `PREDICTIONS.md`, `data_*.txt`.
@@ -141,5 +150,7 @@ stepper counts = graph with a negative control, dense kernel = `rigour/dense.py`
 - N2 and N3 only for the covers (nH,nK),(0,nD); constants of R not optimised; nothing in Lean.
 - The Monte Carlo used numpy's generator, one seed per row; errors are binomial; no adversarial search over
   outsides or block states was run, so the table is not evidence about the worst case.
+- Sweep price: one seed per cloning run, 1500–3000 replicas, 120 tilted generations; no error model for the
+  heavy-tail bias; the die-back tail of (3,0) was not measured; wide fronts were not cloned; nothing on gump.
 - The stepper is validated against `rigour/geom.py` and `rigour/dense.py` (the surrogate's own references), not
   against `reference/oracle.py`: the surrogate is not gump.

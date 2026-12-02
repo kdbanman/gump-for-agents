@@ -199,7 +199,10 @@ boundary whose position (per unit of its length) is r_t, exp(−κ·area) is a s
 the positive root of Λ(κ) = lim_t (1/t) ln E exp(−κ(r_t − r_0)): the Cramér–Lundberg exponent of the boundary.
 Dying by a hole whose boundary is pushed back costs κ* per unit of area, and κ* is at most the price of any other
 local route, because the boundary can retreat by that route. So the conjecture is: **ln τ / (area) → κ***, for a
-tube the root of its own front, for wide faces the root of a long front. Nothing in this paragraph is proved;
+tube the root of its own front, for wide faces the root of a long front (Λ = +∞ beyond the rate of the front's
+die-back tail, so κ* is at most the "flash" price). Measured: cloned κ* = 0.699 ± 0.026 and 1.552 ± 0.042 per unit
+of length on the tubes (1,1) and (2,0) against slopes of ln τ of 0.674–0.694 and 1.51–1.60; on (3,0) the price is
+set by the die-back tail and the cloning sees no root (README). Nothing in this paragraph is proved;
 the worst-case states (a "living" region that is not viable) are exactly what a proof must exclude, as in S.
 
 ## 6. Theorem R: the area law reduces to one finite statement [proved, given the planar fact (PF) below]

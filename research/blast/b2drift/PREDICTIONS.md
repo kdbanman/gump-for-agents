@@ -61,3 +61,10 @@ P9 MISS on both counts: 2v/(3D) = 0.83 and 0.65 per cell at 8 and 16 unit cells 
 not the root; it was the wrong quantity to forecast).
 P10 MISS by 0.02: cloned κ* of (1,1) = 0.699 ± 0.026 (interval [0.58, 0.68]); the tube's own slope is 0.674–0.694.
 P13 MISS: cloned κ* of (1,0) = 0.059 ± 0.004 (interval [0.10, 0.17]); the lag-1 root 0.127 is twice too large there.
+
+Scored 05:45 UTC (`sh run_sweep.sh`; `data_clone.txt`, `data_life_10.txt`):
+P11 HIT: cloned κ* of (2,0) = 1.552 ± 0.042 (interval [1.40, 1.65]; rigour's slopes 1.51–1.67).
+P12 MISS: no root of the cloned Λ below 2.9 on (3,0) (Λ(2.9) = −0.25 ± 0.05), while the measured price is 2.2–2.3:
+the estimator cannot see die-backs at the flash rate; the forecast assumed it could.
+P13 (again): the girth-one tube's own slope is 0.062 ± 0.003 at D = 40→56 and still falling: void test, not a hit.
+Record of the day: 6 hits (P1–P4, P8 weakly, P11), 6 misses (P6, P7, P9, P10 by 0.02, P12, P13), 1 undecided (P5).

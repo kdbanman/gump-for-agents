@@ -1,0 +1,8 @@
+torus (1,0),(0,8): 24 cells, deaths 47177 in 12000000 replica-generations: ln tau = 5.5388 +- 0.0046, density 0.3640
+torus (1,0),(0,12): 36 cells, deaths 21748 in 12000000 replica-generations: ln tau = 6.3131 +- 0.0068, density 0.3355
+torus (1,0),(0,16): 48 cells, deaths 12277 in 12000000 replica-generations: ln tau = 6.8849 +- 0.0090, density 0.3175
+torus (1,0),(0,20): 60 cells, deaths 7634 in 12000000 replica-generations: ln tau = 7.3600 +- 0.0114, density 0.3047
+torus (1,0),(0,24): 72 cells, deaths 5103 in 12000000 replica-generations: ln tau = 7.7628 +- 0.0140, density 0.2965
+torus (1,0),(0,32): 96 cells, deaths 2597 in 12000000 replica-generations: ln tau = 8.4383 +- 0.0196, density 0.2844
+torus (1,0),(0,40): 120 cells, deaths 1439 in 12000000 replica-generations: ln tau = 9.0287 +- 0.0264, density 0.2772
+torus (1,0),(0,56): 168 cells, deaths 536 in 12000000 replica-generations: ln tau = 10.0163 +- 0.0432, density 0.2690
