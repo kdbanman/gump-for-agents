@@ -2100,6 +2100,24 @@ theorem lntau_row {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ �
 - **Meant to be:** PROOF.md Theorem 2: if ε̃ ≤ 1/5 then for every even L ≥ 4, L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(R_L) ≤ L·ln(1/β).
 - **Difference:** **Same statement**, for every quasi-stationary law of the row killed at its death, L = 2N ≥ 4, with 0 ≤ ρ1, ρ2 < 1 and q > 0, plus existence of a dominant law; ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²). Realisation: the one-period quotient by (2N, −2N, 0) (the paper's own check used the oracle's torus H = L).
 
+### `fullR_to_all` (`mathlib/GumpMath/RowLifeKagomeUnique.lean`)
+
+```lean
+theorem fullR_to_all {ρ1 ρ2 : ℚ} (h1 : 0 < ρ1) (h1' : ρ1 < 1) (h2 : 0 < ρ2) (h2' : ρ2 < 1) (y : StR N) : 0 < (row N).P (biasR ρ1 ρ2) (fullR N) y
+```
+
+- **Meant to be:** PROOF.md §6, Lemma 5 (a) for the row: from the full row a cell is alive next iff one of its three coins is; for a pair of one cube all four patterns have positive probability.
+- **Difference:** Same: every state of the row has positive one-step probability from the full row, 0 < ρ1, ρ2 < 1.
+
+### `row_qsd_unique` (`mathlib/GumpMath/RowLifeKagomeUnique.lean`)
+
+```lean
+theorem row_qsd_unique {ρ1 ρ2 : ℚ} (h1 : 0 < ρ1) (h1' : ρ1 < 1) (h2 : 0 < ρ2) (h2' : ρ2 < 1) : ∃ μ lam, ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1.le h2.le) (biasR_le_one h1'.le h2'.le)).IsQSD μ lam ∧ 0 < lam ∧ (∀ x, 0 < μ x) ∧ ∀ ν lam', ((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1.le h2.le) (biasR_le_one h1'.le h2'.le)).IsQSD ν lam' → ν = μ ∧ lam' = lam
+```
+
+- **Meant to be:** PROOF.md §4 and §6: the quasi-stationary law of the row is unique.
+- **Difference:** Same, for 0 < ρ1, ρ2 < 1, positive on every living state.
+
 ## The skin chain: gump's own rule over fresh coins (BRIEF-2026-12-02 item 1; mathlib/GumpMath/SkinDef.lean, SkinChain.lean, SkinRate.lean)
 
 ### `weight_cylinder` (`mathlib/GumpMath/SkinDef.lean`)

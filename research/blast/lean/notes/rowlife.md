@@ -26,7 +26,7 @@ space: an induction over time on families of gaps, §2) and on the way proves th
 (ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4)).
 
 Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
-`[propext, Classical.choice, Quot.sound]` for 58 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
+`[propext, Classical.choice, Quot.sound]` for 60 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
 Labels: **[proved]** = kernel-checked Lean theorem. Not refereed.
 
 ## 1. The object (`RowLifeDef.lean`)
@@ -147,7 +147,7 @@ ln τ ≥ (ln(1/(2ε)) − η)·L for all L ≥ L₀ and every quasi-stationary 
 `full_to_all` (Lemma 5 (a)) and `line_qsd_unique`: for 0 < ρ1, ρ2 < 1 the line killed at its death has exactly one
 quasi-stationary law, positive on every living state **[proved]** (through `KilledChain.one_class`, with `reach_full`
 for Lemma 5 (b); λ > 0 for every law because all coins heads keeps a live cell). So τ in `lntau_paper` is a single
-number. For the row, uniqueness is not written (the same three lemmas would do).
+number. The same for the row: `fullR_to_all`, `row_qsd_unique` (`RowLifeKagomeUnique.lean`) **[proved]**.
 
 ## 4. Theorem 2: the kagome row over gump's real shared coins (`RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`)
 

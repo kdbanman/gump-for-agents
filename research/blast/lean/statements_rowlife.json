@@ -256,6 +256,16 @@
     "lntau_row",
     "PROOF.md Theorem 2: if ε̃ ≤ 1/5 then for every even L ≥ 4, L·ln(1/(2ε̃)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(R_L) ≤ L·ln(1/β).",
     "**Same statement**, for every quasi-stationary law of the row killed at its death, L = 2N ≥ 4, with 0 ≤ ρ1, ρ2 < 1 and q > 0, plus existence of a dominant law; ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²). Realisation: the one-period quotient by (2N, −2N, 0) (the paper's own check used the oracle's torus H = L)."
+   ],
+   [
+    "fullR_to_all",
+    "PROOF.md §6, Lemma 5 (a) for the row: from the full row a cell is alive next iff one of its three coins is; for a pair of one cube all four patterns have positive probability.",
+    "Same: every state of the row has positive one-step probability from the full row, 0 < ρ1, ρ2 < 1."
+   ],
+   [
+    "row_qsd_unique",
+    "PROOF.md §4 and §6: the quasi-stationary law of the row is unique.",
+    "Same, for 0 < ρ1, ρ2 < 1, positive on every living state."
    ]
   ]
  }
