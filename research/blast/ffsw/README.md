@@ -527,22 +527,19 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 **Running:** nothing (10:42 UTC). Every job has finished and is folded in; nothing of this directory is left running.
 
 **Done since the stop of 06:00 UTC:** the 96-cell q-paths (two seeds), the second 84-cell seed, the coins under death
-paths, the perturbation tables at 84 and 96 cells, the few-deaths bias test, the 84-cell L-test's second batch.
-
-**To fold in what is running:** copy each finished output into `data/`; q-paths: `qpath.py`, `qfeat.py`, `qbound.py`,
-`qlook.py` as in "Reproduce" (second seeds: compare row by row with the first, then pool the deaths); the 96-cell
-splitting rerun: `summary.py`, and pool its eight replications with the first four by the ln of the mean rate (not
-the mean of ln τ̂, Result 1); `qperturb.py`'s table against the 63-cell one (Result 7); score forecasts 32, 33, 36.
+paths, the perturbation tables at 84 and 96 cells, the few-deaths bias test, 28 replications of the 96-cell splitting
+row, three more batches of the 84-cell L-test (48 replications each in all). All folded in; forecasts 20–43 scored.
 
 **What is validated.** Stepper and chain: bit-exact against the oracle with negative controls, on the first source
 (`data/validate_1000.txt`) and on the final one (`data/validate_final_1000.txt`; the modes added since, `qpath`, `cpath`
-and the clone-share option of `ffslook`, lie outside the validated `-DLIB` part, which differs from the validated source only in three comment lines (checked with diff
-at 09:46 UTC)). The clone machinery of `qpath` is checked by its own outputs: q = 1 exactly at k = 1, 2 for all 1,600
-states tested (every clone of every one, five runs) (a broken copy of the state would break that determinism), and the predecessor's independent `commit`
-mode reproduces its means within errors (Result 5). Estimator: against plain running of the same chain at 63 cells (five
-versions, Result 1) and against gump at 84 cells (the tube, 17.352 ± 0.043 against 17.3175; the wide face, five layers,
-−0.003 ± 0.037). The bound of Result 6 against the measured gains (Result 6, first bullet). Not validated: 45 cells, any
-face above 84 cells, L = 4 or 6 inside the estimator.
+and the clone-share option of `ffslook`, lie outside the validated `-DLIB` part, which differs from the validated source only in three comment lines (checked
+with diff at 09:46 UTC)). The clone machinery of `qpath` is checked by its own outputs: q = 1 exactly at k = 1, 2 for
+all 1,600 states tested (every clone of every one, five runs; a broken copy of the state would break that
+determinism), and the predecessor's independent `commit` mode reproduces its means within errors (Result 5).
+Estimator: against plain running of the same chain at 63 cells (five versions, Result 1; 400 replications in two
+regimes, the ln of the mean rate within 0.02), against gump at 84 cells (tube and wide face) and against the chain's
+plain running at 96 cells (two errors high, Result 1). The bound of Result 6 against the measured gains (Result 6,
+first bullet). Not validated: 45 cells; above 96 cells; L = 4 or 6 inside the estimator beyond the 84-cell L-test.
 
 **Next steps, in order.** (1) A splitting gain worth having needs a coordinate that reads the arrangement of the
 hidden layers 2–4 two to three generations before the boom (Results 5–7); none of populations, clusters, deterministic
