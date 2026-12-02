@@ -22,6 +22,13 @@ open Finset Skin Peierls Gump.Chain
 
 variable {L : ℕ} [NeZero L]
 
+theorem ind_alive_add (y : St L) : ind (∃ i, liveL y i = true) + ind (∀ i, dry liveL y i) = 1 := by
+  by_cases h : ∀ i, dry liveL y i
+  · rw [ind_neg, ind_pos h, zero_add]
+    rintro ⟨i, hi⟩; have := h i; simp [dry, hi] at this
+  · rw [ind_pos, ind_neg h, add_zero]
+    push Not at h; obtain ⟨i, hi⟩ := h; exact ⟨i, by simpa [dry] using hi⟩
+
 section Accounting
 variable {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1)
 include h1 h1' h2 h2'
@@ -47,13 +54,6 @@ theorem dead_stays (y : St L) (hy : ∀ i, dry liveL y i) :
   · rw [hP, zero_mul]
   · rw [ind_pos (fun i => hD y x hP i ⟨hy _, hy _, hy _⟩), mul_one]
 
-theorem ind_alive_add (y : St L) : ind (∃ i, liveL y i = true) + ind (∀ i, dry liveL y i) = 1 := by
-  by_cases h : ∀ i, dry liveL y i
-  · rw [ind_neg, ind_pos h, zero_add]
-    rintro ⟨i, hi⟩; have := h i; simp [dry, hi] at this
-  · rw [ind_pos, ind_neg h, add_zero]
-    push Not at h; obtain ⟨i, hi⟩ := h; exact ⟨i, by simpa [dry] using hi⟩
-
 /-- The probability that the line is dead at generation n, from the full line. -/
 noncomputable def deadP (ρ1 ρ2 : ℚ) (n : ℕ) : ℝ := ∑ y, (PL (L := L) ρ1 ρ2 ^ n) (full L) y * ind (∀ i, dry liveL y i)
 
@@ -62,7 +62,7 @@ noncomputable def incP (ρ1 ρ2 : ℚ) (n : ℕ) : ℝ :=
   ∑ y, (PL (L := L) ρ1 ρ2 ^ n) (full L) y *
     (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i))
 
-theorem deadP_succ (n : ℕ) : deadP (L := L) ρ1 ρ2 (n + 1) = deadP ρ1 ρ2 n + incP ρ1 ρ2 n := by
+theorem deadP_succ (n : ℕ) : deadP (L := L) ρ1 ρ2 (n + 1) = deadP (L := L) ρ1 ρ2 n + incP (L := L) ρ1 ρ2 n := by
   have hexp : deadP (L := L) ρ1 ρ2 (n + 1) =
       ∑ y, (PL ρ1 ρ2 ^ n) (full L) y * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i) := by
     simp only [deadP, pow_succ, Matrix.mul_apply, sum_mul, mul_sum]
@@ -94,7 +94,7 @@ theorem dead_le (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (hL2 : 
 
 /-- The probability that the line is alive at generation n is 1 - P(dead at n). -/
 theorem alive_eq (n : ℕ) :
-    ∑ y, (PL (L := L) ρ1 ρ2 ^ n) (full L) y * ind (∃ i, liveL y i = true) = 1 - deadP ρ1 ρ2 n := by
+    ∑ y, (PL (L := L) ρ1 ρ2 ^ n) (full L) y * ind (∃ i, liveL y i = true) = 1 - deadP (L := L) ρ1 ρ2 n := by
   rw [deadP, ← PL_pow_row h1 h1' h2 h2' n (full L), ← sum_sub_distrib]
   refine sum_congr rfl fun y _ => ?_
   have := ind_alive_add y
