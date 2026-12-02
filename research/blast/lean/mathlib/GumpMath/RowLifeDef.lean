@@ -329,7 +329,7 @@ theorem prod_range_three {M : Type*} [CommMonoid M] (f : ℕ → M) : ∀ n : �
   | n + 1 => by
       rw [show 3 * (n + 1) = 3 * n + 1 + 1 + 1 by ring, prod_range_succ, prod_range_succ, prod_range_succ,
         prod_range_three f n, prod_range_succ]
-      ring
+      simp only [mul_assoc]
 
 theorem bias_three (ρ1 ρ2 : ℚ) (i : ℕ) :
     bias ρ1 ρ2 (3 * i) = ρ1 ∧ bias ρ1 ρ2 (3 * i + 1) = ρ1 ∧ bias ρ1 ρ2 (3 * i + 2) = ρ2 := by
@@ -339,7 +339,7 @@ theorem bias_three (ρ1 ρ2 : ℚ) (i : ℕ) :
 theorem weight_zero (L : ℕ) (ρ1 ρ2 : ℚ) :
     (line L).weight (bias ρ1 ρ2) 0 = ((1 - ρ1) ^ 2 * (1 - ρ2)) ^ L := by
   simp only [Skin.weight, line_M, Nat.zero_testBit, Bool.false_eq_true, ite_false]
-  rw [prod_range_three, ← prod_const, card_range]
+  rw [prod_range_three, show ((1 - ρ1) ^ 2 * (1 - ρ2)) ^ L = ∏ i ∈ range L, ((1 - ρ1) ^ 2 * (1 - ρ2)) by simp]
   refine prod_congr rfl fun i _ => ?_
   obtain ⟨a, b, c⟩ := bias_three ρ1 ρ2 i
   rw [a, b, c]; ring
@@ -371,20 +371,17 @@ theorem weight_heads (L : ℕ) (ρ1 ρ2 : ℚ) (A : Finset ℕ) (hA : A ⊆ rang
       have h3 : (3 * i + 2) / 3 = i := by omega
       simp [h1, h2, h3, hi]
   simp only [hsplit]
-  rw [Skin.sum_prod_bits g, line_M, prod_range_three]
-  rw [← prod_subset hA (s₁ := A) (f := fun i => ρ1 ^ 2 * ρ2) (fun i _ hi => ?_), prod_const]
-  · rw [← prod_subset hA (fun i _ hi => ?_)]
-    · refine prod_congr rfl fun i hi => ?_
-      have h1 : (3 * i) / 3 = i := by omega
-      have h2 : (3 * i + 1) / 3 = i := by omega
-      have h3 : (3 * i + 2) / 3 = i := by omega
-      obtain ⟨a, b, c⟩ := bias_three ρ1 ρ2 i
-      simp only [g, h1, h2, h3, hi, ite_true, a, b, c]; simp; ring
-    · have h1 : (3 * i) / 3 = i := by omega
-      have h2 : (3 * i + 1) / 3 = i := by omega
-      have h3 : (3 * i + 2) / 3 = i := by omega
-      simp [g, h1, h2, h3, hi]
-  · sorry
+  rw [Skin.sum_prod_bits g, line_M, prod_range_three,
+    show (ρ1 ^ 2 * ρ2) ^ A.card = ∏ i ∈ range L, (if i ∈ A then ρ1 ^ 2 * ρ2 else 1) by
+      rw [prod_ite_mem, inter_eq_right.mpr hA, prod_const]]
+  refine prod_congr rfl fun i _ => ?_
+  have h1 : (3 * i) / 3 = i := by omega
+  have h2 : (3 * i + 1) / 3 = i := by omega
+  have h3 : (3 * i + 2) / 3 = i := by omega
+  obtain ⟨a, b, c⟩ := bias_three ρ1 ρ2 i
+  by_cases hi : i ∈ A
+  · simp only [g, h1, h2, h3, hi, ite_true, a, b, c]; simp; ring
+  · simp [g, h1, h2, h3, hi]
 
 end RowLife
 end Gump
