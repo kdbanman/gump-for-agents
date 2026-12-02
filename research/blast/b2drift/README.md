@@ -50,7 +50,11 @@ The PI's test: is a tube's price per unit length the Cramér–Lundberg root κ*
      lifetimes. Girth 6 ((6,0), one run, stepper validated on (6,0),(0,4)): 0.1846 ± 0.0010 over 18–54 cells, but a
      fresh cut is pushed back one unit 150 times less often than the free front: the shallow curve of a wide front
      measures the raggedness of its leading unit (face density 0.18 there), not the bulk; no statement on the wide
-     price 0.2087 [reading conjectured]. Loop² 13 and surrogate wide tubes under way.
+     price 0.2087 [reading conjectured]. Surrogate girth 3 ((3,0), splitting, two replications, ancestors collapse
+     to 2–3): front 3.98 ± 0.12 per unit against the tube's 2.22–2.34: there the tube dies by a flash and the front is
+     irrelevant; so the predecessor's "κ* is at most every local price" is false (a stretch with living bulk on one
+     side is refilled from it; a ring is not). Loop² 13 (two attempts aborted: a 3-unit wall is too thin on that
+     lattice; rerun with a 12-unit wall under way) and surrogate girth 6 under way.
    - Lifetimes (`tubemodel.py`; SWEEP.md §7.6): ten loop² 12 tubes (60–132 cells) fit "flash of the ring +
      nucleate-and-sweep at a fixed price κ" with χ² 6.1 on 7 at κ = 0.180, but only because of the card's 120-cell
      value; without it, or with the CPU code's, every κ from 0.17 to 0.20 fits. Lifetimes up to 132 cells do not
