@@ -156,14 +156,16 @@ from 3 × 10⁴ generations up, ratio to the pooled rate): {HAZ:B13_d4}.
 | 5 | (no cell left) | {D8:B11_d5} | {D8:B13_d5} |
 | cells replaced at 3 / 4 / 5 layers | 36 / 6 / 0 | 114 / 36 / 6 | 258 / 114 / 36 |
 
-- **Four layers are not a threshold.** The excess at four layers is resolved at each size and grows with the face
-  (by about 6 from 45 to 63 cells and about 2.5 from 63 to 84). **A growing excess is seen.**
-- **It is a steep decay in depth**: one more real layer divides the excess by about 55 (45 cells), 16 (63), 8 (84:
-  three to four layers). Five layers at 84 cells: {D8:B13_d5}, not resolved from zero; at the rate of the row above it
-  would be about +0.006 [conjectured], below this error.
-- In the eight-face rows at four layers the excess per replaced cell is the same at the three sizes to within its
-  errors: 5.2, 5.5 and 4.4 × 10⁻⁴ (6, 36, 114 cells) [measured; that it continues is conjectured: it would put a
-  four-layer skin +0.13 off at 108 cells and +0.25 at 135].
+- **Four layers are not a threshold.** The excess at four layers is resolved at each size and grows with the face:
+  by a factor {RAT8:B11_d4|B9_d4} from 45 to 63 cells and {RAT8:B13_d4|B11_d4} from 63 to 84. **A growing excess is
+  seen.**
+- **It is a steep decay in depth, and less steep on the larger face**: the fourth real layer divides the excess by
+  {RAT8:S9_d3|B9_d4} (45 cells), {RAT8:S11_d3|B11_d4} (63), {RAT8:S13_d3|B13_d4} (84).
+- In the eight-face rows at four layers and more the excess per replaced cell is the same to within its errors:
+  {PC8:B9_d4|}, {PC8:B11_d4|} and {PC8:B13_d4|} × 10⁻⁴ at four layers (6, 36, 114 cells replaced), {PC8:B11_d5|} and
+  {PC8:B13_d5|} × 10⁻⁴ at five (6, 36 cells) [measured]. At three layers it is ten times that and not constant
+  ({PC8:S9_d3|}, {PC8:S11_d3|}, {PC8:S13_d3|} × 10⁻⁴). [Conjectured: if 5 × 10⁻⁴ a cell continued, a four-layer skin
+  would be +0.13 off at 108 cells (258 cells replaced) and +0.25 at 135 (492).]
 - Column A at 84 cells ({D:A13_d4}) has an eighth of the deaths; it agrees with the eight-face row and does not by
   itself separate the excess from zero.
 
