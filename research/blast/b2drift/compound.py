@@ -10,7 +10,7 @@ Prints: the model's parameters and kappa*; for one front (PSI) and for two front
 whose two ends are independent fronts), ln psi(x) measured (pooled counts; error from the scatter of the groups of
 replicas, PSIG / PSI2G lines, over all files) and ln psi(x) of the model; local slopes of -ln psi over x..x+2.
 """
-import sys
+import sys, os
 import numpy as np
 
 G0 = int(sys.argv[1]); a = int(sys.argv[2]); files = sys.argv[3:]
@@ -88,6 +88,34 @@ def measured(P, G):
     return lp, err, P[2:]
 
 
+def wslope(cnts, n, x1, x2):
+    xs = np.arange(x1, x2 + 1); c = np.array([cnts[x - 1] for x in xs], float)
+    if (c < 1).any():
+        return float('nan')
+    y = np.log(c / n); w = c                                  # Poisson: var(ln c) = 1/c
+    X = np.vstack([np.ones_like(xs), xs]).T
+    b = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * y))
+    return -b[1]
+
+
+def window(P, G, x1, x2, label):
+    tot = sum(P); n = tot[0]; cn = tot[2:]
+    s_all = wslope(cn, n, x1, x2)
+    Gs = np.array(G); ng = 10
+    gsum = [sum(Gs[i::ng]) for i in range(ng)]                 # group g of every file pooled
+    jk = [wslope(cn - g_[2:], n - g_[0], x1, x2) for g_ in gsum]
+    jk = np.array(jk); err = np.sqrt((ng - 1) / ng * ((jk - jk.mean()) ** 2).sum())
+    print('WINDOW %s x = %d..%d (%d-%d cells): weighted slope of -ln psi %.4f +- %.4f per unit = %.5f +- %.5f per cell (jackknife over %d groups)'
+          % (label, x1, x2, x1 * per, x2 * per, s_all, err, s_all / per, err / per, ng))
+
+
+W1, W2 = (int(os.environ.get('X1', 3)), int(os.environ.get('X2', 8)))
+for label, P, G, fronts in (('one front', psi, psig, 1), ('two fronts (band)', psi2, psi2g, 2)):
+    if P:
+        window(P, G, W1, W2, label)
+        for u in range(1, 9):
+            if sum(P)[2 + u + 1] >= 3:
+                window(P, G, u, u + 2, label)
 for label, P, G, fronts in (('one front', psi, psig, 1), ('two fronts (band)', psi2, psi2g, 2)):
     if not P:
         continue
