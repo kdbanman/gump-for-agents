@@ -79,3 +79,5 @@ chain of `density/README.md`'s wrapped-face row "45 cells, L = 4: +0.003 +- 0.00
 L = 3 cannot freeze (the slab row has no settled lane), so this is a clean test that the Lean wrapped skin is the
 measured chain: the row `slab_skin45_L3_s7403` gives 9.5026 +- 0.0052.
 - F11: ln tau(`ofTorus 1 4 15 3`) within +-0.025 of 9.5026: **85%**.
+- F11 (08:40 UTC, `tlife_1415_3.out`): ln tau = 9.5035 +- 0.0074 (18,029 deaths) against the row's 9.5026 +- 0.0052:
+  **within +-0.025: true** (+0.001).

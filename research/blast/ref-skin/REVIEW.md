@@ -96,7 +96,9 @@ wrapped-face rows count exposure of frozen lanes.** `ofTorus H K D d` is exactly
 (2,048 lanes, checked against `oracle.step`, mutant fails) gives ln τ = 9.3229 ± 0.0077 and 9.3218 (two seeds;
 `tlife_1415_4*.out`) against the row's 9.3554 ± 0.0048 (`density/data/slab/slab_skin45_L4_s7404.txt`); `slab.c`
 itself, rebuilt from the repository, reproduces the row bit for bit and gives 9.3225 ± 0.0105 over 200,000
-generations with another seed. The cause [measured]: `slab.c` has no guard against a lane that never dies (`nzd.c`
+generations with another seed. Where nothing can freeze the two agree: at L = 3, `ofTorus 1 4 15 3` with the row's
+biases gives 9.5035 ± 0.0074 against the row's 9.5026 ± 0.0052 (`tlife_1415_3.out`; forecast F11). The cause at L = 4
+[measured]: `slab.c` has no guard against a lane that never dies (`nzd.c`
 has one), and on the 45-cell face at d ≥ 4 a dead band under a one-layer still life is absorbing
 (`still_of_firewall`). An instrumented copy (`slab_diag.py` writes it under `research/scratch`; the original is not
 touched; `slab_rows.sh`, outputs `slab_diag_*.txt`) counts lanes whose layers 0–3 stood still for ≥ 4,096 generations:
