@@ -15,11 +15,12 @@ cells on the girth-one tube (1,0), the last at one density and one T).** What th
 1. **[computed] No coin density makes a 12-cell block (u = 2) or an 18-cell block (u = 3) of the tube (1,1)
    satisfy S with any useful ε.** The necessary value nec (§2, Lemma M (d)) is ≥ 0.328 on 128 densities of
    [0,1]² for T ≤ 8 (≥ 0.497 for T ≥ 2), and the least ε for which ANY good set exists, ε*, exceeds 0.8 at the
-   three best (density, T) pairs at 12 cells, and exceeds 0.7 at the best 18-cell pair. At 18 cells nec ≥ 0.218
+   three best (density, T) pairs at 12 cells, and is 0.856 at the best 18-cell pair. At 18 cells nec ≥ 0.218
    at the four densities tried (0.218 at (0.8, 0.3), T = 1; 0.233 at (0.6, 0.5), T = 4). The girth-one tube (1,0),
    the cheapest to compute and the hardest for the outside to kill, does better but not nearly enough: nec ≥ 0.419
    at 12 cells, ≥ 0.184 at 18 cells (121 densities), ε* = 0.49 at its best (T = 14), and at 24 cells (the largest
-   exact game, 2²⁴ states) the deletion at ε = 0.135, T = 14 empties H in two passes. Tables in §4.
+   exact game, 2²⁴ states) the deletion at ε = 0.135, T = 14 empties H in two passes although nec is already 0.078
+   there: what fails is not survival but the closure of any good set under the game. Tables in §4.
 2. **[proved] Lemma M**: S is monotone in the terminal function, good sets are closed under union, the largest good
    set is found by deletion, and nec ≤ ε* — so the scan's negative answer covers every good set H, not only the
    ones tried.
