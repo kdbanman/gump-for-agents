@@ -9,6 +9,7 @@ collect.py computes from rows.txt, so that the review's numbers are the rows'.  
   {D:tag} {D8:tag}     ln tau minus gump's on the same vessel (84 cells: minus the anchor), errors in quadrature
   {DI:tag} {DI8:tag}   84 cells: minus the independent control only (this directory's gump rows and the lead's)
   {P1:tag} {P1C:tag}   death from one cell (cut descents kept / left out);  {DIPS:tag} {DEADL:tag} d ln against gump
+  {DQ:tag} {DQ8:tag}   63 cells: ln tau minus the project's 13.633 +- 0.001;  {CUT:tag} {OTH:tag} see the code
   {POP:tag} {CHI:tag} {CHI8:tag} {GEN:tag} {FRZ:tag} {SET:tag} {HAZ:tag}
   {DX:tag|ctl}         ln tau of tag's watched face minus ln tau of ctl over all its faces
   {ANCHOR} {ANCHORI} {HULLEXP}
@@ -40,6 +41,12 @@ def tok(m):
     if x in ('D', 'D8', 'DI', 'DI8'):
         d = C.delta(pool, p, a8, x.startswith('DI'))
         return pm(d[0], d[1], True) if d else '(no control)'
+    if x in ('DQ', 'DQ8'):                # 63 cells only: against the project's 13.633 +- 0.001 instead of this directory's control
+        v, e, dd = C.lt(p, a8); return pm(v - 13.633, math.hypot(e, 0.001), True)
+    if x == 'CUT':                        # share of the watched face's descents to <= 1 cell cut short by another face's death
+        return f'{100 * p["chit1"] / p["hit1"]:.2f}%'
+    if x == 'OTH':                        # deaths of each of the other seven faces per death of the watched face
+        return f'{sum(p["d"][1:]) / 7 / p["d"][0]:.3f}'
     if x in ('P1', 'P1C'):
         h = p['hit1'] - (p['chit1'] if x == 'P1C' else 0)
         q = p['d'][0] / h
