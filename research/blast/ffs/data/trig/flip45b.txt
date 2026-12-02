@@ -1,0 +1,4 @@
+k 4, one face cell inverted: 2019 resolved pairs of 3390; mean |d ln P| 0.450 (binomial noise alone 0.043); ratio beyond 2: 0.192; ln(mean P_flipped / mean P) over all pairs -0.646
+k 4, one layer 1 cell inverted: 2347 resolved pairs of 3394; mean |d ln P| 0.486 (binomial noise alone 0.043); ratio beyond 2: 0.215; ln(mean P_flipped / mean P) over all pairs -0.490
+k 8, one face cell inverted: 941 resolved pairs of 3390; mean |d ln P| 0.475 (binomial noise alone 0.177); ratio beyond 2: 0.236; ln(mean P_flipped / mean P) over all pairs -0.469
+k 8, one layer 1 cell inverted: 1035 resolved pairs of 3412; mean |d ln P| 0.434 (binomial noise alone 0.173); ratio beyond 2: 0.209; ln(mean P_flipped / mean P) over all pairs -0.367

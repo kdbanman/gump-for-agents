@@ -464,7 +464,8 @@ copies each; `python3 research/blast/ffs/flip.py fl45.txt`, `data/trig/flip45.tx
 cell of the dying state changes ln P(death at exactly step k) by 0.40 (face cell) and 0.44 (layer-1 cell) on average at
 k = 4, 0.45 and 0.47 at k = 8 (pairs where both counts are >= 10; binomial noise alone 0.04 and 0.18), by more than a
 factor 2 in 17-23% of the flips, and lowers the mean death probability by a factor e^0.56 and e^0.45 (face, layer 1;
-k = 4), e^0.44 and e^0.38 (k = 8). **[measured]** The committor is rough: one cell of the 90 at the top moves the
+k = 4), e^0.44 and e^0.38 (k = 8). Another seed (`fl45b.txt`, seed 7532, `data/trig/flip45b.txt`): 0.45 and 0.49 (k = 4),
+0.48 and 0.43 (k = 8); beyond a factor 2 in 19-24%; mean lowered by e^0.65, e^0.49, e^0.47, e^0.37. **[measured]** The committor is rough: one cell of the 90 at the top moves the
 fate by tens of percent, in either direction, and a random change makes a dying state less deadly. That is why
 smooth models of the configuration fail (pilot above).
 
