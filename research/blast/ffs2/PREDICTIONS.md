@@ -38,3 +38,32 @@ grow too: about +0.03 at 84, +0.06 at 108, +0.1 at 135. d = 6 should be gump to 
 
 1.1 hit, 1.2 hit, 1.3 hit, 1.4 hit, 1.5 hit, 1.6 not run, 1.7 hit. 2.1, 2.2 undecided (84 cells, d = 4:
 +0.031 ± 0.052); 2.3–2.10 not reached; 2.11, 2.12 missed.
+
+## Block 3 (2026-12-02 06:02 UTC, successor agent; before any redraw, replay, fate or coin result has been looked at)
+
+Definitions (fixed now). P̄ = gump's mean watched population (21.60, 31.25, 42.45 at 45, 63, 84 cells; `data/dens_R*.txt`).
+**Fall at t**: F(t−1) ≥ ⌈P̄⌉ and F(t) ≤ ⌊0.65 P̄⌋ (22 → ≤ 14, 32 → ≤ 20, 43 → ≤ 27), both generations exposure.
+**Redraw at lag k**: 64 copies of the real cells X(t−k), k generations with fresh coins; reproduced iff the copy has a
+fall at t. **Unconditional rate**: falls per exposure lane-generation. **q(L)**: P(watched death before F returns to
+≥ ⌈P̄⌉ | first passage of F to ≤ L since the face was last at ≥ ⌈P̄⌉), from 64 fresh-coin copies of each passage
+state, averaged over passages. Proved by the light cone (a face cell reads depths ≤ 2; one generation reaches 2
+depths): lag 1 reproduces with probability 1 for d ≥ 3, lags 1–2 for d ≥ 5; these are checks, not forecasts.
+
+| # | statement (d = 4 unless said) | probability |
+|---|---|---:|
+| 3.1 | 45 cells: lag-2 reproduction in [0.6, 0.95] | 70% |
+| 3.2 | 45 cells: lag-3 reproduction in [0.05, 0.4] | 65% |
+| 3.3 | 45 cells: lag-4 reproduction / unconditional rate in [0.5, 3] | 60% |
+| 3.4 | 63 cells: lag-2 in [0.6, 0.95]; lag 3 in [0.03, 0.25] (both) | 55% |
+| 3.5 | 63 cells: lag-4 reproduction / unconditional rate < 2 | 65% |
+| 3.6 | lags 5, 6 at 45 and 63: ratio to the unconditional rate in [0.5, 2] | 75% |
+| 3.7 | 63 cells, d = 5: the reproduction curve is d = 4's shifted by one lag (lag 3 at d = 5 within ±0.15 of lag 2 at d = 4) | 55% |
+| 3.8 | 63 cells, d = 6: shifted by MORE than one lag relative to d = 4 (lag-4 reproduction at d = 6 > 0.3) | 45% |
+| 3.9 | q(6) at 45 and at 63 cells agree within a factor 1.5 | 50% |
+| 3.10 | q(10) at 45 and at 63 cells agree within a factor 1.5 | 35% |
+| 3.11 | q(L) at 84 cells within a factor 1.5 of q(L) at 63 cells for the smallest L measurable at 84 | 45% |
+| 3.12 | coins before a fall: the shallowest coin depth (d) at lags 3–4 is in drought (mean live count below its bias by ≥ 0.3 of its binomial sd) | 65% |
+| 3.13 | replaying a fall's own coins C(t−6..t−1) on independent living states gives a fall rate < 5 × the same states' fresh-coin rate (the trigger is a joint state–coin event, not a coin event alone) | 70% |
+| 3.14 | my coin importance sampler at 45 and 63 cells agrees with the brute/RESTART rows within 2σ | 70% |
+| 3.15 | it gains ≥ 10 in variance per CPU second over brute force at 63 cells | 35% |
+| 3.16 | the fraction of watched deaths (63 cells, d = 4) with a fall (definition above) in the 25 generations before death is ≥ 0.8 | 55% |
