@@ -342,13 +342,21 @@ Readings:
   (Δχ² = 1: 0.168–0.191); without it, or with the CPU code's value, every κ from 0.17 to 0.20 fits: **lifetimes up to
   132 cells do not measure the sweep price**, and the front's κ_R (§7.4) is the only direct measurement.
 - With κ fixed at κ_R ≈ 0.195 and the 120-cell tube left out, TWO says 24.558 at 120 cells (card 24.5086 ± 0.0169,
-  CPU 24.594 ± 0.040: it does not decide), and the sweep's share of the death rate is 0.43 at 120 cells, 0.66 at
-  162, 0.90 at 240: tubes of 84–108 cells are in the crossover, which is why their slope (0.2016–0.2020) sits between
-  the flash price and κ_R, and why it falls with length (0.2044 at 54–84 cells).
-- [conjectured] The theory's statement about the fall: the price per cell of a loop² 12 tube falls from the flash
-  price (≈ 0.206–0.21; ffsw's static band price 0.213 at 66–78 cells is this price) towards κ_R ≈ 0.19–0.195 per
-  cell, reaching it at a few hundred cells; the 0.191 of ffsw's fit τ ∝ A·e^{0.191A} is the same limit read from a
-  prefactor. Not a forecast anyone can check soon: ln τ at 162 cells is 32.6–32.9 under every form here.
+  CPU 24.594 ± 0.040: it does not decide), with a sweep share of 0.43 at 120 cells, 0.66 at 162, 0.90 at 240 —
+  a share the fit invents to bend the curve; the estimate below puts it ten times lower at 120 cells.
+- [conjectured] The theory's statement about the fall: the price per cell of a loop² 12 tube tends to κ_R ≈ 0.195
+  (the front's exponent; the bound of §7.5), from the flash price measured at 54–132 cells (0.2044 → 0.2016), with
+  the crossover somewhere between ~150 cells (TWO with the card's 120-cell value) and ~300 cells (the estimate
+  below). Not checkable soon: ln τ at 162 cells is 32.6–33.0 under every form here.
+- **An estimate from measured parts only** (`python3 crossover.py ../../scratch/blast/b2drift/s2/plain12_1*.txt`;
+  [conjectured, uncertain by e^{±2} in the rate]): cut a band of 3 units anywhere (rate ρ(18 cells)/3 per position and
+  generation, −ln ρ(18) ≈ 6.8 extrapolated from ffsw's band table), fresh edges (factor 0.5), then the measured
+  two-front curve ψ₂ from 3 units to the whole ring (continued beyond 54 cells at its last slope, 0.188 per cell).
+  The sweep's share of the death rate comes out 0.03 at 84 cells, 0.08 at 132, 0.25 at 198, about one half near
+  260 cells and 0.93 at 420. On this estimate the measured tubes (≤ 132 cells) die by the flash, as ffsw saw at
+  84 cells, the fall from 0.2044 to 0.2016 within 54–108 cells is a property of the flash itself, not the
+  crossover, and the sweep takes over only beyond ~250 cells. The TWO fit's earlier crossover rests on the card's
+  120-cell value alone.
 - On the surrogate the crossover is early (κ* = 0.665 against a die-back tail rate θ ≈ 0.80–0.82 per unit; the
   slopes of ln τ reach κ* by D ≈ 14), on gump it is late (κ_R ≈ 0.195 against a flash at 0.206–0.214, a gap of 5%).
 
