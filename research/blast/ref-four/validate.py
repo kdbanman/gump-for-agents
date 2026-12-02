@@ -220,9 +220,17 @@ def main():
     if len(sys.argv) > 3 and sys.argv[3] == "core":   # the RF_CORE option (added later): the 3 central and the 6 other core cells of layer 4
         cases = [("FULL 4-4 RF_CORE=4-99", {"RF_FULL": "4-4", "RF_BIAS": BIAS, "RF_CORE": "4-99"}, None, (4, 4), None, (4, 10 ** 6), (3, 3)),
                  ("FULL 4-4 RF_CORE=3-3", {"RF_FULL": "4-4", "RF_BIAS": BIAS, "RF_CORE": "3-3"}, None, (4, 4), None, (3, 3), (4, 10 ** 6))]
+        cases += [("IMG 2-2:4-4 coin RF_CORE=4-99", {"RF_IMG": "2-2:4-4", "RF_SRC": "coin", "RF_BIAS": BIAS, "RF_CORE": "4-99", "RF_IWORDS": "1"}, (2, 2, 4, 4), None, None, (4, 10 ** 6), (3, 3)),
+                  ("IMG 2-2:4-4 coin RF_CORE=3-3", {"RF_IMG": "2-2:4-4", "RF_SRC": "coin", "RF_BIAS": BIAS, "RF_CORE": "3-3", "RF_IWORDS": "1"}, (2, 2, 4, 4), None, None, (3, 3), (4, 10 ** 6))]
         for name, env, pimg, pfull, delay, cr, wrong in cases:
             r = check_mode(binary, 7, gens, env, pimg, pfull, delay, cr)
             report(f"{name}: Python step with the stated replacement gives rf's next state", r["step"])
+            if pimg:
+                ok = r["coin_bias_z_max"] < 4.5 and all(abs(r[k]) < 4 for k in ("coin_corr_time_z", "coin_corr_cell_z", "coin_corr_lane_z", "coin_corr_real_z"))
+                report(f"{name}: coin images: bias |z|max {r['coin_bias_z_max']:.2f}, corr z time {r['coin_corr_time_z']:+.2f} cell {r['coin_corr_cell_z']:+.2f} lane {r['coin_corr_lane_z']:+.2f} real {r['coin_corr_real_z']:+.2f}", ok)
+                rn = check_mode(binary, 7, gens, env, pimg, pfull, delay, wrong)
+                report(f"{name}: negative control, Python step with the complementary core cells as images must fail", not rn["step"])
+                continue
             report(f"{name}: replaced cells: bias z {r['full_bias_z']:+.2f}, corr z over time {r['full_corr_time_z']:+.2f}", abs(r["full_bias_z"]) < 4 and abs(r["full_corr_time_z"]) < 4)
             rn = check_mode(binary, 7, gens, env, pimg, pfull, delay, wrong)
             report(f"{name}: negative control, Python step with the complementary core cells replaced must fail", not rn["step"])

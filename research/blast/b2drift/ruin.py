@@ -284,6 +284,21 @@ def run_plain(H, K, D, L, M, T, Hh, a, seed, thr, Xmax=16, chunk=5000, band0=45,
     print('PSI a %d Hh %d: ' % (a, Hh) + ' '.join(str(v_) for v_ in counts(np.ones(M, bool))), flush=True)
     for g in range(ngroups):
         print('PSIG %d: ' % g + ' '.join(str(v_) for v_ in counts(grp == g)))
+    # two fronts: replica i (left front) and replica i + M/2 (right front) as the two ends of one band of width a;
+    # S = sum of their advances; depth2 = largest -S before S >= a (the band closes): the band's own ruin curve
+    h2 = M // 2
+    S0 = R[:, :h2] + R[:, h2:2 * h2]
+    base2 = S0[:n0]
+    depth2 = np.zeros_like(base2); stopped2 = np.zeros(base2.shape, bool)
+    for h in range(1, Hh + 1):
+        cur = S0[h:h + n0]
+        depth2 = np.where(~stopped2, np.maximum(depth2, base2 - cur), depth2)
+        stopped2 |= cur >= base2 + a
+    print('PSI2 a %d Hh %d: %d %d ' % (a, Hh, depth2.size, int((~stopped2).sum())) + ' '.join(str(int((depth2 >= x).sum())) for x in range(1, Xmax + 1)), flush=True)
+    g2 = np.arange(h2) % ngroups
+    for g in range(ngroups):
+        dd2 = depth2[:, g2 == g]
+        print('PSI2G %d: %d %d ' % (g, dd2.size, int((~stopped2[:, g2 == g]).sum())) + ' '.join(str(int((dd2 >= x).sum())) for x in range(1, Xmax + 1)))
     # one-generation retreats by size, and the largest multi-generation drawdown below the running maximum
     run_max = np.maximum.accumulate(R, axis=0)
     dd = (run_max - R)[20:].ravel()
