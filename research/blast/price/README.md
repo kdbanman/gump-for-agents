@@ -13,7 +13,7 @@ plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.136
 0.005, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63 cells, at 108 cells rows 6–12 from 84) gives
 18.090 at 84 cells and 23.262 at 108 against 18.141 and 23.339. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
 living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2138/0.2160 and is low in level by one size step's
-drift (0.14). The drift on the hull is the rim leaving the thin face (all of it from 45 to 63 cells, about four fifths from 63 to 84). Rimmed against wrapped: the
+drift (0.14). The drift on the hull is the rim leaving the thin face (all of it from 45 to 63 cells; from 63 to 84 it predicts +0.023 for +0.018 measured). Rimmed against wrapped: the
 order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is in the laws at equal size, whose
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
 (its crash: boom and bust); the rest is in opposite drifts. Why the laws differ is not explained.
@@ -83,8 +83,8 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    to 0.451 at p = 8 (0.449 in the first run, forecast 74 true); the 63-cell (p, r) rows reweighted give g within
    0.006 (forecast 69 true), the root row by row within 0.009 (forecast 77 true; one run alone 0.018, forecast 73
    false), and a mean rise of the root of +0.023 against +0.018 measured (+0.016 in the two long `pk` runs; forecast
-   77 true). **So the rim mix carries the hull's thin drift over both steps: all of it from 45 to 63 cells, about
-   four fifths of it (±0.009) from 63 to 84.**
+   77 true). **So the rim mix carries the hull's thin drift over both steps: all of it from 45 to 63 cells, and
+   from 63 to 84 a little more than was measured (+0.023 against +0.018 ± 0.009).**
    But a wrapped face's thin rows drift as much (48 → 63: +0.03–0.046; 63 → 84: +0.016–0.024, forecast 55 true; at
    equal p, 63 → 84: +0.01 to +0.045 on the wrapped face, +0.01 to +0.035 on the hull), so the rim is not the only
    cause; on a wrapped face the finite periodic size (a thin face's clusters near their own images across the short
