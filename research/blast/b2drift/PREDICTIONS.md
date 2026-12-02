@@ -183,3 +183,10 @@ R16. Loop² 13 tube (1,3),(0,260): weighted slope of −ln ψ over 18–48 cells
      exceeds the loop² 12 value over the same cells (0.195 ± 0.002). Probability 0.65.
 R17. The order of the front's slopes over 18–48 cells (or 18–54) follows the order of the tubes' lifetime prices:
      loop² 12 < 13 < 16 < 36. Probability 0.30.
+
+## 2026-12-02 08:19 UTC (before any surrogate run on tubes (3,0) or (6,0) with `ruin.py`)
+
+R18. Surrogate tube (3,0) (9 cells a unit): splitting slope of −ln ψ over x = 3 … 10 units per unit lies within 0.25
+     of the lifetime slopes 2.22–2.34 (rigour), i.e. in [1.97, 2.59]. Probability 0.55.
+R19. Surrogate tube (6,0) (18 cells a unit): slope over x = 2 … 6 per cell within 0.015 of the surrogate's wide-face
+     price 0.2524. Probability 0.40.
