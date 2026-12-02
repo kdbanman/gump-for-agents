@@ -357,6 +357,7 @@ attempted here.
 | 108 cells, d = 4, k = 4, seed 10801, 40 × 10,000 generations (T = 42, 39, …, 3, 0; pilot 10 × 8,000) | **23.462 ± 0.060** | +0.123 ± 0.061 | 0.38 | 745 s | `data/rows/r108_d4.{txt,sum}`, `r108_d4_pilot.txt` |
 | 108 cells, d = 4, seed 10811 with the first row's factors, 40 × 10,000 | **23.420 ± 0.057** | +0.081 ± 0.058 | 0.36 | 784 s | `data/rows/r108_d4_s2.{txt,sum}` |
 | 108 cells, d = 4, both (80 replications pooled, `collect.py` on both files) | **23.441 ± 0.041** | +0.102 ± 0.042 | 0.37 | | `data/rows/r108_d4_both.sum` |
+| 108 cells, d = 6, k = 5, seed 10861, d = 4's pilot factors, 20 × 10,000 (`RS_LOOK=5 rs 15 run 10861 10000 20 6 $(cat …bias_R15.txt) 42,…,0 <r of r108_d4_pilot.txt>`) | 23.396 ± 0.110 | +0.06 ± 0.11 | 0.49 (barely believable) | 394 s | `data/rows/r108_d6_short.{txt,sum}` |
 
 Brute anchors on this code at 63 cells (2,400,000 generations each; `rs 11 run 6899 2400000 1 99 - -`, likewise
 seeds 6805, 6806 with d = 5, 6 and `$(cat …bias_R11.txt)`; `data/is/anchors63.sum`): gump **13.646 ± 0.026** (1,453
@@ -369,8 +370,8 @@ rows are the first skin values at that size here; their single replications scat
 first row's running mean read 23.60 after 4 replications and 23.39 after 27, the second's 23.24 after 16), so their
 error is the least trustworthy of the table. Offsets of d = 4 from gump: −0.001 ± 0.006, +0.026 ± 0.020, +0.030 ±
 0.015, +0.102 ± 0.042 at 45, 63, 84, 108 cells [measured]. [conjectured] Four real layers stop being enough near
-108 cells (the offset grows faster than linearly), unless the 108-cell rows still under-sample the tail; a d = 6
-row at 108 cells decides it (not run).
+108 cells (the offset grows faster than linearly), unless the 108-cell rows still under-sample the tail. The short
+d = 6 row (d = 4 − d = 6 = +0.05 ± 0.12) cannot decide it; a d = 6 row of 80 replications would (about 30 CPU-min).
 
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
