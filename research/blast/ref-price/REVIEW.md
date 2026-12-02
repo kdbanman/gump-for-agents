@@ -49,7 +49,7 @@ p, Σ_q M(q, p) − N(p) = e(p) − s(p) for p ≥ 1, i.e. π_e Q = π_e + (e �
 
 S = Σs, E = Σe, ⟨h⟩_x the x-average of h. So the QSD chain reproduces the run's death rate D/ΣN exactly iff the start
 and censoring laws have the h-mean of π_e. What IS an identity is π_e·K(0|·) = D/ΣN, with π_e, not with the QSD. Two
-consequences: (i) the relation holds for any stationary process whatever, Markov or not, so "exact at its own size"
+consequences: (i) the relation is counting: it holds for any set of lives of any process, Markov or not, stationary or not, so "exact at its own size"
 carries no information about gump or about the population being Markov; (ii) it is not exact for hull faces, because
 a hull life ends when any of the 8 faces dies, and a face is low when its neighbour face dies (E/D ≈ 7 censorings per
 death at states with lower h).
@@ -249,7 +249,7 @@ only when face 0 is empty):
 | ln τ of face 0 | chaos ends in ~10² generations (mean life 140): 70,715 of 146,024 lives settle, about 75,000 end by face 0's death before age 200, 98% of exposure is in settled lanes; with the cycling exposure removed 5.2–6.9 (`HP_CHK=128 HP_PER=64`, `w45c_dead`) | 7.59 (frozen real cells in most lanes; an upper bound) | **9.793 ± 0.013** | 9.005 ± 0.009 | 7.245 ± 0.004 |
 
 So the four layers alone over a dead floor are not a long-lived chaotic system: they settle into a cycle long before
-a face would die in gump; what keeps them alive is coins at gump's density (−0.03, the known d = 4 result). The
+a face would die in gump; what keeps them alive is coins at gump's density (−0.026 ± 0.016 against gump; the known d = 4 result). The
 floor's leverage, read literally, is 2–4 nats at 45 cells.
 
 **Verdict.** The numbers of A7 reproduce for ffs2's N (≤ 0.8 σ), and its dead floor does not settle at 45 cells. The
@@ -258,8 +258,9 @@ the words name (2–4 nats, and the dead case settles); it is true for a core of
 other face's three outer layers real. Nothing in A7 contradicts last week's rows: coins at depth ≥ 4 (same N) change
 nothing because N is small, coins from depth 1 replace most of the hull, and a hull on coins below one real layer is
 a different vessel. "The four-layer shell's own chaos carries about 95%" should read "the hull minus its core (95%,
-89%, 83% of the cells) carries ≈ 95% of the price"; the growth of the floor's leverage with size (0.11, 0.27, 0.48)
-tracks the core's share of the hull (5%, 11%, 17%) [conjectured link, not tested].
+89%, 83% of the cells) carries ≈ 95% of the price"; the growth of the floor's leverage with size (mine 0.11, 0.31 at 45,
+63 cells; theirs 0.13, 0.23–0.28, 0.48 at 45, 63, 84) tracks the core's share of the hull (5%, 11%, 17%) [conjectured
+link, not tested].
 
 ## Defects, ranked
 
@@ -308,6 +309,8 @@ are.
   death); 135 cells.
 - The rim mix (`pkr2.c`, `rimlaw.py`), the falls table, the tangent estimate, the "sweep" section.
 - rule P's seed scan (`fx.py seedslopes`, 0.2143 ± 0.0016) was not re-run; its ingredients' evaluation was.
+- A7 at 84 cells (17.660 ± 0.058 by RESTART, coins 0.02) and its fate-leverage table; the coin scan at 63 cells beyond
+  dead, full and 0.4157.
 - My 63-cell gump runs sit at 13.650 ± 0.006, 2.6 σ above the anchor 13.633 ± 0.001 (their CPU runs 13.631–13.639,
   ffs2 13.646–13.659); not resolved. At 45 cells mine is 9.8173 ± 0.0035 against 9.819.
 - An AddressSanitizer/UBSan build of `hp.c` ran 30,000 generations at 63 cells clean (not part of any result).
