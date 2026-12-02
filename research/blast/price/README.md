@@ -43,9 +43,10 @@ the hull apart, the drifts order all three. Why the laws and drifts differ is no
    cell lost); the finite-step loss is what a path saves by taking large steps (a fall) instead of a ladder of small
    ones. (At the face's own size the rows p ≤ 5 take a further constant ≈ 1.05 nats: Σθ/A = 0.0914 + 0.1244 = 0.2158
    at 84 cells.) **Gump's slope 84 → 108, 0.2166, = V 0.2110 + a drift of 0.0056; 63 → 84, 0.2147, = 0.2061 + 0.0086.**
-   The laws of the 45-, 63-, 84-cell faces are worth 0.2046, 0.2096, 0.2124 (slopes 108 → 135), **the 108-cell law
+   The laws of the 45-, 63-, 84-cell faces are worth 0.2046, 0.2100, 0.2120 (slopes 108 → 135; one, two, three
+   seeds), **the 108-cell law
    0.2137** (own rows p ≥ 13 from 15,000,000 generations, `pool.py eR15 bR15 dR15`; rows 6–12 from 84 cells; forecast
-   72 true): the increments 0.0050, 0.0028, 0.0013 halve per size step.
+   72 true): the increments 0.0054, 0.0020, 0.0017 shrink with size.
 3. **Predictions, frozen before computing (rule P = the drift set to zero: the thin rows of the next smaller face).**
    P84 = **17.974** (gump 18.141 ± 0.005: −0.167); P108 = **23.091** (gump 23.3392 ± 0.0099: −0.248); **slope
    (P108 − P84)/24 = 0.2132 against gump's 0.2166: within 0.01 (forecast 40%: true; off by −0.0034)**. From the
@@ -71,9 +72,10 @@ the hull apart, the drifts order all three. Why the laws and drifts differ is no
    per size step of the law (L_108 of the laws of 45, 63, 84 cells: 22.482, 22.954, 23.167; L_135: 28.007, 28.614,
    28.902); continued geometrically (post hoc, "rule PG") it gives 23.26 at 108 cells (−0.08) and 29.10 + (the small
    rows' drift, 0–0.1) at 135 (forecast 61, frozen before the second seed: 29.20 ± 0.08). The price of an infinite
-   hull face's law, from V = 0.2046, 0.2096, 0.2124, 0.2137 (laws of 45, 63, 84, 108; slopes 108 → 135), is about
-   0.215 if the increments keep halving, plus about 0.001 for V's own creep with the size it is read at (0.2116 →
-   0.2124 for the 84-cell law between 84→108 and 108→135) **[conjectured: four laws, the last partly borrowed]**;
+   hull face's law, from V = 0.2046, 0.2100, 0.2120, 0.2137 (laws of 45, 63, 84, 108; slopes 108 → 135), is about
+   0.215–0.217 if the increments keep shrinking as they did, plus about 0.001 for V's own creep with the size it is
+   read at (0.2110 → 0.2120 for the 84-cell law between 84→108 and 108→135) **[conjectured: four laws, the last
+   partly borrowed]**;
    gump's own slopes (0.2119, 0.2147, 0.2166) extrapolate to 0.2206 geometrically. The two disagree because gump's
    slope also carries the drift term, whose fate is not measured. **The 108-cell law at its own size** (`fx.py pred
    b13 e15`, rows ≥ 13 its own): 23.262 against 23.339 (−0.077; forecast 71 true); its rows at x = 0.12–0.19 are
