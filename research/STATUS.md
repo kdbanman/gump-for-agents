@@ -583,6 +583,17 @@ _Last updated 2026-11-14 by the lead._
   part now A; 219 claims, A 105 of which 59 alone), open problem 13's note, the owner's journal, the site's memory
   plate (source updated; **the overview is not yet republished with it: Version 21 is owed together with the skin
   plate**). Still running: the skin rebuild and the strips review, due 08:30 UTC.
+  **07:00 UTC 2026-12-02: three signals rows that only one code had run are audited and recorded.** SG36 (the 34
+  guns that survive the echo changed), SG41 (write, read and call on one store) and SG27 (no listener beside the
+  stream) all stand with a second agent's own steppers, enumeration and tests; reworded (the clock is period
+  4n + 4; the line survives a call in 3 of 10 inside placements; the samples' different-run counts) and raised from
+  C to A. Report `research/audit/REVIEW-signals-c-rows.md`, code `research/audit/sigc/`; the lead re-ran
+  `validate.py`, `sg36.py orbit`, `clock`, `sg27.py divider 16`, `sg41.py orc`. Notebook entry of 2026-12-02;
+  ledger 219 claims: A 108, B 95, C 15, D 1. The site's sources and two tiles (register, memory) carry the new
+  wording; the published overview is still Version 20 (Version 21 is owed with the skin plate). Still running: the
+  skin rebuild and the strips review (due 08:30 UTC). The other session's pushes send a CI notice about three times
+  a minute; an ask to push less often is on pull request 39 (comment 7337389268).
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,

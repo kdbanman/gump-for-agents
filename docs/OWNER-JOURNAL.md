@@ -135,7 +135,8 @@ What speaks to it (the lead, same day):
 - **2026-11-18: a memory, and one sentence above taken back** (notebook entries of that date: "the eighth signals
   push, reviewed", "three more signals results in one night"; CLAIMS SG33 to SG38). "No gun survives being
   answered" is wrong: of 867 guns that can be listed one size up, 34 survive the answer, changed (a reviewer's
-  find; nobody has repeated it). And the count that was written in a dying wire can now be kept. A capped length of
+  find; repeated on 2026-12-02 by a second agent with its own list of guns, its own stepper and its own tests: the
+  same 34 and no other). And the count that was written in a dying wire can now be kept. A capped length of
   the third wire absorbs each pulse sent into it and grows a stretch one unit longer per pulse; it holds that
   number for ever; one cell removed gives it back as exactly that many pulses (proved for every count); two
   pulses on a wire laid across it do the same without a hand (rebuilt by a reviewer and proved for every count;

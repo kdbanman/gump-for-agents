@@ -236,7 +236,7 @@ how sure we are, and what would settle it. Remove an item when it is settled (an
    smallest loop, and what a row of unary counters with calls can compute.
    **Since (05:36 UTC the same night; CLAIMS SG35 to SG38):** (u) has an answer that is not yet reviewed: two
    pulses on a crossing wire C call the count out as k pulses, reusably, and stores feed stores (ninth push). The
-   seventh push's review found 34 guns that survive the echo changed. **Open now: (u′)** an adversarial review of the
+   seventh push's review found 34 guns that survive the echo changed. (Audited 2026-12-02 with a second enumeration and stepper: the same 34 and no other; the clock is period 4n + 4, n the units of plain train; CLAIMS SG36, SG41 and SG27 are now A.) **Open now: (u′)** an adversarial review of the
    ninth push and a proof of the call for every k; **(y)** a source for the calling pair (one pulse into two); **(z)**
    the period-3 oscillator that may make a reusable call on the store's own wire; **(v)** still stands (no write
    under a reader); and whether add, move and an is-it-empty test, with no copy and no subtraction, compute

@@ -4450,3 +4450,61 @@ stepper of its own written from the oracle (nothing imported from `research/audi
 Reproduce, from `research/audit/callproof/`: `python3 check_stepper.py`, `python3 base.py`, `python3 direct.py`,
 `python3 direct.py --orc`, `python3 phase.py`, `python3 front.py`, `python3 lean_front.py` (the last reads the
 other session's files under `research/scratch/blast-wt3/`, a checkout of its branch at 2acf2af).
+
+## 2026-12-02: three signals claims that only one code had run, audited: all three stand, with rewording (SG36, SG41, SG27)
+
+Three rows of the signals ledger sat at grade C: each rested on one code that nobody else had run. A second agent
+audited them with its own steppers and its own tests, importing nothing from `research/signals/` or the earlier
+audits. Report: `research/audit/REVIEW-signals-c-rows.md`; code: `research/audit/sigc/`.
+
+**The steppers.** `tube.py` with `gstep.c` (a neighbour-table gather, C core and numpy twin) and `sparse.py`
+(sparse, infinite lattice). **[measured]** 30 torus soups, 60 generations each, equal to `oracle.step` at every
+generation; three wrong rules and the edge-sharing neighbourhood are each noticed at generation 1
+(`cd research/audit/sigc && python3 validate.py soup` (1 s), `python3 validate.py wrong`). The lead re-ran both:
+ALL PASS, ALL NOTICED.
+
+**SG36, the guns that survive the echo changed. Stands; one correction of wording.**
+- **[measured, two codes; the 34 on the oracle]** Of the 867 guns at C ≤ 39 the same 34 and no other survive E
+  changed. Each is an exact orbit of period 4 on `oracle.step` itself (`python3 sg36.py orbit`, 3 s; re-run by the
+  lead: 34 of 34). Within 140 generations of an E put on 24 units down the stream each fires the stream with a hole
+  after every rake, at every generation to 1,000 (`python3 sg36.py survive 1000`, 83 s). The same after N1 and EE;
+  U kills them.
+- **[measured]** The other 833 guns: none is restored and none is left firing anything (`python3 sg36.py all`,
+  about 8 minutes). The auditor's own enumeration gives 873 entries and, with its own key for duplicates, 867 guns,
+  67 of them at C ≤ 37 (`python3 enum_own.py 39`, 83 s).
+- **[measured] The clock, restated.** The row said "period 4N − 12 (or −16, −20), N = 80 to 120". The law is
+  period 4n + 4, with n the units of plain train between end and gun. With end 70 that is 4N − 12, and it holds at
+  every N tried from 40 to 300, odd N included (`python3 sg36.py clock`, 3 s; re-run by the lead: 21 lengths
+  pass). The "−16, −20" were ends one and two units longer, run at N = 80 only: the same law. All 599 healing ends
+  at C ≤ 37 with gun 723 give 4n + 4 at N = 80 (`python3 sg36.py ends37`, 101 s).
+- Not done: all 867 guns on the oracle itself (the count rests on two steppers, each checked against the oracle);
+  a certificate that the lists are complete; lines with the other 33 guns or other ends at N other than 80; why
+  these 34.
+
+**SG41, write, read and call on one store. Stands; one correction.**
+- **[measured, two codes on the oracle]** The three scenarios equal `oracle.step` at every generation and give the
+  review's results; the five tables are identical line for line to the review's (`python3 sg41.py orc`, 92 s;
+  re-run by the lead: equal at every generation). 
+- **Correction.** "A call then destroys reader, line and wire" holds in 7 of the 10 inside placements. With the
+  reader on the last unit of the stretch, (k, j) = (5,4), (6,5), (7,6), all 162 cells of the line are still
+  there at generations 400 and 402 on the oracle and at 800 on the auditor's stepper (`python3 sg41.py inside`).
+  The conclusion is unchanged: reader and wire are destroyed, so write, read and call still do not coexist
+  usefully on one store.
+- Smaller: "13 or more units" was tested for 13 to 30; "17 words at 17 offsets" is the empty wire and 16 offsets
+  (at offset 0 the store is released and nothing is compared).
+
+**SG27, beside the stream no listener was found. Stands as a sample.**
+- **[measured, two codes]** The divider at N = 16: 71 standing placements, 1,034 gap runs, 1,021 heal, 13 destroy
+  the oscillator (`python3 sg27.py divider 16`, 6 s; re-run by the lead: the same four numbers). At N = 12, 20 and
+  24 there are no listeners either.
+- **[measured, two codes]** The producer's two samples replayed placement for placement with the auditor's stepper:
+  every tally equal, no listener (`python3 sg27.py replay`, about 5 minutes).
+- **A note on the count.** For the 21 odd-period oscillators the two gaps of a placement are the same hole, so the
+  21,320 and 9,824 gap runs are 18,995 and 8,759 different runs (`python3 sg27.py dup`).
+- **[measured, one code]** A second sample with other seeds and four rakes per placement: 34,254 placements,
+  86,821 gap runs, no listener.
+- It remains "none found", not "none exists": 99 oscillators, N = 12, a halo touching units 4 to 7 or the end only,
+  one one-cell hole.
+
+**Recorded.** CLAIMS SG36, SG41 and SG27 reworded as above and raised from C to A (SG27: A for the counts and the
+divider; the negative stays a sample). The ledger now has 15 rows at C.
