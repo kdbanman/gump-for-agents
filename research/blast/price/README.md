@@ -25,17 +25,25 @@ is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`), so 
    functions move with the face. Above x = 0.15 they have stopped moving by 63 cells (θ at 84 cells within 0.01 of
    63). What moves is the thin face: g at p = 8 live cells is 1.127, 1.182, 1.207 at 30, 45, 63 cells. With the
    target's own living-state rows above x = 0.13 and the 63-cell thin rows below, 84 cells comes out 17.78–17.98
-   (five rules; −0.16 to −0.36). **About 95% of the growth of ln τ from 63 to 84 cells is the price V at fixed
-   functions; the rest is the drift of the thin-face rows with the size of the face, measured, not derived.**
-4. **[measured] Hull and wrapped faces die by different routes, and that is the 0.217 against 0.2087.** On a wrapped
-   face an over-full face crashes: from 0.79 A the next generation has 0.29 A on average (63 cells) and ≤ 0.2 A in 5.6%
-   of cases; on the hull face of 63 cells 0.46 A and 0.008%. Large-deviation cost of the two routes in the measured
-   chains: wrapped 63: fade 12.84, boom-and-bust 12.77 (ln τ 13.16); hull 63: fade 12.72, boom-and-bust 16.48
-   (ln τ 13.63). The fade costs the same on both; the wrapped face has a second route as cheap, the hull has not,
-   because its rim rows do not crash (the hull's bust map exceeds the wrapped one by 0.47 × the rim's share
-   2/(k+1) at k = 4 … 7). The hull's boom route costs "fade + 0.7 k − 0.01 A"; it would become the cheaper one near
-   k ≈ 40, thousands of cells **[conjectured]**. Forecast for a future 135-cell measurement: no take-over by the
-   wrapped price, ln τ > 29.19 (80%).
+   (five rules; −0.16 to −0.36), 108 cells 22.06–22.90 (−0.44 to −1.28). **91% of the growth of ln τ from 63 to 84
+   cells is the price at fixed functions (4.11 of 4.51), 95% with the target's own rows above x = 0.13; the rest is
+   the drift of the thin-face rows with the size of the face, measured, not derived.** In Cramér–Lundberg form the
+   hull's price splits into a ramp part Σ_{x ≥ 0.25} θ/A = 0.079, 0.082, 0.089, 0.092, 0.091, 0.091 at 30 … 135 cells
+   (converged; living-state rows suffice) and a thin part Σ_{x < 0.25} θ/A = 0.085, 0.112, 0.119 at 30, 45, 63 cells
+   (still rising; needs deaths). Sum at 63 cells 0.209; gump's slope 0.2147 (63–84), 0.2166 (84–108).
+4. **[measured] At equal area a wrapped face has a second route to death that a hull face has not; that accounts
+   for the wrapped face's shorter life at 63 cells, NOT for the difference of the slopes (0.2166 against 0.2087),
+   which this work does not explain.** On a wrapped face an over-full face crashes: from 0.79 A the next generation
+   has 0.29 A on average (63 cells) and ≤ 0.2 A in 5.6% of cases; on the hull face of 63 cells 0.46 A and 0.008%.
+   Large-deviation cost of the two routes in the measured chains: wrapped 63: fade 12.84, boom-and-bust 12.77
+   (ln τ 13.16); hull 63: fade 12.72, boom-and-bust 16.48 (ln τ 13.63). The fade costs the same on both; the hull's
+   rim rows do not crash (its bust map exceeds the wrapped one by 0.42–0.47 × the rim's share 2/(k+1) at k = 4 … 7),
+   so its boom route costs "fade + 0.7 k − 0.01 A" and is closed at every size reached. But the boom route's
+   advantage on wrapped faces shrinks with size (per cell +0.0104, +0.0011, −0.004 to −0.006 at 48, 63, 84 cells;
+   the last with thin rows borrowed from 63 cells), and the wrapped face's own functions move too (its ramp part
+   Σ_{x ≥ 0.25} θ/A is 0.137, 0.123, 0.115 at 48, 63, 84 cells, falling towards the hull's 0.091). Neither vessel has
+   size-independent one-generation laws at 63–135 cells: conditioned on being far from the living state, the
+   face is correlated across its whole width.
 5. **[measured] The fall of the brief is a Gaussian step, not a second mechanism.** After a one-generation fall to
    ≤ 0.30 A the face holds (hull 63: 34.5 → 18.1 → 18.9 → 21.7; s.d. 3.8, 5.5 = 0.48 √A, 0.69 √A at 30, 45, 63 cells
    alike) and regrows by 15–20% a generation; a death is the ruin of that regrowth, P(ruin from p) falling by
@@ -101,11 +109,16 @@ cell has one cell next generation on average.
 | measured 63-cell kernel, Cramér-scaled (`scale 11 84 108`) | 17.420 | 21.884 | block 1 |
 | second-order kernel K(p''|p,p'), scaled (`scale2 11 84`) | 17.830 | | block 1 |
 | Gaussian chain, 63-cell functions (`gauss 11 84 108`) | 17.746 | 22.448 | block 3 (as "collapse") |
-| H: target's living rows above x_c, 63-cell functions below at equal density | 17.783 | see below | block 3 |
-| H': the same, 63-cell functions rescaled at x_c | 17.805 | | block 3 |
-| H2: thin rows at equal population | 17.944 | | post hoc at 84 |
-| H4: p ≤ 5 at equal population, 6 ≤ p < p_c at equal density | 17.981 | see below | post hoc at 84; block 5 for 108 |
-| H5: as H4 with measured rows, not Gaussian | 17.905 | see below | post hoc at 84; block 6 for 108 |
+| H: target's living rows above x_c, 63-cell functions below at equal density | 17.783 | 22.488 | block 3 |
+| H': the same, 63-cell functions rescaled at x_c | 17.805 | 22.062 | block 3 |
+| H2: thin rows at equal population | 17.944 | 22.443 | post hoc |
+| H4: p ≤ 5 at equal population, 6 ≤ p < p_c at equal density | 17.981 | **22.900** | post hoc at 84; block 5 for 108 |
+| H5: as H4 with measured rows, not Gaussian | 17.905 | 22.587 | post hoc at 84; block 6 for 108 |
+
+x_c = 0.131 (p = 11) at 84 cells, 0.194 (p = 21) at 108, 0.244 (p = 33) at 135 (300,000, 300,000, 200,000 generations
+of 512 hulls). At 135 cells: H 27.87, H4 28.46, H5 27.90 (no anchor; 29.2 expected): the further the target, the more
+rows are borrowed and the larger the deficit. Slopes between 84 and 108 cells: H 0.196, H4 0.205, gump 0.2166.
+Wrapped 84 cells, (1,4),(0,28), from the wrapped 63-cell face: H5 17.150, H4 17.45 against 17.5387.
 
 `python3 research/blast/price/fw.py hybrid 11 13 15 17`. Calibrations of H5 one size up: 30 → 45: −0.17; 45 → 63: −0.16;
 63 → 84: −0.24. The deficit is the thin rows: at equal p they keep rising with the face (table printed by the
@@ -123,6 +136,8 @@ against the most likely step of its row. FADE: start at the living mean, never a
 | hull 45 | 9.801 | 8.757 | 11.759 = 2.93 + 0.38 + 8.45 | 1.04 |
 | hull 63 | 13.630 | 12.722 | 16.477 = 3.88 + 0.83 + 11.77 | 0.91 |
 | hull 84 (H5 kernel) | 17.905 | 17.178 | 21.230 = 4.31 + 1.55 + 15.37 | 0.73 |
+| hull 108 (H5 kernel) | 22.587 | 21.354 | 26.208 = 5.44 + 2.21 + 18.56 | 1.23 |
+| wrapped 84 (H5 kernel from wrapped 63) | 17.150 | 16.884 | 17.360 = 4.13 + 2.02 + 11.21 (≥ 0.65 A: 17.253) | 0.27 |
 | wrapped 48 | 9.922 | 9.651 | 9.155 = 3.02 + 1.36 + 4.77 | 0.77 |
 | wrapped 63 | 13.162 | 12.836 | 12.766 = 3.50 + 1.89 + 7.39 | 0.40 (two routes) |
 
@@ -134,9 +149,14 @@ deaths, a hull face in 0.13%. Forbidding p ≥ 0.70 A in the chain (the face is 
 wrapped deaths pass through a face that full; none of the hull's. (The test also removes healthy faces, which is
 the −0.04 and −0.10; so the shares are lower bounds.) On the wrapped face the falls themselves start from booms:
 falls from ≥ the mean to ≤ 0.30 A in one generation start at 42.4 of 63 on the wrapped face, at 34.5 on the hull.
-The hull's BOOM − FADE is 2.14, 3.00, 3.76, 4.05 at k = 4 … 7 = 0.7 k − 0.0104 A to ± 0.4 (0.0104 = the boom route's
-advantage per cell on the wrapped 48-cell face; on the wrapped 63-cell face it is only 0.0011, so the crossing point
-k ≈ 44 is soft: anywhere from 600 cells to never) **[conjectured]**.
+The hull's BOOM − FADE is 2.14, 3.00, 3.76, 4.05, 4.85 at k = 4 … 8 = 0.7 k − 0.0104 A to ± 0.4 (0.0104 = the boom
+route's advantage per cell on the wrapped 48-cell face; it is 0.0011 at 63 cells and negative at 84, so a crossing
+on large hull faces is NOT predicted) **[the fit measured; anything beyond k = 8 conjectured]**. The hull's bust
+map goes on deepening slowly: E[p'|p = 0.70 A]/A = 0.519, 0.511, 0.504, 0.498 at 63, 84, 108, 135 cells (wrapped
+0.427, 0.422 at 63, 84).
+Tube against wide face at 84 cells, living rows (`fw.py theta w84 t84`; (1,12),(0,28) against (1,4),(0,28)): the tube's
+ramp part is lower, Σ_{x ≥ 0.25} θ/A = 0.108 against 0.115, with θ higher by 0.03–0.05 at 0.15 ≤ x ≤ 0.25; its thin
+rows were not reached (28 deaths), so the tube's discount is not decomposed.
 
 ## The brief's questions
 
@@ -170,7 +190,11 @@ false (Σθ/A 0.2174 against 0.2086); third clause false. Block 3: 18 true (+0.0
 22 true at 84, 23 true. Block 4: 24 false (V = 0.186; within 0.020 false too: 0.023), 25 false (0.170, 0.186),
 26 true (0.1971), 27 true (0.4652 against 0.4632, 0.3334 against 0.3317; within 3% true), 28 true (0.186 < 0.197).
 Block 7: 35 true, true (0.2026), false (0.0011), 36 false (+0.158 at 0.75 A; +0.273 at 0.70 A).
-Blocks 5–7 at 108 and 135 cells: see "108 and 135 cells" below.
+Blocks 3 and 5–7 at 108 and 135 cells: 20 false (22.488, −0.85), 21 false (0.196), 22 false (H' worse at 108). Block 5: 29 true (22.900, −0.44), not
+within 0.20, below: true; 30 false by 0.0016 (0.2050); 31 false (0.013 at x = 0.25; 0.001–0.002 at 0.30–0.40);
+32 true, true (0.4149, 0.4091). Block 6: 33 false (22.587), 34 false (22.99). Block 7: 37 false at 108 (0.4676 for
+0.460 ± 0.006), not measurable at 135 (rows end at x = 0.741); 38 open (and item 4 above withdrew its argument: the
+two routes do not cross as I wrote there). Count of clauses decided: 24 true, 33 false.
 
 ## What a referee should re-measure first
 
