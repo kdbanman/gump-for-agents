@@ -1,0 +1,13 @@
+B45/S345 (gump)    (gen, live cells in the 12-layer vacuum slab, deepest layer reached): [(10, 0, 0), (20, 0, 0), (40, 0, 0)]
+B3/S345            (gen, live cells in the 12-layer vacuum slab, deepest layer reached): [(10, 3962, 5), (20, 7226, 6), (40, 7373, 6)]
+B34/S345           (gen, live cells in the 12-layer vacuum slab, deepest layer reached): [(10, 6620, 6), (20, 8279, 6), (40, 8181, 6)]
+B35/S345           (gen, live cells in the 12-layer vacuum slab, deepest layer reached): [(10, 5911, 6), (20, 8477, 6), (40, 8574, 6)]
+B345/S345          (gen, live cells in the 12-layer vacuum slab, deepest layer reached): [(10, 6846, 6), (20, 8784, 6), (40, 8948, 6)]
+B36/S345           (gen, live cells in the 12-layer vacuum slab, deepest layer reached): [(10, 5029, 5), (20, 8553, 6), (40, 8578, 6)]
+B37/S345           (gen, live cells in the 12-layer vacuum slab, deepest layer reached): [(10, 4279, 5), (20, 8057, 6), (40, 8090, 6)]
+B3456/S345         (gen, live cells in the 12-layer vacuum slab, deepest layer reached): [(10, 7351, 6), (20, 9762, 6), (40, 9063, 6)]
+done in 2 s
+
+real	0m1.894s
+user	0m1.897s
+sys	0m0.020s
