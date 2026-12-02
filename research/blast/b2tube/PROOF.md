@@ -9,10 +9,13 @@ is **not proved**. What is proved here, completely, is the reduction
 > x = x(ε) > 1 is explicit; hence ln τ ≥ (ln x / 2u)·L − 3·ln L − C(u, T) for the quasi-stationary lifetime τ.
 
 S is a statement about a finite game (a segment of 2u units, an adversary on the ten cells outside). It is
-**[measured, not proved]** to hold near u = 16–20 (regions of 96–120 cells; §6), against five heuristic adversaries
-only; an exact evaluation needs 2^{6u} states, which stops near 24 cells. §6 says what stands between.
-Everything in §§2–5 is **[proved]** (written out below; the combinatorial core, Theorem B, is also checked
-exhaustively on small rings by `verifyB.py`). Nothing here has been refereed.
+**[measured, not proved]** to hold near u = 16–20 (regions of 96–120 cells; §6), against eight heuristic
+adversaries only (two of them one-sided optimal players of a 12-cell game); an exact evaluation needs 2^{6u}
+states, which stops near 24 cells. §6 says what stands between, with three exact computations that measure the
+distance. Everything in §§2–5 is **[proved]** (written out below; the combinatorial core, Theorem B, is also
+checked exhaustively on small rings by `verifyB.py`). The only unconditional consequence is **logarithmic**:
+Proposition L (§2), P(T_ext ≤ t) ≤ V̄_t^{⌊L/4⌋} from the start "all X alive", V̄_20 = 0.9591, V̄_40 = 0.99889.
+Nothing here has been refereed.
 
 Labels: **[proved]** = a complete argument is written here; **[measured]** = Monte Carlo; **[conjectured]**.
 
@@ -88,6 +91,25 @@ E[M_T | X_0 = x] ≤ M_0. ∎
 The lemma uses nothing but the product kernel: the "adversary" of block j is the real outside, which may depend
 on everything, including the other blocks.
 
+**Proposition L (what the lemma gives with no further input: a logarithmic bound) [proved; the constants are
+integer upper bounds computed by `gameup.py`].** Let R be 4 consecutive units (12 cells), f = 1[x = ∅], and
+V_t = V^f_t(x_X), x_X the state "the four X cells alive, Y and Z dead". Let L ≥ 8 and start the chain S on Λ_L
+from u = "all X alive". Then for every t ≥ 0
+
+    P(T_ext ≤ t) ≤ V_t^{⌊L/4⌋} ≤ V̄_t^{⌊L/4⌋},
+
+    t    :   4          8          12         16         20         24         30         40
+    V̄_t  :   0.2938390  0.6458417  0.8273415  0.9159713  0.9591096  0.9801023  0.9932464  0.9988857
+
+*Proof.* Take ⌊L/4⌋ disjoint segments of 4 ≤ L − 4 units. If X_t = ∅ every one of them is empty; u restricted
+to each is x_X; Lemma A with f_j = f. ∎ `python3 gameup.py 40` (25 s): the recursion of this section on the 4096
+states and 24 × 24 distinct actions, every number an int64 upper bound at scale 2⁻²⁸ with products rounded up
+(the float64 version `game.py 4 40` agrees to the digits printed; `gameup.py --mc` checks the tables for two
+fixed outsides against a direct simulation). 1 − V̄_t falls by 0.697 per two generations, so the bound says
+"alive at time ≈ 5.5·ln L with probability ½" (for instance P(T_ext > 20) ≥ 1 − 0.9591^{⌊L/4⌋}: 0.985 at L = 400)
+and no more: each segment is alone against a worst-case outside, and against it a 12-cell segment dies at rate
+0.18 per generation. An exponential bound needs segments that reseed each other, which is what S asks for.
+
 ## 3. The block statement S(u, T, H, ε)
 
 Fix u ≥ 2 (units per *piece*), T ≥ 1, and H ⊂ {0,1}^{3u} \ {∅} (a set of non-empty states of u consecutive
@@ -111,8 +133,10 @@ This section is self-contained and has nothing to do with the chain S.
 
 So er_s(E) ⊂ E, er_s(Z_n) = Z_n, and for E ≠ Z_n, er_s removes one end site from every maximal cyclic run of E
 (the last one for s even, the first for s odd): a run of length ℓ becomes a run of length ℓ − 1 (nothing if
-ℓ = 1), and the images of distinct runs are separated by at least two sites. For a run I of er_s(E) write
-par_s(I) for the run of E it comes from (|par_s(I)| = |I| + 1).
+ℓ = 1), and the images of distinct runs are separated by at least two sites. For a cyclic interval I ≠ Z_n write
+par_s(I) for I with the removed end site put back (one more site after its last one for s even, before its first
+one for s odd): |par_s(I)| = |I| + 1 and, if par_s(I) ≠ Z_n, er_s(par_s(I)) = I; a run I of er_s(E) comes from
+the run par_s(I) of E.
 
 Given sets C_s ⊂ Z_n (the *closed* sites of row s) define D_0 = ∅, D_{s+1} = er_s(D_s ∪ C_s). (D_s is the set of
 sites of row s not reached from row 0 by an oriented path of open sites of the brick lattice; D is non-decreasing
@@ -125,7 +149,7 @@ in C.)
 >     P(D_t = Z_n and D_{t−1} ≠ Z_n) ≤ εⁿ + n·x⁻ⁿ ≤ (n + 1)·x⁻ⁿ,   hence   P(D_t = Z_n) ≤ t(n + 1)x⁻ⁿ.
 >
 > The right side of the condition is largest at v = φ, where it equals φ⁻⁵ = 0.09017; for ε < φ⁻⁵ the best x is
-> the square of the larger root v of ε·v²(v + 1) = v − 1 (ε = 0.05: x = 10.6; ε = 1/12: x = 4; ε = 0.09: x = 2.8).
+> the square of the larger root v of ε·v²(v + 1) = v − 1 (ε = 0.035: x = 17.5; ε = 0.05: x = 10.6; ε = 1/12: x = 4; ε = 0.09: x = 2.77).
 
 No independence is assumed, only the product bound for sets of closed sites.
 
@@ -149,10 +173,10 @@ union of the events {M ⊂ C} over the set 𝓜* of minimal elements M of 𝓜 w
 
 *Proof of (d).* Suppose {j} is a run of E_s, s ≤ t − 2. If j ∈ M_s, remove it: E_s loses a run of length one,
 er_s(E_s) is unchanged, so are all later rows, and the smaller history is still in 𝓜: contradiction. So j ∈ D_s,
-and s ≥ 1 because D_0 = ∅. Put J_s = {j}. We show by induction on m ≥ 1 that there are runs J_{s−m}, …, J_s of
-E_{s−m}, …, E_s with J_{r+1} = er_r(J_r), |J_r| = s − r + 1, and J_r ⊂ D_r for s − m < r ≤ s; since J_r ≠ ∅ and
-D_0 = ∅ this is impossible for m = s + 1, the contradiction that proves (d).
-Given the runs down to J_{r+1} ⊂ D_{r+1} (r + 1 ≥ 1): J_{r+1} is a run of E_{r+1} contained in D_{r+1}, hence a
+and s ≥ 1 because D_0 = ∅. Put J_s = {j}. We construct, for r = s − 1, s − 2, …, 0 in turn, a run J_r of E_r with
+er_r(J_r) = J_{r+1}, |J_r| = s − r + 1 and J_r ⊂ D_r. At r = 0 this says ∅ ≠ J_0 ⊂ D_0 = ∅, the contradiction that
+proves (d).
+Suppose J_{r+1}, …, J_s are constructed (0 ≤ r < s). J_{r+1} is a run of E_{r+1} contained in D_{r+1}, hence a
 maximal run of D_{r+1} = er_r(E_r), hence (E_r ≠ Z_n by (c)) the image of a run J_r of E_r with
 |J_r| = |J_{r+1}| + 1. It remains to see J_r ⊂ D_r. If not, K := M_r ∩ J_r ≠ ∅; let M′ be M with K removed from
 row r. Rows before r are unchanged. In row r, E′_r = E_r ∖ K, so the run J_r is replaced by a subset of
@@ -279,16 +303,16 @@ generations from every state of 𝓛, which is every state but ∅ and the full 
 > a quasi-stationary law of S on Λ_L with eigenvalue λ > 0 (it exists and is unique: `THEOREMS.md` Lemma 0) and
 > τ = E_μ T_ext = 1/(1 − λ). Then
 >
->     ln τ ≥ n·ln x − ln(2(n + 1)) + ln T − ln( ln 2 + 3L(⌈L/2⌉ + 5)·ln(1/α) ),    ln(1/α) = 2.5095,
+>     ln τ ≥ n·ln x − ln(4(n + 1)) + ln T − ln( ln 2 + 3L(⌈L/2⌉ + 5)·ln(1/α) )    whenever xⁿ ≥ 2(n + 1),
 >
-> so ln τ ≥ (ln x/2u)·L − 3 ln L − C with C depending only on u and T.
+> with ln(1/α) = 2.5095; so ln τ ≥ (ln x/2u)·L − 3 ln L − C with C depending only on u and T.
 
-*Proof.* μQ = λμ on the non-empty states, Q the kernel restricted to them. States outside 𝓛 have zero rows in
-Q, so λ = Σ_x μ(x)Q1(x) ≤ μ(𝓛). For a state y_0 with every piece in H (H ≠ ∅; y_0 ≠ ∅) and m as in Lemma P,
-μ(y_0) = λ^{−m} Σ_x μ(x)Q^m(x, y_0) ≥ λ^{−m} μ(𝓛) α^{3Lm} ≥ α^{3Lm} =: p (λ ≤ 1 ≤ m). Since P_μ(T_ext > s) = λ^s,
-with t = ⌊xⁿ/(2(n + 1))⌋ ≥ … Theorem R gives λ^{tT} ≥ μ(y_0)·P_{y_0}(T_ext > tT) ≥ p/2, so
-1 − λ ≤ ln(1/λ) ≤ ln(2/p)/(tT) and τ ≥ tT/ln(2/p). (If xⁿ < 2(n + 1) the bound is void and nothing is claimed;
-for the displayed inequality use t ≥ xⁿ/(4(n + 1)) when xⁿ ≥ 4(n + 1), which costs ln 2 in C.) ∎
+*Proof.* μQ = λμ on the non-empty states, Q the kernel restricted to them, so P_μ(T_ext > s) = λ^s. States
+outside 𝓛 have zero rows in Q, so λ = Σ_x μ(x)(Q1)(x) ≤ μ(𝓛). Let y_0 be a state with every piece in H (H ≠ ∅;
+y_0 ≠ ∅) and m = ⌈L/2⌉ + 5 as in Lemma P (L = 2un ≥ 8). Then
+μ(y_0) = λ^{−m} Σ_x μ(x)Q^m(x, y_0) ≥ λ^{−m} μ(𝓛) α^{3Lm} ≥ α^{3Lm} =: p (because λ ≤ 1 ≤ m). Let
+t = ⌊xⁿ/(2(n + 1))⌋ ≥ 1; by Theorem R, P_{y_0}(T_ext > tT) ≥ 1/2, so λ^{tT} ≥ μ(y_0)·P_{y_0}(T_ext > tT) ≥ p/2,
+1 − λ ≤ ln(1/λ) ≤ ln(2/p)/(tT), and τ = 1/(1 − λ) ≥ tT/ln(2/p) with t ≥ xⁿ/(4(n + 1)). ∎
 
 **Remarks.** (1) The reduction uses the graph only through (G1), (G2): it holds verbatim for every tube
 (H, K),(0, L) of any girth with u at least its range. (2) Theorem B's threshold 0.09017 is the classical contour

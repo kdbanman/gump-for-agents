@@ -189,9 +189,9 @@ static void coins(u64 *S) {
         memcpy(S + W * c, x, sizeof x);
     }
 }
-static void step(const u64 *S, u64 *T) {
-    for (int j = 0; j < NR; j++) {
-        int c = realc[j];
+static void stepcells(const u64 *S, u64 *T, const int *cells, int n) {
+    for (int j = 0; j < n; j++) {
+        int c = cells[j];
         const int *nb = nbr + 12 * c;
         const u64 *p0 = S + W * nb[0], *p1 = S + W * nb[1], *p2 = S + W * nb[2], *p3 = S + W * nb[3];
         const u64 *p4 = S + W * nb[4], *p5 = S + W * nb[5], *p6 = S + W * nb[6], *p7 = S + W * nb[7];
@@ -209,6 +209,7 @@ static void step(const u64 *S, u64 *T) {
         }
     }
 }
+static void step(const u64 *S, u64 *T) { stepcells(S, T, realc, NR); }
 typedef struct { u64 *S, *T; } Batch;
 static void binit(Batch *b) { b->S = calloc((size_t)W * (NC + 1), 8); b->T = calloc((size_t)W * (NC + 1), 8); }
 static void gen(Batch *b) { coins(b->S); step(b->S, b->T); u64 *t = b->S; b->S = b->T; b->T = t; }
@@ -250,6 +251,48 @@ static void load(u64 *S, int l, const u64 *st) {
 }
 static void dumplane(const u64 *S, int l) {
     for (int c = 0; c < NC; c += 4) { int v = 0; for (int j = 0; j < 4 && c + j < NC; j++) v |= getb(S, c + j, l) << j; putchar("0123456789abcdef"[v]); }
+}
+
+/* ---------- importance: the watched population itself, or its forecast LK generations ahead ---------- */
+/* Z(x) = watched face population after LK steps of the rule from the real cells x, with the coin cells set,
+   at lookahead step i, to a FIXED field ref[i] (one bit per coin cell, the same in every lane and at every
+   time, drawn once from a hash at the cell's bias). Z is a deterministic function of the Markov state. Only
+   the cells that can reach the face in the steps that remain are updated (depth <= 2 * steps left). */
+static int LK, LMIN, LDEP;
+static unsigned char *refbit;
+static int *lkcell[32], nlk[32];
+static u64 *LS, *LT;
+static void lookinit(void) {
+    refbit = malloc((size_t)(LK > 0 ? LK : 1) * (NCO + 1));
+    for (int i = 0; i < LK; i++) for (int j = 0; j < NCO; j++) {
+        u64 h = mix64(mix64(0x5eedULL + 1000003ULL * i) ^ (0x9e3779b97f4a7c15ULL * (u64)(coinc[j] + 1)));
+        refbit[(size_t)i * NCO + j] = (h >> 48) < P16[coinc[j]];
+    }
+    for (int i = 0; i < LK; i++) { lkcell[i] = malloc(sizeof(int) * (NR + 1)); nlk[i] = 0;
+        int dmax = 2 * (LK - 1 - i); if (dmax > LDEP) dmax = LDEP;
+        for (int j = 0; j < NR; j++) if (dep[0][realc[j]] <= dmax) lkcell[i][nlk[i]++] = realc[j]; }
+    LS = calloc((size_t)W * (NC + 1), 8); LT = calloc((size_t)W * (NC + 1), 8);
+}
+static void stepcells(const u64 *S, u64 *T, const int *cells, int n);
+static void lanecount(const u64 *S, const int *cells, int n, int *out);
+/* Z = min over i = LMIN..LK of the forecast watched population i generations ahead. Real cells deeper than LDEP
+   under the watched face are held at their present values during the forecast (both scratch buffers start as
+   copies of the state); a cell is updated at forecast step i (1-based) iff its depth <= min(2 (LK - i), LDEP). */
+static void importance(const u64 *S, const int *F, int *Z) {
+    if (LK == 0) { memcpy(Z, F, sizeof(int) * LANES); return; }
+    static int Zi[LANES];
+    memcpy(LS, S, (size_t)W * NC * 8);
+    if (LDEP < 90) memcpy(LT, S, (size_t)W * NC * 8);
+    u64 *rd = LS, *dst = LT;
+    for (int i = 0; i < LK; i++) {
+        for (int j = 0; j < NCO; j++) { u64 v = refbit[(size_t)i * NCO + j] ? ~0ULL : 0ULL; u64 *q = rd + W * coinc[j]; for (int w = 0; w < W; w++) q[w] = v; }
+        stepcells(rd, dst, lkcell[i], nlk[i]);
+        if (i + 1 >= LMIN) {
+            lanecount(dst, face[0], nface[0], Zi);
+            if (i + 1 == LMIN) memcpy(Z, Zi, sizeof(int) * LANES); else for (int l = 0; l < LANES; l++) if (Zi[l] < Z[l]) Z[l] = Zi[l];
+        }
+        u64 *t = rd; rd = dst; dst = t;
+    }
 }
 
 /* ---------- RESTART ---------- */
@@ -401,14 +444,18 @@ int main(int argc, char **argv) {
     for (int j = 1; j <= m; j++) rj[j] = 1;
     if (argc > 9) { char buf[4096]; strncpy(buf, argv[9], 4095); buf[4095] = 0; int j = 0; for (char *tok = strtok(buf, ","); tok; tok = strtok(0, ",")) { if (++j > m) break; rj[j] = atof(tok); if (rj[j] < 1) rj[j] = 1; } }
     for (int j = 2; j <= m; j++) if (Tl[j] >= Tl[j - 1]) { fprintf(stderr, "thresholds must descend\n"); return 2; }
-    if (m && Tl[m] < 1) { fprintf(stderr, "T_m >= 1\n"); return 2; }
+    if (m && Tl[m] < 0) { fprintf(stderr, "T_m >= 0\n"); return 2; }
     for (int F = 0; F < MAXF; F++) { int dd = 0; for (int j = 1; j <= m; j++) if (F <= Tl[j]) dd = j; depthOf[F] = dd; }
+    LK = getenv("RS_LOOK") ? atoi(getenv("RS_LOOK")) : 0; if (LK > 30) return 2; if (NCO == 0) LK = 0;
+    LMIN = getenv("RS_LMIN") ? atoi(getenv("RS_LMIN")) : LK; if (LMIN < 1 || LMIN > LK) LMIN = LK;
+    LDEP = getenv("RS_LDEP") ? atoi(getenv("RS_LDEP")) : 99;
+    lookinit();
     setweights();
     tl = malloc(sizeof(int) * STK); tc = malloc(sizeof(int) * STK); tF = malloc(sizeof(int) * STK); tst = malloc((size_t)STK * NRW * 8);
     Batch M, Wk; binit(&M); binit(&Wk);
-    printf("SETUP R %d NC %d face %d D %d real %d coins-read %d coins-unread %d seed %llu gens %ld reps %d coin32 %d\n", R, NC, nface[0], D, NR, NCO, NC - NR - NCO, (unsigned long long)seed, gens, reps, coin32);
+    printf("SETUP R %d NC %d face %d D %d real %d coins-read %d coins-unread %d seed %llu gens %ld reps %d coin32 %d lookahead %d lmin %d ldep %d\n", R, NC, nface[0], D, NR, NCO, NC - NR - NCO, (unsigned long long)seed, gens, reps, coin32, LK, LMIN, LDEP);
     printf("BIAS"); for (int k = 0; k <= R; k++) printf(" %d:%.5f", k, pk[k]); printf("\n");
-    static int age[LANES], dcur[LANES], F[LANES], wlvl[LANES], wdep[LANES];
+    static int age[LANES], dcur[LANES], F[LANES], Z[LANES], wlvl[LANES], wdep[LANES];
     u64 *stbuf = malloc(8 * NRW + 8);
     const int LOW = 256, MINACT = 96;
     double totscore = 0, totexpo = 0;
@@ -418,7 +465,7 @@ int main(int argc, char **argv) {
         for (int l = 0; l < LANES; l++) wlvl[l] = 0;
         sp = 0; maxsp = 0; int nact = 0;
         double expo = 0, score = 0, dmain = 0, dwork = 0, anymain = 0, wgens = 0, wlg = 0, loads = 0, cutw = 0;
-        double hist[MAXF] = {0}, whist[MAXF] = {0};
+        double hist[MAXF] = {0}, whist[MAXF] = {0}, zhist[MAXF] = {0}, dfrom[MAXT + 2] = {0};
         for (int j = 0; j <= m + 1; j++) { Cx[j] = 0; retr[j] = 0; }
         clock_t t0 = clock();
         long g = 0;
@@ -440,17 +487,18 @@ int main(int argc, char **argv) {
                 gen(&Wk); wgens += 1;
                 u64 emp[W], wd[W]; faces(Wk.S, emp, wd);
                 lanecount(Wk.S, face[0], nface[0], F);
+                importance(Wk.S, F, Z);
                 for (int l = 0; l < LANES; l++) {
                     if (!wlvl[l]) continue;
                     wlg += 1;
                     if ((emp[l >> 6] >> (l & 63)) & 1) {
-                        if ((wd[l >> 6] >> (l & 63)) & 1) { score += wt[wdep[l]]; dwork += 1; } else cutw += 1;
+                        if ((wd[l >> 6] >> (l & 63)) & 1) { score += wt[wdep[l]]; dwork += 1; dfrom[wdep[l]] += 1; } else cutw += 1;
                         wlvl[l] = 0; nact--; continue;
                     }
-                    int b = depthOf[F[l]];
+                    int b = depthOf[Z[l]];
                     if (b < wlvl[l]) { wlvl[l] = 0; nact--; continue; }
                     whist[F[l]] += wt[b < wdep[l] ? b : wdep[l]];   /* at a down-crossing the carrier stands for all its copies */
-                    if (b > wdep[l]) { extract(Wk.S, l, stbuf); spawn(stbuf, wdep[l], b, F[l]); }
+                    if (b > wdep[l]) { extract(Wk.S, l, stbuf); spawn(stbuf, wdep[l], b, Z[l]); }
                     wdep[l] = b;
                 }
             }
@@ -458,19 +506,20 @@ int main(int argc, char **argv) {
                 gen(&M); g++;
                 u64 emp[W], wd[W]; faces(M.S, emp, wd);
                 lanecount(M.S, face[0], nface[0], F);
+                importance(M.S, F, Z);
                 for (int l = 0; l < LANES; l++) {
                     age[l]++;
                     int counted = age[l] > 200;
                     if (counted) expo += 1;
                     if ((emp[l >> 6] >> (l & 63)) & 1) {
-                        if (counted) { anymain += 1; if ((wd[l >> 6] >> (l & 63)) & 1) { score += wt[dcur[l]]; dmain += 1; } }
+                        if (counted) { anymain += 1; if ((wd[l >> 6] >> (l & 63)) & 1) { score += wt[dcur[l]]; dmain += 1; dfrom[dcur[l]] += 1; } }
                         soup(M.S, l); age[l] = 0; dcur[l] = 0; continue;
                     }
                     if (age[l] < 200) continue;
                     if (age[l] == 200) dcur[l] = 0;
-                    int b = depthOf[F[l]];
-                    if (counted) { hist[F[l]] += 1; whist[F[l]] += wt[b < dcur[l] ? b : dcur[l]]; }
-                    if (b > dcur[l]) { extract(M.S, l, stbuf); spawn(stbuf, dcur[l], b, F[l]); }
+                    int b = depthOf[Z[l]];
+                    if (counted) { hist[F[l]] += 1; whist[F[l]] += wt[b < dcur[l] ? b : dcur[l]]; zhist[Z[l]] += 1; }
+                    if (b > dcur[l]) { extract(M.S, l, stbuf); spawn(stbuf, dcur[l], b, Z[l]); }
                     dcur[l] = b;
                 }
             }
@@ -481,6 +530,8 @@ int main(int argc, char **argv) {
         printf("REP %d expo %.0f score %.9e lntau %.4f deaths_main %.0f lntau_brute %.4f any_main %.0f deaths_work %.0f cut_work %.0f wgens %.0f worker_lanegens %.0f loads %.0f maxstack %ld secs %.1f\n",
                rep, expo, score, score > 0 ? -log(nu) : 0.0, dmain, dmain > 0 ? log(expo / dmain) : 0.0, anymain, dwork, cutw, wgens, wlg, loads, maxsp, secs);
         if (m) { printf("LEVELS rep %d:", rep); for (int j = 1; j <= m; j++) printf(" %d:%.0f", Tl[j], Cx[j]); printf("\n"); }
+        if (m) { printf("DFROM rep %d (deaths by depth before the fatal step: count, share of the score):", rep); for (int j = 0; j <= m; j++) if (dfrom[j] > 0) printf(" %d:%.0f:%.4f", j, dfrom[j], dfrom[j] * wt[j] / score); printf("\n"); }
+        if (getenv("RS_HIST")) { printf("ZHIST rep %d:", rep); for (int f = 0; f <= nface[0]; f++) printf(" %.0f", zhist[f]); printf("\n"); }
         if (getenv("RS_HIST")) { printf("HIST rep %d:", rep); for (int f = 0; f <= nface[0]; f++) printf(" %.0f", hist[f]); printf("\nWHIST rep %d:", rep); for (int f = 0; f <= nface[0]; f++) printf(" %.6e", whist[f]); printf("\n"); }
         fflush(stdout);
         totscore += score; totexpo += expo;

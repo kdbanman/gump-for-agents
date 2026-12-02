@@ -8,10 +8,14 @@ cells only (units 2..u-3 of the half, whose six neighbours all lie in the half: 
 live core cells one generation later). H_theta = {e >= theta}. Region = two adjacent halves; the outside (two
 units on each side) is overwritten every generation by a policy: dead / alive / coin 1/2 / copy (= the adjacent
 edge units) / greedy (per replica and per side, whichever of dead, alive, copy gives the smallest expected number
-of live cells in the two edge units of the region one generation later).
+of live cells in the two edge units of the region one generation later) / tr:<name> (the one-sided optimal
+adversaries of train.py, <name> = kill-dead, kill-copy, pop-dead, pop-copy: the left one reads the region's first
+four units, the right one its last four).
 Starts: left half drawn from a zoo (coins of several densities, blobs, stripes), kept if theta <= e < theta + width;
 right half empty / full / coin.
-    python3 blockmc2.py u T theta width nstarts reps seed [core|half]
+    python3 blockmc2.py u T theta width nstarts reps seed [core|half] [policy,policy,...] [weak]
+With 'weak', 20 x nstarts starts are drawn in the score band and the nstarts with the lowest mean score six
+generations later (16 replicas each, outside dead, right half empty) are kept: a search for fragile states of H.
 """
 import sys
 import numpy as np
@@ -54,6 +58,14 @@ class Region:
             elif pol == 'coin':
                 x[:, :lo] = rng.random((len(x), lo)) < 0.5
                 x[:, hi:3 * Lr] = rng.random((len(x), 3 * Lr - hi)) < 0.5
+            elif pol.startswith('tr:'):
+                if not hasattr(self, 'trained'):
+                    self.trained = np.load(__file__.replace('blockmc2.py', 'policies.npz'))
+                    self.wts = (1 << np.arange(12)).astype(np.int64)
+                cl = x[:, lo:lo + 12].astype(np.int64) @ self.wts
+                cr = x[:, hi - 12:hi].astype(np.int64) @ self.wts
+                x[:, :lo] = self.trained[pol[3:] + '-L'][cl]
+                x[:, hi:hi + 6] = self.trained[pol[3:] + '-R'][cr]
             elif pol == 'copy':                     # outside = the adjacent edge units
                 x[:, :lo] = x[:, lo:2 * lo]; x[:, hi:3 * Lr] = x[:, hi - 6:hi]
             else:                                   # greedy
@@ -115,6 +127,11 @@ if __name__ == '__main__':
     nstarts, reps, seed = [int(v) for v in sys.argv[5:8]]
     rng = np.random.default_rng(seed)
     mode = sys.argv[8] if len(sys.argv) > 8 else 'core'
+    POLS = sys.argv[9].split(',') if len(sys.argv) > 9 else ['dead', 'alive', 'coin', 'copy', 'greedy']
+    WEAK = len(sys.argv) > 10 and sys.argv[10] == 'weak'
+    nstarts0 = nstarts
+    if WEAK:
+        nstarts = 20 * nstarts
     R = Region(u, mode)
     # collect near-threshold starts
     keep = []
@@ -127,10 +144,18 @@ if __name__ == '__main__':
         sel = cand[(eL >= theta) & (eL < theta + width)]
         keep.extend(list(sel[: nstarts - len(keep)]))
     starts = np.array(keep)
+    if WEAK:
+        x = np.zeros((len(starts) * 16, 3 * R.Lr + 18), dtype=np.uint8)
+        x[:, R.lo:R.mid] = np.repeat(starts, 16, axis=0)
+        x = R.run(x, 6, 'dead', rng)
+        e6 = R.scores(x)[0].reshape(len(starts), 16).mean(1)
+        starts = starts[np.argsort(e6)[:nstarts0]]
+        print('weak selection: kept the %d of %d band starts with the lowest mean score after 6 generations (%.2f to %.2f)'
+              % (len(starts), len(e6), np.sort(e6)[0], np.sort(e6)[nstarts0 - 1]))
     print('mode %s; ' % mode + 'u %d T %d theta %.2f: %d starts with score in [theta, theta+%.2f) (from %d candidates)' % (u, T, theta, len(starts), width, tries * 20000))
     worst = (0.0, None); tot = []; pooled = []; allf = []
     for rs in ('empty', 'full', 'coin'):
-        for pol in ('dead', 'alive', 'coin', 'copy', 'greedy'):
+        for pol in POLS:
             x = np.zeros((len(starts) * reps, 3 * R.Lr + 18), dtype=np.uint8)
             x[:, R.lo:R.mid] = np.repeat(starts, reps, axis=0)
             if rs == 'full':
@@ -144,7 +169,7 @@ if __name__ == '__main__':
             f = fail.reshape(len(starts), reps).mean(1)
             j = int(f.argmax())
             tot.append(f.mean())
-            print('right %-5s outside %-5s: mean failure %.4f, largest over starts %.4f (start %d, live %d)' % (rs, pol, f.mean(), f.max(), j, starts[j].sum()), flush=True)
+            print('right %-5s outside %-12s: mean failure %.4f, largest over starts %.4f (start %d, live %d)' % (rs, pol, f.mean(), f.max(), j, starts[j].sum()), flush=True)
             for jj in np.argsort(-f)[:3]:
                 allf.append((f[jj], rs, pol, int(jj)))
             if f.max() > worst[0]:
@@ -166,5 +191,5 @@ if __name__ == '__main__':
         x = R.run(x, T, pol, rng)
         eL, eR = R.scores(x)
         f1 = 1 - ((eL >= theta) & (eR >= theta)).mean()
-        print('RERUN start %3d right %-5s outside %-6s: first pass %.4f, fresh %d replicas %.4f +- %.4f   left half %s'
+        print('RERUN start %3d right %-5s outside %-12s: first pass %.4f, fresh %d replicas %.4f +- %.4f   left half %s'
               % (j, rs, pol, f0, reps2, f1, (f1 * (1 - f1) / reps2) ** 0.5, ''.join(map(str, starts[j]))), flush=True)

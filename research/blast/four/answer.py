@@ -56,3 +56,12 @@ for z in ('all', 'low'):
     for k in (3, 4, 5, 6): I[k] = A(k - 2, k) * I[k - 2] + 2 * A(k - 1, k) * I[k - 1]
     print(f'importance of a cell\'s state by layer ({z}): ' + '  '.join(f'I_{k} = {v:+.5f}' for k, v in I.items()))
     print(f'   relative to layer 2: ' + '  '.join(f'{k}: {v / I[2]:+.3f}' for k, v in I.items()) + f';  links of a layer-4 cell: I_2 + 2 I_3 (weighted) = {I[4]:+.5f}')
+# first arrival: the face's mean answer to one more live cell in layer k, at the first generation it can arrive
+# (the shortest walks only: products of the mean answers along them)
+print('first arrival of a flip at the face (shortest walks; generations 1, 1, 2, 2, 3, 3 for layers 1..6):')
+for z in ('all', 'low'):
+    A = lambda j, k: res[(f'{j}<-{k}', z)][0]
+    R = {1: 2 * A(0, 1), 2: A(0, 2)}
+    R[3] = A(1, 3) * R[1] + 2 * A(2, 3) * R[2]; R[4] = A(2, 4) * R[2]
+    R[5] = A(3, 5) * R[3] + 2 * A(4, 5) * R[4]; R[6] = A(4, 6) * R[4]
+    print(f'   {z}: ' + '  '.join(f'layer {k}: {v:+.5f}' for k, v in R.items()))

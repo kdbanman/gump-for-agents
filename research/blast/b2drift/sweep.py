@@ -14,7 +14,7 @@
         the exponent Lambda(kappa) = lim (1/t) ln E exp(-kappa (r_t - r_0)) of ONE front of the tube (H,K),(0,D), by
         cloning: M replicas, weights exp(-kappa * increment of r) each generation, systematic resampling;
         Lambda = mean of ln(mean weight) after 30 tilted generations (error from blocks of 20 generations).
-        Cells with b < 2 or b >= D-2 are held dead (a wall); start: b in [2, D/2 - 10) at density 1/2; `burn`
+        Cells with b < 2 or b >= D-2 are held dead (a wall); start: b in [2, D - 75) at density 1/2; `burn`
         untilted generations first. Its positive root kappa* is the price per unit of length at which
         exp(-kappa * length of the living phase) stops being a supermartingale (Cramer-Lundberg exponent).
 Replicas that die or whose phase breaks are not removed, except dead ones (counted).
@@ -76,6 +76,30 @@ def tube(H, K, D, steps, reps, seed, burn=40):
           % (H, K, D, per, alive.sum(), reps, v, Dc, 2 * v / Dc))
     roots(pos, burn, 'tube (%d,%d)' % (H, K))
     d1 = (pos[burn + 1:] - pos[burn:-1]).ravel()
+    # (a) are the increments independent in time?  ln M_L(kappa) / L for moderate tilts
+    for kappa in (0.2, 0.3, 0.4, 0.5):
+        row = []
+        for L in (1, 2, 5, 10):
+            d = np.concatenate([pos[s_ + L] - pos[s_] for s_ in range(burn, pos.shape[0] - L, L)])
+            wgt = np.exp(-kappa * d)
+            row.append('L=%d: %+.5f (ess %.0f)' % (L, np.log(wgt.mean()) / L, wgt.sum() ** 2 / (wgt ** 2).sum()))
+        print('   ln E exp(-%.1f increment)/L   ' % kappa + '   '.join(row))
+    # (b) lag-1 root with the geometric tail of the die-backs continued beyond the sample
+    vals0, cnt0 = np.unique(d1, return_counts=True)
+    pr = dict(zip(vals0.astype(int), cnt0 / len(d1)))
+    gs = [g for g in range(4, 11) if -g in pr]
+    if len(gs) >= 4:
+        slope, icpt = np.polyfit(gs, [np.log(pr[-g]) for g in gs], 1)
+        rho0, c0 = np.exp(slope), np.exp(icpt)
+        def m1(k):
+            body = sum(p * np.exp(-k * v_) for v_, p in pr.items() if v_ >= -10)
+            q_ = rho0 * np.exp(k)
+            return body + (c0 * q_ ** 11 / (1 - q_) if q_ < 1 else np.inf)
+        ks = np.linspace(0.01, -np.log(rho0) - 1e-3, 2000)
+        mm = np.array([m1(k) for k in ks])
+        i = np.where((mm[:-1] < 1) & (mm[1:] >= 1))[0]
+        print('   die-back tail P(-g) = %.4f * %.4f^g (fit g = 4..10): tail rate theta = %.4f; lag-1 root with the tail continued: %.4f'
+              % (c0, rho0, -np.log(rho0), ks[i[0]] if len(i) else float('nan')))
     vals, cnt = np.unique(d1, return_counts=True)
     print('   one-generation increments of a front: ' + '  '.join('%d: %.2e' % (v_, c_ / len(d1)) for v_, c_ in zip(vals, cnt)))
 
@@ -127,7 +151,7 @@ def clone(H, K, D, burn, T, M, seed, kappas):
         return np.where(occ.any(1), D - 1 - np.argmax(occ[:, ::-1], axis=1), 2).astype(float)
 
     x0 = np.zeros((M, len(cells)), dtype=np.uint8)
-    sel = (bcoord >= 2) & (bcoord < D // 2 - 10)
+    sel = (bcoord >= 2) & (bcoord < D - 75)
     x0[:, sel] = rng.random((M, sel.sum())) < 0.5
     for _ in range(burn):
         x0 = stp(x0)
@@ -147,8 +171,8 @@ def clone(H, K, D, burn, T, M, seed, kappas):
         blocks = lz[:len(lz) // 20 * 20].reshape(-1, 20).mean(1)
         lam, err = lz.mean(), blocks.std(ddof=1) / np.sqrt(len(blocks))
         out.append((kappa, lam, err))
-        print('  kappa %.3f: Lambda = %+.5f +- %.5f   final front %.1f (min %.0f max %.0f)   mean effective sample per step %.0f'
-              % (kappa, lam, err, r.mean(), r.min(), r.max(), np.mean(ess)), flush=True)
+        print('  kappa %.3f: Lambda = %+.5f +- %.5f   final front %.1f (min %.0f max %.0f)   mean effective sample per step %.0f%s'
+              % (kappa, lam, err, r.mean(), r.min(), r.max(), np.mean(ess), '   WALL REACHED: invalid' if r.min() < 12 or r.max() > D - 6 else ''), flush=True)
     for (k1, l1, e1), (k2, l2, e2) in zip(out[:-1], out[1:]):
         if l1 < 0 <= l2:
             ks = k1 - l1 * (k2 - k1) / (l2 - l1)

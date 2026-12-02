@@ -31,7 +31,7 @@ def parse(files):
                 r = float(kv['rate']); g['rates'].append(r)
                 if r > 0: g['lnt'].append(-math.log(r))
                 g['sec'] += float(kv['sec']); g['lg'] += int(kv['lanegens']); g['anc'].append(int(kv['ancestors'])); g['deaths'].append(int(kv['deaths']))
-                g['mism'] += int(kv['mismatch']); g['stages'].append(int(kv['stages'])); g['flux'].append(float(kv['flux'])); g['lam'].add((float(kv['lamA']), float(kv['lam0'])))
+                g['mism'] += int(kv.get('mismatch', 0)); g['stages'].append(int(kv['stages'])); g['flux'].append(float(kv['flux'])); g['lam'].add((float(kv['lamA']), float(kv['lam0'])))
     return G
 
 def summarize(g):

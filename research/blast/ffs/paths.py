@@ -46,6 +46,8 @@ def main():
     print(f'largest one-generation fall in the last 12 generations: quantiles 10/25/50/75/90 = {q(drop)} cells = {np.median(drop) / pbar:.2f} of the living mean (median); it ends {q(tdrop, (25, 50, 75))} generations before the empty face')
     mx = np.array([p['pops'][-13:].max() for p in paths]); tmx = np.array([12 - np.argmax(p['pops'][-13:]) for p in paths])
     print(f'highest population in the last 12 generations: quantiles {q(mx)} = {np.median(mx) / A:.3f} A (median); share of paths with a generation >= 0.60 A: {(mx >= 0.6 * A).mean():.3f}, >= 0.65 A: {(mx >= 0.65 * A).mean():.3f}, >= 0.70 A: {(mx >= 0.7 * A).mean():.3f}')
+    bef = np.array([p['pops'][-13:][np.argmax(-np.diff(p['pops'][-13:]))] for p in paths]); aft = bef - drop
+    print(f'  population just before that fall: quantiles {q(bef)} = {np.median(bef) / pbar:.2f} of the living mean (median), {np.median(bef) / A:.3f} A; just after: {q(aft)} = {np.median(aft) / pbar:.2f} of the mean')
     tl = []
     for p in paths:
         idx = np.where(p['pops'] >= pbar)[0]; tl.append(len(p['pops']) - 1 - idx[-1] if len(idx) else 999)
@@ -79,6 +81,20 @@ def main():
         if len(g) >= k: d0.append(np.linalg.norm(xy[rng.choice(g, k, replace=False)].mean(0)) / rg)
     dd = np.array(dd); d0 = np.array(d0)
     print(f'lopsidedness at half the living mean (distance of the live cells\' centroid from the face centre / the face\'s radius of gyration): dying median {np.median(dd):.3f}, a living frame thinned to the same count {np.median(d0):.3f}; share of dying faces beyond the thinned 95th percentile: {(dd > np.percentile(d0, 95)).mean():.3f}')
+    # do the two halves of the face fall together? halves by the median of the projection on three in-plane axes
+    # (0, 60, 120 degrees); t_half = generations before the empty face of the last generation at which a half still
+    # holds >= half its living population
+    dts = []
+    for p in paths:
+        F = p['face'][-41:]; T = F.shape[0]; dv = []
+        for ang in (0, np.pi / 3, 2 * np.pi / 3):
+            pr = xy @ np.array([np.cos(ang), np.sin(ang)]); h1 = pr > np.median(pr); h2 = pr < np.median(pr); th = []
+            for h in (h1, h2):
+                lv = live[h].sum(); c = F[:, h].sum(1); idx = np.where(c >= 0.5 * lv)[0]; th.append(T - 1 - idx[-1] if len(idx) else T)
+            dv.append(abs(th[0] - th[1]))
+        dts.append((max(dv), np.mean(dv)))
+    dts = np.array(dts, float)
+    print(f'two halves of the face (three cuts): difference between the generations at which each half last holds half its living population: largest of the three cuts, quantiles {q(dts[:, 0])}; mean of the three, median {np.median(dts[:, 1]):.2f}; share of deaths with the largest difference <= 1 generation: {(dts[:, 0] <= 1).mean():.3f}')
     # order of emptying: for each cell the last generation it is alive (generations before the empty face); a plane fit
     # over the face (a front sweeping in one direction gives a gradient), against the same fit with cells shuffled
     r2 = []; r2n = []; span = []; byrow = np.zeros(nrow); slopes = []
