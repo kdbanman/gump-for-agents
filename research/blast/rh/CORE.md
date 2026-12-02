@@ -440,3 +440,220 @@ statement and first lines), `ch_top`'s proof, `core_gm` beyond its statement and
 `pairEx` beyond its first twenty lines, `hostOfField`, anything below `of_four_alt`, the definitions of `D7` and of the lattices. Every sentence
 marked ⟦I⟧ could be wrong without any statement in the archive being wrong. Lookups were made with `show.py` and
 the index of `README.md` §7.
+
+---
+
+# Third pass: the twists, the skeleton of `ch_core`, the lattices, and where to look hardest
+
+Same convention: **⟦I⟧** marks my inference; unmarked sentences paraphrase statements at the cited lines.
+Read in full for this part: `pair_exists` and `pairEx` (`D/AA/MeanSquareBounds/PairExists.lean`, `pairEx.lean`),
+the definitions in `…/PrimeSetTwoBounds.lean`, `ch_top` (`LT/ChTop.lean`), the statements of every lemma in
+`LT/ChCore.lean`, `TieGlobal.lean:1–96`, `F/LocalRingCardinality/DataArith.lean:61–197`,
+`F/HarderNarasimhan/StatementPl.lean`, and the definitions of `F/LocalRingCardinality/DataParams₂.lean:76–274`.
+Read as statements only: `pair_share`, `bad_share`, `count_bad`, `meanSqK`, `meanSq_abs`, `box_of_S`, `g_integral`.
+
+## 7. How the square-root bound for every nontrivial twist is obtained
+
+All in `D/AA/MeanSquareBounds/` (35 files, 4,301 lines), namespace `QH`.
+
+**What is to be shown.** `Box Q C τ Y X ψ` (`PrimeSetTwoBounds.lean:35`): ψ ≠ 1, conductor ≤ Q, `ZeroFreeBox Q ψ`,
+|L′/L(1, ψ)| ≤ C log Y, and ‖Gchi ψ y‖ ≤ y^{1/2+τ} for all y in [Y, X]. `GoodQ N₀ C τ Y X z q` (:48): every
+primitive character induced by ξ·(·/q), ξ mod N₀, has `Box` with Q = N₀·e^z. `GoodD` (:51): the same for
+ξ·(·/q)^a·(·/d), a ≤ 1, with Q = N₀·e^{z+z′}. `PairGood` is these two together (`pairEx`, `pairEx.lean:112`,
+through `pairEx_box`, :17).
+
+**What is averaged over what.** The average is over the prime modulus of the twisting Jacobi symbol, with the
+base character ξ and the scale y fixed. `pair_share` (`PairShare.lean:26`): for every η > 0 and Y large, a subset
+G₁ of the primes q ≡ 3 mod 8 up to exp(Y^{ε/5}) (`primePairSetFirst`, :41) of proportion ≥ 1 − η consists of
+`GoodQ` primes, and for each such q a proportion ≥ 1 − η of the primes d ≡ 7 mod 16 in
+(exp(z′/2), exp(z′)], with d + 1 divisible by an auxiliary modulus `oddM z q` (`primeSetTwoBounds`, :45), is
+`GoodD`. It is proved from two stages (`stage1`, `stage2`), first q, then d given q. `pair_exists`
+(`PairExists.lean:9`) takes η = 1/2 and picks one element of each set; nothing more.
+
+**The statement that carries it.** `S Z y q κ = Σ_{n ≤ Z} c_N(y, n) κ(n) (n/q)` (:13) is the truncation at
+Z = (Y^K)^400 of the twisted sum. `MeanSq C Z P A` (:26): for every y in A and every κ with |κ| ≤ 1,
+
+  Σ_{q ∈ P} ‖S Z y q κ‖² ≤ C · y · log y · |P|.
+
+`meanSqK` (`meanSqK.lean:51`) proves `MeanSq` on [Y, Y^K] for P = the primes ≡ a₀ mod m₀ up to U, when
+`admitted ε Y U m₀ a₀` (:18): 8 ∣ m₀, Y^{ε/6} ≤ log U ≤ Y^{ε/5}·log²Y, and (1/4)·log²Y·log m₀ ≤ log U.
+Under it is `meanSq_abs` (`MeanSqAbs.lean:8`), a pure large-sieve-type inequality for real characters: if every
+q in P is a prime ≡ a₀ mod m₀ with **q > ⌊Z⌋²**, and for every odd squarefree s ≤ ⌊Z⌋² prime to m₀, with at most
+one exception `nstar`, |Σ_{q ∈ P} (q/s)| ≤ η|P|, then Σ_{q∈P} ‖S‖² ≤ (diagonal terms + η·(Σ_n c_N(y,n))²)·|P|.
+⟦I⟧ Expanding the square gives Σ_{n,n′} c c′ κ κ̄ · Σ_q (nn′/q); the pairs with nn′ a square are the diagonal, and
+for the others quadratic reciprocity turns (nn′/q) into (q/s) with s the squarefree part of nn′, s ≤ Z².
+
+Then `bad_share` (`BadShare.lean:251`): given `MeanSq` on [Y, X], the set B of q in P for which **some** y in
+[Y, X] has ‖S Z y q κ‖ > y^{1/2+τ}/2 satisfies |B| ≤ η|P| once Y is large; the proof sums a geometric series with
+ratio 2^{−τ} over dyadic ranges of y (first lines read). And `box_of_S` (`BoxOfS.lean:28`): if χ(n) = κ(n)(n/q),
+χ has `GoodC Q χ` with Y^{ε/6} ≤ log Q ≤ Y^{ε/4}, and ‖S((Y^K)^400, y, q, κ)‖ ≤ y^{1/2+τ}/2 on [Y, Y^K], then
+`Box Q C τ Y (Y^K) χ`; it uses `kappaC` (the bound for L′/L(1, χ)) and `tailK` (the part n > Z).
+`g_integral` (`GIntegral.lean:229`) is the identity G0 χ y = −y ∫_y^∞ ψ₀(χ, u) u^{−2} du.
+The zero-free boxes come from `count_bad` (`CountBad.lean:9`): the number of primes q for which some primitive ψ
+of modulus f·q ≤ Q, f ≤ F < q, fails `ZeroFreeBox Q` is at most C·Q^{1/4}; `ZeroBox`
+(`D/AA/CharacterBoxes/PairGood.lean:12`) is "no zero with Re s > 1 − 1/400 and |Im s| ≤ Q".
+
+⟦I⟧ So the square-root bound is not a statement about zeros of the twisted L-functions near the critical line. It
+is a statement about the sum of Λ(n)χ(n) over n ≤ Y^{400K}, a range that is minute compared with the conductor
+q ≈ exp(Y^{ε/5}), where the values (n/q) for varying prime q behave like independent signs; a second moment over q
+and Chebyshev's inequality give it for most q, uniformly in y by the dyadic sum. ⟦I⟧ The tail n > Z is handled
+not by cancellation but by the zero-free box of width 1/400: Z^{−1/400} = Y^{−K} ≤ 1/y, which is where the
+exponent 400 comes from, and a zero-density count (`count_bad`, exponent 1/4) shows few q lack the box.
+
+**Where log q ≈ Y^{ε/5} comes from.** From `admitted` and `Rows` (:55: z/2 < log q ≤ z with z = Y^{ε/5}; for d,
+z′ between Y^{ε/5}·log²Y and K² times that).
+⟦I⟧ The lower constraint is forced twice by `meanSq_abs`: q must exceed Z² = Y^{800K}, and the primes up to U must
+be equidistributed in the classes of every modulus s ≤ Z², which is unconditional only when s is at most a power
+of log U (the Siegel–Walfisz range, with its one exceptional modulus, here `nstar`); so log U must be a positive
+power of Y. ⟦I⟧ The upper constraint is `box_of_S`'s log Q ≤ Y^{ε/4} and the thin scales: the conductor must stay
+so small that at y ≥ exp(x^{ε/3}) the classical zero-free region already gives ‖G_θ(y)‖ ≤ y·exp(−c·x^{ε/8})
+(`ThinH`, `PairGood.lean:36`, asks log(conductor) ≤ 2x^{ε/5}·log²x). ⟦I⟧ ε/5 sits between ε/6 and ε/4 < ε/3 for
+exactly these two reasons, and the windows [Y, Y^A] are the ranges of y over which one twist can be good.
+
+## 8. The proof skeleton of `ch_core` as a dependency list
+
+From the statements in `LT/ChCore.lean`, `LT/ChBalance.lean`, `LT/ChTop.lean`,
+`D/AA/PrimitiveCosets/CoreGm.lean`. One line each; the order is the order of use.
+
+1. `ch_balance` (`ChBalance.lean:200`): the proved form of `AskMainBalance` under `HostFactsS`: ASK − MAIN = `De`.
+2. `askExp`, `lunram`, `lsplit`, `ld` (`ChBalance.lean:55–122`): the pieces of 1, for unramified, split-ramified
+   primes and the prime d.
+3. `lipschitz_weight_all`: `LipW`, the character-sum side is Lipschitz in the cutoff w.
+4. `th_le` (`ChCore.lean:75`): the thick part `Th` (sum over T2-translates at the common scale A/b) is at most
+   Re `De` plus 2·f·(3(x+1)(η+1) + (x+1)·b·θ), using thick/thin sizes and `ThinScales`.
+5. `sum_A`, `sum_Th` (`:28`, `:56`): summing `Th` over u0 in the subgroup A0 keeps exactly the characters
+   trivial on A0 (`PsiA A0`).
+6. `core` (`:283`): if gapA(u0) ≤ Err for all u0 in A0 and |TT|·Y ≤ Σ_t Re Σ_{ψ ∈ PsiA A0} ψ(e1 t)·GPsi ψ (a_t/b),
+   then |TT|·m·b·(δ₂/2)·Y ≤ Err + 2|TT|·m·b/x. Steps 1–5 assembled; `CostWindows` absorbs the thin terms.
+7. `derivative_integral_all`: `DerivInt`, a bound for the variation of GPsi between two arguments.
+8. `move` (`:154`): ‖GPsi ψ y − GPsi ψ x‖ ≤ log(x+1) + Cd + ‖ell ψ‖ for |y − x| ≤ 1.
+9. `triv` (`:167`): the trivial bound ‖GPsi ψ x‖ ≤ x(log x + Cd + ‖ell ψ‖).
+10. `one_char` (`:202`): for each ψ in `PsiA A0`, |TT|·(vv(ψ) − R) ≤ Σ_t Re ψ(e1 t)·GPsi ψ (y_t); for ψ in Kp it
+    uses the bias |Σ_t ψ(t) − c|TT|| ≤ ρ|TT|, for ψ outside Kp only 8 and the norm.
+11. `sum_vv` (`:187`): Σ_ψ vv(ψ) is `GmA` minus `SigA`.
+12. `proposition_size_bound`: the proved `GrowthSizeBound` of 2.2; turns 6 with Y = GmA − SigA − R into
+    GmA ≤ x^{1/2+(C+3)ε} + SigA.
+13. `ch_core` (`:343`): 6, 10, 11, 12 with the constants fixed.
+14. `ch_top_main_eq` (`ChTop.lean:11`): under `IdentU`, the chain's `Main u` equals Σ_t Σ_j Re MAIN.
+15. `each_unit_bound_statement`: the per-class form of `MeanBoundSecondForm`: from the eleven conjuncts of
+    `SizeData₂`, `Dd.ASK u − Dd.Main u ≤ ErrX5at`.
+16. `errX5at_le`: under `ErrWindows` and `LargeX`, ErrX5at ≤ x^{CErr·ε}·`ErrText`.
+17. `ch_top` (`ChTop.lean:37`): 14–16 and `BNBoundsU` give gapA(tr u) ≤ x^{CErr·ε}·errorBracketSizeWindows.
+18. `charsA`, `gmA_eq`, `sigA_le` (`D/AA/PrimitiveCosets/`): from `EAtH`, the hypothesis `CharsA`, the identity
+    GmA = `Λ.Gm x`, and SigA ≤ (number of characters)·x^{1/2+eps} from `bdG`.
+19. `core_gm` (`CoreGm.lean:12`): 13, 17, 18.
+20. `windowInequality_of_artinInputs`, `tiedCore_of_chainTied`
+    (`D/AA/PrimitiveCosets/WindowInequalityOfArtinInputs.lean:17`, `LevelGmLeOnFamilyScales.lean:13`): 19 for
+    every scale of a window of a tied family; then the Landau lemma.
+
+⟦I⟧ Items 1–13 are finite Fourier analysis and bookkeeping of sizes; nothing in them is specific to automorphic
+forms. All of the arithmetic is in item 15's hypotheses.
+
+## 9. The lattices, and where "divisibility ≤ size" is an inequality between a covolume and a norm
+
+**The lattices.** `HLat K` (`F/LocalRingCardinality/DataArith.lean:61`): a K-vector space V with a basis b, a
+matrix X_v at each infinite place of K (a Hermitian frame), and an 𝓞_K-submodule L of V. Its `mu`, `muMax`,
+`muMin` (:84–88) are `Formalism.HN.muDef` etc., and `lcv = (2/[K:ℚ])·log ht` (:90). In
+`F/HarderNarasimhan/StatementPl.lean`: `ht b X L = 2^{n·rk}·|disc K|^{−rk/2}·covol(L)` (:29, n the number of
+infinite places, covolume in the Euclidean structure given by the frames), `muDef = 2·slope − log 2 +
+log|disc K|/[K:ℚ]` (:64), and `bridge_hn_mu` (`DataArith.lean:106`) records mu = −lcv/rank.
+So a slope is minus a normalised log-covolume.
+
+`DivData K Words` (`DataArith.lean:139`): one lattice `RR`, a lattice `Nu u` for each word u, K-linear maps
+`Bk u : (Nu u).V → Dual(RR.V)`, heights `h u`, and constants. `cc` (:168) is the dual lattice of RR. The field
+`div : DivData what₂.LL what₂.Word` of `D7` is this, over a number field `what₂.LL`; `TieLocal`
+(`F/SharpRestriction/GlobalSchurBounds/TieGlobal.lean`) sets, for the abstract chain of 2.4,
+
+  muN = (div.Nu u).mu, muM = ((fm u).lat 0).mu, muCC = div.RR.muDual, muMinCC = div.RR.muMinDual,
+  d = rank of Nu u, h = div.h u, T = (mem u).A.T, Ga = (L).Ga, Fo = (L).Fo.
+
+Three conditions connect them: `OneMapIntoCC` (:180): **Bk u maps the lattice of Nu u into cc**; `HBound` (:182):
+`htMap(Bk u) ≤ h u`, where `htMap` (`StatementPl.lean:60`) is the mean over infinite places of the log of the
+squared operator norm; and `bridge_ccb_dual` (:114): mapping into the dual lattice is the same as the pairing
+B(φ, F) being 𝓞_K-valued on N × A. `D7` also carries `jN u : (Nu u).V → Mu u` and `jEE : RR.V → EE`
+(`F/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean`, fields `jN`, `jEE`), and `BesselId`
+(`F/SharpRestriction/GlobalTheoremInputs.lean`) says the bilinear form `Bu u φ F` is a nonzero multiple of a form
+`besS u`.
+⟦I⟧ So RR is a lattice of "rows" (forms F on the definite side), Nu u a lattice of forms φ in the u-th lift, Bk u
+the period pairing between them (a Bessel period by `BesselId`), `OneMapIntoCC` its integrality, h u the logarithm
+of its archimedean size. The lattice M = `(fm u).lat 0` is a reference lattice of the same space, and Nu differs
+from it by local factors at finite places.
+
+**The statement that says "covolume against norm".** `Formalism.HN.SizeIneq` (`StatementPl.lean:121`): for a
+totally complex K, a K-linear φ : V → W, lattices A ⊂ V, B ⊂ W with φ(A) ⊂ B and φ(A) ≠ 0,
+
+  leastSize(B) / largestSize(A) ≤ (∏_v ‖φ‖_v)^{1/n},
+
+where `size L = ht(L)^{1/(2·n·rk L)}` (:33), `leastSize B` is the infimum of sizes of nonzero sublattices of B and
+`largestSize A` the supremum of sizes of quotients of A by saturated sublattices. Its logarithmic form is
+`SlopeIneqMean` (:148): muMin(A) − htMap(φ) ≤ muMin(φ(A)), muMin(A) ≤ muMax(B) + htMap(φ), and for injective φ
+muMax(A) ≤ muMax(B) + htMap(φ). The abstract `Data.SlopeIneq` of 2.4 is this applied to the Bk u on the Nu u with
+target cc (`F/MeanHeightDescent/` and `F/CorankShare/` hold intermediate forms; names only).
+
+**Where the inert primes are.** In `SizeData₂ D` (`F/LocalRingCardinality/DataParams₂.lean:76`): for each lift
+j ≤ m and each finite place w of LL there are reals `gain j w`, `F j w`, `E u j w`, `tau w`, `io w`; the field
+`not_inert` (:110) says gain, tau and io vanish unless the residue characteristic of w is in the inert class (or
+is a "signal" prime); `gain_g` says gains vanish at the two level primes. With
+`sz w y = 2·lw(w)·e_w·y` (:205), the local log-norm weight,
+
+  Ga = Σ_w sz w (Σ_{j ≤ m} gainD j w − tau w),  Fo = Σ_j Σ_w sz w (F j w),  Ee u = Σ_j Σ_w sz w (E u j w)
+
+(:218–222), and `QuotientSlopeBoundsWith` (`SWB/QuotientSlopeBoundsWith.lean:19`) is
+muM + Ga + Fo − Ee − Lo ≤ muN. The prime sum itself is there too: `vonMangoldtClassSum j t p =
+Σ_{i odd} max(0, a_t/p^i − wPart j t p i)` (:240), and `MAIN u = Σ_t (m·(phF(a_t) − a_t·logOm) − a_t·log T_u)`
+(:232), which is the right side of `DIV`. The heights a_t are integers `aT t` tied by `top_u` (:81) to the first
+entry of a parameter `(hc τ).u` shifted by (k − 1)/2.
+⟦I⟧ So "divisibility at inert primes" is, formally: the lattice Nu u is larger than the reference lattice M at
+the inert places by local exponents `gain j w`, one family per lift, so its covolume is smaller and its slope
+larger by Ga; "size" is the upper bound `DIV` for the slope of cc plus the height; and the comparison is
+`SizeIneq` for the integral period map Nu u → cc. ⟦I⟧ The a_t are archimedean weights (Harish-Chandra parameters
+of a group of rank k, hence the shift (k−1)/2), which is why a_t! and Ω^{a_t} appear in the size. ⟦I⟧ The prime
+sum ASK enters only through `Losses` (mean of ASK − Ga ≤ LoP): the gains are at least the inert-prime sum.
+
+What I still cannot give: the definition of the spaces `Mu u`, `EE`, of `NuLat`, and the construction of
+`gain`. Records with `gain := …` are built in `F/SharpRestriction/InertJacobiLevels/SizeDataAt.lean` and
+`F/LocalRingCardinality/SpanPowerMembership/SizeData₂.lean` (found by search, not read).
+
+## 10. Updated: what I cannot connect to the note, and where I would look hardest
+
+**Connected since the second pass.** "Kill via twisting", "pigeonhole/Turán over twists" and the windows:
+section 7. The slope inequality as covolume against operator norm: `SizeIneq`. Multiplicity m: the sum over
+`lifts D = {1, …, m}` in Ga, Fo, Ee, and the factor m in `MAIN u`.
+
+**Still not connected.**
+1. A Stepanov *determinant* (items 1, 4, 7): the comparison in the code is a slope inequality for a map of
+   lattices, with `DetChain` and Gram determinants appearing only in auxiliary packages. ⟦I⟧ A slope inequality is
+   the determinant argument in other clothes, but no statement says so.
+2. qN = M^k + R, the path quadric, the sixfold cover of GL₅ (item 3). ⟦I⟧ Probably the heuristic stage only.
+3. Positivity of Weil's functional W (items 4, 6, 7): replaced by the Landau lemma; no W in the archive.
+4. The relative trace formula and Poincaré series (item 16), and "approximate orthogonality of the columns":
+   `PoincareSeriesHypotheses`, `F/LocalToGlobal/Columns/` exist; ⟦I⟧ they would belong to the proof of
+   `SlopesN`/`Count`, which I did not open.
+5. "Stop at 2/3 a priori" (item 14): no 2/3 found; ⟦I⟧ with one error term only, the balance of 2.2 would give
+   a worse exponent, and 2/3 may be such an intermediate stage.
+6. The "bootstrap" (item 4): nothing in sections 1, 2, 7 is inductive in x or in the conductor.
+7. Behrend sets to the thick set T2 (item 19): `ThickSet` exists, the wiring to `host.T2` not traced.
+8. The weight 1/(3o+1) and the index o.
+
+**Where I would look hardest, as a referee with a week.** The transfer inequality `Losses`
+(`F/RankGapBounds/MeanBoundSecondForm.lean:148`; in the arithmetic, `LossBounds` and the construction of `gain`
+and `NuLat` in `F/SharpRestriction/InertJacobiLevels/SizeDataAt.lean`), together with the last clause of `Ident`
+(`SWB/SChain.lean:31`).
+Reasons, all read off the statements: (a) in `MeanBoundSecondForm` the prime sum ASK occurs in exactly one
+hypothesis, `Losses`; every other hypothesis is about lattices and real parameters only. The whole passage from
+"the lift is divisible" to "a sum over inert primes is bounded" is that one inequality. (b) `gain` is a *field*
+of `SizeData₂`, a family of real numbers constrained by the other fields; it is not defined from the lattices.
+What "the divisibility of the m-fold lift at w" means is therefore fixed only by the hypotheses that tie `gain`
+to `NuLat` on one side (`QuotientSlopeBoundsWith`, `NprimeMuR`) and to the prime sum on the other (`Losses`), and
+a reader must check that the object for which integrality (`OneMapIntoCC`) and the height bound (`HBound`) hold
+is the same lattice whose slope receives the gain: `SizeData₂.NuH` (:236) replaces the lattice of `div.Nu u` by
+`NuLat u`, so there are two lattices per word. (c) The cutoffs w(u0, j, ·) are part of the data as well; `Losses`
+is useful only if the same cutoffs are ≈ b on a proportion δ₂ ≥ x^{−ε} of classes (`SizesA`), and the gains are
+dropped at a set of primes `drop` (:113, `gainD` :212). (d) It is an inequality in the mean over u0, with an
+allowed loss `LoP = cLoss·|TT|·m·b·x^{eLoss·ε}`, of the same shape as the main term |TT|·m·b·δ₂·Gz(x)/2 and
+smaller only by the factor x^{1/2−O(ε)}.
+⟦I⟧ In a paper this is the lemma "the m-th lift is divisible by p^{Σ_i (a/p^i − w)₊} at inert p, uniformly in the
+class", the note's items 2 and 10, and it is where I would expect the statement actually proved to be for a
+slightly different lattice, cutoff or set of primes than the one a reader has in mind. In a checked development
+such a mismatch cannot make the final theorem false; it would show up as this statement being about less than
+its name, with the difference paid for elsewhere. I did not read its proof and I am not saying there is one.
