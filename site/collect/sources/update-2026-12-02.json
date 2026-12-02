@@ -362,17 +362,6 @@
    "src": "NB 2026-12-02, the other session's skin rebuilt from outside; CLAIMS X8",
    "how": "quoted"
   },
-  "deep84": {
-   "value": [
-    0.037,
-    0.011,
-    0.029,
-    0.011
-   ],
-   "quote": "+0.037 ± 0.011 at d = 5 and +0.029 ± 0.011 at d = 6 (six central coins only), 4.0 errors pooled",
-   "src": "NB 2026-12-02, the other session's skin rebuilt from outside; CLAIMS X8 (B− at 84 cells: one program)",
-   "how": "quoted"
-  },
   "chain": {
    "value": [
     0.0477,
@@ -394,6 +383,18 @@
    ],
    "quote": "Coins at ε = 1/4 under a 63-cell face: fair coins +0.678 ± 0.016 (theirs +0.678, their referee +0.653); coins at the density of the layer they replace +0.535 ± 0.015",
    "src": "NB 2026-12-02, the other session's skin rebuilt from outside; CLAIMS X11 (A: three programs)",
+   "how": "quoted"
+  },
+  "skin84": {
+   "value": [
+    0.049,
+    0.009,
+    0.016,
+    0.006,
+    0.004
+   ],
+   "quote": "With all four controls and both programs' rows pooled, four real layers leave +0.049 ± 0.009 at 84 cells, five +0.016 ± 0.006 and six +0.004 ± 0.006.",
+   "src": "NB 2026-12-02, the 84-cell rows on two programs and four controls; CLAIMS X8",
    "how": "quoted"
   }
  },

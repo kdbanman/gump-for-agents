@@ -480,3 +480,8 @@ By the lead. Record changes mirrored: CLAIMS SG36, SG41, SG27 (audited, reworded
 plate "What lies beneath a face": two tiles and the "Open" line, from the notebook entry "the other session's skin
 … rebuilt from outside" (CLAIMS X8, X9, X11; `update-2026-12-02.json`, block `hull`: `skin4`, `deep84`, `chain`,
 `dens`). Not drawn: the strips review (CLAIMS ST1 to ST3) and the wrapped-face artefact (X10).
+
+Later the same day: the 84-cell figures on that plate's first new tile now come from the notebook entry "the 84-cell
+rows on two programs and four controls" (`hull.skin84` replaces `hull.deep84`): +0.049 at four layers, +0.016 at
+five, +0.004 at six; the earlier 3 to 4% at five and six layers is withdrawn and the tile says so.
+
