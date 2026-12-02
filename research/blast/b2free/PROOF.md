@@ -26,7 +26,7 @@ T = first generation at which the line is empty; τ = E_μ T = 1/(1 − λ) for 
 >     L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q))  ≤  ln τ(Λ_L)  ≤  L·ln(1/β),
 >
 > and from the full line P(T = t) ≤ (2ε)^L (1 + L/4) for every t ≥ 1, E T ≥ (2ε)^{−L} / (8(1 + L/4)).
-> In particular ln τ(Λ_L) ≥ 0.916·L − 3 ln L − 2 at ε = 1/5 (ρ1 = ρ2 = 0.9283), and
+> In particular ln τ(Λ_L) ≥ 0.916·L − 3 ln L − 2 at ε = 1/5 (ρ1 = ρ2 = (4/5)^{1/3} = 0.92832), and
 > 0 < ln(1/(2ε)) ≤ liminf ln τ/L ≤ limsup ln τ/L ≤ ln(1/β) < ∞: **the lifetime is exponential in the size of the face.**
 >
 > **Theorem 1′ (sharper rates).** For ε and a *certificate* (z, f) as in Lemma 4, ln τ ≥ L ln z − O(ln L)
@@ -55,7 +55,7 @@ that two cells of one cube both lack a coin).
 > each n, independent within each residue class of J mod 3. Then from the all-good start the first step with no
 > good block has mean at least (5/2)^N / (8(1 + N/4)). No published percolation theorem is used.
 
-How far this is from gump: the interval is ρ1²ρ2 ≥ 0.8, i.e. ρ ≥ 0.9283 for equal densities (0.9647 for the row over
+How far this is from gump: the interval is ρ1²ρ2 ≥ 0.8, i.e. ρ ≥ 0.9284 for equal densities (0.9647 for the row over
 shared coins); gump's own values are (0.44, 0.42), where ρ1²ρ2 = 0.081, and there the statement is **false for
 these faces**: they are subcritical (exact ln τ = 0.423 for the line and 0.495 for the row over shared coins, the
 same for every L from 8 to 12; §8, [measured, exact]). The line's true threshold for equal densities is between
@@ -338,6 +338,7 @@ with six neighbours has to control typical states of the outside, not all of the
 | Lemma 4 and the union bound below the root | `python3 genealogy.py w` | W_d(m) z^m ≤ f (exact rationals); exact P(a given arc is a gap at time s) ≤ W_{s−1}(m), within a factor 1.6 to 2.9, s ≤ 6, m ≤ 7 |
 | the row: geometry, sharing, closed form against the oracle | `python3 line.py rowgeom L`; `python3 line.py rowvalidate L 1500`, L = 6, 8, 12 | `shared pairs: [(0, 7), (1, 2), (3, 4), (5, 6)]` at L = 8; `row L=8 N=1500: formula vs oracle.step mismatches = 0; negative control mismatches = 631`, `PASS` (`data/geom.txt`, `data/validate_row.txt`) |
 | Theorem 2's bound against exact P_full(T = t), row over shared coins | `python3 check_peierls.py row` | L = 4…12, ρ = 0.965, 0.98: bound holds, largest ratio 0.12 (`data/check_row.txt`) |
+| Theorems 1 and 2 against the exact ln τ (lower ≤ exact ≤ upper) | `python3 check_peierls.py thm` | e.g. `line rho=(0.9655,0.9655) L=12:   14.431 <=   92.044 <=  121.205`, `row  rho=(0.965,0.965) L=12:    6.162 <=   77.808 <=  120.687`; `PASS (14 rows)` (`data/check_thm.txt`) |
 | exact ln τ of the line (quasi-stationary law by power iteration, dense kernel) | `python3 line.py tau ρ1 ρ2 4 12` | table below (`data/line_tau.txt`) |
 | sandwich chain | `python3 sandwich.py check`; `… disc 16 10 0.44 0.42 20`; `… hole 16 1 ρ ρ 6` | `2000 generations: known cells contradicting the true chain = 0; negative control = 195279`, `PASS`; tables in `data/sandwich_gump.txt`, `data/sandwich_scan.txt` |
 
@@ -350,7 +351,7 @@ Exact ln τ(Λ_L) [measured: floating point, one code; the closed form itself is
 | 0.65 | 3.597 | 3.675 | 3.683 | 3.672 | 3.657 | −0.008 | none |
 | 0.70 | 5.137 | 5.919 | 6.597 | 7.220 | 7.806 | +0.289 | none |
 | 0.80 | 10.132 | 13.772 | 17.395 | 21.002 | 24.596 | +1.795 | none |
-| 0.9283 (ε = 0.2) | 23.163 | 33.623 | 44.064 | 54.490 | 64.903 | +5.204 | ≥ 0.916 asymptotically, ≤ 7.906 |
+| 0.9283 (ε = 0.2001, just outside Theorem 1) | 23.163 | 33.623 | 44.064 | 54.490 | 64.903 | +5.204 | at ε = 1/5: ≥ 0.916 asymptotically, ≤ 7.906 |
 | 0.9655 (ε = 0.1) | 32.117 | 47.121 | 62.113 | 77.086 | 92.044 | +7.468 | ≥ 2.067 (Theorem 1′), ≤ 10.10 |
 
 Near the threshold (`data/line_tau_crit.txt`, L = 9…13): the step of ln τ per cell is 0.022 → 0.011 at ρ = 0.66,

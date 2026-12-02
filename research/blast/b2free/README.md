@@ -11,7 +11,7 @@ account: what is claimed, the command behind each number, what is not checked.
    ρ1²ρ2 ≥ 4/5, then L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ ≤ L·ln(1/β) for every L ≥ 3
    (ε = 1 − ρ1²ρ2, q = ρ1²ρ2, β = (1−ρ1)²(1−ρ2); τ the quasi-stationary mean lifetime), and from the full line
    P(T = t) ≤ (2ε)^L (1 + L/4) at every t. Sharper rates ln z by certificates (0.916, 1.504, 2.067, 2.888 at
-   ε = 1/5, 3/20, 1/10, 1/20). Checks: `python3 check_peierls.py cert | exact | float`.
+   ε = 1/5, 3/20, 1/10, 1/20). Checks: `python3 check_peierls.py cert | exact | float | thm`.
 2. **[proved] Theorem 2 (§6).** The same for one row of the kagome lattice of a face (two orientations alternating,
    nearest neighbours; the row along a hull face's edge) over gump's real **shared** cells beneath as coins, where
    the two cells of one cube share a coin: with ε̃ = (1 − 2ρ1²ρ2 + ρ1³ρ2²)^{1/2} ≤ 1/5 (ρ ≥ 0.9647 for equal
@@ -38,7 +38,7 @@ account: what is claimed, the command behind each number, what is not checked.
 
 How far from gump: the faces are one row of cells (the argument needs "open coins make a cell with any live
 cell in its closed neighbourhood alive", which holds iff no cell has three in-layer neighbours: `PROOF.md` §7), and
-the densities are ρ ≥ 0.928 (0.965 with shared coins) against gump's 0.42–0.44, where these faces die in O(1).
+the densities are ρ ≥ 0.9284 (0.9647 with shared coins) against gump's 0.42–0.44, where these faces die in O(1).
 
 ## Validation of the steppers (rule of the brief)
 
@@ -74,7 +74,7 @@ against exact death probabilities), `genealogy.py` (the combinatorics checked on
 ## State and next steps (for a successor)
 
 **State.** Proved and committed: Theorems 1, 1′, 2, Corollary 7, Proposition 6 (`PROOF.md`); none refereed. The
-theorems are about one row of cells (two in-layer neighbours per cell) at coin densities ρ ≥ 0.93 (0.965 with
+theorems are about one row of cells (two in-layer neighbours per cell) at coin densities ρ ≥ 0.9284 (0.9647 with
 shared coins). `PROOF.md` §9 lists where a referee should press.
 
 **Towards gump's own densities (0.42–0.44).**

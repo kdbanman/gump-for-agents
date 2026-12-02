@@ -152,3 +152,30 @@ if __name__ == '__main__':
                       f'delta_1 {d:.4e}; ratios {m1 / d:.4f} {m2 / d:.4f}')
                 assert m1 <= d * (1 + 1e-9) and m2 <= d * (1 + 1e-9)
         print(f'PASS (largest ratio {worst:.4f})')
+
+
+def thm_check():
+    """Theorem 1 against the exact ln tau of data/line_tau.txt (rows with eps <= 1/5) and Theorem 2 against
+    data/row_tau.txt: lower bound <= exact <= upper bound"""
+    import re, math
+    n = 0
+    for fn, col, row in (('data/line_tau.txt', r'ln_tau=(\S+)', False),
+                         ('data/row_tau.txt', r'shared coins=(\S+)', True)):
+        for l in open(fn):
+            m = re.match(r'rho1=(\S+) rho2=(\S+) L=(\d+)', l)
+            r1, r2, L = float(m.group(1)), float(m.group(2)), int(m.group(3))
+            q = r1 * r1 * r2
+            e = eps_row(r1, r2) if row else 1 - q
+            if e > 0.2:
+                continue
+            exact = float(re.search(col, l).group(1))
+            lower = L * math.log(1 / (2 * e)) - math.log(1 + L / 4) - math.log(4 * math.log(2) + 2 * L * L * math.log(1 / q))
+            upper = L * math.log(1 / ((1 - r1) ** 2 * (1 - r2)))
+            print(f'{"row " if row else "line"} rho=({r1},{r2}) L={L}: {lower:8.3f} <= {exact:8.3f} <= {upper:8.3f}')
+            assert lower <= exact <= upper
+            n += 1
+    print(f'PASS ({n} rows)')
+
+
+if __name__ == '__main__' and sys.argv[1] == 'thm':
+    thm_check()
