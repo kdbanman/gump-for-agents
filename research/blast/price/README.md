@@ -18,7 +18,7 @@ order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is i
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
 (its crash: boom and bust); the rest is in opposite drifts. Why the laws differ is not explained.
 
-## In brief (successor; state at 10:10 UTC; a second wrapped 63-cell seed pending)
+## In brief (successor; state at 10:15 UTC; a third 84-cell hull seed pending)
 
 1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
    ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
@@ -108,7 +108,8 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    ladder prices 0.2283 (hull) against 0.2301 (wrapped), equal to 0.002, but the wrapped law loses 0.0222 to finite
    steps against the hull's 0.0167 — its crash (the predecessor's boom and bust) is one large step.
    The prices of the laws at equal area are close: V = 0.2061/0.2082/0.2096 (hull 63) against 0.2013/0.2059/0.2072
-   (wrapped (1,4),(0,21)) over 63→84/84→108/108→135; at 84 cells 0.2116/0.2124 against 0.2079/0.2106 ((1,4),(0,28),
+   (wrapped (1,4),(0,21)) over 63→84/84→108/108→135 (second seeds: hull 0.2087, wrapped 0.2053 at 84 → 108; pooled
+   difference 0.0028, forecast 81 true twice); at 84 cells 0.2116/0.2124 against 0.2079/0.2106 ((1,4),(0,28),
    two seeds of 6,000,000 generations, ln τ 17.48 ± 0.08 and 17.60 ± 0.08; seed scatter of V ± 0.0009). The near equality is a cancellation of two large opposite differences
    (`fx.py chim 11 w63 0.25`): the hull's thin face is far costlier to ruin (thin part of Σθ/A 0.1193 against 0.0945:
    at equal g ≈ 1.21 its thin face is quieter, w = 0.75 against 0.95 at p = 8), its ramp far cheaper (0.0893 against
@@ -255,9 +256,10 @@ ahead of the commits; the commits count). Clauses in order; **bold** = the main 
 - Block 20: 77 true (row by row 0.0094 with the two 84-cell runs pooled), true (rise +0.018 against +0.023).
 - Block 21: 78 true (18.015), true (0.2156); 79 true (0.2087).
 - Block 22: 80 false (pooled tube 0.2074 below 0.2079), false (second seed 0.2055).
-- Block 23: pending (second wrapped 63-cell seed).
+- Block 23: 81 true (0.2053), true (0.2084 − 0.2056 = 0.0028).
+- Block 24: pending (third 84-cell hull seed).
 
-Tally of the successor's decided clauses (blocks 10–22): 37 true, 20 false. The forecasts that carry the account
+Tally of the successor's decided clauses (blocks 10–23): 39 true, 20 false. The forecasts that carry the account
 (49, 54, 60, 71) held; those on tubes all failed.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
