@@ -42,3 +42,7 @@ under the other faces; +0.004 +- 0.007 against gump's 9.8177 +- 0.0036) at the r
 ## 5. 2026-12-02 07:10 UTC, before the 63-cell runs (`clife.py run 11 4 85000 SEED`, two seeds)
 
 - F6: ln tau(C, R = 11, d = 4) within +-0.10 of gump's 13.633 (column A: +0.016 +- 0.012): **70%**.
+- F6 (07:27 UTC; run length changed from 90,000 to 85,000 generations before either run, to stay under ten minutes):
+  seeds 21 and 22 (`clife_R11d4_s21.out`, `_s22.out`): 13.5879 (218 deaths) and 13.7685 (182); pooled exposure
+  347,260,786 over 400 deaths: ln tau = 13.674 +- 0.050 (Poisson), +0.041 +- 0.050 from gump's 13.633:
+  **within +-0.10 (70%): true.**
