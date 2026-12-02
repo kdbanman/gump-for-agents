@@ -13,7 +13,7 @@ case "$1" in
 c12)  CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED 1 1 OUT"; job c12 $(seq 1001 1024) ;;
 c12b) CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED 1 1 OUT"; job c12 $(seq 1025 1048) ;;
 # the mirror front (open towards smaller s): by the symmetry i <-> j of the (2,2) tube it must have the same law
-c12m) CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED -1 1 OUT"; job c12m $(seq 1101 1104) ;;
+c12m) CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED -1 1 OUT"; job c12m $(seq ${3:-1101} ${4:-1104}) ;;
 # the same front in gump itself (8 layers, no coins)
 g12)  CMD="$B/sw front 2 2 200 8 0 0 3 45 70 200 2000 SEED 1 1 OUT"; job g12 $(seq 2001 2012) ;;
 # loop^2 16: (4,0),(0,120), the front open towards larger s (the reviewed one) and towards smaller s
@@ -25,7 +25,7 @@ g16m) CMD="$B/sw front 4 0 120 8 0 0 3 45 70 200 1500 SEED -1 1 OUT"; job g16m $
 b12)  CMD="$B/sw band 2 2 240 5 1660 1778 120 180 70 140 2000 SEED OUT"; job b12 $(seq 4001 4012) ;;
 bg12) CMD="$B/sw band 2 2 240 8 0 0 120 180 70 140 2000 SEED OUT"; job bg12 $(seq 4101 4108) ;;
 # old bulk: no new soup between the cycles
-o12)  CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED 1 0 OUT"; job o12 $(seq 5001 5008) ;;
+o12)  CMD="$B/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 SEED 1 0 OUT"; job o12 $(seq ${3:-5001} ${4:-5008}) ;;
 # long runs, counted and deleted at once (pipe.sh): tube (2,2),(0,248), 340 recorded generations, starts 20..280
 c12L) for s in $(seq ${3:-7001} ${4:-7012}); do echo "./pipe.sh c12L $s front 2 2 248 5 1660 1778 3 45 70 340 1200 $s 1 1"; done | xargs -P $P -I{} sh -c "nice -n 5 {}" ;;
 g12L) for s in $(seq ${3:-7501} ${4:-7512}); do echo "./pipe.sh g12L $s front 2 2 248 8 0 0 3 45 70 340 1200 $s 1 1"; done | xargs -P $P -I{} sh -c "nice -n 5 {}" ;;

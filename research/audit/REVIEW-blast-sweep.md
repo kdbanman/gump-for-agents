@@ -212,6 +212,106 @@ starts (`./run.sh c16 4 && ./analyse.sh c16`, `results/c16.txt`, `results/protoc
 
 **Verdict on claim 3: the number stands (0.2065 ± 0.0004 mine, 0.2053 ± 0.0022 theirs); the comparison does not.**
 
+## 6. Claim 4: "the front's exponent bounds the long-tube price from above", read as a referee
+
+**6.1 What the argument is and what it needs.** For a ring of ℓ units: death rate ≥ ν · ℓ · q_ℓ, with ν the rate
+per unit of length and generation at which a band of w₀ units opens, and q_ℓ the chance that this band widens to the
+whole ring before it closes. If q_ℓ ≥ c·e^{−κ(ℓ − w₀)}, then lim (ln τ)/ℓ ≤ κ, and the local slope of ln τ must come down
+to κ somewhere. The logic is sound. The hypotheses, and what I can say of each:
+
+| | hypothesis | status |
+|---|---|---|
+| H1 | ν > 0 does not depend on ℓ | plausible, harmless (a constant). [measured] a given stretch of 3 units is empty in 1.07·10⁻³ of living tubes (574 of 768,000 stretches at the cut, `results/drop_5.txt`; ffsw's −ln ρ(18) ≈ 6.8 agrees) |
+| H2 | a large-deviation lower bound: the width of a band between two real fronts reaches w with probability ≥ c·e^{−κ₂w} for every w | **not proved, and not testable at the depths that matter.** For gump (deterministic) even the probability space is an assumption. Their §6 states the obstruction themselves |
+| H3 | κ₂ is the slope read on one walled front at 18–48 cells: (a) the curve keeps that slope at every depth | **measured to 72–78 cells only** (§6.3). Beyond that it is an extrapolation by a factor of 3 and more to the tubes in question |
+| | (b) two real fronts sharing the layers under the band = two independent fronts | **tested, holds** (§6.2), for wide bands and for the nucleus |
+| | (c) the two fronts are alike, so that the pair has the root of one | [proved] true on (2,2) (the mirror i ↔ j); **false on (4,0) and (1,3)** (§5): there κ₂ is the root of Λ₊ + Λ₋, between the two fronts' values. Harmless for the logic, but one front is then not the measurement needed |
+| H4 | the end: the last living stretch of m units dies at a cost ≤ κm + C | bounded cost is automatic for bounded m; measured anyway (§6.4): an isolated stretch dies at 0.196 per cell |
+| H5 | the chain's front is gump's front | **tested, holds** (§4.4) |
+
+**6.2 Two real fronts in one tube, layers shared [measured].** `./run.sh b12` (chain, ring (2,2),(0,240), no wall, a
+band of 180 units cut 70 generations after the soup; seeds 4001–4012; 7.5·10⁸ starts 20–80 generations after the
+cut) and `./run.sh bg12` (gump, seeds 4101–4108, 5.0·10⁸ starts); `./analyse.sh b12`, `results/bands12.txt`. The
+width is B_t − A_t (the nearest live face cells on the two sides of the band's centre); depth = the largest widening
+before the width has shrunk by 3 units: their PSI2 criterion, applied to one band instead of two replicas.
+
+| widening x (units) | cells | chain: real band | chain: independent pairs (2.35·10⁹) | gump: real band | gump: independent pairs (1.34·10⁹) |
+|---|---|---|---|---|---|
+| 1 | 6 | −2.6157 | −2.6160 | −2.6255 | −2.6253 |
+| 5 | 30 | −7.9985 ± 0.0025 | −8.0020 ± 0.0015 | −8.0155 ± 0.0031 | −8.0147 ± 0.0020 |
+| 6 | 36 | −9.160 ± 0.004 | −9.173 ± 0.003 | −9.181 ± 0.007 | −9.180 ± 0.004 |
+| 8 | 48 | −11.467 ± 0.013 | −11.512 ± 0.008 | −11.476 ± 0.015 | −11.502 ± 0.009 |
+| 10 | 60 | −13.69 ± 0.06 | −13.785 ± 0.021 | −13.81 ± 0.07 | −13.855 ± 0.038 |
+| W 18–48 cells | | 0.2038 ± 0.0002 | 0.2044 ± 0.0001 (theirs 0.2049 ± 0.0020) | 0.2041 ± 0.0002 | 0.2041 ± 0.0002 |
+| W 30–60 cells | | 0.1926 ± 0.0007 | 0.1947 ± 0.0004 | 0.1933 ± 0.0008 | 0.1940 ± 0.0004 |
+
+Up to 30 cells the band is two independent fronts to 0.3% in ψ (which also checks the band program against the
+front program). At 36–60 cells the real band widens a little more often (chain: +1, +5, +10% at 6, 8, 10 units,
+2.6σ on the slope; gump: 0, +3, +5%, inside 1σ): its slope at 30–60 cells is 0.001–0.002 lower. **Their figure
+0.2049 ± 0.0020 for two replicas is right (mine 0.2044 ± 0.0001), a real band gives 0.2038–0.2041, and the hypothesis
+of independence passes; where it errs, it errs on the side of the bound.**
+The nucleus, where shared layers should matter most [measured, `./run.sh n12; ./run.sh fp12; ./analyse.sh n12`,
+`results/n12.txt`]: a fresh band of 3 units in a ring of 60 (2.05·10⁷ bands) widens by ≥ 1 … 6 units before it
+closes with ln P = −3.777, −5.150, −6.378, −7.574, −8.798, −10.02; two independent fresh edges (9.2·10⁶ pairs) give
+−3.761, −5.122, −6.341, −7.547, −8.765, −9.96. The narrow band is 2–4% less likely to widen (5σ at 2 units), with
+the same slope (0.2030 ± 0.0008 against 0.2023 ± 0.0013 per cell over 12–36 cells). SWEEP.md's `crossover.py`
+takes "fresh edges, factor 0.5" for this step; that step is sound to a few per cent.
+
+**6.3 Does the front's curve keep its slope? [measured to 72–78 cells]** Reviewed protocol, long runs counted on
+the fly (`./run.sh c12L`, `./run.sh g12L`; `./analyse.sh c12L`, `results/c12L.txt`, `results/g12L.txt`,
+`results/deep12.txt`):
+
+DEEPTABLE
+
+So to 60 cells both curves are straight at 0.192–0.193; from 60 to 78 cells the slope is 0.19 with an error of
+0.003–0.005, the chain reading low and gump reading high by about two of their errors each (run-to-run scatter at
+these depths is large: the events are a few hundred clustered die-backs). **Nothing steepens up to 78 cells, and
+nothing is known beyond.**
+What "keeps its slope" buys: the bound needs the *marginal* price 0.193 to persist, i.e. that a die-back, once
+started, goes on at 0.193 per cell for ever. If instead long retreats had to be assembled from die-backs that
+restart, each restart pays the entry price again, and the data give only κ₂ ≤ −ln ψ(x)/x at the deepest x measured:
+**0.219 (chain) and 0.223 (gump) per cell at 78 cells**, which is above every tube price and bounds nothing. The
+measured facts on that: a start just after a retreat is 0.77 to 0.91 times as likely to be pushed back a further
+3 to 8 units as a typical start (§4.2), paths that advance three units and come back add 3% (§4.1), and the curve
+is straight from 24 to 60 cells, i.e. at these depths one more unit costs the same whatever the depth already
+reached. Whether an episode of 40 units exists at that marginal price is the open half.
+
+**6.4 The end of the sweep: an isolated living stretch [measured].** `./drop.sh 5 3 small`,
+`python3 dropfit.py results/drop_5.txt 6 4 9`: the face of a 70-generation-old ring is emptied except on M units
+(both edges fresh), and the stretch dies or grows.
+
+| M (units) | cells | trials | dead | ln P_die |
+|---|---|---|---|---|
+| 3 | 18 | 768,000 | 14,186 | −3.992 ± 0.008 |
+| 4 | 24 | 1,024,000 | 5,828 | −5.169 ± 0.013 |
+| 5 | 30 | 1,536,000 | 2,641 | −6.366 ± 0.020 |
+| 6 | 36 | 2,560,000 | 1,391 | −7.518 ± 0.027 |
+| 7 | 42 | 6,144,000 | 992 | −8.731 ± 0.032 |
+| 8 | 48 | 20,480,000 | 1,077 | −9.853 ± 0.031 |
+| 9 | 54 | 20,480,000 | 321 | −11.064 ± 0.056 |
+
+Slope over 24–54 cells **0.1960 ± 0.0010 per cell** (χ² 2.5 on 4; binomial errors; 26 of the M = 9 stretches were
+alive but small at generation 30 and are counted alive). Deaths come 3–4 generations after the cut. A stretch that
+is cut free dies at the front's price or a little above it: H4 costs nothing, and "price of sweeping the last
+piece" is the same number again.
+
+**6.5 What the data support.** "Is a different number": yes, firmly, and for three objects at once: the free front
+(0.192–0.194 at 24–60 cells), the isolated stretch (0.196 ± 0.001 at 24–54 cells) and the fresh edge (0.202 ± 0.0015
+at 24–54 cells) all sit at or below the tubes' 0.2016 (84–108 cells) and around the tubes' latest chord, 0.1974–0.1978
+(108–132 cells). "Bounds from above": **not shown; it stays a conjecture, with nothing found against it.** Of its
+hypotheses, independence of the two fronts and the chain-for-gump substitution pass my tests, the equality of the
+two fronts is proved for this girth and false for the others, the end game is free; the two that carry the weight
+(H2, H3a) are the same statement, "die-backs of any length exist at the marginal price seen at 24–78 cells", and
+the cheapest measurements I could think of do not reach it. Their own caveat ("if the front's curve keeps the slope")
+is the right one and should be in any ledger row. Also to be said there: the prediction "the loop² 12 tubes' price
+must fall below 0.2016 at some length" was already met by the card's rows of 2026-11-21 (0.1974 ± 0.0012 at
+108–120 cells), which do not test the bound: a price that falls to 0.197 is equally what a flash with its own
+finite-size drift would do.
+
+**Verdict on claim 4: not decided (conjecture).** Correctly labelled by them; its strongest sentence should be
+weakened from "bounds from above" to "would bound from above if die-backs of every length cost what they cost at
+24–78 cells".
+
 ## 7. Claim 5 (lower priority): the profile and the thinning before a die-back [measured; reproduced]
 
 `./claim5.sh` → `results/claim5.txt` (600 cycles of 512 lanes on the reviewed protocol, seed 9101; 78,751
@@ -230,3 +330,94 @@ one-generation retreats of ≥ 3 units).
   below the baseline for ten.
 - Not checked: the loop² 13 row of §7.7, the girth-6 row, the compound model, the surrogate, `tubemodel.py`,
   `crossover.py`.
+
+## 8. Found here and not in their write-up
+
+1. [measured] With 88 times the starts, their estimator on their protocol gives 0.1936 ± 0.0002 (chain) and
+   0.1935 ± 0.0003 (gump itself), not 0.1956; their value was a 1.4σ high draw with an honest error.
+2. [measured] The reviewed window (18–48 cells, weights on 18–30) is not yet independent of the start law: 0.182 to
+   0.199 for different choices of start. From 30 cells on it is: **0.192 ± 0.001 per cell at 30–60 cells** for
+   every start law, barrier and age tried, on the chain and in gump.
+3. [measured] The curve to 72–78 cells (they stop at 54): slope still 0.19 ± 0.003–0.005, no steepening (§6.3).
+4. [measured] Gump itself (8 layers, no coins) has the same front as the chain: ψ lower by 1–1.5% at every depth,
+   same slopes, speed 0.5206 against 0.5183.
+5. [measured] The loop² 16 agreement (0.2053 against the tubes' 0.2072) is a window effect: beyond 36 cells that
+   front has slope 0.193 ± 0.001, like loop² 12.
+6. [proved + measured] The (4,0) tube (and (1,3)) has two inequivalent fronts; the one not measured by them dies
+   back 0.66–0.75 times as often and has slope 0.1975 ± 0.0014 at 36–72 cells against 0.1929 ± 0.0013. On (2,2)
+   the two are mirror images; measured (`results/mirror12.txt`): MIRRORTEXT
+7. [measured] The fresh edge's curve is steeper than the free front's (0.2023 ± 0.0015 against 0.1926 ± 0.0003 at
+   24–54 cells), not "the same slope"; the difference is gone two generations after the cut and is not a
+   property of old tube.
+8. [measured] A band with two real fronts sharing its hidden layers equals two independent fronts within 0.002
+   per cell (and is 2–4% less likely to widen than two independent fresh edges when it is 3 units wide).
+9. [measured] An isolated living stretch of 4–9 units dies at 0.1960 ± 0.0010 per cell.
+10. [measured] A tube that has run for tens of thousands of generations gives the same front as one 70 generations
+    from a soup: OLDTEXT
+11. Their column "local slope (x−1…x+1)" in §7.4 is a count-weighted three-point fit, not the central difference of
+    the column beside it; and the comparison in §7.5 uses the tubes' chord at 84–108 cells where the notebook now
+    has 0.1974 ± 0.0012 (108–120) and 0.1978 ± 0.0025 (108–132).
+
+## 9. Wording for a ledger of checked claims
+
+- **Front of an empty band, loop² 12 tube (2,2).** "On gump's loop² 12 tube the free front of an empty band is
+  pushed back x units of s (6 face cells each) before advancing 3 with a probability whose logarithm falls at
+  0.1936 ± 0.0002 per face cell over 18–48 cells by the count-weighted fit (skin chain L = 5; 0.1935 ± 0.0003 in
+  gump itself), and at **0.192 ± 0.001 per cell over 30–60 cells whatever the barrier, the start law or the age of
+  the front**; to 78 cells the slope is 0.19 ± 0.004." Measured; two independent codes (theirs: numpy, 2.3·10⁷
+  starts, 0.1956 ± 0.0014; mine: C, bit-sliced, validated against the oracle, 2.0·10⁹ + long runs). Confidence: high
+  (grade A in the ledger's sense: reproduced by a second program on fresh seeds, and extended).
+- **Against the tubes.** "That slope is 0.008 below the loop² 12 tubes' chord at 84–108 cells (0.2016 ± 0.0005) and
+  0.004 ± 0.0025 below their chord at 108–132 cells (0.1978 ± 0.0025). Both are local slopes that fall with size."
+  Measured; high confidence in the numbers, none claimed for a limit.
+- **Loop² 16.** "On (4,0) the front open towards larger s has 0.2065 ± 0.0004 over 24–60 cells (a window that
+  contains a bend) and 0.1929 ± 0.0013 over 36–72 cells; the opposite front, which is not its mirror image, has
+  0.1975 ± 0.0014 over 36–72 cells. The front's slope does not equal the loop² 16 tubes' 0.2072." Measured, one
+  code for the second front; confidence high for the numbers.
+- **The bound.** "Conjectured: lim (ln τ)/A ≤ the front's slope, provided die-backs of every length cost what
+  they cost at 24–78 cells. Tested and passed: two real fronts in one tube behave as two independent fronts
+  (within 0.002 per cell; the nucleus of 3 units within 4%); the chain's front is gump's. Not tested: the
+  large-deviation statement itself." Conjecture; do not enter it as measured.
+- **Mechanism.** "Before a retreat of ≥ 3 units in one generation the four units behind the front thin for about
+  ten generations (0.5226, 0.508, 0.412, 0.155 at 10, 6, 3, 1 generations before, against 0.5241), with no excess of
+  over-full states." Measured, reproduced to three digits.
+
+## 10. Not checked
+
+- The stepper on the long tubes themselves (validated on D = 12–30 of the same families; the long tubes use the same
+  geometry code, and every shallow statistic agrees with theirs to 3–4 digits).
+- Their files and programs were not run; their compound model (`lundberg.py`), cloning, splitting, the surrogate
+  (§4, §7.3), `tubemodel.py` and `crossover.py` (§7.6), the girth-6 and loop² 13 rows of §7.7 were not examined.
+- The lifetimes are taken from the notebook and the ledger as they stand; I measured no tube lifetime.
+- Loop² 16: chain only (no gump run), no real band (one front of each kind) and no long runs; the statement about
+  the band's exponent on that tube is an inference from the two fronts.
+- Narrow bands that arise by themselves in a living tube (as opposed to bands cut by hand): their surroundings are
+  not typical, and neither their rate nor their chance of widening was measured. The band program follows the
+  empty stretch that touches the band's centre; a band that drifts off its centre is counted as closed (this can
+  only lower the real band's counts).
+- Jackknife errors assume independent lanes (they are: separate bits of independent generators, a fresh soup every
+  cycle); at depths ≥ 60 cells the counts are a few hundred clustered events and two independent sets of mine
+  differed by 2–3 of their jackknife errors there, so those errors are probably too small by a factor up to 1.5.
+- Everything is for coins 1660/4096 and 1778/4096; no other bias was tried (gump itself, with no coins, agrees).
+
+## 11. Reproduce (from `research/audit/blastsweep/`; seeds are in `run.sh`, bulk under `research/scratch/audit_sweep/`)
+
+    sh validate.sh                                   # oracle validation and negative controls -> validate_out.txt
+    ./run.sh c12 4 && ./analyse.sh c12               # claim 1 and §4: seeds 1001-1024 -> results/c12.txt
+    ./run.sh g12 4 && ./analyse.sh g12               # the same front in gump: seeds 2001-2012 -> results/g12.txt
+    ./run.sh c12L 4 7001 7056 && ./analyse.sh c12L   # long chain runs (counted by pipe.sh, files deleted) -> results/c12L.txt
+    ./run.sh g12L 4 7501 7524 && ./analyse.sh g12L   # long gump runs -> results/g12L.txt
+    ./run.sh f12 4 && ./analyse.sh f12               # fresh cuts: seeds 8001-8012 -> results/f12.txt
+    ./run.sh c16 4 && ./analyse.sh c16               # loop^2 16, the reviewed front: seeds 3001-3010 -> results/c16.txt
+    ./run.sh c16m 4 && ./analyse.sh c16m             # loop^2 16, the other front: seeds 3101-3110 -> results/c16m.txt
+    ./run.sh b12 4 && ./analyse.sh b12               # band, two real fronts, chain: seeds 4001-4012 -> results/b12.txt
+    ./run.sh bg12 4 && ./analyse.sh bg12             # the same in gump: seeds 4101-4108 -> results/bg12.txt
+    ./run.sh n12 2 && ./run.sh fp12 2 && ./analyse.sh n12   # the nucleus: seeds 4501-4504, 8201-8204 -> results/n12.txt
+    ./drop.sh 5 3 small && python3 dropfit.py results/drop_5.txt 6 4 9      # isolated stretch: seeds 6011-6091
+    ./claim5.sh                                      # profile and wake: seed 9101 -> results/claim5.txt
+    ./run.sh c12m 2 1101 1110; ./run.sh o12 2 5001 5004     # mirror front; old tube (then ./analyse.sh c12m, o12)
+
+The tables `results/protocols12.txt`, `protocols12_gump.txt`, `protocols16.txt`, `bands12.txt`, `deep12.txt`,
+`mirror12.txt` are `summary.py` over `results/hist/` (the command lines are in `tables.sh`). The HIST files under
+`results/hist/` are the counts themselves (per file and per group of lanes), so every slope can be refitted
+without rerunning: `python3 fit.py 6 X1 X2 < results/hist/c12.a3`.
