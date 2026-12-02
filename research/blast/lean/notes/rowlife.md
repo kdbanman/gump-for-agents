@@ -5,7 +5,7 @@ Source: `research/blast/b2free/PROOF.md` (Theorems 1, 1′, 2, agent `b2free`), 
 oracle's array torus). Files (all new): `mathlib/GumpMath/RowLifeDef.lean`, `RowLifeUpper.lean`, `RowLifePeierls.lean`,
 `RowLifeMain.lean`, `RowLifeQSD.lean`, `RowLifeRoot.lean`, `RowLifeSharp.lean`, `RowLifeCert.lean`, `RowLifeCor.lean`,
 `RowLifeUnique.lean` (the line); `RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`,
-`RowLifeKagomeQSD.lean`, `RowLifeKagomeUnique.lean` (the row); `mathlib/AxiomsRowLife.lean`, `statements_rowlife.json`,
+`RowLifeKagomeQSD.lean`, `RowLifeKagomeUnique.lean` (the row); `RowLifePeriodic.lean`; `mathlib/AxiomsRowLife.lean`, `statements_rowlife.json`,
 this note.
 
 ## 0. What is now a theorem of Lean's kernel, about gump's own rule
@@ -41,7 +41,8 @@ root bound slightly sharper (ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4)),
 closed form is about (§1, the referee's F1).
 
 Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
-`[propext, Classical.choice, Quot.sound]` for 61 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
+`[propext, Classical.choice, Quot.sound]` for 61 theorems, `[propext, Quot.sound]` for `maxgap_overlap` and
+`[propext]` for the two periodicity lemmas.
 Labels: **[proved]** = kernel-checked Lean theorem; **[measured]** = computed by a program. Not refereed.
 
 ## 1. The objects and Lemma 1 (`RowLifeDef.lean`, `RowLifeKagome.lean`)
@@ -61,7 +62,8 @@ r_{2k+1} only (`biasR`: ρ2 for the two two layers in). This is the paper's row 
 **Which realisation, exactly.** Both are one-period quotients, the referee's repair of F1. Neither is the oracle's
 array torus: there, at L = 4, a coin two layers beneath p_{j+2} is the cell above p_j and the closed form fails
 (33,974 of 65,536 comparisons, `ref-b2/geom.py line 4 full`). In the quotient Lemma 1 holds for every L ≥ 1 (line)
-and every N ≥ 1 (row). Nothing here is claimed about array tori.
+and every N ≥ 1 (row). `line_cfg_periodic`, `row_cfg_periodic` (`RowLifePeriodic.lean`) **[proved]**: the
+configuration repeats under the period at every point of the lattice. Nothing here is claimed about array tori.
 
 | paper | Lean | |
 |---|---|---|
@@ -163,6 +165,7 @@ the paper's 0.916, 1.504, 2.067, 2.888, 3.870, 4.585 (the same condition up to t
     lake build GumpMath.RowLifeSharp        # the line (RowLifeDef … Sharp; a few minutes, < 2 GB)
     lake build GumpMath.RowLifeKagomeQSD    # the row (RowLifeKagome … KagomeQSD)
     lake build GumpMath.RowLifeCert GumpMath.RowLifeCor GumpMath.RowLifeUnique GumpMath.RowLifeKagomeUnique
+    lake build GumpMath.RowLifePeriodic
     lake env lean AxiomsRowLife.lean
     cd .. && python3 statements.py --check
     sh research/blast/lean/check.sh --mathlib   # from the repository root

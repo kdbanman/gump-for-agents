@@ -1657,6 +1657,15 @@ theorem line_step {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) : s
 - **Meant to be:** PROOF.md §1, Lemma 1: under gump's rule the next state of the line is x'_j = 1 iff x[j−1] + x[j] + x[j+1] + b_j ≥ 4, b_j the number of live cells beneath p_j.
 - **Difference:** Proved against `Gump.step` itself, for every L ≥ 1 (the paper takes L ≥ 3). The realisation is the skin `line L`: the configuration of the whole lattice periodic under the one translation (0, 2L, −2L) (the one-period quotient), real cells p_0 … p_{L−1}, coins the 3L cells beneath (reduced), every other point dead. It is NOT the oracle's array torus H = 2L: the paper's referee found that at L = 4 the array torus H = 8 puts a coin above each line cell (ref-b2/REVIEW.md), and nothing here is about array tori.
 
+### `line_cfg_periodic` (`mathlib/GumpMath/RowLifePeriodic.lean`)
+
+```lean
+theorem line_cfg_periodic (L x ω : ℕ) (p : Pt) : (line L).cfg x ω (p + ⟨0, 2 * L, -(2 * L)⟩) = (line L).cfg x ω p
+```
+
+- **Meant to be:** ref-b2/REVIEW.md F1 repair: the line is realised in the quotient of the lattice by the single period (0, 2L, −2L).
+- **Difference:** The skin's configuration of the whole lattice repeats under (0, 2L, −2L) at every point; `row_cfg_periodic` the same for the row under (2N, −2N, 0). So `next` is `Gump.step` on a periodic configuration of the infinite lattice.
+
 ### `dry_stays` (`mathlib/GumpMath/RowLifeDef.lean`)
 
 ```lean

@@ -8,6 +8,11 @@
     "Proved against `Gump.step` itself, for every L ≥ 1 (the paper takes L ≥ 3). The realisation is the skin `line L`: the configuration of the whole lattice periodic under the one translation (0, 2L, −2L) (the one-period quotient), real cells p_0 … p_{L−1}, coins the 3L cells beneath (reduced), every other point dead. It is NOT the oracle's array torus H = 2L: the paper's referee found that at L = 4 the array torus H = 8 puts a coin above each line cell (ref-b2/REVIEW.md), and nothing here is about array tori."
    ],
    [
+    "line_cfg_periodic",
+    "ref-b2/REVIEW.md F1 repair: the line is realised in the quotient of the lattice by the single period (0, 2L, −2L).",
+    "The skin's configuration of the whole lattice repeats under (0, 2L, −2L) at every point; `row_cfg_periodic` the same for the row under (2N, −2N, 0). So `next` is `Gump.step` on a periodic configuration of the infinite lattice."
+   ],
+   [
     "dry_stays",
     "PROOF.md §1 (D): if X_{t−1} vanishes on {j−1, j, j+1} then X_t(j) = 0.",
     "Same, for every coin pattern."
