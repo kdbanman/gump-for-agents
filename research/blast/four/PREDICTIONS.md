@@ -41,3 +41,16 @@ the face does not read cost nothing.
    +0.203 (a walk cut twice costs no more): **55%**.
 9. Delay 3 ("0-2:3-99", source 1): Δ ≥ coins' + 0.02 (odd delays are worse than coins): **60%**. Delays 5 and 6 both
    within ± 0.02 of coins': **75%**.
+
+## Block 3 (written 04:52 UTC; seen from batch 2 so far: "2-2:4-4" pooled +0.027 ± 0.003, "3-3:4-4" +0.016 ± 0.003,
+"3-3:1-1:0:3" +0.0275 ± 0.004; not yet seen: "3-3:2-2:0:3", both sides, delays 3, 5, 6, the 8 × 10⁶ rows of only-4 and d = 4)
+
+10. **When the coupling is used.** Layers 0–2 see coins at layer 3 only while the watched face has ≤ 15 live cells
+    (about a tenth of the time), gump otherwise: Δ ≥ +0.10 (half of the unconditional +0.199): **55%**; larger than
+    with the complementary window (≥ 16 cells): **65%**. Window ≤ 10 cells (under 1% of the time): Δ ≥ +0.05: **50%**.
+11. Layer 1's two reads of layer 2 alone ("1-1:2-2", 6 reads of 3 cells): Δ ≥ +0.10: **60%**. The face's reads of
+    layer 1 alone ("0-0:1-1", 6 reads) give more than its reads of layer 2 alone ("0-0:2-2", 3 reads): **75%**.
+12. The core of layer 3 hears neither layer 1 nor layer 2 ("3-3:1-2:0:3"), everybody hears it: Δ ≥ +0.10: **50%**.
+13. Link correlations in gump (`NZD_XC`): the equal-time correlation of a cell with a neighbour one layer down (edge-
+    sharing) is positive and at least twice that with its neighbour two layers down (corner-touching): **60%**;
+    the lag-one correlation along both kinds of link is negative in both directions: **70%**.
