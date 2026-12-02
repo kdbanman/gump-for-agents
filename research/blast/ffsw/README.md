@@ -305,7 +305,7 @@ tube (1,17),(0,32): `ffsw 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 20 3
   here (differences within one error of the 300-death means, ± 0.017); on the 84-cell tube (`ffsw 1 12 28 commit 82
   6000000 5 0.40533,0.43402 400 64`: 99 deaths in its 6 × 10⁶ generations; `data/commit_1_12_28_L5.txt`) 0.661, 0.454,
   0.281, 0.153, 0.106, 0.077 against 0.706, 0.482, 0.295, 0.208, 0.130, 0.092 (largest difference 1.4 errors).
-- **[proved, and seen]** q = 1 for k = 1, 2 (600 of 600 and 300 of 300 states): with five real layers the face two
+- **[proved, and seen]** q = 1 for k = 1, 2 (all 1,600 such states of the five q-path runs): with five real layers the face two
   generations ahead is a function of the state.
 - **[measured] The fate is not sealed long before the coins can act:** q leaves 1 at k = 3, the first generation coins
   can reach the face, and passes through middle values for about three generations. A ladder in time has room there.
@@ -533,8 +533,8 @@ the mean of ln τ̂, Result 1); `qperturb.py`'s table against the 63-cell one (R
 **What is validated.** Stepper and chain: bit-exact against the oracle with negative controls, on the first source
 (`data/validate_1000.txt`) and on the final one (`data/validate_final_1000.txt`; the modes added since, `qpath`, `cpath`
 and the clone-share option of `ffslook`, lie outside the validated `-DLIB` part, which differs from the validated source only in three comment lines (checked with diff
-at 09:46 UTC)). The clone machinery of `qpath` is checked by its own outputs: q = 1 exactly at k = 1, 2 for all 1,100
-states tested (a broken copy of the state would break that determinism), and the predecessor's independent `commit`
+at 09:46 UTC)). The clone machinery of `qpath` is checked by its own outputs: q = 1 exactly at k = 1, 2 for all 1,600
+states tested (every clone of every one, five runs) (a broken copy of the state would break that determinism), and the predecessor's independent `commit`
 mode reproduces its means within errors (Result 5). Estimator: against plain running of the same chain at 63 cells (five
 versions, Result 1) and against gump at 84 cells (the tube, 17.352 ± 0.043 against 17.3175; the wide face, five layers,
 −0.003 ± 0.037). The bound of Result 6 against the measured gains (Result 6, first bullet). Not validated: 45 cells, any
