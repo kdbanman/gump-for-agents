@@ -156,7 +156,11 @@ at 63 cells (`falls/f63_d4b.sum`, seed 11042, current source) gives 0.878, 0.433
   by definition (105 deaths), is reproduced from lags 2–6 at 0.966, 0.65, 0.18, 0.022, 0.0037 (all falls: 0.878,
   0.433, 0.100, 0.0147, 0.0035); its layer 1 runs 26.0, 25.3, 31.4, 15.6 at s−3 … s (mean 27.75).
 - With my fall: ln(rate) changes by −1.12 from 45 to 63 cells while ln τ changes by +3.81; with the fraction of
-  deaths that have a fall (0.44, 0.39), P(death within 25 generations | fall) carries 2.8 of the 3.8 nats.
+  deaths that have a fall (0.44, 0.39), P(death within 25 generations | fall) carries 2.8 of the 3.8 nats. With the
+  other code's level (first entry to ≤ 0.27 A: ≤ 12 of 45, ≤ 17 of 63; `falls/e45_d4.sum`, `e63_d4.sum`) the entry
+  rate changes by −1.08 (1.028e-2 → 3.49e-3). So passages to a fixed FRACTION of the face carry under a third of the
+  size dependence, passages to a fixed small NUMBER of cells (≤ 5) carry all of it: the size dependence is paid on
+  the way down from about a third of the face to a handful of cells.
 
 ### A6. Importance sampling over the window's coins: unbiased, validated, and useless here [proved; measured]
 

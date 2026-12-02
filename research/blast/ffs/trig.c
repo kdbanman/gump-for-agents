@@ -25,6 +25,7 @@
  * Event lines (one per counted fall F, watched death D, control C = a uniformly drawn counted lane at the same time
  * with p_t > LF):
  *   <F|D|C> seed t lane age P p_{t-KR} .. p_t L1 .. L2 .. L3 .. CO hex(C_{t-KR}) .. hex(C_{t-1}) FA hex(face_{t-KR}) .. hex(face_t)
+ *   ... [B1 hex(layer 1)_{t-KR} .. _t B2 ... with TRIG_LBITS=1; LAYER lines give their cells in bit order]
  *   ... PU h2,h3,ho,np,nh (lags KR..1): the coins' pushes on their readers (pushes(): H at depth 2, 3, elsewhere; pivotal coins; harmful ones)
  *   L_j = population of the real layer at depth j under the face; hex(C) = the bits of the coin cells listed in the
  *   COIN header lines (coin index i = bit i, bytes little-endian, two hex digits a byte); hex(face) likewise for
@@ -58,6 +59,7 @@ static void hexbits(FILE *f, const u64 *s, const int *cells, int nc, int l) {
   for (int bb = 0; bb < nbyte; bb++) { int v = 0; for (int q = 0; q < 8 && 8 * bb + q < nc; q++) v |= bit(s, cells[8 * bb + q], l) << q; fprintf(f, "%02x", v); }
 }
 static int popof(const u64 *s, const int *cells, int nc, int l) { int p = 0; for (int i = 0; i < nc; i++) p += bit(s, cells[i], l); return p; }
+static int lbits = 0;        /* TRIG_LBITS=1: also the bits of real layers 1 and 2 (LAYER lines list their cells) */
 static int *fcells, *rdr, *nrdr;     /* readers of coin i: the real cells that have it as a neighbour (rdr[12 i + ...]) */
 static int nextstate(int n_, int x) { return x ? (n_ >= 3 && n_ <= 5) : (n_ == 4 || n_ == 5); }
 /* the coin's push on its readers in state S, lane l: e_j = next(j | coin alive) - next(j | coin dead), j a reader;
@@ -81,6 +83,7 @@ static void event_line(char type, u64 seed, long t, int l, long age) {
   for (int d = 1; d <= 3; d++) { printf(" L%d", d); for (int j = 0; j <= KR; j++) printf(" %d", popof(S[j], lcell[d], nlc[d], l)); }
   printf(" CO"); for (int j = 0; j < KR; j++) hexbits(stdout, S[j], ccell, ncoin, l);
   printf(" FA"); for (int j = 0; j <= KR; j++) hexbits(stdout, S[j], fcells, A, l);
+  if (lbits) for (int d = 1; d <= 2; d++) { printf(" B%d", d); for (int j = 0; j <= KR; j++) hexbits(stdout, S[j], lcell[d], nlc[d], l); }
   printf(" PU"); for (int j = 0; j < KR; j++) { double h2, h3, ho; int np_, nh; pushes(S[j], l, &h2, &h3, &ho, &np_, &nh); printf(" %.3f,%.3f,%.3f,%d,%d", h2, h3, ho, np_, nh); }
   printf("\n");
 }
@@ -146,6 +149,8 @@ int main(int argc, char **argv) {
   printf("GEOM R %d A %d n %d DW %d DO %d nN %d ncoin %d KR %d LF %.2f G0 %ld seed %llu bias", R, A, n, DW, DO, nN, ncoin, KR, LF, G0, (unsigned long long)seed);
   for (int d = 1; d < 20; d++) printf(" %d:%.5f", d, cbias[d]); printf("\n");
   for (int i = 0; i < A; i++) printf("CELL %d %d %d %d\n", i, co[3 * i], co[3 * i + 1], co[3 * i + 2]);
+  if (getenv("TRIG_LBITS")) lbits = atoi(getenv("TRIG_LBITS"));
+  if (lbits) for (int d = 1; d <= 2; d++) for (int i = 0; i < nlc[d]; i++) { int c = lcell[d][i]; printf("LAYER %d %d %d %d %d dmo %d\n", d, i, co[3 * c], co[3 * c + 1], co[3 * c + 2], dmo[c]); }
   for (int i = 0; i < ncoin; i++) { int c = ccell[i]; printf("COIN %d %d %d %d dep0 %d dmo %d bias %.5f\n", i, co[3 * c], co[3 * c + 1], co[3 * c + 2], dep0[c], dmo[c], cbias[dep0[c]]); }
   for (int k = 0; k < KR; k++) sring_[k] = aligned_alloc(64, (size_t)(n + 1) * W * 8);
   save = aligned_alloc(64, (size_t)(n + 1) * W * 8);
