@@ -12,3 +12,4 @@
   gen 60000: deaths 162, exposure 122438000, 356s
   gen 65000: deaths 171, exposure 132676200, 385s
   gen 70000: deaths 180, exposure 142914400, 418s
+  gen 75000: deaths 196, exposure 153151200, 454s
