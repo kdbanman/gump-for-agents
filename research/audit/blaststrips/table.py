@@ -328,7 +328,8 @@ if all(S(w, L, 'pooled') for w, L in [(4, 6), (5, 6), (6, 5), (5, 5), (4, 5)]):
     print(f'  tube minus strip: girth 4 (5->6) {sg(dif(tube(4, 5), p44))} and {sg(dif(tube(4, 5), p54))}; girth 5 (5->6) {sg(dif(tube(5, 5), p45))} and {sg(dif(tube(5, 5), p55))}')
     print(f'  steps of the 4->5 row price per unit of loop: {p44[0] - p43[0]:+.4f}, {p45[0] - p44[0]:+.4f}, {sg(dif(p46, p45))}; of the 5->6 row price: {p54[0] - p53[0]:+.4f}, {sg(dif(p55, p54))}')
     b2 = (p54[0] - p53[0]) / (1 / 9 - 1 / 16); a2 = p54[0] + b2 / 16
-    print(f'  5->6 pair, 1/L^2 through L = 3, 4: {a2:.4f} - {b2:.3f} / L^2, at L = 5: {a2 - b2 / 25:.4f}; measured minus that: {sg((p55[0] - a2 + b2 / 25, p55[1]))}')
+    k2 = (1 / 16 - 1 / 25) / (1 / 9 - 1 / 16); e2 = math.sqrt(p55[1] ** 2 + ((1 + k2) * p54[1]) ** 2 + (k2 * p53[1]) ** 2)
+    print(f'  5->6 pair, 1/L^2 through L = 3, 4: {a2:.4f} - {b2:.3f} / L^2, at L = 5: {a2 - b2 / 25:.4f}; measured minus that: {sg((p55[0] - a2 + b2 / 25, e2))}')
     pts = [(L, P(4, L)[0], P(4, L)[1]) for L in (3, 4, 5, 6)]
     a, ea, b, c = fit(pts, lambda L: 1 / L ** 2)
     need = S(5, 5, 'pooled')[0] + 15 * (a - b / 25)

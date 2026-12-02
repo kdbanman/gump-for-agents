@@ -217,7 +217,7 @@ theirs pooled; `table.py` sections E, F):
   four points only f = 1/L² fits (χ² 0.3 on 2; 1/L, 1/L³, e^−L, e^−L/2 give 46, 21, 20, 43), and it ends at **p∞ = 0.2252 ± 0.0005**, between
   the wrapped 0.2086 and the hull's 0.2307 ± 0.0047 and nearer the hull [the form is a conjecture; with the last three
   points only, anything from 0.212 to 0.248 fits]. The 5 → 6 pair has nearly stopped at L = 5: 0.2010 ± 0.0015, which is 0.0073 ± 0.0017
-  below the tube and 0.0046 ± 0.0015 below what the 1/L² form through its own first two points gives (0.2056). Their answer is
+  below the tube and 0.0046 ± 0.0019 below what the 1/L² form through its own first two points gives (0.2056). Their answer is
   that the 4-row strip is "thin" from L = 5 on, so that the first pair is inflated; that reading rests on (6, 5)
   alone. Rebuilt here that row is 19.9569 ± 0.0285 (1,231; two seeds) (theirs 19.9156 ± 0.0328), so the two pairs differ at L = 5 by −0.0042 ± 0.0018
   (2.4σ) with the two codes pooled, and by −0.0031 ± 0.0025 on my rows alone. At L = 3 the difference has the other sign and goes on with depth: 0.1700, 0.1719, 0.1728

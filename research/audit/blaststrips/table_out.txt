@@ -353,7 +353,7 @@ slab_7_0_3     63 12.1845 ± 0.0044   51136  12.1799 ± 0.0050  +0.0046  +0.7 | 
   row price 4->5 at L = 6: 0.2112 ± 0.0011; minus tube of girth 6 at lengths 5->6 (0.2101 ± 0.0024): +0.0011 ± 0.0026 (+0.4 sigma); at lengths 4->5 (0.2120 ± 0.0006): -0.0008 ± 0.0012 (-0.6 sigma); minus wrapped 0.2086 ± 0.0001: +0.0026 ± 0.0011 (+2.4 sigma)
   tube minus strip: girth 4 (5->6) +0.0128 ± 0.0003 (+37.7 sigma) and +0.0121 ± 0.0008 (+15.8 sigma); girth 5 (5->6) +0.0031 ± 0.0009 (+3.3 sigma) and +0.0073 ± 0.0017 (+4.3 sigma)
   steps of the 4->5 row price per unit of loop: +0.0243, +0.0109, +0.0060 ± 0.0012 (+5.0 sigma); of the 5->6 row price: +0.0230, +0.0061 ± 0.0017 (+3.6 sigma)
-  5->6 pair, 1/L^2 through L = 3, 4: 0.2245 - 0.473 / L^2, at L = 5: 0.2056; measured minus that: -0.0046 ± 0.0015 (-3.0 sigma)
+  5->6 pair, 1/L^2 through L = 3, 4: 0.2245 - 0.473 / L^2, at L = 5: 0.2056; measured minus that: -0.0046 ± 0.0019 (-2.4 sigma)
   if 5->6 rows cost the 4->5 law at L = 5 (0.2053), (6, 5) = 20.0047; pooled: 19.9391 ± 0.0215, -0.0655 ± 0.0227 (-2.9 sigma)
   if 5->6 rows cost the 4->5 law at L = 5 (0.2053), (6, 5) = 20.0047; mine: 19.9569 ± 0.0285, -0.0478 ± 0.0294 (-1.6 sigma)
   if 5->6 rows cost the 4->5 law at L = 5 (0.2053), (6, 5) = 20.0047; theirs: 19.9156 ± 0.0328, -0.0891 ± 0.0336 (-2.6 sigma)
