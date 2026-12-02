@@ -1,6 +1,6 @@
 # research/blast/ffs2: a second, independent code for the skin chain; falls, coins, importance sampling
 
-Agents `ffs2` (04:14–05:45 UTC, Part B) and its successor (05:38–09:40 UTC, Part A), 2026-12-02. `rs.c` is written
+Agents `ffs2` (04:14–05:45 UTC, Part B) and its successor (05:38–11:05 UTC, Part A), 2026-12-02. `rs.c` is written
 from `reference/oracle.py` and `research/blast/ref-density/rd.c` only (no code or README of `research/blast/ffs/` or
 `density/nzd.c` read before Part A's numbers were committed).
 
@@ -19,8 +19,9 @@ face's death** (A7): with the floor beneath four layers dead (a deterministic ch
 ln τ moves by ≤ 0.13 at 45 cells, ≈ 0.3 at 63 and ≈ 0.5 at 84 (the floor is worth ≈ 0.010 of the ≈ 0.21 per
 cell); so importance sampling over the coins cannot gain (validated unbiased at 45 and 63 cells, gain ≤ 1), and
 about 95% of the face's price per cell is a property of the four-layer shell's own deterministic chaos. RESTART at
-84 cells: d = 4 18.180 ± 0.020, d = 6 18.146 ± 0.026 (gump 18.141). The other code (`ffs`) agrees with every number that both measured, item by item (A8); the
-84-cell RESTART rows and the state-dependent sampler are in A9.
+84 cells: d = 4 18.180 ± 0.020, d = 6 18.146 ± 0.026 (gump 18.141; A9). A state-dependent sampler (selection among
+coin fields by a forecast) is unbiased and 50–80 times worse than brute force (A9). The other code (`ffs`) agrees
+with every number that both measured, item by item, including its own definition of a fall run on this code (A8).
 
 ## Files
 
@@ -30,10 +31,10 @@ about 95% of the face's price per cell is a property of the four-layer shell's o
 - `validate.py`: bit-exact comparison with `reference/oracle.py`, gump and skin chain, with negative controls.
 - `falls.py`: tables from `rs R falls` output. `iscollect.py`: pools `is`/`sel` replications. `leverage.py`: the coin
   law's leverage (A7). `bias.py`, `collect.py`, `row.sh`: Part B (see there).
-- `data/`: `validate_final_1000.txt` (final source), `falls/*.sum` and `is/*.sum` (Part A tables), `bias_R*.txt`,
-  Part B's rows (`rows/` also holds the 84-cell RESTART rows of A9).
+- `data/`: `validate_final_1000.txt`, `validate_final_source_a805ff9.txt` (final source), `falls/*.sum` and
+  `is/*.sum` (Part A tables), `bias_R*.txt`, Part B's rows (`rows/` also holds the RESTART rows of A7 and A9).
 - `PREDICTIONS.md`: blocks 1–2 (Part B, ce2905b), block 3 (Part A, 16573a2, before any Part A result), block 4
-  (eb6b005).
+  (eb6b005), block 5 (f077ce1).
 
 ## Part A (successor): falls, coins, and importance sampling
 
@@ -42,9 +43,9 @@ about 95% of the face's price per cell is a property of the four-layer shell's o
 `python3 research/blast/ffs2/validate.py BIN 1000` with `BIN` built from the source of commit 16573a2 (stepper,
 coins and chain unchanged since; only the modes `falls` and `is` were added after): gump identical to the oracle
 for 3 soups × 2 seeds × 1,000 generations at R = 9, 11, 13, 15, 17; skin chain d = 3, 4, 6 identical over 300
-generations; all negative controls fail at generation 1. `data/validate_final_1000.txt`. Rerun at 09:09 UTC on the source with
-every Part A mode (blob a805ff9 of `rs.c`, unchanged since): passed again, `data/validate_final_source_a805ff9.txt`. The `falls` mode adds
-its own exactness check: replaying a fall lane's recorded coins from its recorded state X(t−6) reproduces F(t−5..t)
+generations; all negative controls fail at generation 1. `data/validate_final_1000.txt`. Rerun at 09:09 UTC on the
+source with every Part A mode (blob a805ff9 of `rs.c`, unchanged since): passed again,
+`data/validate_final_source_a805ff9.txt`. The `falls` mode adds its own exactness check: replaying a fall lane's recorded coins from its recorded state X(t−6) reproduces F(t−5..t)
 exactly in all 64 copies (`SELF`, 20 of 20 falls in every run).
 
 ### A2. Definitions (frozen in `PREDICTIONS.md` block 3 before any result)
