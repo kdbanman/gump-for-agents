@@ -203,6 +203,36 @@ if __name__ == '__main__':
                 lo = mid
                 print('eps %.4f: no H (%d iterations)' % (mid, it), flush=True)
         print('eps* in (%.4f, %.5f]; H achieving %.5f: %s' % (lo, best[0], best[0], ','.join(str(i) for i in np.flatnonzero(best[1]))), flush=True)
+    elif cmd == 'Hup':
+        # python3 game18.py Hup w K T eps rho1 rho2 outfile: the deletion of Lemma M (c) in INTEGER arithmetic rounded
+        # up (gamecup.c). Every value is an upper bound of the true one, so a state deleted here may be one the exact
+        # deletion keeps (never the reverse is needed): if this deletion stops at a non-empty H, then S(w/2, T, H, eps)
+        # is PROVED for that H (the last pass is exactly the certificate check). H is saved after every pass.
+        import time
+        from fractions import Fraction as Fr
+        w, K, T = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+        eps, r1, r2, outf = Fr(sys.argv[5]), Fr(sys.argv[6]), Fr(sys.argv[7]), sys.argv[8]
+        C = CGameUp(w, K, game2.alive_table(r1, r2))
+        hb = game2.half_bits(C.G)
+        Hm = np.ones(1 << hb, dtype=bool); Hm[0] = False
+        it = 0
+        while Hm.any():
+            it += 1; t0 = time.time()
+            V = (1 - (Hm[C.xs & ((1 << hb) - 1)] & Hm[C.xs >> hb]).astype(np.int64)) * ONE
+            for t in range(T):
+                V = C.step(V)
+            m = game2.worst_given_half(C.G, V)
+            bad = Hm & (m * eps.denominator > eps.numerator * ONE)
+            np.save(outf, Hm)
+            print('pass %d (%.0f s): |H| = %d, max over H of the upper bound %.6f, deleting %d' % (
+                it, time.time() - t0, Hm.sum(), m[Hm].max() / ONE, bad.sum()), flush=True)
+            if not bad.any():
+                print('CERTIFIED: S(%d, %d, H, %s) holds on the tube (1,%d) at rho = (%s, %s) for the H saved in %s '
+                      '(|H| = %d; max upper bound %.6f)' % (w // 2, T, eps, K, r1, r2, outf, Hm.sum(), m[Hm].max() / ONE))
+                break
+            Hm = Hm & ~bad
+        else:
+            print('H emptied: no good set at eps = %s (upper bounds; floats would agree to 1e-6)' % eps)
     elif cmd == 'H':
         w, K, T, eps, r1, r2 = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7])
         C = CGame(w, K, game2.alive_table(r1, r2))
