@@ -307,7 +307,7 @@ Readings:
 - Per unit of s (6 cells): κ_R = 1.174 ± 0.008 against the lifetime slope 1.210 (0.2016–0.2020 per cell). Per cell:
   0.1956 ± 0.0014 against 0.2018. The test of the brief ("within 0.01 per cell of 0.2018") passes numerically, but the
   difference, 0.0062 per cell, is 4.5 standard errors: the free front of gump is cheaper to sweep back than the
-  measured tubes are to kill.
+  measured tubes are to kill. At loop² 16 the same comparison agrees: front 0.2064 ± 0.0030, tubes 0.2072 (§7.7).
 - On the surrogate the same comparison agrees with nothing fitted (§7.3). The assumption that fails on gump is
   that tubes of 84–108 cells die by sweeping: ffsw's committor study shows the 84-cell tube dies by a boom and bust
   of the whole face (median peak 62 of 84 cells, then empty within about 6 generations): a flash, not a sweep.
@@ -337,10 +337,11 @@ nucleate-and-sweep route at a FIXED price κ (three fitted numbers).
 | TWO, POW = 0, κ = 0.150 / 0.170 / 0.180 / 0.190 / 0.200 | 9.6 / 6.2 / 6.4 / 8.3 / 19.1 (7) | |
 | TWO, POW = 1, without the 120-cell tube (A120=none), κ = 0.160 … 0.2018 | 5.9, 3.5, 2.1, 1.7, 2.8, 3.4 (6) at 0.16, 0.17, 0.18, 0.19, 0.20, 0.2018 | (κ = 0.1945) 32.85 / 47.94 |
 | the same with the CPU code's 120-cell value (A120=cpu) | 7.2, 4.8, 3.2, 2.6, 3.4, 3.8 (7) | |
+| a + cA, a + cA + ln A without the 120-cell tube / with the CPU value | 64.4, 32.1 (7) / 65.5, 34.8 (8) | |
 
 Readings:
-- The bending of the loop² 12 lifetimes is fitted well by a flash at θ_F ≈ 0.206–0.215 per cell giving way to a
-  sweep, and badly by a straight line. With the card's 120-cell value the sweep price is pinned near 0.18
+- The loop² 12 lifetimes bend (a straight line fails at χ² 64 on 7 even without the 120-cell tube); TWO fits the
+  bend as a flash at θ_F ≈ 0.206–0.215 per cell giving way to a sweep, but any bending form would do. With the card's 120-cell value the sweep price is pinned near 0.18
   (Δχ² = 1: 0.168–0.191); without it, or with the CPU code's value, every κ from 0.17 to 0.20 fits: **lifetimes up to
   132 cells do not measure the sweep price**, and the front's κ_R (§7.4) is the only direct measurement.
 - With κ fixed at κ_R ≈ 0.195 and the 120-cell tube left out, TWO says 24.558 at 120 cells (card 24.5086 ± 0.0169,
