@@ -34,6 +34,13 @@
  *   RF_JT=1                       joint law diagnostic on links (reader c at depth a <= 5, neighbour q in CORE): over
  *                                 exposure lane-generations, counts of (x_c, S, x_q), S = live count among the other
  *                                 11 neighbours of c as c reads them. Printed per link instance.
+ *   RF_DMG="klo-khi:EVERY:T"      the face's answer to one cell (gump only; the run itself is not disturbed and draws
+ *                                 no random number): every EVERY generations (from generation 400 on) the next core cell
+ *                                 of depth klo..khi in a fixed cycle is flipped in every lane, the hull stepped T
+ *                                 generations, restored, stepped T generations unflipped, restored. Booked per cell and
+ *                                 t = 1..T over lanes older than 200: (flipped − unflipped) watched-face population,
+ *                                 times +1 where the flip made the cell alive, −1 where it made it dead; all lanes and
+ *                                 lanes whose face had <= 15 live cells at the flip.
  *   RF_CORE="lo-hi"               CORE(k) = cells at depth k whose smallest depth under the other 7 faces is in lo..hi
  *                                 (default 3 and up: the definition above). Applies to RF_FULL, RF_IMG, RF_JT, DENS.
  *   RF_NEGCTL=1                   one neighbour of axis-0 cells replaced by the edge-sharing coplanar face.
@@ -251,6 +258,14 @@ int main(int argc, char **argv) {
     u64 seed = strtoull(argv[3], 0, 10); long gens = atol(argv[4]); long ckpt = argc > 5 ? atol(argv[5]) : 1000000;
     seedrng(seed);
     int jt = getenv("RF_JT") != NULL;
+    int dk0 = -1, dk1 = -1, devery = 0, dT = 0, ndc = 0; static int dcell[200]; long dev = 0;
+    static double dsum[200][8][2], dsq[200][8][2], dn[200][2];
+    if (getenv("RF_DMG")) {
+        if (sscanf(getenv("RF_DMG"), "%d-%d:%d:%d", &dk0, &dk1, &devery, &dT) != 4 || dT < 1 || dT > 8 || devery < 1 || NSH || NFULL) { fprintf(stderr, "bad RF_DMG (gump only)\n"); return 1; }
+        for (int c = 0; c < NC; c++) if (incore[c] && dep[0][c] >= dk0 && dep[0][c] <= dk1) dcell[ndc++] = c;
+    }
+    u64 *dsave = calloc((size_t)W * (NC + 1 + NSH), 8);
+    static int dpf[8][LANES], dp0[LANES];
     printf("SETUP R %d NC %d face %d seed %llu gens %ld FULL %s (%d cells) IMG %s SRC %s (%d image cells, %d edges) JT %d\n", R, NC, nface[0],
            (unsigned long long)seed, gens, getenv("RF_FULL") ? getenv("RF_FULL") : "-", NFULL, getenv("RF_IMG") ? getenv("RF_IMG") : "-",
            getenv("RF_SRC") ? getenv("RF_SRC") : "-", NSH, nedges, jt);
@@ -275,6 +290,23 @@ int main(int argc, char **argv) {
         for (int l = 0; l < 3; l++) { printf("G 0 %d ", l); for (int c = 0; c < NC; c += 4) { int v = 0; for (int j = 0; j < 4 && c + j < NC; j++) v |= getb(c + j, l) << j; putchar("0123456789abcdef"[v]); } putchar('\n'); }
     }
     for (long g = 1; g <= gens; g++) {
+        if (ndc && !validate && g >= 400 && g % devery == 0) {
+            int ci = (int)(dev % ndc), c = dcell[ci]; dev++; size_t nb_ = sizeof(u64) * W * (NC + 1 + NSH);
+            u64 xc[W]; memcpy(xc, S + W * c, sizeof xc);
+            lanecount(face[0], nface[0], dp0);
+            memcpy(dsave, S, nb_);
+            for (int w = 0; w < W; w++) S[W * c + w] ^= ~0ULL;
+            for (int t = 0; t < dT; t++) { step(); lanecount(face[0], nface[0], dpf[t]); }
+            memcpy(S, dsave, nb_);
+            for (int t = 0; t < dT; t++) { step(); int pu[LANES]; lanecount(face[0], nface[0], pu);
+                for (int l = 0; l < LANES; l++) { if (age[l] <= 200) continue;
+                    /* flipped minus unflipped, signed so that + means "the cell alive raises the face" */
+                    double d = ((xc[l >> 6] >> (l & 63)) & 1) ? (double)(pu[l] - dpf[t][l]) : (double)(dpf[t][l] - pu[l]);
+                    dsum[ci][t][0] += d; dsq[ci][t][0] += d * d;
+                    if (dp0[l] <= 15) { dsum[ci][t][1] += d; dsq[ci][t][1] += d * d; } } }
+            for (int l = 0; l < LANES; l++) if (age[l] > 200) { dn[ci][0] += 1; if (dp0[l] <= 15) dn[ci][1] += 1; }
+            memcpy(S, dsave, nb_);
+        }
         /* fill the images the step will read */
         if (NSH) {
             for (int i = 0; i < NSH; i++) {
@@ -340,6 +372,12 @@ int main(int argc, char **argv) {
                    R, (unsigned long long)seed, g, expo, deaths, log(expo / deaths), 1 / sqrt(deaths), deaths_any, maxage);
             printf("FACE mean %.4f sd %.4f\n", fsum / fn, sqrt(fsum2 / fn - (fsum / fn) * (fsum / fn)));
             for (int k = 1; k <= 6 && k <= R; k++) printf("DENS core %d n %d %.5f\n", k, ncore[k], ncore[k] ? dens_core[k] / (expo * ncore[k]) : 0);
+            if (ndc) for (int i = 0; i < ndc; i++) for (int z = 0; z < 2; z++) {
+                int c = dcell[i], mo = 99; for (int f = 1; f < 8; f++) if (dep[f][c] < mo) mo = dep[f][c];
+                printf("DMG %d %d %d depth %d dmin %d %s n %.0f :", CX[c], CY[c], CZ[c], dep[0][c], mo, z ? "low" : "all", dn[i][z]);
+                for (int t = 0; t < dT; t++) { double n = dn[i][z], m = n ? dsum[i][t][z] / n : 0, v = n ? dsq[i][t][z] / n - m * m : 0; printf(" %d:%+.5f(%.5f)", t + 1, m, n ? sqrt(v / n) : 0); }
+                printf("\n");
+            }
             if (jt && g == gens) for (int i = 0; i < njt; i++) {
                 int r = jtr[i], q = nbr0[12 * r + jtj[i]];
                 printf("JT %d %d %d %d %d %d %d %d %d %d", CX[r], CY[r], CZ[r], CX[q], CY[q], CZ[q], dep[0][r], dep[0][q], incore[r], jtj[i]);

@@ -477,7 +477,14 @@ def batched_step(h, m, birth=oracle.BIRTH, survive=oracle.SURVIVE, offsets=oracl
     return new
 
 
-def batched_row(st, x, M):
+def mutant_offsets(a):
+    offs = list(oracle.offsets(a))
+    if a == 0:
+        offs[0] = offs[1]
+    return offs
+
+
+def batched_row(st, x, M, offsets=oracle.offsets):
     """next(x, w) for every w < 2^M by one batched step on the torus stepper's array."""
     B = 1 << M
     h = np.zeros((st.N,) * 3 + (B,), np.int8)
@@ -487,7 +494,7 @@ def batched_row(st, x, M):
     for j, ix in enumerate(st.sc):
         col = np.array([(w >> j) & 1 for w in range(B)], np.int8)
         h[ix] = col[None, :]
-    n = batched_step(h, st.m)
+    n = batched_step(h, st.m, offsets=offsets)
     out = np.zeros(B, np.int64)
     for i, ix in enumerate(st.sr):
         v = n[ix]                                   # (sites, B)
@@ -508,7 +515,13 @@ def thin4(lists):
             row = batched_row(st, x, len(coin))
             ref = [st.next(x, w) for w in range(1 << len(coin))]
             bad += sum(a != b for a, b in zip(row, ref))
-        print(f"batched step against oracle.step, {tag}: {len(xs)} rows x {1 << len(coin)}, {bad} differences")
+        badm = 0
+        for x in xs[:8]:
+            row = batched_row(st, x, len(coin), offsets=mutant_offsets)
+            ref = [st.next(x, w) for w in range(1 << len(coin))]
+            badm += sum(a != b for a, b in zip(row, ref))
+        print(f"batched step against oracle.step, {tag}: {len(xs)} rows x {1 << len(coin)}, {bad} differences; "
+              f"mutant (8 rows): {badm} differences")
     tag = "torus 1 0 1 4"
     real, coin = lists[tag]
     st = stepper(tag, real, coin)
