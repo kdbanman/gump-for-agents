@@ -274,6 +274,14 @@ gump's loop² 12 tubes (0.2016–0.2020 per cell) through the five-layer wrapped
 `Four.lean`; reading conjectured, a factor 12–16 unexplained; 25 of 50 forecast clauses true. Not the firewall.
 ref-four (Opus, to 09:15) started. Across four codes the d = 4 hull excess at 63 cells is about +0.02 ± 0.007:
 small, real, and not zero; use five or six layers where precision matters.
+More ids: ref-four af3ab5e4dd89d7d3b (Opus, to 09:15) · leanrow ab031a7172fe06e2c (Opus, to 09:40) · price
+a353e69778a610c5f (Fable, to 07:45: where the hull face's constant comes from; `research/blast/price/`).
+**ref-b2 back (1521a0d), about 06:15: no counterexample anywhere.** b2free's Theorems 1, 1′, 2, Corollary 7,
+Proposition 6 correct as stated (three defects of scope and wording: the L = 4 line is not realisable in the
+oracle's torus; "threshold between 0.66 and 0.70" is conjecture, not measurement; a wording in §0); b2tube's
+Theorem R, B, Lemma A, Proposition L and the successor's B* (threshold 1/9) correct; b2drift's N1–N3 and R correct
+(R given a quoted planar fact). The kagome row is not a hull face's edge row. A background loop (bntvwri32)
+snapshots and pushes every 20 s until about 07:55. Machine overloaded at 06:00 (load 24): agents told to cut back.
 
 Second-phase Lean agents (Opus): lean-thickness a4e16ed4e4f3a8c9b · lean-link a27ca9c827a98f418.
 
