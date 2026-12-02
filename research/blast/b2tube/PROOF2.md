@@ -22,9 +22,11 @@ reached, and the exact-game route is closed at every size an exact game can reac
    ones tried.
 3. **[proved] Theorem B*** (§3): Theorem B of `PROOF.md` with the eroded-set constraint kept in the count. Its
    threshold is **1/9 = 0.1111** instead of φ⁻⁵ = 0.0902, with a better rate at every ε (x(0.09) = 4.53 instead
-   of 2.78). Hence **Theorem R holds with ε ≤ 1/9** (Theorem R*). Consequence for the Monte Carlo evidence: the
-   predecessor's worst measured failure at u = 12 (72 cells), 0.103 ± 0.007, which the referee (T-R1) noted refutes
-   S at u = 12 under φ⁻⁵, is below 1/9; u = 12 is no longer excluded by the measurement [measured lower bound only].
+   of 2.78). Hence **Theorem R holds with ε ≤ 1/9** (Theorem R*). A computer-assisted certificate for the same
+   count (Theorem B**, §3a) reaches **ε ≤ 27/200 = 0.135**, the end of this union bound (the count itself diverges
+   at 0.1375). Consequence for the Monte Carlo evidence: the predecessor's worst measured failure at u = 12
+   (72 cells), 0.103 ± 0.007, which the referee (T-R1) noted refutes S at u = 12 under φ⁻⁵, is below 0.135; u = 12
+   is no longer excluded by the measurement [measured lower bound only].
 4. **[proved, given a literature value] The ceiling of the method.** Any lemma that turns Claim 1's product bounds
    into an exponential lifetime needs ε < ε_c ≈ 0.2945 (independent closures satisfy the hypothesis and are
    subcritical above it); 12-cell blocks (nec ≥ 0.328) are excluded for every such lemma, not only for Theorem B.
@@ -116,6 +118,35 @@ both ≤ εⁿ + n x⁻ⁿ exactly at (1/9, 9/4) and at (1/12, 5.246); the trunc
 three points; the threshold 1/9 by bisection over x ∈ (1, 21). (At (1/9, 9/4) the truncated g_s are ≤ 0.076
 against g* = 4/3: the fixed-point bound is loose, so the union bound itself may reach beyond 1/9 [conjectured].)
 
+### 3a. Theorem B**: the same union bound pushed to ε = 27/200 (computer-assisted) [proved, with a certificate]
+
+Step 4′ loses only the words of length 1 (a single gap, weight εy, and a single run of length 1, weight G′^{(s)}_1 y),
+which Ψ counts and no G′^{(s+1)}_ℓ contains. So, exactly (while c₂g_s < 1),
+
+    y·g_{s+1} = Ψ(g_s) − εy − y·G′^{(s)}_1,      Ψ(g) − εy = c₂ + ĉ²g/(1 − c₂g).                         (∗)
+
+G′^{(s)} is non-decreasing in s (G′^{(0)} = 0 ≤ G′^{(1)} and the recursion is monotone), and G′^{(s)}_1 is a finite
+computation (it depends on lengths ≤ s + 1 only; truncating longer lengths can only lower it). **Certificate for
+(ε, x)**, y = x: (1) lower bounds lb_s ≤ G′^{(s)}_1, s ≤ s₀; (2) h_0 = 0, h_{s+1} = (Ψ(h_s) − εx − x·lb_s)/x rounded
+up, so g_s ≤ h_s ≤ h_{s₀} for s ≤ s₀ (by (∗), monotonicity of Ψ, and g_s non-decreasing); (3) a point
+g′ ≥ h_{s₀} with Ψ(g′) − εx − x·lb_{s₀} ≤ x·g′ and c₂g′ < 1. Then for s ≥ s₀, g_s ≤ g′ ⟹ x·g_{s+1} ≤
+Ψ(g′) − εx − x·lb_{s₀} ≤ x·g′ (as G′^{(s)}_1 ≥ G′^{(s₀)}_1 ≥ lb_{s₀}), so g_s ≤ g′ for all s, and Step 5′ gives
+
+> **Theorem B** [proved, given the certificate].** Under Theorem B's hypothesis, with (ε, x) =
+> (27/200, 2), (13/100, 12/5), (1/10, 3) or (1/9, 9/4): P(D_t = ℤ_n, D_{t−1} ≠ ℤ_n) ≤ εⁿ + n·K·x⁻ⁿ with
+> K = c₂g′/(1 − c₂g′) = 0.0270, 0.0461, 0.0115, 0.0068 respectively; so P(D_t = ℤ_n) ≤ t(n+1)x⁻ⁿ.
+> **Theorem R holds for every ε ≤ 27/200 = 0.135** (with x = 2 there; the Corollary's rate is ln 2/2u per unit).
+
+`python3 verifyB2.py 27/200 2 200` etc. and `python3 verifyB2.py scan 200` (`data/verifyB2.txt`; certified on
+the grid up to ε = 0.135; largest x on a 0.05 grid: 4.40 at 0.10, 3.05 at 0.12, 2.00 at 0.135). Rigour: the
+scalar part (h_s, g′, the inequality at g′) is exact rational arithmetic with h rounded up to 2⁻⁴⁰; lb_s is
+float64 at a float ε′ ≤ ε (G′ increases with ε), multiplied by 1 − 10⁻⁶: every operation is a sum or product of
+non-negative numbers, at most ~2·10⁵ roundings deep (s₀ = 200 levels of a dynamic programme over ≤ 205 sites), so
+the relative error is below 3·10⁻¹¹. **[computed]** The recursion G′ itself converges at ε = 0.135
+(G′^{(s)}_1 = 0.04032, 0.04035, 0.04035 at s = 100, 200, 400) and diverges at 0.1375 (G′^{(400)}_1 overflows):
+0.135–0.1375 is the end of this union bound; going further needs a different count, and nothing with Theorem B's
+hypothesis can pass ε_c ≈ 0.2945 (below).
+
 **The ceiling of any such lemma [proved, given the value of p_c].** Independent closures of density ε satisfy the
 hypothesis with equality, and then D_t is the complement of oriented site percolation on the brick lattice (a site
 of row t+1 is reached iff one of its two parents is reached and open), which on a ring of n started full dies in
@@ -137,7 +168,9 @@ everywhere, T ≤ 24–30 on the rows ρ1 ∈ {0, 0.1, 0.9, 1}). Minimum over de
 | at (ρ1, ρ2) | (0.1, 0.6) | (0.5, 0.5) | (0.6, 0.5) | (0.6, 0.5) | (0.6, 0.5) | (0.6, 0.5) | (0.6, 0.6) | (0.6, 0.6) |
 
 At gump's (0.44, 0.42): 0.442, 0.521, 0.606, 0.664, …, 0.835 (T = 1…8). At the four deterministic corners nec = 1
-at every T. From T = 2 on the minimum over densities only grows: the optimal outside empties a 12-cell segment at
+at every T, and at 18 cells too (`data/nec18.txt`: nec = 1 for T ≤ 6 at all four corners; at (1, 0) and (0, 1)
+the outside empties a half from every state within five generations; (1, 0.5) and (0.95, 0.95) give nec ≥ 0.50
+and ≥ 0.86). From T = 2 on the minimum over densities only grows: the optimal outside empties a 12-cell segment at
 about 0.16 per generation (`PROOF.md` §6) while a half needs one or two generations to be refilled.
 
 **ε* at 12 cells** (`python3 game18.py star 4 1 T lo hi iters ρ1 ρ2`; `data/star.txt`): at (0.1, 0.6), T = 1 no
@@ -220,7 +253,8 @@ every density.
   0.33–0.9 against 0.11, are far larger than the rounding).
 - p_c^{site} ≈ 0.7055 is a numerical literature value, not a rigorous bound; the ceiling statement depends on it.
 - Theorem B*'s checks are on the same small rings as `verifyB.py` (n ≤ 7); Steps 4′–5′ are algebra, checked at
-  three points on series truncated at ℓ ≤ 14. No referee has read §3.
+  three points on series truncated at ℓ ≤ 14. Theorem B** rests on `verifyB2.py` (one program; its float part is
+  bounded by an error estimate, not by interval arithmetic). No referee has read §§3–3a.
 - Route 2's first bullet is a sketch, not a written proof.
 - No stepper here was compared with `reference/oracle.py`: the object is the dice surrogate; its kernel comes from
   `rigour/geom.py` (the referee rebuilt the tube's neighbour lists from `oracle.offsets` and found them identical).

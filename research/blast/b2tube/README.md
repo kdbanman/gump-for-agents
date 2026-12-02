@@ -31,8 +31,12 @@ satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9*
 10. **[proved; checked exactly on small rings] Theorem B*:** Theorem B with the eroded-set constraint kept in the
    count; condition x(1 − εx) − (1 + εx + ε²x²) ≥ 2(εx)^{3/2}x^{1/2}, solvable iff ε ≤ 1/9 (equality at x = 9/4);
    x(0.09) = 4.53 (was 2.78). Hence Theorem R holds for ε ≤ 1/9. `python3 verifyBstar.py` (2 min,
-   `data/verifyBstar.txt`, `ALL CHECKS PASSED`). The predecessor's worst measured failure at u = 12, 0.103 ± 0.007
-   (which the referee noted refutes S at u = 12 under φ⁻⁵), is below 1/9.
+   `data/verifyBstar.txt`, `ALL CHECKS PASSED`). **[proved with a computer certificate] Theorem B**:** the same
+   count, with the length-1 words removed exactly and a finite lower bound on G′^{(s)}_1, certifies ε ≤ 27/200 =
+   0.135 (x = 2; ε = 0.12: x = 3.05); the count diverges at 0.1375. `python3 verifyB2.py scan 200`,
+   `python3 verifyB2.py 27/200 2 200` (`data/verifyB2.txt`). So **Theorem R holds for ε ≤ 0.135**. The
+   predecessor's worst measured failure at u = 12, 0.103 ± 0.007 (which the referee noted refutes S at u = 12
+   under φ⁻⁵), is below it.
 11. **[proved given the literature value p_c^site ≈ 0.7055] The ceiling of the method:** no lemma with Theorem B's
    hypothesis can work above ε ≈ 0.2945 (independent closures are subcritical there); 12-cell blocks are excluded
    for every such lemma.
@@ -97,8 +101,8 @@ satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9*
 
 ## State and next steps (for a successor with only the repository)
 
-- **What remains between the reduction and the theorem:** S(u, T, H, ε) with ε ≤ 1/9 (Theorem B*), for one
-  (u, T, H), at any coin density. Then Theorem R* gives ln τ ≥ (ln x(ε)/2u)·L − 3 ln L − C.
+- **What remains between the reduction and the theorem:** S(u, T, H, ε) with ε ≤ 0.135 (Theorem B**), for one
+  (u, T, H), at any coin density. Then Theorem R gives ln τ ≥ (ln x(ε)/2u)·L − 3 ln L − C.
 - **Exact games cannot supply it** (results 7–8): at 12 and 18 cells no good set exists even at ε = 0.7, at every
   density tried; the defect is geometric (5 of the 6 or 9 cells of a half touch the outside) and holds at all
   densities. The measured block size where S might hold is u ≈ 12–16 (72–96 cells; result 3), against heuristic
@@ -131,7 +135,8 @@ G2 wrong, G3 not scorable, G4 right for T ≤ 8. 1 of 3.
 `train.py` + `policies.npz` (one-sided optimal players); `blockmc.py`, `blockmc2.py`, `sim.py` (Monte Carlo);
 `onestep.py` (route-1 probe); `data/` (raw outputs). Second part: `PROOF2.md`; `game2.py` (the game at any
 densities and tube, numpy; `scan`, `H`), `gamec.c` + `game18.py` (the same in C, up to 21–24 cells; `check`, `nec`,
-`star`), `certify.py` (integer upper bounds for any densities and H; `--brute`), `verifyBstar.py` (Theorem B*).
+`star`), `certify.py` (integer upper bounds for any densities and H; `--brute`), `verifyBstar.py` (Theorem B*),
+`verifyB2.py` (Theorem B**).
 
 ## Not checked
 
