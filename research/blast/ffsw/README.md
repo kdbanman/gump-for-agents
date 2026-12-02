@@ -453,7 +453,10 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 UTC): the predecessor's queue (PID 27891, `research/scratch/blast/ffsw/queue_final.sh`, one job at a time, outputs in
 `research/scratch/blast/ffsw/out/`; the commitment tables, the loop² 9 tubes and the death movies are done and folded
 into Results 5, 8, 9): the splitting rows of the 96- and 108-cell tubes (`ffsphi_1_17_32_L5_s41_phi9.txt`,
-`ffsphi_1_16_36_L5_s42_phi10.txt`, forecast 17).
+`ffsphi_1_16_36_L5_s42_phi10.txt`, forecast 17). After it, a detached shell runs one at a time (log
+`research/scratch/blast/ffsw/out2/chain2.log`; outputs in `out2/`): `ffsw 1 4 21 cpath 221 4000000 5 0.40564,0.43454
+1000 …` (the coins under 1,000 death paths; forecast 30), `qperturb.py` on the 84-cell tube (forecast 33), and the
+96-cell splitting row again, seed 51, twelve replications (forecast 32).
 
 **Stopped at 06:00 UTC on the PI's order** (machine at load 24): the 96-cell q-paths, after about 7 minutes of its
 basin run (nothing kept). A detached shell reruns it from 07:00 UTC, when the PI allows two processes
