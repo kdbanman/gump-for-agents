@@ -1,0 +1,2 @@
+slab (1,4),(0,15) vs ofTorus 1 4 15 4: 180 real cells compared, 0 neighbour lists differ
+slab (1,4),(0,21) vs ofTorus 1 4 21 4: 252 real cells compared, 0 neighbour lists differ
