@@ -1,0 +1,51 @@
+L=3 t=2: 7 sequences, 1 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 3:1/1
+PASS
+L=3 t=3: 49 sequences, 1 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 3:1/1
+PASS
+L=3 t=4: 343 sequences, 1 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 3:1/1
+PASS
+L=4 t=2: 15 sequences, 5 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 4:1/1 6:4/4
+PASS
+L=4 t=3: 193 sequences, 17 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 4:1/1 6:4/4 8:12/20
+PASS
+L=4 t=4: 2447 sequences, 53 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 4:1/1 6:4/4 8:12/20 10:36/116
+PASS
+L=4 t=5: 30977 sequences, 161 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 4:1/1 6:4/4 8:12/20 10:36/116 12:108/676
+PASS
+L=5 t=2: 31 sequences, 11 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 5:1/1 7:10/10
+PASS
+L=5 t=3: 761 sequences, 71 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 5:1/1 7:10/10 9:60/75
+PASS
+L=5 t=4: 18151 sequences, 421 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 5:1/1 7:10/10 9:60/75 11:350/615
+PASS
+L=6 t=2: 63 sequences, 19 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 6:1/1 8:18/18
+PASS
+L=6 t=3: 2961 sequences, 181 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 6:1/1 8:18/18 10:162/180
+PASS
+L=6 t=4: 133935 sequences, 1531 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 6:1/1 8:18/18 10:162/180 12:1350/1806
+PASS
+L=7 t=2: 127 sequences, 29 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 7:1/1 9:28/28
+PASS
+L=7 t=3: 11369 sequences, 365 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 7:1/1 9:28/28 11:336/357
+PASS
+L=8 t=2: 255 sequences, 45 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 8:1/1 10:40/40 12:4/8
+PASS
+L=8 t=3: 43457 sequences, 761 distinct S; Lemma 2 / encoding violations: 0; k with N_t(k) > R_t(k): []
+   k: 8:1/1 10:40/40 12:612/640 14:96/264 16:12/288
+PASS

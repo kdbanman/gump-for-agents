@@ -12,3 +12,7 @@ line L=6 H=12: in-vessel neighbours [[1, 5], [2, 0], [3, 1], [4, 2], [5, 3], [0,
 PASS
 line L=8 H=16: in-vessel neighbours [[1, 7], [2, 0], [3, 1], [4, 2], [5, 3], [6, 4], [7, 5], [0, 6]]
   distinct cells beneath 24 (of 24); on the vessel: 0; shared by two vessel cells: []
+  line L=8 sample: 76800 one-step comparisons, mismatches 0
+PASS
+row L=8 H=8: in-vessel neighbours [[1, 7], [0, 2], [3, 1], [2, 4], [5, 3], [4, 6], [7, 5], [6, 0]]
+  distinct cells beneath 20 (of 24); on the vessel: 0; shared by two vessel cells: [(0, 7), (1, 2), (3, 4), (5, 6)]
