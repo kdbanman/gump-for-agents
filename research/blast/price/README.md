@@ -113,7 +113,15 @@ follows ("The predecessor's account"), its numbers unchanged.
   tube's law loses worth with length (L_108 of the 84-cell tube law 22.306 against gump's 22.156), the opposite of the
   hull's drift. So the sweep price, if right, is in how a tube's law changes with its length (bands can start
   anywhere: an entropy the population chain carried at equal density does not hold), not in the roots of one law.
-  Rule P on the 108-cell tube: block 15, pending.
+  Rule P on the tube (block 15): Pt84 = 17.056 (−0.262), Pt108 = 21.622 ((1,16),(0,36), 1,500,000 generations of
+  living rows; gump 22.1557: −0.534), slope 0.1903 against 0.2016 (forecasts 66, 67 false; below the wide faces'
+  0.2022, true). The tube's ramp falls with length: Σ_{x≥0.25} θ/A = 0.1076 (84) and 0.0995 (108), θ lower by 0.02–0.03
+  at x = 0.27–0.5 (`eqd`-style comparison in `fx.py`'s `roots`); the wide wrapped ramp falls more slowly (0.1146,
+  0.1095), the hull's not at all (0.0914, 0.0912). **[measured]** So the three vessels order by how fast the living
+  state's restoring pull weakens with size: tube > wide wrapped > hull ≈ 0, the order of their slopes reversed
+  (0.2016 < 0.2087 < 0.2166). **[conjectured]** That weakening is where the sweep shows in the population chain:
+  localized descents of the living state (a stretch emptying while the rest stays alive) whose number grows with the
+  length or area, which the chain at equal density cannot carry from one size to the next.
 
 ## The brief's framing: "the exponent is the exponent of how deep a fall goes" (successor) [measured]
 
@@ -148,7 +156,7 @@ down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055)
 (|0.0111 − 0.0079| = 0.0032); 55 true (+0.024 over 6 ≤ p ≤ 10; rows 6, 7 below 2,000 counts, read from rule P's rows); 56 false (rows reach p = 16), **true** (+0.009 at x = 0.15–0.19); 60 **true** (23.214, −0.126), true.
 Block 12: 57 false (θ of the tube above the wide face's, +0.04 to +0.05 at 0.12 ≤ x ≤ 0.24), 58 false, 59 false
 (0.2121), false. Block 15: 65 false (Pt84 = 17.056, −0.262), true; the formula's tube discount at 84 cells, Pt84 − Pw84 = −0.194, against
-gump's 17.3175 − 17.5387 = −0.221 (not forecast). 66, 67 pending.
+gump's 17.3175 − 17.5387 = −0.221 (not forecast). 66 false (21.622, −0.534); 67 false (0.1903, −0.0113), true.
 Block 14: 62 **true** (V = 0.2109 for seed 13003, 0.2125 for 13002), **true** (+0.011 against +0.014); 63 **true**
 (0.2091 against 0.2074); 64 false (0.0018 against 0.0051).
 Block 13: 61 is a forecast for a future 135-cell measurement (none here).
