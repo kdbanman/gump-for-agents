@@ -133,7 +133,7 @@ def rate_bounds(name):
     return m.group(1), m.group(2)
 
 
-def instance(tag, skin, A, M, F, chain, klexpr, q_hkl, rate_name, rate_thm, C, N, a, rate_clause):
+def instance(tag, skin, A, M, F, chain, klexpr, q_hkl, qpred, rate_name, rate_thm, C, N, a, rate_clause):
     """Lean text for one skin."""
     cl, dn = bitmask(a['C']), bitmask(a['dn'])
     r = packed(a['r'])
@@ -182,6 +182,7 @@ theorem {tag}_unique :
     ∃ μ lam, ({chain}).IsDominantQSD μ lam ∧ 0 < lam ∧
       ∀ ν l, ({chain}).IsQSD ν l → 0 < l → ν = μ ∧ l = lam := by
   {q_hkl}
+  haveI : Nonempty {{x : Fin (2 ^ ({skin}).A) // {qpred}}} := ⟨u⟩
   have hoc := data.oneClass_of {klexpr} ({chain}) (fun _ _ => rfl) hkl tab {clf} {dnf}
     {pkf("RK")} {pkf("DT")} {pkf("DF")} {pkf("PR")} {pkf("NT")} {pkf("NF")} u hu
     (by rw [hA, hM]; exact {tag}_pair) (by rw [hA, hM]; exact {tag}_tree)
@@ -199,14 +200,6 @@ theorem {tag}_unique_lambda : ∀ ν l, ({chain}).IsQSD ν l → 0 < l → ({lo}
   exact ⟨({rate_clause} μ lam hd).1, ({rate_clause} μ lam hd).2.1⟩
 '''
     return out
-
-
-def face_q(tag, skin, A, F):
-    return f'''have hkl : ∀ x : Fin (2 ^ ({skin}).A), (x : ℕ) % 2 ^ {F} ≠ 0 ↔ ((x : ℕ) % 2 ^ {F} == 0) = false := by
-    intro x; simp
-  have hu' : {{x : Fin (2 ^ ({skin}).A) // (x : ℕ) % 2 ^ {F} ≠ 0}} := ⟨⟨{{U}}, by rw [hA]; norm_num⟩, by norm_num⟩
-  set u := hu'
-  have hu : Nat.testBit CL u.1 = true := {tag}.hu'''
 
 
 def main():
@@ -235,7 +228,7 @@ def main():
                  f'    intro x; simp\n'
                  f'  set u : {{x : Fin (2 ^ ({skin}).A) // (x : ℕ) % 2 ^ {F} ≠ 0}} :=\n'
                  f'    ⟨⟨{a["u"]}, by rw [hA]; norm_num⟩, by norm_num⟩')
-            body += instance(tag, skin, A, M, F, chain, klexpr, q, name, f'{low}_rate',
+            body += instance(tag, skin, A, M, F, chain, klexpr, q, f'(x : ℕ) % 2 ^ {F} ≠ 0', name, f'{low}_rate',
                              '[' + ', '.join('true' if b else 'false' for b in C) + ']',
                              '[' + ', '.join(sc.lean_mt(e) for e in N) + ']', a, f'{low}_rate.2.1')
             imports += f'import GumpMath.Skin{name}\n'
@@ -252,13 +245,16 @@ def main():
               f'upstream {a["nup"]}, max rank {max(a["r"].values())}, root {a["u"]}')
         skin = 'ofTorus 1 0 1 4'
         kl = '(fun x => x % 2 ^ 3 == 0 || decide (x % 2 ^ 12 < 2 ^ 3))'
-        chain = f'({skin}).killedBy bias {kl} bias_nonneg bias_le_one'
-        q = (f'have hkl : ∀ x : Fin (2 ^ ({skin}).A), {kl} x = false ↔ {kl} x = false := fun _ => Iff.rfl\n'
-             f'  set u : {{x : Fin (2 ^ ({skin}).A) // {kl} x = false}} :=\n'
-             f'    ⟨⟨{a["u"]}, by rw [hA]; norm_num⟩, by decide⟩')
-        body = instance('torus1014FwU', skin, A, M, F, chain, kl, q, 'Torus1014Fw', 'torus1014Fw_rate',
+        fw = f'({skin}).fwKill 3 d111 (1 - 2 * 4)'
+        chain = f'({skin}).killedBy bias ({fw}) bias_nonneg bias_le_one'
+        q = (f'have hkl : ∀ x : Fin (2 ^ ({skin}).A), ({fw}) x = false ↔ {kl} x = false := fun x => by\n'
+             f'    rw [Torus1014FwData.kl_eq]\n'
+             f'  set u : {{x : Fin (2 ^ ({skin}).A) // ({fw}) x = false}} :=\n'
+             f'    ⟨⟨{a["u"]}, by rw [hA]; norm_num⟩, by rw [Torus1014FwData.kl_eq]; decide⟩')
+        body = instance('torus1014FwU', skin, A, M, F, chain, kl, q, f'({fw}) x = false', 'Torus1014Fw',
+                        'torus1014Fw_rate',
                         '[' + ', '.join('true' if b else 'false' for b in C) + ']',
-                        '[' + ', '.join(sc.lean_mt(e) for e in N) + ']', a, 'torus1014Fw_rate_cheap')
+                        '[' + ', '.join(sc.lean_mt(e) for e in N) + ']', a, 'torus1014Fw_rate.2.1')
         imports = 'import GumpMath.SkinTorus1014Fw\n'
         fname = 'SkinTorus1014FwUnique'
         what = ('the firewall chain of `ofTorus 1 0 1 4` (killed when the face is dead or the band is dead; stated with '

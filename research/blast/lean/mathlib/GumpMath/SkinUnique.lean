@@ -24,8 +24,7 @@ For a skin chain killed on entering `kl` (`SkinKill.lean`), `Data.oneOK` checks,
 of C at a root u (each state of C has a coin pattern that leads to a state of C closer to u, and a state of C
 closer to u that leads to it): `Data.oneClass_of` turns the check into `OneClass`.
 -/
-import GumpMath.SkinKill
-import GumpMath.SkinRate
+import GumpMath.SkinKillCert
 import GumpMath.ChainInst
 
 set_option linter.unusedSectionVars false
