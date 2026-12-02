@@ -31,7 +31,10 @@ follows ("The predecessor's account"), its numbers unchanged.
    longer: the rule unchanged; P108c frozen in block 13)**: P84' = 17.997 (−0.144; `fx.py pred 11 b13 11`), P108c =
    **23.214 (−0.126; forecast 60 true)**, slope **0.2174 against 0.2166 (+0.0008)**. The short runs' living rows were
    0.01 low in θ at x = 0.2–0.25. So the rule's deficit is a steady −0.13 to −0.14 per size step (two steps from 63
-   cells: 23.038, −0.30), and **the slope comes out to 0.001**; the level is low by one step's drift.
+   cells: 23.038, −0.30), and **the slope comes out to 0.001**; the level is low by one step's drift. With the
+   calibration P63 = 13.507 (from 45 cells, p_c = 11; seen before block 10) and P45 = 9.637 (from 30) the rule's
+   slopes are 0.2150, 0.2138, 0.2174 against gump's 0.2119, 0.2147, 0.2166 (45→63, 63→84, 84→108): within 0.003
+   everywhere, the first step (from the all-rim 30-cell face) the worst.
 4. **The drift [measured]: only the thin rows still move.** At equal density θ(x) has converged by 63 cells for
    x ≥ 0.2 (63 → 84 → 108 within ± 0.005). Thin rows rise by +0.03 per row (45 → 63) and **+0.014 (63 → 84, x = 0.07–0.12;
    forecast 51 true)**; the small rows too (q(5) = 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84). The thin part of Σθ/A:
