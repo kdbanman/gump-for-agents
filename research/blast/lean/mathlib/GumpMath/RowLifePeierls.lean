@@ -511,6 +511,215 @@ theorem prodTerms_parents (ε : ℝ) : ∀ Γ : List (ZMod L × ℕ), (∀ γ �
 
 end Ring
 
+/-! ### The chain: one generation, then induction over time -/
+
+theorem ind_and (p q : Prop) : ind p * ind q = ind (p ∧ q) := by
+  unfold ind; by_cases hp : p <;> by_cases hq : q <;> simp [hp, hq]
+
+theorem prod_ind {α : Type*} (p : α → Prop) : ∀ Γ : List α,
+    (Γ.map (fun γ => ind (p γ))).prod = ind (∀ γ ∈ Γ, p γ)
+  | [] => by simp [ind_pos]
+  | γ :: Γ => by
+      rw [List.map_cons, List.prod_cons, prod_ind p Γ, ind_and]
+      congr 1; simp
+
+section Chain
+variable {σ : Type*} [Fintype σ] [DecidableEq σ] (live : σ → ZMod L → Bool)
+
+/-- The sites of the arc γ that are outside `inE y`. -/
+noncomputable def Sγ (y : σ) (γ : ZMod L × ℕ) : Finset (ZMod L) := by
+  classical exact ((range γ.2).filter (fun k => ¬ inE live y (γ.1 + k))).image (fun k => γ.1 + (k : ZMod L))
+
+noncomputable def SΓ (y : σ) : List (ZMod L × ℕ) → Finset (ZMod L)
+  | [] => ∅
+  | γ :: Γ => by classical exact Sγ live y γ ∪ SΓ y Γ
+
+theorem mem_SΓ {y : σ} {i : ZMod L} : ∀ {Γ : List (ZMod L × ℕ)}, i ∈ SΓ live y Γ →
+    ∃ γ ∈ Γ, ∃ k : ℕ, k < γ.2 ∧ i = γ.1 + (k : ZMod L) ∧ ¬ inE live y i
+  | [], h => by simp [SΓ] at h
+  | γ :: Γ, h => by
+      classical
+      simp only [SΓ, Finset.mem_union] at h
+      rcases h with h | h
+      · simp only [Sγ, Finset.mem_image, Finset.mem_filter, Finset.mem_range] at h
+        obtain ⟨k, ⟨hk, hE⟩, rfl⟩ := h
+        exact ⟨γ, List.mem_cons_self, k, hk, rfl, hE⟩
+      · obtain ⟨γ', h', k, hk, he, hE⟩ := mem_SΓ h
+        exact ⟨γ', List.mem_cons_of_mem _ h', k, hk, he, hE⟩
+
+theorem card_Sγ (y : σ) (γ : ZMod L × ℕ) (hγ : γ.2 < L) : (Sγ live y γ).card = cnt live y γ.1 γ.2 := by
+  classical
+  unfold Sγ cnt
+  rw [card_image_of_injOn, card_filter]
+  · refine sum_congr rfl fun k _ => by split_ifs <;> simp_all
+  · intro k hk k' hk' he
+    simp only [coe_filter, Set.mem_setOf_eq, mem_range] at hk hk'
+    have : ((k : ℕ) : ZMod L) = ((k' : ℕ) : ZMod L) := by simpa using he
+    rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at this
+    exact this
+
+theorem card_SΓ (y : σ) : ∀ Γ : List (ZMod L × ℕ), (∀ γ ∈ Γ, γ.2 < L) → Γ.Pairwise disj →
+    (SΓ live y Γ).card = (Γ.map (fun γ => cnt live y γ.1 γ.2)).sum
+  | [], _, _ => by simp [SΓ]
+  | γ :: Γ, hL, hP => by
+      classical
+      have hP' := List.pairwise_cons.mp hP
+      simp only [SΓ, List.map_cons, List.sum_cons]
+      rw [card_union_of_disjoint, card_Sγ live y γ (hL γ List.mem_cons_self),
+        card_SΓ y Γ (fun γ' h => hL γ' (List.mem_cons_of_mem _ h)) hP'.2]
+      rw [Finset.disjoint_left]
+      intro i hi hi'
+      simp only [Sγ, Finset.mem_image, Finset.mem_filter, Finset.mem_range] at hi
+      obtain ⟨k, ⟨hk, -⟩, rfl⟩ := hi
+      obtain ⟨γ', hγ', k', hk', he, -⟩ := mem_SΓ live hi'
+      exact hP'.1 γ' hγ' k hk k' hk' he
+
+variable (P : Matrix σ σ ℝ)
+
+/-- **One generation from a fixed state y.** For pairwise disjoint arcs of length < L: the probability that all
+of them are maximal gaps next is at most the product of their shape sums in y. -/
+theorem one_step {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hP0 : ∀ x y, 0 ≤ P x y)
+    (hD : ∀ y x, P y x ≠ 0 → ∀ i, inE live y i → dry live x i)
+    (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) →
+      ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card)
+    (y : σ) (Γ : List (ZMod L × ℕ)) (hlen : ∀ γ ∈ Γ, γ.2 < L) (hdisj : Γ.Pairwise disj) :
+    ∑ x, P y x * (Γ.map (fun γ => ind (maxgap live x γ.1 γ.2))).prod ≤
+      (Γ.map (fun γ => evalS live y (shapesF ε γ.2 γ.1 γ.2))).prod := by
+  have hR : 0 ≤ (Γ.map (fun γ => evalS live y (shapesF ε γ.2 γ.1 γ.2))).prod :=
+    List.prod_nonneg fun a ha => by
+      simp only [List.mem_map] at ha; obtain ⟨γ, _, rfl⟩ := ha; exact evalS_nonneg live hε y _ _ _
+  by_cases hposs : ∃ x, P y x ≠ 0 ∧ ∀ γ ∈ Γ, maxgap live x γ.1 γ.2
+  · obtain ⟨x₁, hx₁, hall⟩ := hposs
+    have hbd : ∀ γ ∈ Γ, ¬ inE live y (γ.1 - 1) ∧ ¬ inE live y (γ.1 + γ.2) := fun γ hγ =>
+      ⟨fun h => (hall γ hγ).2.2.2.1 (hD y x₁ hx₁ _ h), fun h => (hall γ hγ).2.2.2.2 (hD y x₁ hx₁ _ h)⟩
+    set S := SΓ live y Γ
+    have h1 : ∑ x, P y x * (Γ.map (fun γ => ind (maxgap live x γ.1 γ.2))).prod ≤
+        ∑ x, P y x * ind (∀ i ∈ S, dry live x i) := by
+      refine sum_le_sum fun x _ => mul_le_mul_of_nonneg_left ?_ (hP0 y x)
+      rw [prod_ind]
+      by_cases hm : ∀ γ ∈ Γ, maxgap live x γ.1 γ.2
+      · rw [ind_pos hm, ind_pos]
+        intro i hi
+        obtain ⟨γ, hγ, k, hk, rfl, -⟩ := mem_SΓ live hi
+        exact (hm γ hγ).2.2.1 k hk
+      · rw [ind_neg hm]; exact ind_nonneg _
+    have h2 := hH y S (fun i hi => by obtain ⟨_, _, _, _, _, h⟩ := mem_SΓ live hi; exact h)
+    rw [card_SΓ live y Γ hlen hdisj] at h2
+    refine h1.trans (h2.trans ?_)
+    clear h1 h2 hall hx₁ hR
+    induction Γ with
+    | nil => simp
+    | cons γ Γ ih =>
+      have hP' := List.pairwise_cons.mp hdisj
+      simp only [List.map_cons, List.sum_cons, List.prod_cons, pow_add]
+      refine mul_le_mul (pal live hε y γ.2 γ.1 γ.2 le_rfl (hlen γ List.mem_cons_self)
+          (hbd γ List.mem_cons_self).1 (hbd γ List.mem_cons_self).2)
+        (ih (fun γ' h => hlen γ' (List.mem_cons_of_mem _ h)) hP'.2
+          (fun γ' h => hbd γ' (List.mem_cons_of_mem _ h)))
+        (pow_nonneg hε _) (evalS_nonneg live hε y _ _ _)
+  · push Not at hposs
+    refine le_trans (le_of_eq (sum_eq_zero fun x _ => ?_)) hR
+    by_cases hx : P y x = 0
+    · rw [hx, zero_mul]
+    · obtain ⟨γ, hγ, hn⟩ := hposs x hx
+      rw [prod_ind, ind_neg (fun h => hn (h γ hγ)), mul_zero]
+
+/-- The induction hypothesis: under π, a list of distinct arcs are all maximal gaps with probability at most the
+product of their weights. -/
+def Bound (π : σ → ℝ) (W : ℕ → ℝ) : Prop :=
+  ∀ Γ : List (ZMod L × ℕ), Γ.Nodup →
+    ∑ y, π y * (Γ.map (fun γ => ind (maxgap live y γ.1 γ.2))).prod ≤ (Γ.map (fun γ => W γ.2)).prod
+
+theorem sum_list_comm (π : σ → ℝ) (g : σ → Term L → ℝ) : ∀ ts : List (Term L),
+    ∑ y, π y * (ts.map (g y)).sum = (ts.map (fun t => ∑ y, π y * g y t)).sum
+  | [] => by simp
+  | t :: ts => by
+      simp only [List.map_cons, List.sum_cons, mul_add, sum_add_distrib]
+      rw [sum_list_comm π g ts]
+
+/-- Applying the induction hypothesis term by term. -/
+theorem expect_le {π : σ → ℝ} {W : ℕ → ℝ} (hπ : Bound live π W) (ts : List (Term L))
+    (hc : ∀ t ∈ ts, 0 ≤ t.1) (hpar : ∀ t ∈ ts, (t.2.map Prod.fst).Nodup) :
+    ∑ y, π y * evalS live y ts ≤ bndS W ts := by
+  unfold evalS
+  rw [sum_list_comm, bndS]
+  refine List.sum_le_sum fun t ht => ?_
+  simp only [evalT, bndT]
+  have hnd : (t.2.map (fun q => (q.1 - 1, q.2 + 2))).Nodup := by
+    refine List.Nodup.map (fun q q' he => ?_) (List.Nodup.of_map _ (hpar t ht))
+    simp only [Prod.mk.injEq, sub_left_inj, Nat.add_right_cancel_iff] at he
+    exact Prod.ext he.1 he.2
+  have := hπ _ hnd
+  simp only [List.map_map, Function.comp_def] at this
+  calc ∑ y, π y * (t.1 * (t.2.map (fun q => ind (maxgap live y (q.1 - 1) (q.2 + 2)))).prod)
+      = t.1 * ∑ y, π y * (t.2.map (fun q => ind (maxgap live y (q.1 - 1) (q.2 + 2)))).prod := by
+        rw [mul_sum]; refine sum_congr rfl fun y _ => by ring
+    _ ≤ t.1 * (t.2.map (fun q => W (q.2 + 2))).prod := mul_le_mul_of_nonneg_left this (hc t ht)
+
+theorem pow_entry_nonneg (hP0 : ∀ x y, 0 ≤ P x y) : ∀ s x y, 0 ≤ (P ^ s) x y
+  | 0, x, y => by rw [pow_zero, Matrix.one_apply]; split <;> norm_num
+  | s + 1, x, y => by
+      rw [pow_succ, Matrix.mul_apply]
+      exact sum_nonneg fun z _ => mul_nonneg (pow_entry_nonneg hP0 s x z) (hP0 z y)
+
+/-- **The Peierls bound for families of gaps, at every time** (the paper's Lemma 2, Lemma 3 below the root and the
+weights W_d, as an induction over time): from a state x₀ with every site alive, for every s and every list Γ of
+distinct arcs, P(every arc of Γ is a maximal gap at time s) ≤ Π_{γ ∈ Γ} W_s(|γ|). -/
+theorem bound_all {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hP0 : ∀ x y, 0 ≤ P x y)
+    (hD : ∀ y x, P y x ≠ 0 → ∀ i, inE live y i → dry live x i)
+    (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) →
+      ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card)
+    (x₀ : σ) (hx₀ : ∀ i, live x₀ i = true) : ∀ s, Bound live (fun y => (P ^ s) x₀ y) (Wseq ε s)
+  | 0 => by
+      intro Γ _
+      simp only [pow_zero, Matrix.one_apply]
+      rw [sum_eq_single x₀ (fun y _ hy => by simp [Ne.symm hy]) (by simp), if_pos rfl, one_mul]
+      cases Γ with
+      | nil => simp
+      | cons γ Γ =>
+        rw [List.map_cons, List.prod_cons, ind_neg]
+        · simp [Wseq]
+        · intro h
+          have := h.2.2.1 0 h.1
+          simp [dry, hx₀] at this
+  | s + 1 => by
+      intro Γ hnd
+      have ih := bound_all hε hε1 hP0 hD hH x₀ hx₀ s
+      have hR : 0 ≤ (Γ.map (fun γ => Wseq ε (s + 1) γ.2)).prod :=
+        List.prod_nonneg fun a ha => by
+          simp only [List.mem_map] at ha; obtain ⟨γ, _, rfl⟩ := ha; exact Wseq_nonneg hε _ _
+      have hexp : ∑ x, (P ^ (s + 1)) x₀ x * (Γ.map (fun γ => ind (maxgap live x γ.1 γ.2))).prod =
+          ∑ y, (P ^ s) x₀ y * ∑ x, P y x * (Γ.map (fun γ => ind (maxgap live x γ.1 γ.2))).prod := by
+        simp only [pow_succ, Matrix.mul_apply, sum_mul, mul_sum]
+        rw [sum_comm]
+        refine sum_congr rfl fun y _ => sum_congr rfl fun x _ => by ring
+      show ∑ x, (P ^ (s + 1)) x₀ x * (Γ.map (fun γ => ind (maxgap live x γ.1 γ.2))).prod ≤ _
+      by_cases hgood : (∀ γ ∈ Γ, γ.2 < L) ∧ Γ.Pairwise disj
+      · rw [hexp]
+        calc ∑ y, (P ^ s) x₀ y * ∑ x, P y x * (Γ.map (fun γ => ind (maxgap live x γ.1 γ.2))).prod
+            ≤ ∑ y, (P ^ s) x₀ y * evalS live y (prodTerms (Γ.map (fun γ => shapesF ε γ.2 γ.1 γ.2))) := by
+              refine sum_le_sum fun y _ => mul_le_mul_of_nonneg_left ?_ (pow_entry_nonneg P hP0 s x₀ y)
+              rw [evalS_prodTerms, List.map_map]
+              exact one_step live P hε hε1 hP0 hD hH y Γ hgood.1 hgood.2
+          _ ≤ bndS (Wseq ε s) (prodTerms (Γ.map (fun γ => shapesF ε γ.2 γ.1 γ.2))) :=
+              expect_le live ih _ (prodTerms_coef hε Γ)
+                (fun t ht => (prodTerms_parents ε Γ hgood.1 hgood.2 t ht).2)
+          _ = (Γ.map (fun γ => Wseq ε (s + 1) γ.2)).prod := by
+              rw [bndS_prodTerms, List.map_map]
+              congr 1; refine List.map_congr_left fun γ _ => ?_
+              simp only [Function.comp_apply, bndS_shapes, Wseq]
+      · refine le_trans (le_of_eq (sum_eq_zero fun x _ => ?_)) hR
+        rw [prod_ind, ind_neg, mul_zero]
+        intro hall
+        apply hgood
+        refine ⟨fun γ hγ => (hall γ hγ).2.1, ?_⟩
+        refine List.Pairwise.imp_of_mem ?_ (List.nodup_iff_pairwise_ne.mp hnd)
+        intro γ γ' hγ hγ' hne k hk k' hk' he
+        obtain ⟨h1, h2⟩ := maxgap_overlap live (hall γ hγ) (hall γ' hγ') hk hk' he
+        exact hne (Prod.ext h1 h2)
+
+end Chain
+
 end Peierls
 end RowLife
 end Gump
