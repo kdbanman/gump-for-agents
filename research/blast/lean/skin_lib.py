@@ -6,9 +6,9 @@ the floating-point numbers the Lean theorems are compared with. Nothing here is 
 checks every table against the definition (`Skin.Data.tabOK`), which is `Gump.step` on the configuration of
 the real cells and the coins.
 
-  wrapped(H, K, D, d)   the skin under the wrapped face with period lattice (H,K),(0,D): real cells are the
+  wrapped(H, K, D, d)   (`Skin.ofTorus`) the skin under the wrapped face with period lattice (H,K),(0,D): real cells are the
                         layers x+y+z = 1, -1, ..., 3-2d (3HD cells each), coins the next two layers
-  hull(R, d)            the skin under the face x+y+z = R of the octahedron |x|+|y|+|z| <= R: real cells the
+  hull(R, d)            (`Skin.ofHull`) the skin under the face x+y+z = R of the octahedron |x|+|y|+|z| <= R: real cells the
                         cells of the hull with R-2(d-1) <= x+y+z <= R, coins those with x+y+z = R-2d, R-2d-2
 A state is a bit mask over the real cells in order; a coin pattern a bit mask over the coin cells in order.
 """
@@ -59,7 +59,7 @@ def coord_b(p):
 
 
 def wrapped(H, K, D, d):
-    """real cells, coin cells, red: mirror of `Gump.Skin.wrapped H K D d`."""
+    """real cells, coin cells, red: mirror of `Gump.Skin.ofTorus H K D d`."""
     def layer(j):
         return [(p[0] - 2 * j, p[1], p[2]) for a in range(H) for b in range(D) for o in range(3)
                 for p in [ab_cell(o, a, b)]]
@@ -76,12 +76,16 @@ def wrapped(H, K, D, d):
 
 
 def hull(R, d):
-    """mirror of `Gump.Skin.hull R d`: cells in the order x, then y, then z, each from -R to R."""
+    """mirror of `Gump.Skin.ofHull R d`: layer by layer from the face down, each layer in the order x, then y,
+    then z (each from -R to R)."""
     rng = range(-R, R + 1)
     oct_cells = [(x, y, z) for x in rng for y in rng for z in rng
                  if is_cell((x, y, z)) and abs(x) + abs(y) + abs(z) <= R]
-    real = [p for p in oct_cells if R - 2 * (d - 1) <= p[0] + p[1] + p[2]]
-    coin = [p for p in oct_cells if p[0] + p[1] + p[2] in (R - 2 * d, R - 2 * d - 2)]
+
+    def layer(j):
+        return [p for p in oct_cells if p[0] + p[1] + p[2] == R - 2 * j]
+    real = [p for j in range(d) for p in layer(j)]
+    coin = layer(d) + layer(d + 1)
     return real, coin, (lambda q: q)
 
 
