@@ -116,7 +116,9 @@ touched; `slab_rows.sh`, outputs `slab_diag_*.txt`) counts lanes whose layers 0�
 At L = 4 all 22 settled lanes have layers 1–3 dead (the firewall: from then on the face runs alone and never
 dies); in the gump row s7002 only 5 of the 75 do, the others are standing ash in layers 0–3 above deeper layers
 (rerun with the band test, same numbers). In a skin row a frozen lane never ends, so the reported τ grows with the
-run's length; in a gump row it ends only
+run's length: the L = 4 row's own command at 250,000, 500,000, 1,000,000 and 2,000,000 generations reports ln τ =
+9.3303, 9.3392, 9.3554, 9.3802 with 6, 11, 22, 45 frozen lanes at the end, while with the face guard it gives
+9.3220, 9.3267, 9.3322, 9.3330 (`slab_runlength.out`); in a gump row it ends only
 when the other face dies. Without the settled exposure the 45-cell Δ ln τ (skin − gump, both corrected) are L = 3:
 +0.235, L = 4: **+0.065**, L = 5: +0.020, against the reported +0.150, +0.003, −0.016; with the face guard the hull
 rows use (`nzd.c`'s `settled()`, last column): +0.245, **+0.075**, +0.025; correcting only the skin rows gives
