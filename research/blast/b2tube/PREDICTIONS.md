@@ -69,3 +69,6 @@ PROOF.md §6; worst re-measured with 2000 fresh replicas).
   T = 6, 8, 11, 14, 18, 24, 32: below 0.5 at T = 14 and 18.
 - G10 (p = 0.85), frozen 07:20 UTC: on (1,0) at 24 cells, (0.6, 0.7), T = 14, the deletion of Lemma M at
   eps = 0.135 empties H (no good set: S fails at 24 cells for Theorem B**).
+- G11 (p = 0.4), frozen 07:26 UTC: with the 18-cell one-sided optimal players of `train18.py` ('tr18:kill-dead',
+  'tr18:pop-dead') added to the outsides of `blockmc2.py 12 60 6 1.5 120 150 …`, the worst re-measured failure at
+  u = 12 exceeds 0.135.

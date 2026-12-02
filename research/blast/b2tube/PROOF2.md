@@ -49,6 +49,12 @@ adversary empties a half for certain).
   are summed out along a prefix tree of their (state, count) codes, so each partial sum is computed once for all
   states sharing it; 18 cells take 8–10 s per generation on the loaded machine. **Check:** `python3 game18.py
   check` equals `game2.py` to 7.8·10⁻¹⁶ (12 cells, tubes (1,1) and (1,0), three densities, six generations).
+- `gamecup.c` (`game18.CGameUp`, `game18.certify_S`): the C engine in integer arithmetic with every rounding
+  upward (as `gameup.py`): the rigorous version for 18–24-cell games. **Check:** `python3 game18.py checkup`: after
+  8 generations its values minus the float ones lie in [0, 8.9·10⁻⁷], the same range as `certify.py`'s. And
+  `game18.step_onesided` (one side fixed, the other maximising, argmax kept) equals `game2.py`'s table to 3·10⁻¹⁶.
+  (A trap for whoever extends `gamec.c`: an internal call to a function named `step` binds to glibc's legacy
+  regexp `step()`; internal calls go to `step_impl`.)
 - `certify.py`: the integer upper-bound recursion of `gameup.py`, generalised (any densities as Fractions, any
   tube, any H; every rounding upward); it would turn a float result into a proof. Not needed: nothing qualified.
 - `verifyBstar.py`: exact checks of Theorem B* (§3).
