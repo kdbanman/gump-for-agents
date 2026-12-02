@@ -304,6 +304,207 @@ theorem pal {ε : ℝ} (hε : 0 ≤ ε) (y : σ) : ∀ f (p : ZMod L) n, n ≤ f
           obtain ⟨i, _, t', ht', rfl⟩ := ht
           exact mul_nonneg (pow_nonneg hε _) (coef_nonneg hε f _ _ t' ht')
 
+/-! ### The bound side: replacing each parent indicator by a weight -/
+
+/-- The bound of a term: its coefficient times W(ℓ + 2) for each parent interior of length ℓ. -/
+def bndT (W : ℕ → ℝ) (t : Term L) : ℝ := t.1 * (t.2.map (fun q => W (q.2 + 2))).prod
+
+def bndS (W : ℕ → ℝ) (ts : List (Term L)) : ℝ := (ts.map (bndT W)).sum
+
+/-- **The shape sum as a number**: T(n) for a segment of n sites, by the recursion of `shapesF`. -/
+def Tf (ε : ℝ) (W : ℕ → ℝ) : ℕ → ℕ → ℝ
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | f + 1, n + 1 => ε * Tf ε W f n +
+      ∑ i ∈ range (n + 1), ε ^ min (n - i) 3 * W (i + 1 + 2) * Tf ε W f (n - i - min (n - i) 3)
+
+/-- **The weights**: W_0 = 0, W_{s+1}(m) = T_{W_s}(m). -/
+def Wseq (ε : ℝ) : ℕ → ℕ → ℝ
+  | 0 => fun _ => 0
+  | s + 1 => fun m => Tf ε (Wseq ε s) m m
+
+theorem list_sum_range (g : ℕ → ℝ) : ∀ n, ((List.range n).map g).sum = ∑ i ∈ range n, g i
+  | 0 => by simp
+  | n + 1 => by rw [List.range_succ, List.map_append, List.sum_append, list_sum_range g n, sum_range_succ]; simp
+
+theorem bndS_append (W : ℕ → ℝ) (a b : List (Term L)) : bndS W (a ++ b) = bndS W a + bndS W b := by
+  simp [bndS]
+
+theorem bndS_flatMap (W : ℕ → ℝ) (l : List ℕ) (g : ℕ → List (Term L)) :
+    bndS W (l.flatMap g) = (l.map (fun i => bndS W (g i))).sum := by
+  induction l with
+  | nil => simp [bndS]
+  | cons a l ih => rw [List.flatMap_cons, bndS_append, ih]; simp
+
+theorem bndS_shapes (ε : ℝ) (W : ℕ → ℝ) : ∀ f (p : ZMod L) n, bndS W (shapesF ε f p n) = Tf ε W f n
+  | _, _, 0 => by simp [shapesF, Tf, bndS, bndT]
+  | 0, _, _ + 1 => by simp [shapesF, Tf, bndS]
+  | f + 1, p, n + 1 => by
+      simp only [shapesF, Tf]
+      rw [bndS_append, bndS_flatMap, list_sum_range]
+      congr 1
+      · simp only [bndS, List.map_map]
+        rw [← List.sum_map_mul_left, ← bndS_shapes ε W f (p + 1) n, bndS]
+        congr 1; refine List.map_congr_left fun t _ => ?_; simp [bndT, mul_assoc]
+      · refine sum_congr rfl fun i _ => ?_
+        rw [← bndS_shapes ε W f _ (n - i - min (n - i) 3)]
+        simp only [bndS, List.map_map]
+        rw [← List.sum_map_mul_left]
+        congr 1; refine List.map_congr_left fun t _ => ?_
+        simp only [Function.comp_apply, bndT, List.map_cons, List.prod_cons]; ring
+
+theorem Tf_nonneg {ε : ℝ} (hε : 0 ≤ ε) {W : ℕ → ℝ} (hW : ∀ m, 0 ≤ W m) : ∀ f n, 0 ≤ Tf ε W f n
+  | _, 0 => by simp [Tf]
+  | 0, _ + 1 => by simp [Tf]
+  | f + 1, n + 1 => by
+      simp only [Tf]
+      exact add_nonneg (mul_nonneg hε (Tf_nonneg hε hW f n)) (sum_nonneg fun i _ =>
+        mul_nonneg (mul_nonneg (pow_nonneg hε _) (hW _)) (Tf_nonneg hε hW f _))
+
+theorem Wseq_nonneg {ε : ℝ} (hε : 0 ≤ ε) : ∀ s m, 0 ≤ Wseq ε s m
+  | 0, _ => le_refl _
+  | s + 1, m => Tf_nonneg hε (Wseq_nonneg hε s) m m
+
+/-! ### The parents of a shape -/
+
+/-- The parents of a term of the segment of n < L sites from p start inside the segment, at distinct sites. -/
+theorem parents_spec (ε : ℝ) : ∀ f (p : ZMod L) n, n < L → ∀ t ∈ shapesF ε f p n,
+    (∀ q ∈ t.2, ∃ k < n, q.1 = p + k) ∧ (t.2.map Prod.fst).Nodup
+  | _, _, 0, _, t, ht => by simp [shapesF] at ht; rw [ht]; simp
+  | 0, _, _ + 1, _, t, ht => by simp [shapesF] at ht
+  | f + 1, p, n + 1, hn, t, ht => by
+      simp only [shapesF, List.mem_append, List.mem_map, List.mem_flatMap, List.mem_range] at ht
+      rcases ht with ⟨t', ht', rfl⟩ | ⟨i, hi, t', ht', rfl⟩
+      · obtain ⟨h1, h2⟩ := parents_spec ε f (p + 1) n (by omega) t' ht'
+        refine ⟨fun q hq => ?_, h2⟩
+        obtain ⟨k, hk, he⟩ := h1 q hq
+        exact ⟨k + 1, by omega, by rw [he]; push_cast; ring⟩
+      · obtain ⟨h1, h2⟩ := parents_spec ε f _ _ (by omega) t' ht'
+        have hin : ∀ q ∈ t'.2, ∃ k < n + 1, 1 ≤ k ∧ q.1 = p + k := by
+          intro q hq
+          obtain ⟨k, hk, he⟩ := h1 q hq
+          exact ⟨i + 1 + min (n - i) 3 + k, by omega, by omega, by rw [he]; push_cast; ring⟩
+        refine ⟨fun q hq => ?_, ?_⟩
+        · simp only [List.mem_cons] at hq
+          rcases hq with rfl | hq
+          · exact ⟨0, by omega, by simp⟩
+          · obtain ⟨k, hk, -, he⟩ := hin q hq; exact ⟨k, hk, he⟩
+        · simp only [List.map_cons, List.nodup_cons, List.mem_map]
+          refine ⟨?_, h2⟩
+          rintro ⟨q, hq, he⟩
+          obtain ⟨k, hk, hk1, he'⟩ := hin q hq
+          rw [he'] at he
+          have : ((k : ℕ) : ZMod L) = ((0 : ℕ) : ZMod L) := by
+            have := congrArg (· - p) he; simp at this; simpa using this
+          rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt (by omega : k < L), Nat.zero_mod] at this
+          omega
+
+/-! ### Two maximal gaps that share a site are the same arc -/
+
+theorem maxgap_overlap {y : σ} {a a' : ZMod L} {m m' : ℕ} (h : maxgap live y a m) (h' : maxgap live y a' m')
+    {k k' : ℕ} (hk : k < m) (hk' : k' < m') (he : a + k = a' + k') : a = a' ∧ m = m' := by
+  obtain ⟨_, _, hd, hl, hr⟩ := h
+  obtain ⟨_, _, hd', hl', hr'⟩ := h'
+  have hkk : k = k' := by
+    rcases Nat.lt_trichotomy k k' with hlt | heq | hgt
+    · exfalso; apply hl
+      have := hd' (k' - k - 1) (by omega)
+      rwa [show a' + ((k' - k - 1 : ℕ) : ZMod L) = a - 1 by
+        rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; linear_combination he] at this
+    · exact heq
+    · exfalso; apply hl'
+      have := hd (k - k' - 1) (by omega)
+      rwa [show a + ((k - k' - 1 : ℕ) : ZMod L) = a' - 1 by
+        rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; linear_combination -he] at this
+  subst hkk
+  have haa : a = a' := by linear_combination he
+  subst haa
+  refine ⟨rfl, ?_⟩
+  rcases Nat.lt_trichotomy m m' with hlt | heq | hgt
+  · exact absurd (hd' m hlt) hr
+  · exact heq
+  · exact absurd (hd m' hgt) hr'
+
+/-! ### Products of shape sums -/
+
+/-- The terms of a product of shape sums: one term from each, coefficients multiplied, parents concatenated. -/
+def prodTerms : List (List (Term L)) → List (Term L)
+  | [] => [(1, [])]
+  | ts :: rest => ts.flatMap (fun t => (prodTerms rest).map (fun u => (t.1 * u.1, t.2 ++ u.2)))
+
+theorem evalS_flatMap (y : σ) (l : List (Term L)) (g : Term L → List (Term L)) :
+    evalS live y (l.flatMap g) = (l.map (fun t => evalS live y (g t))).sum := by
+  induction l with
+  | nil => simp [evalS]
+  | cons a l ih => rw [List.flatMap_cons, evalS_append, ih]; simp
+
+theorem bndS_flatMapT (W : ℕ → ℝ) (l : List (Term L)) (g : Term L → List (Term L)) :
+    bndS W (l.flatMap g) = (l.map (fun t => bndS W (g t))).sum := by
+  induction l with
+  | nil => simp [bndS]
+  | cons a l ih => rw [List.flatMap_cons, bndS_append, ih]; simp
+
+theorem evalS_prodTerms (y : σ) : ∀ Ls : List (List (Term L)),
+    evalS live y (prodTerms Ls) = (Ls.map (evalS live y)).prod
+  | [] => by simp [prodTerms, evalS, evalT]
+  | ts :: rest => by
+      rw [prodTerms, evalS_flatMap, List.map_cons, List.prod_cons, ← evalS_prodTerms y rest, evalS,
+        ← List.sum_map_mul_right]
+      congr 1; refine List.map_congr_left fun t _ => ?_
+      simp only [evalS, List.map_map]
+      rw [← List.sum_map_mul_left]
+      congr 1; refine List.map_congr_left fun u _ => ?_
+      simp only [Function.comp_apply, evalT, List.map_append, List.prod_append]; ring
+
+theorem bndS_prodTerms (W : ℕ → ℝ) : ∀ Ls : List (List (Term L)),
+    bndS W (prodTerms Ls) = (Ls.map (bndS W)).prod
+  | [] => by simp [prodTerms, bndS, bndT]
+  | ts :: rest => by
+      rw [prodTerms, bndS_flatMapT, List.map_cons, List.prod_cons, ← bndS_prodTerms W rest, bndS,
+        ← List.sum_map_mul_right]
+      congr 1; refine List.map_congr_left fun t _ => ?_
+      simp only [bndS, List.map_map]
+      rw [← List.sum_map_mul_left]
+      congr 1; refine List.map_congr_left fun u _ => ?_
+      simp only [Function.comp_apply, bndT, List.map_append, List.prod_append]; ring
+
+theorem prodTerms_coef {ε : ℝ} (hε : 0 ≤ ε) : ∀ Γ : List (ZMod L × ℕ),
+    ∀ t ∈ prodTerms (Γ.map (fun γ => shapesF ε γ.2 γ.1 γ.2)), 0 ≤ t.1
+  | [], t, ht => by simp [prodTerms] at ht; rw [ht]; norm_num
+  | γ :: Γ, t, ht => by
+      simp only [List.map_cons, prodTerms, List.mem_flatMap, List.mem_map] at ht
+      obtain ⟨a, ha, u, hu, rfl⟩ := ht
+      exact mul_nonneg (coef_nonneg hε _ _ _ a ha) (prodTerms_coef hε Γ u hu)
+
+/-- The parents of a term of a product over pairwise disjoint arcs of length < L start at distinct sites, each
+inside one of the arcs. -/
+theorem prodTerms_parents (ε : ℝ) : ∀ Γ : List (ZMod L × ℕ), (∀ γ ∈ Γ, γ.2 < L) →
+    Γ.Pairwise (fun γ γ' => ∀ k < γ.2, ∀ k' < γ'.2, γ.1 + (k : ZMod L) ≠ γ'.1 + k') →
+    ∀ t ∈ prodTerms (Γ.map (fun γ => shapesF ε γ.2 γ.1 γ.2)),
+      (∀ q ∈ t.2, ∃ γ ∈ Γ, ∃ k < γ.2, q.1 = γ.1 + k) ∧ (t.2.map Prod.fst).Nodup
+  | [], _, _, t, ht => by simp [prodTerms] at ht; rw [ht]; simp
+  | γ :: Γ, hL, hP, t, ht => by
+      simp only [List.map_cons, prodTerms, List.mem_flatMap, List.mem_map] at ht
+      obtain ⟨a, ha, u, hu, rfl⟩ := ht
+      obtain ⟨ha1, ha2⟩ := parents_spec ε γ.2 γ.1 γ.2 (hL γ List.mem_cons_self) a ha
+      have hP' := List.pairwise_cons.mp hP
+      obtain ⟨hu1, hu2⟩ := prodTerms_parents ε Γ (fun γ' h => hL γ' (List.mem_cons_of_mem _ h)) hP'.2 u hu
+      refine ⟨fun q hq => ?_, ?_⟩
+      · simp only [List.mem_append] at hq
+        rcases hq with hq | hq
+        · obtain ⟨k, hk, he⟩ := ha1 q hq; exact ⟨γ, List.mem_cons_self, k, hk, he⟩
+        · obtain ⟨γ', hγ', k, hk, he⟩ := hu1 q hq
+          exact ⟨γ', List.mem_cons_of_mem _ hγ', k, hk, he⟩
+      · simp only [List.map_append]
+        refine List.nodup_append.mpr ⟨ha2, hu2, ?_⟩
+        intro q₁ hq₁ q₂ hq₂ he
+        simp only [List.mem_map] at hq₁ hq₂
+        obtain ⟨q, hq, rfl⟩ := hq₁
+        obtain ⟨q', hq', rfl⟩ := hq₂
+        obtain ⟨k, hk, hke⟩ := ha1 q hq
+        obtain ⟨γ', hγ', k', hk', hke'⟩ := hu1 q' hq'
+        exact hP'.1 γ' hγ' k hk k' hk' (by rw [← hke, ← hke', he])
+
 end Ring
 
 end Peierls
