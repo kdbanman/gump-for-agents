@@ -287,6 +287,9 @@ every tenth replica of every run). No censoring occurred (every start was decide
 Readings:
 - The local slope falls from 0.267 (6–18 cells) to 0.196 (18–30 cells) and then stays at 0.19–0.195 to 54 cells.
   Over 18–48 cells, **κ_R = 1.174 ± 0.008 per unit of s = 0.1956 ± 0.0014 per cell**; over 24–54 cells 0.1960 ± 0.0020.
+  Cross-check of the error: the same window run by run (`for f in …/plain12_1*.txt; do python3 compound.py 3 3
+  $f; done`) gives 14 values with mean 0.1956, sd 0.0059, error of the mean 0.0016. The fresh edge's curve has
+  the same slope: 0.194 ± 0.010 per cell over 18–36 cells (`X1=3 X2=6 python3 compound.py 3 3 …`, FRESH lines).
 - It is BELOW the lifetime slope of the loop² 12 tubes (0.2016–0.2020 at 84–108 cells) by 0.0062 per cell, and
   below the compound model's κ* (0.2008 ± 0.005 on the predecessor's 1.07·10⁶ front-generations; **0.2028 ±
   0.0006** on these runs' 3.9·10⁷, `python3 lundberg.py 3 ../../scratch/blast/b2drift/s2/plain12_1*.txt`, tail rate
@@ -380,7 +383,7 @@ The fast stepper passed the oracle on (4,0),(0,6) and (6,0),(0,4) (`data_ruin_va
 |---|---|---|---|---|---|---|---|---|
 | (2,2) loop² 12 | 6 | 14 | **0.1956 ± 0.0014** (18–48 cells) | 0.267, 0.236, 0.196, 0.196, 0.195 (6–18 … 30–42) | 0.205 ± 0.003 | 0.49, 0.58 | 0.2028 ± 0.0006 | 0.2016–0.2020 (84–108), 0.2044 (54–84) |
 | (4,0) loop² 16 | 12 | 4 | **0.2064 ± 0.0030** (24–60 cells) | 0.248 (12–36), 0.206 (24–48), 0.197 ± 0.010 (36–60) | 0.213 ± 0.002 | 0.14, 0.28 | 0.1987 ± 0.0015 | 0.2072 (54–84 cells) |
-| (6,0) girth 6, loop² 36 | 18 | 1 | 0.1846 ± 0.0010 (18–54 cells) | 0.187 (18–36), 0.161 (36–54) | 0.152–0.160 | 0.007 (6 events), — | 0.198 (G0 = 1; flicker) | wide line 0.2087 (63–126 cells) |
+| (6,0) girth 6, loop² 36 | 18 | 2 | 0.1854 ± 0.0009 (18–54 cells); 0.167 ± 0.003 (36–72) | 0.177 (18–54), 0.179 (36–72; 9 events at 72) | 0.152 ± 0.001 | 0.010 (21 events), — | 0.198 (G0 = 1; flicker) | wide line 0.2087 (63–126 cells) |
 | (1,3) loop² 13 | 3 | under way at this commit (`run_plain4.sh`; its validation on (1,3),(0,10) is queued) | | | | | 0.2060 (57–75 cells) |
 
 Readings:
@@ -393,8 +396,10 @@ Readings:
   as often (loop² 12), a seventh as often (loop² 16), 1/150 as often (girth 6). The leading unit of the free front
   is ragged (face density 0.28, 0.25, 0.18 in it for the three girths, against 0.52 in bulk): on a wide front the
   shallow part of the ruin curve measures fingers of the leading edge dying, not the bulk retreating, and the girth-6
-  numbers (18–54 cells, one run) say nothing yet about the wide price 0.2087 [reading conjectured]. A second run
-  (`plain36_301.txt`) is under way at this commit.
+  numbers (18–72 cells, two runs) say nothing yet about the wide price 0.2087 [reading conjectured]. On the surrogate
+  the same question could not be answered either: splitting on its girth-6 tube collapses to 2 ancestors at level 3
+  and finds no success at level 4 (`…/ruin_d60_*.txt`); on its girth-3 tube the front costs 3.98 ± 0.12 per unit
+  against 2.2–2.3 for the tube (§7.3).
 - [conjectured] What the front says for a wide face: a band across the shortest loop is still available on a
   wrapped face, with a front as long as the girth; its price would be κ*(girth), which these data do not reach for
   girth 6. Where no single front spans the face (rimmed faces, or a hole inside a large face), the hole's boundary is

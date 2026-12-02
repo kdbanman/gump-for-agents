@@ -205,3 +205,5 @@ R9 HIT (0.2064 ± 0.0030 > 0.1956 ± 0.0014). R14 MISS (girth-6 front 0.1846 ± 
 Scored 09:38 UTC on two of three replications (`python3 ruinsum.py 9 3 10 …/ruin_d30_*.txt`): R18 MISS (surrogate
 (3,0) front 3.98 ± 0.12 per unit, far above the interval [1.97, 2.59]: the front of a girth-3 tube is much dearer than
 the tube's death, which is a flash).
+R19 not scorable: splitting on the surrogate's girth-6 tube collapsed to 2 ancestors at level 3 and found no success at
+level 4 in either replication (`…/s2/ruin_d60_*.txt`). R14, R15 re-read on two girth-6 runs: unchanged (0.1854 ± 0.0009).
