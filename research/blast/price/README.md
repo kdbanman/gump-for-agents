@@ -6,7 +6,7 @@ the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`,
 `fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
 follows ("The predecessor's account"), its numbers unchanged.
 
-## In brief (successor; state at 07:15 UTC; rows of `wR108`, `bR15`, `uR84` pending)
+## In brief (successor; state at 07:25 UTC; rows of `bR15`, `uR84`, second seeds pending)
 
 1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
    ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
@@ -40,19 +40,25 @@ follows ("The predecessor's account"), its numbers unchanged.
    0.527, 0.483 (forecast 45 true); the mixture gives g(8) = 1.218 at 84 cells, measured 1.2155 (forecast 41 true).
    But a wrapped face's thin rows drift as much (48 → 63: +0.03–0.046; 63 → 84: +0.016–0.024, forecast 55 true), so
    the rim is not the only cause.
-5. **Rimmed against wrapped [measured; partly explained].** At equal area the two laws are worth nearly the same:
-   V = 0.2061/0.2082/0.2096 (hull 63) against 0.2013/0.2059/0.2072 (wrapped (1,4),(0,21)) over 63→84/84→108/108→135;
-   at 84 cells 0.2125/0.2129 against 0.2074/0.2091 ((1,4),(0,28), 6,000,000 generations, ln τ 17.48 ± 0.08). That near
-   equality is a cancellation of two large opposite differences (`fx.py chim 11 w63 0.25`): the hull's thin face is
-   far costlier to ruin (thin part 0.1193 against 0.0945: its thin face is quieter, w = 0.75 against 0.95 at p = 8, at
-   equal g ≈ 1.21), its ramp far cheaper (0.0893 against 0.1229: a wrapped face is pulled back harder; its θ is flat,
-   0.47–0.51 for 0.1 ≤ x ≤ 0.35); the hull's thin rows with the wrapped ramp would be worth 0.221–0.227, the reverse
-   0.186–0.189. **What separates the slopes is mostly the drift:** from 63 to 84 cells the hull's law gains 0.128 at
-   84 cells and 0.232 at 108, the wrapped law 0.022 and 0.057 (its thin rows rise, its ramp falls). Over 84 → 108 the
-   gap of the slopes, 0.2166 − 0.2087 = 0.0079, is **0.0051 from the laws at equal size (0.2125 − 0.2074, measured)**
-   and 0.0028 left for the drift (a residual; the drifts measured one step earlier, 0.232/24 = 0.0097 per cell for the
-   hull and 0.057/24 = 0.0024 for the wrapped face at 108 cells, halved for the next step, give 0.0037). The frozen test
-   of the same split is forecast 54 (pending). Not explained: why a thin hull face is quieter and a wrapped face's ramp steeper.
+5. **Rimmed against wrapped [measured; the order and size come out, the cause does not].** Rule P on wrapped faces
+   (frozen, block 11): Pw84 = 17.250 (gump 17.5387: −0.289), Pw108 = 22.102 ((6,0),(0,6); gump 22.5405: −0.439);
+   **the formula's slopes are hull 0.2132 against wrapped 0.2021, difference 0.0111 against gump's 0.2166 − 0.2087 =
+   0.0079 (forecast 54: positive, true; within 0.005, true; forecast 53: wrapped slope within 0.01, true, −0.0066)**.
+   The prices of the laws at equal area are close: V = 0.2061/0.2082/0.2096 (hull 63) against 0.2013/0.2059/0.2072
+   (wrapped (1,4),(0,21)) over 63→84/84→108/108→135; at 84 cells 0.2125/0.2129 against 0.2074/0.2091 ((1,4),(0,28),
+   6,000,000 generations, ln τ 17.48 ± 0.08). The near equality is a cancellation of two large opposite differences
+   (`fx.py chim 11 w63 0.25`): the hull's thin face is far costlier to ruin (thin part of Σθ/A 0.1193 against 0.0945:
+   at equal g ≈ 1.21 its thin face is quieter, w = 0.75 against 0.95 at p = 8), its ramp far cheaper (0.0893 against
+   0.1229: a wrapped face multiplies freely, g − 1 ≈ 0.21 from x = 0.08 up to 0.35, and then crashes; the hull's
+   g − 1 falls from 0.23 to 0.13 over the same range); hull thin rows with the wrapped ramp are worth 0.221–0.227,
+   the reverse 0.186–0.189. **And the two laws drift in opposite directions:** the hull's ramp has converged
+   (Σ_{x≥0.25} θ/A = 0.0823, 0.0893, 0.0914, 0.0912, 0.0910 at 45 … 135) and its thin part rises (0.112, 0.119, 0.124);
+   the wrapped ramp keeps falling (0.1373, 0.1229, 0.1146, 0.1095 at 48, 63, 84, 108; at equal density the 108-cell
+   ramp is 0.01–0.026 below the 84-cell one for x ≥ 0.3) while its thin part rises (0.077, 0.0945, ≈ 0.102 at 48, 63,
+   84). The wrapped line stays straight because its two drifts cancel; the hull's slope climbs because only one is
+   left. That is why rule P (which drops the drift) is low by 0.0034 on the hull and 0.0066 on the wrapped faces.
+   **Not explained: why a thin hull face is quieter, why a wrapped face's ramp is steeper and falls with size, and
+   whether the two laws meet at infinite size** (the ramps extrapolate to 0.091 and ≈ 0.10; conjectured).
 6. **The tangent estimate and the sweep price are two cases of the formula** (section "Relations").
 
 ## Relations: the tangent estimate and the sweep price (successor)
@@ -87,7 +93,8 @@ down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055)
 **false** (its neighbours 0.604, 0.603); 42 **true** (0.1244). Block 9 (`pkr`, 30/45/63 cells): 43 **true** (0.320,
 0.310, 0.324), 44 **true** (rim 1.015/1.022, inner 1.326/1.346), 45 **true** (0.527 → 0.483). Block 10: 46 false
 (17.974, −0.167), true, true; 47 false (22.879), true, true; 48 **true** (23.091, −0.248), true, true; 49 **true**
-(0.2132), false (0.2044); 50 false (17.250, −0.289), true; 51 true (+0.014), false. Block 11: pending.
+(0.2132), false (0.2044); 50 false (17.250, −0.289), true; 51 true (+0.014), false. Block 11: 52 true (22.102 < 22.5405), false (−0.439); 53 **true** (0.2021, −0.0066); 54 **true** (0.0111 > 0), **true**
+(|0.0111 − 0.0079| = 0.0032); 55 true (+0.024 over 6 ≤ p ≤ 10; rows 6, 7 below 2,000 counts, read from rule P's rows); 56 pending.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
 
