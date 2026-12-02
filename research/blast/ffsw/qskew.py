@@ -28,7 +28,7 @@ for a in range(0, len(args), 4):
             elif armed and x >= th: last = kk; armed = False
         if last is not None: qs.append(np.exp(Q[i, last]))
     qs = np.array(qs); w = 1 / qs; w /= w.sum(); Ec = (w * qs).sum(); C = (w * qs ** 2).sum() / Ec ** 2
-    S = np.array([qs[rng.choice(len(qs), N, p=w)].mean() for _ in range(20000)]) / Ec
+    S = (rng.multinomial(N, w, size=20000) @ qs) / N / Ec
     l = np.log(np.maximum(S, 1e-300))
     print(f'{path} PHIA {phia} PHI0 {phi0} N {N}: {len(qs)} paths; C = {C:.0f}, n_eff = N/C = {N / C:.1f}; sd of ln S {l.std():.3f}; '
           f'median ln(S/ES) {np.median(l):+.3f} (the typical replication reads ln tau that much too high); P(S < ES/2) {np.mean(S < 0.5):.3f}')

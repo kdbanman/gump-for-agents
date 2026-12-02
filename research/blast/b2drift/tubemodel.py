@@ -51,17 +51,36 @@ for thF in np.linspace(KAP + 0.0005, 0.25, 150):
     if best is None or cs[i, j] < best[0]:
         best = (cs[i, j], aFg[0, j, 0], thF, aSg[i, 0, 0])
 c3, aF, thF, aS = best
-for _ in range(4):                                          # local refinement
-    for i, (lo, hi) in enumerate(((aF - 0.1, aF + 0.1), (thF - 0.0007, thF + 0.0007), (aS - 0.2, aS + 0.2))):
-        grid = np.linspace(lo, hi, 81)
-        cs = []
-        for g in grid:
-            p = [aF, thF, aS]; p[i] = g
-            cs.append(((two(p, A) - y) ** 2 * w).sum())
-        g = grid[int(np.argmin(cs))]
-        if i == 0: aF = g
-        elif i == 1: thF = g
-        else: aS = g
+
+
+def nelder_mead(f, x0, step, iters=3000):
+    pts = [np.array(x0, float)] + [np.array(x0, float) + np.eye(len(x0))[k] * step[k] for k in range(len(x0))]
+    vals = [f(p_) for p_ in pts]
+    for _ in range(iters):
+        o = np.argsort(vals); pts = [pts[k] for k in o]; vals = [vals[k] for k in o]
+        c = np.mean(pts[:-1], axis=0); xr = c + (c - pts[-1]); fr = f(xr)
+        if fr < vals[0]:
+            xe = c + 2 * (c - pts[-1]); fe = f(xe)
+            pts[-1], vals[-1] = (xe, fe) if fe < fr else (xr, fr)
+        elif fr < vals[-2]:
+            pts[-1], vals[-1] = xr, fr
+        else:
+            xc = c + 0.5 * (pts[-1] - c); fc = f(xc)
+            if fc < vals[-1]:
+                pts[-1], vals[-1] = xc, fc
+            else:
+                pts = [pts[0] + 0.5 * (p_ - pts[0]) for p_ in pts]; vals = [f(p_) for p_ in pts]
+    k = int(np.argmin(vals))
+    return pts[k], vals[k]
+
+
+chi = lambda p_: ((two(p_, A) - y) ** 2 * w).sum() if p_[1] > KAP else 1e9
+bestp, bestc = None, 1e18
+for st in ([aF, thF, aS], [aF + 0.3, thF + 0.002, aS - 1], [aF - 0.3, thF - 0.001, aS + 1]):
+    p_, c_ = nelder_mead(chi, st, [0.2, 0.002, 0.5])
+    if c_ < bestc:
+        bestp, bestc = p_, c_
+aF, thF, aS = bestp
 c3 = ((two((aF, thF, aS), A) - y) ** 2 * w).sum()
 n = len(A)
 print('loop^2 12 tubes, %d faces from %d to %d cells' % (n, A.min(), A.max()))
