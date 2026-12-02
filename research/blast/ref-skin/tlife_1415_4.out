@@ -9,3 +9,9 @@
   gen 90000: deaths 16093, 408s
   gen 100000: deaths 17890, 450s
   gen 110000: deaths 19708, 493s
+  gen 120000: deaths 21535, 536s
+torus 1 4 15 d=4 biases 0.3779, 0.3728 seed 31: 120000 x 2048 lanes, deaths 21535, exposure 241000101; ln tau = 9.3229 +- 0.0077 (8 groups), Poisson 0.0068
+
+real	8m57.406s
+user	2m38.426s
+sys	0m0.246s
