@@ -1,4 +1,4 @@
-import GumpMath.RowLifeQSD
+import GumpMath.RowLifeSharp
 open Gump Gump.RowLife Gump.RowLife.Peierls
 #print axioms RowLife.line_step
 #print axioms RowLife.line_next_testBit
@@ -25,3 +25,10 @@ open Gump Gump.RowLife Gump.RowLife.Peierls
 #print axioms RowLife.lam_pow_ge
 #print axioms RowLife.lntau_ge
 #print axioms RowLife.line_lifetime
+#print axioms Peierls.root2_le
+#print axioms Peierls.death2_le
+#print axioms Peierls.death2_gf
+#print axioms RowLife.line_peierls2
+#print axioms RowLife.dead_le2
+#print axioms RowLife.lntau_of_dead
+#print axioms RowLife.lntau_paper
