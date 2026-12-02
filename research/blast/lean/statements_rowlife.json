@@ -1,0 +1,112 @@
+[
+ {
+  "section": "The line face: exponential lifetime of gump's rule over coins, machine-checked (research/blast/b2free/PROOF.md, Theorem 1; mathlib/GumpMath/RowLife*.lean)",
+  "rows": [
+   [
+    "line_step",
+    "PROOF.md §1, Lemma 1: under gump's rule the next state of the line is x'_j = 1 iff x[j−1] + x[j] + x[j+1] + b_j ≥ 4, b_j the number of live cells beneath p_j.",
+    "Proved against `Gump.step` itself, for every L ≥ 1 (the paper takes L ≥ 3). The realisation is the skin `line L`: the configuration of the whole lattice periodic under the one translation (0, 2L, −2L) (the one-period quotient), real cells p_0 … p_{L−1}, coins the 3L cells beneath (reduced), every other point dead. It is NOT the oracle's array torus H = 2L: the paper's referee found that at L = 4 the array torus H = 8 puts a coin above each line cell (ref-b2/REVIEW.md), and nothing here is about array tori."
+   ],
+   [
+    "dry_stays",
+    "PROOF.md §1 (D): if X_{t−1} vanishes on {j−1, j, j+1} then X_t(j) = 0.",
+    "Same, for every coin pattern."
+   ],
+   [
+    "open_lives",
+    "PROOF.md §1 (O): if (j, t) is open and X_{t−1} does not vanish on {j−1, j, j+1} then X_t(j) = 1.",
+    "Same."
+   ],
+   [
+    "weight_heads",
+    "PROOF.md §1: the sites are independent, each open with probability q = ρ1²ρ2.",
+    "The probability that every cell of a set A has its three coins heads is q^|A|, from the skin's product weights (`Skin.weight`)."
+   ],
+   [
+    "dead_set_le",
+    "PROOF.md §2 (1) with Lemma 3's P(all of S closed) = ε^|S|: the sites of the line that must be closed have probability ε^|S|.",
+    "Stated as used: from any state x and any set S of cells each with a live cell in its closed neighbourhood, P(every cell of S dead next) ≤ ε^|S|, ε = 1 − ρ1²ρ2."
+   ],
+   [
+    "lifetime_le",
+    "PROOF.md Theorem 1′ (iii): for every quasi-stationary pair, 1 − λ ≥ β^L, i.e. ln τ ≤ L ln(1/β).",
+    "Same, for every quasi-stationary law of `(line L).killed (bias ρ1 ρ2) L` (killed when all L cells are dead), with τ = E_μ T = the library's `lifetime`; β = (1−ρ1)²(1−ρ2) > 0 assumed."
+   ],
+   [
+    "pal",
+    "PROOF.md Lemma 2 (a), (b) and the encoding of §3, at one node: a gap is its own (closed) sites and the interiors of its parents, interiors separated by at least three own sites.",
+    "Restated as a scanning lemma about one state y and one segment whose two neighbouring sites are outside E(y): ε^(own sites) ≤ the sum over shapes of the segment (`shapesF`) of ε^(own) × Π 1{parent is a maximal gap of y}. No genealogy tree is built: the induction is over time (`bound_all`)."
+   ],
+   [
+    "maxgap_overlap",
+    "PROOF.md Lemma 2 (c): own sites of different nodes are different sites (distinct gaps are disjoint).",
+    "Two maximal gaps of one state that share a site are the same arc."
+   ],
+   [
+    "one_step",
+    "PROOF.md §2 (1) for a family of gaps: E(G_{t−1}) ⊂ G_t and every site of G_t ∖ E(G_{t−1}) is closed.",
+    "From a fixed state y, for a list of pairwise disjoint arcs: P(all are maximal gaps next) ≤ Π (shape sums in y). Abstract: any kernel with (D) and (H)."
+   ],
+   [
+    "bound_all",
+    "PROOF.md Lemma 3 below the root (with the weights W_d of §3): the probability that the genealogy of a gap has a given shape is bounded by its weight.",
+    "Proved as an induction over time on families: from x₀ all alive, for every s and every list Γ of distinct arcs, P(every arc of Γ is a maximal gap at time s) ≤ Π W_s(|γ|), W_0 = 0, W_{s+1} = the shape sum with weights W_s (`Wseq`). This replaces the paper's union bound over genealogy encodings; it uses the Markov property one step at a time (matrix powers), no path space."
+   ],
+   [
+    "root_le",
+    "PROOF.md Lemma 3, the root: either no parent (ε^L) or a chosen first parent read from its interior (L choices).",
+    "Different root: the ring is cut at a site b outside E(y) (one exists when y has a live cell), giving P(all dead next) ≤ ε·Σ_b (shape sum of the L − 1 sites after b). This costs a constant: ε·L·W(L−1) instead of ε^L + L z^{−L} κf/(1 − κf)."
+   ],
+   [
+    "death_le",
+    "PROOF.md Proposition 2: from the full line, P(T = t) ≤ δ₁ for every t.",
+    "With δ = ε·L·W_{t+1}(L − 1) (abstract ring process with (D) and (H)); P(T = t + 1) is written as P(alive at t, all dead at t + 1) with the unkilled kernel's powers."
+   ],
+   [
+    "Wseq_gf",
+    "PROOF.md Lemma 4 (certificate): if Ψ(f) ≤ f then F_d(z) ≤ f for every d.",
+    "Same certificate condition in the form (1 + Q(1 + u + u²))/(1 − u − Qu³) ≤ 1 + f, u = εz, Q = f/z² (algebraically the paper's Ψ(f) ≤ f), for the partial sums Σ_{1 ≤ m ≤ N} W_s(m) z^m, every s and N. Proof by partial sums and a self-bounding inequality, no power series."
+   ],
+   [
+    "line_hyps",
+    "PROOF.md §1: (D) and the independence of the sites hold for the line.",
+    "(D) and (H) for the line skin's kernel `PL` read on ℤ/L (`liveL`), from `dry_stays`, `dead_set_le`."
+   ],
+   [
+    "line_peierls",
+    "PROOF.md Theorem 1: from the full line P(T = t) ≤ (2ε)^L (1 + L/4) for every t ≥ 1, if ρ1²ρ2 ≥ 4/5.",
+    "Weaker constant: P(alive at t, dead at t + 1) ≤ (5/2)·L·(2ε)^L for every t, every L ≥ 2, 4/5 ≤ ρ1²ρ2 < 1 (same rate 2ε; the factor (5/2)L replaces (1 + L/4) because of the root cut, `root_le`)."
+   ],
+   [
+    "dead_le",
+    "PROOF.md Theorem 1′ (i): from the full line P(T ≤ n) ≤ n δ₁.",
+    "P(the line is dead at generation n) ≤ n·(5/2)·L·(2ε)^L (the dead line is absorbing: `dead_stays`)."
+   ],
+   [
+    "reach_full",
+    "PROOF.md Lemma 5 (b): from every x ≠ ∅, P_x(X_{s₀} = full) ≥ q^{s₀ L}, s₀ = ⌊L/2⌋.",
+    "Same (all coins heads for ⌊L/2⌋ generations spreads any live cell over the ring)."
+   ],
+   [
+    "killed_pow",
+    "(implicit in PROOF.md §4) the killed kernel Q is P on the non-empty states.",
+    "The powers of `(line L).killed` equal those of the line kernel on living states."
+   ],
+   [
+    "lam_pow_ge",
+    "PROOF.md Theorem 1′ (ii), first display: λ^{s₀+n} ≥ Σ_x μ(x) P_x(X_{s₀} = full) P_full(T > n).",
+    "λ^{⌊L/2⌋ + n} ≥ q^{L⌊L/2⌋}·(1 − P_full(dead at n)), every quasi-stationary law."
+   ],
+   [
+    "lntau_ge",
+    "PROOF.md Theorem 1, lower bound: L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ for every L ≥ 3.",
+    "For every L ≥ 5 (needed for (5/2)L(2/5)^L ≤ 1/4): L·ln(1/(2ε)) − ln((5/2)L) − ln(4 ln 2 + 4⌊L/2⌋L ln(1/q)) ≤ ln τ, every quasi-stationary law, 4/5 ≤ ρ1²ρ2, ρ1, ρ2 < 1. The second term is worse than the paper's by at most ln 10; the third is at least as good (4⌊L/2⌋L ≤ 2L²)."
+   ],
+   [
+    "line_lifetime",
+    "PROOF.md Theorem 1: both bounds, and 0 < ln(1/(2ε)) ≤ liminf ln τ/L ≤ limsup ln τ/L ≤ ln(1/β): the lifetime is exponential in the size of the face.",
+    "Both bounds for every quasi-stationary law, with existence of a dominant one (`IsDominantQSD`). The liminf/limsup statement is not written as a limit; it follows from the two bounds."
+   ]
+  ]
+ }
+]
