@@ -302,22 +302,88 @@ missed on both parts on 0.2177 ± 0.0021. On the pooled 0.2156 ± 0.0013 both pa
 0.2177 by 1.6 errors; on my rows alone 0.2144 ± 0.0018). Its items 6 (width price at L = 6 in 0.203 to 0.208: missed, 0.2112 ± 0.0011)
 and 8 (a strip's row cheaper than a tube's at L = 4 and 5: held) keep their scores.
 
-## 5. Not checked
+## 5. Proposed wording
 
-The tetrahedron (their §3) and its erosion; the bust shares and the "two exits with different length prices"
-(§4); `rim/`'s code; any strip beyond (4, 7), (5, 6), (6, 5); T0 below 1,000 and soups other than 0.4 (their rows use 0.5 and
-agree); strips with the other rim kinds; kinked walls on closed tubes of girth 4 or more; why (4, 7) scatters between
-seeds; the hull forecasts (29.20, 35.72), which are an analogy. The bookkeeping of `sf.c` is checked against the
-oracle only through its three primitives; its sums are checked by the anchors of section 0 and by `pycheck.py`
-(a plain numpy simulation of the same bookings on (3, 4) at T0 = 300: x).
+For the entry "14:00 UTC. Corner-free strips, checked and extended" of `research/blast/REPORT.md`, and for whatever
+the lead enters from it. Lifetimes are ln τ_face with no firewall before, `strips/` and this review pooled.
 
-## 6. Commands
+- Title: "... a row of a rimmed strip costs no more than a tube's row at every loop measured; where the row price
+  ends is open" in place of "no row of a rimmed face costs more than a wrapped row".
+- [measured, two codes] The lifetimes of `strips/` stand: χ² 11.2 on 20 rows against a program written without
+  sight of it. (4, 7) 19.0844 ± 0.0144; (5, 6) 20.2985 ± 0.0178; (6, 5) 19.9422 ± 0.0200. Two small rows are to be quoted from the review:
+  (3 rows, L = 3) 6.627 ± 0.004 and closed 3×4 7.3881 ± 0.0011 (`strips/` is 0.019 and 0.008 high there: settled lanes).
+- [measured] "No firewall before" is a censoring at the first wall of three dead diagonal layers and is unbiased for
+  the rate of face deaths from the uncut state. That test misses kinked walls: in 3-row strips 4 to 22% of the
+  deaths it keeps follow a cut, and with any dead sealed set as the cut the 3-row values are 8.653, 10.529, 12.293,
+  13.985, 15.647 at L = 4 … 8 (for 8.609, 10.432, 12.146, 13.804, 15.350). Strips of 4 rows move by 0.002 at most, closed
+  tubes of girth 3 not at all.
+- [measured] The price of added length for 4 rows is 0.2453, 0.2298, 0.2209, 0.2156 ± 0.0013 at L 3→4 … 6→7: still falling
+  (last step −0.0053 ± 0.0015). In place of "flattening near 0.217".
+- [measured] The price of added width, 4 → 5 rows, is 0.1700, 0.1943, 0.2052, 0.2112 ± 0.0011 at L = 3 … 6: below a tube's row of
+  the same girth at 3, 4, 5 (by 0.024 or more, 0.013, 0.003 ± 0.001), equal to it at 6 (+0.0011 ± 0.0026), 0.0026 ± 0.0011 (2.4σ) above the
+  wrapped 0.2086 and still rising (+0.0060 ± 0.0012 a unit). From 5 → 6 rows it is 0.1719, 0.1949, 0.2012 ± 0.0014 at L = 3, 4, 5. The two
+  differ by +0.0019 ± 0.0003, +0.0006 ± 0.0009, −0.0040 ± 0.0017: "a row costs the same two and three rows deep" holds to 0.002 at
+  L = 3 and 4 and is open at 5. In place of "no row carries a surplus of 0.02": no row measured carries one; the
+  largest is 0.0026 ± 0.0011 (2.4σ).
+- [measured] A strip's marginal price (mixed second difference) is 0.267, 0.249, 0.2412 ± 0.0069 from 4 → 5 rows at L 3→4, 4→5, 5→6
+  and 0.264, 0.2262 ± 0.0077 from 5 → 6 rows, with no corner anywhere.
+- [conjectured, and not favoured by the rows] That this marginal price comes down to the wrapped price once the
+  strip is thick. For it: the 5 → 6 row price at L = 5 lies 0.0044 ± 0.0018 under the continuation of its own first two points.
+  Against it: the 4 → 5 row price follows 0.2252 − 0.50/L² through four points (χ² 0.3 on 2) and has passed the wrapped
+  price; the 5 → 6 pair's marginal price is 0.5 combined errors from the hull's 0.2307 ± 0.0047 and 2.3 errors from 0.2087;
+  the hull's own first differences per added cell (0.2120, 0.2146, 0.2166) are above 0.2087 and rising. The sentence
+  "three independent lines now say that 0.231 is not a second asymptotic price" should count the strips as
+  compatible with that, not as a line of evidence for it.
+- What decides it: (6 rows, L = 6), 23.92 against 24.10 (section 3).
 
-    sh research/audit/blaststrips/validate.sh > research/audit/blaststrips/validate_log.txt      # 4 min
-    sh research/audit/blaststrips/queue.sh; sh research/audit/blaststrips/queue2.sh               # 3 h 15 min, one core; appends to runs.txt
-    python3 research/audit/blaststrips/table.py > research/audit/blaststrips/table_out.txt        # every number above
-    cd research/audit/blaststrips && python3 kink.py 5 6                                          # a kinked wall, 10 s
-    cd research/audit/blaststrips && python3 pycheck.py prism 5 4 300 9000                        # the bookkeeping in numpy, 1 min
+## 6. Not checked, and what would settle it
+
+- **The tetrahedron** (their §3, "no steady state"): not rebuilt. `vessel.py` has no tetrahedron; a builder and one
+  run of the hazard by age would do (minutes).
+- **The bust shares and the "two exits with different length prices"** (their §4): not rebuilt; needs their
+  classifier written again.
+- **`rim/`'s code**: not read. Its table is the odd one of three (section 2); its death definition and burn-in
+  would say why.
+- **The sealed-set booking has no second implementation.** The 9-core itself is checked against python in every
+  generation of the validation runs; the sums of the booking (deaths kept, exposure) are not. `pycheck.py` with the
+  `core` function of `kink.py` added would do it (minutes of python).
+- **Kinked walls where they were not searched through the whole life**: strips of 5 and 6 rows and closed tubes of
+  girth 4 or more were searched only in the generation before each death (0.13% of deaths at (5, 4), 0.02% at
+  (6, 4)). `sf … 16` on `slab_4_0_4`, `prism_9_5` (30 s, 300 s) would settle whether the lead's tube table is touched
+  at girth 4.
+- **The common offset between the two codes** (mine higher by 0.0017 ± 0.0009): soup 0.4 against 0.5 or T0. One run of `sf`
+  with soup 0.5 and T0 = 200 on (4, 4), 30 s. It cancels in every price.
+- **The scatter of (4, 7) between seeds** (χ² on five seeds in section 2): two more seeds of 480 s each if it matters.
+- **The lead's table of closed tubes and the hull anchors** are used as quoted (CLAIMS CN5, GL3; NOTEBOOK 2026-11-14).
+- **The form p∞ − b/L²** is a fit to four points, not derived; and whether an open row of a triangle is priced
+  like a loop of the same length is assumed by both readings of the hull, measured by neither.
+- **Not run for lack of time**: (6 rows, L = 6), (6, 5) to ± 0.010, (7 rows, L = 5), anything at L = 7 beyond 4 rows
+  (section 3 gives the cost of each). T0 below 1,000, other rim kinds, other soups: not tried.
+- The bookkeeping of `sf.c` otherwise: the three primitives against python in every generation (`validate_log.txt`,
+  `validate_final_log.txt`), the anchors of section 0, and `pycheck.py`, a plain numpy simulation of the "all" and
+  "wall" bookings on (3, 4) at T0 = 300: all first deaths 8.5579 ± 0.0137 (5,306 deaths), no wall before 8.6172 ± 0.0141, walls 6.1%, against 8.5528 ± 0.0010, 8.6122 ± 0.0010 and 6.1% from `sf` at the same T0 (`pycheck_log.txt`).
+
+## 7. Commands
+
+From the repository root; one core; times as measured here.
+
+    sh research/audit/blaststrips/validate_final.sh                                              # 1 min: 12 vessels against the oracle, 12 × PASS
+    sh research/audit/blaststrips/validate.sh > research/audit/blaststrips/validate_log.txt      # 4 min: 24 runs on 14 vessels
+    sh research/audit/blaststrips/queue.sh                                                       # 2 h 35 min: 36 runs, appends to runs.txt
+    sh research/audit/blaststrips/queue2.sh                                                      # 33 min: 5 runs, then the three logs
+    python3 research/audit/blaststrips/table.py > research/audit/blaststrips/table_out.txt       # 1 s: every number above, from runs.txt
+    (cd research/audit/blaststrips && python3 kink.py 5 6)                                       # 10 s: a kinked wall
+    (cd research/audit/blaststrips && python3 pycheck.py prism 5 4 300 9000)                     # 1 min: the bookkeeping in numpy
+
+One headline number in under a minute (the kinked-wall correction at (3 rows, L = 6); the first line builds `sf`
+and the vessel if they are missing):
+
+    S=research/scratch/audit_strips; python3 research/audit/blaststrips/vessel.py check prism 5 6 2000 > /dev/null
+    $S/sf $S/prism_5_6.bin life 11 1000 100000000 45 0.4 16 | tr ' ' '\n' | grep 'lt_\|walls\|D_t3'
+    # lt_t3 = 12.14 (their rule; theirs 12.1464 ± 0.0084), lt_k = 12.29 (any dead sealed set), walls / (walls + D_t3) = 0.856
+
+and one row of 4 unit rows in 3.5 minutes: `$S/sf $S/prism_7_6.bin life 11 1000 100000000 210 0.4 16` after
+`python3 research/audit/blaststrips/vessel.py prism 7 6` gives lt_t3 = 16.49 ± 0.016 (theirs 16.4981 ± 0.0093).
 
 A run is `sf VESSEL.bin life SEED T0 MAXDEATHS SECONDS SOUP PK` (PK = 16: search for sealed sets every 16
 generations; 0: only in the generation before each death); `runs.txt` holds the counts of every booking, the
