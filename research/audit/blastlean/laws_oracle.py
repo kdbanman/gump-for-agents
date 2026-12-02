@@ -11,7 +11,7 @@ tried. It says nothing about the proofs, and nothing beyond the sizes tried.
 Infinite wires are cut to a finite stretch and compared only on the units the cut ends cannot have reached
 (a neighbour moves x by at most 2, so one unit per generation: Gump.Tape.near_unitOf).
 
-Sections: states tape unzip line clock call signals meetUK0 divider
+Sections: states tape unzip line clock call signals meetUK0 divider fronts beam readers
 """
 import os, random, re, sys
 import leanlib as L
@@ -255,8 +255,110 @@ def divider():
            f'N = 8..12: (N, returns after 8 from 2N - 3, no smaller period, not from 2N - 4): {res}')
 
 
+def fronts():
+    """meet_UH, meet_EH, meet_EK: from 2n + t0 on, four generations are `front seam` of the configuration, and the
+    units seam - 2 .. seam + 3 hold the medium."""
+    par, dr, cells, tb = kinds()
+    BOc = [(0, 0, 1), (0, 0, 5), (0, 1, 2), (0, 1, 4), (1, 2, 2)]            # TapeMeetFront.BOc, BEc (by hand)
+    BEc = [(0, 1, 2), (0, 1, 4), (1, 0, 0), (1, 0, 2), (1, 0, 4)]
+    sd = L.src('TapeMeetData.lean')
+    blk = sd[sd.index('def medEK'):]
+    blk = blk[:blk.index('| _, _ => []')]
+    med = {(int(a), int(b)): [tuple(map(int, t)) for t in L.PT.findall(v)]
+           for a, b, v in re.findall(r'\|\s*(\d),\s*(\d)\s*=>\s*(.*)', blk)}
+    assert len(med) == 8
+
+    def wireB(t, lo, hi):
+        return L.ucfg(lambda u: BOc if t % 2 == 0 else BEc, lo, hi)
+
+    def medC(t, n, lo, hi):                 # shiftC n (medC medEK t): unit u holds med (t % 4) ((u - n) % 2)
+        return L.ucfg(lambda u: med[(t % 4, (u - n) % 2)], lo, hi)
+
+    def front(m, C, lo, hi):                # glue m (shiftC (-2) C) (shiftC 2 C), on the units lo .. hi
+        return frozenset(p for p in (L.shift_pt(-2, q) for q in C) if lo <= L.unit_of(p) <= min(m, hi)) | \
+            frozenset(p for p in (L.shift_pt(2, q) for q in C) if max(m + 1, lo) <= L.unit_of(p) <= hi)
+
+    cases = [('meet_UH', 'U', 'H', 1, 5, 4, 12, 'B'), ('meet_EH', 'E', 'H', 0, 5, 1, 22, 'B'),
+             ('meet_EK', 'E', 'K0', 0, 4, 1, 12, 'EK')]
+    for name, A, B, a_, b0, seam0, t0, medium in cases:
+        res = []
+        for n in range(0, 3):
+            tmax = t0 + 9
+            T = 2 * n + tmax + 4
+            M = T + 16
+            lo, hi = a_ - M, b0 + 2 * n + M
+            c = train(tb, 1, lo, hi) ^ (sig(cells, A, a_) | sig(cells, B, b0 + 2 * n))
+            orb = [c]
+            for _ in range(T):
+                orb.append(L.step(orb[-1]))
+            m = seam0 + n
+            bad_f = bad_m = early = 0
+            for t in range(t0 - 4, tmax + 1):
+                g = 2 * n + t
+                a, b = lo + g + 4, hi - g - 4
+                f_ok = L.window(orb[g + 4], a, b) == front(m, orb[g], a, b)
+                want = wireB(t, m - 2, m + 3) if medium == 'B' else medC(t, n, m - 2, m + 3)
+                m_ok = L.window(orb[g], m - 2, m + 3) == want
+                if t >= t0:
+                    bad_f += not f_ok; bad_m += not m_ok
+                else:
+                    early += (f_ok and m_ok)
+            res.append((n, bad_f, bad_m, early))
+        report(name, all(f == 0 and mm == 0 for _, f, mm, _ in res),
+               f'n = 0, 1, 2, t = {t0}..{t0 + 9}: (n, failures of the front law, failures of the medium clause, '
+               f'how many of the 4 generations before t = {t0} satisfy both): {res}')
+
+
+def beam():
+    import json
+    sd = L.src('LineBeamData.lean')
+
+    def table(name):
+        blk = sd[sd.index(f'def {name} : Int → List Pt'):]
+        blk = blk[:blk.index('| _ => []')]
+        return {int(a): [tuple(map(int, t)) for t in L.PT.findall(v)] for a, v in re.findall(r'\|\s*(-?\d+)\s*=>\s*(.*)', blk)}
+    leftU, evenU, oddU = table('leftU'), table('evenU'), table('oddU')
+    b0, b1 = L.lean_list('LineBeamData.lean', 'b0'), L.lean_list('LineBeamData.lean', 'b1')
+    j = json.load(open(os.path.join(L.ROOT, 'research', 'signals', 'objects', 'beam-5f.json')))
+    res = []
+    for N in range(1, 15):
+        RU = evenU if N % 2 == 0 else oddU
+
+        def beamU(u):                        # Beam.beamU N
+            return leftU.get(u, []) if u < 0 else ((b0 if u % 2 == 0 else b1) if u < N else RU.get(u - N, []))
+        c = L.ucfg(beamU, -8, N + 8)
+        obj = set(map(tuple, j['left'])) | {L.shift_pt(k, tuple(p)) for k in range(N) for p in (j['b0'] if k % 2 == 0 else j['b1'])} | \
+            {L.shift_pt(N, tuple(p)) for p in (j['R_even'] if N % 2 == 0 else j['R_odd'])}
+        orb = orbit_table(c, 0, 4)
+        res.append((N, orb[4] == orb[0], all(orb[k] != orb[0] for k in (1, 2, 3)), c == obj))
+    report('beam_period', all(a and b and c for _, a, b, c in res),
+           f'N = 1..14: (N, run (beam N) 4 = beam N, no smaller period, beam N = the catalogue\'s Object(N)): {res}')
+
+
+def readers():
+    rnd = random.Random(11)
+    capL = frozenset(L.lean_list('ClockData.lean', 'capL'))
+    capL9 = frozenset(L.lean_list('CallReaderData.lean', 'capL9'))
+    out = []
+    for name, cap, first in (('reader_run', capL, 0), ('reader9_run', capL9, 4)):
+        assert all(L.unit_of(p) < first for p in cap)
+        bad = 0; n = 8; words = 10
+        for _ in range(words):
+            hi = first + 3 * n + 20
+            w = {u: rnd.choice('BC') for u in range(first, hi + n + 1)}
+            c = cap | L.tape(lambda u: w[u], first, hi)
+            for g in range(1, n + 1):
+                c = L.run(c, 2)
+                b = hi - 2 * g
+                want = cap | L.tape(lambda u: w[u + g], first, b)
+                bad += frozenset(p for p in c if L.unit_of(p) <= b) != want
+        out.append((name, len(cap), bad))
+    report('readers', all(b == 0 for _, _, b in out), 'ten random words each, generations 2..16: the cap unchanged and the word '
+           f'moved n units, cell for cell; (theorem, cap cells, mismatches): {out}')
+
+
 SECTIONS = dict(states=states, tape=tape, unzip=unzip, line=line, clock=clock, call=call, signals=signals,
-                meetUK0=meetUK0, divider=divider)
+                meetUK0=meetUK0, divider=divider, fronts=fronts, beam=beam, readers=readers)
 if __name__ == '__main__':
     for name in (sys.argv[1:] or list(SECTIONS)):
         SECTIONS[name]()

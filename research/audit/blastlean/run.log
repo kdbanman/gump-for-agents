@@ -1,0 +1,37 @@
+offsets axis X: 12 in Basic.lean, 12 distinct, equal to oracle.offsets as a set: True
+offsets axis Y: 12 in Basic.lean, 12 distinct, equal to oracle.offsets as a set: True
+offsets axis Z: 12 in Basic.lean, 12 distinct, equal to oracle.offsets as a set: True
+rule: B [4, 5] S [3, 4, 5] ; oracle B [4, 5] S [3, 4, 5]
+local: 24576 neighbourhood states (3 axes x 8192), mismatches at the centre: 0
+soups: 10 seeds, 310 generations compared state for state, mismatching generations: 0
+non-cells: live non-cells are dead after one step and do not disturb the cube still life: True
+rule_tie: PASS
+line-C capA = Line.capA: same (18 cells)
+line-C gun = Line.gun: same (15 cells)
+line-C unit = Tape.cellsOf C: same (5 cells, transliterated)
+clock-C capL = Clock.capL: same 
+clock-C capR = Clock.capR: same 
+clock-C unit = Tape.cellsOf C: same 
+clock-C ignite = (1,0,4), the cell litList adds at unit N/2: same (file: [1, 0, 4])
+divider-C8 osc = Divider.osc: same (24 cells)
+divider-C8 capA, gun = line-C: same 
+call9 run 0 extra = Call.line: same (162 cells)
+call9 run 0 ops[3] made live = Call.callCells: same (at generation 280 of the run, an even generation; Lean puts it at 0)
+call9 crossing unit 4 + crossings[0] = Call.cross = 35: same 
+call9 stators + sites = Unzip.hexCells 15 in bit order: same 
+object_tie: PASS
+states soup 1: ok -- 60 oracle generations, Lean-reading step differs at 0
+states soup 2: ok -- 60 oracle generations, Lean-reading step differs at 0
+states soup 3: ok -- 60 oracle generations, Lean-reading step differs at 0
+tape_run: ok -- 12 random words over {B, C}, generations 2..12: run (tape w) (2n) = tape (w shifted n) on the uncontaminated units; mismatches 0
+unzip_law_sharp: ok -- k = 1..8: run (countRead k) (2n) = tape (pulses k (2 - n)) for every n from the first listed up to k + 7, false at the n before it; (k, first n, store stands): [(1, 4, True), (2, 5, True), (3, 6, True), (4, 7, True), (5, 8, True), (6, 9, True), (7, 10, True), (8, 11, True)]; the law says first n = k + 3
+line_orbit: ok -- N = 2..10, s ≤ 2N + 8, p ≤ 12: run (lineC N) (s + p) = run (lineC N) s iff 2N ≤ s and 4 | p; violations 0; cells 33 + 5N: True
+lit_clock: ok -- N = 1..14: the lit clock at generation max(N - 2, 0) returns first after exactly 4N + 2; for N ≥ 6 no earlier generation is on that cycle; (N, exact, earlier generations on the cycle): [(1, True, []), (2, True, []), (3, True, []), (4, True, []), (5, True, []), (6, True, []), (7, True, []), (8, True, []), (9, True, []), (10, True, []), (11, True, []), (12, True, []), (13, True, []), (14, True, [])]
+call_law: ok -- k = 1, 2, 3, 5, every generation to 2(k + 17) + 10: (a) run (callStart k) t = V k t ∪ Lf t and disjoint, (b) V k (2n) = tape (pulses k (cross + 3 - (n - 14))) from n = k + 17, LineRest from n = 21; (k, generations where (a) fails, where V and Lf meet, first n from which (b) holds, first n of rest): [(1, 0, 0, 18, 21), (2, 0, 0, 19, 21), (3, 0, 0, 20, 21), (5, 0, 0, 22, 21)]
+signal_run: ok -- nine kinds, two places each, n = 1..6: run (train 1 xor sig K u) (2n) = train (1 + 2n) xor sig K (u + dir n); mismatches 0; train_step mismatches 0
+meet_U_K0: ok -- a = 1, 3, n = 0..3: run (pair U K0 a (a + 3 + 2n)) (2n + t) = train (1 + 2n + t) for t ≥ 4; (a, n, first t from which it holds): [(1, 0, 4), (1, 1, 4), (1, 2, 4), (1, 3, 4), (3, 0, 4), (3, 1, 4), (3, 2, 4), (3, 3, 4)]
+divider_period: ok -- N = 8..12: (N, returns after 8 from 2N - 3, no smaller period, not from 2N - 4): [(8, True, True, True), (9, True, True, True), (10, True, True, True), (11, True, True, True), (12, True, True, True)]
+meet_UH: ok -- n = 0, 1, 2, t = 12..21: (n, failures of the front law, failures of the medium clause, how many of the 4 generations before t = 12 satisfy both): [(0, 0, 0, 0), (1, 0, 0, 0), (2, 0, 0, 0)]
+meet_EH: ok -- n = 0, 1, 2, t = 22..31: (n, failures of the front law, failures of the medium clause, how many of the 4 generations before t = 22 satisfy both): [(0, 0, 0, 1), (1, 0, 0, 1), (2, 0, 0, 1)]
+meet_EK: ok -- n = 0, 1, 2, t = 12..21: (n, failures of the front law, failures of the medium clause, how many of the 4 generations before t = 12 satisfy both): [(0, 0, 0, 2), (1, 0, 0, 2), (2, 0, 0, 2)]
+beam_period: ok -- N = 1..14: (N, run (beam N) 4 = beam N, no smaller period, beam N = the catalogue's Object(N)): [(1, True, True, True), (2, True, True, True), (3, True, True, True), (4, True, True, True), (5, True, True, True), (6, True, True, True), (7, True, True, True), (8, True, True, True), (9, True, True, True), (10, True, True, True), (11, True, True, True), (12, True, True, True), (13, True, True, True), (14, True, True, True)]
