@@ -175,3 +175,24 @@ cells per rim parent 1.02, per inner parent 1.29; live cells of thin faces are 5
 44. The two numbers are the same at 45 and 63 cells within 0.03 each: **45%** (then the drift of g with the face is
     the falling share of rim cells, 0.60 → 0.52, and nothing else).
 45. The rim share of the live cells of a thin face (p = 8) falls from 45 to 63 cells by at least 0.04: **70%**.
+
+## Block 10 (successor, 06:57 UTC): rule P, frozen in `fx.py` before any 84- or 108-cell value of it was computed
+
+Seen: the anchors; the long 84-cell run's header line only (`pk 13 13002 3000000`: 150 deaths, ln τ 18.2212 ± 0.0816),
+none of its rows; rule P's calibrations on known faces: 45 → 63 cells 13.507 (p_c = 11; −0.12) and 13.408 (p_c = 16;
+−0.22); 30 → 45 cells 9.637 (p_c = 9; −0.16), 9.447 (p_c = 12; −0.35); 63 → 63 reproduces 13.6300 (identity check).
+Rule P (`fx.py` header): rows p ≥ p_c the target's own living-state rows, rows p ≤ 5 the 63-cell rows at equal
+population, rows 6 ≤ p < p_c the base face's row p_b = round(max(p A_b/A_T, 6)) under the branching (Cramér) scaling
+r = p/p_b; ln τ from the quasi-stationary law. No lifetime of the target enters.
+
+P84 := `fx.py pred 11 13` (base 63, target's 300,000-generation rows, p_c = 11). P108a := `fx.py pred 11 15` (base 63).
+P108b := `fx.py pred b13 15` (base: the long 84-cell run, rows ≥ 2,000 counts as they are). Pw84 := `BASE5=w63 fx.py
+pred w63 w84` (wrapped (1,4),(0,28) from wrapped (1,4),(0,21)).
+
+46. P84 within 0.10 of 18.141: **35%**; within 0.25: **90%**; below 18.141: **85%**. (My point estimate: 18.03.)
+47. P108a within 0.25 of 23.339: **15%**; within 0.60: **65%**; below: **92%**. (Point: 22.75.)
+48. P108b within 0.25 of 23.339: **25%**; within 0.60: **75%**; below: **85%**. (Point: 22.85.)
+49. **Slope (P108b − P84)/24 within 0.01 of gump's 0.2166: 40%.** (P108a − P84)/24 within 0.01: **30%**.
+50. Pw84 within 0.25 of 17.5387: **30%**; below it: **85%**.
+51. At 84 cells (long run), θ(p) at equal density x = p/84 in [0.07, 0.13] exceeds θ of the 63-cell face at the same x
+    by more than 0.01 on average: **55%**; by more than 0.02: **30%**.
