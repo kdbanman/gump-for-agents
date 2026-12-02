@@ -232,11 +232,12 @@ theorem ofTorus_next_layer (hH : 0 < H) (hD : 0 < D) (hd : 1 ≤ d) (hR : ℤ �
   have hcnt := count_layers ((ofTorus H K D d).cfg (layerState (ofTorus H K D d) hR) (allHeads (ofTorus H K D d)))
     ((ofTorus H K D d).cell i) (torusG d hR)
     (fun q hq => ofTorus_cfg_layer (K := K) hH hD hd hR (nbrs_isCell _ hcell q hq))
-  rw [hcnt, hself, hp]
-  congr 1
-  have : 3 - 2 * (d : ℤ) ≤ 1 - 2 * (j : ℤ) ∧ 1 - 2 * (j : ℤ) ≤ 1 := by omega
+  have h1 : 3 - 2 * (d : ℤ) ≤ 1 - 2 * (j : ℤ) ∧ 1 - 2 * (j : ℤ) ≤ 1 := by omega
   have h2 : ¬ (1 - 2 * (j : ℤ) = 1 - 2 * (d : ℤ) ∨ 1 - 2 * (j : ℤ) = -1 - 2 * (d : ℤ)) := by omega
-  simp [torusG, this, h2]
+  have e1 : torusG d hR (1 - 2 * (j : ℤ)) = hR (1 - 2 * (j : ℤ)) := by
+    unfold torusG
+    rw [decide_eq_true h1, decide_eq_false h2, Bool.true_and, Bool.or_false]
+  rw [hcnt, hself, hp, e1]
 
 /-- **d ≥ 4 on every wrapped face: the firewall.** The three real layers just above the coins lie strictly below
 the face; once they are dead they stay dead whatever the coins show and whatever the face does, and every coin
@@ -272,10 +273,11 @@ theorem ofTorus_no_firewall (hH : 0 < H) (hD : 0 < D) (hd2 : 2 ≤ d) (hd3 : d �
       rw [layerState_testBit _ _ hi] at hbit
       simp only [decide_eq_true_eq] at hbit
       rw [hbit]; exact hS1
-    · obtain ⟨i, hi, hdot, hn⟩ := ofTorus_next_layer (K := K) hH hD (by omega)
+    · obtain ⟨i, hi, hdot, hn⟩ := ofTorus_next_layer (K := K) (d := d) hH hD (by omega)
         (fun s => decide (s = 1)) (j := d - 1) (by omega)
       intro hdead
-      apply hdead i hi _ (by rw [hdot]; push_cast [show (1 : ℕ) ≤ d by omega]; convert hb using 1; ring)
+      have e : (1 - 2 * ((d - 1 : ℕ) : ℤ)) = 3 - 2 * (d : ℤ) := by omega
+      apply hdead i hi _ (by rw [hdot, e]; exact hb)
       rw [hn]
       interval_cases d <;> decide
   · -- d = 3 and S = {layer 1}: face and layer 2 alive, layer 1 dead; a birth in layer 1
@@ -383,16 +385,17 @@ theorem mem_hLayer_of_nonneg {q : Pt} (hq : q.isCell = true) (hx : 0 ≤ q.x) (h
   refine ⟨⟨hq, ?_⟩, hj⟩
   omega
 
-/-- The configuration of a layer state under all coins heads near a hull face, as a function of the level. -/
-def hullG (R d : ℕ) (t : ℤ → Bool) (s : ℤ) : Bool :=
-  (decide ((R : ℤ) - 2 * ((d : ℤ) - 1) ≤ s ∧ s ≤ R) && t s) ||
-    decide (s = (R : ℤ) - 2 * (d : ℤ) ∨ s = (R : ℤ) - 2 * (d : ℤ) - 2)
+/-- The configuration of a layer state under all coins heads near a hull face, as a function of the level
+k = s − R relative to the face (0 the face, −2j layer j). -/
+def hullG (d : ℕ) (t : ℤ → Bool) (k : ℤ) : Bool :=
+  (decide (-2 * ((d : ℤ) - 1) ≤ k ∧ k ≤ 0) && t k) || decide (k = -2 * (d : ℤ) ∨ k = -2 * (d : ℤ) - 2)
 
 /-- On a hull face, a state that depends only on the layer, with every coin heads, at a cell with non-negative
-coordinates: alive iff its level is a real level (R − 2(d − 1) ≤ s ≤ R) passing hR, or a coin level. -/
+coordinates: alive iff its level is a real level passing t, or a coin level (levels relative to the face). -/
 theorem ofHull_cfg_layer (hR : R % 2 = 1) (hd : 1 ≤ d) (t : ℤ → Bool) {q : Pt} (hq : q.isCell = true)
     (hx : 0 ≤ q.x) (hy : 0 ≤ q.y) (hz : 0 ≤ q.z) :
-    (ofHull R d).cfg (layerState (ofHull R d) t) (allHeads (ofHull R d)) q = hullG R d t (d111.dot q) := by
+    (ofHull R d).cfg (layerState (ofHull R d) (fun s => t (s - R))) (allHeads (ofHull R d)) q =
+      hullG d t (d111.dot q - R) := by
   rw [cfg_layer, show (ofHull R d).red q = q from rfl, hullG]
   have hodd := cell_dot_odd hq
   have hsum : d111.dot q = q.x + q.y + q.z := d111_dot q
@@ -412,8 +415,12 @@ theorem ofHull_cfg_layer (hR : R % 2 = 1) (hd : 1 ≤ d) (t : ℤ → Bool) {q :
       · simp only [ofHull, List.mem_append]; exact Or.inl (mem_hLayer_of_nonneg hq hx hy hz h)
       · simp only [ofHull, List.mem_append]
         exact Or.inr (mem_hLayer_of_nonneg hq hx hy hz (j := d + 1) (by push_cast; linarith))
+  have e1 : ((R : ℤ) - 2 * ((d : ℤ) - 1) ≤ d111.dot q ∧ d111.dot q ≤ R) ↔
+      (-2 * ((d : ℤ) - 1) ≤ d111.dot q - R ∧ d111.dot q - R ≤ 0) := by omega
+  have e2 : (d111.dot q = (R : ℤ) - 2 * (d : ℤ) ∨ d111.dot q = (R : ℤ) - 2 * (d : ℤ) - 2) ↔
+      (d111.dot q - R = -2 * (d : ℤ) ∨ d111.dot q - R = -2 * (d : ℤ) - 2) := by omega
   rw [Bool.eq_iff_iff]
-  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, hreal, hcoin]
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, hreal, hcoin, e1, e2]
 
 /-- The witness cell of layer j under the hull face: (R − 4 − 2j, 2, 2); its twelve neighbours have
 non-negative coordinates when R ≥ 2j + 5. -/
@@ -445,11 +452,11 @@ theorem hullCell_mem (hR : R % 2 = 1) {j : ℕ} (hj : 2 * j + 5 ≤ R) (hjd : j 
 theorem ofHull_next_layer (hR : R % 2 = 1) (hd : 1 ≤ d) (t : ℤ → Bool) {j : ℕ} (hj : 2 * j + 5 ≤ R)
     (hjd : j < d) :
     ∃ i < (ofHull R d).A, d111.dot ((ofHull R d).cell i) = (R : ℤ) - 2 * (j : ℤ) ∧
-      ((ofHull R d).next (layerState (ofHull R d) t) (allHeads (ofHull R d))).testBit i =
-        rule (t ((R : ℤ) - 2 * (j : ℤ)))
-          (bv (hullG R d t ((R : ℤ) - 2 * (j : ℤ) + -4)) + 2 * bv (hullG R d t ((R : ℤ) - 2 * (j : ℤ) + -2)) +
-            6 * bv (hullG R d t ((R : ℤ) - 2 * (j : ℤ) + 0)) + 2 * bv (hullG R d t ((R : ℤ) - 2 * (j : ℤ) + 2)) +
-            bv (hullG R d t ((R : ℤ) - 2 * (j : ℤ) + 4))) := by
+      ((ofHull R d).next (layerState (ofHull R d) (fun s => t (s - R))) (allHeads (ofHull R d))).testBit i =
+        rule (t (-2 * (j : ℤ)))
+          (bv (hullG d t (-2 * (j : ℤ) - 4)) + 2 * bv (hullG d t (-2 * (j : ℤ) - 2)) +
+            6 * bv (hullG d t (-2 * (j : ℤ))) + 2 * bv (hullG d t (-2 * (j : ℤ) + 2)) +
+            bv (hullG d t (-2 * (j : ℤ) + 4))) := by
   obtain ⟨i, hi, hc⟩ := hullCell_mem (d := d) hR hj hjd
   obtain ⟨hcell, hnb⟩ := hullCell_nbrs hR hj
   have hp : d111.dot ((ofHull R d).cell i) = (R : ℤ) - 2 * (j : ℤ) := by
@@ -458,16 +465,22 @@ theorem ofHull_next_layer (hR : R % 2 = 1) (hd : 1 ≤ d) (t : ℤ → Bool) {j 
   rw [next_testBit _ _ _ hi, hc]
   simp only [step, hcell, Bool.true_and]
   have hself := ofHull_cfg_layer hR hd t hcell (by simp [hullCell]; omega) (by simp [hullCell]) (by simp [hullCell])
-  have hcnt := count_layers ((ofHull R d).cfg (layerState (ofHull R d) t) (allHeads (ofHull R d)))
-    (hullCell R j) (hullG R d t) (fun q hq => ofHull_cfg_layer hR hd t (nbrs_isCell _ hcell q hq) (hnb q hq).1
-      (hnb q hq).2.1 (hnb q hq).2.2)
+  have hcnt := count_layers ((ofHull R d).cfg (layerState (ofHull R d) (fun s => t (s - R)))
+    (allHeads (ofHull R d))) (hullCell R j) (fun s => hullG d t (s - R))
+    (fun q hq => ofHull_cfg_layer hR hd t (nbrs_isCell _ hcell q hq) (hnb q hq).1 (hnb q hq).2.1 (hnb q hq).2.2)
   have hp' : d111.dot (hullCell R j) = (R : ℤ) - 2 * (j : ℤ) := by rw [← hc]; exact hp
-  rw [hcnt, hself, hp']
-  congr 1
-  have : (R : ℤ) - 2 * ((d : ℤ) - 1) ≤ (R : ℤ) - 2 * (j : ℤ) ∧ (R : ℤ) - 2 * (j : ℤ) ≤ R := by omega
-  have h2 : ¬ ((R : ℤ) - 2 * (j : ℤ) = (R : ℤ) - 2 * (d : ℤ) ∨
-      (R : ℤ) - 2 * (j : ℤ) = (R : ℤ) - 2 * (d : ℤ) - 2) := by omega
-  simp [hullG, this, h2]
+  have h1 : -2 * ((d : ℤ) - 1) ≤ -2 * (j : ℤ) ∧ -2 * (j : ℤ) ≤ 0 := by omega
+  have h2 : ¬ (-2 * (j : ℤ) = -2 * (d : ℤ) ∨ -2 * (j : ℤ) = -2 * (d : ℤ) - 2) := by omega
+  have e1 : hullG d t (-2 * (j : ℤ)) = t (-2 * (j : ℤ)) := by
+    unfold hullG
+    rw [decide_eq_true h1, decide_eq_false h2, Bool.true_and, Bool.or_false]
+  have k1 : (R : ℤ) - 2 * (j : ℤ) + -4 - R = -2 * (j : ℤ) - 4 := by ring
+  have k2 : (R : ℤ) - 2 * (j : ℤ) + -2 - R = -2 * (j : ℤ) - 2 := by ring
+  have k3 : (R : ℤ) - 2 * (j : ℤ) + 0 - R = -2 * (j : ℤ) := by ring
+  have k4 : (R : ℤ) - 2 * (j : ℤ) + 2 - R = -2 * (j : ℤ) + 2 := by ring
+  have k5 : (R : ℤ) - 2 * (j : ℤ) + 4 - R = -2 * (j : ℤ) + 4 := by ring
+  have k6 : (R : ℤ) - 2 * (j : ℤ) - R = -2 * (j : ℤ) := by ring
+  rw [hcnt, hself, hp', k1, k2, k3, k4, k5, k6, e1]
 
 /-- **d ≥ 4 on every hull face: the firewall.** The three real layers just above the coins lie strictly below the
 face; once they are dead they stay dead whatever the coins show and whatever the face does, and every coin pattern
@@ -496,19 +509,18 @@ theorem ofHull_no_firewall (hR : R % 2 = 1) (h9 : 9 ≤ R) (hd2 : 2 ≤ d) (hd3 
       ¬ (ofHull R d).LayersDead S ((ofHull R d).next x ω) := by
   have hS1 : ¬ S R := fun h => by obtain ⟨j, hj, -, e⟩ := hS R h; omega
   by_cases hb : S ((R : ℤ) - 2 * ((d - 1 : ℕ) : ℤ))
-  · refine ⟨layerState (ofHull R d) (fun s => decide (s = R)), bits_lt _ _, ?_, allHeads (ofHull R d), ?_⟩
+  · refine ⟨layerState (ofHull R d) (fun s => (fun k => decide (k = 0)) (s - R)), bits_lt _ _, ?_,
+      allHeads (ofHull R d), ?_⟩
     · intro i hi hbit
       rw [layerState_testBit _ _ hi] at hbit
       simp only [decide_eq_true_eq] at hbit
-      rw [hbit]; exact hS1
-    · obtain ⟨i, hi, hdot, hn⟩ := ofHull_next_layer (d := d) hR (by omega) (fun s => decide (s = R))
+      rw [show d111.dot ((ofHull R d).cell i) = R by omega]; exact hS1
+    · obtain ⟨i, hi, hdot, hn⟩ := ofHull_next_layer (d := d) hR (by omega) (fun k => decide (k = 0))
         (j := d - 1) (by omega) (by omega)
       intro hdead
       apply hdead i hi _ (by rw [hdot]; exact hb)
       rw [hn]
-      interval_cases d
-      · simp only [bv]; norm_num
-      · simp only [bv]; norm_num
+      interval_cases d <;> decide
   · obtain ⟨s, hs⟩ := hne
     obtain ⟨j, hj1, hjd, rfl⟩ := hS s hs
     have hd3' : d = 3 := by
@@ -524,20 +536,20 @@ theorem ofHull_no_firewall (hR : R % 2 = 1) (h9 : 9 ≤ R) (hd2 : 2 ≤ d) (hd3 
       have : j = 2 := by omega
       subst this; exact hb (by norm_num at hs ⊢; exact hs)
     subst hj
-    refine ⟨layerState (ofHull R 3) (fun s => decide (s = R ∨ s = (R : ℤ) - 4)), bits_lt _ _, ?_,
+    refine ⟨layerState (ofHull R 3) (fun s => (fun k => decide (k = 0 ∨ k = -4)) (s - R)), bits_lt _ _, ?_,
       allHeads (ofHull R 3), ?_⟩
     · intro i hi hbit
       rw [layerState_testBit _ _ hi] at hbit
       simp only [decide_eq_true_eq] at hbit
       rcases hbit with e | e
-      · rw [e]; exact hS1
-      · rw [e]; norm_num at hb; exact hb
+      · rw [show d111.dot ((ofHull R 3).cell i) = R by omega]; exact hS1
+      · rw [show d111.dot ((ofHull R 3).cell i) = (R : ℤ) - 2 * ((3 - 1 : ℕ) : ℤ) by push_cast; omega]; exact hb
     · obtain ⟨i, hi, hdot, hn⟩ := ofHull_next_layer (d := 3) hR (by norm_num)
-        (fun s => decide (s = R ∨ s = (R : ℤ) - 4)) (j := 1) (by omega) (by norm_num)
+        (fun k => decide (k = 0 ∨ k = -4)) (j := 1) (by omega) (by norm_num)
       intro hdead
       apply hdead i hi _ (by rw [hdot]; exact hs)
       rw [hn]
-      simp only [bv]; norm_num
+      decide
 
 /-- **A closed nonempty set of real layers strictly below a hull face exists iff d ≥ 4** (every odd R ≥ 9). -/
 theorem ofHull_firewall_iff (hR : R % 2 = 1) (h9 : 9 ≤ R) (hd : 1 ≤ d) :
