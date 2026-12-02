@@ -594,6 +594,11 @@ _Last updated 2026-11-14 by the lead._
   skin rebuild and the strips review (due 08:30 UTC). The other session's pushes send a CI notice about three times
   a minute; an ask to push less often is on pull request 39 (comment 7337389268).
 
+  **07:02 UTC 2026-12-02: one more audit is running**, of two rows that rest on one agent's code: Z13 (what the 37
+  unrecognised settled states are) and Q4 (birth at 3 breaks confinement). An Opus agent, one core, due 08:45 UTC,
+  writing `research/audit/REVIEW-zoo-q-rows.md` and `research/audit/zooq/`. Owed on return: the lead's check, a
+  notebook entry, the rows' grades and the count.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
