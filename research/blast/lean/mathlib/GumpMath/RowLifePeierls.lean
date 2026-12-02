@@ -485,7 +485,7 @@ inside one of the arcs. -/
 theorem prodTerms_parents (ε : ℝ) : ∀ Γ : List (ZMod L × ℕ), (∀ γ ∈ Γ, γ.2 < L) →
     Γ.Pairwise disj →
     ∀ t ∈ prodTerms (Γ.map (fun γ => shapesF ε γ.2 γ.1 γ.2)),
-      (∀ q ∈ t.2, ∃ γ ∈ Γ, ∃ k < γ.2, q.1 = γ.1 + k) ∧ (t.2.map Prod.fst).Nodup
+      (∀ q ∈ t.2, ∃ γ ∈ Γ, ∃ k : ℕ, k < γ.2 ∧ q.1 = γ.1 + (k : ZMod L)) ∧ (t.2.map Prod.fst).Nodup
   | [], _, _, t, ht => by simp [prodTerms] at ht; rw [ht]; simp
   | γ :: Γ, hL, hP, t, ht => by
       simp only [List.map_cons, prodTerms, List.mem_flatMap, List.mem_map] at ht
