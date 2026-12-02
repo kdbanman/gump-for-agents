@@ -56,13 +56,14 @@ population after generation t; X(t) = the real cells; C(t) = the coins read by t
 ### A3. Redraw: the state warns 4–6 generations ahead [measured]
 
 P(fall at t | X(t−k)), mean over 4,000 falls (2,000 at 84 cells), ± se from the scatter over falls; in brackets the
-ratio to the unconditional fall rate (falls per exposure lane-generation: 4.69e-3, 1.53e-3, ≈ 5.4e-4).
+ratio to the unconditional fall rate (falls per exposure lane-generation: 4.69e-3, 1.53e-3, 5.09e-4). A second run
+at 63 cells (`falls/f63_d4b.sum`, seed 11042, current source) gives 0.878, 0.433, 0.100, 0.0147, 0.0035.
 
 | cells, d | k = 2 | 3 | 4 | 5 | 6 | file |
 |---|---|---|---|---|---|---|
 | 45, d = 4 | 0.953 ± 0.002 | 0.582 ± 0.005 | 0.193 ± 0.003 (41) | 0.041 ± 0.001 (8.8) | 0.0111 ± 0.0003 (2.4) | `falls/f45_d4b.sum` (rerun `f45_d4.sum` agrees) |
 | 63, d = 4 | 0.888 ± 0.004 | 0.447 ± 0.005 | 0.099 ± 0.002 (65) | 0.0137 ± 0.0004 (9.0) | 0.0039 ± 0.0001 (2.5) | `falls/f63_d4.sum` |
-| 84, d = 4 | 0.814 ± 0.006 | 0.340 ± 0.007 | 0.054 ± 0.002 (≈ 100) | 0.0056 ± 0.0003 (≈ 10) | 0.0011 ± 0.0001 (≈ 2) | `falls/f84_d4_partial.sum` (run unfinished at this commit) |
+| 84, d = 4 | 0.814 ± 0.006 | 0.340 ± 0.007 | 0.054 ± 0.002 (105) | 0.0056 ± 0.0003 (11) | 0.0011 ± 0.0001 (2.2) | `falls/f84_d4.sum` |
 | 45, d = 5 | 1 | 0.829 ± 0.004 | 0.429 ± 0.005 | 0.131 ± 0.002 (28) | 0.029 ± 0.001 (6.2) | `falls/f45_d5.sum` |
 | 45, d = 6 | 1 | 0.9997 | 0.773 ± 0.005 | 0.388 ± 0.005 | 0.116 ± 0.002 (25) | `falls/f45_d6.sum` |
 | 63, d = 5 | 1 | 0.719 ± 0.005 | 0.276 ± 0.004 | 0.052 ± 0.001 (34) | 0.0081 ± 0.0002 (5.3) | `falls/f63_d5.sum` |
@@ -73,10 +74,28 @@ ratio to the unconditional fall rate (falls per exposure lane-generation: 4.69e-
   0 or 1 (d = 4 → 5: 1; 5 → 6: 0), "one depth per generation" would say 1 and 1.
 - The memory shortens with the face (lag 3: 0.58, 0.45, 0.34 at 45, 63, 84 cells, d = 4) but the ratio to the
   unconditional rate at lags 5–6 is the same at all three sizes (≈ 9 and ≈ 2.4).
-- Before a fall the real layers swing: at 45 cells (d = 4, 4,000 falls, se ≤ 0.07 cells) layers 1, 2, 3 are low at
-  t−2 (17.9, 23.6, 23.8 against 19.6, 25.1, 24.9), high at t−1 (20.9, 26.4, 25.3; the face 24.9), and at t the face
-  falls to 13.2 with layers 1–3 at 15.0, 22.8, 24.1. At lags 3–6 the face and layer 1 sit 0.3–0.7 cells below their
-  means. A fall is the downswing of a swing that starts in layers 1–3, not a bolt from below.
+- Before a fall the real layers swing (d = 4; mean live cells of layers 0–3 at t−6 … t; se ≤ 0.14 cells):
+
+| cells | layer | t−6 | t−5 | t−4 | t−3 | t−2 | t−1 | t | mean |
+|---|---|---|---|---|---|---|---|---|---|
+| 45 | 0 (face) | 21.11 | 21.01 | 20.99 | 20.62 | 21.25 | 24.86 | 13.16 | 21.59 |
+| 45 | 1 | 19.15 | 18.91 | 19.02 | 19.25 | 17.88 | 20.87 | 14.95 | 19.57 |
+| 45 | 2 | 24.96 | 24.93 | 24.79 | 25.51 | 23.58 | 26.41 | 22.79 | 25.09 |
+| 45 | 3 | 24.88 | 24.78 | 24.54 | 25.19 | 23.82 | 25.30 | 24.06 | 24.87 |
+| 63 | 0 | 30.62 | 30.37 | 30.39 | 29.72 | 30.51 | 35.42 | 19.04 | 31.25 |
+| 63 | 1 | 27.17 | 26.90 | 27.29 | 27.08 | 25.50 | 29.48 | 21.32 | 27.75 |
+| 63 | 2 | 34.17 | 33.94 | 33.99 | 34.68 | 32.27 | 35.96 | 30.87 | 34.32 |
+| 63 | 3 | 34.06 | 33.85 | 33.89 | 34.34 | 32.92 | 34.69 | 33.03 | 34.12 |
+| 84 | 0 | 41.73 | 41.28 | 41.40 | 40.37 | 41.13 | 47.06 | 25.85 | 42.44 |
+| 84 | 1 | 36.69 | 36.06 | 36.40 | 36.52 | 34.41 | 39.15 | 28.98 | 37.22 |
+| 84 | 2 | 44.82 | 44.17 | 44.57 | 45.34 | 42.20 | 46.59 | 40.73 | 44.76 |
+| 84 | 3 | 44.58 | 44.21 | 44.21 | 45.18 | 43.02 | 45.24 | 43.25 | 44.66 |
+
+  Layers 1–3 are low at t−2, all four high at t−1, and at t the face and layer 1 collapse together. At lags 3–6 the
+  face and layer 1 already sit 0.3–2 cells below their means. A fall is the downswing of a swing that runs through
+  layers 0–3, with a small deficit of the face and layer 1 visible 4–6 generations ahead; it is not a bolt from
+  below. (Layer populations: `falls/f45_d4b.sum`, `f63_d4b.sum`, `f84_d4.sum`; the "mean" column is over all
+  exposure lane-generations of the same run.)
 - Commands: `S=research/scratch/blast/ffs2; gcc -O3 -march=native -o $S/rsf research/blast/ffs2/rs.c -lm`, then
   `$S/rsf 9 falls 9042 100000 4 $(cat research/blast/ffs2/data/bias_R9.txt) 22 14 0 22 4000 > f45.txt` (45 cells;
   63: `11 falls 11041 500000 4 $(cat …bias_R11.txt) 32 20 14 32 4000`; 84: `13 falls 13041 200000 4 $(cat
@@ -111,7 +130,10 @@ ratio to the unconditional fall rate (falls per exposure lane-generation: 4.69e-
 | 45 | 0.463 ± 0.006 | 0.296 ± 0.004 | 0.187 ± 0.003 | 0.117 ± 0.002 | 0.0728 ± 0.0011 | 0.0287 ± 0.0004 | 0.0118 ± 0.0002 | 0.00523 ± 0.00007 | – |
 | 63 | 0.496 ± 0.019 | 0.305 ± 0.013 | 0.189 ± 0.008 | 0.114 ± 0.005 | 0.0647 ± 0.0029 | 0.0229 ± 0.0010 | 0.0085 ± 0.0004 | 0.00312 ± 0.00012 | 0.00121 ± 0.00004 |
 
-  Size-independent to the errors for L ≤ 5 cells; beyond, ln q(45) − ln q(63) = 0.12, 0.23, 0.33, 0.52 at L = 6, 8,
+  84 cells (200,000 generations, 1 brute death, `falls/f84_d4.sum`; errors are large because few passages carry the
+  copies' deaths): q(6) 0.12 ± 0.06, q(8) 0.047 ± 0.023, q(10) 0.013 ± 0.007, q(12) 0.0041 ± 0.0022, q(14)
+  0.0014 ± 0.0008, q(16) 0.00055 ± 0.00029; ν(L)q(L) = 2.2e-8 at every L (ln τ ≈ 17.6 ± 0.5 against 18.141).
+  Size-independent to the errors for L ≤ 5 cells (45, 63); beyond, ln q(45) − ln q(63) = 0.12, 0.23, 0.33, 0.52 at L = 6, 8,
   10, 12. The identity 1/τ = ν(L) q(L) (ν = first passages per exposure lane-generation) holds at every L
   (45: 5.39–5.42e-5 against brute 5.44e-5; 63: 1.15–1.21e-6 against 1.21e-6) [proved as a counting identity: each
   death has exactly one last first-passage; checked]. So "all the size dependence is in how often falls happen"
@@ -123,7 +145,9 @@ ratio to the unconditional fall rate (falls per exposure lane-generation: 4.69e-
   lag 14, 17.4 at 9, 11.4 at 5 (45 cells). At 45 cells the death's fall is no less predictable than any fall: when
   it is a fall by definition (996 of 2,475 deaths) redraws from 4 generations before reproduce it 0.29 ± 0.01 of the
   time, against 0.19 for all falls; the layers swing the same way (layer 1: 17.8 at s−2, 22.4 at s−1, 11.5 at s).
-  `falls/f45_d4b.sum`.
+  `falls/f45_d4b.sum`. At 63 cells (293 deaths, `falls/f63_d4b.sum`) the death's fall, 35.0 → 18.0, when it is a fall
+  by definition (105 deaths), is reproduced from lags 2–6 at 0.966, 0.65, 0.18, 0.022, 0.0037 (all falls: 0.878,
+  0.433, 0.100, 0.0147, 0.0035); its layer 1 runs 26.0, 25.3, 31.4, 15.6 at s−3 … s (mean 27.75).
 - With my fall: ln(rate) changes by −1.12 from 45 to 63 cells while ln τ changes by +3.81; with the fraction of
   deaths that have a fall (0.44, 0.39), P(death within 25 generations | fall) carries 2.8 of the 3.8 nats.
 
@@ -297,7 +321,7 @@ death per 10 s.
 3.1 miss (lag 2 at 45 cells 0.953 ± 0.002, just above 0.95). 3.2 miss (0.582). 3.3 miss (ratio 41). 3.4 miss (lag 3
 at 63 cells 0.447). 3.5 miss (65). 3.6 miss (≈ 9 and ≈ 2.5). 3.7 miss (0.719 against 0.888: 0.17 apart). 3.8 hit
 (0.624). 3.9 hit (ratio 1.13). 3.10 hit (1.39). 3.12 miss (no drought). 3.13 hit (replay ratio 1.01, 0.95). 3.16
-miss (0.39). 3.11, 3.14, 3.15: see A6 and A7. I took the handed claim's short memory as my prior and was wrong in the
+miss (0.39). 3.11 undecided (q at 84 / q at 63 = 1.3 ± 0.7 at L = 12, 1.2 ± 0.6 at L = 14). 3.14, 3.15: see A6. I took the handed claim's short memory as my prior and was wrong in the
 same direction seven times: the state's warning lasts two generations longer than I expected.
 
 ## Forecasts scored (`PREDICTIONS.md`, commit ce2905b)
