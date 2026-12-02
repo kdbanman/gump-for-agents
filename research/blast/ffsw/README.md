@@ -283,7 +283,18 @@ crossing states (forward flux, fixed-effort splitting, look-ahead clones), even 
 variance at least E_c[q²]/E_c[q]² (the count and the spread of q among crossing states; E_c = over crossings), where
 plain running has 1/E_c[q]; the death paths weight crossing states by q, so the ratio is **G = 1/E_d[q]**, an upper
 bound on the variance gain. C = E_d[q]·E_d[1/q] = E_c[q²]/E_c[q]² measures the spread (1: all crossing states equally
-close to death). The basin is ξ at or below its median over the paths' states k ≥ 20; an estimator whose basin lies
+close to death).
+
+*The bound [proved under two hypotheses, stated].* Let first crossings of θ since the basin occur at rate r per
+lane-generation, with states X_i, and let q(X) = P(death before the next visit to the basin | X); every death has
+exactly one such last crossing, so 1/τ = r·E_c[q]. Hypotheses: (H1) in an exposure T the crossings are a Poisson
+number of independent draws from the crossing law (they are rare and separated by returns to the basin); (H2) given
+the crossing states, the estimator is unbiased for (1/T)·Σ_i q(X_i) (true of fixed-effort splitting with uniform
+resampling, of any number of clones per state, of look-ahead coordinates). By the law of total variance its variance is
+at least Var((1/T)·Σ_i q(X_i)) = (r/T)·E_c[q²], a relative variance of E_c[q²]/(rT·E_c[q]²), whatever is spent after the
+crossings; plain running over the same T has relative variance 1/(rT·E_c[q]). The ratio is E_c[q]/E_c[q²], and since
+a death's last crossing is drawn from the crossing law weighted by q, E_c[q²]/E_c[q] = E_d[q]. ∎ The bound counts only
+the basin run's exposure; any cost of the stages lowers the gain further. The basin is ξ at or below its median over the paths' states k ≥ 20; an estimator whose basin lies
 nearer θ re-arms later in the descent, stores a state nearer death and has a lower cap. The cap ignores the cost of
 estimating the crossing states' fate, which is what splitting spends its effort on.
 `python3 research/blast/ffsw/qbound.py research/scratch/blast/ffsw/qfeat_H_K_D.npz` (from `qfeat.py`; tables
