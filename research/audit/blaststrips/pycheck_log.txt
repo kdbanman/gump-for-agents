@@ -1,0 +1,1 @@
+pycheck prism_5_4 T0 300 lanes 1000 gens 9000 seed 1: all 8.5579 ± 0.0137 (5306 deaths)  no wall before 8.6172 ± 0.0141 (4996 deaths)  walls 322  share 6.1%  periodic 34
