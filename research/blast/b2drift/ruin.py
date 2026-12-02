@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""The ruin curve of a tube's front, by fixed-effort splitting (no tilt, no model of the die-back tail).
+
+psi(x) = P(the front of an empty band retreats to r <= r_0 - x before it advances to r >= r_0 + a), r_0 its position
+in a state drawn from the free front after a burn-in. Cramer-Lundberg: -ln psi(x) = kappa* x + O(1) for large x, for
+stationary mixing increments, kappa* the positive root of Lambda (SWEEP.md section 1). Splitting at the levels
+x = 1 .. K: stage k draws M stored states of level k uniformly with replacement, runs each on fresh randomness until
+retreat >= k+1 (stored for level k+1) or advance >= a (failure); P_k = successes / M; psi(K) = prod P_k (unbiased:
+the Feynman-Kac particle estimate). Prints ln psi(x), the stage probabilities, the number of distinct level-0
+ancestors of each level's states, and the least-squares slope of -ln psi over x in [x1, x2].
+
+    python3 ruin.py gump H K D L M Klev a seed thr1 thr2 [x1 x2]
+        gump's skin chain with L real layers over fresh coins (thresholds in 1/4096) on the slab (H,K),(0,D); the
+        functions coins / step_real of skin.py (validated against reference/oracle.py); axial coordinate and front as
+        in `skin.py tail` (s = the linear form vanishing on (H,K), divided by gcd; r = largest s carrying a live face
+        cell); face held dead on s < 3. Start: M replicas from a 0.35 soup, 70 generations, face emptied on s >= 45,
+        30 more generations; the states then are level 0.
+    python3 ruin.py dice H K D M Klev a seed [x1 x2]
+        the one-layer dice surrogate (kern.py) on the tube (H,K),(0,D) as in `sweep.py clone`: wall b < 2 or
+        b >= D - 2; start b in [2, 50) at density 1/2, 40 generations; r = largest occupied b.
+    python3 ruin.py validate H K D [GENS]
+        gump on the slab (H,K),(0,D) against reference/oracle.py on the covering cubic torus (3 lanes, every cell,
+        every generation) and the skin chain L = 5 (every step lifted into the oracle with its coins), each with a
+        negative control (one neighbour replaced) that must fail.
+"""
+import sys, os, time
+from math import gcd
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+
+def splitting(stp, front, x0, Klev, a, M, rng, x1, x2, label, per, tmax=600):
+    """x0: (m, w) uint8 states (copied into the stepping layout by stp's caller via `load`)."""
+    r0 = front(x0)
+    S, R0, ROOT = x0, r0, np.arange(len(r0))
+    lnpsi = [0.0]; probs = []; roots = [len(r0)]; gens = 0
+    for k in range(Klev):
+        idx = rng.integers(0, len(R0), size=M)
+        x = S[idx].copy(); r0k = R0[idx]; rt = ROOT[idx]
+        keepS, keepR, keepT = [], [], []
+        r = front(x)
+        done = r <= r0k - (k + 1)
+        if done.any():
+            keepS.append(x[done]); keepR.append(r0k[done]); keepT.append(rt[done])
+        act = ~done
+        x, r0k, rt = x[act], r0k[act], rt[act]
+        t = 0
+        while len(r0k) and t < tmax:
+            x = stp(x); t += 1; gens += len(r0k)
+            r = front(x)
+            succ = r <= r0k - (k + 1)
+            fail = r >= r0k + a
+            if succ.any():
+                keepS.append(x[succ]); keepR.append(r0k[succ]); keepT.append(rt[succ])
+            go = ~(succ | fail)
+            x, r0k, rt = x[go], r0k[go], rt[go]
+        ns = sum(len(v) for v in keepR)
+        p = ns / M
+        probs.append(p)
+        if ns == 0:
+            print('  level %d: no success; stop' % (k + 1), flush=True)
+            break
+        S = np.concatenate(keepS); R0 = np.concatenate(keepR); ROOT = np.concatenate(keepT)
+        lnpsi.append(lnpsi[-1] + np.log(p)); roots.append(len(np.unique(ROOT)))
+        print('  level %2d (%3d cells): P = %.4f  ln psi = %8.4f  distinct roots %5d  unfinished %d  replica-generations %d'
+              % (k + 1, (k + 1) * per, p, lnpsi[-1], roots[-1], len(r0k), gens), flush=True)
+    xs = np.arange(len(lnpsi))
+    sel = (xs >= x1) & (xs <= x2)
+    out = {}
+    if sel.sum() >= 2:
+        sl = -np.polyfit(xs[sel], np.array(lnpsi)[sel], 1)[0]
+        out['slope'] = sl
+        print('RESULT %s levels %d..%d: slope of -ln psi = %.4f per unit = %.5f per cell (%d cells a unit)'
+              % (label, x1, x2, sl, sl / per, per), flush=True)
+    for (u1, u2) in ((1, 5), (2, 6), (5, 10), (10, 15), (15, 20), (20, 25), (10, 20)):
+        sel = (xs >= u1) & (xs <= u2)
+        if sel.sum() >= 3 and xs.max() >= u2:
+            sl = -np.polyfit(xs[sel], np.array(lnpsi)[sel], 1)[0]
+            print('  local slope x = %2d..%2d: %.4f per unit = %.5f per cell' % (u1, u2, sl, sl / per))
+    print('LNPSI ' + ' '.join('%.5f' % v for v in lnpsi), flush=True)
+    return out
+
+
+def run_gump(H, K, D, L, M, Klev, a, seed, thr, x1, x2):
+    import slabgeom, skin
+    rng = np.random.default_rng(seed)
+    A, n, nbr = slabgeom.build(H, K, D)
+    nbrL = nbr[:L * A]
+    ids = np.arange(A); ii, jj = (ids // 3) // D, (ids // 3) % D
+    g0 = gcd(H, K) if K else H
+    NB = H * D // g0
+    s = ((H * jj - K * ii) // g0) % NB
+    order = np.argsort(s, kind='stable'); per = A // NB
+    assert (np.bincount(s, minlength=NB) == per).all()
+    wall = np.flatnonzero(s < 3); band = np.flatnonzero(s >= 45)
+    W = L * A
+
+    def stp(xr):
+        x = np.zeros((xr.shape[0], n + 1), np.uint8); x[:, :W] = xr
+        skin.coins(x, L, A, n, thr, rng); skin.step_real(x, L, A, nbrL); x[:, wall] = 0
+        return x[:, :W].copy()
+
+    def front(xr):
+        occ = xr[:, :A][:, order].reshape(xr.shape[0], NB, per).any(2)
+        return np.where(occ.any(1), NB - 1 - np.argmax(occ[:, ::-1], axis=1), -10 ** 6).astype(float)
+
+    x = (rng.random((M, W)) < 0.35).astype(np.uint8)
+    for _ in range(70):
+        x = stp(x)
+    x[:, band] = 0
+    for _ in range(30):
+        x = stp(x)
+    r0 = front(x)
+    print('ruin: gump skin chain L=%d on (%d,%d),(0,%d) (%d values of s, %d cells a unit), coins %d/4096 %d/4096, M = %d, a = %d, seed %d; start fronts %.1f +- %.1f (min %.0f max %.0f)'
+          % (L, H, K, D, NB, per, thr[0], thr[1], M, a, seed, r0.mean(), r0.std(), r0.min(), r0.max()), flush=True)
+    assert r0.min() - Klev > 6 and r0.max() + a < NB - 3, 'vessel too short'
+    return splitting(stp, front, x, Klev, a, M, rng, x1, x2, 'gump (%d,%d)' % (H, K), per)
+
+
+def run_dice(H, K, D, M, Klev, a, seed, x1, x2):
+    from kern import torus_graph, AT
+    rng = np.random.default_rng(seed)
+    cells, nb = torus_graph(H, K, D)
+    nbi = np.array(nb)
+    bcoord = np.array([b for (o, a_, b) in cells])
+    wall = (bcoord < 2) | (bcoord >= D - 2)
+    order = np.argsort(bcoord, kind='stable'); per = 3 * H
+
+    def stp(x):
+        y = (rng.random(x.shape) < AT[x, x[:, nbi].sum(2)]).astype(np.uint8)
+        y[:, wall] = 0
+        return y
+
+    def front(x):
+        occ = x[:, order].reshape(x.shape[0], D, per).any(2)
+        return np.where(occ.any(1), D - 1 - np.argmax(occ[:, ::-1], axis=1), -10 ** 6).astype(float)
+
+    x = np.zeros((M, len(cells)), np.uint8)
+    sel = (bcoord >= 2) & (bcoord < 50)
+    x[:, sel] = rng.random((M, sel.sum())) < 0.5
+    for _ in range(40):
+        x = stp(x)
+    r0 = front(x)
+    print('ruin: dice surrogate on (%d,%d),(0,%d), %d cells a unit, M = %d, a = %d, seed %d; start fronts %.1f +- %.1f (min %.0f max %.0f)'
+          % (H, K, D, per, M, a, seed, r0.mean(), r0.std(), r0.min(), r0.max()), flush=True)
+    assert r0.min() - Klev > 4 and r0.max() + a < D - 4, 'vessel too short'
+    return splitting(stp, front, x, Klev, a, M, rng, x1, x2, 'dice (%d,%d)' % (H, K), per)
+
+
+def validate(H, K, D, gens):
+    """skin.py's validation, for any slab: gump and the skin chain L = 5 against the oracle, with negative controls."""
+    import slabgeom, skin
+    sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'reference'))
+    import oracle
+    ok = True
+    A, n, nbr = slabgeom.build(H, K, D)
+    G, m, idx = skin.lift_map(H, K, D, oracle); sel = idx >= 0
+    assert sorted(idx[sel].tolist()) == list(range(n)), 'lift map is not a bijection onto the slab'
+    for swap in (False, True):
+        nb = nbr.copy()
+        if swap:
+            c = n // 2 + 5; nb[c, 0] = (int(nb[c, 0]) + 3) % n
+        rng = np.random.default_rng(5 + H + D)
+        x = np.zeros((3, n + 1), np.uint8); x[:, :n] = rng.random((3, n)) < 0.35
+        hs = []
+        for lane in range(3):
+            h = np.zeros((G, G, G), np.int8); h[sel] = x[lane, idx[sel]]; hs.append(h)
+        bad = None
+        for g in range(1, gens + 1):
+            skin.step_gump(x, nb, n)
+            for lane in range(3):
+                hs[lane] = oracle.step(hs[lane], m)
+                if (hs[lane][~sel] != 0).any() or not (hs[lane][sel] == x[lane, idx[sel]]).all():
+                    bad = g; break
+            if bad:
+                break
+        if not swap:
+            print('gump on slab (%d,%d),(0,%d), %d cells: %d generations x 3 lanes against the oracle: %s'
+                  % (H, K, D, n, gens, 'ALL EQUAL' if bad is None else 'DIFFERS at generation %d' % bad), flush=True)
+            ok &= bad is None
+        else:
+            print('   negative control: %s' % ('NOT DETECTED (bad)' if bad is None else 'fails at generation %d, as it must' % bad), flush=True)
+            ok &= bad is not None
+    L = 5; thr = (1660, 1778)
+    for swap in (False, True):
+        nb = nbr.copy()
+        if swap:
+            c = (L - 1) * A + 7; nb[c, 3] = (int(nb[c, 3]) + 3) % n
+        rng = np.random.default_rng(13)
+        x = np.zeros((3, n + 1), np.uint8); x[:, :L * A] = rng.random((3, L * A)) < 0.35
+        bad = None
+        for g in range(1, gens + 1):
+            skin.coins(x, L, A, n, thr, rng)
+            before = x.copy()
+            skin.step_real(x, L, A, nb[:L * A])
+            for lane in range(3):
+                h = np.zeros((G, G, G), np.int8); h[sel] = before[lane, idx[sel]]
+                h = oracle.step(h, m)
+                lifted = np.zeros(n, np.uint8); lifted[idx[sel]] = h[sel]
+                if not (lifted[:L * A] == x[lane, :L * A]).all():
+                    bad = g; break
+            if bad:
+                break
+        if not swap:
+            print('skin chain L = 5 on (%d,%d),(0,%d): %d generations x 3 lanes, each step lifted into the oracle: %s'
+                  % (H, K, D, gens, 'ALL EQUAL' if bad is None else 'DIFFERS at generation %d' % bad), flush=True)
+            ok &= bad is None
+        else:
+            print('   negative control (layer 4): %s' % ('NOT DETECTED (bad)' if bad is None else 'fails at generation %d, as it must' % bad), flush=True)
+            ok &= bad is not None
+    print('VALIDATION', 'PASSED' if ok else 'FAILED', flush=True)
+
+
+if __name__ == '__main__':
+    t0 = time.time()
+    if sys.argv[1] == 'validate':
+        H, K, D = map(int, sys.argv[2:5]); validate(H, K, D, int(sys.argv[5]) if len(sys.argv) > 5 else 1000)
+    elif sys.argv[1] == 'gump':
+        H, K, D, L, M, Klev, a, seed, t1, t2 = [int(v) for v in sys.argv[2:12]]
+        x1, x2 = (int(sys.argv[12]), int(sys.argv[13])) if len(sys.argv) > 13 else (10, 20)
+        run_gump(H, K, D, L, M, Klev, a, seed, (t1, t2), x1, x2)
+    elif sys.argv[1] == 'dice':
+        H, K, D, M, Klev, a, seed = [int(v) for v in sys.argv[2:9]]
+        x1, x2 = (int(sys.argv[9]), int(sys.argv[10])) if len(sys.argv) > 10 else (8, 20)
+        run_dice(H, K, D, M, Klev, a, seed, x1, x2)
+    print('seconds %.0f' % (time.time() - t0))
