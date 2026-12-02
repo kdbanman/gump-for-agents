@@ -192,6 +192,16 @@ A certificate must be a test function w with (P^T w) ≥ μ w where either T is 
 or w is neither an indicator nor a product over blocks. The classical instance is w(x) = P_x(alive at time t_0),
 controlled by comparison with oriented percolation: §6.
 
+**The shape of the missing certificate [conjectured; one measured test in README, "The sweep price"].** N3 says w
+must not move when the living bulk fluctuates; N1 that it must not be an indicator. What is left is
+w = 1 − exp(−κ·(area of the living phase)), which changes only where the living and the empty phase meet. At a
+boundary whose position (per unit of its length) is r_t, exp(−κ·area) is a supermartingale exactly when κ ≤ κ*,
+the positive root of Λ(κ) = lim_t (1/t) ln E exp(−κ(r_t − r_0)): the Cramér–Lundberg exponent of the boundary.
+Dying by a hole whose boundary is pushed back costs κ* per unit of area, and κ* is at most the price of any other
+local route, because the boundary can retreat by that route. So the conjecture is: **ln τ / (area) → κ***, for a
+tube the root of its own front, for wide faces the root of a long front. Nothing in this paragraph is proved;
+the worst-case states (a "living" region that is not viable) are exactly what a proof must exclude, as in S.
+
 ## 6. Theorem R: the area law reduces to one finite statement [proved, given the planar fact (PF) below]
 
 *Blocks.* L ≥ 1. On 𝕃 the block B_v, v ∈ ℤ², is the set of cells with (⌊a/L⌋, ⌊b/L⌋) = v (3L² cells). A *good set*
@@ -300,7 +310,10 @@ Between this and a certificate of S:
 
 ## 8. Not checked
 
-- (PF) is quoted, not proved here; the charging argument in Lemma P was checked by hand only, not by enumeration.
+- (PF) is quoted, not proved here. The deterministic part of Lemma P (minimal K′, components, h_a = |A∩D| + h_b,
+  k_A ≥ |A∩D| − d_0, ℓ_A ≤ 14k_A, Σk_A ≥ n/2, no holes, K′∩A determined by A) was tested by enumeration on 29,000
+  random bad instances, n = 4…10 (`percheck.py`, `data_percheck.txt`: 0 failures, largest ℓ_A/k_A = 6.0); the count
+  of circuits and the final sum were not.
 - N2 and N3 are proved for the families Λ_n = (nH,nK),(0,nD) (N3: n ∈ n_1ℕ); other growing families were not treated.
 - The constants of Theorem R were not optimised and its numerical line was not machine-checked.
 - Nothing here is in Lean.
