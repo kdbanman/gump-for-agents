@@ -106,11 +106,13 @@ section).**
 **What the blast of 2026-12-02 added (details in the entry at the end of this report).**
 
 - **The first lower bound on a lifetime, for rows of cells [proved: on paper and refereed (`ref-b2`), and checked by
-  Lean's kernel (the Lean files not yet refereed)].** Gump's own rule on a ring of L cells along a line, or on a
+  Lean's kernel, refereed (`ref-rowlife`)].** Gump's own rule on a ring of L cells along a line, or on a
   kagome row over shared coins, with fresh coins beneath at density about 0.93 or more (0.96 on the row), lives exponentially long in
   L: ln τ ≥ L·ln(1/(2ε)) − O(ln L) (0.916 per cell at the threshold ε = 1/5 of the line). Not for any face with six
   in-layer neighbours per cell, and not at gump's densities, where these rows die in O(1) generations; for tubes of
   the surrogate only a reduction to a finite game, which no exactly solvable block satisfies at any density scanned.
+  In Lean the theorems are for rational densities only, and the kagome row holds the third face of each cube in its
+  layer dead, which gump's rule would make alive in most generations at these densities (`ref-rowlife`, D1, D2).
 - **How a hull face dies, on the four-layer skin chain [measured; unrefereed]: not by its noise.** The coins that
   enter before a fall or a death are ordinary coins (two codes; by one of them, at most about 3·10⁻⁴ nats per face
   cell against the 0.21 a death costs per cell), and a fall's own coins replayed on other living states do nothing. The warning is in
@@ -1102,8 +1104,8 @@ faces, two independent codes), `ffsw` (wrapped faces and tubes), `four` (why fou
 `b2drift` (the lower bound ln τ ≥ c·A by three routes), the Lean skin chain (`lean/notes/skin.md`) and `rh` (a map of
 the archive the owner shared). From about 05:35 UTC successors continued in the same directories from the READMEs,
 and two new agents started: `price` (where the hull face's constant comes from; a successor after it) and the row
-theorems in Lean (`lean/notes/rowlife.md`). Referees, each with its own code: `ref-b2`, `ref-four`, `ref-skin`; `ref-price` and
-`ref-rowlife` were at work while this entry was written. The PI's forecasts for the day are block 8 of
+theorems in Lean (`lean/notes/rowlife.md`). Referees, each with its own code: `ref-b2`, `ref-four`, `ref-skin`, and
+`ref-rowlife`, which reported while this entry was written; `ref-price` was still at work. The PI's forecasts for the day are block 8 of
 `PREDICTIONS.md`, frozen at 04:25 UTC and scored by the PI.
 
 ### What now stands
@@ -1127,13 +1129,19 @@ means checked by Lean's kernel (`sh research/blast/lean/check.sh --mathlib`, res
   between 0.66 and 0.70" is conjecture, not measurement; F3, Corollary 7's independence is over the families
   {O(·, n)}. Also: the kagome row is not a hull face's edge row (F-R4). Checks: `research/blast/b2free/README.md`;
   the referee's, `research/blast/ref-b2/` (`geom.py`, `gen.py`, `exact.py`, `cert.py`).
-- [proved, Lean; the Lean files not yet refereed] **Theorems 1, 1′ and 2 machine-checked against `Gump.step`**
+- [proved, Lean; refereed by `ref-rowlife`, no theorem broken] **Theorems 1, 1′ and 2 machine-checked against `Gump.step`**
   (`lean/mathlib/GumpMath/RowLife*.lean`, 18 modules; `lean/notes/rowlife.md`): `lntau_paper`, `line_peierls2`,
   `lntau_row`, `lntau_cert` with instances at every rate of the paper's list, `lntau_wide` (ρ1²ρ2 ≥ 0.793 still gives
   ln τ ≥ L·ln 2 − O(ln L)), `lntau_simple` and `lntau_rate` (ln τ ≥ (ln(1/(2ε)) − η)·L for large L), uniqueness of
   the quasi-stationary law (`line_qsd_unique`, `row_qsd_unique`), and Corollary 7's comparison process for any row law
   (`osp_peierls`, `osp_cor7`). The formalisation found no hole in the paper's proofs. Not formalised: Corollary 7's
-  domination of an arbitrary process, Proposition 6, the oracle's array torus. These are the first lower bounds on a
+  domination of an arbitrary process, Proposition 6, the oracle's array torus. The referee's defects: D1, every theorem
+  is for rational densities only (`Skin.P` takes biases in ℚ; the paper's own example ρ1 = ρ2 = (4/5)^{1/3} is not an
+  instance, and the rows say "Same statement"); D2, the kagome row holds the third face of each cube in the layer dead,
+  a wall that gump's rule would break (it would make that face alive in 5.58 of 6 cases per generation at N = 6,
+  ρ = 0.965, and Lemma 1 would fail), while the line has no such wall; D3, a stale row. The referee compared Lean's
+  objects and `next` tables with the oracle and every bound with exact chains for L ≤ 12 (`research/blast/ref-rowlife/`,
+  `objects.py`, `lifenum.py`): no violation. These are the first lower bounds on a
   lifetime in the repository that the kernel has checked; they are about one-row faces at coin densities near 0.93
   and above, where gump's 0.42–0.44 gives these rows ln τ = 0.42 and 0.49, flat in L (`b2free`, claim 6 [measured]).
 - [proved, on paper; refereed] **The tube: a reduction, not a theorem** (`research/blast/b2tube/PROOF.md`,
@@ -1298,6 +1306,8 @@ record of named hypotheses, with the summit theorem proved now, conditionally; a
 | 84 cells, four layers, by splitting: 18.2217 ± 0.0330 (+0.081) | `ffs` successor | itself | 1.9 combined errors above the brute count of the same chain, 18.1299 ± 0.0367; the splitting value is heavy-tailed and suspected biased high; the brute count is the one to use |
 | The 96- and 108-cell tubes by splitting: 20.173 ± 0.131 and 22.455 ± 0.178 | `ffsw`, first agent's queue | its successor | a replication holding few deaths' worth reads ln τ̂ high by about half its variance (+0.46 at one death's worth, 400 replications at 63 cells); 28 replications at 96 cells by the ln of the mean rate: 19.835 ± 0.048, still +0.094 ± 0.048 above gump, unresolved |
 | The population-chain formula "fails as a prediction of the hull's slope, cleanly" | `price`, first agent | its successor | true for the 63-cell functions held fixed at every size; rule P, with the next smaller face's thin rows and the target's own living rows, gives the slopes to 0.001–0.003 |
+| `lntau_paper` and `lntau_row` are the paper's Theorems 1 and 2, "Same statement" | `leanrow` (rows of `statements_rowlife.json`, notes) | `ref-rowlife`, D1 (narrowed) | for rational ρ1, ρ2 only; the paper's own example (4/5)^{1/3} is not an instance |
+| Theorem 2 is gump's rule on a kagome row over its real shared coins | `b2free`; `leanrow` | `ref-rowlife`, D2 (narrowed) | the row's vessel holds the third face of each cube in the layer dead; gump's own step would make it alive in most generations at these densities and break Lemma 1; the mathematics is unaffected |
 
 ### A correction to the entry of 2026-11-24
 
@@ -1337,8 +1347,9 @@ record of named hypotheses, with the summit theorem proved now, conditionally; a
 
 ### What was not checked
 
-- **Lean.** The proofs are the kernel's. The RowLife files have no referee's report yet (`ref-rowlife` was reading
-  their statements); the paper they formalise is refereed. `ref-skin` did not check D1 at 63 cells for d ≤ 3 or at
+- **Lean.** The proofs are the kernel's. `ref-rowlife` did not re-derive the internal definitions of the Peierls
+  induction, numbers beyond L = 12, or whether the row without its wall lives exponentially long; its repairs D1–D3
+  (wording in `lean/statements_rowlife.json` and `lean/notes/rowlife.md`) were not made by the time of this entry. `ref-skin` did not check D1 at 63 cells for d ≤ 3 or at
   other sizes, coin-proof oscillators, a kernel proof of D2 beyond R = 5 (`SkinCorner` has d = 4), the proofs of
   `SkinMarg` and `SkinDeaf` (statements read only), or that `red` is the quotient in general. Two rows of
   `lean/statements_skin.json` the referee asked to correct (the ring row's "E T = ∞", the word "upstream" in the

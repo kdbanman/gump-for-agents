@@ -8,7 +8,7 @@
 **How a face dies** [measured; two independent codes, `research/blast/ffs/`, `research/blast/ffs2/`; unrefereed]: on the four-layer skin chain the coins before a fall or a death carry at most about 3·10⁻⁴ nats per face cell against 0.217; the warning is in the face's own configuration; a death is decided over 15 to 25 generations (one code); the coin law has almost no leverage (dead, full or random floor beneath four layers: at most 0.13 in ln τ at 45 cells). A [proved] bound: no state-independent coin tilt gains more than e^{D_prod} in importance sampling.
 
 **The proofs and where they are**
-- `research/blast/b2free/PROOF.md` [proved, refereed by `research/blast/ref-b2/REVIEW.md`: correct as stated, three defects of scope and wording]: exponential lifetime of a line and of a kagome row of gump's own rule over fresh coins at density about 0.93 or more (Theorems 1, 1′, 2); Corollary 7; Proposition 6 (one-step comparisons are subcritical on every six-neighbour face at every density).
+- `research/blast/b2free/PROOF.md` [proved, refereed by `research/blast/ref-b2/REVIEW.md`: correct as stated, three defects of scope and wording; Theorems 1, 1′, 2 also in Lean]: exponential lifetime of a line and of a kagome row of gump's own rule over fresh coins at density about 0.93 or more (Theorems 1, 1′, 2); Corollary 7; Proposition 6 (one-step comparisons are subcritical on every six-neighbour face at every density).
 - `research/blast/b2tube/PROOF.md`, `PROOF2.md` [proved, refereed; B** and later additions unrefereed]: the tube's bound reduced to a finite game statement S; no exactly solvable block satisfies S at any coin density scanned. No unconditional tube theorem.
 - `research/blast/b2drift/PROOF.md` [proved, refereed]: no-go theorems N1–N3 for wrapped faces, reduction R. `SWEEP.md` [measured, unrefereed]: the front of gump's loop² 12 tube sweeps at 0.1956 ± 0.0014 per cell against the tubes' 0.2016–0.2020 (4.5σ apart; agrees at loop² 16, fails at loop² 13).
 - `research/blast/price/README.md` [measured, unrefereed; `ref-price` at work]: V = 0.2110 ± 0.0007 per cell for the 84-cell hull face's one-generation law; a rule with no lifetime in it gives the hull slope 0.2132 (gump 0.2166), the wrapped one 0.2021.
@@ -20,10 +20,10 @@
 - A closed set of dead real layers below the face exists iff d ≥ 4, on every wrapped face and every hull face (structural, not a rate).
 - The dice arm's certified 9-cell chains are the product of the one-cell marginals of gump's one-layer skin; the joint law differs.
 - Defect D1: `ofHull R d` is not the hull chain that was measured (its rim is coins, no other face); do not compare its d ≤ 3 rates with the skin rows.
-- The row theorems in Lean (`RowLife*.lean`, 18 modules): `lntau_paper`, `lntau_row`, `lntau_wide`, `lntau_rate`, uniqueness; the first kernel-checked lower bounds on a lifetime. Not yet refereed (`ref-rowlife` at work).
+- The row theorems in Lean (`RowLife*.lean`, 18 modules): `lntau_paper`, `lntau_row`, `lntau_wide`, `lntau_rate`, uniqueness; the first kernel-checked lower bounds on a lifetime. Refereed by `ref-rowlife`: no theorem broken; for rational densities only (D1), and the kagome row holds the third face of each cube dead, which gump's rule would make alive (D2).
 - Not proved: any lower bound for a face with six in-layer neighbours; gump's densities; Corollary 7 for arbitrary processes; λ < 1 for the deaf-killed chain on hull skins.
 
-**Reviews:** `research/blast/ref-b2/REVIEW.md`, `research/blast/ref-four/REVIEW.md`, `research/blast/ref-skin/REVIEW.md`; in progress at this writing: `research/blast/ref-price/`, `research/blast/ref-rowlife/`.
+**Reviews:** `research/blast/ref-b2/REVIEW.md`, `research/blast/ref-four/REVIEW.md`, `research/blast/ref-skin/REVIEW.md`, `research/blast/ref-rowlife/REVIEW.md`; in progress at this writing: `research/blast/ref-price/`.
 
 **Commits since d8cf7ee outside `research/blast/lean/`** (`git log --oneline d8cf7ee..HEAD -- . ':!research/blast/lean' | grep -v "safety snapshot"`; counts at 11:24 UTC):
 - Answers: the commits whose subject starts `blast/<directory>:`: ffsw 81, price 78, b2drift 51, ffs 48, ffs2 37, ref-four 36, b2tube 35, ref-skin 28, four 25, rh 11, ref-b2 8, b2free 4, ref-rowlife 2, ref-price 2 (list one directory with `git log --oneline d8cf7ee..HEAD -- research/blast/<directory>`).
