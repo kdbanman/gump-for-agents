@@ -274,5 +274,117 @@ theorem line_step {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) :
     have := bit_le_one ω (3 * i); have := bit_le_one ω (3 * i + 1); have := bit_le_one ω (3 * i + 2)
     omega
 
+theorem line_A (L : ℕ) : (line L).A = L := by simp [Skin.A, line]
+
+theorem line_M (L : ℕ) : (line L).M = 3 * L := by simp [Skin.M, line]
+
+theorem line_cell (L : ℕ) {i : ℕ} (hi : i < L) : (line L).cell i = lcell i := by
+  simp [Skin.cell, line, List.getD_eq_getElem?_getD, hi]
+
+/-- **Lemma 1 for the skin's next state**: bit i of `next x ω` is "x[i-1] + x[i] + x[i+1] + b_i ≥ 4". -/
+theorem line_next_testBit {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) :
+    ((line L).next x ω).testBit i =
+      decide (4 ≤ bit x ((i + L - 1) % L) + bit x i + bit x ((i + 1) % L) +
+        (bit ω (3 * i) + bit ω (3 * i + 1) + bit ω (3 * i + 2))) := by
+  rw [Skin.next_testBit _ x ω (by rw [line_A]; exact hi), line_cell L hi, line_step hL x ω hi]
+
+/-- The closed neighbourhood of i in x has a live cell. -/
+def nbLive (L x i : ℕ) : Prop :=
+  x.testBit ((i + L - 1) % L) = true ∨ x.testBit i = true ∨ x.testBit ((i + 1) % L) = true
+
+/-- **(D)**: a cell whose closed neighbourhood is dead is dead next, whatever the coins show. -/
+theorem dry_stays {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) (h : ¬ nbLive L x i) :
+    ((line L).next x ω).testBit i = false := by
+  rw [line_next_testBit hL x ω hi]
+  simp only [nbLive, not_or, Bool.not_eq_true] at h
+  have := bit_le_one ω (3 * i); have := bit_le_one ω (3 * i + 1); have := bit_le_one ω (3 * i + 2)
+  simp only [bit, h.1, h.2.1, h.2.2]
+  simp only [Bool.false_eq_true, ite_false, decide_eq_false_iff_not, not_le]
+  unfold bit at *; omega
+
+/-- **(O)**: a cell whose three coins show heads and whose closed neighbourhood has a live cell is alive next. -/
+theorem open_lives {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) (h : nbLive L x i)
+    (h0 : ω.testBit (3 * i) = true) (h1 : ω.testBit (3 * i + 1) = true) (h2 : ω.testBit (3 * i + 2) = true) :
+    ((line L).next x ω).testBit i = true := by
+  rw [line_next_testBit hL x ω hi]
+  simp only [bit, h0, h1, h2, ite_true, decide_eq_true_eq]
+  rcases h with h | h | h <;> simp only [h, ite_true] <;> split_ifs <;> omega
+
+/-- With every coin tails, every cell is dead next. -/
+theorem next_zero {L : ℕ} (hL : 0 < L) (x : ℕ) : (line L).next x 0 = 0 := by
+  apply Nat.eq_of_testBit_eq
+  intro i
+  rw [Nat.zero_testBit]
+  by_cases hi : i < L
+  · rw [line_next_testBit hL x 0 hi]
+    simp only [bit, Nat.zero_testBit, Bool.false_eq_true, ite_false, add_zero, decide_eq_false_iff_not, not_le]
+    split_ifs <;> omega
+  · rw [Skin.next, testBit_bits]; simp [line_A, hi]
+
+/-! ### The coins: products over the three coins of each cell -/
+
+theorem prod_range_three {M : Type*} [CommMonoid M] (f : ℕ → M) : ∀ n : ℕ,
+    ∏ j ∈ range (3 * n), f j = ∏ i ∈ range n, (f (3 * i) * f (3 * i + 1) * f (3 * i + 2))
+  | 0 => by simp
+  | n + 1 => by
+      rw [show 3 * (n + 1) = 3 * n + 1 + 1 + 1 by ring, prod_range_succ, prod_range_succ, prod_range_succ,
+        prod_range_three f n, prod_range_succ]
+      ring
+
+theorem bias_three (ρ1 ρ2 : ℚ) (i : ℕ) :
+    bias ρ1 ρ2 (3 * i) = ρ1 ∧ bias ρ1 ρ2 (3 * i + 1) = ρ1 ∧ bias ρ1 ρ2 (3 * i + 2) = ρ2 := by
+  simp only [bias]; refine ⟨?_, ?_, ?_⟩ <;> split_ifs <;> first | rfl | omega
+
+/-- The probability that every coin shows tails is β^L, β = (1 - ρ1)²(1 - ρ2). -/
+theorem weight_zero (L : ℕ) (ρ1 ρ2 : ℚ) :
+    (line L).weight (bias ρ1 ρ2) 0 = ((1 - ρ1) ^ 2 * (1 - ρ2)) ^ L := by
+  simp only [Skin.weight, line_M, Nat.zero_testBit, Bool.false_eq_true, ite_false]
+  rw [prod_range_three, ← prod_const, card_range]
+  refine prod_congr rfl fun i _ => ?_
+  obtain ⟨a, b, c⟩ := bias_three ρ1 ρ2 i
+  rw [a, b, c]; ring
+
+/-- All three coins of cell i show heads (as a 0/1 number). -/
+def heads3 (ω i : ℕ) : ℚ := if ω.testBit (3 * i) && ω.testBit (3 * i + 1) && ω.testBit (3 * i + 2) then 1 else 0
+
+/-- **The coins of different cells are independent**: the probability that all three coins of every cell of A
+show heads is (ρ1²ρ2)^|A|. -/
+theorem weight_heads (L : ℕ) (ρ1 ρ2 : ℚ) (A : Finset ℕ) (hA : A ⊆ range L) :
+    ∑ ω ∈ range (2 ^ (line L).M), (line L).weight (bias ρ1 ρ2) ω * ∏ i ∈ A, heads3 ω i =
+      (ρ1 ^ 2 * ρ2) ^ A.card := by
+  let g : ℕ → Bool → ℚ := fun j b =>
+    (if b then bias ρ1 ρ2 j else 1 - bias ρ1 ρ2 j) * (if j / 3 ∈ A then (if b then 1 else 0) else 1)
+  have hsplit : ∀ ω, (line L).weight (bias ρ1 ρ2) ω * ∏ i ∈ A, heads3 ω i =
+      ∏ j ∈ range (line L).M, g j (ω.testBit j) := by
+    intro ω
+    simp only [g, Skin.weight, prod_mul_distrib]
+    congr 1
+    rw [line_M, prod_range_three, ← prod_subset hA (fun i _ hi => ?_)]
+    · refine prod_congr rfl fun i hi => ?_
+      have h1 : (3 * i) / 3 = i := by omega
+      have h2 : (3 * i + 1) / 3 = i := by omega
+      have h3 : (3 * i + 2) / 3 = i := by omega
+      simp only [h1, h2, h3, hi, ite_true, heads3]
+      cases ω.testBit (3 * i) <;> cases ω.testBit (3 * i + 1) <;> cases ω.testBit (3 * i + 2) <;> simp
+    · have h1 : (3 * i) / 3 = i := by omega
+      have h2 : (3 * i + 1) / 3 = i := by omega
+      have h3 : (3 * i + 2) / 3 = i := by omega
+      simp [h1, h2, h3, hi]
+  simp only [hsplit]
+  rw [Skin.sum_prod_bits g, line_M, prod_range_three]
+  rw [← prod_subset hA (s₁ := A) (f := fun i => ρ1 ^ 2 * ρ2) (fun i _ hi => ?_), prod_const]
+  · rw [← prod_subset hA (fun i _ hi => ?_)]
+    · refine prod_congr rfl fun i hi => ?_
+      have h1 : (3 * i) / 3 = i := by omega
+      have h2 : (3 * i + 1) / 3 = i := by omega
+      have h3 : (3 * i + 2) / 3 = i := by omega
+      obtain ⟨a, b, c⟩ := bias_three ρ1 ρ2 i
+      simp only [g, h1, h2, h3, hi, ite_true, a, b, c]; simp; ring
+    · have h1 : (3 * i) / 3 = i := by omega
+      have h2 : (3 * i + 1) / 3 = i := by omega
+      have h3 : (3 * i + 2) / 3 = i := by omega
+      simp [g, h1, h2, h3, hi]
+  · sorry
+
 end RowLife
 end Gump
