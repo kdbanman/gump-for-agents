@@ -81,3 +81,5 @@ PROOF.md §6; worst re-measured with 2000 fresh replicas).
 - G10 right: the 24-cell deletion at eps = 0.135 emptied H (`data/H24_K0.txt`).
 - G11 wrong (p = 0.4 that it exceeds 0.135): with the 18-cell players the worst re-measured failure at u = 12 is
   0.1225 +- 0.0073 (`data/mc_u12_tr18.txt`), up from 0.103 but below 0.135.
+- G12 (p = 0.5), frozen 10:00 UTC: at u = 12 with the 'weak' start selection (the 120 most fragile of 2400 band
+  starts) and the six outsides incl. the 18-cell players, the worst re-measured failure exceeds 0.135.
