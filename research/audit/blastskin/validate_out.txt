@@ -14,6 +14,8 @@ R 11 n 876 DW 1 DO 3 |N| 132 key depth: MATCH over 200 generations; coins writte
 R 11 n 876 DW 4 DO 4 |N| 36 key orbit: MATCH over 300 generations; coins written in the 4 hulls: 43200 (21635 changed a cell)
 R 13 n 1386 DW 4 DO 3 |N| 234 key depth: MATCH over 120 generations; coins written in the 4 hulls: 112320 (58243 changed a cell)
 R 13 n 1386 DW 5 DO 5 |N| 36 key orbit: MATCH over 200 generations; coins written in the 4 hulls: 28800 (15280 changed a cell)
+R 13 n 1386 DW 4 DO 4 |N| 114 key orbit: MATCH over 200 generations; coins written in the 4 hulls: 91200 (46197 changed a cell)
+R 13 n 1386 DW 6 DO 6 |N| 6 key orbit: MATCH over 300 generations; coins written in the 4 hulls: 7200 (3663 changed a cell)
 R 11 n 876 DW 4 DO 3 |N| 96 key depth; NEGATIVE CONTROL (thresholds + 64): MISMATCH at generation 5; coins written in the 4 hulls: 1920 (1014 changed a cell)
 R 11 n 876 DW 4 DO 3 |N| 96 key depth; NEGATIVE CONTROL (coins before the step): MISMATCH at generation 1; coins written in the 4 hulls: 0 (0 changed a cell)
 R 11 n 876 DW 4 DO 3 |N| 96 key depth; NEGATIVE CONTROL (two cells of N swapped): MISMATCH at generation 1; coins written in the 4 hulls: 384 (176 changed a cell)

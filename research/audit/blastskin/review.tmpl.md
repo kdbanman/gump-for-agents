@@ -98,8 +98,8 @@ a small excess at d = 4 that grows is not excluded.
 `validate.py darts`, `validate.py slab`]. (1) Coins off: `sk` = `reference/oracle.py` on every cell, 4 hulls × 1,200
 generations, R = 9, 11, 13; a swapped neighbour entry fails at generation 2. (2) Coins on: `sk` = a slow reference
 that steps with `oracle.step` and then overwrites N, built there from the definition, with U < T from a
-re-implementation of the generator that assembles U as an integer; eight regions (R = 9, 11, 13; columns A and B; d =
-1 … 5), 120 to 300 generations, every cell; thresholds + 64, coins before the step, and two cells of N swapped each
+re-implementation of the generator that assembles U as an integer; ten regions (R = 9, 11, 13; columns A and B; d =
+1 … 6, among them the 114 cells of B13_d4, the 36 of B13_d5 and the six of B13_d6), 120 to 300 generations, every cell; thresholds + 64, coins before the step, and two cells of N swapped each
 fail by generation 5. (3) The coins' frequencies against T/2¹⁶ (max |z| 2.9 over 366 cells), successive draws and
 neighbouring hulls uncorrelated; the same against bias + 0.01 fails (|z| ≥ 18). (4) Exposure, the eight death
 counts, ties, young lives, dips, descents to one cell, those cut short, and the population sum are recounted in Python
@@ -398,8 +398,10 @@ at the same size with coins under one face.
   the deaths). The F rows at 84 cells. The bias shifts at 63 and 84 cells.
 - **Why the 84-cell coin rows at five and six layers still sit above gump, if they do.** Not looked at: what the
   centre of the gump hull does before a death; a single coin cell; coins with memory; a second binary for the coin rows at this size (the
-  coin chain is validated bit for bit at 84 cells for 120 to 300 generations, and the life bookkeeping by recount
-  at 45 cells only).
+  coin chain is validated bit for bit on these very regions for 200 to 300 generations of four hulls, and the life
+  bookkeeping by recount at 45 cells only). What would settle it: the 84-cell rows at five and six layers again
+  from another program (`nb.c` or `nzd.c` with ε = 1 on the central 36 and 6 cells), about 2 × 10⁸ generations
+  each, and one hull size up (108 cells).
 - Whether the excess at four layers keeps growing beyond 84 cells.
 - Coins at face-conditioned densities; darts (ε < 1) from depth 4.
 - The wrapped faces beyond the two tori and the rows shown; a thicker slab, which would remove the far-face floor;
