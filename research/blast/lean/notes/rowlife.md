@@ -25,8 +25,10 @@ every t, every L ≥ 1 (`line_peierls2`). For 0 < ρ1, ρ2 the law is unique (`l
 particular" form: ln τ ≥ L·ln(1/(2ε)) − 3 ln L − 2 (0.916·L − 3 ln L − 2 at ε = 1/5, `lntau_simple`), and for every
 η > 0, ln τ ≥ (ln(1/(2ε)) − η)·L for all large L (`lntau_rate`). **The lifetime grows exponentially in L.**
 
-**Theorem 1′** (`lntau_cert`, `line_peierls_cert`): the same with any certificate (z, f); instance `lntau_tenth`: for
-ρ1²ρ2 ≥ 9/10, ln τ ≥ L·ln 7.9 − ln(0.79^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)), the paper's rate 2.067; and
+**Theorem 1′** (`lntau_cert`, `line_peierls_cert`): the same with any certificate (z, f); instances at every ε of the
+paper's list (`lntau_3_20`, `lntau_tenth`, `lntau_1_20`, `lntau_1_50`, `lntau_1_100`; rates 1.504, 2.067, 2.885,
+3.870, 4.575), e.g. `lntau_tenth`: for ρ1²ρ2 ≥ 9/10, ln τ ≥ L·ln 7.9 − ln(0.79^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)),
+the paper's rate 2.067; and
 **beyond the paper's 4/5** (`lntau_wide`, the referee's remark that the certificate reaches ε ≈ 0.2071): for
 ρ1²ρ2 ≥ 0.793, ln τ ≥ L·ln 2 − ln(0.414^L + 0.0798·L) − ln(4 ln 2 + 2L² ln(1/q)) for every L ≥ 1.
 
