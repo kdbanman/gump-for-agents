@@ -1,9 +1,46 @@
-# research/blast/ffs: rare-event splitting on the skin chain (agent `ffs`, 2026-12-02)
+# research/blast/ffs: rare-event sampling on the skin chain, and the anatomy of a fall (agent `ffs` and its successor, 2026-12-02)
 
 Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk output: `research/scratch/blast/ffs/`
-(`rows/`, `out/`, `lay/`); small copies of every row quoted here are in `data/`.
+(`rows/`, `out/`, `lay/`, `trig/`); small copies of every row or table quoted here are in `data/`.
 
-## In brief (state at 05:40 UTC, 2026-12-02; the agent was stopped early: see "State and next steps")
+## In brief (successor; state at 06:05 UTC)
+
+1. **[measured] The coins that enter the skin before a fall or a death are ordinary coins.** 53,985 falls at 63 cells
+   (first entries to <= 17 of 63 since the face was last at its mean), 145,629 at 45 cells (<= 12), 5,082 deaths at 45
+   cells, 352 at 63: at every lag (1-6 before a fall, 1-24 before a death), at every depth (4, 5, deeper) and every
+   distance from the rim, the mean coin equals its bias (no |z| above 3.1; as many beyond 2 as chance gives). The
+   relative entropy of the product of the conditioned coin marginals is D_prod = 0.0000 +- 0.0003 nats (falls, 63 cells,
+   6 lags), 0.0013 +- 0.0035 (deaths, 45 cells, 24 lags), 0.02 +- 0.10 (deaths, 63 cells), against the 9.8 and 13.65
+   nats a death costs. Even the coins' push on the cells that read them (alive where that helps the reader, or hurts
+   it) is the unconditional one. Neither glut nor drought: there is no "triggering class" of coins.
+2. **[measured] Coins alone do nothing.** A fall's own coin sequence (lags 1..k) imposed on about 400 independent
+   living states makes them fall at exactly step k as often as fresh coins do: enrichment 1.0 (k = 3, 4, 5; 45 and 63
+   cells); the information the coins carry about the fall, D(P(C|F)||P(C)), is 0.00-0.08 nats of its 4.5-5.6.
+3. **[measured] The warning sits in the state; the predecessor's "no warning 4 generations before" is wrong.** From
+   the fall's own state at t - k with fresh coins, the face falls at exactly step k with mean probability 0.51, 0.18,
+   0.048 (k = 3, 4, 5; 63 cells) against 0.0036 for a typical state (45 cells: 0.61, 0.26, 0.087 against 0.011).
+   The spread is wide (63 cells, k = 4: quartiles 0.041 and 0.256, 2.7% never in 512 tries), so a rejection sampler
+   pays >= 59 attempts per accepted clone: a harmonic mean, which is what the predecessor's "380 at K = 4" measured.
+   The populations of the face and layers 1-3 and their last changes explain none of it (R^2 = 0.004): the warning
+   is in the configuration, not in the counts.
+4. **[measured] A death is decided over about 15 generations.** 1,500 deaths at 45 cells (ln tau = 9.80): from the
+   dying lane's own state k generations before, with fresh coins, the face dies at exactly step k with mean
+   probability 0.98, 0.80, 0.44, 0.054, 0.0078, 0.0022, 5e-4, 2e-4 (k = 2, 3, 4, 6, 8, 10, 13, 16), i.e. ln of the
+   enrichment 9.78, 9.57, 8.97, 6.88, 4.95, 3.68, 2.25, 1.20, 0.22, 0.04 (k = ... 20, 24): about 0.65 nats a
+   generation from k = 16 to 4, 1.0 between 8 and 4. (63 cells: running.)
+5. **[proved] Therefore importance sampling that tilts the coins cannot work.** For any product law Q of the coins
+   over a window (a bias per coin and generation, chosen without looking at the state), the gain over brute force is
+   at most exp(D_prod) (proof below): at most 1.01 at 45 cells for a death, 1.0003 for a 63-cell fall. Items 3 and 4
+   of the brief fail at their premise: the price of a death is not the relative entropy of a coin fluctuation
+   (D_prod / A <= 0.0003 nats per face cell against 0.217); all of it lies in correlations between coins and the state.
+   Forecasts 22, 23 (the triggering class) and 25 failed; 21, 24 held.
+6. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
+   (`ffs` and `density` rows); at 45 cells it read 2.1 errors high (9.8352 +- 0.0070 against 9.8195 +- 0.0027): kept
+   as "probably unbiased", not used for headline numbers. 84 cells, d = 4, `ffs`, 60 replications:
+   **18.1538 +- 0.0584**; skin(4) - gump = **+0.013 +- 0.058**. More rows of the same setting are running (below).
+   d = 6 at 84 cells: not produced (the `ffr` queue was stopped at 06:00 to keep two processes; see "State").
+
+## The predecessor's summary (05:40 UTC), kept for its numbers; item 3 is corrected above
 
 1. **[measured] The splitting estimator is unbiased where brute force can check it**: five rows at 45 and 63 cells
    (d = 3, 4, 6) agree with brute counts to 0.0–2.3 of their errors (table below); the three-layer excess comes out
@@ -17,9 +54,11 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    variance per factor 10 of rarity, where brute force pays x10). The deaths descend from very few basin crossings
    (2,199 carriers, effective number 112, in 6 replications at 63 cells), and those cross the first level by a
    one-generation fall from a slightly over-full skin (face 33.7 -> 19.1 of 63; layers 1-3 at +2.3, +2.7, +1.8
-   above their means before, at -12.5, -8.9, -5.1 after). A state 4 generations before a fall carries no warning of
+   above their means before, at -12.5, -8.9, -5.1 after). ~~A state 4 generations before a fall carries no warning of
    it (redrawing the coins from 4 generations back reproduces the fall once in 380 tries, the unconditional 1/nu being 283;
-   from 3 back once in 12; from 2 back once in 1.3).
+   from 3 back once in 12; from 2 back once in 1.3).~~ **Corrected by the successor**: these are attempts per accepted
+   clone, i.e. harmonic means over states; the arithmetic mean of the reproduction probability is 0.18 at 4 back
+   (50 times the unconditional rate; "In brief" item 3, "The anatomy of a fall").
 4. **[measured] 84 cells, four real layers: 18.153 ± 0.068** (30 replications; all 78 replications of three settings
    combined: 18.142 ± 0.061) against gump's 18.141 ± 0.005: no offset visible at ± 0.07. At 63 cells the offset
    skin(4) - gump is +0.026 ± 0.012 here (+0.021 ± 0.008 pooled with the `density` rows).

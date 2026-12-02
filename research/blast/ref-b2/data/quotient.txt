@@ -1,0 +1,18 @@
+3 quotient ok | cubic H=2L collisions: []
+4 quotient ok | cubic H=2L collisions: [(0, (0, 2, 2)), (1, (0, 2, 2)), (2, (0, 2, 2)), (3, (0, 2, 2))]
+5 quotient ok | cubic H=2L collisions: []
+6 quotient ok | cubic H=2L collisions: []
+7 quotient ok | cubic H=2L collisions: []
+8 quotient ok | cubic H=2L collisions: []
+9 quotient ok | cubic H=2L collisions: []
+10 quotient ok | cubic H=2L collisions: []
+11 quotient ok | cubic H=2L collisions: []
+12 quotient ok | cubic H=2L collisions: []
+13 quotient ok | cubic H=2L collisions: []
+14 quotient ok | cubic H=2L collisions: []
+15 quotient ok | cubic H=2L collisions: []
+16 quotient ok | cubic H=2L collisions: []
+row 4 (True, [(0, 3), (1, 2)])
+row 6 (True, [(0, 5), (1, 2), (3, 4)])
+row 8 (True, [(0, 7), (1, 2), (3, 4), (5, 6)])
+row 10 (True, [(0, 9), (1, 2), (3, 4), (5, 6), (7, 8)])

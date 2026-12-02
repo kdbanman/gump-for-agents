@@ -63,7 +63,20 @@ and the stationary frequency of an empty band of width w in a longer living tube
 
 `sh run_sweep.sh`; `data_clone.txt`, `data_life_10.txt`, `data_tube_11.txt`; lifetimes from `rigour/data/mc.csv`.
 
-SURROGATE_TABLE
+| tube | cells a unit | lag-1 root | cloned κ* per unit (per cell) | slope of ln τ per unit, largest sizes | verdict |
+|---|---|---|---|---|---|
+| (1,1),(0,D) | 3 | 0.63–0.64 | SURR11 | 0.694, 0.680, 0.674 at D = 12→13, 13→14, 14→16 (falling) | agrees within the error |
+| (2,0),(0,D) | 6 | 1.56 | SURR20 | 1.60, 1.67, 1.58, 1.51 ± 0.03 at D = 3→4 … 6→7; 1.21 ± 0.13 at 7→8 | agrees within the error |
+| (3,0),(0,D) | 9 | 3.0 | no root: Λ(2.9) = −0.25 ± 0.05 (one run) | 2.22 ± 0.02, 2.34 ± 0.07 at D = 3→4, 4→5 | flash-limited: the price is below every root the cloning sees |
+| (1,0),(0,D) | 3 | 0.10–0.13 | 0.059 ± 0.004 (one run) | 0.194 … 0.074 ± 0.004, 0.062 ± 0.003 at D = 8→12 … 40→56, still falling | void: no full living phase (density 0.36 → 0.27 with length) |
+
+- The Gaussian value 2v/D (1.78 on (1,1): v = 0.354, D = 0.396) is three times too large: the front retreats in
+  jumps, P(retreat of g units in one generation) ≈ 0.0032·0.45^(g−3), rate θ = 0.80–0.82 per unit.
+- The increments are correlated: ln E exp(−0.4·increment over L)/L = −0.076, −0.085, −0.091, −0.094 at L = 1, 2, 5, 10;
+  the cloned Λ(0.45) = −0.095 agrees with the long lags (`data_tube_11.txt`).
+- The slopes of ln τ are for tubes 4 to 16 units long and still falling; with the −ln ℓ of §2 the forecast for the
+  slope at D = 15 on (1,1) is κ* − 1/15 = 0.63, the measured 0.674 lies between that and κ* = 0.70.
+
 
 ## 5. Gump [measured]
 

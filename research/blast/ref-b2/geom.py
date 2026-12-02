@@ -104,3 +104,61 @@ if __name__ == '__main__':
     else:
         bad = run(kind, L, mode)
         print('PASS' if bad == 0 else 'FAIL')
+
+
+def quotient_check(L):
+    """The line in the quotient of the lattice by the single period (0, 2L, -2L): are the line cells, their
+    in-layer neighbours, the cells beneath and the cells above as distinct as the closed form needs?"""
+    per = (0, 2 * L, -2 * L)
+
+    def red(p):
+        k = p[1] // (2 * L)
+        return (p[0], p[1] - k * per[1], p[2] - k * per[2])
+    cells = [(1, 2 * j, -2 * j) for j in range(L)]
+    rc = [red(p) for p in cells]
+    offs = oracle.offsets(0)
+    beneath = [[red(add(p, o)) for o in offs if sum(o) < 0] for p in cells]
+    others = [[red(add(p, o)) for o in offs if sum(o) >= 0] for p in cells]
+    allb = [q for b in beneath for q in b]
+    ok = len(set(allb)) == 3 * L and not set(allb) & set(rc)
+    ok &= not set(allb) & set(q for o in others for q in o)          # no coin is anyone's in-layer or above cell
+    for j in range(L):
+        inl = [q for q in others[j] if q in rc]
+        ok &= sorted(inl) == sorted([rc[(j - 1) % L], rc[(j + 1) % L]])
+    return ok
+
+
+def cubic_collision(L):
+    """In the oracle's cubic torus H = 2L: is some coin cell also an in-layer or above neighbour of a line cell?"""
+    H, rc, beneath, inl = vessel('line', L)
+    allb = set(q for b in beneath for q in b)
+    hit = []
+    for j, p in enumerate([(1, 2 * j, -2 * j) for j in range(L)]):
+        for o in oracle.offsets(0):
+            if sum(o) >= 0:
+                q = tuple(c % H for c in add(p, o))
+                if q in allb:
+                    hit.append((j, o))
+    return hit
+
+
+def row_quotient_check(L):
+    """The row in the quotient by the single period (L, -L, 0): closed-form structure and sharing pattern."""
+    def red(p):
+        k = p[0] // L
+        return (p[0] - k * L, p[1] + k * L, p[2])
+    cells = [(1 + m, -m, 0) for m in range(L)]
+    rc = [red(p) for p in cells]
+    if len(set(rc)) != L:
+        return False, None
+    beneath = [[red(add(p, o)) for o in oracle.offsets(axis(p)) if sum(o) < 0] for p in cells]
+    others = [[red(add(p, o)) for o in oracle.offsets(axis(p)) if sum(o) >= 0] for p in cells]
+    allb = [q for b in beneath for q in b]
+    ok = not set(allb) & set(rc) and not set(allb) & set(q for o in others for q in o)
+    for j in range(L):
+        ok &= sorted(q for q in others[j] if q in rc) == sorted([rc[(j - 1) % L], rc[(j + 1) % L]])
+    sh = {}
+    for j, b in enumerate(beneath):
+        for q in b:
+            sh.setdefault(q, []).append(j)
+    return ok, sorted(tuple(v) for v in sh.values() if len(v) > 1)
