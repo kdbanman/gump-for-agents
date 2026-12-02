@@ -58,6 +58,14 @@ and the stationary frequency of an empty band of width w in a longer living tube
   E exp(−κ·(increment over a lag L)) = 1. Lag 1 assumes independent increments; larger lags remove that and lose the
   tail.
 - **Tail of the retreats** (`skin.py tail`): the fitted rate θ of P(retreat ≥ g).
+- **Adjustment coefficient of the compound model** (`lundberg.py`, the classical Cramér–Lundberg computation): model
+  the displacement per generation as a smooth part (measured speed and long-lag variance, Gaussian) plus independent
+  die-backs of g ≥ G0 units with P(≥ g) = P0·q^(g−G0), P0 and q fitted on the counted retreats, and solve
+  −κ v_s + κ² σ_s²/2 + P0[(1−q)e^{κG0}/(1 − q e^κ) − 1] = 0 on (0, θ = −ln q). It needs no rare event to be sampled, at
+  the price of continuing the geometric law beyond the largest die-back seen (the script prints the share of the
+  die-back term that comes from there). Cross-check where the answer is known, surrogate tube (1,1)
+  (`data_tube_11.txt`, 1.56·10⁶ increments): κ* = 0.702, 0.694, 0.695 per unit for G0 = 3, 4, 5 (share continued: 0.18–0.31),
+  against the cloned 0.699 ± 0.026 and the slope of ln τ 0.674–0.694.
 
 ## 4. The surrogate [measured]
 

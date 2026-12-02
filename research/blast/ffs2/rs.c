@@ -350,6 +350,9 @@ static int fallsmode(int argc, char **argv) {
     size_t SW = (size_t)W * (NC + 1);
     Batch M, Wk; binit(&M); binit(&Wk);
     u64 *sring = malloc(8 * SW * HB), *cring = malloc(8 * (size_t)W * (NCO + 1) * HB);
+    static int hitk[LANES], armed[LANES];
+    int ELF = -1, ELAMA = 0;   /* RS_ENTRY=LF,LAMA: a fall = first entry to F <= LF since F was last >= LAMA; a copy reproduces it at lag k iff its F first reaches <= LF at step k */
+    if (getenv("RS_ENTRY")) { if (sscanf(getenv("RS_ENTRY"), "%d,%d", &ELF, &ELAMA) != 2) return 2; printf("ENTRY LF %d LAMA %d\n", ELF, ELAMA); }
     static int age[LANES], fresh[LANES], Fh[LANES][64], F[LANES], Fw[LANES], Fp[LANES], npend[LANES], pend[LANES][48], mprev[LANES];
     static double hist2[MAXF][MAXF];
     int kmax = 0; for (int j = 0; j < NCO; j++) if (dep[0][coinc[j]] > kmax) kmax = dep[0][coinc[j]];
@@ -385,6 +388,7 @@ static int fallsmode(int argc, char **argv) {
                 wj[w] = jq[qh++]; Job *J = &wj[w]; wjob[w] = 1; wstep[w] = 0; wdone[w] = 0; wdead[w] = 0; resW[w] = resO[w] = resR[w] = resWQ[w] = resRQ[w] = 0;
                 if (J->type == J_REPLAY || J->type == J_CONTROL) { for (int i = 0; i < 64; i++) load(Wk.S, 64 * w + i, J->st + (size_t)i * NRW); for (int i = 0; i < 64; i++) Fw[64 * w + i] = J->Fst[i]; }
                 else { loadword(Wk.S, w, J->st); for (int i = 0; i < 64; i++) Fw[64 * w + i] = J->Fa; }
+                for (int i = 0; i < 64; i++) hitk[64 * w + i] = 0;
             }
             if (wjob[w] >= 0) busy++;
         }
@@ -422,6 +426,7 @@ static int fallsmode(int argc, char **argv) {
                     continue;
                 }
                 wdead[w] |= emp[w];
+                if (ELF >= 0) for (int i = 0; i < 64; i++) { int l = 64 * w + i; if (!hitk[l] && Fw[l] <= ELF) hitk[l] = wstep[w]; }
                 int need = J->type == J_REDRAW ? J->k : KM;
                 if (J->type == J_SELF) {
                     int ok = 1; for (int i = 0; i < 64; i++) if (Fw[64 * w + i] != J->Fst[wstep[w]]) ok = 0;
@@ -430,11 +435,14 @@ static int fallsmode(int argc, char **argv) {
                 if (wstep[w] == need) {
                     int nf = 0, nlow = 0; double fs = 0;
                     for (int i = 0; i < 64; i++) { int l = 64 * w + i; if ((wdead[w] >> i) & 1) continue;
-                        if (Fp[l] >= FHI && Fw[l] <= FLO) nf++;
+                        if (ELF < 0 ? (Fp[l] >= FHI && Fw[l] <= FLO) : hitk[l] == need) nf++;
                         if (Fw[l] <= J->Fb) nlow++;
                         fs += Fw[l]; }
                     const char *nm[] = {"", "REDRAW", "REPLAY", "CONTROL", "SELF"};
-                    printf("%s %d k %d fall %d low %d dead %d meanF %.2f\n", nm[J->type], J->fid, J->k, nf, nlow, __builtin_popcountll(wdead[w]), fs / 64);
+                    printf("%s %d k %d fall %d low %d dead %d meanF %.2f", nm[J->type], J->fid, J->k, nf, nlow, __builtin_popcountll(wdead[w]), fs / 64);
+                    if (ELF >= 0 && (J->type == J_CONTROL || J->type == J_REPLAY)) { printf(" firsthit(k:n)");
+                        for (int k = 1; k <= KM; k++) { int c = 0; for (int i = 0; i < 64; i++) if (!((wdead[w] >> i) & 1) && hitk[64 * w + i] == k) c++; printf(" %d:%d", k, c); } }
+                    printf("\n");
                     if (J->type != J_REPLAY) free(J->st);
                     if (J->type == J_CONTROL) { free(J->Fst); }
                     if (J->type == J_REPLAY) { free(J->cn); }
@@ -484,10 +492,12 @@ static int fallsmode(int argc, char **argv) {
                         J.st = malloc(8 * NRW + 8); extract(sring + (size_t)((sb - k) % HB) * SW, l, J.st); pushjob(J);
                     }
                 }
-                soup(M.S, l); age[l] = 0; fresh[l] = 1; mprev[l] = 999; continue;
+                soup(M.S, l); age[l] = 0; fresh[l] = 1; mprev[l] = 999; armed[l] = 0; continue;
             }
             int Fprev = Fh[l][(t - 1) & 63];
             if (age[l] > 201) hist2[Fprev][F[l]] += 1;
+            int wasarmed = armed[l];
+            if (ELF >= 0) { if (F[l] >= ELAMA) armed[l] = 1; if (F[l] <= ELF) armed[l] = 0; }
             if (F[l] >= FREC) { fresh[l] = 1; mprev[l] = 999; for (int i = 0; i < npend[l]; i++) printf("NAT %d recovered\n", pend[l][i]); npend[l] = 0; }
             if (F[l] < mprev[l] && F[l] <= LFATE) {
                 if (age[l] > 200 + KM + 1) {
@@ -499,7 +509,10 @@ static int fallsmode(int argc, char **argv) {
                 fresh[l] = 0; mprev[l] = F[l];
             }
             if (age[l] <= 200 + KM + 1) continue;
-            if (Fprev >= FHI && F[l] <= FLO) {
+            int isfall;
+            if (ELF < 0) isfall = Fprev >= FHI && F[l] <= FLO;
+            else { isfall = wasarmed && F[l] <= ELF; }
+            if (isfall) {
                 nfall++;
                 if (nrd < NRD) {
                     int fid = (int)nrd++;
