@@ -37,10 +37,11 @@ faces equivalent and counted, eight times the deaths. Sizes are 45 / 63 / 84 cel
 
 **The answer to "threshold or slow decay": a decay, steep in depth and growing with the face** [measured]. With
 four real layers under every face the excess is {D8:B9_d4}, {D8:B11_d4}, {D8:B13_d4} at 45, 63, 84 cells; with three,
-{D8:S9_d3}, {D8:S11_d3}, {D8:S13_d3}. One more real layer divides the excess by 15 to 55; one size step multiplies
-it by about 6 and then by about 2.5 at four layers (by 1.9 and then 1.3 at three). At 84 cells four layers are not
-enough at the 0.05 level ({D8:B13_d4}; against controls independent of the other session {DI8:B13_d4}); five are
-enough to ± 0.02 ({D8:B13_d5}).
+{D8:S9_d3}, {D8:S11_d3}, {D8:S13_d3}. The fourth real layer divides the excess by {RAT8:S9_d3|B9_d4}, {RAT8:S11_d3|B11_d4}
+and {RAT8:S13_d3|B13_d4} at the three sizes; at four layers one size step multiplies it by {RAT8:B11_d4|B9_d4} and then by
+{RAT8:B13_d4|B11_d4} (at three layers by {RAT8:S11_d3|S9_d3} and {RAT8:S13_d3|S11_d3}). At 84 cells four layers leave
+{D8:B13_d4} (against controls independent of the other session: {DI8:B13_d4}); five leave {D8:B13_d5}
+({DI8:B13_d5}).
 
 ## What was claimed
 
