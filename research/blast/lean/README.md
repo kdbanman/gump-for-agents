@@ -330,6 +330,44 @@ Three more referees read the day's new files, each with its own code from `refer
   R ≥ 15 (nobody claims it), `lntau_le_hull_all` (the dice referee's second review covers it), the rebuilt
   `LinkHullCert.olean` (it re-elaborated the source).
 
+**Refereed on 2026-12-02** (`research/blast/ref-skin/REVIEW.md`: the Skin modules at d353469, the successor's at
+2ceef39 and db46bdc, the axioms of all 31 Skin modules at 15bd178; everything rebuilt from `reference/oracle.py` and
+the prose of `notes/skin.md`, the agents' Python not run). **No theorem broken; the Lean skin is gump's rule.** P is
+`Gump.step` on `cfg x ω`: 38,880 (state, coin pattern) pairs, every pair of the four certified skins and 120 random
+pairs on each of twelve larger skins, agree with `oracle.step` (a mutant with one doubled offset differs on 10,914);
+every certified digit of the four rates and of the d = 4 firewall rate lies inside the referee's own 30-digit
+computation; six corrupted certificates are rejected; 1,805 constants use no axiom beyond the standard three, and no
+`sorry` or `native_decide` appears. Defects, ranked by the referee:
+- **D1 (major, hull faces): `ofHull R d` is not the hull chain that was measured.** It makes every hull cell at depth
+  d and d + 1 under the watched face a coin, rim included, and has no other face; the measured chains (`density/`,
+  columns A and B) keep all eight faces real. Run by the referee, the Lean hull skin lives like gump at d = 4
+  (−0.021 ± 0.011 at 45 cells, +0.041 ± 0.050 at 63) and unlike every measured chain at d ≤ 3 (−0.79, +0.21, +0.77
+  against gump at d = 1, 2, 3, not monotone in d). A Lean rate for `ofHull R d` with d ≤ 3 must not be compared with
+  the measured skin rows. `ofTorus` is the measured slab chain (identical neighbour lists under a lattice symmetry).
+- **D2 (major, for the notes' reading): debris that no coin reaches does not need three dead layers.** The six faces
+  of the cube at the hull's vertex (three cells in the face, three in the layer under it) are fixed by every coin
+  pattern at d ≥ 4 and are reached from soups; so the notes' proposed repair (kill at "face dead or band dead", then
+  λ < 1) is false on hull faces. Found independently by the successor (`SkinHullFrozen`, `SkinCorner`).
+- D3 (minor): the ring theorem is about one state ("ring alive, every other real cell dead"); with random cells
+  beneath, the ring was intact in 0 to 1 of 40 runs. D4 (minor): even R and degenerate tori give empty skins, so those
+  instances are vacuous; at λ = 1 the point mass on the ring is a quasi-stationary law with Lean's `lifetime` = 0, so
+  the ring row's "E T = ∞" in `statements_skin.json` is prose; the OneClass rows' word "upstream" is a slip. Neither
+  row was corrected by the time of this integration. D5 (hygiene): two `.olean` files older than their sources; the
+  committed sources re-check from scratch.
+- **D6 (major, a defect of the measuring code, not of Lean): `research/blast/density/slab.c` has no guard against
+  frozen lanes**, so the 45-cell wrapped-face rows of 2026-11-24 count exposure of lanes that never die. With the face
+  guard the hull code uses, skin − gump at 45 cells is +0.245 (three real layers), +0.075 (four), +0.025 (five),
+  against the +0.150, +0.003, −0.016 reported then; the 63-cell rows hold no frozen lane and stand
+  (`research/blast/REPORT.md`, entry of 2026-12-02).
+Not checked by it: D1 at 63 cells for d ≤ 3 and at other sizes; coin-proof oscillators; a kernel proof of D2 beyond
+R = 5 (`SkinCorner` has it at d = 4); the proofs of `SkinMarg` and `SkinDeaf` (statements read only); that `red` is
+the quotient in general; `ChainExist.lean` (refereed in `ref-chain/`).
+
+The RowLife modules: <!-- ROWLIFE-REFEREE --> no referee's report on the Lean files had been written when this was
+integrated (`research/blast/ref-rowlife/` was being written); the paper they formalise is refereed
+(`research/blast/ref-b2/REVIEW.md`: Theorems 1, 1′, 2, Corollary 7 and Proposition 6 correct as stated, three defects of
+scope and wording, one of which, F1, the Lean files take into account by working on the one-period quotient).
+
 Not checked: the proofs are the kernel's. Every file of 2026-11-24 has been read by a referee. Nobody has checked these statements against the sources but their authors, the PI and the referees
 named above. `set36` was found by a fresh SAT run; `ref-lean` compared it with `sealed.py minsat 2 7 36`'s set: the same up to the slab's
 symmetries and even in-layer translations (`ref-lean/set36_compare.py`), not checked literally cell for cell.
@@ -383,8 +421,8 @@ smaller goal; where a tool is missing from Lean's libraries, building it is part
    with its geometry and one price per orientation on every wrapped face; on hull faces under `Lemma0F`,
    kernel-checked to R = 13; Lemma R; the seam identity (its modelling step a hypothesis); Theorem 3 as an
    implication, and a weaker hypothesis (pointwise convergence of the per-cell tilted energy) proved sufficient.
-   Open: `Lemma0F (hull R)` for every R (the certificate's construction is uniform in R; its formalisation is the
-   next move), Lemma 0 on strips, and (SSM) itself.
+   Open: ~~`Lemma0F (hull R)` for every R (the certificate's construction is uniform in R; its formalisation is the
+   next move)~~ (proved later on 2026-11-24, `hull_full_every`), Lemma 0 on strips, and (SSM) itself.
 5. **Both exits as theorems.** That a wrapped face of the surrogate dies by the bust and a rimmed one by the fade
    is measured and exactly computed at small sizes. Prove it for all sizes: a lower bound on the bust's share on
    wrapped faces, an upper bound on rimmed ones.
@@ -398,6 +436,13 @@ smaller goal; where a tool is missing from Lean's libraries, building it is part
    the tilted energy (`price_of_pointwise`), and no gluing inequality is known for the surrogate; the lower bound B2
    is open for every density. The surrogate of these theorems gives each cell private coins: it is not gump over
    shared coins (total variation 0.33 in one step from the full 9-cell hull face, `ref-dice`).
+   **State on 2026-12-02:** gump's own rule is now in the lifetime theorems. The skin chain (d real layers of
+   `Gump.step` over fresh coins) is defined, refereed as gump's rule, and has four certified rates and the d = 4
+   firewall rate on small skins; on hull skins its dominant λ is 1 from depth four on (a ring, the vertex cube). The
+   first lower bounds are kernel-checked, for one-row faces at coin densities near 0.93 and above (`lntau_paper`,
+   `lntau_row`). The obstacle to the next step, a face with six in-layer neighbours per cell, is stated in "What is not
+   proved" as facts proved on paper: one-step comparisons are subcritical there at every density, and the tube's bound
+   reduces to a finite game that no exactly solvable block satisfies at any density scanned.
 7. **The summit.** The face law for gump with its constant, and why a hull face and a wrapped face pay different
    prices at the sizes measured, as theorems.
 
