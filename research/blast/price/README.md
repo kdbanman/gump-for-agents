@@ -56,12 +56,16 @@ follows ("The predecessor's account"), its numbers unchanged.
    (frozen, block 11): Pw84 = 17.250 (gump 17.5387: −0.289), Pw108 = 22.102 ((6,0),(0,6); gump 22.5405: −0.439);
    **the formula's slopes are hull 0.2132 against wrapped 0.2021, difference 0.0111 against gump's 0.2166 − 0.2087 =
    0.0079 (forecast 54: positive, true; within 0.005, true; forecast 53: wrapped slope within 0.01, true, −0.0066)**.
-   With the long runs' living rows (hull: P84' 17.997, P108c 23.214; wrapped: Pw84' = 17.293 from `xR84`'s rows ≥ 12)
-   the slopes are 0.2174 and 0.2004, a difference of 0.017: the sign is robust, the size is not (it rides on the
-   drifts, which rule P leaves out and which differ: item 4 and below).
+   With the long runs' living rows and both seeds pooled at 84 cells (hull: P84' 18.006, P108 23.189; wrapped
+   (`gR84` = `xR84` + `yR84`, 297 deaths): Pw84' = 17.303 (−0.236), Pw108 = 22.168 (−0.373)) the slopes are 0.2160
+   and 0.2027, a difference of 0.013: the sign is robust, the size is not. Rule P is right to 0.001 on the hull and
+   low by 0.006 on the wrapped faces, whose deficit grows from 84 to 108 cells (the 108-cell target is another lattice,
+   (6,0),(0,6), whose ramp is lower; the hull's deficit stays at 0.14). **Laws at equal size, seeds pooled:**
+   V(hull 84) − V(wrapped 84) = 0.2116 − 0.2079 = **0.0037** (84 → 108; the seeds give 0.0051 and 0.0018, forecast 64
+   false) and 0.2124 − 0.2106 = 0.0018 (108 → 135): about half of gump's 0.0079; the rest is the drift.
    The prices of the laws at equal area are close: V = 0.2061/0.2082/0.2096 (hull 63) against 0.2013/0.2059/0.2072
-   (wrapped (1,4),(0,21)) over 63→84/84→108/108→135; at 84 cells 0.2125/0.2129 against 0.2074/0.2091 ((1,4),(0,28),
-   6,000,000 generations, ln τ 17.48 ± 0.08). The near equality is a cancellation of two large opposite differences
+   (wrapped (1,4),(0,21)) over 63→84/84→108/108→135; at 84 cells 0.2116/0.2124 against 0.2079/0.2106 ((1,4),(0,28),
+   two seeds of 6,000,000 generations, ln τ 17.48 ± 0.08 and 17.60 ± 0.08; seed scatter of V ± 0.0009). The near equality is a cancellation of two large opposite differences
    (`fx.py chim 11 w63 0.25`): the hull's thin face is far costlier to ruin (thin part of Σθ/A 0.1193 against 0.0945:
    at equal g ≈ 1.21 its thin face is quieter, w = 0.75 against 0.95 at p = 8), its ramp far cheaper (0.0893 against
    0.1229: a wrapped face multiplies freely, g − 1 ≈ 0.21 from x = 0.08 up to 0.35, and then crashes; the hull's
@@ -142,7 +146,8 @@ down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055)
 Block 12: 57 false (θ of the tube above the wide face's, +0.04 to +0.05 at 0.12 ≤ x ≤ 0.24), 58 false, 59 false
 (0.2121), false. Block 15: 65 false (Pt84 = 17.056, −0.262), true; the formula's tube discount at 84 cells, Pt84 − Pw84 = −0.194, against
 gump's 17.3175 − 17.5387 = −0.221 (not forecast). 66, 67 pending.
-Block 14: 62 **true** (V = 0.2109 for seed 13003, 0.2125 for 13002), **true** (+0.011 against +0.014); 63, 64 pending.
+Block 14: 62 **true** (V = 0.2109 for seed 13003, 0.2125 for 13002), **true** (+0.011 against +0.014); 63 **true**
+(0.2091 against 0.2074); 64 false (0.0018 against 0.0051).
 Block 13: 61 is a forecast for a future 135-cell measurement (none here).
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
