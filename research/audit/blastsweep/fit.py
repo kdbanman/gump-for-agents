@@ -50,7 +50,7 @@ y, ye = jack(lambda t, n: lnpsi(t, n))
 xmax = max(x for x in range(41) if T[x] >= 1)
 loc, loce = jack(lambda t, n: np.array([np.nan] + [(lnpsi(t, n)[x - 1] - lnpsi(t, n)[x + 1]) / 2 / cpu for x in range(1, 40)] + [np.nan]))
 print("  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)")
-for x in range(1, min(xmax, 16) + 1):
+for x in range(1, min(xmax, 24) + 1):
     ls = f"{loc[x]:.4f} +- {loce[x]:.4f}" if x < xmax and T[x + 1] >= 1 else ""
     print(f"  {x:2d} {x * cpu:4d} {y[x]:9.4f} {ye[x]:.4f} {int(T[x]):10d}   {ls}")
 s, se = jack(slopes)

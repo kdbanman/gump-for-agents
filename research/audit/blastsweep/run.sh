@@ -42,5 +42,8 @@ fp12) mkdir -p results/hist
   for s in $(seq ${3:-8201} ${4:-8204}); do
     echo "[ -e results/hist/fp12_$s.freshpair3 ] || { $B/sw front 2 2 120 5 1660 1778 3 45 70 60 6000 $s 1 1 $S/fp12_$s.bin 2>/dev/null && $B/an pair 3 60 0 0 5 $S/fp12_$s.bin > results/hist/fp12_$s.freshpair3.tmp && mv results/hist/fp12_$s.freshpair3.tmp results/hist/fp12_$s.freshpair3; rm -f $S/fp12_$s.bin; }"
   done | xargs -P $P -I{} sh -c "nice -n 5 {}" ;;
+# loop^2 13: (1,3),(0,248), 3 cells a unit, wall 12 units, 140 recorded generations (the front runs 1.08 units a generation)
+c13) CMD="$B/sw front 1 3 248 5 1660 1778 12 45 70 140 2000 SEED 1 1 OUT"; job c13 $(seq ${3:-9401} ${4:-9406}) ;;
+c13m) CMD="$B/sw front 1 3 248 5 1660 1778 12 45 70 140 2000 SEED -1 1 OUT"; job c13m $(seq ${3:-9501} ${4:-9506}) ;;
 *) echo "unknown set"; exit 1 ;;
 esac
