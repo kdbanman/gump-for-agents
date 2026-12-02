@@ -139,9 +139,10 @@ order is the same in all three: on the wrapped faces and the tube the law of one
   of one live cell lost, read off the living law) and the thin part by its plateau λ. For a Gaussian AR(1) law
   x' = ρ + a(x − ρ) + noise the true ramp root is θ = 2(m − x)/v = (ρ − x)/s² · 2/(1 + a); at 84 cells a = m'(x*) ≈ 0.49,
   so the tangent's ramp is low by a factor 1.34, while it carries the plateau over [0, ρ − λs²] where θ is in fact
-  the plateau plus the small-number defect. With λ = 0.56 (mean Cramér root over 0.10 ≤ x ≤ 0.25), ρ = 0.5053,
-  s² = 0.4232 (84 cells, long run) it gives 0.2166, against Σθ/A = 0.2158 and V = 0.2125: the agreement at the level
-  0.001 is a cancellation, not a derivation. Its derivatives say what moves c: ∂c/∂λ = ρ − λs² = 0.268, ∂c/∂ρ = λ,
+  the plateau. So it estimates the ladder price ∫Θ (item 2), not V: with ρ = 0.5053, s² = 0.4232 (84 cells) and
+  λ = 0.59 (the thin root as x → 0, rows 6–10) it gives 0.2245 against the ladder 0.2283; with λ = 0.56 (mean root
+  over 0.10 ≤ x ≤ 0.25) 0.2166, which equals gump's slope only because the finite-step loss (0.0167) and the drift
+  (0.005) and the plateau's slope nearly cancel. Its derivatives say what moves c: ∂c/∂λ = ρ − λs² = 0.268, ∂c/∂ρ = λ,
   ∂c/∂s² = −λ²/2. The hull's thin plateau rises by 0.014–0.03 per size step, which is +0.004–0.008 per cell of c: the
   size of the hull's drift term (item 4). Hull against wrapped at 63 cells, each with its own λ, ρ, s² (0.548, 0.4961,
   0.436 and 0.471, 0.5172, 0.388): 0.2064 against 0.2006: the hull's higher plateau outweighs its lower density (the
