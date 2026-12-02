@@ -48,8 +48,9 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    clusters, local neighbour counts) capture at most 30-40% of the spread, cross-validated.
 7. **[measured] Item 1.** `ffr` K = 2 passes the 63-cell check: 13.6505 +- 0.0112 (40 replications) against 13.654
    (`ffs` and `density` rows); at 45 cells it read 2.1 errors high (9.8352 +- 0.0070 against 9.8195 +- 0.0027): kept
-   as "probably unbiased", not used for headline numbers. 84 cells, d = 4, `ffs`, 60 replications:
-   **18.1538 +- 0.0584**; skin(4) - gump = **+0.013 +- 0.058**. More rows of the same setting are running (below).
+   as "probably unbiased", not used for headline numbers. 84 cells, d = 4, `ffs`, 90 replications (rows `p84_d4_s21001`,
+   `_s22001`, `_s51001`, `data/rows/`): **18.1981 +- 0.0452**; skin(4) - gump = **+0.057 +- 0.045**. More rows of the
+   same setting are running, and a brute-force count of the same chain (below).
    d = 6 at 84 cells: not produced (the `ffr` queue was stopped at 06:00 to keep two processes; see "State").
 
 ## The predecessor's summary (05:40 UTC), kept for its numbers; item 3 is corrected above
