@@ -60,3 +60,35 @@
    8   96  -19.7376 669.1888          1   
   slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2063 +- 0.0007   U 0.1979 +- 0.0020   C 0.1981 +- 0.0021
   W slope file by file: mean 0.2063, sd 0.0016, error of the mean 0.0007 (6 files)
+== g16m a=3, ladder starts: 6 files, 113431269 starts, censored 1685, lanes skipped 922, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -2.3718 0.0004   10584715   0.2267 +- 0.0001
+   2   24   -5.4408 0.0022     491826   0.2361 +- 0.0003
+   3   36   -8.0377 0.0070      36643   0.2074 +- 0.0008
+   4   48  -10.4178 0.0199       3391   0.1951 +- 0.0023
+   5   60  -12.7207 0.0596        339   0.1840 +- 0.0070
+   6   72  -14.8331 0.1809         41   0.1617 +- 0.0203
+   7   84  -16.6008 0.4994          7   0.1547 +- 27.8810
+   8   96  -18.5467 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2132 +- 0.0006   U 0.2018 +- 0.0016   C 0.2022 +- 0.0016
+  W slope file by file: mean 0.2132, sd 0.0013, error of the mean 0.0005 (6 files)
+== g16m a=3, the fresh cut: 6 files, 4608000 starts, censored 40, lanes skipped 0, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -4.8531 0.0052      35960   0.3065 +- 0.0007
+   2   24   -7.3568 0.0164       2941   0.2043 +- 0.0027
+   3   36   -9.7561 0.0638        267   0.2147 +- 0.0114
+   4   48  -12.5101 0.2772         17   
+  slope of -ln psi per cell over x = 2..4 (24-48 cells): W 0.2031 +- 0.0049   U 0.2147 +- 0.0114   C 0.2147 +- 0.0114
+  W slope file by file: mean 0.2021, sd 0.0087, error of the mean 0.0035 (6 files)
+== g16m PAIR: two independent fronts, a=3, starts 20..80: 6 files, 140544000 starts, censored 0, lanes skipped 0, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -3.0796 0.0004    6461807   0.2426 +- 0.0001
+   2   24   -5.8230 0.0020     415848   0.2220 +- 0.0003
+   3   36   -8.4084 0.0073      31339   0.2084 +- 0.0010
+   4   48  -10.8237 0.0234       2800   0.1982 +- 0.0035
+   5   60  -13.1663 0.0844        269   0.1850 +- 0.0098
+   6   72  -15.2645 0.2349         33   0.1661 +- 0.0290
+   7   84  -17.1516 0.7120          5   0.1457 +- 27.8803
+   8   96  -18.7610 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2130 +- 0.0006   U 0.2037 +- 0.0022   C 0.2040 +- 0.0023
+  W slope file by file: mean 0.2129, sd 0.0013, error of the mean 0.0005 (6 files)
