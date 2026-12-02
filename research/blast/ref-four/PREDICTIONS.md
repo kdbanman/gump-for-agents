@@ -88,3 +88,11 @@ no cell of the watched face reads them.
 | 33 | `only6` (coins in layer 3 of the opposite face only) | > 0 by ≥ 2 σ (raised from 0.4 in block 4 after only4r) | 0.5 |
 
 Correction, 07:27 UTC: block 7's "33 of the 42 core cells" is 36 of 42 (3 + 3 + 9 + 6 + 6 + 9); the forecasts are unchanged.
+
+Block 8, 2026-12-02 08:57 UTC (seen: E24c +0.0018 ± 0.0042, E24r +0.0147 ± 0.0042, one seed each; only4c/only4r on two
+seeds; only1 on two seeds). Second seeds `E24c_s42023`, `E24r_s42024`, 3 × 10⁶ generations each.
+
+| # | forecast | P |
+|---|---|---:|
+| 34 | pooled over two seeds, E24r − E24c > 0 by ≥ 2 σ | 0.6 |
+| 35 | pooled E24c within 2 σ of 0 | 0.75 |
