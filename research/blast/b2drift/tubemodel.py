@@ -5,7 +5,7 @@ Data: ln tau_face of the faces whose only loop below 20 has loop^2 12, as pooled
 loader (54-120 cells; the 120-cell value is the card's), plus the 126- and 132-cell tubes of BRIEF-2026-12-02.md;
 A >= AMIN only (shorter faces carry second loops of 21-28).
 
-    python3 tubemodel.py KAPPA_PER_CELL [AMIN [POW]]      (POW: power of A/6 in the sweep's rate, default 1)
+    [A120=cpu|none] python3 tubemodel.py KAPPA_PER_CELL [AMIN [POW]]    (A120: the 120-cell tube from the CPU code, or left out)      (POW: power of A/6 in the sweep's rate, default 1)
 
 Forms (A = cells, l = A/6 units of length):
   LIN    a + c A
@@ -22,6 +22,11 @@ POW = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0          # power of the l
 data = [(54, 11.1935, 0.0030), (60, 12.4219, 0.0011), (66, 13.6459, 0.0048), (72, 14.8755, 0.0029),
         (78, 16.0932, 0.0093), (84, 17.3190, 0.0027), (96, 19.7446, 0.0042), (108, 22.1599, 0.0086),
         (120, 24.5086, 0.0169), (126, 25.7572, 0.0320), (132, 26.9057, 0.0584)]
+import os
+if os.environ.get('A120') == 'cpu':
+    data = [d if d[0] != 120 else (120, 24.594, 0.040) for d in data]
+elif os.environ.get('A120') == 'none':
+    data = [d for d in data if d[0] != 120]
 A = np.array([d[0] for d in data if d[0] >= AMIN], float)
 y = np.array([d[1] for d in data if d[0] >= AMIN]); e = np.array([d[2] for d in data if d[0] >= AMIN])
 w = 1 / e ** 2

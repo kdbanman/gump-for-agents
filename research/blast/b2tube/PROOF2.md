@@ -237,6 +237,15 @@ threshold 0.135 of Theorem B** and the predecessor's score-based H and four outs
 (`data/mc_u10_trained.txt`); u = 12: 0.103 ± 0.007 (`data/mc_u12_trained.txt`). So S with these H is refuted at
 u ≤ 10 and not excluded at u = 12; the target block size for any certificate is u ≈ 12 (72 cells), not 14–16.
 
+**The reduction on the girth-one tube [proved].** `PROOF.md` §5 uses the graph only through translation invariance
+and its range (Remark (1) there). On (1,0),(0,L) the range is 1 (N(X_b) = X_{b±1}, Y_b twice, Z_b, Z_{b+1};
+N(Y_b) = Y_{b±1}, X_b twice, Z_b, Z_{b+1}; N(Z_b) = Z_b twice, X_{b−1}, Y_{b−1}, X_b, Y_b; read off `geom.torus(1, 0, L)`),
+so Lemma A holds for segments of ≤ L − 2 units and Theorem R (with B**) holds for every u ≥ 1, L = 2un, n ≥ 2: S on
+the (1,0) segment game with ε ≤ 0.135 would give P(T_ext ≤ tT) ≤ t(n+1)x⁻ⁿ there. Lemma P's path works verbatim
+for L ≥ 3 with "all X alive" as the hub (there every X has k = 2, every Y has k = 2 from X_b twice, every Z has
+k = 2 from X_{b−1}, X_b; a lone Y_b or Z_b gives X_b a count of 2 or 1; a run of X cells grows by one at each end
+per generation), so the Corollary on τ follows as well. Not checked by a script.
+
 ## 5. The alternatives named in the brief
 
 - **b2free's Corollary 7** needs a block event O(J, n) of probability ≥ 124/125 that makes J good whenever a
