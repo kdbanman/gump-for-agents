@@ -154,6 +154,8 @@ theorem coinPt_inj (L : ℕ) (hL : 0 < L) {m m' : ℕ} (hm : m < 3 * L) (hm' : m
 
 /-! ### The closed form (Lemma 1 of the paper) -/
 
+theorem pt_add_mk (a b c d e f : ℤ) : (⟨a, b, c⟩ : Pt) + ⟨d, e, f⟩ = ⟨a + d, b + e, c + f⟩ := rfl
+
 theorem rule_le_five (a : Bool) {n : ℕ} (h : n ≤ 5) :
     rule a n = decide (4 ≤ (if a then 1 else 0) + n) := by
   interval_cases n <;> cases a <;> decide
@@ -175,7 +177,7 @@ theorem cfg_dead {q : Pt} (hr : ¬ (q.x = 1 ∧ lay q = 1)) (hc0 : ¬ (q.x = 0 �
   constructor
   · refine on_map_false fun i _ he => hr ?_
     rw [← red_x L q, ← lay_red L q, ← he]
-    simp [lcell, lay]; ring
+    simp [lcell, lay]
   · refine on_map_false fun i _ he => ?_
     have := coin_x_lay L i
     rw [he, red_x, lay_red] at this
@@ -193,7 +195,6 @@ theorem cfg_line (j : ℤ) : (line L).cfg x ω (lcell j) = x.testBit (j % L).toN
     have := coin_x_lay L i
     rw [he] at this
     simp [lcell, lay] at this
-    omega
   rw [this, Bool.or_false]
 
 /-- A point beneath p_i is read from its coin. -/
@@ -223,16 +224,15 @@ theorem line_step {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) :
     step ((line L).cfg x ω) (lcell i) =
       decide (4 ≤ bit x ((i + L - 1) % L) + bit x i + bit x ((i + 1) % L) +
         (bit ω (3 * i) + bit ω (3 * i + 1) + bit ω (3 * i + 2))) := by
-  set c := (line L).cfg x ω
   have hnb : nbrs (lcell i) = (offsets .X).map (lcell i + ·) := by rw [nbrs, lcell_axis]
   -- the twelve neighbours
-  have e1 : c (lcell i + ⟨0, 2, 2⟩) = false :=
+  have e1 : (line L).cfg x ω (lcell i + ⟨0, 2, 2⟩) = false :=
     cfg_dead hL x ω (by simp [lcell, lay]; omega) (by simp [lcell]) (by simp [lcell, lay]; omega)
-  have e2 : c (lcell i + ⟨0, 2, -2⟩) = x.testBit ((i + 1) % L) := by
-    have : lcell i + ⟨0, 2, -2⟩ = lcell ((i : ℤ) + 1) := by simp [lcell]; constructor <;> ring
+  have e2 : (line L).cfg x ω (lcell i + ⟨0, 2, -2⟩) = x.testBit ((i + 1) % L) := by
+    have : lcell i + ⟨0, 2, -2⟩ = lcell ((i : ℤ) + 1) := by simp only [lcell, pt_add_mk, Pt.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
     rw [this, cfg_line hL]; congr 1; omega
-  have e3 : c (lcell i + ⟨0, -2, 2⟩) = x.testBit ((i + L - 1) % L) := by
-    have : lcell i + ⟨0, -2, 2⟩ = lcell ((i : ℤ) - 1) := by simp [lcell]; constructor <;> ring
+  have e3 : (line L).cfg x ω (lcell i + ⟨0, -2, 2⟩) = x.testBit ((i + L - 1) % L) := by
+    have : lcell i + ⟨0, -2, 2⟩ = lcell ((i : ℤ) - 1) := by simp only [lcell, pt_add_mk, Pt.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
     rw [this, cfg_line hL]; congr 1
     rcases Nat.eq_zero_or_pos i with h0 | h0
     · subst h0
@@ -240,30 +240,30 @@ theorem line_step {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) :
       rw [this, Int.add_mul_emod_self_left] -- fallthrough handled below
       all_goals omega
     · omega
-  have e4 : c (lcell i + ⟨0, -2, -2⟩) = ω.testBit (3 * i + 2) := by
-    have : lcell i + ⟨0, -2, -2⟩ = under i 2 := by simp [lcell, under]; constructor <;> ring
+  have e4 : (line L).cfg x ω (lcell i + ⟨0, -2, -2⟩) = ω.testBit (3 * i + 2) := by
+    have : lcell i + ⟨0, -2, -2⟩ = under i 2 := by simp only [lcell, under, pt_add_mk, Pt.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
     rw [this, cfg_under hL x ω i hi 2 (by norm_num)]
-  have e5 : c (lcell i + ⟨1, 1, 0⟩) = false :=
+  have e5 : (line L).cfg x ω (lcell i + ⟨1, 1, 0⟩) = false :=
     cfg_dead hL x ω (by simp [lcell]) (by simp [lcell]) (by simp [lcell])
-  have e6 : c (lcell i + ⟨1, -1, 0⟩) = false :=
+  have e6 : (line L).cfg x ω (lcell i + ⟨1, -1, 0⟩) = false :=
     cfg_dead hL x ω (by simp [lcell]) (by simp [lcell]) (by simp [lcell])
-  have e7 : c (lcell i + ⟨-1, 1, 0⟩) = false :=
+  have e7 : (line L).cfg x ω (lcell i + ⟨-1, 1, 0⟩) = false :=
     cfg_dead hL x ω (by simp [lcell]) (by simp [lcell, lay]; omega) (by simp [lcell])
-  have e8 : c (lcell i + ⟨-1, -1, 0⟩) = ω.testBit (3 * i) := by
-    have : lcell i + ⟨-1, -1, 0⟩ = under i 0 := by simp [lcell, under]; constructor <;> ring
+  have e8 : (line L).cfg x ω (lcell i + ⟨-1, -1, 0⟩) = ω.testBit (3 * i) := by
+    have : lcell i + ⟨-1, -1, 0⟩ = under i 0 := by simp only [lcell, under, pt_add_mk, Pt.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
     rw [this, cfg_under hL x ω i hi 0 (by norm_num)]; rfl
-  have e9 : c (lcell i + ⟨1, 0, 1⟩) = false :=
+  have e9 : (line L).cfg x ω (lcell i + ⟨1, 0, 1⟩) = false :=
     cfg_dead hL x ω (by simp [lcell]) (by simp [lcell]) (by simp [lcell])
-  have e10 : c (lcell i + ⟨1, 0, -1⟩) = false :=
+  have e10 : (line L).cfg x ω (lcell i + ⟨1, 0, -1⟩) = false :=
     cfg_dead hL x ω (by simp [lcell]) (by simp [lcell]) (by simp [lcell])
-  have e11 : c (lcell i + ⟨-1, 0, 1⟩) = false :=
+  have e11 : (line L).cfg x ω (lcell i + ⟨-1, 0, 1⟩) = false :=
     cfg_dead hL x ω (by simp [lcell]) (by simp [lcell, lay]; omega) (by simp [lcell])
-  have e12 : c (lcell i + ⟨-1, 0, -1⟩) = ω.testBit (3 * i + 1) := by
-    have : lcell i + ⟨-1, 0, -1⟩ = under i 1 := by simp [lcell, under]; constructor <;> ring
+  have e12 : (line L).cfg x ω (lcell i + ⟨-1, 0, -1⟩) = ω.testBit (3 * i + 1) := by
+    have : lcell i + ⟨-1, 0, -1⟩ = under i 1 := by simp only [lcell, under, pt_add_mk, Pt.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
     rw [this, cfg_under hL x ω i hi 1 (by norm_num)]
-  have e0 : c (lcell i) = x.testBit i := by
+  have e0 : (line L).cfg x ω (lcell i) = x.testBit i := by
     rw [cfg_line hL]; congr 1; omega
-  have hcount : count c (lcell i) = bit x ((i + L - 1) % L) + bit x ((i + 1) % L) +
+  have hcount : count ((line L).cfg x ω) (lcell i) = bit x ((i + L - 1) % L) + bit x ((i + 1) % L) +
       (bit ω (3 * i) + bit ω (3 * i + 1) + bit ω (3 * i + 2)) := by
     simp only [count, hnb, List.countP_map, offsets]
     simp only [List.countP_cons, List.countP_nil, Function.comp_apply, e1, e2, e3, e4, e5, e6, e7, e8, e9,
