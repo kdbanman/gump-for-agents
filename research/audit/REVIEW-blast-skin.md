@@ -130,7 +130,8 @@ below, with the Δ against the independent control beside it where it matters. S
   (the watched face alone in the same rows: +0.0030 ± 0.0012) and the 63-cell hull +0.0197 ± 0.0046. In column A, 63 cells:
   +0.0177 ± 0.0062. Their own three values at 63 cells (+0.016 ± 0.012, +0.013 ± 0.018, +0.016 ± 0.020) were this excess,
   unresolved; "+0.003 ± 0.004 over eight rows" pooled it with the 45-cell rows, where it is six times smaller. At 45
-  cells column A reads +0.0009 ± 0.0013: consistent with the eight-face value and with zero.
+  cells column A reads +0.0009 ± 0.0013: consistent with the eight-face value and with zero. Against the project's 63-cell
+  control (13.633 ± 0.001) instead of this directory's, the two 63-cell rows read +0.0232 ± 0.0031 and +0.0212 ± 0.0052.
 - At 45 cells the eight-face row replaces only the **six cells at the centre of the hull**, and still lengthens every
   face's life by 0.3% (five standard errors).
 
@@ -219,10 +220,16 @@ this directory's short gump row only (79 deaths of face 0) and says nothing.
    (`collect.py`, second table): 45-cell gump, ratio to the pooled rate in the bins from 200, 1,000, 3,000 and 10,000
    generations: 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.003; B9_d4: 1.000 ± 0.001, 1.000 ± 0.001, 1.000 ± 0.001, 0.997 ± 0.003; B11_d4: 1.016 ± 0.034, 0.995 ± 0.022, 0.995 ± 0.012, 1.004 ± 0.007, 0.999 ± 0.005, 0.997 ± 0.005, 1.016 ± 0.012. The 63-cell control has
    1.031 ± 0.040, 1.055 ± 0.025, 1.006 ± 0.014, 1.005 ± 0.009, 1.003 ± 0.006, 0.990 ± 0.006, 0.997 ± 0.015: its second bin is two errors high and is the largest departure seen.
-3. **The other seven faces** [measured]. In column A they keep three real layers, live longer, and end fewer lives.
-   The eight-face rows remove the asymmetry and give the same Δ (63 cells: +0.0177 ± 0.0062 against +0.0197 ± 0.0046; 84 cells:
-   +0.002 ± 0.028 against +0.050 ± 0.014). A death of another face cuts short 0.8% of the watched face's descents to one cell
-   in 45-cell gump (0.05% at 63 cells), which bounds what the censoring can move (0.002 at 45 cells).
+3. **The other seven faces** [measured]. In column A they keep three real layers, live longer and end fewer lives:
+   each of them ends 0.879, 0.786, 0.675 lives for one ended by the watched face (45, 63, 84
+   cells; 1.000 in gump). A life ended by another face cuts short 0.74% of the watched face's descents to one
+   cell in 45-cell gump, 0.64% in column A at d = 4 and 0.71% in the eight-face row; a cut descent is a
+   death that was not counted (78% of the uncut ones end in death), so column A's Δ at 45 cells carries a bias of
+   about −0.0007 from the protocol alone [estimated from these counts]; at 63 cells the cut share is 0.06%
+   and the bias nil. The eight-face rows have gump's protocol exactly, every face equivalent, and are the cleaner
+   test. Column A minus the eight-face row at d = 4: -0.0022 ± 0.0013, -0.0020 ± 0.0059, -0.048 ± 0.030 (45, 63, 84
+   cells): column A, which replaces more cells, never reads higher. Not explained here; no difference reaches two
+   errors.
 4. **Settled or periodic states** [measured]. None on any hull, with or without coins (section "The chain"), and no
    hull row shows a deficit of deaths at old ages. On wrapped faces: section 7.
 5. **The coins' own correlation with the face** [by construction, and checked]. A cell of N never runs the rule; it
