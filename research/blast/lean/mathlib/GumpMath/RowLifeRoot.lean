@@ -335,7 +335,7 @@ theorem death2_gf {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f) (h
     have h3 : ∑ i ∈ range (L - 3), Wseq ε t (i + 1 + 2) * z ^ (i + 1) =
         (∑ k ∈ range (L - 3), Wseq ε t (2 + k + 1) * z ^ (2 + k + 1)) / z ^ 2 := by
       rw [sum_div]; refine sum_congr rfl fun k _ => ?_
-      rw [show 2 + k + 1 = k + 1 + 2 by ring, pow_add]; field_simp
+      rw [show 2 + k + 1 = k + 1 + 2 by ring]; field_simp; ring
     rw [h3]
     exact div_le_div_of_nonneg_right (by linarith) (by positivity)
   calc (∑ i ∈ range (L - 3), Wseq ε t (i + 1 + 2) * rootW ε (Wseq ε t) L i) * z ^ L
