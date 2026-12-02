@@ -13,3 +13,7 @@ chain n=6 eps=0.05: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 4.1229e-08; bound e
 chain n=8 eps=0.05: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 2.1246e-10; bound eps^n + n x^-n = 5.0176e-08 (x = 10.601); ratio 0.0042
 chain n=4 eps=0.0833: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 8.4823e-05; bound eps^n + n x^-n = 1.5598e-02 (x = 4.005); ratio 0.0054
 chain n=6 eps=0.0833: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 1.4426e-06; bound eps^n + n x^-n = 1.4547e-03 (x = 4.005); ratio 0.0010
+chain n=8 eps=0.0833: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 2.7687e-08; bound eps^n + n x^-n = 1.2091e-04 (x = 4.005); ratio 0.0002
+chain n=4 eps=0.09: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 1.1998e-04; bound eps^n + n x^-n = 6.7250e-02 (x = 2.778); ratio 0.0018
+chain n=6 eps=0.09: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 2.5091e-06; bound eps^n + n x^-n = 1.3061e-02 (x = 2.778); ratio 0.0002
+chain n=8 eps=0.09: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 5.9237e-08; bound eps^n + n x^-n = 2.2569e-03 (x = 2.778); ratio 0.0000

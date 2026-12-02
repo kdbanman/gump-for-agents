@@ -20,6 +20,8 @@ for line in open(f):
         if t[5] == 'own_own': x1[(key, int(t[4]))] = int(t[9])
 random.seed(2)
 names = {1: 'face', 3: 'face+L1', 7: 'depths 0-2', 15: 'depths 0-3', 31: 'all (check)', 30: 'all but the face', 28: 'depths >= 2', 24: 'depths >= 3', 16: 'depths >= 4'}
+if len(sys.argv) > 2 and sys.argv[2] == 'rim':      # runs with TRIG_MIXC=1
+    names = {1: 'face+L1 outer band (dmo 0)', 2: 'face+L1 interior (dmo >= 1)', 3: 'face+L1', 15: 'all (check)'}
 ks = sorted(set(k for d in rp.values() for (k, v) in d))
 print(f'{f}: {len(rp)} deaths, P(D) = {rate:.4e}')
 for k in ks:

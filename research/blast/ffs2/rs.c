@@ -546,6 +546,108 @@ static int fallsmode(int argc, char **argv) {
     printf("\n");
     return 0;
 }
+/* ---------- importance sampling by selection among K candidate coin fields (state-dependent, exact weights) ----------
+   rs R sel SEED REPS GENS D BIAS G NX K BETA LK WA WB
+   Main lanes and starting states x as in `is`. A lineage starts at x; every generation its K lanes hold the same
+   state X_t and draw K independent coin fields from the chain's own law (fresh coins in each lane), giving K
+   children Y_1..Y_K, i.i.d. from the chain's transition. Potential: G(Y) = exp(-BETA Z(Y)) for a living child, Z the
+   watched population forecast LK generations ahead with a fixed reference coin field (`importance`, as RESTART's
+   RS_LOOK; LK = 0: Z = F); G = 1 for a child whose life ends at T in [WA, WB] with the watched face empty; G = 0 for
+   any other child whose life ends (it can score nothing). One child J is chosen with probability G_J / sum G, copied
+   to the lineage's other lanes, and the lineage's weight is multiplied by (sum G / K) / G_J. A lineage ends when the
+   chosen child's life ends (scoring its weight if that is a watched death at T in [WA, WB]), when all G vanish, or at
+   WB. Estimate: nu_hat = sum_T S_T (1 - nu_any)^-(T-1) / (N (WB - WA + 1)), N = lineages, as in `is`. */
+static int selmode(int argc, char **argv) {
+    if (argc < 15) { fprintf(stderr, "rs R sel SEED REPS GENS D BIAS G NX K BETA LK WA WB\n"); return 1; }
+    u64 seed = strtoull(argv[3], 0, 10); int reps = atoi(argv[4]); long gens = atol(argv[5]); D = atoi(argv[6]);
+    region(argv[7]);
+    int G = atoi(argv[8]), NX = atoi(argv[9]), K = atoi(argv[10]); double beta = atof(argv[11]);
+    LK = atoi(argv[12]); int WA = atoi(argv[13]), WB = atoi(argv[14]);
+    if (K < 1 || LANES % K || WB > 250 || WA < 1 || WB < WA) { fprintf(stderr, "bad K or window\n"); return 2; }
+    if (NCO == 0) LK = 0;
+    LMIN = LK; LDEP = 99; lookinit();
+    int NL = LANES / K;
+    printf("SELSETUP R %d NC %d face %d D %d real %d coins-read %d seed %llu reps %d gens %ld G %d NX %d K %d beta %.4f lookahead %d score %d..%d lineages/batch %d\n",
+           R, NC, nface[0], D, NR, NCO, (unsigned long long)seed, reps, gens, G, NX, K, beta, LK, WA, WB, NL);
+    Batch M, Wk; binit(&M); binit(&Wk);
+    static int age[LANES], F[LANES], Z[LANES];
+    u64 *xst = NULL; long nxq = 0, xcap = 0, xh = 0;
+    u64 *stb = malloc(8 * NRW + 8);
+    double totS = 0, totN = 0;
+    for (int rep = 0; rep < reps; rep++) {
+        seedrng(seed, rep);
+        for (int l = 0; l < LANES; l++) { soup(M.S, l); age[l] = 0; }
+        double expo = 0, dmain = 0, anymain = 0, N = 0, ST[256] = {0}, S2 = 0, smax = 0, nscored = 0, ndeadend = 0, lwsum = 0;
+        nxq = 0; xh = 0;
+        clock_t t0 = clock();
+        long g = 0;
+        for (;;) {
+            if (nxq - xh >= NL || (g >= gens && nxq > xh)) {
+                int nl = (int)(nxq - xh < NL ? nxq - xh : NL);
+                static double lw[LANES]; static int on[LANES];
+                for (int i = 0; i < NL; i++) {
+                    on[i] = i < nl; lw[i] = 0;
+                    const u64 *st = i < nl ? xst + (size_t)(xh + i) * NRW : NULL;
+                    for (int j = 0; j < K; j++) { int l = i * K + j; if (st) load(Wk.S, l, st); else { memset(stb, 0, 8 * NRW); load(Wk.S, l, stb); } }
+                }
+                xh += nl; N += nl;
+                for (int gg = 0; gg < WB; gg++) {
+                    int any = 0; for (int i = 0; i < nl; i++) any |= on[i]; if (!any) break;
+                    coins(Wk.S); step(Wk.S, Wk.T); { u64 *tt = Wk.S; Wk.S = Wk.T; Wk.T = tt; }
+                    int T = gg + 1;
+                    u64 emp[W], wd[W]; faces(Wk.S, emp, wd);
+                    lanecount(Wk.S, face[0], nface[0], F);
+                    importance(Wk.S, F, Z);
+                    for (int i = 0; i < nl; i++) {
+                        if (!on[i]) continue;
+                        double Gs[64], sum = 0;
+                        for (int j = 0; j < K; j++) { int l = i * K + j;
+                            int e = (emp[l >> 6] >> (l & 63)) & 1, w = (wd[l >> 6] >> (l & 63)) & 1;
+                            Gs[j] = e ? ((w && T >= WA) ? 1.0 : 0.0) : exp(-beta * Z[l]); sum += Gs[j]; }
+                        if (sum <= 0) { on[i] = 0; ndeadend += 1; continue; }
+                        double u = u01() * sum; int J = 0; while (J < K - 1 && u >= Gs[J]) { u -= Gs[J]; J++; }
+                        while (Gs[J] <= 0) J--;          /* guard against rounding at the end of the list */
+                        lw[i] += log(sum / K) - log(Gs[J]);
+                        int lJ = i * K + J;
+                        if ((emp[lJ >> 6] >> (lJ & 63)) & 1) {   /* a watched death at T in [WA, WB] */
+                            double v = exp(lw[i]); ST[T] += v; S2 += v * v; if (v > smax) smax = v; nscored += 1; lwsum += lw[i];
+                            on[i] = 0; continue;
+                        }
+                        if (K > 1) { extract(Wk.S, lJ, stb); for (int j = 0; j < K; j++) if (j != J) load(Wk.S, i * K + j, stb); }
+                    }
+                }
+                continue;
+            }
+            if (g >= gens) break;
+            gen(&M); g++;
+            u64 emp[W], wd[W]; faces(M.S, emp, wd);
+            for (int l = 0; l < LANES; l++) {
+                age[l]++; int counted = age[l] > 200; if (counted) expo += 1;
+                if ((emp[l >> 6] >> (l & 63)) & 1) { if (counted) { anymain += 1; if ((wd[l >> 6] >> (l & 63)) & 1) dmain += 1; } soup(M.S, l); age[l] = 0; }
+            }
+            if (g % G == 0) {
+                int cand[LANES], nc = 0; for (int l = 0; l < LANES; l++) if (age[l] > 200) cand[nc++] = l;
+                if (nc) for (int i = 0; i < NX; i++) {
+                    int l = cand[rnd() % nc];
+                    if (nxq >= xcap) { xcap = xcap ? 2 * xcap : 4096; xst = realloc(xst, 8 * (size_t)xcap * NRW); }
+                    extract(M.S, l, xst + (size_t)nxq * NRW); nxq++;
+                }
+            }
+        }
+        double secs = (double)(clock() - t0) / CLOCKS_PER_SEC;
+        double nuany = anymain / expo, S = 0, Sraw = 0;
+        for (int T = WA; T <= WB; T++) { S += ST[T] * pow(1 - nuany, -(T - 1)); Sraw += ST[T]; }
+        double Wn = WB - WA + 1, nu = S / (N * Wn);
+        printf("SELREP %d N %.0f lntau %.4f nu %.6e scored %.0f deadend %.0f maxshare %.4f sumW2 %.6e sumW %.6e meanlnW %.3f nuany %.4e main_expo %.0f main_deaths %.0f lntau_brute %.4f secs %.1f\n",
+               rep, N, nu > 0 ? -log(nu) : 0.0, nu, nscored, ndeadend, Sraw > 0 ? smax / Sraw : 0.0, S2, Sraw, nscored > 0 ? lwsum / nscored : 0.0, nuany, expo, dmain, dmain > 0 ? log(expo / dmain) : 0.0, secs);
+        printf("SELDT rep %d:", rep); for (int T = WA; T <= WB; T++) printf(" %d:%.4e", T, ST[T]); printf("\n");
+        fflush(stdout);
+        totS += S; totN += N * Wn;
+    }
+    printf("SELPOOLED lntau %.4f\n", totS > 0 ? -log(totS / totN) : 0.0);
+    return 0;
+}
+
 /* ---------- importance sampling over the coins of a window (defensive mixture) ----------
    rs R is SEED REPS GENS D BIAS G NX T0 T1 WA WB ALPHA TILT [FHI FLO]
    Main lanes: the plain chain (life protocol as `run`), GENS generations per replication. Every G main generations
@@ -817,6 +919,7 @@ int main(int argc, char **argv) {
     }
     if (!strcmp(mode, "falls")) return fallsmode(argc, argv);
     if (!strcmp(mode, "is")) return ismode(argc, argv);
+    if (!strcmp(mode, "sel")) return selmode(argc, argv);
     int pilot = !strcmp(mode, "pilot");
     if (strcmp(mode, "run") && !pilot) { fprintf(stderr, "unknown mode\n"); return 1; }
     if (argc < 9) { fprintf(stderr, "see header\n"); return 1; }

@@ -80,7 +80,80 @@ and the stationary frequency of an empty band of width w in a longer living tube
 
 ## 5. Gump [measured]
 
-GUMP_SECTION
+**Vessel and chain.** Gump's loop² 12 tube as the slab (2,2),(0,D) (6 face cells a unit of s; a unit of s is half a
+lattice unit of length), on the skin chain with five real layers over fresh coins (the chain of
+`research/blast/ffsw/README.md`; coins 1660/4096 and 1778/4096, gump's densities of layers 5 and 6 on (1,12),(0,28)).
+Stepper: `skin.py` (numpy, geometry `slabgeom.py` copied from `blast/density`). `python3 skin.py validate 1000`
+(`data_skin_validate.txt`, VALIDATION PASSED): gump on the slabs (2,2),(0,10) and (1,4),(0,21) equal to
+`reference/oracle.py` on the covering cubic torus, every cell, 1000 generations × 3 lanes, negative controls fail at
+generations 1 and 3; the skin chain L = 5 on (2,2),(0,10) checked in the oracle at every one of 1000 generations with
+its coins, negative control fails at generation 1. (Validated on the short tube of the same family, not on D = 120–160.)
+
+**Run.** `sh run_skin.sh` (two processes, 10 min): the face is emptied on a band of 60 units (cloning, D = 120) or
+from s = 45 on (plain running, D = 160) and held dead on s < 3; the layers beneath are left alive.
+`data_skin_clone.txt`, `data_skin_tail.txt`.
+
+**Result 1: the cloned Λ has no root anywhere near the price** [measured, three replications of 1000 replicas,
+40 recorded generations each; error = scatter of the three]:
+
+| κ per unit of s | 0.90 | 1.10 | 1.21 | 1.28 | 1.40 | 1.60 |
+|---|---|---|---|---|---|---|
+| κ per cell | 0.150 | 0.183 | 0.2017 | 0.2133 | 0.233 | 0.267 |
+| Λ(κ) | −0.353 ± 0.021 | −0.414 ± 0.005 | −0.395 ± 0.016 | −0.367 ± 0.025 | −0.476 ± 0.008 | −0.416 ± 0.025 |
+
+At the tube's price (1.21 per unit = 0.2018 per cell) and at the static band price (1.278 = 0.2130 per cell) the
+front's visible exponent is −0.4, as far from zero as it gets. The front advances at 0.518 ± 0.002 units of s
+(3.1 cells) a generation with a long-lag variance of 0.21 per generation (0.58 at lag 1: the leading edge flickers);
+small retreats cannot push it back at any price below 0.27 per cell. **Gump's tube is flash-limited:** κ* is the
+rate θ of the die-back tail, not a root.
+
+**Result 2: the die-back tail of one front** [measured, plain running, 3 × 178,500 front-generations]:
+P(retreat ≥ g units in one generation) = 0.0556, 0.0092, 0.00147, 0.00042, 0.00010, about 0.00003 for g = 1 … 6
+(pooled counts 785, 225, 56, 14 for g = 3 … 6). Successive ratios from g = 3 on give rates 1.25 ± 0.06, 1.39 ± 0.12,
+1.39 ± 0.23 per unit, weighted mean **θ = 1.28 ± 0.05 per unit of s = 0.214 ± 0.008 per cell** (retreats of 18–36
+cells; whether the rate still moves for larger retreats is not known: ffsw's static marginal price is still 0.229 at
+36 cells and reaches its plateau at 66).
+
+**Comparison.** Lifetime slope of the loop² 12 tubes 0.2016–0.2020 per cell (84–108 cells); static price of an
+empty band inside a living 240-cell tube 0.2130 ± 0.0003 (ffsw). The dynamic rate 0.214 ± 0.008 is on the static
+price and 1.5 errors above the lifetime slope: it does not separate them. The forecast frozen before the run
+(PREDICTIONS.md, G1–G4) expected the cloned root at the static price; there is no cloned root, and the number that
+exists is the tail rate.
+
+**Why the cloned root fails on gump, and what that means for the theory** [the first two measured, the third from
+ffsw's README]:
+1. *Flash die-backs.* The price sits where the smooth part of Λ is −0.4: the cheap way to push the front back is a
+   rare die-back of a whole stretch, exactly as on the surrogate's tube (3,0). The Cramér–Lundberg statement
+   survives (κ* = θ), but then it only renames the unknown: θ is the price of the bust of a stretch of face next
+   to a band, the quantity one wanted to derive.
+2. *Correlated increments* are real (variance 0.58 at lag 1 against 0.21 per generation at lag 20; the lag-1 sample
+   root 1.19–1.26 per unit, i.e. 0.198–0.210 per cell, lands on the price only because it ignores them: the root
+   of the lag-6 moment is 1.4–2.0, of lag 10 above 2.2). The lag-1 "agreement" is not evidence.
+3. *The noise is five layers down.* A clone is identical to its parent on the face for two generations and the
+   bust is decided by the state several generations before the coins can change it (ffsw, Result 1): cloning on
+   the front's position cannot find the die-backs, whatever the number of replicas I can afford.
+Not tested: whether the band is the cheapest nucleus; a second girth (the PI's item 2 was conditional on a match).
+
+**Static price against dynamic exponent.** They are not two candidates: for a band in a long living tube the
+stationary tail of the band's width and the front's exponent are the same number (reason 4 of §2), and the dynamic
+tail measured here (0.214 ± 0.008) agrees with the static 0.2130. What differs from both is the lifetime slope,
+0.2018, and the conjecture has one thing to say about that: a hole can start anywhere, so ln τ = κ*·A − ln A + C
+(A in cells, κ* per cell) and the slope at A cells is κ* − 1/A.
+- The size of the gap is right: 0.2130 − 1/96 = 0.2026 against 0.2016–0.2020 at 84–108 cells; ffsw's "the gap between
+  the band and the death grows by about 0.011 per cell" is 1/A at A = 84–96.
+- The trend is wrong: the measured slopes fall with length (0.2041 ± 0.0016, 0.2019 ± 0.0006, 0.2013 ± 0.0011,
+  0.2001 ± 0.0019 at 78→84, 84→96, 96→108, 108→126; anchors of ffsw's `tubefit.py`), κ* − 1/A rises (0.2007, 0.2019,
+  0.2032, 0.2045 with κ* = 0.2130): χ² = 12.6 on four slopes with nothing fitted, against 0.8 on 4 for ffsw's
+  τ ∝ A·e^{0.191A}, which has the opposite sign of ln A.
+So on gump the conjecture is **not confirmed**: it reproduces one number (the gap at 84–96 cells) and misses the
+trend at 2–2.5 errors per point. What it predicts, if it holds beyond 132 cells: the slope turns and rises towards
+the band price, e.g. ln τ(240 cells) = 26.9057 + 0.2130·108 − ln(240/132) = 49.31, against 48.77 for a pure
+exponential and 48.17 for ffsw's law. For the fall of the price with length at 54–108 cells it offers only a
+crossover from the death of a short ring in one bust to band growth, with no number. For a wide face: no front
+spans the face; the same argument with a hole of growing radius gives ln τ = κ*_wide·A − ln A + C with κ*_wide the
+exponent per cell of a long front, the nucleus being a hole of critical size anywhere on the face; κ* per cell rose
+with the girth on the surrogate (0.233, 0.259, then flash-limited), which is the direction of gump's tubes
+(0.2044, 0.2060, 0.2072 at loop² 12, 13, 16) and wide faces (0.2087), but no wide front was measured.
 
 ## 6. What a proof would need
 
