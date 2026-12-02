@@ -16,9 +16,10 @@ nothing (ratio 1.01 ± 0.04, 0.95 ± 0.07, 1.09 ± 0.19): no class of coin patte
 price in nats. Deeper skins move the decision later (lag of 50% reproduction 2.9, 3.5, 4.3 at d = 4, 5, 6) at equal
 lifetime: the lag says where the noise enters, not what gump does. **The coin law has almost no leverage on a
 face's death** (A7): with the floor beneath four layers dead (a deterministic chain), full, or random at any density,
-ln τ moves by ≤ 0.13 at 45 cells and ≈ 0.3 at 63; so importance sampling over the coins cannot gain (validated
-unbiased at 45 and 63 cells, gain ≤ 1), and the face's death law is very nearly a property of the four-layer shell's
-own deterministic chaos. The other code (`ffs`) agrees with every number that both measured, item by item (A8); the
+ln τ moves by ≤ 0.13 at 45 cells, ≈ 0.3 at 63 and ≈ 0.5 at 84 (the floor is worth ≈ 0.010 of the ≈ 0.21 per
+cell); so importance sampling over the coins cannot gain (validated unbiased at 45 and 63 cells, gain ≤ 1), and
+about 95% of the face's price per cell is a property of the four-layer shell's own deterministic chaos. RESTART at
+84 cells: d = 4 18.180 ± 0.020, d = 6 18.146 ± 0.026 (gump 18.141). The other code (`ffs`) agrees with every number that both measured, item by item (A8); the
 84-cell RESTART rows and the state-dependent sampler are in A9.
 
 ## Files
@@ -242,16 +243,21 @@ Brute-force lifetimes of the d = 4 chain with EVERY coin at the same bias b (ins
 - RESTART with weak noise works: 63 cells, every coin at 0.02, forecast k = 6, 16 × 20,000 generations
   (`RS_BIAS='*:0.02' RS_LOOK=6 sh research/blast/ffs2/row.sh r63_d4_b002 11 4 21,18,15,12,9,6,3,0 6302 20000 16 8000
   8`): **13.334 ± 0.021** (sd of one replication 0.084) against brute 13.408 ± 0.047 and its own main lanes 13.356 ±
-  0.063 (1.3σ from their combination). The 84-cell row of the same chain is PENDING_B002_84.
+  0.063 (1.3σ from their combination). At 84 cells the same chain (k = 4, 40 × 10,000 generations, seed 8402;
+  `data/rows/r84_d4_b002.sum`) reads **17.660 ± 0.058** (sd of one replication 0.37), 0.48 below gump's 18.141.
+- So the floor's share grows linearly with the face: with every coin at 0.02 the deficit against gump is ≈ 0.10
+  (45 cells), 0.24–0.31 (63), 0.48 ± 0.06 (84), about 0.010 per cell: the shell alone has a price of 0.202–0.205
+  per cell (45→63→84) against gump's 0.212–0.215. The floor (deep chaos, or coins at its density) is worth about
+  5% of the price per cell; the four-layer shell carries the other 95%.
 - With the skin thinner or thicker (dead floor, 45 cells; `rs 9 run 4703 200000 1 3 "*:0" -`, likewise 4704 with
   d = 6): d = 3: 9.588 ± 0.013 (−0.40 from gump's 9.82; with coins at gump's density d = 3 is +0.16), d = 4: 9.698,
   d = 6: 9.813 ± 0.014 (−0.01). The floor's influence falls by a factor 3–4 per layer: three layers are not a
   closed system, six nearly are.
 - Consequences [measured]: (i) no law of the coins can raise the death rate by more than a factor of about e^0.3
-  at 63 cells, so importance sampling over the coin law is dead at the root, not only for the tilts of A6;
+  at 63 cells (e^0.5 at 84), so importance sampling over the coin law is dead at the root, not only for the tilts of A6;
   (ii) the coins are not where a face's randomness comes from: the four real layers make their own chaos, and the
   death law is very nearly a property of that finite shell (four layers under the watched face, three under the
-  others) [the "very nearly" is the 0.13–0.30 above].
+  others) [the "very nearly" is the 0.13–0.48 above, about 5% of the price per cell].
 - [conjectured] Gump's face law is then the escape rate of a deterministic chaotic transient of a thin shell,
   a "supertransient" in the sense of Crutchfield and Kaneko (Phys. Rev. Lett. 60, 2715 (1988); review: Tél and
   Lai, Phys. Rep. 460, 245 (2008)), whose lifetimes grow exponentially with the system's size. If so, the price per

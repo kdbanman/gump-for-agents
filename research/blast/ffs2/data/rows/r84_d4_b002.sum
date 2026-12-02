@@ -1,0 +1,3 @@
+lntau 17.6604 +- 0.0584 (n = 40 replications; pooled 17.6604); sd of one replication 0.370; largest share 0.055
+brute (main lanes only): lntau 17.3255 +- 0.4082 (6 deaths)
+exposure 2.007e+08 lane-generations, deaths scored main 6 retrials 3295658, retrial lane-generations 1.873e+08, cpu 405 s
