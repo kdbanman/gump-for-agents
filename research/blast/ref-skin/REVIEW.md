@@ -108,7 +108,21 @@ mtime 05:34, olean ≈ 05:25; sources equal to the committed ones). The committe
 
 ## Part 2: the successor's additions (§9 of the notes; modules `SkinKill`, `SkinKillCert`, `SkinDepth`, `SkinTorus1014Fw`, `SkinHullFrozen`, `SkinCorner`, …)
 
-SUCCESSOR_REVIEW
+Reviewed at commit 2ceef39 (07:29 UTC; the successor was still working: `SkinTorus1014Fw`, `SkinDice`,
+`SkinTorus1014FwUnique`, `SkinUniqueSmall` had no built `.olean` then; see the end of this part for the final sweep).
+
+| addition | the Lean statement against its row and the plain claim | checked here |
+|---|---|---|
+| `SkinKill`: `killedBy`, `ClosedBy`, `closed_absorbing`, `bandDead`, `band_closed`, `deaf`, `fw_closed`, `fixed_lambda_one`, `frozenOK`/`frozen_spec` | **the same.** `frozenOK` asks every count of heads 0 … (number of coin neighbours, with multiplicity): sufficient, and conservative where one coin is two neighbours (row 46 says so). | read; the same `frozenOK` idea is used in `vertex/RefVertexCube.lean` |
+| `SkinDepth`: `ofTorus/ofHull_firewall` (d ≥ 4), `_fw_closed` (d ≥ 1), `_no_firewall` (d = 2, 3), `_firewall_iff` | **the same as the rows; less than true for the hull**: the hull theorems need odd R ≥ 9 only because of the chosen witness cell; with the oracle the same witnesses give births at R = 5 and 7 as well (`succ_check.py`, part b: e.g. hull 5 3, face alive, all heads: 9 births in layer 2). The `iff` is structural (a closed set of dead layers exists iff d ≥ 4), and the rows say it implies nothing about rates. | witnesses at R = 5, 7, 9, 11 and on 5 tori, by `oracle.step` [measured] |
+| `SkinTorus1014Fw`: firewall chain, thin face, d = 4 | **the same as the row**, if it builds (not built at 2ceef39): λ ∈ [0.9287984539159817, 0.9287984539170896], ln τ ∈ (2.6422407461, 2.6422407462). | independent value from the oracle's table (`skin_ref.py fw4`, `fw4.out`): λ = 0.928798453916001212365, ln τ = 2.6422407461370625, both inside; 3,577 living states; the killing set has 0 exits; one cyclic class (912 states); the firewall chain's λ equals the face chain's to 30 digits [measured] |
+| `SkinHullFrozen`: `hull54_fw_lambda_one`, `hull75_fw_lambda_one` | **the same**: both states (the vertex cube at (0,0,5); the hexagon through layers 0–2 at R = 7, d = 5) fixed by every coin pattern and living for `fwKill`. This is D2 of Part 1, found independently. | both by the exhaustive oracle check (`succ_check.py`, part a): fixed, face and band alive, still lifes of the empty lattice |
+| `SkinCorner`: `vcube_fixed` (every odd R ≥ 7), `ofHull4_fw_lambda_one` (every odd R ≥ 5) | **the same**: D2 for every hull face at d = 4, by a translation to the vertex frame and a 7 × 7 × 7 kernel check. | exhaustive oracle check R = 5 … 17 (`vertex.py`, `vertex_z.py`); not re-proved |
+| `SkinUnique`: `OneClass`, `qsd_unique`, `Data.oneClass_of` | **the same, one wording slip**: rows 62/66 call every state outside C and outside the downstream set "upstream (may lead into C)"; for `ofTorus 1 0 1 3` none of the 24 such states reaches C (classes by Tarjan, `skin_ref.py classes`, `classes.out`: C 192, downstream 232, upstream 0, neither 24). The mathematics allows both. Firewall chain at d = 4: C 912, upstream 63, downstream 2,182, neither 420 (the notes' "63 that reach it, 2,602 that cannot"). | class counts [measured] |
+
+Axioms [proved]: the second sweep (`SkinAxiomSweep2.lean`, `SkinAxiomSweep2.out`) over the 19 built Skin modules,
+1,119 constants: axioms ⊆ {propext, Classical.choice, Quot.sound}, no declared axiom, opaque, `implemented_by`,
+`extern`; `grep` finds no `sorry` or `native_decide` in `GumpMath/Skin*.lean`. FINAL_SWEEP
 
 ## Checks that passed (all [measured] unless marked)
 
