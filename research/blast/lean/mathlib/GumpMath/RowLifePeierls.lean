@@ -722,6 +722,203 @@ theorem bound_all {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hP0 : ∀ x y, 
 
 end Chain
 
+/-! ### The root: the step at which every site dies -/
+
+theorem sum_zmod_shift (g : ZMod L → ℝ) (b : ZMod L) : ∑ i, g i = ∑ k ∈ range L, g (b + k) := by
+  symm
+  refine Finset.sum_nbij' (fun k => b + (k : ZMod L)) (fun i => (i - b).val) (by simp) (fun i _ => by
+      simpa using ZMod.val_lt (i - b)) (fun k hk => ?_) (fun i _ => by simp) (fun k _ => rfl)
+  simp only [add_sub_cancel_left, ZMod.val_natCast]
+  exact Nat.mod_eq_of_lt (mem_range.mp hk)
+
+section Root
+variable {σ : Type*} [Fintype σ] [DecidableEq σ] (live : σ → ZMod L → Bool) (P : Matrix σ σ ℝ)
+
+/-- **The root.** From a state y with a live site, the probability that every site is dead next is at most
+ε · Σ_b (the shape sum of the L - 1 sites after b): cut the ring at a site outside `inE y`. -/
+theorem root_le {ε : ℝ} (hε : 0 ≤ ε) (hP0 : ∀ x y, 0 ≤ P x y)
+    (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) →
+      ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card)
+    (y : σ) (hy : ∃ i, live y i = true) :
+    ∑ x, P y x * ind (∀ i, dry live x i) ≤
+      ε * ∑ b : ZMod L, evalS live y (shapesF ε (L - 1) (b + 1) (L - 1)) := by
+  classical
+  obtain ⟨b, hb⟩ := hy
+  have hbE : ¬ inE live y b := fun h => by have := h.2.1; simp [dry, hb] at this
+  set S := univ.filter (fun i => ¬ inE live y i)
+  have h1 : ∑ x, P y x * ind (∀ i, dry live x i) ≤ ∑ x, P y x * ind (∀ i ∈ S, dry live x i) := by
+    refine sum_le_sum fun x _ => mul_le_mul_of_nonneg_left ?_ (hP0 y x)
+    by_cases h : ∀ i, dry live x i
+    · rw [ind_pos h, ind_pos (fun i _ => h i)]
+    · rw [ind_neg h]; exact ind_nonneg _
+  have h2 := hH y S (fun i hi => (mem_filter.mp hi).2)
+  have hcard : S.card = 1 + cnt live y (b + 1) (L - 1) := by
+    rw [card_filter, sum_zmod_shift _ b, show L = 1 + (L - 1) from (Nat.add_sub_cancel' NeZero.one_le).symm,
+      sum_range_add, Nat.add_sub_cancel_left]
+    congr 1
+    · simp [hbE]
+    · unfold cnt
+      refine sum_congr rfl fun k _ => ?_
+      rw [show b + ((1 + k : ℕ) : ZMod L) = b + 1 + (k : ZMod L) by push_cast; ring]
+      split_ifs <;> simp_all
+  rw [hcard, pow_add, pow_one] at h2
+  refine h1.trans (h2.trans (mul_le_mul_of_nonneg_left ?_ hε))
+  refine le_trans ?_ (single_le_sum (fun b' _ => evalS_nonneg live hε y _ _ _) (mem_univ b))
+  refine pal live hε y (L - 1) (b + 1) (L - 1) le_rfl (Nat.sub_lt (NeZero.pos L) one_pos) (by simpa using hbE) ?_
+  rw [Nat.cast_sub NeZero.one_le, ZMod.natCast_self]; simpa using hbE
+
+/-- **The Peierls bound at every generation** (Proposition 2 of the paper, with the root cut at a site outside
+`inE`): from x₀ with every site alive, P(alive at t, dead at t + 1) ≤ ε · L · W_{t+1}(L - 1). -/
+theorem death_le {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hP0 : ∀ x y, 0 ≤ P x y)
+    (hD : ∀ y x, P y x ≠ 0 → ∀ i, inE live y i → dry live x i)
+    (hH : ∀ y (S : Finset (ZMod L)), (∀ i ∈ S, ¬ inE live y i) →
+      ∑ x, P y x * ind (∀ i ∈ S, dry live x i) ≤ ε ^ S.card)
+    (x₀ : σ) (hx₀ : ∀ i, live x₀ i = true) (t : ℕ) :
+    ∑ y, (P ^ t) x₀ y * (ind (∃ i, live y i = true) * ∑ x, P y x * ind (∀ i, dry live x i)) ≤
+      ε * L * Wseq ε (t + 1) (L - 1) := by
+  have ih := bound_all live P hε hε1 hP0 hD hH x₀ hx₀ t
+  calc ∑ y, (P ^ t) x₀ y * (ind (∃ i, live y i = true) * ∑ x, P y x * ind (∀ i, dry live x i))
+      ≤ ∑ y, (P ^ t) x₀ y * (ε * ∑ b : ZMod L, evalS live y (shapesF ε (L - 1) (b + 1) (L - 1))) := by
+        refine sum_le_sum fun y _ => mul_le_mul_of_nonneg_left ?_ (pow_entry_nonneg P hP0 t x₀ y)
+        by_cases hy : ∃ i, live y i = true
+        · rw [ind_pos hy, one_mul]; exact root_le live P hε hP0 hH y hy
+        · rw [ind_neg hy, zero_mul]
+          exact mul_nonneg hε (sum_nonneg fun b _ => evalS_nonneg live hε y _ _ _)
+    _ = ε * ∑ b : ZMod L, ∑ y, (P ^ t) x₀ y * evalS live y (shapesF ε (L - 1) (b + 1) (L - 1)) := by
+        rw [mul_sum, sum_comm]; simp only [mul_sum]
+        refine sum_congr rfl fun b _ => sum_congr rfl fun y _ => by ring
+    _ ≤ ε * ∑ b : ZMod L, Tf ε (Wseq ε t) (L - 1) (L - 1) := by
+        refine mul_le_mul_of_nonneg_left (sum_le_sum fun b _ => ?_) hε
+        rw [← bndS_shapes ε (Wseq ε t) (L - 1) (b + 1) (L - 1)]
+        exact expect_le live ih _ (coef_nonneg hε _ _ _)
+          (fun t ht => (parents_spec ε (L - 1) (b + 1) (L - 1) (Nat.sub_lt (NeZero.pos L) one_pos) t ht).2)
+    _ = ε * L * Wseq ε (t + 1) (L - 1) := by
+        rw [sum_const, card_univ, ZMod.card, nsmul_eq_mul, Wseq]; ring
+
+end Root
+
+/-! ### The weights: a certificate bounds their generating function (Lemma 4 of the paper) -/
+
+theorem Tf_fuel (ε : ℝ) (W : ℕ → ℝ) : ∀ f f' n, n ≤ f → n ≤ f' → Tf ε W f n = Tf ε W f' n
+  | _, _, 0, _, _ => by simp [Tf]
+  | 0, _, _ + 1, h, _ => by omega
+  | _, 0, _ + 1, _, h => by omega
+  | f + 1, f' + 1, n + 1, h, h' => by
+      simp only [Tf]
+      rw [Tf_fuel ε W f f' n (by omega) (by omega)]
+      congr 1
+      refine sum_congr rfl fun i hi => ?_
+      rw [Tf_fuel ε W f f' _ (by omega) (by omega)]
+
+/-- The recursion of T(n) = Tf W n n, with the fuel removed. -/
+theorem T_succ (ε : ℝ) (W : ℕ → ℝ) (n : ℕ) :
+    Tf ε W (n + 1) (n + 1) = ε * Tf ε W n n + ∑ i ∈ range (n + 1),
+      ε ^ min (n - i) 3 * W (i + 1 + 2) * Tf ε W (n - i - min (n - i) 3) (n - i - min (n - i) 3) := by
+  simp only [Tf]
+  congr 1
+  refine sum_congr rfl fun i _ => ?_
+  rw [Tf_fuel ε W n _ _ (by omega) le_rfl]
+
+/-- **Lemma 4 (certificate).** If u = εz < 1, Q = f/z², 1 - u - Q u³ > 0 and
+(1 + Q(1 + u + u²))/(1 - u - Q u³) ≤ 1 + f, then Σ_{1 ≤ m ≤ N} W_s(m) z^m ≤ f for every s and N. -/
+theorem Wseq_gf {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f)
+    (hden : 0 < 1 - ε * z - f / z ^ 2 * (ε * z) ^ 3)
+    (hcert : 1 + f / z ^ 2 * (1 + ε * z + (ε * z) ^ 2) ≤ (1 + f) * (1 - ε * z - f / z ^ 2 * (ε * z) ^ 3)) :
+    ∀ s N, ∑ m ∈ range N, Wseq ε s (m + 1) * z ^ (m + 1) ≤ f
+  | 0, N => by simp [Wseq, hf]
+  | s + 1, N => by
+      set W := Wseq ε s
+      have hW : ∀ m, 0 ≤ W m := Wseq_nonneg hε s
+      have hG := Wseq_gf hε hz hf hden hcert s
+      set u := ε * z
+      set Q := f / z ^ 2
+      have hu : 0 ≤ u := mul_nonneg hε hz.le
+      have hQ : 0 ≤ Q := div_nonneg hf (by positivity)
+      set T : ℕ → ℝ := fun n => Tf ε W n n
+      have hT : ∀ n, 0 ≤ T n := fun n => Tf_nonneg hε hW n n
+      have hT0 : T 0 = 1 := by simp [T, Tf]
+      set a : ℕ → ℝ := fun i => W (i + 1 + 2) * z ^ (i + 1)
+      set b : ℕ → ℝ := fun r => u ^ min r 3 * (z ^ (r - min r 3) * T (r - min r 3))
+      have ha : ∀ i, 0 ≤ a i := fun i => mul_nonneg (hW _) (by positivity)
+      have hb : ∀ r, 0 ≤ b r := fun r => mul_nonneg (pow_nonneg hu _) (mul_nonneg (by positivity) (hT _))
+      -- the recursion, multiplied by z^(n+1)
+      have hrec : ∀ n, T (n + 1) * z ^ (n + 1) =
+          u * (T n * z ^ n) + ∑ i ∈ range (n + 1), a i * b (n - i) := by
+        intro n
+        simp only [T, T_succ, add_mul, sum_mul]
+        congr 1
+        · simp only [u]; ring
+        · refine sum_congr rfl fun i hi => ?_
+          have hi' : i ≤ n := Nat.lt_succ_iff.mp (mem_range.mp hi)
+          simp only [a, b, u]
+          have e : n + 1 = (i + 1) + min (n - i) 3 + (n - i - min (n - i) 3) := by omega
+          rw [e, pow_add, pow_add, mul_pow]
+          ring
+      set Pn : ℕ → ℝ := fun N => ∑ n ∈ range N, T n * z ^ n
+      have hPmono : ∀ N, Pn N ≤ Pn (N + 1) := fun N => by
+        simp only [Pn, sum_range_succ]; exact le_add_of_nonneg_right (mul_nonneg (hT _) (by positivity))
+      have hA : ∀ N, ∑ i ∈ range N, a i ≤ Q := by
+        intro N
+        have := hG (N + 2)
+        rw [show N + 2 = 2 + N by ring, sum_range_add] at this
+        have h2 : 0 ≤ ∑ m ∈ range 2, W (m + 1) * z ^ (m + 1) :=
+          sum_nonneg fun m _ => mul_nonneg (hW _) (by positivity)
+        have h3 : ∑ i ∈ range N, a i = (∑ k ∈ range N, W (2 + k + 1) * z ^ (2 + k + 1)) / z ^ 2 := by
+          rw [sum_div]; refine sum_congr rfl fun k _ => ?_
+          simp only [a]; field_simp; ring_nf
+        rw [h3]; simp only [Q]
+        exact div_le_div_of_nonneg_right (by linarith) (by positivity)
+      have hB : ∀ N, ∑ r ∈ range N, b r ≤ 1 + u + u ^ 2 + u ^ 3 * Pn N := by
+        intro N
+        have hle : ∑ r ∈ range N, b r ≤ ∑ r ∈ range (3 + N), b r :=
+          sum_le_sum_of_subset_of_nonneg (range_subset_range.mpr (by omega)) (fun r _ _ => hb r)
+        refine hle.trans (le_of_eq ?_)
+        rw [sum_range_add]
+        simp only [Pn, mul_sum]
+        congr 1
+        · simp [sum_range_succ, b, hT0]
+        · refine sum_congr rfl fun k _ => ?_
+          simp only [b, show min (3 + k) 3 = 3 by omega, show 3 + k - 3 = k by omega]
+      have hstep : ∀ N, Pn (N + 1) ≤ 1 + u * Pn N + Q * (1 + u + u ^ 2 + u ^ 3 * Pn N) := by
+        intro N
+        simp only [Pn]
+        rw [sum_range_succ', hT0, pow_zero, mul_one]
+        simp only [hrec, sum_add_distrib, ← mul_sum]
+        have hC : ∑ n ∈ range N, ∑ i ∈ range (n + 1), a i * b (n - i) ≤
+            (∑ i ∈ range N, a i) * (∑ r ∈ range N, b r) := by
+          rw [sum_range_diag_flip, sum_mul]
+          refine sum_le_sum fun i hi => ?_
+          rw [← mul_sum]
+          exact mul_le_mul_of_nonneg_left
+            (sum_le_sum_of_subset_of_nonneg (range_subset_range.mpr (by omega)) (fun r _ _ => hb r)) (ha i)
+        have hAB := mul_le_mul (hA N) (hB N) (sum_nonneg fun r _ => hb r) hQ
+        simp only [Pn] at hAB
+        linarith
+      have hPN : ∀ N, Pn (N + 1) ≤ 1 + f := by
+        intro N
+        have h1 := hstep N
+        have h2 := hPmono N
+        have hP0 : 0 ≤ Pn N := sum_nonneg fun n _ => mul_nonneg (hT _) (by positivity)
+        have h3 : Pn (N + 1) * (1 - u - Q * u ^ 3) ≤ 1 + Q * (1 + u + u ^ 2) := by
+          nlinarith [mul_le_mul_of_nonneg_left h2 (add_nonneg hu (mul_nonneg hQ (pow_nonneg hu 3)))]
+        have h4 : Pn (N + 1) * (1 - u - Q * u ^ 3) ≤ (1 + f) * (1 - u - Q * u ^ 3) := h3.trans hcert
+        exact le_of_mul_le_mul_right h4 hden
+      have := hPN N
+      simp only [Pn] at this
+      rw [sum_range_succ', hT0, pow_zero, mul_one] at this
+      show ∑ m ∈ range N, Tf ε W (m + 1) (m + 1) * z ^ (m + 1) ≤ f
+      linarith
+
+/-- **The weight of the fatal gap**: W_s(m) ≤ f z^{-m} for 1 ≤ m. -/
+theorem Wseq_le {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f)
+    (hden : 0 < 1 - ε * z - f / z ^ 2 * (ε * z) ^ 3)
+    (hcert : 1 + f / z ^ 2 * (1 + ε * z + (ε * z) ^ 2) ≤ (1 + f) * (1 - ε * z - f / z ^ 2 * (ε * z) ^ 3))
+    (s m : ℕ) : Wseq ε s (m + 1) * z ^ (m + 1) ≤ f := by
+  have := Wseq_gf hε hz hf hden hcert s (m + 1)
+  refine le_trans ?_ this
+  exact single_le_sum (f := fun k => Wseq ε s (k + 1) * z ^ (k + 1))
+    (fun k _ => mul_nonneg (Wseq_nonneg hε s _) (by positivity)) (mem_range.mpr (Nat.lt_succ_self m))
+
 end Peierls
 end RowLife
 end Gump
