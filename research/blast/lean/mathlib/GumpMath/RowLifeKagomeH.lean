@@ -245,6 +245,119 @@ theorem block_E (ρ1 ρ2 : ℚ) (S : Finset ℕ) (k : ℕ) :
   unfold Ek
   by_cases ha : 2 * k ∈ S <;> by_cases hc : 2 * k + 1 ∈ S <;> simp [ha, hc] <;> ring
 
+theorem prod_range_two {M : Type*} [CommMonoid M] (f : ℕ → M) : ∀ n : ℕ,
+    ∏ j ∈ range (2 * n), f j = ∏ k ∈ range n, (f (2 * k) * f (2 * k + 1))
+  | 0 => by simp
+  | n + 1 => by
+      rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, prod_range_succ, prod_range_succ, prod_range_two f n,
+        prod_range_succ]
+      simp only [mul_assoc]
+
+theorem sum_range_two {M : Type*} [AddCommMonoid M] (f : ℕ → M) : ∀ n : ℕ,
+    ∑ j ∈ range (2 * n), f j = ∑ k ∈ range n, (f (2 * k) + f (2 * k + 1))
+  | 0 => by simp
+  | n + 1 => by
+      rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, sum_range_succ, sum_range_succ, sum_range_two f n,
+        sum_range_succ]
+      simp only [add_assoc]
+
+theorem Gk_congr (S : Finset ℕ) (k : ℕ) (f f' : ℕ → Bool) (h : ∀ r < 5, f r = f' r) : Gk S k f = Gk S k f' := by
+  unfold Gk
+  rw [h 0 (by norm_num), h 1 (by norm_num), h 2 (by norm_num), h 3 (by norm_num), h 4 (by norm_num)]
+
+/-- **(H) for the row, exactly**: if every cell of S has a live cell in its closed neighbourhood, the probability
+(over the shared coins) that every cell of S is dead next is at most Π_k E_k(S): 1 for a pair with no cell in S,
+1 − ρ1²ρ2 for a pair with one, 1 − 2ρ1²ρ2 + ρ1³ρ2² for a pair with both. -/
+theorem rowR_dead_le {N : ℕ} (hN : 0 < N) {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2)
+    (h2' : ρ2 ≤ 1) (x : ℕ) (S : Finset ℕ) (hS : S ⊆ range (2 * N)) (hlive : ∀ m ∈ S, nbLiveR N x m) :
+    ∑ ω ∈ range (2 ^ (row N).M), (row N).weight (biasR ρ1 ρ2) ω *
+      (if ∀ m ∈ S, ((row N).next x ω).testBit m = false then 1 else 0) ≤ ∏ k ∈ range N, Ek ρ1 ρ2 S k := by
+  have hb0 : ∀ j, 0 ≤ biasR ρ1 ρ2 j := fun j => by unfold biasR; split <;> assumption
+  have hb1 : ∀ j, biasR ρ1 ρ2 j ≤ 1 := fun j => by unfold biasR; split <;> assumption
+  -- pointwise: the indicator is at most Π_{m ∈ S} (1 − heads_m) = Π_k G_k
+  have hpt : ∀ ω, (if ∀ m ∈ S, ((row N).next x ω).testBit m = false then (1 : ℚ) else 0) ≤
+      ∏ k ∈ range N, Gk S k (fun r => ω.testBit (5 * k + r)) := by
+    intro ω
+    have hprod : ∏ k ∈ range N, Gk S k (fun r => ω.testBit (5 * k + r)) = ∏ m ∈ S, (1 - headsR ω m) := by
+      rw [← prod_subset hS (fun m _ hm => by simp [hm]) (f := fun m => if m ∈ S then 1 - headsR ω m else 1)]
+      · rw [prod_range_two]
+        refine prod_congr rfl fun k _ => ?_
+        unfold Gk headsR
+        simp only [show 2 * k % 2 = 0 by omega, show 2 * k / 2 = k by omega, show (2 * k + 1) % 2 = 1 by omega,
+          show (2 * k + 1) / 2 = k by omega, ite_true, one_ne_zero, ite_false, add_zero]
+      · exact prod_congr rfl fun m hm => by simp [hm]
+    rw [hprod]
+    split_ifs with hd
+    · refine (prod_eq_one fun m hm => ?_).symm.le
+      have hmN : m < 2 * N := mem_range.mp (hS hm)
+      have : headsR ω m = 0 := by
+        rcases headsR_mem ω m with h | h
+        · exact h
+        · have := rowR_open hN x ω hmN (hlive m hm) h
+          rw [hd m hm] at this; contradiction
+      rw [this, sub_zero]
+    · exact prod_nonneg fun m _ => by rcases headsR_mem ω m with h | h <;> rw [h] <;> norm_num
+  calc ∑ ω ∈ range (2 ^ (row N).M), (row N).weight (biasR ρ1 ρ2) ω *
+        (if ∀ m ∈ S, ((row N).next x ω).testBit m = false then 1 else 0)
+      ≤ ∑ ω ∈ range (2 ^ (5 * N)), (∏ j ∈ range (5 * N), Wb ρ1 ρ2 j (ω.testBit j)) *
+          ∏ k ∈ range N, Gk S k (fun r => ω.testBit (5 * k + r)) := by
+        rw [row_M]
+        refine sum_le_sum fun ω _ => ?_
+        have hw : (row N).weight (biasR ρ1 ρ2) ω = ∏ j ∈ range (5 * N), Wb ρ1 ρ2 j (ω.testBit j) := by
+          simp only [Skin.weight, row_M, Wb]
+        rw [hw]
+        exact mul_le_mul_of_nonneg_left (hpt ω) (prod_nonneg fun j _ => by
+          unfold Wb; split <;> linarith [hb0 j, hb1 j])
+    _ = ∏ k ∈ range N, Ek ρ1 ρ2 S k := by
+        rw [blocks (Wb ρ1 ρ2) (Gk S) (Gk_congr S) N]
+        refine prod_congr rfl fun k _ => ?_
+        rw [← block_E ρ1 ρ2 S k]
+        refine sum_congr rfl fun v _ => ?_
+        congr 1
+        exact prod_congr rfl fun r hr => by rw [Wb_block ρ1 ρ2 k r (mem_range.mp hr)]
+
+/-- The paper's ε̃: the square root of the probability that both cells of a pair lack a head. -/
+noncomputable def epsT (ρ1 ρ2 : ℚ) : ℝ := Real.sqrt (((1 - 2 * (ρ1 ^ 2 * ρ2) + ρ1 ^ 3 * ρ2 ^ 2 : ℚ)) : ℝ)
+
+/-- **Identity (0) of the paper, as used**: Π_k E_k(S) ≤ ε̃^|S|. -/
+theorem prod_Ek_le {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (N : ℕ)
+    (S : Finset ℕ) (hS : S ⊆ range (2 * N)) :
+    ((∏ k ∈ range N, Ek ρ1 ρ2 S k : ℚ) : ℝ) ≤ epsT ρ1 ρ2 ^ S.card := by
+  set e : ℝ := epsT ρ1 ρ2
+  have hq0 : 0 ≤ ρ1 ^ 2 * ρ2 := by positivity
+  have hq1 : ρ1 ^ 2 * ρ2 ≤ 1 := by
+    calc ρ1 ^ 2 * ρ2 ≤ 1 ^ 2 * 1 := by gcongr
+      _ = 1 := by norm_num
+  have hx : (0 : ℚ) ≤ 1 - 2 * (ρ1 ^ 2 * ρ2) + ρ1 ^ 3 * ρ2 ^ 2 := by
+    have : ρ1 ^ 4 * ρ2 ^ 2 ≤ ρ1 ^ 3 * ρ2 ^ 2 := by
+      have : ρ1 ^ 4 ≤ ρ1 ^ 3 := pow_le_pow_of_le_one h1 h1' (by norm_num)
+      exact mul_le_mul_of_nonneg_right this (by positivity)
+    nlinarith
+  have he0 : 0 ≤ e := Real.sqrt_nonneg _
+  have he2 : e ^ 2 = ((1 - 2 * (ρ1 ^ 2 * ρ2) + ρ1 ^ 3 * ρ2 ^ 2 : ℚ) : ℝ) := Real.sq_sqrt (by exact_mod_cast hx)
+  have hεe : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ e := by
+    rw [show e = Real.sqrt _ from rfl, Real.le_sqrt (by exact_mod_cast (by linarith : (0 : ℚ) ≤ 1 - ρ1 ^ 2 * ρ2))
+      (by exact_mod_cast hx)]
+    have : (1 - ρ1 ^ 2 * ρ2) ^ 2 ≤ 1 - 2 * (ρ1 ^ 2 * ρ2) + ρ1 ^ 3 * ρ2 ^ 2 := by
+      have : ρ1 ^ 4 * ρ2 ^ 2 ≤ ρ1 ^ 3 * ρ2 ^ 2 := by
+        have : ρ1 ^ 4 ≤ ρ1 ^ 3 := pow_le_pow_of_le_one h1 h1' (by norm_num)
+        exact mul_le_mul_of_nonneg_right this (by positivity)
+      nlinarith
+    exact_mod_cast this
+  have hcard : S.card = ∑ k ∈ range N, ((if 2 * k ∈ S then 1 else 0) + (if 2 * k + 1 ∈ S then 1 else 0)) := by
+    rw [← sum_range_two (fun m => if m ∈ S then 1 else 0) N, ← card_filter, filter_mem_eq_inter,
+      inter_eq_right.mpr hS]
+  rw [hcard, ← prod_pow_eq_pow_sum]
+  push_cast
+  refine prod_le_prod (fun k _ => ?_) (fun k _ => ?_)
+  · unfold Ek; split_ifs <;> push_cast <;> linarith [hx, hq1]
+  · unfold Ek
+    by_cases ha : 2 * k ∈ S <;> by_cases hc : 2 * k + 1 ∈ S <;> simp only [ha, hc, ite_true, ite_false]
+    · rw [show (1 : ℕ) + 1 = 2 by rfl, he2]
+    · simpa using hεe
+    · simpa using hεe
+    · simp
+
 end Row
 end RowLife
 end Gump
