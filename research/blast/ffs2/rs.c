@@ -315,6 +315,190 @@ static void spawn(const u64 *st, int a, int b, int F) {
     }
 }
 
+/* ---------- falls: brute-force main lanes with a short history; redraw, replay and fate tests on falls ----------
+   rs R falls SEED GENS D BIAS DELTA DFATE LFATE FREC NRD
+   Main lanes: the plain chain, life protocol as `run`. X(t) = real cells after t generations, C(t) = the coins
+   drawn at generation t (read by the step X(t) -> X(t+1)), F(t) = watched population of X(t).
+   A fall at t: F(t-1) - F(t) >= DELTA, with age(t) > 200 + KM + 1 (every state used below is exposure).
+   For the first NRD falls: REDRAW k (k = 1..KM): 64 copies of X(t-k), k generations with fresh coins; a copy
+   reproduces the fall iff F'(t-1) - F'(t) >= DELTA (no face emptied on the way). REPLAY: 64 independent living
+   states (other main lanes at generation t, age > 200) run KM generations with the fall lane's own coins
+   C(t-KM..t-1) (the same coin field in all 64 lanes); CONTROL: the same 64 states with fresh coins; SELF (first
+   20 falls): X(t-KM) with the recorded coins, which must reproduce F(t-KM+1..t) exactly in all 64 copies.
+   Live coins by depth under face 0 at lags 1..KM (C(t-lag)) are printed per fall.
+   FATE: every fall-like step with F(t-1) - F(t) >= DFATE and F(t) <= LFATE (age > 200 + KM + 1): 64 copies of
+   X(t), fresh coins, until each copy dies (watched face empty, or another face) or recovers (F >= FREC), at most
+   400 generations; the main lane's own outcome (NAT) is reported too. "fresh": the lane reached F >= FREC since
+   its last FATE event (or since its birth).
+   DEATH lines: F over the 40 generations before each counted watched death of a main lane (age > 241).
+   HIST2: counts of (F(t-1), F(t)) over counted pairs of main generations. */
+#define HB 8
+#define KM 6
+typedef struct { int type, k, fid, Fa, Fb, fresh; u64 *st; int nst; int *Fst; u64 *cn; } Job;
+enum { J_REDRAW = 1, J_REPLAY, J_CONTROL, J_SELF, J_FATE };
+static Job *jq; static long nj, qh, jcap;
+static void pushjob(Job j) { if (nj >= jcap) { jcap = jcap ? 2 * jcap : 1024; jq = realloc(jq, sizeof(Job) * jcap); } jq[nj++] = j; }
+static void loadword(u64 *S, int w, const u64 *st) {
+    for (int j = 0; j < NR; j++) S[W * realc[j] + w] = ((st[j >> 6] >> (j & 63)) & 1ULL) ? ~0ULL : 0ULL;
+}
+static int fallsmode(int argc, char **argv) {
+    if (argc < 12) { fprintf(stderr, "rs R falls SEED GENS D BIAS DELTA DFATE LFATE FREC NRD\n"); return 1; }
+    seedrng(strtoull(argv[3], 0, 10), 0); long gens = atol(argv[4]); D = atoi(argv[5]); region(argv[6]);
+    int DELTA = atoi(argv[7]), DFATE = atoi(argv[8]), LFATE = atoi(argv[9]), FREC = atoi(argv[10]); long NRD = atol(argv[11]);
+    size_t SW = (size_t)W * (NC + 1);
+    Batch M, Wk; binit(&M); binit(&Wk);
+    u64 *sring = malloc(8 * SW * HB), *cring = malloc(8 * (size_t)W * (NCO + 1) * HB);
+    static int age[LANES], fresh[LANES], Fh[LANES][64], F[LANES], Fw[LANES], Fp[LANES], npend[LANES], pend[LANES][16];
+    static double hist2[MAXF][MAXF];
+    int kmax = 0; for (int j = 0; j < NCO; j++) if (dep[0][coinc[j]] > kmax) kmax = dep[0][coinc[j]];
+    int ncd[64] = {0}; double ecd[64] = {0};
+    for (int j = 0; j < NCO; j++) { ncd[dep[0][coinc[j]]]++; ecd[dep[0][coinc[j]]] += P16[coinc[j]] / 65536.0; }
+    printf("FALLSETUP R %d NC %d face %d D %d real %d coins-read %d DELTA %d DFATE %d LFATE %d FREC %d NRD %ld KM %d\n", R, NC, nface[0], D, NR, NCO, DELTA, DFATE, LFATE, FREC, NRD, KM);
+    printf("COINDEPTHS"); for (int k = 0; k <= kmax; k++) if (ncd[k]) printf(" %d:%d:%.3f", k, ncd[k], ecd[k]); printf("\n");
+    for (int l = 0; l < LANES; l++) { soup(M.S, l); age[l] = 0; fresh[l] = 1; npend[l] = 0; }
+    long t = 0, nfall = 0, nfate = 0, nrd = 0; double expo = 0, dwatch = 0, dany = 0;
+    int wjob[W], wstep[W]; u64 wdone[W], wdead[W]; for (int w = 0; w < W; w++) wjob[w] = -1;
+    static Job wj[W];
+    int resW[W], resO[W], resR[W];
+    u64 *stb = malloc(8 * NRW + 8);
+    memcpy(sring, M.S, 8 * SW);
+    for (;;) {
+        int maindone = t >= gens;
+        /* worker: fill idle words, one generation */
+        int busy = 0;
+        for (int w = 0; w < W; w++) {
+            if (wjob[w] < 0 && qh < nj) {
+                wj[w] = jq[qh++]; Job *J = &wj[w]; wjob[w] = 1; wstep[w] = 0; wdone[w] = 0; wdead[w] = 0; resW[w] = resO[w] = resR[w] = 0;
+                if (J->type == J_REPLAY || J->type == J_CONTROL) { for (int i = 0; i < 64; i++) load(Wk.S, 64 * w + i, J->st + (size_t)i * NRW); for (int i = 0; i < 64; i++) Fw[64 * w + i] = J->Fst[i]; }
+                else { loadword(Wk.S, w, J->st); for (int i = 0; i < 64; i++) Fw[64 * w + i] = J->Fa; }
+            }
+            if (wjob[w] >= 0) busy++;
+        }
+        if (busy && (maindone || nj - qh >= W || 1)) {
+            coins(Wk.S);
+            for (int w = 0; w < W; w++) if (wjob[w] >= 0) { Job *J = &wj[w];
+                if (J->type == J_REPLAY || J->type == J_SELF) for (int j = 0; j < NCO; j++) {
+                    int bit = (J->cn[(size_t)wstep[w] * ((NCO + 63) / 64) + (j >> 6)] >> (j & 63)) & 1;
+                    Wk.S[W * coinc[j] + w] = bit ? ~0ULL : 0ULL; } }
+            step(Wk.S, Wk.T); { u64 *tt = Wk.S; Wk.S = Wk.T; Wk.T = tt; }
+            u64 emp[W], wd[W]; faces(Wk.S, emp, wd);
+            for (int l = 0; l < LANES; l++) Fp[l] = Fw[l];
+            lanecount(Wk.S, face[0], nface[0], Fw);
+            for (int w = 0; w < W; w++) {
+                if (wjob[w] < 0) continue;
+                Job *J = &wj[w]; wstep[w]++;
+                if (J->type == J_FATE) {
+                    u64 open = ~wdone[w];
+                    u64 e = emp[w] & open, ew = e & wd[w];
+                    resW[w] += __builtin_popcountll(ew); resO[w] += __builtin_popcountll(e & ~wd[w]); wdone[w] |= e;
+                    u64 rec = 0; for (int i = 0; i < 64; i++) if (((open & ~e) >> i) & 1) if (Fw[64 * w + i] >= FREC) rec |= 1ULL << i;
+                    resR[w] += __builtin_popcountll(rec); wdone[w] |= rec;
+                    if (wdone[w] == ~0ULL || wstep[w] >= 400) {
+                        printf("FATE %d prev %d now %d fresh %d watched %d other %d recovered %d open %d gens %d\n", J->fid, J->Fb, J->Fa, J->fresh, resW[w], resO[w], resR[w], 64 - resW[w] - resO[w] - resR[w], wstep[w]);
+                        free(J->st); wjob[w] = -1;
+                    }
+                    continue;
+                }
+                wdead[w] |= emp[w];
+                int need = J->type == J_REDRAW ? J->k : KM;
+                if (J->type == J_SELF) {
+                    int ok = 1; for (int i = 0; i < 64; i++) if (Fw[64 * w + i] != J->Fst[wstep[w]]) ok = 0;
+                    if (!ok) { printf("SELFFAIL fall %d step %d\n", J->fid, wstep[w]); fflush(stdout); exit(4); }
+                }
+                if (wstep[w] == need) {
+                    int nf = 0, nlow = 0; double fs = 0;
+                    for (int i = 0; i < 64; i++) { int l = 64 * w + i; if ((wdead[w] >> i) & 1) continue;
+                        if (Fp[l] - Fw[l] >= DELTA) nf++; if (Fw[l] <= J->Fb) nlow++; fs += Fw[l]; }
+                    const char *nm[] = {"", "REDRAW", "REPLAY", "CONTROL", "SELF"};
+                    printf("%s %d k %d fall %d low %d dead %d meanF %.2f\n", nm[J->type], J->fid, J->k, nf, nlow, __builtin_popcountll(wdead[w]), fs / 64);
+                    if (J->type != J_REPLAY) free(J->st);
+                    if (J->type == J_CONTROL) { free(J->Fst); }
+                    if (J->type == J_REPLAY) { free(J->cn); }
+                    if (J->type == J_SELF) { free(J->cn); free(J->Fst); }
+                    wjob[w] = -1;
+                }
+            }
+        }
+        if (maindone) { if (qh >= nj) { int any = 0; for (int w = 0; w < W; w++) if (wjob[w] >= 0) any = 1; if (!any) break; } continue; }
+        if (nj - qh > 64) continue;          /* let the workers catch up */
+        /* main: one generation, with coins and states kept */
+        int hs = (int)(t % HB);
+        coins(M.S);
+        for (int j = 0; j < NCO; j++) memcpy(cring + ((size_t)hs * (NCO + 1) + j) * W, M.S + W * coinc[j], 8 * W);
+        step(M.S, M.T); { u64 *tt = M.S; M.S = M.T; M.T = tt; }
+        t++;
+        int hn = (int)(t % HB);
+        memcpy(sring + (size_t)hn * SW, M.S, 8 * SW);
+        u64 emp[W], wd[W]; faces(M.S, emp, wd);
+        lanecount(M.S, face[0], nface[0], F);
+        for (int l = 0; l < LANES; l++) {
+            age[l]++; Fh[l][t & 63] = F[l];
+            int counted = age[l] > 200; if (counted) expo += 1;
+            int dead = (emp[l >> 6] >> (l & 63)) & 1, watched = (wd[l >> 6] >> (l & 63)) & 1;
+            if (dead) {
+                if (counted) { dany += 1; if (watched) dwatch += 1; }
+                for (int i = 0; i < npend[l]; i++) printf("NAT %d %s\n", pend[l][i], watched ? "watched" : "other");
+                npend[l] = 0;
+                if (counted && watched && age[l] > 241) { printf("DEATH t %ld lane %d age %d F", t, l, age[l]); for (int i = 40; i >= 0; i--) printf(" %d", Fh[l][(t - i) & 63]); printf("\n"); }
+                soup(M.S, l); age[l] = 0; fresh[l] = 1; continue;
+            }
+            int Fprev = Fh[l][(t - 1) & 63];
+            if (age[l] > 201) hist2[Fprev][F[l]] += 1;
+            if (F[l] >= FREC) { fresh[l] = 1; for (int i = 0; i < npend[l]; i++) printf("NAT %d recovered\n", pend[l][i]); npend[l] = 0; }
+            if (age[l] <= 200 + KM + 1) continue;
+            int drop = Fprev - F[l];
+            if (drop >= DELTA) {
+                nfall++;
+                if (nrd < NRD) {
+                    int fid = (int)nrd++;
+                    printf("FALL %d t %ld lane %d age %d F", fid, t, l, age[l]); for (int i = 10; i >= 0; i--) printf(" %d", Fh[l][(t - i) & 63]);
+                    printf(" coins(lag:depth:live)");
+                    for (int lag = 1; lag <= KM; lag++) { int cnt[64] = {0}; const u64 *cr = cring + (size_t)((t - lag) % HB) * (NCO + 1) * W;
+                        for (int j = 0; j < NCO; j++) cnt[dep[0][coinc[j]]] += (cr[(size_t)j * W + (l >> 6)] >> (l & 63)) & 1;
+                        for (int k = 0; k <= kmax; k++) if (ncd[k]) printf(" %d:%d:%d", lag, k, cnt[k]); }
+                    printf("\n");
+                    for (int k = 1; k <= KM; k++) {
+                        Job J = {0}; J.type = J_REDRAW; J.k = k; J.fid = fid; J.Fa = Fh[l][(t - k) & 63]; J.Fb = F[l];
+                        J.st = malloc(8 * NRW + 8); extract(sring + (size_t)((t - k) % HB) * SW, l, J.st); pushjob(J);
+                    }
+                    /* the fall lane's coins C(t-KM..t-1), packed per step */
+                    int CW = (NCO + 63) / 64; u64 *cn = calloc((size_t)KM * CW, 8);
+                    for (int s = 0; s < KM; s++) { const u64 *cr = cring + (size_t)((t - KM + s) % HB) * (NCO + 1) * W;
+                        for (int j = 0; j < NCO; j++) if ((cr[(size_t)j * W + (l >> 6)] >> (l & 63)) & 1) cn[(size_t)s * CW + (j >> 6)] |= 1ULL << (j & 63); }
+                    Job JR = {0}; JR.type = J_REPLAY; JR.fid = fid; JR.k = KM; JR.Fb = F[l]; JR.cn = cn;
+                    JR.st = malloc((size_t)64 * NRW * 8 + 8); JR.Fst = malloc(sizeof(int) * 64);
+                    for (int i = 0; i < 64; i++) { int r; do r = (int)(rnd() % LANES); while (r == l || age[r] <= 200 || ((emp[r >> 6] >> (r & 63)) & 1));
+                        extract(M.S, r, JR.st + (size_t)i * NRW); JR.Fst[i] = F[r]; }
+                    pushjob(JR);
+                    Job JC = JR; JC.type = J_CONTROL; JC.cn = NULL; pushjob(JC);
+                    if (fid < 20) {
+                        Job JS = {0}; JS.type = J_SELF; JS.fid = fid; JS.k = KM; JS.Fa = Fh[l][(t - KM) & 63]; JS.Fb = F[l];
+                        JS.cn = malloc((size_t)KM * CW * 8); memcpy(JS.cn, cn, (size_t)KM * CW * 8);
+                        JS.Fst = malloc(sizeof(int) * (KM + 1)); for (int s = 0; s <= KM; s++) JS.Fst[s] = Fh[l][(t - KM + s) & 63];
+                        JS.st = malloc(8 * NRW + 8); extract(sring + (size_t)((t - KM) % HB) * SW, l, JS.st); pushjob(JS);
+                    }
+                }
+            }
+            if (drop >= DFATE && F[l] <= LFATE) {
+                int fid = (int)(1000000 + nfate++);
+                Job J = {0}; J.type = J_FATE; J.fid = fid; J.Fa = F[l]; J.Fb = Fprev; J.fresh = fresh[l];
+                J.st = malloc(8 * NRW + 8); extract(M.S, l, J.st); pushjob(J);
+                if (npend[l] < 16) pend[l][npend[l]++] = fid;
+                fresh[l] = 0;
+            }
+        }
+        if (qh > 4096) { memmove(jq, jq + qh, sizeof(Job) * (nj - qh)); nj -= qh; qh = 0; }
+    }
+    (void)stb;
+    printf("FALLSUM gens %ld expo %.0f watched_deaths %.0f any_deaths %.0f lntau_brute %.4f falls %ld (rate per counted lane-generation %.4e) fates %ld\n",
+           t, expo, dwatch, dany, dwatch > 0 ? log(expo / dwatch) : 0.0, nfall, nfall / expo, nfate);
+    printf("HIST2 (Fprev Fnow count)");
+    for (int a = 0; a <= nface[0]; a++) for (int b = 0; b <= nface[0]; b++) if (hist2[a][b] > 0) printf(" %d:%d:%.0f", a, b, hist2[a][b]);
+    printf("\n");
+    return 0;
+}
+static int ismode(int argc, char **argv) { (void)argc; (void)argv; return 1; }
+
 int main(int argc, char **argv) {
     if (argc < 3) { fprintf(stderr, "see header\n"); return 1; }
     R = atoi(argv[1]); const char *mode = argv[2];
