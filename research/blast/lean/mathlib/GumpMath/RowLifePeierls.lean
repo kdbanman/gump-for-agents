@@ -528,7 +528,8 @@ variable {σ : Type*} [Fintype σ] [DecidableEq σ] (live : σ → ZMod L → Bo
 
 /-- The sites of the arc γ that are outside `inE y`. -/
 noncomputable def Sγ (y : σ) (γ : ZMod L × ℕ) : Finset (ZMod L) := by
-  classical exact ((range γ.2).filter (fun k => ¬ inE live y (γ.1 + k))).image (fun k => γ.1 + (k : ZMod L))
+  classical exact ((range γ.2).filter (fun k : ℕ => ¬ inE live y (γ.1 + (k : ZMod L)))).image
+    (fun k : ℕ => γ.1 + (k : ZMod L))
 
 noncomputable def SΓ (y : σ) : List (ZMod L × ℕ) → Finset (ZMod L)
   | [] => ∅
