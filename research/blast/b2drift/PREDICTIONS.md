@@ -55,3 +55,9 @@ P10. Cloned κ* of the tube (1,1) lies in [0.58, 0.68]. Probability 0.60.
 P11. Cloned κ* of (2,0) lies in [1.40, 1.65]. Probability 0.60.
 P12. Cloned κ* of (3,0) lies in [2.0, 2.5], below its lag-1 root 3.0. Probability 0.50.
 P13. Cloned κ* of the girth-one tube (1,0) lies in [0.10, 0.17]. Probability 0.60.
+
+Scored 05:33 UTC (`sh run_sweep.sh`; wide fronts `python3 sweep.py front 230 Nb 250 600 Nb`):
+P9 MISS on both counts: 2v/(3D) = 0.83 and 0.65 per cell at 8 and 16 unit cells of front (the Gaussian value is
+not the root; it was the wrong quantity to forecast).
+P10 MISS by 0.02: cloned κ* of (1,1) = 0.699 ± 0.026 (interval [0.58, 0.68]); the tube's own slope is 0.674–0.694.
+P13 MISS: cloned κ* of (1,0) = 0.059 ± 0.004 (interval [0.10, 0.17]); the lag-1 root 0.127 is twice too large there.

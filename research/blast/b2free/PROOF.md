@@ -48,11 +48,12 @@ that two cells of one cube both lack a coin).
 >
 > and from the full row P(T = t) ≤ (2ε̃)^L (1 + L/4) for every t ≥ 1.
 
-> **Corollary 7 (a finite-size criterion with an explicit threshold; §6).** For any process whatever, on a ring of
-> N blocks: if a good block makes itself and its two neighbours good one step later except on an event of the
-> coins of probability ≤ 1/125, whatever the rest of the state, these events being independent in time and
-> independent for blocks three apart, and 3 | N, then from the all-good start the process has a good block for
-> a time whose mean is at least (5/2)^N / (8(1 + N/4)). No published percolation theorem is used.
+> **Corollary 7 (a finite-size criterion with an explicit threshold; exact statement and proof in §6).** For any
+> process whatever and a ring of N ≥ 3 blocks with 3 | N: suppose each block J has, at each step n, an event
+> O(J, n) of probability ≥ 124/125 such that J is good at step n whenever O(J, n) occurs and one of J − 1, J, J + 1
+> was good at step n − 1 (whatever the rest of the state), the events being independent for different n and, for
+> each n, independent within each residue class of J mod 3. Then from the all-good start the first step with no
+> good block has mean at least (5/2)^N / (8(1 + N/4)). No published percolation theorem is used.
 
 How far this is from gump: the interval is ρ1²ρ2 ≥ 0.8, i.e. ρ ≥ 0.9283 for equal densities (0.9647 for the row over
 shared coins); gump's own values are (0.44, 0.42), where ρ1²ρ2 = 0.081, and there the statement is **false for
@@ -327,11 +328,11 @@ with six neighbours has to control typical states of the outside, not all of the
 
 | what | command | result |
 |---|---|---|
-| geometry of the line from the oracle's offsets | `python3 line.py geom 8` | two neighbours on the line, 3L distinct cells beneath, none shared |
+| geometry of the line from the oracle's offsets | `python3 line.py geom 8` | `coin cells: 24 distinct, none shared, none on the line: OK` (`data/geom.txt`) |
 | closed form of Lemma 1 against `reference/oracle.py` | `python3 line.py validate L 1500`, L = 3, 5, 8, 11 | 0 mismatches each; negative control fails (`data/validate.txt`) |
-| certificates of Lemma 4, exact rationals | `python3 check_peierls.py cert` | Ψ(f) ≤ f for the 9 listed (ε, z, f); no certificate on the grid for ε ≥ 0.21 |
-| Proposition 2 against exact P_full(T = t), exact rationals | `python3 check_peierls.py exact` | L = 3…6, ε = 1/5, 1/10: bound holds, largest ratio 0.44 |
-| the same in floats, percolation chain and line chain | `python3 check_peierls.py float` (70 s) | L = 3…12, ε = 0.05…0.2, t ≤ 60: bound holds, largest ratio 0.77 |
+| certificates of Lemma 4, exact rationals | `python3 check_peierls.py cert` | `eps=1/5 z=5/2 f=5: Psi(f)=5.000000 <= f True; x=0.20000; rate ln z=0.9163` and 8 more lines, then `PASS`; no certificate on the grid for ε ≥ 0.21 (`data/check_cert.txt`) |
+| Proposition 2 against exact P_full(T = t), exact rationals | `python3 check_peierls.py exact` | L = 3…6, ε = 1/5, 1/10, e.g. `eps=1/5 L=6: max_t P_full(T=t) = 1.015138e-04 (exact, t=7); delta_1 = 6.208000e-03`; `PASS (largest ratio 0.4419)` (`data/check_exact.txt`) |
+| the same in floats, percolation chain and line chain | `python3 check_peierls.py float` (70 s) | L = 3…12, ε = 0.05…0.2, t ≤ 60: `PASS (largest ratio 0.7670)` (`data/check_float.txt`) |
 | Lemma 2 on simulated deaths, genealogy rebuilt from the definitions | `python3 genealogy.py sim L ε n` (and `… line ρ`) | (1), (a)–(d) hold on every one of 15,000 deaths, L = 3…16 (`data/genealogy.txt`) |
 | Lemma 4 and the union bound below the root | `python3 genealogy.py w` | W_d(m) z^m ≤ f (exact rationals); exact P(a given arc is a gap at time s) ≤ W_{s−1}(m), within a factor 1.6 to 2.9, s ≤ 6, m ≤ 7 |
 | the row: geometry, sharing, closed form against the oracle | `python3 line.py rowgeom L`; `python3 line.py rowvalidate L 1500`, L = 6, 8, 12 | pairs of one cube share one cell; 0 mismatches; negative control fails (`data/validate_row.txt`) |
@@ -361,7 +362,35 @@ against 24.596 at 0.8, 77.808 against 91.516 at 0.965; at gump's densities 0.495
 The proved rate is a fifth to a third of the true one: the proof charges ε = P(b ≤ 2) for every dry cell, while a
 cell between two live neighbours dies only when b = 0.
 
-## 9. Not checked, not proved
+## 9. What a referee should attack first (the author's judgment, most exposed first)
+
+1. **Lemma 3, the union bound.** Three things must all hold: every outcome of {T = t} has a genealogy all of whose
+   own sites are closed ((1), which needs both (D) and (O)); the weight of its encoding is exactly ε^{|S|}
+   (Lemma 2 c: own sites of different nodes are different sites); the encoding determines S (the parent with
+   interior I is I plus its two neighbours, one generation earlier). If own sites could coincide, or a gap of
+   length ≥ 3 could be the parent of two nodes, the bound would be wrong. `genealogy.py sim` asserts exactly
+   these on 15,000 simulated deaths; `genealogy.py w` compares the weights with exact probabilities below the root.
+2. **Lemma 2 (b), the three own sites between two parents**, and the root with a single parent. The series in
+   Lemma 4 uses "at least 3"; with "at least 1" the certificate (1/(2ε), 5) would fail.
+3. **Lemma 4's identity for F_{d+1}** (two free end runs, r interiors, r − 1 inner runs of length ≥ 3; all terms
+   non-negative, values possibly infinite before the bound) and the coefficient extraction in Proposition 2.
+4. **Theorem 1′ (ii)**: the step from the full start to an arbitrary quasi-stationary pair (Lemma 5 b and the
+   choice of n); it costs the factor L² ln(1/q) and nothing else. Uniqueness of μ is quoted, not needed.
+5. **Theorem 2**: the identity (0) and the claim that sites of different cubes or different times are independent
+   (it rests on the sharing pattern printed by `line.py rowgeom`: only the pairs (p_{m−1}, p_m), m even, share, and
+   exactly one cell).
+6. **Whether these vessels deserve the name of a face.** The line and the row are sets of cells of a face layer
+   with the rest of that layer held dead; they are face graphs in the sense of `rigour/THEOREMS.md` (any finite
+   set of cells with their in-layer neighbours and coins), not wrapped faces and not hull faces. The identification
+   with gump's rule is `line.py validate` and `rowvalidate` (one generation of `oracle.step` with the cells beneath
+   set by hand): it validates the closed form of Lemma 1, not a long run of a deterministic vessel.
+7. **Corollary 7, hypothesis (I)** for block events that are only independent three blocks apart: the residue-class
+   argument needs 3 | N. And (O′) as stated asks for the event of the *receiving* block.
+8. **Proposition 6**: that the two events at a site of a path (its own U small, a neighbour's U large one step
+   earlier) are not positively correlated with those of the previous site of the path.
+9. Not part of any theorem: the exact ln τ tables (floats, one code) and the sandwich simulation (one size).
+
+## 10. Not checked, not proved
 
 - No second reader has gone through §2–§6. The numerical checks of Proposition 2 cover L ≤ 12 only and cannot see
   an error that matters only for long rings; `genealogy.py` checks Lemma 2 on rings up to 16 cells.

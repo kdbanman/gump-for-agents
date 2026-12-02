@@ -9,6 +9,36 @@ hull unless said otherwise; Δ = ln τ − gump's on the same program and estima
 deaths; density's 9.8177 ± 0.0036, the referee's 9.8190 ± 0.0026). Errors are 1/√deaths, the reference's included.
 Every row is one seed unless two are listed; the table is `python3 research/blast/four/collect.py`.
 
+## In brief (06:10 UTC; the deadline was moved up, so several queued rows were not run: see "State and next steps")
+
+**The mechanism in one paragraph [the numbers measured, the reading conjectured].** What gump's layers 1 to 3 give a
+face that coins do not is that they are *in step* with it. A real cell is tied, generation by generation, to the
+rest of the neighbourhood of every cell that reads it: rarer than its mean where that neighbourhood is thin,
+commoner where it is crowded (δ > 0 on every link, the same size in every layer; section 6). The rule remakes that
+tie within two generations and nothing else carries it: a layer's own past, its texture, even the same cells of
+another hull cost exactly what coins cost (+0.193 ± 0.003 against +0.197; section 3). A coin stands under a thin
+spot as often as anywhere, so the cells that read it are propped up when gump would let them go, and the face above,
+which leans on what is under it mostly while it is low (three fifths of layer 3's effect falls in the 9% of the time
+the face has ≤ 15 of its 45 cells; section 5), is harder to kill. What a coin costs is set by how much the STATE of
+its cell matters to the face, and that is set by reading: the face reads layers 1 and 2 and nothing else [proved];
+beyond them a cell reaches it only through further links, each passing on about a fifth with the sign reversed,
+because the rule's mean answer to one more live neighbour is weak (−0.08) [measured]. With no fitted number that
+gives 1.4 : 1 : 0.21 : 0.04 : 0.02 for layers 1 … 5 against a measured cost per coin cell of 1.6 : 1 : 0.27 : 0.017
+: < 0.01 (section 7). **Why layer 4 gives almost nothing:** it reaches the cells the face reads through one link
+only, layer 2's corner link, the one link that closes no triangle [proved]; that is worth +0.027 for nine cells,
+and in the chain it is given back, because layer 3, propped by the coins beneath it, comes 6–13% more tightly into
+step with layers 1–2: the chain's +0.0046 ± 0.0028 is a near-cancellation, not a zero (section 8). **Why three:**
+the face reads two layers; the rule's answer to a neighbour is weak enough that one link beyond what the face reads
+still counts (a fifth to a quarter) and two links do not (a few percent). Layer 3 is also the last layer that both
+layers of the support read.
+
+**What is proved, what is measured, what is conjecture.** Proved (Lean, section 1): the layer facts. Measured: every
+Δ, δ and answer coefficient here (45 cells, mostly one seed). Conjectured: that the cost of a coin goes with the
+importance sum (it gives the first three layers to 25% and layer 4 only within a factor 2.4); that the four-layer
+chain's excess grows with the face (+0.0005 per core cell of layer 4). Not explained: why layer 3 → 4 falls by 16
+and not 5; why a far cell one generation late costs 1.8 times a coin; why coins in layers 4–6 together cost less
+than in layer 4 alone beyond what section 8 accounts for.
+
 ## Files
 
 - `ec.c`: `research/blast/density/nzd.c` (copied, not edited there) plus **edge images**: for chosen (reader, read
@@ -139,8 +169,11 @@ A layer 3 that is real, present and read by everybody still costs the face +0.09
 then out of step with what layer 2 holds. Hearing layer 1 as well adds nothing once layer 2 is not heard (+0.0925
 against +0.091), and alone it costs +0.03, although being heard by layer 1 through the same link costs +0.095. Layer
 3 reading coins from BELOW (`E34`) costs +0.016: six times less than reading them from above, on the same kind of
-link. Roughly half of what layers 0–2 need from layer 3 is its direct answer to layer 2; the rest reaches it through
-its own layer.
+link. The converse row `G3` (the core of layer 3 hears ONLY layers 1 and 2 and reads coins at
+every neighbour in layers 3, 4, 5; 2 × 10⁶ generations): **+0.142 ± 0.005**, more than `D312`; the two add up to
+about what it costs when the layers above do not hear layer 3 at all (+0.235 against +0.199 and +0.224). What
+layers 0–2 need from layer 3 is made a little less by its direct answer to them than by what reaches it through
+its own layer and from below (`G3` also changes layer 3's own density, so the split is rough).
 
 ## 5. When the coupling is used [measured]
 
@@ -256,6 +289,89 @@ in step with each other. That difference alone, 0.124 of `E23`'s price, is 0.021
 the cells under the face, so the excess of the four-layer chain should grow with the face, by about +0.0005 per core
 cell of layer 4 (0.3% of the price per cell) [conjectured; at 63 cells, 18 such cells, that is +0.009, and the
 published rows there are +0.016 ± 0.012 and +0.013 ± 0.018].
+
+## 9. Tests of the reading on numbers it had not seen [measured; forecasts in `PREDICTIONS.md`]
+
+TESTS_PLACEHOLDER
+
+## What `Four.lean` asserts, in words [proved; kernel-checked, no `sorry`]
+
+For every orientation of a cell and every body diagonal d (depth = layers below a face of outward normal d):
+- `far_unique`: exactly one of the twelve neighbours lies two layers deeper (the *far* cell, coplanar, touching at
+  a corner); `far_mem`, `far_dot`: it is a neighbour and it is two layers down.
+- `far_shares_none`: no cell is a neighbour of both a cell and its far cell (the link closes no triangle);
+  `far_not_two_steps`: nor does any walk of two neighbour steps join them: the link is their only connection of
+  length ≤ 2.
+- `two_steps_tip`: if two configurations agree on every cell less than four layers below p and on the one cell
+  p + far + far, then `step (step c) p = step (step c') p`. For a face cell: for two generations it sees layers 0–3
+  and a single cell of layer 4; whatever else lies at depth ≥ 4 cannot matter to it in that time.
+- `far_late_invisible`: if two configurations differ at most at the far cell of p, then after one generation every
+  OTHER neighbour of p has the same state in both. The eleven cells p counts besides its far cell are no function
+  of what the far cell held a generation earlier (false for an edge-sharing neighbour: two of the eleven read it).
+- `step_congr`, `two_step_congr`: a cell's next state depends only on itself and its neighbours; after two
+  generations only on its two-step ball. `two_down`: two neighbour steps reach four layers down only by far twice.
+Not proved anywhere: anything about lifetimes; any exact independence of the face from layer 4 beyond two
+generations (there is none: section 8).
+
+## Forecasts: which confirmed the reading, which contradicted it (`PREDICTIONS.md`; item numbers)
+
+Times written in the blocks run a few minutes ahead of the clock; the order of the commits is the record.
+
+| | items |
+|---|---|
+| **Confirmed** | 1 (the cliff is layer 3's own: +0.364, +0.227, +0.185, then +0.011, +0.003, +0.014); 2 (it is what layers 0–2 see there: +0.199); 5 (random-time, shifted and other-hull images all equal coins); 6 (layer 2's far read of layer 4 is real: +0.026 on the repeat); 10 (62% of the effect in the 9% of time the face is low); 14 (δ > 0 on every link); 16 (`E12` from δ and `E13`: predicted +0.096, measured +0.122 ± 0.004); 17 (δ(2←3) falls to 0.50 where layer 3 cannot hear layer 2); 18 except its last clause (pooled stale curve: r₁ −0.34, r₂ +0.33 against the rows' −0.45, +0.28); 25b, 26c (two generations late, per link: +0.047 and +0.133 predicted, +0.0615 and +0.128 measured) |
+| **Contradicted** | 4 (I gave 20% to "texture is what coins lack" and 60% to a monotone loss with the lag: texture is worth nothing and the loss is not monotone); 8 (the "echo" reading: cutting the walk c → q → c from the other side should cost the same; it costs +0.0275 where the first side costs +0.095, and +0.091 where it costs +0.168); 12 (layer 3 deaf to both layers above: +0.0925, I expected ≥ 0.10); 15 (δ does not separate far from edge-sharing links as the costs do: 1.36 against 3.1); 19 (a layer 3 that hears only the support costs MORE, +0.142, than one that hears all but the support); 25a, 26a, 26b (one generation late, per link: the far cell costs 1.8 times a coin, predicted 1.0; the edge-sharing cell 1.3, predicted 1.6); 3b, 7, 9a, 13a (sizes and signs of smaller things) |
+| not run or not finished | SCORES_PENDING |
+
+## State and next steps (for a successor; the deadline moved from 08:45 to 06:20 UTC)
+
+Where it stands: the measured facts of sections 2–6 and 8 are solid at the stated errors; the reading of section 7
+(importance by reading distance) is a model with no fitted number that gets the first three layers and is off by
+2.4 at layer 4; sections 4 and 6 hold two results the reading did not predict (`G3`; stale reads one generation
+late). Everything runs from the batch files; rows already present are skipped.
+
+1. **Rows prepared and not run** (deadline): the forcing rows for layers 2, 4, 5 and the second seeds of 1 and 3
+   (`NZD_PROP=j:0.02:mode`, forecasts 27–30); the face's answer to one cell at layer 5 and longer runs at layers 3, 4
+   (`NZD_DAMAGE=k:16:32`, forecasts 33–34); `E01`, `E02` ("0-0:1-1", "0-0:2-2": the face's own reads, needed to
+   close the accounting of section 8); `W10lo`, `W10hi` (`NZD_EPOP=0-10`, `11-99`); the 63-cell pair `R11_U3`,
+   `R11_U3del64` (forecast 20; R = 11, bias string `1:0.4301,2:0.4094,3:0.4149,4:0.4166,5:0.4157,6:0.4157,7:0.4165,8:0.4150`);
+   the relative's rows `row6`, `d6plus` and a second edge length.
+2. **Does the four-layer chain drift from gump as the face grows?** Section 8 says its excess is a difference of two
+   terms that both grow with the face. Measure `A4` at 63 and 84 cells to ± 0.005 (forecast: +0.009 at 63 cells) and
+   δ(2←3), δ(1←3) in those chains. This is the question the PI listed as not known.
+3. **The factor 16.** The importance sum gives 5 between layers 3 and 4. Candidates not tested: the far link's
+   smaller δ (0.74 of an edge-sharing link's) on layer 4's only route; second-order terms (correlations between
+   successive answers along a walk), which `NZD_DAMAGE` at layers 3 and 4 measures directly against the products
+   printed by `answer.py`.
+4. **One generation late.** Why is a far cell read one generation late 1.8 times as costly as a coin? A two-step
+   version of δ (the reader's state at t + 2 given the same stale value twice) is the obvious next measure.
+5. **A theorem worth trying**: with coins from depth 5 down, no cell the face reads reads a coin (S2), so the pair
+   (face, support) is driven only through layers 3–4; a comparison of that chain with gump under a coupling that
+   uses `two_steps_tip` might bound the excess by the probability that the single tip cell is pivotal twice.
+
+## Rows a referee should re-run with a second code
+
+1. **The cliff, one layer at a time**: every reader sees a fresh coin at the nine core cells of layer 3 (`only3`,
+   +0.185 ± 0.005) and of layer 4 (`only4`, +0.0114 ± 0.0028, two seeds); `research/blast/ref-density/rd.c` needs
+   only a depth mask on its full replacement.
+2. **Texture is worth nothing**: layers 0–2 see the core of layers ≥ 3 as it was 64 generations ago (`U3del64`,
+   +0.192 ± 0.005) against coins on the same reads (`U3`, +0.197 ± 0.005) and one generation ago (`U3del1`, +0.285).
+   This needs "a reader sees an image, the cell goes on living": the part of `ec.c` no second code has.
+3. **Layer 4 is seen, and the chain cancels it**: `E24` (+0.0271 ± 0.0028) against `A4` (+0.0046 ± 0.0028), at
+   10⁷ generations each; and δ(2←3), δ(1←3) in the chain (`jtA4`: 1.06 and 1.13 of gump's), which rest on a
+   diagnostic checked only by identities.
+
+## Not checked, and what is weak
+
+- Most rows are one seed (the three pairs of seeds that exist agree to 0.005); everything is the 45-cell face and
+  the core cells under its middle; nothing on wrapped faces; 63 cells not run here.
+- `NZD_XC`, `NZD_JT`, `NZD_DAMAGE` are checked by identities (coins give δ = 0, frozen cells autocorrelation 1, the
+  run is not disturbed by the damage measurement), not recounted in Python. `NZD_PROP` and the last additions are
+  covered by `validate_edge.py` only as far as its output file says (VALID_PLACEHOLDER).
+- The importance sum is a linear, mean-field object: products of mean answers along walks, correlations between
+  successive answers ignored; its inputs come from one 400,000-generation run.
+- `only6` reads +0.014 ± 0.005 although layer 6 is the third layer under the OPPOSITE face: not understood (2.8 σ).
+- The accounting of section 8 leaves out the face's own two links (`E01`, `E02` not run).
 
 ## Reproduce
 

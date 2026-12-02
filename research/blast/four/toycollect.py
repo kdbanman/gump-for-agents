@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 rows = defaultdict(lambda: dict(E=0.0, D=0, O=0, cuts=0, pop=0.0, n=0, N=defaultdict(int), Dk=defaultdict(int)))
 for f in sorted(glob.glob(os.path.join(HERE, 'data', 'toy', '*.txt'))):
     tag = re.match(r'(.*)_s\d+\.txt', os.path.basename(f)).group(1); txt = open(f).read().splitlines()
+    if not txt: continue
     t = txt[0].split(); r = rows[(int(t[2]), tag)]
     r['E'] += float(t[t.index('exposure') + 1]); r['D'] += int(t[t.index('watched') + 1]); r['O'] += int(t[t.index('other_edge') + 1]); r['cuts'] += int(t[t.index('cuts') + 1])
     r['pop'] += float([l for l in txt if l.startswith('POP')][0].split()[2]); r['n'] += 1

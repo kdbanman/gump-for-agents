@@ -1,0 +1,3 @@
+neighbour lists match oracle offsets: True
+2000 generations: known cells contradicting the true chain = 0; negative control = 195279
+PASS
