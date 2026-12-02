@@ -29,7 +29,14 @@ listed by `python3 objects.py bearable row 3`). `Row.row` (RowLifeKagome.lean:47
 all four are alive: along the vessel chain at ρ = 0.965 (Theorem 2's range), 5.58 of the 6 such cells per generation
 at N = 6 (5.76 at ρ = 0.98; 0.47 at gump's (0.44, 0.42)) (`python3 objects.py wall row 6 2000 0.965 0.965`). Were it
 alive, it would be a fourth in-layer neighbour of both pair cells: n = 6 for a live pair cell with s = 3 and b = 3,
-which then dies, so Lemma 1 and (O) fail. For the line the opposite holds: every non-vessel cell, in or above the
+which then dies, so Lemma 1 and (O) fail. **The wall carries most of the lifetime** [measured, exact chains]: the
+"freed row" (the 2N row cells and the N third faces all real under gump's rule, the same 5N fresh coins, everything else
+dead; closed: no other cell can be born, `python3 freed.py check N`, N = 2, 3, 4; generic stepper = `oracle.step` on
+1,000 random pairs, negative control fails) has ln τ = 2.72, 4.32, 5.09 at 2N = 4, 6, 8 and ρ = 0.965, against 27.06,
+39.90, 52.51 for Theorem 2's walled row; 3.05, 4.53, 5.42 against 32.46, 48.22, 63.60 at ρ = 0.98; 4.28, 5.57, 6.89
+against 45.41, 68.27, 90.16 at ρ = 0.995 (`python3 freed.py tau ρ ρ 4` → `freed_tau.out`; the same code with the
+third faces held dead returns Theorem 2's kernel to 4·10⁻¹⁶). Whether the freed row's ln τ grows linearly in L is not
+decided by 2N ≤ 8. For the line the opposite holds: every non-vessel cell, in or above the
 layer, has at most 2 vessel neighbours (`potential line L`, enumerated at L = 1–5, 8, 12; for L ≥ 3 a cell's
 neighbours span less than one period, so the count is the same for every L ≥ 3), so the dead complement is
 invariant under `Gump.step` and the line chain is gump's step on (line ∪ fresh coins) with nothing held
@@ -106,4 +113,4 @@ or real biases in `Skin.P`.
 - `check.sh --mathlib` and `lake build` were not run (an integrator runs them).
 - Numbers only for L ≤ 12 and the listed densities; the vessel-wall frequency at N = 6 from one seed (2,000 steps).
 - Corollary 7 and Proposition 6 (not formalised); the notes' grid search of rates (§3) was not rerun.
-- Whether the row with the wall removed (the third face free under gump's rule) still lives exponentially long.
+- Whether the freed row lives exponentially long (2N ≤ 8 only: 2^{3N} states).
