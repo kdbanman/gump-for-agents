@@ -486,7 +486,7 @@ theorem line_lifetime {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 �
       Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ≤
         L * Real.log (1 / (((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ) : ℝ)) := by
   refine ⟨?_, fun hμ => ⟨lntau_ge h1 h1' h2 h2' hq hL5 hμ, ?_⟩⟩
-  · haveI : Nonempty ((line L).Living L) := ⟨fullL⟩
+  · have : Nonempty ((line L).Living L) := ⟨fullL⟩
     exact (line L).exists_dominant _ _ _ _
   · have hβ : (0 : ℚ) < (1 - ρ1) ^ 2 * (1 - ρ2) := by
       have : 0 < 1 - ρ1 := by linarith
