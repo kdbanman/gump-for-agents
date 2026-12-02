@@ -132,3 +132,7 @@ R5. Surrogate (1,1): κ*_R per unit of length within 0.05 of 0.70 (cloned 0.72 �
     Probability 0.65.
 R6. Loop² 12: the local slope of −ln ψ̂ over x = 2 … 6 units exceeds that over x = 10 … 20 by more than 0.01 per
     cell (the ruin curve bends down towards its asymptote). Probability 0.55.
+
+Scored 06:46 UTC (`python3 lundberg.py 2 ../../scratch/blast/b2drift/tail16_*.txt`, six runs, pre-registered G0 = 2):
+H2 HIT: κ* = 0.2030 per cell (0.1983 … 0.2079) on the loop² 16 tube, within 0.0042 of 0.2072. H3 HIT, not
+significant: 0.2030 > 0.2008 (difference 0.0022 ± 0.0065). Record of the block H1–H4: four hits.

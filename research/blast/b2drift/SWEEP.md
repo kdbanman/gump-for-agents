@@ -156,7 +156,14 @@ their own errors): the tail may be fatter than geometric, in which case κ* is s
 0.201 as "the compound model with the tail read at 18–60 cells", with a systematic error that is not bounded.
 
 **Second girth, loop² 16** (tube (4,0),(0,120), 12 cells a unit, same coins; `data_tail16.txt`; pre-registered G0 = 2
-units = 24 cells): LOOP16
+units = 24 cells; `python3 lundberg.py 2 ../../scratch/blast/b2drift/tail16_*.txt`, the files are `skin.py tail 4 0 120 5
+1500 70 140 SEED 1660 1778`, seeds 31–36): pooled speed 0.2984 units of s (3.6 cells) a generation, long-lag variance
+0.0705; retreats of ≥ 1 … 4 units: 43264, 1373, 85, 6. Tail rate θ = 2.778 ± 0.102 per unit = 0.2315 ± 0.0085 per
+cell; **κ\* = 2.436 per unit = 0.2030 per cell** (0.1983 … 0.2079 for q ∓ its error); six replications one at a time
+0.2027 ± 0.0053 (sd 0.013); share of the die-back term continued beyond 4 units: 0.36. Threshold 3 units (85
+die-backs): 0.2051 (0.188 … 0.223). Against the loop² 16 tubes' price 0.2072 (54–84 cells): 0.004 below, inside the
+error. Loop² 16 minus loop² 12: +0.0022 ± 0.0065 (same sign as the lifetimes, +0.0028 at 54–84 cells; not
+significant). The tail here is read on 2–4 units (24–48 cells) only.
 
 **Static price, tail rate, lifetime: three numbers, two exponents.** In the compound model there are two
 exponents: θ, the price of ONE die-back, and κ* < θ, the price at which die-backs accumulated before the front
