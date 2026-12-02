@@ -28,9 +28,10 @@
  *       Every REPORT generations (the last line is the result):
  *       RES n A nN M seed gens exposure d0..d7 ties young settled frozen dips cdip hit1 chit1 popsum
  *         d_f: lives older than BURN at whose end face f was empty (ties: those of d0 with another face empty too);
- *         settled (no coins) / frozen (coins): hulls whose real cells are identical to 840 generations before
- *         (checked every 840 generations): replaced by a soup, not a death.  On a hull none was ever seen; on a
- *         wrapped face they are common (the face behind a firewall of dead layers) and would otherwise run for ever;
+ *         settled (no coins): hulls identical to themselves 840 generations before (checked every 840);
+ *         frozen (coins): hulls whose watched face is identical to itself 840 or 792 generations before;
+ *         both are replaced by a soup, not a death.  On a hull none was ever seen; on a wrapped face they are
+ *         common (the face behind a firewall of dead layers, T3) and would otherwise run for ever;
  *         dips: descents of the watched face from >= H cells to < H in a counted hull-generation; hit1: dips in
  *         which the face reached <= 1 cell (counted at the first such generation); cdip, chit1: dips, and dips that
  *         had reached <= 1, cut short by another face's death (the watched face not empty);
@@ -250,6 +251,7 @@ int main(int argc, char **argv) {
   static u64 born[NREP], qg[NREP]; static int ql[NREP]; int qh = 0, qt = 0, qn = 0;   /* activation queue (FIFO) */
   for (int r = 0; r < NREP; r++) { reseed(a, r); born[r] = 0; qg[qt] = burn + 1; ql[qt] = r; qt = (qt + 1) % NREP; qn++; }
   v8 *snap = aligned_alloc(64, sizeof(v8) * (n + 1)); memcpy(snap, a, sizeof(v8) * (n + 1));
+  v8 *snap2 = aligned_alloc(64, sizeof(v8) * (n + 1)); memcpy(snap2, a, sizeof(v8) * (n + 1));
   v8 cm = (v8){0}, inexc = (v8){0}, hit1 = (v8){0};
   u64 exposure = 0, d[8] = {0}, ties = 0, young = 0, settled = 0, frozen = 0, dips = 0, cdip = 0, nhit1 = 0, chit1 = 0, popsum = 0;
   static u64 aE[NAB], aD0[NAB], aD[NAB];
@@ -298,27 +300,34 @@ int main(int argc, char **argv) {
       } else young++;
       age_exposure(aE, age, burn);
       reseed(a, r); born[r] = g; cm[w] &= ~bit; inexc[w] &= ~bit; hit1[w] &= ~bit;
-      for (int i = 0; i < n; i++) setbit(snap, i, r, !bitof(a, i, r));
+      for (int i = 0; i < n; i++) { setbit(snap, i, r, !bitof(a, i, r)); setbit(snap2, i, r, !bitof(a, i, r)); }
       /* a lane still waiting in the queue is young: its old entry would activate it too early, so rebuild the queue */
       int m = 0; static u64 tg[NREP]; static int tl[NREP];
       for (int q = 0, h = qh; q < qn; q++, h = (h + 1) % NREP) if (ql[h] != r) { tg[m] = qg[h]; tl[m++] = ql[h]; }
       tg[m] = g + burn + 1; tl[m++] = r;
       memcpy(qg, tg, sizeof(u64) * m); memcpy(ql, tl, sizeof(int) * m); qh = 0; qn = m; qt = m % NREP;
     }
-    if (g % 840 == 0) {
+    /* settled (no coins): the whole hull identical to itself 840 generations before.
+       frozen (coins): the watched face identical to itself 840, or 792, generations before (every period up to 12
+       divides one of the two): a face cut off from the coins by dead layers.  Replaced by a soup, not a death. */
+    for (int pass = 0; pass < (nN ? 2 : 1); pass++) {
+      u64 per = pass ? 792 : 840; v8 *sp = pass ? snap2 : snap;
+      if (g % per) continue;
       v8 df = (v8){0};
-      for (int k = 0; k < nreal; k++) df |= a[real[k]] ^ snap[real[k]];
+      if (nN) for (int k = 0; k < A; k++) df |= a[fc[0][k]] ^ sp[fc[0][k]];
+      else for (int k = 0; k < nreal; k++) df |= a[real[k]] ^ sp[real[k]];
       for (int r = 0; r < NREP; r++) if (!((df[r >> 6] >> (r & 63)) & 1)) {
         if (nN) frozen++; else settled++;
         u64 age = g - born[r], bit = 1ULL << (r & 63); int w = r >> 6;
         age_exposure(aE, age, burn);
         reseed(a, r); born[r] = g; cm[w] &= ~bit; inexc[w] &= ~bit; hit1[w] &= ~bit;
+        for (int i = 0; i < n; i++) { setbit(snap, i, r, !bitof(a, i, r)); setbit(snap2, i, r, !bitof(a, i, r)); }
         int m = 0; static u64 tg[NREP]; static int tl[NREP];
         for (int q = 0, h = qh; q < qn; q++, h = (h + 1) % NREP) if (ql[h] != r) { tg[m] = qg[h]; tl[m++] = ql[h]; }
         tg[m] = g + burn + 1; tl[m++] = r;
         memcpy(qg, tg, sizeof(u64) * m); memcpy(ql, tl, sizeof(int) * m); qh = 0; qn = m; qt = m % NREP;
       }
-      memcpy(snap, a, sizeof(v8) * (n + 1));
+      memcpy(sp, a, sizeof(v8) * (n + 1));
     }
     if (g % report == 0 || g == gens) {
       printf("RES n %d A %d nN %d M %d seed %llu gens %llu exposure %llu d", n, A, nNall, M, (unsigned long long)seed,

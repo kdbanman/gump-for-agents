@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """base: the finite facts the proof of the call law rests on, re-derived with cp.py's stepper (not proof9.py's).
 
-    python3 base.py [S A B C D E F G]        (all parts by default; about 2 min)
+    python3 base.py [S A B C D E F G H]        (all parts by default; about 15 s)
 
 Notation as in REVIEW-call-proof.md: c = 35 the crossing unit, w = c + 1, V_k = the capped wire 7^nL d^k f 7^nR alone
 with E1 = (71, 2, -70) made live in the state of generation 29, Lf = the line alone with the two cells of the CALL in
@@ -25,6 +25,8 @@ F  X_k(t) = V_k(t) + Lf(t), disjoint, t = 0..46, k = 1..18; E1 is born by the ru
    on units <= c + 3 for t <= 43 (k = 19..24, direct, although it is the speed limit).
 G  the collar argument's own premise: units first+1..first+3 and last-3..last-1 of the standing capped object are
    those of plain wire at both phases.
+H  the induction step at every k = 12..40 (not only at 12): the review's path, continued, is a seam of V_k and V_k
+   glued along it is V_(k+1), every generation 31..2k + 60.
 """
 import sys, time, itertools
 import cp
@@ -265,6 +267,17 @@ def part_E():
                 bad.append((t, u)); break
     T.say(not bad and c13, f'E  V_{K0} glued along the path (V_{K0}(t) on units <= m + 1, tau V_{K0}(t-2) on units >= m) is V_{K0 + 1}(t) on every '
           f'unit from first + 4 to the last + 1 - 4 of V_{K0}\'s wire, t = 31..{TEND}; first differences {bad[:3]}')
+    # control: a path that is not a seam (two units to the right from generation 40 to 50) does not glue to V_13
+    wrong = {t: (path[t] + 2 if 40 <= t <= 50 else path[t]) for t in path}
+    cbad = []
+    for t in range(31, TEND + 1):
+        m = wrong[t]
+        a = cp.slabs(out[t], first + 4, last - 4); b = cp.slabs(out[t - 2], first + 3, last - 5); x = cp.slabs(o13[t], first + 4, last - 4)
+        if any((a[u] if u <= m + 1 else b[u - 1]) != x[u] for u in range(first + 4, last - 3)):
+            cbad.append(t)
+    T.say(bool(cbad) and bool(is_seam(out, first, last, wrong)),
+          f'E  control: the path moved two units to the right during generations 40..50 is not a seam of V_{K0} and the glued state '
+          f'is not V_{K0 + 1} at generations {cbad[:4]}.. ({len(cbad)} generations): the test can fail')
     bads = {}
     for k in range(K0 + 1, KD + 1):
         o, cl, f, l = V(k)
@@ -320,10 +333,32 @@ def part_G():
               all(cp.slab(cp.step(p[1]), u) == cp.slab(plain, u) for u in range(-16, 16))))
 
 
+def part_H():
+    """the induction step itself, at every k = 12..40: V_k glued along the path (the review's, continued) is V_{k+1}"""
+    t0 = time.time(); bad = []; seams = []
+    for k in range(K0, 41):
+        tend = 2 * k + 60
+        nL = (tend - 28) // 2 + 14
+        a, ca, first, last = vrun(k, tend, nL=nL)
+        b, cb, f2, l2 = vrun(k + 1, tend, nL=nL)
+        path = dict(zip(range(31, TEND + 1), (W + int(v) for v in THEIR_PATH.split())))
+        for t in range(TEND + 1, tend + 1):
+            path[t] = lead(t) + 3 if t % 2 == 0 else path[t - 1]
+        if is_seam(a, first, last, {t: path[t] for t in range(31, tend + 1)}):
+            seams.append(k)
+        for t in range(31, tend + 1):
+            m = path[t]
+            x = cp.slabs(a[t], first + 4, last - 4); y = cp.slabs(a[t - 2], first + 3, last - 5); z = cp.slabs(b[t], first + 4, last - 4)
+            if any((x[u] if u <= m + 1 else y[u - 1]) != z[u] for u in range(first + 4, last - 3)) or not (ca and cb):
+                bad.append((k, t)); break
+    T.say(not bad and not seams, f'H  for every k = {K0}..40: the review\'s path (continued by lead + 3) is a seam of V_k, and V_k glued along it is '
+          f'V_(k+1) at every generation 31..2k + 60 on every unit compared; failures {bad[:3]} {seams[:3]}; {time.time() - t0:.0f} s')
+
+
 if __name__ == '__main__':
     t00 = time.time()
     lf(200)
-    parts = [a for a in sys.argv[1:] if a in 'SABCDEFG'] or list('SABCDEFG')
+    parts = [a for a in sys.argv[1:] if a in 'SABCDEFGH'] or list('SABCDEFGH')
     for p in parts:
         globals()['part_' + p]()
     print(f'{time.time() - t00:.0f} s')
