@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """How ordinary the death-path states look before the boom: mean z-scores of the populations (now, and the deterministic
 look-aheads) against the states k >= 20 of the same paths.   python3 research/blast/ffsw/qhidden.py NPZ [NPZ ...] (from qfeat.py)"""
+import numpy as np, sys
 for path in sys.argv[1:]:
     z=np.load(path); feat,lq,k,d,A=z['feat'],z['lq'],z['k'],z['d'],int(z['A']); names=list(z['names'])
     nd=d.max()+1; KB=k.max()+1

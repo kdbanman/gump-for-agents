@@ -1,0 +1,67 @@
+# research/scratch/blast/ffs2/falls/f63_d4b.txt
+# R=11 face=63 D=4 coins-read=93 FHI=32 FLO=20 LFATE=0 FREC=32
+# FALLSUM gens 500000 expo 255506886 watched_deaths 293 any_deaths 1952 lntau_brute 13.6786 falls 392182 (rate per counted lane-generation 1.5349e-03) fates 0
+unconditional fall rate per exposure lane-generation: 1.5349e-03 (1 in 652); brute ln tau 13.6786 +- 0.0584 (293 deaths)
+SELF replays (must all be exact): 20 of 20 exact
+redraw: lag k, falls tested, reproduction P(fall at t | X(t-k)) +- se, ratio to the unconditional rate, P(F'(t) <= F(t)), mean F'(t) - F(t)
+  k 1: n 4000  1.0000 +- 0.0000  (1 in 1.0)  ratio 651.50  low 1.000  meanF'-F -19.04
+  k 2: n 4000  0.8780 +- 0.0036  (1 in 1.1)  ratio 572.02  low 0.773  meanF'-F -19.04
+  k 3: n 4000  0.4325 +- 0.0050  (1 in 2.3)  ratio 281.76  low 0.295  meanF'-F -19.03
+  k 4: n 4000  0.0999 +- 0.0021  (1 in 10.0)  ratio 65.11  low 0.081  meanF'-F -19.04
+  k 5: n 4000  0.0147 +- 0.0004  (1 in 67.8)  ratio 9.61  low 0.025  meanF'-F -19.04
+  k 6: n 4000  0.0035 +- 0.0001  (1 in 284.4)  ratio 2.29  low 0.021  meanF'-F -19.04
+replay of the fall's coins C(t-6..t-1) on 64 independent living states: fall rate 1.4688e-03 +- 8.0e-05; same states, fresh coins 1.5078e-03 +- 7.6e-05; difference -3.91e-05 +- 1.1e-04; ratio 0.97 (n 4000 falls)
+  P(F' <= F(t) of the fall) after the replay 0.0001 +- 0.0000; fresh coins 0.0001 +- 0.0000
+coins before a fall: lag, depth, coins n, mean live (expected), z of the mean, mean per-fall deficit in binomial sd
+  lag 1 depth 4: n 18 mean 7.447 (7.499)  z -1.56  deficit -0.025
+  lag 1 depth 5: n 21 mean 8.784 (8.730)  z +1.51  deficit +0.024
+  lag 1 depth 6: n 18 mean 7.395 (7.483)  z -2.67  deficit -0.042
+  lag 1 depth 7: n 18 mean 7.511 (7.499)  z +0.38  deficit +0.006
+  lag 1 depth 8: n 18 mean 7.434 (7.468)  z -1.04  deficit -0.016
+  lag 2 depth 4: n 18 mean 7.449 (7.499)  z -1.52  deficit -0.024
+  lag 2 depth 5: n 21 mean 8.769 (8.730)  z +1.09  deficit +0.017
+  lag 2 depth 6: n 18 mean 7.438 (7.483)  z -1.37  deficit -0.022
+  lag 2 depth 7: n 18 mean 7.503 (7.499)  z +0.12  deficit +0.002
+  lag 2 depth 8: n 18 mean 7.508 (7.468)  z +1.23  deficit +0.019
+  lag 3 depth 4: n 18 mean 7.510 (7.499)  z +0.34  deficit +0.005
+  lag 3 depth 5: n 21 mean 8.701 (8.730)  z -0.80  deficit -0.013
+  lag 3 depth 6: n 18 mean 7.501 (7.483)  z +0.54  deficit +0.008
+  lag 3 depth 7: n 18 mean 7.495 (7.499)  z -0.11  deficit -0.002
+  lag 3 depth 8: n 18 mean 7.482 (7.468)  z +0.42  deficit +0.007
+  lag 4 depth 4: n 18 mean 7.447 (7.499)  z -1.56  deficit -0.025
+  lag 4 depth 5: n 21 mean 8.714 (8.730)  z -0.44  deficit -0.007
+  lag 4 depth 6: n 18 mean 7.446 (7.483)  z -1.13  deficit -0.018
+  lag 4 depth 7: n 18 mean 7.481 (7.499)  z -0.54  deficit -0.009
+  lag 4 depth 8: n 18 mean 7.487 (7.468)  z +0.58  deficit +0.009
+  lag 5 depth 4: n 18 mean 7.485 (7.499)  z -0.42  deficit -0.007
+  lag 5 depth 5: n 21 mean 8.737 (8.730)  z +0.20  deficit +0.003
+  lag 5 depth 6: n 18 mean 7.482 (7.483)  z -0.02  deficit -0.000
+  lag 5 depth 7: n 18 mean 7.447 (7.499)  z -1.58  deficit -0.025
+  lag 5 depth 8: n 18 mean 7.444 (7.468)  z -0.73  deficit -0.011
+  lag 6 depth 4: n 18 mean 7.531 (7.499)  z +0.96  deficit +0.015
+  lag 6 depth 5: n 21 mean 8.694 (8.730)  z -0.99  deficit -0.016
+  lag 6 depth 6: n 18 mean 7.489 (7.483)  z +0.20  deficit +0.003
+  lag 6 depth 7: n 18 mean 7.519 (7.499)  z +0.59  deficit +0.009
+  lag 6 depth 8: n 18 mean 7.502 (7.468)  z +1.03  deficit +0.016
+falls: mean F(t-1) 35.42, F(t) 19.04 (n 4000)
+real layers before a fall: mean live cells by depth (rows) at lag 0..6 (columns), and the unconditional mean
+  depth 0 (63 cells):  19.04  35.42  30.51  29.72  30.39  30.37  30.62   uncond  31.25   (se <= 0.08)
+  depth 1 (63 cells):  21.32  29.48  25.50  27.08  27.29  26.90  27.17   uncond  27.75   (se <= 0.07)
+  depth 2 (75 cells):  30.87  35.96  32.27  34.68  33.99  33.94  34.17   uncond  34.32   (se <= 0.08)
+  depth 3 (75 cells):  33.03  34.69  32.92  34.34  33.89  33.85  34.06   uncond  34.12   (se <= 0.08)
+deaths' own falls (largest one-generation drop in the 25 generations before death): 293 deaths, mean 35.04 -> 17.98; 105 of them are falls by the definition
+  redraw of the death's fall from X(s-k): P(F'(s) <= F(s)) +- se; baseline: a random state's P(F <= F(s)), averaged; P(fall by definition | isfall)
+  k 1: n 293  low 1.0000 +- 0.0000  baseline 0.0467  ratio 21.4   fall (isfall subset, n 105) 1.0000 +- 0.0000
+  k 2: n 293  low 0.7404 +- 0.0170  baseline 0.0467  ratio 15.8   fall (isfall subset, n 105) 0.9664 +- 0.0103
+  k 3: n 293  low 0.2610 +- 0.0145  baseline 0.0467  ratio 5.6   fall (isfall subset, n 105) 0.6455 +- 0.0327
+  k 4: n 293  low 0.0892 +- 0.0081  baseline 0.0467  ratio 1.9   fall (isfall subset, n 105) 0.1808 +- 0.0168
+  k 5: n 293  low 0.0322 +- 0.0040  baseline 0.0467  ratio 0.7   fall (isfall subset, n 105) 0.0222 +- 0.0034
+  k 6: n 293  low 0.0334 +- 0.0040  baseline 0.0467  ratio 0.7   fall (isfall subset, n 105) 0.0037 +- 0.0008
+  real layers before the death's fall: mean live cells by depth at lag 0..6 before s, and the unconditional mean
+  depth 0:  17.98  35.04  29.49  28.80  30.42  30.85  30.73   uncond  31.25   (se <= 0.44)
+  depth 1:  15.58  31.35  25.29  25.98  26.89  27.20  27.45   uncond  27.75   (se <= 0.40)
+  depth 2:  25.58  38.90  31.41  33.83  33.95  33.42  34.29   uncond  34.32   (se <= 0.38)
+  depth 3:  28.95  37.28  31.35  33.72  33.74  33.55  33.76   uncond  34.12   (se <= 0.35)
+deaths with a fall in the last 25 generations: 109/293 = 0.372 +- 0.028; generations from that (last) fall to death: mean 7.72, median 7; F 38.1 -> 16.6
+  largest one-generation drop in the last 25: mean 17.06 cells, from 35.7 to 18.7, mean 9.9 generations before death
+  mean F at lag 0..40 before death: 0.0 1.5 3.5 6.2 9.6 13.3 16.2 18.7 20.8 23.1 25.2 26.7 27.9 28.5 29.3 29.9 29.7 30.3 30.2 30.5 30.8 30.7 31.2 30.8 30.1 30.4 30.4 31.1 31.0 30.8 30.9 31.1 31.3 31.2 31.8 31.4 31.1 31.3 31.4 30.8 31.0
