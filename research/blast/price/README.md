@@ -12,7 +12,7 @@ The hull face's price per cell is the price of its one-generation population law
 plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.1369 − 0.0167 = 0.2116 ± 0.0008, drift
 0.005, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63 cells, at 108 cells rows 6–12 from 84) gives
 18.090 at 84 cells and 23.262 at 108 against 18.141 and 23.339. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
-living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2138/0.2156 and is low in level by one size step's
+living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2147/0.2156 and is low in level by one size step's
 drift (0.14). The drift on the hull is the rim leaving the thin face (all of it from 45 to 63 cells; from 63 to 84 it predicts +0.023 for +0.018 measured). Rimmed against wrapped: the
 order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is in the laws at equal size, whose
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
@@ -56,8 +56,9 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    (`iR11`; block 21): P84'' = 18.015 (−0.126), **slope 0.2156 against 0.2166**; the 63-cell law's V = 0.2082 and
    0.2087 for the two seeds (forecasts 78, 79 true). With the
    calibration P63 = 13.507 (from 45 cells, p_c = 11; seen before block 10) and P45 = 9.637 (from 30) the rule's
-   slopes are 0.2150, 0.2138, 0.2174 against gump's 0.2119, 0.2147, 0.2166 (45→63, 63→84, 84→108): within 0.003
-   everywhere, the first step (from the all-rim 30-cell face) the worst.
+   slopes are 0.2150, 0.2147, 0.2156 against gump's 0.2119, 0.2147, 0.2166 (45→63, 63→84, 84→108; the last two with
+   every ingredient from two seeds): within 0.003 everywhere, the first step (from the all-rim 30-cell face) the
+   worst.
 4. **The drift [measured]: mostly the thin rows still move.** At equal density θ(x) for x ≥ 0.2 moves by +0.004
    (63 → 84) and +0.002 (84 → 108) on average (`fx.py eqd f13 11 0.2 0.5`, `eqd b15 f13 0.2 0.5`). Thin rows rise by +0.03 per row (45 → 63) and **+0.014 (63 → 84, x = 0.07–0.12;
    forecast 51 true)**; the small rows too (q(5) = 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84). The thin part of Σθ/A:
