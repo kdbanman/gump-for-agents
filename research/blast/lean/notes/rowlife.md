@@ -26,7 +26,7 @@ space: an induction over time on families of gaps, §2) and on the way proves th
 (ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4)).
 
 Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
-`[propext, Classical.choice, Quot.sound]` for 53 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
+`[propext, Classical.choice, Quot.sound]` for 56 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
 Labels: **[proved]** = kernel-checked Lean theorem. Not refereed.
 
 ## 1. The object (`RowLifeDef.lean`)
@@ -133,6 +133,14 @@ condition, z on a geometric grid of ratio 1.002 from 1.01, f on a grid of 0.01 u
             z *= 1.002
         print(e, best, math.log(best))
 
+
+### "In particular" and the rate (`RowLifeCor.lean`)
+
+`lntau_simple`: for L ≥ 3, L·ln(1/(2ε)) − 3 ln L − 2 ≤ ln τ ≤ L·ln(1/β) (at ε = 1/5: ln τ ≥ 0.916·L − 3 ln L − 2,
+the paper's §0 sentence) **[proved]**. `lntau_rate`: for every η > 0 there is L₀ (any L₀ > 144/η² + 4/η + 3) with
+ln τ ≥ (ln(1/(2ε)) − η)·L for all L ≥ L₀ and every quasi-stationary law: liminf ln τ/L ≥ ln(1/(2ε)) > 0
+**[proved]**.
+
 ## 4. Theorem 2: the kagome row over gump's real shared coins (`RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`)
 
 **The object.** `Row.row N`: the 2N cells r_m = (m, 1 − m, 0) of the layer x + y + z = 1 (normal y for m even, x for
@@ -161,7 +169,6 @@ weights).
 
 - Theorem 1′ with other certificates as named numbers (the general
   certificate lemma `Wseq_gf` is there, the numbers 1.504 … 4.585 are not instantiated), Corollary 7, Proposition 6.
-- The limit statement liminf/limsup ln τ/L: it follows from `line_lifetime` but is not written as a limit.
 - Uniqueness of the quasi-stationary law (the paper quotes it; the bounds do not need it).
 - No referee has read these files. Definitions to read first: `RowLife.red`, `lcell`, `under`, `coinPt`, `line`,
   `bias`, `PL`, `liveL`, `full`, `Peierls.inE`, `maxgap`, `shapesF`, `Tf`, `Wseq`.

@@ -1936,6 +1936,24 @@ theorem lntau_tenth {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤
 - **Meant to be:** PROOF.md Theorem 1′: certificates checked in exact arithmetic give the rate ln z = 2.067 at ε = 1/10.
 - **Difference:** The instance (z, f) = (79/10, 9) at ε₀ = 1/10: for ρ1²ρ2 ≥ 9/10 and every L ≥ 1, ln τ ≥ L·ln(7.9) − ln((0.79)^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q)). ln 7.9 = 2.0669. The other rates of the paper (1.504, 2.888, 3.870, 4.585) are not instantiated; `python3` search over this condition reproduces them to the third digit (notes/rowlife.md).
 
+### `lntau_simple` (`mathlib/GumpMath/RowLifeCor.lean`)
+
+```lean
+theorem lntau_simple {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hL3 : 3 ≤ L) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : (L : ℝ) * Real.log (1 / (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) - 3 * Real.log L - 2 ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ∧ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) ≤ L * Real.log (1 / (((1 - ρ1) ^ 2 * (1 - ρ2) : ℚ) : ℝ))
+```
+
+- **Meant to be:** PROOF.md Theorem 1, 'in particular': ln τ(Λ_L) ≥ 0.916·L − 3 ln L − 2 at ε = 1/5 (ln(1 + L/4) + ln(2.78 + 0.447L²) ≤ 3 ln L + 2 for L ≥ 3).
+- **Difference:** Stronger in form: L·ln(1/(2ε)) − 3 ln L − 2 ≤ ln τ ≤ L·ln(1/β) for every ε ≤ 1/5, every L ≥ 3, every quasi-stationary law (at ε = 1/5, ln(1/(2ε)) = ln(5/2) = 0.9163).
+
+### `lntau_rate` (`mathlib/GumpMath/RowLifeCor.lean`)
+
+```lean
+theorem lntau_rate {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) {η : ℝ} (hη : 0 < η) : ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L → ∀ {μ : (line L).Living L → ℝ} {lam : ℝ}, ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam → (Real.log (1 / (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) - η) * L ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1: 0 < ln(1/(2ε)) ≤ liminf ln τ/L: the lifetime is exponential in the size of the face.
+- **Difference:** As an explicit limit statement: for every η > 0 there is L₀ with ln τ ≥ (ln(1/(2ε)) − η)·L for all L ≥ L₀ and all quasi-stationary laws (L₀ > 144/η² + 4/η + 3). The limsup ≤ ln(1/β) half is `lntau_simple`'s upper bound.
+
 ## The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)
 
 ### `row_step_Y` (`mathlib/GumpMath/RowLifeKagome.lean`)
