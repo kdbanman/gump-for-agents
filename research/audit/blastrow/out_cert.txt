@@ -1,0 +1,9 @@
+# eps     sup ln z (closed form, float)   quoted   rational certificate (z, f) checked exactly: ln z, kappa f, Psi(f) <= f   smallest L0 with delta_1 <= 1/4 for all L >= L0   ln(1/eps)
+  1/5     0.9163                 0.916    z=1562/625 f=3907/781: ln z=0.9160, kappa f=0.2000, Psi(f)=5.0013 <= 5.0026: True    L0=3    1.609
+  3/20    1.5068                 1.504    z=11249/2500 f=3625/538: ln z=1.5040, kappa f=0.3148, Psi(f)=6.6728 <= 6.7379: True    L0=3    1.897
+  1/10    2.0728                 2.067    z=7901/1000 f=1509/146: ln z=2.0670, kappa f=0.3891, Psi(f)=9.9151 <= 10.3356: True    L0=3    2.303
+  1/20    2.8897                 2.888    z=179573/10000 f=16082/789: ln z=2.8880, kappa f=0.4480, Psi(f)=19.7674 <= 20.3828: True    L0=3    2.996
+  1/50    3.8712                 3.87    z=479423/10000 f=43069/836: ln z=3.8700, kappa f=0.4801, Psi(f)=48.7555 <= 51.5179: True    L0=3    3.912
+  1/100   4.5850   4.585   NO rational certificate found at the quoted rate
+# largest eps with a certificate at some z > 1 (float search): 0.20711  (the session: none for eps >= 0.21)
+# at eps = 1/5: sup z = 2.500000 (Corollary 3 uses z = 5/2), f = 5.0000
