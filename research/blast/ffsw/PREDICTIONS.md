@@ -120,7 +120,7 @@ q ≥ 1/2; "boom" = largest face population in the last 30 generations before de
 | 23. largest rise 1–3 generations before the boom (median) | 55% | **true**: 2 at both sizes |
 | 24. median ln q at k = 12 below −6 | 70% | **true**: −9.70 (the floor of the window) |
 | 25. middle values for ≥ 3 generations in the median death | 30% | **true**, at the edge (median exactly 3) |
-| 25. a 16-clone ladder gains > 10 at 84 cells | 15% | not built; **false by the bound**: ≤ 4.3 ± 0.4 even with free clones (README, Result 6) |
+| 25. a 16-clone ladder gains > 10 at 84 cells (per unit of computation) | 15% | not built; **false by the bound**: per step computed ≤ 1.4 (bust share, 16 clones × 6 generations) and ≤ 4.3 with free clones for the death share (README, Result 6) |
 
 Record of block 7: 8 true, 2 false, 1 scored by a bound. The reading I gave 30% (room for a ladder) came true in its
 letter and false in its use: the middle values come after most of the rarity has been paid.

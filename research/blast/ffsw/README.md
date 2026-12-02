@@ -12,9 +12,10 @@ too) is exactly 1 for the last two generations, passes through middle values for
 (median), and climbs from the floor (an ordinary state) to e^−4 in the two generations before the over-full face is
 fixed, while the face still looks ordinary: the rarity is paid in the hidden layers 2–4. The variance gain of any
 estimator that counts crossings of a level and estimates their death chance is at most 1/E[q at the crossing over
-death paths]; for the population, cluster-score and 16-clone-share coordinates that cap is **2.3, 2.3, 4.5 at 63
-cells and 2.8, 2.8, 4.3 at 84** (not growing with the face), and even the exact committor, were it computable, caps at
-about 25 where its crossing states are alike. None of the open numbers (120, 126, 132 cells, long tubes, wide faces
+death paths]; for the population and cluster-score coordinates that cap is **2.3 at 63 cells and 2.8 at 84** (flat).
+Clone look-ahead coordinates see the hidden climb and their caps double from 63 to 84 cells, but per step computed
+they stay at **≤ 1.7 → 3.2 (one clone) and ≤ 0.8 → 1.4 (16 clones)**; even the exact committor, were it computable,
+caps at about 25 where its crossing states are alike. None of the open numbers (120, 126, 132 cells, long tubes, wide faces
 beyond 126) was reached; they need exposure, not splitting on these coins. Measured on the way: four real layers are
 not enough on a wrapped face (+0.067 ± 0.009 at 63 cells, +0.077 ± 0.036 at 84), five are (−0.006 ± 0.013, −0.003 ± 0.037); an empty
 band in a living tube costs 0.213 per cell, more than the tube's death; the loop² 12 anchors fit τ ∝ A·e^(0.191 A)
@@ -306,20 +307,31 @@ estimating the crossing states' fate, which is what splitting spends its effort 
 | cluster score Φ of the next face (`ffsphi`), any level | ≤ 2.3 ± 0.1 | ≤ 2.8 ± 0.2 | 130–140 / 430–910 |
 | face two generations ahead ≥ θ (the boom), θ = 0.54–0.67 A | ≤ 24 | ≤ 52 | 260–300 / 430–550 |
 | fitted score of Result 5, θ = −8 / −5 / −3 | ≤ 11 / 3.7 / 2.4 | ≤ 14 / 4.1 / 2.7 | 96 / 135 at θ = −8; 16 / 117 at −5 |
-| share of 16 clones that die (binomial from the measured q; the predecessor's proposed ladder, clones free) | ≤ 4.5 ± 0.2 | ≤ 4.3 ± 0.4 | 3.8 / 3.4 |
+| share of 16 clones that die within the window (binomial from the measured q; clones free) | ≤ 4.5 ± 0.2 | ≤ 4.3 ± 0.4 | 3.8 / 3.4 |
+| one clone's smallest face over 6 generations (`ffslook`; arm ≥ 0.35 A, cross ≤ 0.22 A) | ≤ 11.8 ± 1.0 | ≤ 22.5 ± 3.3 | |
+| share of 16 clones that bust (face ≤ 0.22 A within 6 generations) ≥ 1/16 / ≥ 8/16 (the predecessor's proposed ladder) | ≤ 64–74 / 12 | ≤ 131–139 / 25–27 | |
 | the exact committor, θ = e^−8 / e^−6 / e^−4 (not computable) | ≤ 127 / 29 / 8.1 | ≤ 61 / 23 / 8.7 | 7.4 / 12.6 at e^−8; 4.1 / 3.4 at e^−6 |
 
 - **[measured] The bound agrees with the measured gains:** 1.0 (population, λ_0 = 11), 1.0 and 0.4 (Φ at 4 and 6) at 63
   cells against bounds of 1.6–1.9; at 84 cells the twelve-replication four-layer run on the wide face (Φ at 6) has
   gain 2.8 ± 1.2 (sd of a replication 0.125 against 0.209 for plain running on its exposure), the bound for the tube
   1.8–2.7 (Φ = 6 lies between two tabulated levels). The 3-replication gains of Result 1 (2.9–6.4) are within the noise of a variance estimated from three numbers.
-- **[measured] The caps of the usable coordinates do not grow with the face** (2.3 → 2.8, 4.5 → 4.3 from 63 to 84
-  cells) while plain running's cost grows as e^(0.2 A). Where a crossing is frequent enough to pay (the boom, the fitted
+- **[measured] Clones see the hidden climb; nothing cheaper does, and clones cost what they reveal.** The look-ahead
+  rows (`python3 research/blast/ffsw/qlook.py 1 4 21 TXT STATES 0.40564,0.43454 6 22 14 8` and the same with `2 16`;
+  at 84 cells `… 1 12 28 … 0.40532,0.43402 6 29 19 …`; `data/qlook_*.txt`; spread over 8 and 2 independent sets of
+  clones): a clone's bust shows the coming boom while the face is ordinary, so these caps are high and **double from
+  63 to 84 cells** (11.8 → 22.5, 70 → 135), where the population, cluster-score and death-share caps stay flat (2.3 →
+  2.8, 4.5 → 4.3). But evaluated every generation of the basin run they cost 1 + M·LK steps a generation, so per step
+  computed the caps are ≤ 1.7 → 3.2 (one clone) and ≤ 0.8 → 1.4 (16 clones × 6 generations); the measured one-clone
+  run had 2.1 per basin generation (cap 11.8) and 0.3 per step computed. [conjectured] If the caps keep growing as
+  from 63 to 84 cells (e^(0.031 A)), at 120 cells they are about 10 (one clone) and 4 (16 clones) per step computed:
+  two orders of magnitude short of the 10³ the 120-cell question needs, and caps, not gains. Where a crossing is frequent enough to pay (the boom, the fitted
   score at −8), its crossing states differ in q by C ≈ 100–550, so each later stage collapses onto few roots — the
   "clones of one state succeed or fail together" of Result 1, now measured as a number.
-- **[conjectured] So no splitting on the coins of this chain, with a coordinate built from what the state shows, can
-  reach the 120-cell question** (which needs a gain of about 10³, see "State and next steps"). The exact committor
-  would allow tens to a hundred, not 10³, and computing it costs clones by the thousand where it matters (q ≈ e^−6).
+- **[conjectured] So no splitting on the coins of this chain, with a coordinate built from what the state shows or
+  from clones, can reach the 120-cell question** (which needs a gain of about 10³ per unit of computation, see the
+  section on it below). The exact committor would allow tens to a hundred at a fixed level, not 10³, and estimating
+  it costs clones by the thousand where it matters (q ≈ e^−6).
 
 ## Result 7. What could work instead, and what perturbing real cells costs [measured where stated]
 
