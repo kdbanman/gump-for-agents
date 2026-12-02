@@ -193,7 +193,7 @@ def canon(tb, base, cap, tp):
     for t in range(4):
         S.append(tb.units(s).copy()); s = tb.step(s)
     o = -tb.ua; lo = -30
-    u0 = min(int(np.nonzero((S[t][lo + o:o + KS + 2] != tp[t][lo + o:o + KS + 2]).any(1))[0][0]) for t in range(4)) + lo
+    u0 = min(int(np.nonzero((S[t][lo + o:] != tp[t][lo + o:]).any(1))[0][0]) for t in range(4)) + lo
     return tuple(frozenset(T.tr(tb.base[i], int(k) + lo - u0) for k, i in zip(*np.nonzero(S[(t + 2 * u0) % 4][lo + o:])) if k + lo >= u0)
                  for t in range(4))
 
@@ -244,12 +244,14 @@ def gun_region(seq, o, G):
 
 def classify_all(listfile, G, sigs, only=None, tag=None):
     guns, ids34 = distinct(listfile)
-    tb, base, ulo = setup(G); o = -tb.ua; t0_ = time.time()
+    tb, base, ulo = setup(G, 84); o = -tb.ua; t0_ = time.time()
     rows = []
     for n, cap in enumerate(guns):
         if only is not None and n not in only:
             continue
-        und, _ = run_gun(tb, base, cap, None, G, G - 12)
+        u8, _ = run_gun(tb, base, cap, None, 8, 4)             # the gun alone has period 4 (asserted) on the exact units
+        assert np.array_equal(u8[4][o - 40:], u8[8][o - 40:])
+        und = {t: u8[4 + t % 4] for t in range(G - 12, G + 1)}
         r = dict(n=n, review_id=ids34.get(n), cells=len(cap), out={})
         for sig in sigs:
             seq, _ = run_gun(tb, base, cap, sig, G, G - 12)
