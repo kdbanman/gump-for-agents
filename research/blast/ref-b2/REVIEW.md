@@ -65,7 +65,12 @@ best rate is ln z*, z* = u*/ε, u* = (1 + √(1 − 4ε(1+ε)))/(2(1+ε)): ε = 
 gives ln z* = 2.0728 (author 2.0669). Checks: `python3 cert.py range` (65 s; `data/cert_range.txt`): bisection over a
 (z, f) grid of 3000 × 1500 points puts the last certified ε at 0.2071063; in exact rationals ε = 41/200 has the certificate (z, f) = (903/500, 23/5) and
 (1/(2ε), 5) is valid at 199/1000, invalid at 201/1000 (`python3 cert.py`, `data/cert.txt`). So Theorem 1′ gives an
-exponential lifetime for ε < 0.20711; the author's "no certificate for ε ≥ 0.21" is right.
+exponential lifetime for ε < 0.20711; the author's "no certificate for ε ≥ 0.21" is right. The limit is the
+certificate's, not the union bound's [measured, numerical, truncated at m ≤ 500]: summing the abstract-tree weights
+directly, sup_d F_d(5/2) = 1.3335 at ε = 1/5 (the certificate uses f = 5); F_d(z) stays bounded at ε = 0.23 for
+z = 2 and diverges for every z ≥ 1.05 at ε ≥ 0.245 (`python3 lemma4.py 0.2 2.5 5 40 400`; `lemma4.F_values`). A
+sharper certificate (keeping the m ≤ 2 terms of F in Q) could take Lemma 3 to ε ≈ 0.235; the "linear part" limit
+1/4 is not reached.
 
 **F-R2. Corollary 7's hypothesis.** Met by a real event only trivially: on Λ_N with blocks = cells and
 O(J, n) = "site open", (O′) is (O) and (I) holds with ε̃ = ε directly; the residue-class route costs ε → ε^{1/3}

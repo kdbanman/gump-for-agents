@@ -1,26 +1,210 @@
-# research/blast/price: where the hull face's constant comes from (agent `price`, 2026-12-02)
+# research/blast/price: where the hull face's constant comes from (agent `price`, 2026-12-02, 05:48–07:45 UTC)
 
-INTERIM (06:11 UTC; 30 and 45 cells only; 63, 84, 108 cells and wrapped faces are running). Labels **[proved]**,
-**[measured]**, **[conjectured]**. Forecasts and scores: `PREDICTIONS.md`.
+Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (7 blocks, each committed before
+its numbers) and their scores: `PREDICTIONS.md`. Bulk output: `research/scratch/blast/price/`; what the analysis needs
+is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`), so `fw.py` runs from the repository alone.
 
-## The formula under test
+## In brief
 
-A face's population p_t (live cells of the face) is followed alone. K_A(p'|p) = the law of the next population given
-the present one, in the running hull (`pk.c`: gump itself, all 8 faces, histograms of 4 consecutive populations).
-- **[measured, 45 cells]** One generation is a Gaussian step: skewness of p' given p within ±0.12 for every p, the
-  share below −3 s.d. 0.9–2.2 × 10⁻³ (Gaussian 1.35 × 10⁻³); the population before explains 1–10% of the variance.
-- **[measured, 30 and 45 cells]** The chain "p' given p is Gaussian with mean A·m(p/A), variance A·v(p/A)" has ln τ
-  6.725 and 9.886 against 6.636 and 9.801 for the measured kernel (`fw.py gauss 9 45`): two functions of the density
-  x = p/A carry the lifetime to +0.09.
-- **Price.** For fixed m, v that chain has ln τ = V·A + C with a constant slope (0.1828–0.1846 from 45 to 165 cells
-  for the 45-cell functions; V = 0.1848), V = min over x_0 = x*, x_1, …, x_n = 0 of Σ (x_{i+1} − m(x_i))²/(2 v(x_i))
-  ≈ ∫_0^{x*} θ(x) dx, **θ(x) = 2 (m(x) − x)/v(x)** = the Cramér–Lundberg root of the one-generation increment of
-  the population at density x (x* = fixed point of m). On a thin face θ = λ = 2(g − 1)/w, g and w the mean and
-  variance of next-generation cells per live cell (45 cells: g = 1.19, w = 0.72, λ = 0.52).
-- **[measured, 45 cells]** The kill is that ruin problem: h(p) = P(0 before the living mean | p) of the measured kernel
-  falls by 0.55, 0.53, 0.49, 0.44 per cell at p = 5, 7, 9, 11 against θ(p) = 0.56, 0.55, 0.52, 0.49, and the chain's
-  q(k) is within 0.95–1.18 of the measured q(k) for every k (`fw.py ruin 9`).
-- **[measured]** m and v are NOT the same functions at 30 and 45 cells (plateau of θ 0.454 against 0.529; the
-  30-cell kernel scaled to 45 cells gives 8.64 against 9.80).
+1. **[measured] A face's lifetime is the lifetime of a one-dimensional chain: its population p alone.** One
+   generation of p given p is a Gaussian step (45 cells: skewness within ±0.12 in every row, share below −3 s.d.
+   0.9–2.2 × 10⁻³ against 1.35 × 10⁻³); the population before explains 1–10% of the step's variance. The chain "p'
+   is Gaussian with mean A·m(p/A) and variance A·v(p/A)" has ln τ 6.725, 9.886, 13.640 against 6.636, 9.801, 13.630
+   (hull faces of 30, 45, 63 cells). Two measured functions of the density x = p/A carry the lifetime.
+2. **The formula.** ln τ = (cost of the cheapest route to p = 0 in that chain) + C, C = 0.75–1.05 on four faces.
+   For the route that fades (the hull's): cost = A·V, V = min Σ (x_{i+1} − m(x_i))²/(2v(x_i)) ≈ ∫₀^{x*} θ(x) dx with
+   **θ(x) = 2(m(x) − x)/v(x)**, the Cramér–Lundberg root of the one-generation increment of the population at
+   density x; x* = the fixed point of m. On a thin face θ is a plateau **λ = 2(g − 1)/w**: g = cells next generation
+   per live cell (1.20 at 63 cells), w = their variance per live cell (0.74), λ = 0.53–0.59. That λ is the "tail
+   price per live cell lost" of the first brief, and V ≈ λρ − λ²s²/2 (the tangent estimate) to 0.004–0.008.
+   For fixed m, v the chain's ln τ is a straight line in A of slope V with no power of A in front **[measured on the
+   chain, 45–165 cells]**.
+3. **[measured] It fails as a prediction of the hull's slope, cleanly.** With the 63-cell functions at every size
+   ("the face is a sum of independent patches, one rate function"): 17.42–17.75 at 84 cells (gump 18.141) and
+   21.88–22.45 at 108 (23.339); slope 0.186–0.196 against 0.2166. V = 0.156, 0.185, 0.197 at 30, 45, 63 cells: the
+   functions move with the face. Above x = 0.15 they have stopped moving by 63 cells (θ at 84 cells within 0.01 of
+   63). What moves is the thin face: g at p = 8 live cells is 1.127, 1.182, 1.207 at 30, 45, 63 cells. With the
+   target's own living-state rows above x = 0.13 and the 63-cell thin rows below, 84 cells comes out 17.78–17.98
+   (five rules; −0.16 to −0.36). **About 95% of the growth of ln τ from 63 to 84 cells is the price V at fixed
+   functions; the rest is the drift of the thin-face rows with the size of the face, measured, not derived.**
+4. **[measured] Hull and wrapped faces die by different routes, and that is the 0.217 against 0.2087.** On a wrapped
+   face an over-full face crashes: from 0.79 A the next generation has 0.29 A on average (63 cells) and ≤ 0.2 A in 5.6%
+   of cases; on the hull face of 63 cells 0.46 A and 0.008%. Large-deviation cost of the two routes in the measured
+   chains: wrapped 63: fade 12.84, boom-and-bust 12.77 (ln τ 13.16); hull 63: fade 12.72, boom-and-bust 16.48
+   (ln τ 13.63). The fade costs the same on both; the wrapped face has a second route as cheap, the hull has not,
+   because its rim rows do not crash (the hull's bust map exceeds the wrapped one by 0.47 × the rim's share
+   2/(k+1) at k = 4 … 7). The hull's boom route costs "fade + 0.7 k − 0.01 A"; it would become the cheaper one near
+   k ≈ 40, thousands of cells **[conjectured]**. Forecast for a future 135-cell measurement: no take-over by the
+   wrapped price, ln τ > 29.19 (80%).
+5. **[measured] The fall of the brief is a Gaussian step, not a second mechanism.** After a one-generation fall to
+   ≤ 0.30 A the face holds (hull 63: 34.5 → 18.1 → 18.9 → 21.7; s.d. 3.8, 5.5 = 0.48 √A, 0.69 √A at 30, 45, 63 cells
+   alike) and regrows by 15–20% a generation; a death is the ruin of that regrowth, P(ruin from p) falling by
+   e^(−θ(p)) per cell (the chain's ruin probability reproduces the measured q(k) to 0.93–1.18 for every k).
 
-Reproduce: `sh research/blast/price/run_hull.sh` (20 min), then `python3 research/blast/price/fw.py tab|theta|quasi|gauss|ruin …`.
+## Programs and validation
+
+- `nzd.c`: byte-for-byte copy of `research/blast/density/nzd.c` (`cmp` equal). `python3 research/blast/price/validate_nzd.py 1200`
+  → `VALIDATION PASSED` (gump on the hull against `reference/oracle.py`, 1,200 generations, negative control; run by me).
+- `pk.c`: includes `nzd.c` (`-DLIB`), uses its `step()`, `lane_soup()`, `observe()`, `settled()`; no coins. Adds the
+  populations of all 8 faces (asserted equal to `observe()` for face 0 every generation and to a cell-by-cell count
+  for 40 generations), the histogram of 4 (or 3) consecutive populations of each face, and N[k] = first falls to ≤ k
+  since the face was at ≥ the living mean, with where they land. Its ln τ: 6.7972 ± 0.0018, 9.8216 ± 0.0018,
+  13.6309 ± 0.0101 (anchors 6.804, 9.819, 13.633).
+- `ffsw.c`: copy of `research/blast/ffsw/ffsw.c`; `python3 research/blast/price/validate_ffsw.py 1000 1,4,21 4,0,4:1`
+  (gump on both slabs equal to the oracle for 1,000 generations, negative controls fail; see "Not checked" for its
+  last line). `pkw.c`: the same bookkeeping as `pk.c` on the slab (both faces). Its ln τ: 9.9222 ± 0.0032 (4×4 torus,
+  anchor 9.9251), 13.1623 ± 0.0092 ((1,4),(0,21), anchor 13.1622).
+- `fw.py`: everything else (header = the definitions). `run_hull.sh`, `run_wrap.sh`, `run_big.sh`, `run_tube.sh`: the rows.
+
+## The chain, exactly
+
+K_A(p'|p) = H2[p][p'] / Σ H2[p][·], H2 = counts of (population at t, at t+1) of a face over all counted generations
+(lanes from soups, counted from age 201, restarted when any face is empty). **[proved, one line]** In a
+quasi-stationary run the law π of p among living faces satisfies πK = (1 − 1/τ)π on p ≥ 1, so this chain has the
+face's lifetime at its own size by construction (13.6300 against 13.6309; at 30 cells 6.636 against 6.797, because
+faces of so small a hull die together and a restart removes low faces without counting them). There is no closure
+test at one size; what is tested is (a) Gaussian steps, (b) the scaling in A, (c) the ruin probabilities, which are
+not identities.
+
+| face | ln τ | ρ, s² (living) | x* | g, w, 2(g−1)/w (0.08 ≤ x ≤ 0.25) | Σθ(p)/A | V (Gaussian) | Gaussian chain | tangent λρ − λ²s²/2 |
+|---|---|---|---|---|---|---|---|---|
+| hull 30 | 6.636 | 0.4495, 0.519 | 0.509 | 1.130, 0.574, 0.451 | 0.164 | 0.156 | 6.725 | 0.147 |
+| hull 45 | 9.801 | 0.4801, 0.460 | 0.517 | 1.186, 0.722, 0.516 | 0.1945 | 0.185 | 9.886 | 0.186 |
+| hull 63 | 13.630 | 0.4961, 0.436 | 0.522 | 1.196, 0.737, 0.531 | 0.2086 | 0.197 | 13.640 | 0.201 |
+| wrapped 48, (4,0),(0,4) | 9.922 | 0.5152, 0.415 | 0.547 | 1.197, 0.960, 0.410 | 0.214 | 0.170 | 9.671 | |
+| wrapped 63, (1,4),(0,21) | 13.162 | 0.5172, 0.388 | 0.541 | 1.216, 0.943, 0.457 | 0.217 | 0.186 | 12.941 | |
+
+`python3 research/blast/price/fw.py tab 7 9 11 w48 w63`, `… theta …`, `… quasi …`, `… gauss 11 63`. (Tangent column:
+λ = mean of 2(m−x)/v over 0.10 ≤ x ≤ 0.25, ρ and s² of the living law.) The Gaussian chain is poor on wrapped faces
+(−0.25, −0.22): their route has one large non-Gaussian step, the crash.
+
+θ(x) (root of E[exp(−θ(p' − p)) | p = xA] = 1, measured rows):
+
+| x | 0.06 | 0.10 | 0.15 | 0.20 | 0.25 | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| hull 30 | 0.225 | 0.390 | 0.495 | 0.454 | 0.431 | 0.421 | 0.384 | 0.317 | 0.199 | 0.036 |
+| hull 45 | 0.426 | 0.553 | 0.549 | 0.519 | 0.486 | 0.454 | 0.407 | 0.329 | 0.213 | 0.061 |
+| hull 63 | 0.554 | 0.584 | 0.566 | 0.534 | 0.499 | 0.463 | 0.411 | 0.332 | 0.223 | 0.078 |
+| hull 84 (living rows) | | | 0.558 | 0.539 | 0.508 | 0.465 | 0.411 | 0.333 | 0.228 | 0.088 |
+| wrapped 63 | 0.383 | 0.469 | 0.476 | 0.468 | 0.477 | 0.514 | 0.533 | 0.500 | 0.400 | 0.224 |
+
+The thin wrapped face is noisier (w = 0.94 against 0.74) and so cheaper to ruin (0.47 against 0.55–0.58 per cell);
+near the living state it is pulled back harder. Small numbers are the same at equal POPULATION on 45 and 63 cells
+(E[p'|p] within 2%, P(0|p) within 4% for p ≤ 5: P(0|1) = 0.386, 0.373; θ(1) = 0, θ(2) = 0.33–0.34): a face of one
+cell has one cell next generation on average.
+
+## Predictions and their scores (anchors: 18.141 ± 0.005 at 84 cells, 23.3392 ± 0.0099 at 108)
+
+| rule (no lifetime of the target enters) | 84 cells | 108 cells | committed before? |
+|---|---|---|---|
+| ln τ ∝ A from 63 cells (baseline, no theory) | 18.175 | 23.367 | known |
+| measured 63-cell kernel, Cramér-scaled (`scale 11 84 108`) | 17.420 | 21.884 | block 1 |
+| second-order kernel K(p''|p,p'), scaled (`scale2 11 84`) | 17.830 | | block 1 |
+| Gaussian chain, 63-cell functions (`gauss 11 84 108`) | 17.746 | 22.448 | block 3 (as "collapse") |
+| H: target's living rows above x_c, 63-cell functions below at equal density | 17.783 | see below | block 3 |
+| H': the same, 63-cell functions rescaled at x_c | 17.805 | | block 3 |
+| H2: thin rows at equal population | 17.944 | | post hoc at 84 |
+| H4: p ≤ 5 at equal population, 6 ≤ p < p_c at equal density | 17.981 | see below | post hoc at 84; block 5 for 108 |
+| H5: as H4 with measured rows, not Gaussian | 17.905 | see below | post hoc at 84; block 6 for 108 |
+
+`python3 research/blast/price/fw.py hybrid 11 13 15 17`. Calibrations of H5 one size up: 30 → 45: −0.17; 45 → 63: −0.16;
+63 → 84: −0.24. The deficit is the thin rows: at equal p they keep rising with the face (table printed by the
+snippet in `PREDICTIONS.md` block 5: θ(8) = 0.427, 0.530, 0.578 at 30, 45, 63 cells; θ(11) = 0.367, 0.489, 0.549, 0.554
+at 30, 45, 63, 84), and ffs's independent q(13) at 84 cells is 11–20% below mine at 63 (ln: 0.11–0.22).
+
+## Two routes (`fw.py routes …`, `boom …`, `hroutes …`)
+
+Cost of a path = Σ over its steps of ln K(mode|p) − ln K(p'|p), plus ln π(mode) − ln π(start): what each step costs
+against the most likely step of its row. FADE: start at the living mean, never above 0.6 A. BOOM: start at ≥ f·A.
+
+| face | ln τ | FADE | BOOM ≥ 0.70 A = start + bust + rest | ln τ − cheapest |
+|---|---|---|---|---|
+| hull 30 | 6.636 | 5.889 | 8.030 = 2.05 + 0.22 + 5.76 | 0.75 |
+| hull 45 | 9.801 | 8.757 | 11.759 = 2.93 + 0.38 + 8.45 | 1.04 |
+| hull 63 | 13.630 | 12.722 | 16.477 = 3.88 + 0.83 + 11.77 | 0.91 |
+| hull 84 (H5 kernel) | 17.905 | 17.178 | 21.230 = 4.31 + 1.55 + 15.37 | 0.73 |
+| wrapped 48 | 9.922 | 9.651 | 9.155 = 3.02 + 1.36 + 4.77 | 0.77 |
+| wrapped 63 | 13.162 | 12.836 | 12.766 = 3.50 + 1.89 + 7.39 | 0.40 (two routes) |
+
+Bust map E[p'|p]/A at p = 0.60, 0.65, 0.70, 0.75, 0.79, 0.86 A: hull 63: 0.540, 0.535, 0.519, 0.493, 0.458, 0.400;
+wrapped 63: 0.520, 0.482, 0.427, 0.361, 0.286, 0.186. Being over-full costs the same on both (−ln π/π_max at 0.75 A:
+5.27 hull, 4.87 wrapped). Three generations before its death a wrapped face of 63 cells was at ≥ 0.7 A in 8.8% of
+deaths, a hull face in 0.13%. Forbidding p ≥ 0.70 A in the chain (the face is removed, not killed) changes ln τ by
++0.27 (wrapped 63), +0.39 (wrapped 48), −0.04 (hull 63), −0.10 (hull 45): at least a quarter to a third of the
+wrapped deaths pass through a face that full; none of the hull's. (The test also removes healthy faces, which is
+the −0.04 and −0.10; so the shares are lower bounds.) On the wrapped face the falls themselves start from booms:
+falls from ≥ the mean to ≤ 0.30 A in one generation start at 42.4 of 63 on the wrapped face, at 34.5 on the hull.
+The hull's BOOM − FADE is 2.14, 3.00, 3.76, 4.05 at k = 4 … 7 = 0.7 k − 0.0104 A to ± 0.4 (0.0104 = the boom route's
+advantage per cell on the wrapped 48-cell face; on the wrapped 63-cell face it is only 0.0011, so the crossing point
+k ≈ 44 is soft: anywhere from 600 cells to never) **[conjectured]**.
+
+## The brief's questions
+
+- *The law after a fall, as a function of A* **[measured]** (`fw.py tab`, "falls"): fall = p_t ≥ living mean, p_{t+1} ≤ 0.305 A.
+  Rate per generation 8.1 × 10⁻³, 4.7 × 10⁻³, 9.9 × 10⁻⁴ (30, 45, 63); populations in units of A: 0.570 → 0.279 →
+  0.261 → 0.295 (30); 0.552 → 0.293 → 0.298 → 0.340 (45); 0.548 → 0.287 → 0.300 → 0.344 (63); s.d. of p_{t+2}, p_{t+3}:
+  0.478, 0.69 √A; 0.489, 0.69; 0.479, 0.688. So: a sum of nearly independent per-cell terms (variance ∝ A, Gaussian);
+  no second multiplicative crash and no front; then slow multiplicative regrowth whose ruin is the death.
+- *Which per-cell quantity sets the tail*: g − 1 and w of the thin face (regrowth per live cell and its variance), through
+  λ = 2(g − 1)/w. The rim enters through them (both rise with the face) and through the bust map.
+- *The tangent estimate*: it is this formula with θ(x) replaced by min(λ, (ρ − x)/s²); with λ := the plateau of θ it
+  gives V to 0.004–0.008 (table). It cannot give gump's slope for the same reason V cannot (item 3). With the hull's
+  own ρ it has the wrong sign for hull against wrapped (the hull face holds 1.3 fewer cells at 63 and lives longer).
+- *The sweep price on tubes* **[proved for the form, not measured on gump]**: if a tube's population moves by its two
+  fronts (increments of p independent of p: mean 2uρG, variance 2Dρ²G² per generation, G cells per unit length), the
+  root is θ = 2u/(DρG) per cell at every p, and Σ_p θ = length × 2u/D = length × the Cramér–Lundberg root of the
+  front (its diffusion form). So the formula contains the sweep price as the case "increments independent of p" and
+  the thin-face price as the case "increments proportional to p". On hull and wide wrapped faces Var[p'|p] ∝ p
+  (w = v/x changes by 25% from x = 0.08 to 0.45 while x changes sixfold): the thin face multiplies, it has no front.
+
+## Scores of `PREDICTIONS.md` (39 items; the block headers' clock times run 1–2 minutes ahead of the commits)
+
+Block 1: 1 false (17.42), 2 false (21.88), 3 false (0.186), 4 false (12.73 at 63; 8.64 at 45), 5 false, 6 void (the
+cost as I defined it, −ln K, is dominated by normalisation: 0.44 A; relative to the mode it is 0.2019 A at 63 cells,
+within 0.015 and BELOW ln τ / A, so the second clause is false too), 7 false as defined (creeping path of 15 steps),
+8 true (17.83 against 17.42), 9 true (13.640), 10 false for 30 cells (k = 5, 6: 27%, 43%), true for 45 against 63,
+11 true (0.4705, 0.5008; tangent below by 0.043, 0.023). Block 2: 12 true (0.2086; "within 0.01"), 13 false
+(0.1945, 0.2086), second clause true, 14 false (1.05 and 0.49), 15 true at 0.25 (18.01), false at 0.10, 16 false
+(0.548), second clause true, 17: plateau lower on the wrapped face true (0.471 against 0.548); c_wrapped63 < c_hull63
+false (Σθ/A 0.2174 against 0.2086); third clause false. Block 3: 18 true (+0.010), 19 false (−0.36), 20–21 see below,
+22 true at 84, 23 true. Block 4: 24 false (V = 0.186; within 0.020 false too: 0.023), 25 false (0.170, 0.186),
+26 true (0.1971), 27 true (0.4652 against 0.4632, 0.3334 against 0.3317; within 3% true), 28 true (0.186 < 0.197).
+Block 7: 35 true, true (0.2026), false (0.0011), 36 false (+0.158 at 0.75 A; +0.273 at 0.70 A).
+Blocks 5–7 at 108 and 135 cells: see "108 and 135 cells" below.
+
+## What a referee should re-measure first
+
+1. The bust map of hull and wrapped faces at equal area (E[p'|p] for p = 0.7–0.85 A) with an independent stepper: it
+   is the whole of item 4 and needs only living-state runs (minutes).
+2. g(p), w(p) of thin faces at equal p on 45, 63, 84 cells with independent seeds: the drift that the formula does
+   not derive. At 84 cells rows p < 11 need deaths (use the `ffs` stores).
+3. The route costs with another definition of a step's cost (I used "relative to the row's mode"; the wrapped 63-cell
+   face has the two routes within 0.07, so which is cheaper there is not established).
+4. `fw.py hybrid` rules H4, H5 from a second pair of seeds (every row here is one seed).
+
+## Not checked
+
+- Every histogram is ONE seed (7001, 9001, 11001, 13001, 15001, 17001; 48001, 63001, 84001); no error bars on m, v,
+  θ, V or the route costs. Statistical errors of θ in rows with < 10⁵ counts (p ≤ 6 at 63 cells) are a few per cent.
+- `validate_ffsw.py` was still running its skin-chain checks (not used here) when I read it: the gump lines for
+  both slabs and their negative controls had passed; I did not see its final `VALIDATION PASSED` line.
+- The population alone is not exactly Markov: a face that has just fallen 6 cells to p = 5 has 4.8 cells next
+  generation, one that stood at 5 has 6.4 (45 cells). The second-order chain was used once (17.83 at 84 cells).
+- The route costs are costs of single paths; the "+C" (0.4–1.05) is not derived. Whether C is constant beyond 84
+  cells is not known; the Gaussian chain's straight line was computed for fixed functions only.
+- Layers beneath the face do not appear: m and v are averages over them in the quasi-stationary state. Nothing here
+  says how a coin layer changes m, v (the `four` agent's coupling) or why the rim rows do not crash (counting
+  neighbours suggests: a rim cell has fewer than 6 in-layer neighbours and is rarely overcrowded; not measured).
+- Tubes of gump: no death was observed here; the reduction to the sweep price is algebra, not a measurement.
+- The crossover size of the hull's two routes; the 135-cell forecast.
+- 30-cell faces: p = 3 is often a frozen cube (three face cells of a still life), visible in its rows (v(0.1) = 0.027).
+
+## Reproduce
+
+```sh
+python3 research/blast/price/validate_nzd.py 1200; python3 research/blast/price/validate_ffsw.py 1000 1,4,21 4,0,4:1
+sh research/blast/price/run_hull.sh; sh research/blast/price/run_wrap.sh; sh research/blast/price/run_big.sh   # 45 min, one core
+F="python3 research/blast/price/fw.py"; $F tab 7 9 11 w48 w63; $F theta 7 9 11 13 w63; $F quasi 7 9 11 w48 w63
+$F gauss 11 63 84 108; $F scale 11 84 108; $F scale2 11 84; $F hybrid 11 13 15 17; $F ruin 9 11 w63
+$F routes 7 9 11 w48 w63; $F boom 9 11 w48 w63; $F hroutes 11 13 15 17; $F mv 11 13      # all run from data/ alone
+```
