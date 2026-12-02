@@ -115,7 +115,8 @@ theorem cfg_layer (K : Skin) (hR : ℤ → Bool) (q : Pt) :
       ((decide (K.red q ∈ K.real) && hR (d111.dot (K.red q))) || decide (K.red q ∈ K.coin)) := by
   have e1 : layerState K hR = bits (fun i => (fun p => hR (d111.dot p)) (K.real.getD i ⟨0, 0, 0⟩)) K.real.length :=
     rfl
-  rw [cfg, e1, on_bits, allHeads, show K.M = K.coin.length from rfl, on_all]
+  show (on K.real (layerState K hR) (K.red q) || on K.coin (allHeads K) (K.red q)) = _
+  rw [e1, on_bits, allHeads, show K.M = K.coin.length from rfl, on_all]
 
 /-- The cells of a skin whose live cells, in x, avoid the layers S (a set of levels d111·p). -/
 def LayersDead (K : Skin) (S : ℤ → Prop) (x : ℕ) : Prop :=

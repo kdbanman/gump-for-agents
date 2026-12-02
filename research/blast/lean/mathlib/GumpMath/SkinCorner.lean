@@ -206,7 +206,6 @@ theorem vcube_keeps (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) {p : Pt} (hp : p �
       obtain ⟨j, hj, hm⟩ := mem_real4.mp hp
       rw [hLayer_dot hm]; omega)
     rw [h1, h2]
-    simp only [rule, Bool.false_eq_true, ite_false, Nat.zero_add]
     have : h ≤ 3 := le_trans hh h3
     interval_cases h <;> rfl
   · -- p is the cube or next to it: its frame point lies in the box
@@ -243,7 +242,7 @@ theorem vcube_keeps (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) {p : Pt} (hp : p �
       rw [idSym_act, ← hpu] at this
       rw [this]
       unfold count
-      exact List.countP_congr fun q _ => by rw [idSym_act, vcube_shift]
+      exact List.countP_congr fun q _ => by simp only [idSym_act, vcube_shift]
     have hcoins : (nbrs p).countP (ofHull R 4).isCoin = (nbrs u).countP mcoin := by
       have hev : (vtx R).even := ⟨rfl, rfl, by show ((R : ℤ) - 1) % 2 = 0; omega⟩
       have := count_act idSym hev (ofHull R 4).isCoin huc
@@ -252,7 +251,7 @@ theorem vcube_keeps (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) {p : Pt} (hp : p �
       rw [this]
       apply List.countP_congr
       intro q hq
-      rw [idSym_act]
+      simp only [idSym_act]
       obtain ⟨o, ho, rfl⟩ := List.mem_map.mp hq
       have hob := offsets_le_two _ o ho
       rw [coin_frame R hR _ (by simp; omega)]
@@ -274,7 +273,9 @@ theorem vcube_fixed (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) (ω : ℕ) :
     intro q
     have e1 : bits (fun i => vcube R ((ofHull R 4).cell i)) (ofHull R 4).A =
         bits (fun i => vcube R ((ofHull R 4).real.getD i ⟨0, 0, 0⟩)) (ofHull R 4).real.length := rfl
-    rw [cfg, e1, on_bits, show (ofHull R 4).red q = q from rfl]
+    show (on (ofHull R 4).real (bits (fun i => vcube R ((ofHull R 4).cell i)) (ofHull R 4).A)
+      ((ofHull R 4).red q) || on (ofHull R 4).coin ω ((ofHull R 4).red q)) = _
+    rw [e1, on_bits, show (ofHull R 4).red q = q from rfl]
     cases hv : vcube R q
     · simp
     · simp [vcube_real R (by omega) hv]
@@ -290,10 +291,13 @@ theorem vcube_fixed (R : ℕ) (hR : R % 2 = 1) (h7 : 7 ≤ R) (ω : ℕ) :
       have hc := (isCoin_iff _ p).mp ((ofHull R 4).isCoin_of_on hon)
       obtain ⟨j, hj, hm⟩ := mem_real4.mp hp
       rcases coin_dot hc with e | e <;> rw [hLayer_dot hm] at e <;> omega
+  have hfun : (ofHull R 4).cfg (bits (fun i => vcube R ((ofHull R 4).cell i)) (ofHull R 4).A) ω =
+      fun q => vcube R q || on (ofHull R 4).coin ω q := funext hcfg
   have hcount : count ((ofHull R 4).cfg (bits (fun i => vcube R ((ofHull R 4).cell i)) (ofHull R 4).A) ω) p =
       count (vcube R) p + (nbrs p).countP (on (ofHull R 4).coin ω) := by
+    rw [hfun]
     unfold count
-    rw [List.countP_congr (fun q _ => by rw [hcfg q]), countP_or (fun q _ => hdisj q)]
+    exact countP_or (fun q _ => hdisj q)
   have hle : (nbrs p).countP (on (ofHull R 4).coin ω) ≤ (nbrs p).countP (ofHull R 4).isCoin :=
     List.countP_mono_left fun q _ hq => (ofHull R 4).isCoin_of_on hq
   have hstill := congrFun (vcube_still R hR) p
