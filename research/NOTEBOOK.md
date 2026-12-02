@@ -4314,3 +4314,41 @@ that account and did not recompute it from the rows.
   pushed first (block 11), about 48 hours from 2026-11-20.
 - **Not checked by the lead:** any of these numbers from the rows; the CPU run's final value (it ended about 19:30
   UTC on 2026-11-20). The site and the overview page (Version 19) still show the drop as found.
+
+
+## 2026-12-02: the long tubes, final rows from the card before it was stopped: the gentle fall stands, nothing sharper does, and seeds on tubes of 120 cells and more scatter more than counting allows on both codes
+
+Closes the entry of 2026-11-20. Source: the card session's account, `research/gpu-local/README.md` ("Chain 4",
+last block) and `research/gpu-local/PREDICTIONS.md` (blocks 11 to 13) on `origin/claude/gpu-local-1080` at 1866740
+(2026-11-21; both its chains were stopped that day at the owner's request). Read by the lead, not recomputed from
+the rows (the runs' json files are not in git).
+
+- **[measured; two codes at 108 and 120 cells] The 12-tube family** (a = 1, loop² 12):
+
+  | cells | card (GPU) | second code `fr.c` (CPU) |
+  |---|---|---|
+  | 108 | 22.1599 ± 0.0086 | 22.1565 ± 0.0153 (4,259 deaths) |
+  | 120 | 24.5291 ± 0.0120 (sixteen seeds, 6,893 deaths) | 24.597 ± 0.037 (0.068 ± 0.039 above, 1.7 errors) |
+  | 126 | 25.7691 ± 0.0303 (nine seeds) | none |
+  | 132 | 26.9057 ± 0.0584 (eight seeds, 293 deaths) | none |
+
+  The card's first eight seeds at 120 cells (24.5086 ± 0.0169) were a low draw of about 1.7 errors; its next eight
+  read 24.550 ± 0.017. The codes agree at 108 cells, so no difference between them grows with the face.
+- **[measured] The price per cell falls gently with length.** Chords: 0.2023 ± 0.0004 (84 to 96 cells), 0.2013 ±
+  0.0008 (96 to 108), 0.1974 ± 0.0012 (108 to 120), 0.207 ± 0.005 (120 to 126), 0.189 ± 0.011 (126 to 132); 0.1978
+  ± 0.0025 from 108 to 132. The straight line through 84, 96 and 108 cells is 0.060 ± 0.016, 0.032 ± 0.033 and
+  0.107 ± 0.060 above the three long tubes. Nothing sharper than that is supported.
+- **[measured; not understood] Over-dispersion between runs.** χ² of the seeds about their mean: the card 27.9 on
+  15 at 120 cells, 21.4 on 8 at 126, 12.0 on 7 at 132; `fr.c` 17.6 on 11 at 120 and 18.7 on 11 at 108; together
+  97.6 on 52 (p about 10⁻⁴). Faces up to 108 cells on the card do not show it (10.0 on 7, 6.8 on 7, 6.0 on 9).
+  Deaths are not bunched in time within a run. Replicas that restart independently at each death cannot scatter
+  more than counting, so either a run's replicas are not independent or something set per run persists through it.
+  Until understood, errors on tubes of 120 cells and more should be read as about 1.4 times larger. What would
+  tell is in `research/GPU-QUEUE.md` (note of 2026-11-20): quarters of each run, standing populations of high and
+  low seeds, and what the protocol keeps across a death.
+- **The lead's forecasts W14 to W16** (`research/wrap/PREDICTIONS.md`, frozen 2026-11-18 on the low 120-cell
+  value): W14 (126 cells within 0.05 of 25.705) **missed, high** by 0.064; W15 (132 cells within 0.07 of 26.88)
+  **held** (+0.026); W16 (both more than 0.04 below the straight line) **missed** (126 cells is 0.032 ± 0.033 below
+  it); "if W14 fails, it fails low" **missed**. One of four: the forecasts leaned on a low draw.
+- **Not checked:** any number here from the rows; no second code at 126 or 132 cells; the two runs that were
+  stopped (seven more 126-cell seeds; the second code at 120 cells) are described in the card's `AGENT.md`.

@@ -139,7 +139,9 @@ how sure we are, and what would settle it. Remove an item when it is settled (an
    as often at 84 cells (its halves crash apart twice as often): the other session's fit for the tube's price
    failed at 120 cells (2026-11-20: withdrawn for now; the card's 120-cell value is not reproduced by the second
    code, which sits on the straight line and inside that fit's forecasts; and seeds at 120 and 126 cells scatter
-   more than counting allows, which is not understood: notebook 2026-11-20); (r) why fresh coins under a hull face lengthen its life: directly under it they nearly
+   more than counting allows, which is not understood: notebook 2026-11-20; final rows, notebook 2026-12-02: a
+   gentle fall of the tube's price, 0.1978 ± 0.0025 from 108 to 132 cells, and the scatter between runs confirmed
+   on both codes at p about 10⁻⁴, still unexplained); (r) why fresh coins under a hull face lengthen its life: directly under it they nearly
    double it, the first two layers carry five sixths of the effect, six layers down nothing is left (CLAIMS X4, X5,
    X7; notebook 2026-11-18 and 2026-11-19, noisy hull). The control is not run: coins at the density of the layer
    they replace. A sampler for faces beyond brute force exists, is exact at 45, 63 and 84 cells, and its error at
