@@ -7,8 +7,9 @@ Object: the one-layer dice surrogate S (ρ1 = 0.44, ρ2 = 0.42, and in the secon
 **The target theorem is not proved.** `PROOF.md` holds a complete proof of its reduction to one finite
 statement S(u, T, H, ε), an unconditional logarithmic bound, and the evidence for S; the referee `ref-b2`
 (`../ref-b2/REVIEW.md`) found Theorem B, Lemma A, Claims 1–2, Theorem R, Lemma P and the Corollary correct as
-stated. `PROOF2.md` (second part) shows that **no coin density lets an exactly solvable block (12 or 18 cells)
-satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9** (Theorem B*, not refereed).
+stated. `PROOF2.md` (second part) shows that **no coin density lets an exactly solvable block (12 or 18 cells,
+tubes (1,1) and (1,0)) satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9** (Theorem B*,
+found correct by the referee) and, with a computer certificate, to **0.135** (Theorem B**, not refereed).
 
 ## Second part (`PROOF2.md`; results 7–12)
 
@@ -18,7 +19,7 @@ satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9*
    T ≤ 24–30 on four rows); min 0.328 at (0.1, 0.6), T = 1; for T ≥ 2 min 0.497 at (0.5, 0.5). At gump's
    densities 0.442. The least ε for which ANY good set exists exceeds 0.8 at the three best (density, T).
    `python3 game2.py scan 4 1 Tmax ρ1s ρ2s` (`data/scan12_K1.txt`); `python3 game18.py star 4 1 T lo hi 6 ρ1 ρ2`
-   (`data/star.txt`). Girth-one tube (1,0): min nec 0.420 (`data/scan12_K0.txt`, ρ1 ≥ 0.7 only).
+   (`data/star.txt`). Girth-one tube (1,0): min nec 0.419 (`data/scan12_K0.txt`, the whole grid).
 8. **[computed, float64] 18-cell blocks (u = 3) fail too:** nec ≥ 0.218 at four densities ((0.6, 0.5): 0.233 at
    T = 4; gump's: 0.281), and no good set exists at ε = 0.7 ((0.6, 0.5), T = 4) or ε = 0.8 (gump's, T = 2).
    From the best 18-cell state the optimal outside empties a half within 4 generations with probability 0.115.
@@ -29,7 +30,9 @@ satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9*
 8a. **[computed, float64] The girth-one tube (1,0) fails too, less badly:** nec ≥ 0.419 at 12 cells (all densities
    of the grid), ≥ 0.184 at 18 cells (121 densities; min at (0.6, 0.7), T = 8); ε*(3, T) at (0.6, 0.7) = 0.739,
    0.594, 0.525, 0.492, 0.497, 0.507, 0.521 at T = 6, 8, 11, 14, 18, 24, 32. `python3 game18.py scan 6 0 16 …`
-   (`data/scan18_K0.txt`), `python3 game18.py star 6 0 14 0.1 0.9 7 0.6 0.7` (`data/star18_K0.txt`).
+   (`data/scan18_K0.txt`), `python3 game18.py star 6 0 14 0.1 0.9 7 0.6 0.7` (`data/star18_K0.txt`). What binds
+   (`data/diag18_K0.txt`): a lone live cell at the outer end of a half whose partner is empty (failure 0.49):
+   deleting such states from H makes the deletion empty H, so every good set must contain states that die.
 9. **[proved] Lemma M:** good sets are closed under union; the largest one is found by deletion; nec ≤ ε*. So
    "a wider good set" cannot help, and the negative answers above hold for every H.
 10. **[proved; checked exactly on small rings] Theorem B*:** Theorem B with the eroded-set constraint kept in the
