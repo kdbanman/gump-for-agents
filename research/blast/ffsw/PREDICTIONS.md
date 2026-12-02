@@ -262,3 +262,8 @@ against the 12.64 seen.
 Record of this session (blocks 7–21 and the predecessor's items it scored): about 50 statements true, 14 false, forecast 19
 void. The misses that mattered: I expected the fate to be sealed early (16), the exact committor's cap to fall with
 the face (26), and the first 96-cell row's excess to vanish on rerun (32, partly).
+
+## Block 22 (10:20 UTC; a fourth L-test batch at 84 cells, seeds 27 (L = 4) and 28 (L = 5), read at 10:55 whatever its length)
+
+43. Pooled with the 36 replications each: four layers minus gump in [+0.07, +0.14]: **70%**; four minus five above
+    +0.073 (the 63-cell difference) by more than one error: **50%**.
