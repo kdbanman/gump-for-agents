@@ -1,10 +1,48 @@
-# research/blast/price: where the hull face's constant comes from (agent `price`, 2026-12-02, 05:48–07:45 UTC)
+# research/blast/price: where the hull face's constant comes from (agent `price` 05:48–06:37 UTC; successor 06:38–11:05 UTC, 2026-12-02)
 
-Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (7 blocks, each committed before
-its numbers) and their scores: `PREDICTIONS.md`. Bulk output: `research/scratch/blast/price/`; what the analysis needs
-is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`), so `fw.py` runs from the repository alone.
+Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (11 blocks, each committed before
+its numbers) and their scores: `PREDICTIONS.md`, scores also below. Bulk output: `research/scratch/blast/price/`; what
+the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`, `pkr_*.txt`), so
+`fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
+follows ("The predecessor's account"), its numbers unchanged.
 
-## In brief
+## In brief (successor; state at 07:05 UTC, wrapped rows pending)
+
+1. **The formula.** A face's lifetime is that of its population chain: ln τ(A) = −ln Σ_p π(p) K_A(0|p), K_A(p'|p)
+   the face's one-generation law (pair histogram), π its quasi-stationary law (exact at the face's own size by
+   construction, `fw.py` header). In Cramér–Lundberg form ln τ ≈ Σ_p θ_A(p) + C, θ_A(p) the root of
+   E[e^(−θ(p'−p)) | p] = 1. The price per cell of a law, **V(K) := the slope in A of ln τ of the chain whose law is K
+   held fixed** (rows Cramér-scaled at equal density; `fx.py` rule P with no own rows). **Rule P** (`fx.py`, frozen in
+   block 10 before any of its values): the target's own living-state rows (p ≥ p_c, a run with no deaths needed), the
+   next smaller face's rows at equal density (branching scaling, base row ≥ 6) for 6 ≤ p < p_c, the 63-cell rows at
+   equal population for p ≤ 5. No lifetime of the target enters.
+2. **Predictions and scores [measured].** P84 (from 63 cells) = **17.974** (gump 18.141 ± 0.005: −0.167); P108 (from
+   the 84-cell long run) = **23.091** (gump 23.3392 ± 0.0099: −0.248); **slope (P108 − P84)/24 = 0.2132 against gump's
+   0.2166: within 0.01 (forecast 40%, true; off by −0.0034)**. Both sizes from 63 cells: 22.879 (−0.460), slope
+   0.2044 (false). Calibrations seen before freezing: 45 → 63 −0.12, 30 → 45 −0.16. Every step of the rule is short
+   by 0.12–0.25: the deficit is the drift of the law over one size step, measured, not derived (item 3).
+3. **Where the size dependence sits [measured].** At equal density θ(x) has converged by 63 cells for x ≥ 0.2 (63 →
+   84 → 108 within ± 0.005; the ramp part Σ_{x≥0.25} θ/A = 0.089, 0.0914, 0.091, 0.091 at 63, 84, 108, 135). The thin
+   rows still rise: +0.03 per row (45 → 63, x = 0.10–0.16), **+0.014 (63 → 84, x = 0.07–0.12, the long run; forecast
+   51 true at 0.01)**; rows p ≤ 5 rise too (q(5) = 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84 in `pk`'s counts).
+   Thin part Σ_{x<0.25} θ/A = 0.085, 0.112, 0.119, 0.1244 at 30, 45, 63, 84 (forecast 42 true).
+4. **The price of a face's law, and the two prices of the hull [measured on the chain; limit conjectured].** V of the
+   law of the hull face of 45, 63, 84 cells: 0.205, 0.210, 0.213 (slopes at 108 → 135 cells; `fx.py vee`). Gump's
+   slope between two sizes = V + the drift of the law: 63 → 84: 0.2061 (63-cell law fixed) + 0.0086 = 0.2147; 84 → 108:
+   0.2125 + 0.0041 = 0.2166. The drift shrinks by a factor 0.4–0.5 per size step; extrapolated geometrically the law
+   of an infinite hull face is worth about 0.219 per cell, and gump's own slopes (0.2119, 0.2147, 0.2166) extrapolate
+   the same way to 0.2206 **[conjectured: three points]**. Forecast for a 135-cell measurement (the 135-cell chain with
+   the drift continued geometrically): **29.19 ± 0.06**.
+5. **Rimmed against wrapped [measured at 63 cells].** At equal area the two laws are worth nearly the same per cell:
+   V = 0.206–0.210 (hull 63) and 0.201–0.207 (wrapped (1,4),(0,21)); the wrapped face of 48 cells (loops² 16) 0.19.
+   The hull's larger slope is the drift of its thin rows, and the drift is the rim leaving the thin face (`pkr.c`):
+   next-generation cells per live rim cell 1.007, 1.015, 1.022, per live inner cell 1.327, 1.326, 1.346 at 30, 45, 63
+   cells (size-independent to 0.02; forecasts 43, 44 true); the rim's share of a thin face's live cells (p = 8) 0.613,
+   0.527, 0.483 (forecast 45 true), 0.88–0.92 of its share of the cells; the mixture gives g(8) at 84 cells = 1.218,
+   measured 1.2155 (forecast 41 true). Whether a wrapped face's law drifts too: pending (`xR84`, `wR108`).
+6. **The tangent estimate and the sweep price are two cases of the same formula** (section "Relations").
+
+## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
 
 1. **[measured] A face's lifetime is the lifetime of a one-dimensional chain: its population p alone.** One
    generation of p given p is a Gaussian step (45 cells: skewness within ±0.12 in every row, share below −3 s.d.

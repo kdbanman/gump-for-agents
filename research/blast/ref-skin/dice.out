@@ -1,3 +1,4 @@
 ('torus', 1, 0, 1): skin ln tau 0.91051637933, dice ln tau 1.39171779818, largest row total variation 0.1735
 ('hull', 1, 1): skin ln tau 0.59911145813, dice ln tau 0.36098974196, largest row total variation 0.2458
 ('torus', 1, 0, 2): skin ln tau 2.32136864047, dice ln tau 2.39461572523, largest row total variation 0.2154
+('torus', 1, 1, 2): skin ln tau 2.32136864047, dice ln tau 2.39461572523, largest row total variation 0.2154
