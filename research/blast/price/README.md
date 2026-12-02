@@ -141,8 +141,9 @@ same kind; `fx.py roots`, `ramp`, `vee`). Hull: `f13` (two seeds, 6,000,000 gene
 
 The hull's root falls steadily from the thin face to the living state (a multiplying thin face that crowds
 gradually); the wrapped and tube roots are flat at 0.47–0.52 up to x ≈ 0.35 and fall late (they multiply freely and
-crash). Σθ/A ranks wrapped ≥ hull ≥ tube; V (after the finite-step loss, 0.004 hull, 0.0095 wrapped: the crash is one
-big step, 0.0034 tube) ranks hull > tube > wrapped; the lifetimes' slopes rank hull > wrapped > tube. Only the hull's
+crash). Σθ/A ranks wrapped ≥ hull ≥ tube; V (after the finite-step loss of item 2's accounting, `fx.py account`:
+0.0167 hull, 0.0222 wrapped — its crash is one big step —, 0.0238 tube) ranks hull > tube > wrapped; the lifetimes'
+slopes rank hull > wrapped > tube. Only the hull's
 order is the same in all three: on the wrapped faces and the tube the law of one size does not carry to the next
 (item 5; "Relations").
 
