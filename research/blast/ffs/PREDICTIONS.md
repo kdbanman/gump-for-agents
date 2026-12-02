@@ -76,3 +76,12 @@ of a death at 63 cells cross the first level by a one-generation fall from a sli
     half of -ln P(fall at exactly step 4 | typical state): **60%** (the trigger is mostly pattern or state, not drift).
 25. For DEATHS at 45 cells (coins over the last 20 generations): the product part of the death-conditioned coin law,
     divided by A, lies within a factor 2 of 0.217: **35%**.
+
+## Block 5, 2026-12-02 06:05 UTC (before the first look at the 84- and 108-cell fall anatomy, `runC.sh`)
+
+Seen: at 45 and 63 cells the coins before falls and deaths are ordinary and the warning is in the state (README).
+26. Falls to <= 23 of 84 and <= 29 of 108 cells: every depth-and-lag coin excess within 3.5 s.e. and D_prod (6 lags)
+    below 0.002 nats at both sizes: **85%**.
+27. The fall's coins on independent states: enrichment over fresh coins in [0.7, 1.5] at both sizes (k = 3, 4, 5): **85%**.
+28. Own state 4 generations back, fresh coins: mean probability of the fall at exactly step 4 at least 0.10 at both
+    sizes (63 cells: 0.18): **70%**; and it falls with size (0.26, 0.18, then lower): **60%**.
