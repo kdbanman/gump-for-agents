@@ -19,3 +19,4 @@
   gen 95000: deaths 4875, exposure 193172042, 310s
   gen 100000: deaths 5146, exposure 203357995, 328s
   gen 105000: deaths 5397, exposure 213547591, 346s
+  gen 110000: deaths 5631, exposure 223740708, 364s
