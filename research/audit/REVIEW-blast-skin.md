@@ -396,8 +396,8 @@ at the same size with coins under one face.
 
 - Faces above 84 cells. Column A at d = 5 on the 84-cell hull (the eight-face rows were run instead: eight times
   the deaths). The F rows at 84 cells. The bias shifts at 63 and 84 cells.
-- **Why the 84-cell coin rows at five and six layers still sit above gump, if they do.** Not looked at: what the centre of the gump hull
-  does before a death; a single coin cell; coins with memory; a second binary for the coin rows at this size (the
+- **Why the 84-cell coin rows at five and six layers still sit above gump, if they do.** Not looked at: what the
+  centre of the gump hull does before a death; a single coin cell; coins with memory; a second binary for the coin rows at this size (the
   coin chain is validated bit for bit at 84 cells for 120 to 300 generations, and the life bookkeeping by recount
   at 45 cells only).
 - Whether the excess at four layers keeps growing beyond 84 cells.
@@ -406,8 +406,10 @@ at the same size with coins under one face.
   their excursion statistics on the wrapped face; their `slab.c` was read only for its protocol and never run.
 - Their other rows (the 0.385 coincidence, the 84-cell row on coins alone, clustering): not touched.
 - `nzd.c` and `rd.c` were not read beyond `nzd.c`'s header comment and not run; the agreement is of numbers.
-- The settled-hull guard cannot see a frozen face whose period divides neither 840 nor 792 (13, 16, 17, …); no row
-  shows the deficit of deaths at old ages that such hulls would leave.
+- The settled-hull guard cannot see a frozen face whose period divides neither 840 nor 792 (13, 16, 17, …); no 45-
+  or 63-cell row shows the deficit of deaths at old ages that such hulls would leave. At 84 cells the oldest bin
+  (3 × 10⁷ generations and more) is about one error low in five rows of six, gump included (section 6.2): not
+  followed up.
 - Errors are counting errors only; the densities used as biases carry no error bar (correlated samples; the shifts of
   section 4 bound what that can do).
 - `rows.txt` was checked line by line against the `all` list of `run.sh` (`checkrows.py`: vessel, region, seed,
@@ -418,9 +420,12 @@ at the same size with coins under one face.
 ```sh
 sh research/audit/blastskin/run.sh check            # validate.py: 2 minutes, ends VALIDATION PASSED
 python3 research/audit/blastskin/validate.py darts  # the darts mode (5 s);  validate.py slab: the wrapped faces (25 s)
-sh research/audit/blastskin/run.sh table            # every number above, from rows.txt
+sh research/audit/blastskin/run.sh table            # collect.py: every number above, from rows.txt
 python3 research/audit/blastskin/fill.py            # this file again from review.tmpl.md and rows.txt
+python3 research/audit/blastskin/checkrows.py       # rows.txt against the list below: nothing else, nothing twice
 sh research/audit/blastskin/run.sh all              # every row as it was run: tag, vessel, region, seed, generations
-#   one row:  sh research/audit/blastskin/run.sh row B13_d4 13 4 4 13204 60000000 --key orbit      (13 minutes, one core)
-#   speeds on this machine (one core, AVX-512): 45 cells 5 us, 63 cells 8 us, 84 cells 12 to 20 us a generation of 512 hulls
+#   one row:  sh research/audit/blastskin/run.sh row B13_d6 13 6 6 13206 60000000 --key orbit      (12 minutes, one core)
+#   the whole list is about 11 core-hours; speeds on this machine (one core, AVX-512, 512 hulls a step):
+#   45 cells 5 us, 63 cells 8 us, 84 cells 12 us a generation (18 us with the 234 coins of column A)
+#   do not edit run.sh while one of its rows is running: sh reads the file as it goes (write a new file and mv it)
 ```
