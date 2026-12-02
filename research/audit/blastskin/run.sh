@@ -45,7 +45,8 @@ all)   # every row of rows.txt, as it was run (about 9 core-hours; each line is 
   r() { sh $A/run.sh row "$@"; }
   f() { SK_ONLY0=1 SK_RELEVANT=1 sh $A/run.sh row "$@" --key orbit; }       # the face and DW - 1 layers over a bath: DO = 0
   sh $A/run.sh dens 9 9001 6000000; sh $A/run.sh dens 11 11001 16000000; sh $A/run.sh dens 13 13001 10000000
-  r gump_R9 9 0 0 9002 12000000; r gump_R9 9 0 0 9003 12000000; r gump_R11 11 0 0 11002 32000000; r gump_R13 13 0 0 13002 50000000; r gump_R13 13 0 0 13003 60000000
+  r gump_R9 9 0 0 9002 12000000; r gump_R9 9 0 0 9003 12000000; r gump_R11 11 0 0 11002 32000000; r gump_R13 13 0 0 13002 50000000
+  for s in 13003 13004 13005 13006; do r gump_R13 13 0 0 $s 60000000; done
   # column A (DO = 3, bias by depth under the watched face), 45 and 63 cells
   r A9_d1 9 1 3 9101 6000000; r A9_d2 9 2 3 9102 6000000; r A9_d3 9 3 3 9103 6000000
   r A9_d4 9 4 3 9104 6000000; r A9_d4 9 4 3 9114 6000000; r A9_d4 9 4 3 9124 12000000
@@ -57,9 +58,9 @@ all)   # every row of rows.txt, as it was run (about 9 core-hours; each line is 
   r B11_d4 11 4 4 11204 24000000 --key orbit; r B11_d4 11 4 4 11214 32000000 --key orbit; r B11_d5 11 5 5 11205 24000000 --key orbit
   # 84 cells
   r A13_d4 13 4 3 13104 100000000; r A13_d4 13 4 3 13114 100000000; r A13_d4 13 4 3 13124 100000000; r A13_d5 13 5 3 13105 60000000
-  r B13_d4 13 4 4 13204 60000000 --key orbit; r B13_d4 13 4 4 13214 60000000 --key orbit; r B13_d4 13 4 4 13224 60000000 --key orbit; r B13_d4 13 4 4 13234 60000000 --key orbit
-  r B13_d5 13 5 5 13205 60000000 --key orbit; r B13_d5 13 5 5 13215 60000000 --key orbit; r B13_d5 13 5 5 13225 60000000 --key orbit
-  r B13_d6 13 6 6 13206 60000000 --key orbit     # six cells at the centre of the 84-cell hull
+  r B13_d4 13 4 4 13204 60000000 --key orbit; r B13_d4 13 4 4 13214 60000000 --key orbit; r B13_d4 13 4 4 13224 60000000 --key orbit
+  r B13_d5 13 5 5 13205 60000000 --key orbit; r B13_d5 13 5 5 13215 60000000 --key orbit
+  r B13_d6 13 6 6 13206 60000000 --key orbit; r B13_d6 13 6 6 13216 60000000 --key orbit     # six cells at the centre of the 84-cell hull
   # the bias of the coins at d = 4
   r A9_d4m 9 4 3 9304 6000000 --shift -0.01; r A9_d4p 9 4 3 9314 6000000 --shift 0.01
   r A9_d4m5 9 4 3 9324 6000000 --shift -0.05; r A9_d4p5 9 4 3 9334 6000000 --shift 0.05; r A9_d4f 9 4 3 9404 6000000 --fair
