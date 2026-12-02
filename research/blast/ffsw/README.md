@@ -415,6 +415,11 @@ The brief's alternatives, against the findings above:
   | redraw layer 4: ratio of means | 0.66 | 0.62 | **0.12** | **0.048** | 0.18 (floor) |
   | flip one cell of layer 4: ratio | 0.99 | 0.97 | 0.92 | **0.82** | 0.78 (floor) |
 
+  On the 84-cell tube (`python3 research/blast/ffsw/qperturb.py 1 12 28 TXT STATES 0.40532,0.43402 0.4153 2048`,
+  `data/qperturb_1_12_28.txt`, 150 death paths) the redraw ratios are 0.56, 0.46, **0.050, 0.032** at j = 0 … 3 and
+  the flip-one ratios 0.99, 0.97, 0.91, 0.97 (± 0.05 at j = 3, where q is 0.0018): [measured] the deepest real layer
+  carries more of the death chance on the larger face (a factor 20 at the state that fixes the boom, against 8 at 63
+  cells).
   [measured; errors about 2% on the flip ratios and 8% on the redraw ratio at j = 3 (counting)] The deepest real
   layer carries a factor 8 of the death chance at the state that fixes the boom and a factor 21 one generation
   earlier; a single flipped cell of it costs 8–18% per branching there. A splitting that perturbed one cell per
