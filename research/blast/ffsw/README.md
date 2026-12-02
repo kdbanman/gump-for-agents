@@ -4,22 +4,26 @@ Agent `ffsw` and its successor, 2026-12-02 (the first agent was stopped at 05:45
 the repository alone). Forecasts and their scores: `PREDICTIONS.md`. "State and next steps" at the end is the place
 to start.
 
-**Short version.** The splitting estimator exists, is bit-exact (re-validated on the final source) and unbiased, and
-does not do what the brief hoped: on a wrapped face it gains a factor 1 (63 cells) to 3 (84 cells) in variance over
-plain running. **The decisive diagnostic (Results 5 and 6) says why, and that no coordinate of the kinds tried can do
-much better:** along real death paths the committor q (the chance that a clone of the state, on fresh coins, dies
-too) is exactly 1 for the last two generations, passes through middle values for about three generations
-(median), and climbs from the floor (an ordinary state) to e^−4 in the two generations before the over-full face is
-fixed, while the face still looks ordinary: the rarity is paid in the hidden layers 2–4. The variance gain of any
-estimator that counts crossings of a level and estimates their death chance is at most 1/E[q at the crossing over
-death paths]; for the population and cluster-score coordinates that cap is **2.3 at 63 cells and 2.8 at 84** (flat).
-Clone look-ahead coordinates see the hidden climb and their caps double from 63 to 84 cells, but per step computed
-they stay at **≤ 1.7 → 3.2 (one clone) and ≤ 0.8 → 1.4 (16 clones)**; even the exact committor, were it computable,
-caps at about 25 where its crossing states are alike. None of the open numbers (120, 126, 132 cells, long tubes, wide faces
-beyond 126) was reached; they need exposure, not splitting on these coins. Measured on the way: four real layers are
-not enough on a wrapped face (+0.067 ± 0.009 at 63 cells, +0.077 ± 0.036 at 84), five are (−0.006 ± 0.013, −0.003 ± 0.037); an empty
-band in a living tube costs 0.213 per cell, more than the tube's death; the loop² 12 anchors fit τ ∝ A·e^(0.191 A)
-better than a pure exponential (2.2 σ).
+**Short version.** The splitting estimator exists, is bit-exact (re-validated on the final source) and unbiased for the
+rate, and does not do what the brief hoped: on a wrapped face it gains a factor 1 (63 cells) to 2–3 (84 cells) in
+variance over plain running. **The decisive diagnostic (Results 5–7) says why, and that no coordinate of the kinds
+tried can do much better:** along real death paths the committor q (the chance that a clone of the state, on fresh
+coins, dies too) is exactly 1 for the last two generations, passes through middle values for about three generations
+(median, at 63, 84 and 96 cells), and climbs from the floor (an ordinary state) to e^−3.8, e^−4.7, e^−5.8 in the two
+generations before the over-full face is fixed, while every population the state determines looks ordinary and the
+coins look ordinary too: the rarity is paid in the arrangement of the hidden layers 2–4. The variance gain of any
+estimator that counts crossings of a level and estimates their death chance is at most 1/E[q at the crossing over death
+paths] (proved under stated hypotheses); for the population and cluster-score coordinates that cap is **2.3, 2.8, 3.4
+at 63, 84, 96 cells**; clone look-aheads see the hidden climb and their caps grow, but per step computed they stay at
+**≤ 3.9 (one clone) and ≤ 2.6 (16 clones) at 96 cells**, about 10 and 6 at 120 by extrapolation, against the 10³ the
+120-cell question needs. Perturbing real cells at the branch point biases by a factor 0.6–0.7 in the rate; a uniform
+coin tilt finds nothing (0.018 nats). None of the open numbers was reached; they need exposure on an independent code
+(section "The 120-cell tube"). Measured on the way: four real layers are not enough on a wrapped face (+0.067 ± 0.009 at
+63 cells, +0.077 ± 0.036 at 84), five are (−0.006 ± 0.013, −0.003 ± 0.037; plain running at 96 cells 19.62 ± 0.10
+against 19.74); splitting rows whose replications hold few deaths' worth read high by half their variance (+0.46 at
+one death's worth, 400 replications), which explains the 96- and 108-cell rows; the loop² 9 tube rows measure
+firewalls, not face deaths; an empty band in a living tube costs 0.213 per cell; the loop² 12 anchors fit
+τ ∝ A·e^(0.191 A) better than a pure exponential (2.2 σ).
 
 ## The chain [exact statement]
 
@@ -471,11 +475,12 @@ and 108-cell tubes says 24.589 ± 0.010; Result 4's τ ∝ A·e^(0.191 A) says 2
 
 - **Splitting on this chain will not decide it.** Plain running needs e^24.55 face-generations per death (2.3 × 10¹⁰
   slab-generations); an error of ± 0.02 is about 2,500 deaths, 6 × 10¹³ slab-generations. On one core of this machine
-  that is about 10³ core-hours, so a method would need a variance gain near 10³ to settle it in an hour. The gains
-  available (Result 6) are ≤ 2.8 for the coordinates already built and ≤ 4.3 for a 16-clone ladder at 84 cells, not
-  growing from 63 to 84 cells; even the exact committor's ceiling at a fixed level falls with the face (θ = e^−8:
-  127 → 61; θ = e^−6: 29 → 23, from 63 to 84 cells), because the climb gets steeper per generation [measured at two
-  sizes; the 96-cell row was stopped, see below].
+  that is about 10³ core-hours, so a method would need a variance gain near 10³ per unit of computation to settle it
+  in an hour. The caps (Result 6, measured at 63, 84 and 96 cells) are 2.3, 2.8, 3.4 for the coordinates already built
+  and, per step computed, 1.7, 3.2, 3.9 (one look-ahead clone) and 0.8, 1.4, 2.6 (a 16-clone ladder); extrapolated to
+  120 cells about 4, 10 and 6 [conjectured]. The exact committor, were it free, caps at 127, 61, 78 at θ = e^−8.
+  Splitting rows at 96 and 108 cells also showed that a replication must hold tens of deaths' worth of exposure, or
+  its mean ln τ̂ reads high by half its variance (Result 1).
 - **What settles it is exposure on an independent code.** To call the 0.085 real at 3 combined errors (≤ 0.028) with
   the card's error as it is, the CPU code needs ± 0.022, about 2,000 deaths (1,400 more than it had); at 4 errors,
   ± 0.013, about 6,000 deaths. `fr.c` runs 1.9 × 10⁷ replica-generations per second per thread at 126 cells on an idle
