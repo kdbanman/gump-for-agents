@@ -471,3 +471,12 @@ One correction, three forecasts scored, two audits, five milestones.
   control and anything not yet in the record; open problem 9 (r)'s "control is not run" sentence (under revision).
 - Claim counts: 219 (A 105, B 95, C 18, D 1), read from `research/CLAIMS.md` by `collect.py` as before; equal to
   `python3 research/audit/claims_tally.py`.
+
+## Refresh of 2026-12-02 (after the reviews of the other session's work)
+
+By the lead. Record changes mirrored: CLAIMS SG36, SG41, SG27 (audited, reworded; `update-2026-11-18.json`,
+`update-2026-11-15f.json`; tiles in `plates/register.js` and `plates/memory.js`), Z13 (corrected;
+`update-2026-11-15b.json`, the tile in `plates/fauna.js`, `c52` declared in `checks/check-parity.py`). New on the
+plate "What lies beneath a face": two tiles and the "Open" line, from the notebook entry "the other session's skin
+… rebuilt from outside" (CLAIMS X8, X9, X11; `update-2026-12-02.json`, block `hull`: `skin4`, `deep84`, `chain`,
+`dens`). Not drawn: the strips review (CLAIMS ST1 to ST3) and the wrapped-face artefact (X10).

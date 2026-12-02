@@ -750,7 +750,8 @@ dep = [[int(d)] + [num(x) for x in xs] for d, *xs in re.findall(r"\| (\d) \| ([â
 assert [r[0] for r in dep] == [6, 5, 4, 3, 2, 1], dep
 x7 = hv("x7"); assert [r[7] for r in dep[::-1]] == x7[0:9:2] + [x7[9]] and [r[8] for r in dep[::-1]][:5] == [x7[1], x7[3], x7[5], x7[7], x7[7]]
 assert all(abs((r[3] - r[1]) - r[5]) < 0.0015 for r in dep)   # the difference column is nb minus nz
-out["beneath"] = {"depth": sorted(dep), "layers": hv("layers"), "setup": hv("setup"), "agree": hv("agree"), "iso": hv("iso"), "seven": hv("seven"), "region": hv("region")}
+out["beneath"] = {"depth": sorted(dep), "layers": hv("layers"), "setup": hv("setup"), "agree": hv("agree"), "iso": hv("iso"), "seven": hv("seven"), "region": hv("region"),
+                  "skin4": hv("skin4"), "deep84": hv("deep84"), "chain": hv("chain"), "dens": hv("dens")}   # 2026-12-02: the skin rebuilt (X8, X9, X11)
 out["project"]["lean"] = {"tie": N2["lean"]["tie"]["value"]}
 
 # the footer's date: the newest date among the files the data were gathered into (update-<date>*.json); the stamp under it

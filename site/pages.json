@@ -12,7 +12,7 @@
   {"id": "death", "k": "How a face dies", "v": "A face of a box: busy, then gone in ten generations", "stc": "st-meas", "st": "measured"},
   {"id": "dying", "k": "A face dying, watched", "v": "A face of a box: a dip that keeps going; at the end a loose knot, not a dense core", "stc": "st-meas", "st": "measured · rounds 3–4"},
   {"id": "twoways", "k": "Two ways to die", "v": "A wrapped face over-fills and crashes; a face of a box fades; its rim row is why. No price follows", "stc": "st-meas", "st": "measured, three lines"},
-  {"id": "beneath", "k": "What lies beneath a face", "v": "Coins six layers under a hull face: no change; nearer, a longer life, layer by layer. Why is open", "stc": "st-meas", "st": "new · measured, two codes", "new": true},
+  {"id": "beneath", "k": "What lies beneath a face", "v": "Coins six layers under a hull face: no change; nearer, a longer life, layer by layer. Why: they are independent, not dense. Four real layers are not a threshold", "stc": "st-meas", "st": "updated · measured, two and three codes", "new": true},
   {"id": "luck", "k": "Luck or lineage", "v": "Waits are memoryless; faces do not age", "stc": "st-meas", "st": "measured"}
 ]},
 {"slug": "law", "label": "The area law", "title": "The Gump Area Law", "blurb": "A face's lifetime grows exponentially with its area. The price per cell, and what else counts: width, the shortest way round a wrapped face, symmetry.", "connects": "What is left when the last face dies is debris, the next page.", "plates": [

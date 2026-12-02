@@ -345,6 +345,56 @@
    "quote": "A (the author's `nz.c` and the rebuild's `nb.c` on other seeds agree row by row, χ² 7.1 on 6; the lead ran the second); one seed a code a depth; ε = 1/4 and 63 cells only;",
    "src": "CLAIMS X7, level column",
    "how": "quoted"
+  },
+  "skin4": {
+   "value": [
+    0.0031,
+    0.0006,
+    0.0222,
+    0.0028,
+    0.056,
+    0.011,
+    45,
+    63,
+    84
+   ],
+   "quote": "d = 4 leaves +0.0031 ± 0.0006 at 45 cells (only the six central cells are coins there), +0.0222 ± 0.0028 at 63 cells and +0.056 ± 0.011 at 84 cells",
+   "src": "NB 2026-12-02, the other session's skin rebuilt from outside; CLAIMS X8",
+   "how": "quoted"
+  },
+  "deep84": {
+   "value": [
+    0.037,
+    0.011,
+    0.029,
+    0.011
+   ],
+   "quote": "+0.037 ± 0.011 at d = 5 and +0.029 ± 0.011 at d = 6 (six central coins only), 4.0 errors pooled",
+   "src": "NB 2026-12-02, the other session's skin rebuilt from outside; CLAIMS X8 (B− at 84 cells: one program)",
+   "how": "quoted"
+  },
+  "chain": {
+   "value": [
+    0.0477,
+    0.0026,
+    0.088,
+    0.0077
+   ],
+   "quote": "One watched face with three layers under it and every other cell a coin lives +0.0477 ± 0.0026 (45 cells) and +0.0880 ± 0.0077 (63 cells) longer than gump's.",
+   "src": "NB 2026-12-02, the other session's skin rebuilt from outside; CLAIMS X9",
+   "how": "quoted"
+  },
+  "dens": {
+   "value": [
+    0.678,
+    0.016,
+    0.535,
+    0.015,
+    63
+   ],
+   "quote": "Coins at ε = 1/4 under a 63-cell face: fair coins +0.678 ± 0.016 (theirs +0.678, their referee +0.653); coins at the density of the layer they replace +0.535 ± 0.015",
+   "src": "NB 2026-12-02, the other session's skin rebuilt from outside; CLAIMS X11 (A: three programs)",
+   "how": "quoted"
   }
  },
  "lean": {
