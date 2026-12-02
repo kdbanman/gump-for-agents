@@ -1,0 +1,119 @@
+@line_peierls2 : ∀ {L : ℕ} [NeZero L] {ρ1 ρ2 : ℚ},
+  (0 : ℚ) ≤ ρ1 →
+    ρ1 ≤ (1 : ℚ) →
+      (0 : ℚ) ≤ ρ2 →
+        ρ2 ≤ (1 : ℚ) →
+          (4 / 5 : ℚ) ≤ ρ1 ^ (2 : ℕ) * ρ2 →
+            ρ1 ^ (2 : ℕ) * ρ2 < (1 : ℚ) →
+              ∀ (t : ℕ),
+                ∑ y,
+                    (PL ρ1 ρ2 ^ t) (full L) y *
+                      (Peierls.ind (∃ i, liveL y i = true) *
+                        ∑ x, PL ρ1 ρ2 y x * Peierls.ind (∀ (i : ZMod L), Peierls.dry liveL x i)) ≤
+                  ((2 : ℝ) * (↑((1 : ℚ) - ρ1 ^ (2 : ℕ) * ρ2) : ℝ)) ^ L * ((1 : ℝ) + (↑L : ℝ) / (4 : ℝ))
+@lntau_paper : ∀ {L : ℕ} [NeZero L] {ρ1 ρ2 : ℚ} (h1 : (0 : ℚ) ≤ ρ1) (h1' : ρ1 < (1 : ℚ)) (h2 : (0 : ℚ) ≤ ρ2)
+  (h2' : ρ2 < (1 : ℚ)),
+  (4 / 5 : ℚ) ≤ ρ1 ^ (2 : ℕ) * ρ2 →
+    (3 : ℕ) ≤ L →
+      (∃ μ lam, ((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).IsDominantQSD μ lam) ∧
+        ∀ {μ : (line L).Living L → ℝ} {lam : ℝ},
+          ((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).IsQSD μ lam →
+            (↑L : ℝ) * Real.log ((1 : ℝ) / ((2 : ℝ) * (↑((1 : ℚ) - ρ1 ^ (2 : ℕ) * ρ2) : ℝ))) -
+                    Real.log ((1 : ℝ) + (↑L : ℝ) / (4 : ℝ)) -
+                  Real.log
+                    ((4 : ℝ) * Real.log (2 : ℝ) +
+                      (2 : ℝ) * (↑L : ℝ) ^ (2 : ℕ) * Real.log ((1 : ℝ) / (↑(ρ1 ^ (2 : ℕ) * ρ2) : ℝ))) ≤
+                Real.log (((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).lifetime μ) ∧
+              Real.log (((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).lifetime μ) ≤
+                (↑L : ℝ) * Real.log ((1 : ℝ) / (↑(((1 : ℚ) - ρ1) ^ (2 : ℕ) * ((1 : ℚ) - ρ2)) : ℝ))
+@lntau_simple : ∀ {L : ℕ} [NeZero L] {ρ1 ρ2 : ℚ} (h1 : (0 : ℚ) ≤ ρ1) (h1' : ρ1 < (1 : ℚ)) (h2 : (0 : ℚ) ≤ ρ2)
+  (h2' : ρ2 < (1 : ℚ)),
+  (4 / 5 : ℚ) ≤ ρ1 ^ (2 : ℕ) * ρ2 →
+    (3 : ℕ) ≤ L →
+      ∀ {μ : (line L).Living L → ℝ} {lam : ℝ},
+        ((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).IsQSD μ lam →
+          (↑L : ℝ) * Real.log ((1 : ℝ) / ((2 : ℝ) * (↑((1 : ℚ) - ρ1 ^ (2 : ℕ) * ρ2) : ℝ))) -
+                  (3 : ℝ) * Real.log (↑L : ℝ) -
+                (2 : ℝ) ≤
+              Real.log (((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).lifetime μ) ∧
+            Real.log (((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).lifetime μ) ≤
+              (↑L : ℝ) * Real.log ((1 : ℝ) / (↑(((1 : ℚ) - ρ1) ^ (2 : ℕ) * ((1 : ℚ) - ρ2)) : ℝ))
+@lntau_rate : ∀ {ρ1 ρ2 : ℚ} (h1 : (0 : ℚ) ≤ ρ1) (h1' : ρ1 < (1 : ℚ)) (h2 : (0 : ℚ) ≤ ρ2) (h2' : ρ2 < (1 : ℚ)),
+  (4 / 5 : ℚ) ≤ ρ1 ^ (2 : ℕ) * ρ2 →
+    ∀ {η : ℝ},
+      (0 : ℝ) < η →
+        ∃ L₀,
+          ∀ (L : ℕ) [NeZero L],
+            L₀ ≤ L →
+              ∀ {μ : (line L).Living L → ℝ} {lam : ℝ},
+                ((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).IsQSD μ lam →
+                  (Real.log ((1 : ℝ) / ((2 : ℝ) * (↑((1 : ℚ) - ρ1 ^ (2 : ℕ) * ρ2) : ℝ))) - η) * (↑L : ℝ) ≤
+                    Real.log (((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).lifetime μ)
+@ET_full_ge : ∀ {L : ℕ} [inst : NeZero L] {ρ1 ρ2 : ℚ} (h1 : (0 : ℚ) ≤ ρ1) (h1' : ρ1 < (1 : ℚ)) (h2 : (0 : ℚ) ≤ ρ2)
+  (h2' : ρ2 < (1 : ℚ)),
+  (4 / 5 : ℚ) ≤ ρ1 ^ (2 : ℕ) * ρ2 →
+    (3 : ℕ) ≤ L →
+      (1 : ℝ) / ((8 : ℝ) * (((2 : ℝ) * (↑((1 : ℚ) - ρ1 ^ (2 : ℕ) * ρ2) : ℝ)) ^ L * ((1 : ℝ) + (↑L : ℝ) / (4 : ℝ)))) ≤
+        ((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).lifetime (Pi.single fullL (1 : ℝ))
+@lntau_wide : ∀ {L : ℕ} [NeZero L] {ρ1 ρ2 : ℚ} (h1 : (0 : ℚ) ≤ ρ1) (h1' : ρ1 < (1 : ℚ)) (h2 : (0 : ℚ) ≤ ρ2)
+  (h2' : ρ2 < (1 : ℚ)),
+  (793 / 1000 : ℚ) ≤ ρ1 ^ (2 : ℕ) * ρ2 →
+    ∀ {μ : (line L).Living L → ℝ} {lam : ℝ},
+      ((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).IsQSD μ lam →
+        (↑L : ℝ) * Real.log (2 : ℝ) -
+              Real.log
+                ((207 / 500 : ℝ) ^ L +
+                  (↑L : ℝ) *
+                    ((9 / 8 : ℝ) * max ((207 / 500 : ℝ) ^ (3 : ℕ)) ((207 / 500 : ℝ) ^ (6 : ℕ) * (11 / 2 : ℝ)))) -
+            Real.log
+              ((4 : ℝ) * Real.log (2 : ℝ) +
+                (2 : ℝ) * (↑L : ℝ) ^ (2 : ℕ) * Real.log ((1 : ℝ) / (↑(ρ1 ^ (2 : ℕ) * ρ2) : ℝ))) ≤
+          Real.log (((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).lifetime μ)
+@line_qsd_unique : ∀ {L : ℕ} [NeZero L] {ρ1 ρ2 : ℚ} (h1 : (0 : ℚ) < ρ1) (h1' : ρ1 < (1 : ℚ)) (h2 : (0 : ℚ) < ρ2)
+  (h2' : ρ2 < (1 : ℚ)),
+  ∃ μ lam,
+    ((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).IsQSD μ lam ∧
+      (0 : ℝ) < lam ∧
+        (∀ (x : (line L).Living L), (0 : ℝ) < μ x) ∧
+          ∀ (ν : (line L).Living L → ℝ) (lam' : ℝ),
+            ((line L).killed (bias ρ1 ρ2) L ⋯ ⋯).IsQSD ν lam' → ν = μ ∧ lam' = lam
+@Row.row_peierls2 : ∀ {N : ℕ} [NeZero N] {ρ1 ρ2 : ℚ},
+  (0 : ℚ) ≤ ρ1 →
+    ρ1 ≤ (1 : ℚ) →
+      (0 : ℚ) ≤ ρ2 →
+        ρ2 ≤ (1 : ℚ) →
+          ρ1 ^ (2 : ℕ) * ρ2 < (1 : ℚ) →
+            Row.epsT ρ1 ρ2 ≤ (1 / 5 : ℝ) →
+              ∀ (t : ℕ),
+                ∑ y,
+                    (Row.PR ρ1 ρ2 ^ t) (Row.fullR N) y *
+                      (Peierls.ind (∃ i, Row.liveR y i = true) *
+                        ∑ x, Row.PR ρ1 ρ2 y x * Peierls.ind (∀ (i : ZMod ((2 : ℕ) * N)), Peierls.dry Row.liveR x i)) ≤
+                  ((2 : ℝ) * Row.epsT ρ1 ρ2) ^ ((2 : ℕ) * N) * ((1 : ℝ) + (↑((2 : ℕ) * N) : ℝ) / (4 : ℝ))
+@Row.lntau_row : ∀ {N : ℕ} [NeZero N] {ρ1 ρ2 : ℚ} (h1 : (0 : ℚ) ≤ ρ1) (h1' : ρ1 < (1 : ℚ)) (h2 : (0 : ℚ) ≤ ρ2)
+  (h2' : ρ2 < (1 : ℚ)),
+  Row.epsT ρ1 ρ2 ≤ (1 / 5 : ℝ) →
+    (0 : ℚ) < ρ1 ^ (2 : ℕ) * ρ2 →
+      (2 : ℕ) ≤ N →
+        (∃ μ lam, ((Row.row N).killed (Row.biasR ρ1 ρ2) ((2 : ℕ) * N) ⋯ ⋯).IsDominantQSD μ lam) ∧
+          ∀ {μ : (Row.row N).Living ((2 : ℕ) * N) → ℝ} {lam : ℝ},
+            ((Row.row N).killed (Row.biasR ρ1 ρ2) ((2 : ℕ) * N) ⋯ ⋯).IsQSD μ lam →
+              (↑((2 : ℕ) * N) : ℝ) * Real.log ((1 : ℝ) / ((2 : ℝ) * Row.epsT ρ1 ρ2)) -
+                      Real.log ((1 : ℝ) + (↑((2 : ℕ) * N) : ℝ) / (4 : ℝ)) -
+                    Real.log
+                      ((4 : ℝ) * Real.log (2 : ℝ) +
+                        (2 : ℝ) * (↑((2 : ℕ) * N) : ℝ) ^ (2 : ℕ) * Real.log ((1 : ℝ) / (↑(ρ1 ^ (2 : ℕ) * ρ2) : ℝ))) ≤
+                  Real.log (((Row.row N).killed (Row.biasR ρ1 ρ2) ((2 : ℕ) * N) ⋯ ⋯).lifetime μ) ∧
+                Real.log (((Row.row N).killed (Row.biasR ρ1 ρ2) ((2 : ℕ) * N) ⋯ ⋯).lifetime μ) ≤
+                  (↑((2 : ℕ) * N) : ℝ) * Real.log ((1 : ℝ) / (↑(((1 : ℚ) - ρ1) ^ (2 : ℕ) * ((1 : ℚ) - ρ2)) : ℝ))
+@OSP.osp_cor7 : ∀ {N : ℕ} [inst : NeZero N] {w : (ZMod N → Bool) → ℝ},
+  (∀ (O : ZMod N → Bool), (0 : ℝ) ≤ w O) →
+    (∀ (S : Finset (ZMod N)),
+        (∀ J ∈ S, ∀ J' ∈ S, J.val % (3 : ℕ) = J'.val % (3 : ℕ)) →
+          ∑ O, w O * Peierls.ind (∀ J ∈ S, O J = false) ≤ (1 / 125 : ℝ) ^ S.card) →
+      ∀ (t : ℕ),
+        ∑ y,
+            (OSP.Pw w ^ t) (fun x => true) y *
+              (Peierls.ind (∃ i, OSP.liveO y i = true) *
+                ∑ x, OSP.Pw w y x * Peierls.ind (∀ (i : ZMod N), Peierls.dry OSP.liveO x i)) ≤
+          (2 / 5 : ℝ) ^ N * ((1 : ℝ) + (↑N : ℝ) / (4 : ℝ))
