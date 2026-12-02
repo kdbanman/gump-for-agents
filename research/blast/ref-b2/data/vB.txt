@@ -1,0 +1,15 @@
+n=5 t=4: 1048576 histories, 556 minimal (D_t full, D_(t-1) not); violations 0
+   eps=0.0500: sum over minimal M of eps^|M| = 6.3477e-07  <=  eps^n + n x^-n cg/(1-cg) = 2.0104e-05 (x = 10.601): True
+   eps=0.0833: sum over minimal M of eps^|M| = 1.2601e-05  <=  eps^n + n x^-n cg/(1-cg) = 1.6316e-03 (x = 4.000): True
+   eps=0.0900: sum over minimal M of eps^|M| = 2.0118e-05  <=  eps^n + n x^-n cg/(1-cg) = 7.5642e-03 (x = 2.778): True
+PASS
+n=6 t=3: 262144 histories, 268 minimal (D_t full, D_(t-1) not); violations 0
+   eps=0.0500: sum over minimal M of eps^|M| = 4.2297e-08  <=  eps^n + n x^-n cg/(1-cg) = 2.2558e-06 (x = 10.601): True
+   eps=0.0833: sum over minimal M of eps^|M| = 1.4792e-06  <=  eps^n + n x^-n cg/(1-cg) = 4.8862e-04 (x = 4.000): True
+   eps=0.0900: sum over minimal M of eps^|M| = 2.5587e-06  <=  eps^n + n x^-n cg/(1-cg) = 3.2657e-03 (x = 2.778): True
+PASS
+chain n=4 eps=0.05: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 8.9842e-06; bound eps^n + n x^-n = 3.2291e-04 (x = 10.601); ratio 0.0278
+chain n=6 eps=0.05: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 4.1229e-08; bound eps^n + n x^-n = 4.2418e-06 (x = 10.601); ratio 0.0097
+chain n=8 eps=0.05: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 2.1246e-10; bound eps^n + n x^-n = 5.0176e-08 (x = 10.601); ratio 0.0042
+chain n=4 eps=0.0833: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 8.4823e-05; bound eps^n + n x^-n = 1.5598e-02 (x = 4.005); ratio 0.0054
+chain n=6 eps=0.0833: max_t<=60 P(D_t = Z_n, D_(t-1) != Z_n) = 1.4426e-06; bound eps^n + n x^-n = 1.4547e-03 (x = 4.005); ratio 0.0010
