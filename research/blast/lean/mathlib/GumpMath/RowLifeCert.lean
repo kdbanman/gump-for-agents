@@ -164,5 +164,51 @@ theorem lntau_tenth {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤
   rw [hu, hQ, h1f] at this
   exact this
 
+theorem two_mul_le_two_pow : ∀ L : ℕ, 1 ≤ L → 2 * L ≤ 2 ^ L := by
+  intro L hL
+  induction L, hL using Nat.le_induction with
+  | base => norm_num
+  | succ k hk ih =>
+    have : 2 ≤ 2 ^ k := by
+      calc 2 = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) hk
+    rw [pow_succ]; omega
+
+/-- **Theorem 1 beyond the paper's 4/5** (the referee's remark: the certificate reaches ε ≈ 0.2071): if
+ρ1²ρ2 ≥ 793/1000 (ε ≤ 0.207), then for every L ≥ 1 and every quasi-stationary law of the line,
+ln τ ≥ L·ln 2 − ln((207/500)^L + L·(9/8)·max((207/500)³, (207/500)⁶·(11/2))) − ln(4 ln 2 + 2L² ln(1/q)):
+the lifetime is still exponential, at rate ln 2. Certificate (z, f) = (2, 9/2) at ε₀ = 207/1000. -/
+theorem lntau_wide {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1)
+    (hq : 793 / 1000 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ}
+    (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) :
+    L * Real.log 2 -
+        Real.log ((207 / 500 : ℝ) ^ L + L * (9 / 8 * max ((207 / 500) ^ 3) ((207 / 500) ^ 6 * (11 / 2)))) -
+        Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤
+      Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ) := by
+  have hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ 207 / 1000 := by
+    rw [show (207 / 1000 : ℝ) = ((207 / 1000 : ℚ) : ℝ) by norm_num]
+    exact_mod_cast (by linarith : 1 - ρ1 ^ 2 * ρ2 ≤ (207 : ℚ) / 1000)
+  have hu : (207 / 1000 : ℝ) * 2 = 207 / 500 := by norm_num
+  have hQ : ((9 / 2 : ℝ)) / 2 ^ 2 = 9 / 8 := by norm_num
+  have h1f : (1 : ℝ) + 9 / 2 = 11 / 2 := by norm_num
+  have hL1 : 1 ≤ L := NeZero.one_le
+  have hδ : ((207 / 1000 * 2 : ℝ) ^ L + L * ((9 / 2) / 2 ^ 2 *
+      max ((207 / 1000 * 2) ^ 3) ((207 / 1000 * 2) ^ 6 * (1 + 9 / 2)))) / 2 ^ L ≤ 1 / 4 := by
+    rw [hu, hQ, h1f]
+    have hc : (9 / 8 : ℝ) * max ((207 / 500) ^ 3) ((207 / 500) ^ 6 * (11 / 2)) ≤ 8 / 100 := by norm_num
+    have hc0 : (0 : ℝ) ≤ 9 / 8 * max ((207 / 500) ^ 3) ((207 / 500) ^ 6 * (11 / 2)) := by positivity
+    have hpow : (207 / 500 : ℝ) ^ L ≤ 207 / 500 := pow_le_of_le_one (by norm_num) (by norm_num) (by omega)
+    have h2L : (2 : ℝ) * L ≤ 2 ^ L := by exact_mod_cast two_mul_le_two_pow L hL1
+    have h22 : (2 : ℝ) ≤ 2 ^ L := by
+      calc (2 : ℝ) = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ L := pow_le_pow_right₀ (by norm_num) hL1
+    rw [div_le_iff₀ (by positivity)]
+    have hL0 : (0 : ℝ) ≤ L := Nat.cast_nonneg L
+    nlinarith [mul_le_mul_of_nonneg_left hc hL0]
+  have := lntau_cert h1 h1' h2 h2' (by linarith) (by norm_num : (0 : ℝ) < 2) (by norm_num : (0 : ℝ) ≤ 9 / 2)
+    (by norm_num : (207 / 1000 : ℝ) * 2 ≤ 1) (by norm_num) (by norm_num) hε hδ hμ
+  rw [hu, hQ, h1f] at this
+  exact this
+
 end RowLife
 end Gump

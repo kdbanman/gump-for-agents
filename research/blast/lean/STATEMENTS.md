@@ -1972,6 +1972,15 @@ theorem line_qsd_unique {ρ1 ρ2 : ℚ} (h1 : 0 < ρ1) (h1' : ρ1 < 1) (h2 : 0 <
 - **Meant to be:** PROOF.md §4: the killed kernel is irreducible and aperiodic, so there is exactly one quasi-stationary law μ, and it charges every non-empty state (Darroch and Seneta; in this repository `KilledChain.one_class`).
 - **Difference:** Same, for 0 < ρ1, ρ2 < 1: exactly one quasi-stationary law (the λ > 0 of `one_class` is shown for every law: all coins heads keeps a live cell), positive on every living state. The bounds of `lntau_paper` do not need it.
 
+### `lntau_wide` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_wide {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 793 / 1000 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log 2 - Real.log ((207 / 500 : ℝ) ^ L + L * (9 / 8 * max ((207 / 500) ^ 3) ((207 / 500) ^ 6 * (11 / 2)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** ref-b2/REVIEW.md (remark; F-R1): the certificate works for ε ≤ u(1 − u)/(1 + u²), i.e. up to ε = (√2 − 1)/2 ≈ 0.2071; the line is supercritical for ρ1²ρ2 > 0.79289.
+- **Difference:** For ρ1²ρ2 ≥ 793/1000 (ε ≤ 0.207) and every L ≥ 1: ln τ ≥ L·ln 2 − ln((207/500)^L + L·(9/8)·max((207/500)³, (207/500)⁶·(11/2))) − ln(4 ln 2 + 2L² ln(1/q)); certificate (z, f) = (2, 9/2) at ε₀ = 207/1000. Beyond the paper's 4/5; not the referee's full range (0.79289).
+
 ## The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)
 
 ### `row_step_Y` (`mathlib/GumpMath/RowLifeKagome.lean`)

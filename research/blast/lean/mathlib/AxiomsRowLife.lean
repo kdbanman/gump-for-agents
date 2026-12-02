@@ -66,3 +66,4 @@ open Gump Gump.RowLife Gump.RowLife.Peierls
 #print axioms RowLife.line_qsd_unique
 #print axioms Row.fullR_to_all
 #print axioms Row.row_qsd_unique
+#print axioms RowLife.lntau_wide
