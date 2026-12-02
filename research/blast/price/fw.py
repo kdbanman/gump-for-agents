@@ -131,12 +131,12 @@ def scale2(T1, A2):
     return T2
 
 
-def minpath(K, pi, lamA, rel=False):
+def minpath(K, pi, lamA, rel=False, src=None):
     """Cheapest path basin (p >= lamA, cost -ln pi) -> 0 through the first-order chain; returns (cost, path, step costs)."""
     A = K.shape[0] - 1; C = -np.log(np.maximum(K, 1e-300)); d = np.full(A + 1, np.inf); prev = np.full(A + 1, -1)
     pi = np.array(pi, float)
     if rel: C = C - C.min(1, keepdims=True); pi = pi / pi.max()      # costs relative to each row's most likely transition
-    for p in range(lamA, A + 1): d[p] = -math.log(max(pi[p], 1e-300))
+    for p in range(lamA if src is None else src[0], A + 1 if src is None else src[1] + 1): d[p] = -math.log(max(pi[p], 1e-300))
     for _ in range(A + 2):
         nd = d[:, None] + C; nd[:, lamA:] = np.inf                      # after leaving the basin never return to it
         b = nd.argmin(0); m = nd.min(0); upd = m < d - 1e-12
@@ -453,4 +453,18 @@ def cmd_boom(Rs):
         print(s)
 
 
+def cmd_routes(Rs):
+    """Two routes to an empty face in the measured chain, by large-deviation cost (each step relative to its row's mode,
+    the start relative to the mode of the living law): FADE = start at lamA <= p < 0.6 A; BOOM = start at p >= f A."""
+    for R in Rs:
+        D = load(R); A = D['A']; K = kernel1(D['H2']); pi, d = qsd1(K); lamA = D['lamA']; lt = -math.log(d)
+        c, path, st = minpath(K, pi, lamA, True, (lamA, int(0.6 * A) - 1))
+        s = f'== {R} A {A}: ln tau {lt:.3f} ({lt / A:.4f} A); FADE {c:.3f} ({c / A:.4f} A) [{"-".join(str(x) for x in path)}]'
+        for f in (0.65, 0.70, 0.75, 0.80):
+            c0 = int(math.ceil(f * A)); c, path, st = minpath(K, pi, lamA, True, (c0, A))
+            s += f';  BOOM >= {f:.2f} A: {c:.3f} ({c / A:.4f} A) = start {st[0]:.2f} + bust {st[1]:.2f} + rest {c - st[0] - st[1]:.2f} [{"-".join(str(x) for x in path[:3])}..]'
+        print(s)
+
+
 if __name__ == '__main__' and sys.argv[1] == 'boom': cmd_boom([tok(x) for x in sys.argv[2:]])
+if __name__ == '__main__' and sys.argv[1] == 'routes': cmd_routes([tok(x) for x in sys.argv[2:]])
