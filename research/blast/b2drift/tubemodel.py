@@ -43,16 +43,16 @@ def two(p, AA):
 
 
 best = None
-for thF in np.linspace(KAP + 0.0005, 0.25, 200):
-    for aS in np.linspace(-15, 15, 121):
-        # given thF, aS: best aF by a 1-D scan
-        for aF in np.linspace(-6, 6, 61):
-            c = ((two((aF, thF, aS), A) - y) ** 2 * w).sum()
-            if best is None or c < best[0]:
-                best = (c, aF, thF, aS)
+aSg = np.linspace(-15, 15, 241)[:, None, None]; aFg = np.linspace(-6, 6, 241)[None, :, None]
+for thF in np.linspace(KAP + 0.0005, 0.25, 400):
+    pred = -np.logaddexp(-aFg - thF * A[None, None, :], np.log(A / 6)[None, None, :] - aSg - KAP * A[None, None, :])
+    cs = ((pred - y) ** 2 * w).sum(2)
+    i, j = np.unravel_index(np.argmin(cs), cs.shape)
+    if best is None or cs[i, j] < best[0]:
+        best = (cs[i, j], aFg[0, j, 0], thF, aSg[i, 0, 0])
 c3, aF, thF, aS = best
-for _ in range(3):                                          # local refinement
-    for i, (lo, hi) in enumerate(((aF - 0.2, aF + 0.2), (thF - 0.001, thF + 0.001), (aS - 0.5, aS + 0.5))):
+for _ in range(4):                                          # local refinement
+    for i, (lo, hi) in enumerate(((aF - 0.1, aF + 0.1), (thF - 0.0007, thF + 0.0007), (aS - 0.2, aS + 0.2))):
         grid = np.linspace(lo, hi, 81)
         cs = []
         for g in grid:
