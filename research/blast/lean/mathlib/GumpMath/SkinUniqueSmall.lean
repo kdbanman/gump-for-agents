@@ -40,11 +40,8 @@ theorem torus1011U_pair_0 : Data.rowsFrom (torus1011U.data.pairOK (fun x => x % 
 theorem torus1011U_pair : ∀ x < 2 ^ 3, (torus1011U.data.pairOK (fun x => x % 2 ^ 3 == 0) 3 6 (fun x => Nat.testBit torus1011U.CL x) (fun x => Nat.testBit torus1011U.DN x) (Data.pk 16 torus1011U.RK)) x = true :=
   Data.rows_step (by norm_num) (Data.rows_zero _) torus1011U_pair_0
 
-theorem torus1011U_tree_0 : Data.rowsFrom (torus1011U.data.treeOK (fun x => x % 2 ^ 3 == 0) 3 6 1 (fun x => Nat.testBit torus1011U.CL x) (Data.pk 16 torus1011U.DT) (Data.pk 16 torus1011U.DF) (Data.pk 16 torus1011U.PR) (Data.pk 16 torus1011U.NT) (Data.pk 16 torus1011U.NF)) 0 8 = true := by
+theorem torus1011U_tree : ∀ x < 2 ^ (ofTorus 1 0 1 1).A, (torus1011U.data.treeOK (fun x => x % 2 ^ 3 == 0) (ofTorus 1 0 1 1).A (ofTorus 1 0 1 1).M 1 (fun x => Nat.testBit torus1011U.CL x) (Data.pk 16 torus1011U.DT) (Data.pk 16 torus1011U.DF) (Data.pk 16 torus1011U.PR) (Data.pk 16 torus1011U.NT) (Data.pk 16 torus1011U.NF)) x = true := by
   decide +kernel
-
-theorem torus1011U_tree : ∀ x < 2 ^ 3, (torus1011U.data.treeOK (fun x => x % 2 ^ 3 == 0) 3 6 1 (fun x => Nat.testBit torus1011U.CL x) (Data.pk 16 torus1011U.DT) (Data.pk 16 torus1011U.DF) (Data.pk 16 torus1011U.PR) (Data.pk 16 torus1011U.NT) (Data.pk 16 torus1011U.NF)) x = true :=
-  Data.rows_step (by norm_num) (Data.rows_zero _) torus1011U_tree_0
 
 theorem hρ : data.ρ = bias := by funext j; norm_num [Data.ρ, data, bias]
 
@@ -66,7 +63,7 @@ theorem torus1011U_unique :
   haveI : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 1).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
   have hoc := data.oneClass_of (fun x => x % 2 ^ 3 == 0) ((ofTorus 1 0 1 1).faceChain 3) (fun _ _ => rfl) hkl tab (fun x => Nat.testBit torus1011U.CL x) (fun x => Nat.testBit torus1011U.DN x)
     (Data.pk 16 torus1011U.RK) (Data.pk 16 torus1011U.DT) (Data.pk 16 torus1011U.DF) (Data.pk 16 torus1011U.PR) (Data.pk 16 torus1011U.NT) (Data.pk 16 torus1011U.NF) u hu
-    (by rw [hA, hM]; exact torus1011U_pair) (by rw [hA, hM]; exact torus1011U_tree)
+    (by rw [hA, hM]; exact torus1011U_pair) torus1011U_tree
   have hQuu : 0 < ((ofTorus 1 0 1 1).faceChain 3).Q u u :=
     chainQ_pos (K := ofTorus 1 0 1 1) ((ofTorus 1 0 1 1).faceChain 3) (fun _ _ => rfl) (ω := 2) (by rw [hM]; norm_num) huu
   obtain ⟨μ, lam, hd, hl, -, huniq⟩ := hoc.dominant u hu hQuu
@@ -104,11 +101,8 @@ theorem torus1012U_pair_0 : Data.rowsFrom (torus1012U.data.pairOK (fun x => x % 
 theorem torus1012U_pair : ∀ x < 2 ^ 6, (torus1012U.data.pairOK (fun x => x % 2 ^ 3 == 0) 6 6 (fun x => Nat.testBit torus1012U.CL x) (fun x => Nat.testBit torus1012U.DN x) (Data.pk 16 torus1012U.RK)) x = true :=
   Data.rows_step (by norm_num) (Data.rows_zero _) torus1012U_pair_0
 
-theorem torus1012U_tree_0 : Data.rowsFrom (torus1012U.data.treeOK (fun x => x % 2 ^ 3 == 0) 6 6 1 (fun x => Nat.testBit torus1012U.CL x) (Data.pk 16 torus1012U.DT) (Data.pk 16 torus1012U.DF) (Data.pk 16 torus1012U.PR) (Data.pk 16 torus1012U.NT) (Data.pk 16 torus1012U.NF)) 0 64 = true := by
+theorem torus1012U_tree : ∀ x < 2 ^ (ofTorus 1 0 1 2).A, (torus1012U.data.treeOK (fun x => x % 2 ^ 3 == 0) (ofTorus 1 0 1 2).A (ofTorus 1 0 1 2).M 1 (fun x => Nat.testBit torus1012U.CL x) (Data.pk 16 torus1012U.DT) (Data.pk 16 torus1012U.DF) (Data.pk 16 torus1012U.PR) (Data.pk 16 torus1012U.NT) (Data.pk 16 torus1012U.NF)) x = true := by
   decide +kernel
-
-theorem torus1012U_tree : ∀ x < 2 ^ 6, (torus1012U.data.treeOK (fun x => x % 2 ^ 3 == 0) 6 6 1 (fun x => Nat.testBit torus1012U.CL x) (Data.pk 16 torus1012U.DT) (Data.pk 16 torus1012U.DF) (Data.pk 16 torus1012U.PR) (Data.pk 16 torus1012U.NT) (Data.pk 16 torus1012U.NF)) x = true :=
-  Data.rows_step (by norm_num) (Data.rows_zero _) torus1012U_tree_0
 
 theorem hρ : data.ρ = bias := by funext j; norm_num [Data.ρ, data, bias]
 
@@ -130,7 +124,7 @@ theorem torus1012U_unique :
   haveI : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 2).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
   have hoc := data.oneClass_of (fun x => x % 2 ^ 3 == 0) ((ofTorus 1 0 1 2).faceChain 3) (fun _ _ => rfl) hkl tab (fun x => Nat.testBit torus1012U.CL x) (fun x => Nat.testBit torus1012U.DN x)
     (Data.pk 16 torus1012U.RK) (Data.pk 16 torus1012U.DT) (Data.pk 16 torus1012U.DF) (Data.pk 16 torus1012U.PR) (Data.pk 16 torus1012U.NT) (Data.pk 16 torus1012U.NF) u hu
-    (by rw [hA, hM]; exact torus1012U_pair) (by rw [hA, hM]; exact torus1012U_tree)
+    (by rw [hA, hM]; exact torus1012U_pair) torus1012U_tree
   have hQuu : 0 < ((ofTorus 1 0 1 2).faceChain 3).Q u u :=
     chainQ_pos (K := ofTorus 1 0 1 2) ((ofTorus 1 0 1 2).faceChain 3) (fun _ _ => rfl) (ω := 1) (by rw [hM]; norm_num) huu
   obtain ⟨μ, lam, hd, hl, -, huniq⟩ := hoc.dominant u hu hQuu
@@ -189,11 +183,8 @@ theorem torus1013U_pair_7 : Data.rowsFrom (torus1013U.data.pairOK (fun x => x % 
 theorem torus1013U_pair : ∀ x < 2 ^ 9, (torus1013U.data.pairOK (fun x => x % 2 ^ 3 == 0) 9 6 (fun x => Nat.testBit torus1013U.CL x) (fun x => Nat.testBit torus1013U.DN x) (Data.pk 16 torus1013U.RK)) x = true :=
   Data.rows_step (by norm_num) (Data.rows_step (by norm_num) (Data.rows_step (by norm_num) (Data.rows_step (by norm_num) (Data.rows_step (by norm_num) (Data.rows_step (by norm_num) (Data.rows_step (by norm_num) (Data.rows_step (by norm_num) (Data.rows_zero _) torus1013U_pair_0) torus1013U_pair_1) torus1013U_pair_2) torus1013U_pair_3) torus1013U_pair_4) torus1013U_pair_5) torus1013U_pair_6) torus1013U_pair_7
 
-theorem torus1013U_tree_0 : Data.rowsFrom (torus1013U.data.treeOK (fun x => x % 2 ^ 3 == 0) 9 6 10 (fun x => Nat.testBit torus1013U.CL x) (Data.pk 16 torus1013U.DT) (Data.pk 16 torus1013U.DF) (Data.pk 16 torus1013U.PR) (Data.pk 16 torus1013U.NT) (Data.pk 16 torus1013U.NF)) 0 512 = true := by
+theorem torus1013U_tree : ∀ x < 2 ^ (ofTorus 1 0 1 3).A, (torus1013U.data.treeOK (fun x => x % 2 ^ 3 == 0) (ofTorus 1 0 1 3).A (ofTorus 1 0 1 3).M 10 (fun x => Nat.testBit torus1013U.CL x) (Data.pk 16 torus1013U.DT) (Data.pk 16 torus1013U.DF) (Data.pk 16 torus1013U.PR) (Data.pk 16 torus1013U.NT) (Data.pk 16 torus1013U.NF)) x = true := by
   decide +kernel
-
-theorem torus1013U_tree : ∀ x < 2 ^ 9, (torus1013U.data.treeOK (fun x => x % 2 ^ 3 == 0) 9 6 10 (fun x => Nat.testBit torus1013U.CL x) (Data.pk 16 torus1013U.DT) (Data.pk 16 torus1013U.DF) (Data.pk 16 torus1013U.PR) (Data.pk 16 torus1013U.NT) (Data.pk 16 torus1013U.NF)) x = true :=
-  Data.rows_step (by norm_num) (Data.rows_zero _) torus1013U_tree_0
 
 theorem hρ : data.ρ = bias := by funext j; norm_num [Data.ρ, data, bias]
 
@@ -215,7 +206,7 @@ theorem torus1013U_unique :
   haveI : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 3).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
   have hoc := data.oneClass_of (fun x => x % 2 ^ 3 == 0) ((ofTorus 1 0 1 3).faceChain 3) (fun _ _ => rfl) hkl tab (fun x => Nat.testBit torus1013U.CL x) (fun x => Nat.testBit torus1013U.DN x)
     (Data.pk 16 torus1013U.RK) (Data.pk 16 torus1013U.DT) (Data.pk 16 torus1013U.DF) (Data.pk 16 torus1013U.PR) (Data.pk 16 torus1013U.NT) (Data.pk 16 torus1013U.NF) u hu
-    (by rw [hA, hM]; exact torus1013U_pair) (by rw [hA, hM]; exact torus1013U_tree)
+    (by rw [hA, hM]; exact torus1013U_pair) torus1013U_tree
   have hQuu : 0 < ((ofTorus 1 0 1 3).faceChain 3).Q u u :=
     chainQ_pos (K := ofTorus 1 0 1 3) ((ofTorus 1 0 1 3).faceChain 3) (fun _ _ => rfl) (ω := 0) (by rw [hM]; norm_num) huu
   obtain ⟨μ, lam, hd, hl, -, huniq⟩ := hoc.dominant u hu hQuu
@@ -253,11 +244,8 @@ theorem hull11U_pair_0 : Data.rowsFrom (hull11U.data.pairOK (fun x => x % 2 ^ 3 
 theorem hull11U_pair : ∀ x < 2 ^ 3, (hull11U.data.pairOK (fun x => x % 2 ^ 3 == 0) 3 3 (fun x => Nat.testBit hull11U.CL x) (fun x => Nat.testBit hull11U.DN x) (Data.pk 16 hull11U.RK)) x = true :=
   Data.rows_step (by norm_num) (Data.rows_zero _) hull11U_pair_0
 
-theorem hull11U_tree_0 : Data.rowsFrom (hull11U.data.treeOK (fun x => x % 2 ^ 3 == 0) 3 3 7 (fun x => Nat.testBit hull11U.CL x) (Data.pk 16 hull11U.DT) (Data.pk 16 hull11U.DF) (Data.pk 16 hull11U.PR) (Data.pk 16 hull11U.NT) (Data.pk 16 hull11U.NF)) 0 8 = true := by
+theorem hull11U_tree : ∀ x < 2 ^ (ofHull 1 1).A, (hull11U.data.treeOK (fun x => x % 2 ^ 3 == 0) (ofHull 1 1).A (ofHull 1 1).M 7 (fun x => Nat.testBit hull11U.CL x) (Data.pk 16 hull11U.DT) (Data.pk 16 hull11U.DF) (Data.pk 16 hull11U.PR) (Data.pk 16 hull11U.NT) (Data.pk 16 hull11U.NF)) x = true := by
   decide +kernel
-
-theorem hull11U_tree : ∀ x < 2 ^ 3, (hull11U.data.treeOK (fun x => x % 2 ^ 3 == 0) 3 3 7 (fun x => Nat.testBit hull11U.CL x) (Data.pk 16 hull11U.DT) (Data.pk 16 hull11U.DF) (Data.pk 16 hull11U.PR) (Data.pk 16 hull11U.NT) (Data.pk 16 hull11U.NF)) x = true :=
-  Data.rows_step (by norm_num) (Data.rows_zero _) hull11U_tree_0
 
 theorem hρ : data.ρ = bias := by funext j; norm_num [Data.ρ, data, bias]
 
@@ -279,7 +267,7 @@ theorem hull11U_unique :
   haveI : Nonempty {x : Fin (2 ^ (ofHull 1 1).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
   have hoc := data.oneClass_of (fun x => x % 2 ^ 3 == 0) ((ofHull 1 1).faceChain 3) (fun _ _ => rfl) hkl tab (fun x => Nat.testBit hull11U.CL x) (fun x => Nat.testBit hull11U.DN x)
     (Data.pk 16 hull11U.RK) (Data.pk 16 hull11U.DT) (Data.pk 16 hull11U.DF) (Data.pk 16 hull11U.PR) (Data.pk 16 hull11U.NT) (Data.pk 16 hull11U.NF) u hu
-    (by rw [hA, hM]; exact hull11U_pair) (by rw [hA, hM]; exact hull11U_tree)
+    (by rw [hA, hM]; exact hull11U_pair) hull11U_tree
   have hQuu : 0 < ((ofHull 1 1).faceChain 3).Q u u :=
     chainQ_pos (K := ofHull 1 1) ((ofHull 1 1).faceChain 3) (fun _ _ => rfl) (ω := 3) (by rw [hM]; norm_num) huu
   obtain ⟨μ, lam, hd, hl, -, huniq⟩ := hoc.dominant u hu hQuu

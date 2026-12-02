@@ -145,7 +145,8 @@ def instance(tag, skin, A, M, F, chain, klexpr, q_hkl, qpred, rate_name, rate_th
     dnf = f'(fun x => Nat.testBit {tag}.DN x)'
     pkf = lambda v: f'(Data.pk {B} {tag}.{v})'
     pairpred = f'{tag}.data.pairOK {klexpr} {A} {M} {clf} {dnf} {pkf("RK")}'
-    treepred = f'{tag}.data.treeOK {klexpr} {A} {M} {a["u"]} {clf} {pkf("DT")} {pkf("DF")} {pkf("PR")} {pkf("NT")} {pkf("NF")}'
+    treepred = (f'{tag}.data.treeOK {klexpr} ({skin}).A ({skin}).M {a["u"]} {clf} {pkf("DT")} {pkf("DF")} '
+                f'{pkf("PR")} {pkf("NT")} {pkf("NF")}')
     size = 64 if M <= 6 else max(1, 4096 >> M)
     out = f'''
 /-! ### `{skin}`: {a["nliving"]} living states; the class C has {len(a["C"])}, downstream {len(a["dn"])}, upstream {a["nup"]} -/
@@ -167,7 +168,9 @@ theorem hA : ({skin}).A = {A} := by decide +kernel
 theorem hM : ({skin}).M = {M} := by decide +kernel
 
 {sc.chunks(f'{tag}_pair', pairpred, A, size)}
-{sc.chunks(f'{tag}_tree', treepred, A, 1 << A)}
+theorem {tag}_tree : ∀ x < 2 ^ ({skin}).A, ({treepred}) x = true := by
+  decide +kernel
+
 theorem hρ : data.ρ = bias := by funext j; norm_num [Data.ρ, data, bias]
 
 theorem hu : Nat.testBit CL {a["u"]} = true := by decide +kernel
@@ -185,7 +188,7 @@ theorem {tag}_unique :
   haveI : Nonempty {{x : Fin (2 ^ ({skin}).A) // {qpred}}} := ⟨u⟩
   have hoc := data.oneClass_of {klexpr} ({chain}) (fun _ _ => rfl) hkl tab {clf} {dnf}
     {pkf("RK")} {pkf("DT")} {pkf("DF")} {pkf("PR")} {pkf("NT")} {pkf("NF")} u hu
-    (by rw [hA, hM]; exact {tag}_pair) (by rw [hA, hM]; exact {tag}_tree)
+    (by rw [hA, hM]; exact {tag}_pair) {tag}_tree
   have hQuu : 0 < ({chain}).Q u u :=
     chainQ_pos (K := {skin}) ({chain}) (fun _ _ => rfl) (ω := {a["wu"]}) (by rw [hM]; norm_num) huu
   obtain ⟨μ, lam, hd, hl, -, huniq⟩ := hoc.dominant u hu hQuu
