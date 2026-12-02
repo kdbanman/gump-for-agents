@@ -182,7 +182,8 @@ at 2 σ.
 **A simpler account by links.** For the face's answer at first arrival (claim 4) it is exact: a cell's answer is the
 number of its shortest walks to the face times a value per walk that depends on the walk's length and little on its
 links: one link 0.053 (edge) or 0.085 (far); two links +0.00825 (edge·far and far·edge) and +0.0087 (far·far) at 45
-cells, +0.0079 and +0.0068 at 63. Summed over a layer's core it gives 12 at 45 cells (measured 11.4–11.7), 8 at 63
+cells, +0.0079 and +0.0068 at 63 (over all time; while the face has ≤ 15 cells the two-link walks differ, +0.0109
+against +0.0059, `data/dmg_R9.txt`). Summed over a layer's core it gives 12 at 45 cells (measured 11.4–11.7), 8 at 63
 (measured 9.3 ± 0.3), 4 on an infinite face; under it the factor 12 is not anomalous, it is the 45-cell hull's walk
 count. The account in the brief's words (2, 2, 3, 4 links for layers 2–5 and one factor per link) fits worse: it
 makes layers 2 and 3 equal per cell (measured 2.6× apart in claim 4, 3.7× in claim 1; worst misfit ×2.0–2.8,
