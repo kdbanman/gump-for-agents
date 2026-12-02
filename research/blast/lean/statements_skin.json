@@ -290,12 +290,12 @@
    [
     "ofHull_no_firewall",
     "The same for hull faces.",
-    "For every odd R ≥ 9 (the witness cell (R − 4 − 2j, 2, 2) must have all its neighbours at non-negative coordinates, i.e. away from the hull's other faces); R = 5, 7 are not covered."
+    "For every odd R ≥ 9 (the witness cell (R − 4 − 2j, 2, 2) must have all its neighbours at non-negative coordinates, i.e. away from the hull's other faces); R = 5, 7 are covered by `SkinDepthSmall.lean` (kernel witnesses, `ofHull_firewall_iff5`); at R = 3 the statement is false (argument in `notes/skin.md` §9.2)."
    ],
    [
     "ofTorus_firewall_iff",
     "The structural difference between three real layers and four.",
-    "On every wrapped face (H, D ≥ 1) and every d ≥ 1: a nonempty set of real layers strictly below the face whose death is preserved by every coin pattern (`LayersClosed`; whatever the other cells do) exists iff d ≥ 4. Nothing here is about rates: the measured cliff in ln τ between d = 3 and d = 4 is not derived from it (`notes/skin.md`, section 9)."
+    "On every wrapped face (H, D ≥ 1) and every d ≥ 1: a nonempty set of real layers strictly below the face whose death is preserved by every coin pattern (`LayersClosed`; whatever the other cells do) exists iff d ≥ 4. Nothing here is about rates: the measured cliff in ln τ between d = 3 and d = 4 is not derived from it (`notes/skin.md`, section 9.2)."
    ],
    [
     "ofHull_firewall_iff",
@@ -330,7 +330,7 @@
    [
     "hull54_fw_lambda_one",
     "If a still life or an oscillator survives even in the firewall chain (cells in layers 1 to 3 that no coin can change), exhibit it.",
-    "Exhibited: in `ofHull 5 4` the six faces of the cube centred at (0, 0, 4), at the hull's vertex (0, 0, 5) (three cells in the face, three in layer 1, inside the band), are sent to themselves by every coin pattern; the state is living for `fwKill` (face alive, band alive); so every dominant quasi-stationary law of the firewall chain has λ = 1. Only R = 5 is kernel-checked; SAT finds the same cube at R = 7, 9, 11, 13 (`skin_frozen.py`)."
+    "Exhibited: in `ofHull 5 4` the six faces of the cube centred at (0, 0, 4), at the hull's vertex (0, 0, 5) (three cells in the face, three in layer 1, inside the band), are sent to themselves by every coin pattern; the state is living for `fwKill` (face alive, band alive); so every dominant quasi-stationary law of the firewall chain has λ = 1. By the kernel on the whole skin; every odd R ≥ 7 is `ofHull4_fw_lambda_one` (SkinCorner.lean), which uses this instance for R = 5."
    ],
    [
     "hull75_fw_lambda_one",
