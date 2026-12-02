@@ -24,3 +24,7 @@
 (2) n 6 t 2:    28 minimal histories; at eps = 1/9: sum eps^|M| = 6.969e-06 <= sum over D of G' = 8.224e-06 <= eps^n + n x^-n = 4.625e-02
 (2) n 6 t 3:   268 minimal histories; at eps = 1/9: sum eps^|M| = 1.166e-05 <= sum over D of G' = 1.627e-05 <= eps^n + n x^-n = 4.625e-02
 (2) n 7 t 2:    50 minimal histories; at eps = 1/9: sum eps^|M| = 1.058e-06 <= sum over D of G' = 1.221e-06 <= eps^n + n x^-n = 2.398e-02
+(3) eps 1/9 x 9/4: g* = 1.33333, c2 g* = 0.1111; truncated g_s(x), s = 1..6: 0.03704 0.05405 0.06347 0.06916 0.07278 0.07515
+(3) eps 1/12 x 3: g* = 0.28264, c2 g* = 0.0236; truncated g_s(x), s = 1..6: 0.02778 0.03733 0.04129 0.04307 0.04391 0.04432
+(3) eps 1/20 x 6: g* = 0.10905, c2 g* = 0.0140; truncated g_s(x), s = 1..6: 0.02143 0.02624 0.02751 0.02787 0.02797 0.02801
+ALL CHECKS PASSED
