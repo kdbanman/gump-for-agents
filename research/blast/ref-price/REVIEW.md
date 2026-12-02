@@ -54,11 +54,12 @@ carries no information about gump or about the population being Markov; (ii) it 
 a hull life ends when any of the 8 faces dies, and a face is low when its neighbour face dies (E/D ≈ 7 censorings per
 death at states with lower h).
 
-**Mine [measured]** (`python3 $ANA ident g45a g63a g63b g84a`; the formula reproduces the eigenvalue to 1e-10 or better in
+**Mine [measured]** (`python3 $ANA ident g30a g45a g63a g63b g84a`; the formula reproduces the eigenvalue to 1e-10 or better in
 every run, which also checks the bookkeeping):
 
 | face | own run ln(8·exposure/deaths) | chain −ln λ_K | chain − run | ⟨h⟩_cens/⟨h⟩_π | censored mean p vs π mean |
 |---|---|---|---|---|---|
+| 30 cells (`g30a`, 154,680 deaths) | 6.7861 ± 0.0025 | 6.6255 | −0.1603 | 0.97489 | 11.1 vs 13.6 |
 | 45 cells (`g45a`, 81,801 deaths) | 9.8173 ± 0.0035 | 9.7972 | −0.0201 (face 0 alone: −0.0190) | 0.99710 | 18.4 vs 21.6 |
 | 63 cells (`g63a`, 12,107 deaths) | 13.6461 ± 0.0091 | 13.6451 | −0.0010 | 0.99985 | 27.7 vs 31.3 |
 | 63 cells (`g63b`, 12,014 deaths) | 13.6538 ± 0.0091 | 13.6526 | −0.0011 | 0.99985 | 27.6 vs 31.3 |
@@ -70,7 +71,7 @@ at 63 cells, which is my run's own offset from the anchor (my two seeds pooled 1
 the same at 45 cells (chain 9.801 against their run's 9.8216: −0.021) and −0.16 at 30 cells.
 
 **Verdict.** The sentence "exact at the face's own size [identity proved]" is false: the exact statement is the
-boundary formula above; its term is −0.16 at 30 cells (theirs), −0.020 at 45, −0.001 at 63, −0.0000 at 84: it fades
+boundary formula above; its term is −0.160 at 30 cells (theirs −0.161), −0.020 at 45, −0.001 at 63, −0.0000 at 84: it fades
 with size because h is flat at the states where faces are censored. "63 → 63 reproduces
 13.6300 (identity check)" is a check that the boundary term is small at 63 cells, not an identity. The term is small
 against everything built on it later (rule P's deficits are 0.13–0.25), so no later number falls with it.
