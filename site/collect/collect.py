@@ -687,13 +687,15 @@ ch = [[(b[1] - a[1]) / (b[0] - a[0]), math.hypot(a[2], b[2]) / (b[0] - a[0])] fo
 cq = xv("chords"); assert all(abs(c[0] - cq[2 * i]) < 2e-5 and abs(c[1] - cq[2 * i + 1]) < 2e-5 for i, c in enumerate(ch)), ch
 F13, F16a, F16b = face("eqtorus_1_3_32"), face("eqtorus_4_0_8"), face("eqtorus_1_8_32")
 assert F13[1:3] == xv("l13")[2:4] and F16a[1:3] == xv("l16rows")[0:2] and F16b[1:3] == xv("l16rows")[2:4]
-out["wrap"]["w18"] = {"t12": T12, "chords": ch, "tube120": t120, "line": [cq[8], cq[9]], "high": xv("high"), "l12": l12, "l13": xv("l13"), "f13": F13,
+# (2026-12-02: "tube120" and "high", the drop at 120 cells and "every forecast high", are no longer written: withdrawn, NB 2026-11-20;
+#  they are still checked above as quotes. t12[3] is the 120-cell file's eight seeds, not drawn; the final rows are wrap.w2)
+out["wrap"]["w18"] = {"t12": T12, "chords": ch, "line": [cq[8], cq[9]], "l12": l12, "l13": xv("l13"), "f13": F13,
                       "l16": xv("l16"), "f16": [F16a, F16b], "cpu": xv("cpu"), "bends": xv("bends")[0], "loop21": xv("loop21"), "eq108": xv("eq108"),
                       "pair": xv("pair"), "W": [xv("W14"), xv("W15"), xv("W16")]}
 fr18 = xv("frozen")
 out["wrap"]["long"].update({"c": l12[4], "se": l12[5], "below": [fr18[0], fr18[3]], "z": [fr18[2], fr18[5]], "since": "CLAIMS WL10 (eight seeds)"})
 out["prices"].update({"long": [l12[4], l12[5], 84, 108], "longz": [fr18[2], fr18[5]]})
-out["prices"]["w18"] = {"l12": l12, "chord120": [cq[4], cq[5]], "tube120": t120[1:3], "blast": [bv("falls")[0], bv("fade")[1]]}
+out["prices"]["w18"] = {"l12": l12, "blast": [bv("falls")[0], bv("fade")[1]]}
 # the memory cell (SG33, SG34, SG38): the object files, copied for the page's live runs (laid out by signals-core.js memory,
 # stepped by gump-core.js makeSparse; site/checks/check-signals.js runs every one against the files' checks and the oracle)
 sv = lambda k: N18["sig18"][k].get("value")
