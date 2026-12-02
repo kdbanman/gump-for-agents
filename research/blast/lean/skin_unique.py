@@ -185,7 +185,7 @@ theorem {tag}_unique :
     ∃ μ lam, ({chain}).IsDominantQSD μ lam ∧ 0 < lam ∧
       ∀ ν l, ({chain}).IsQSD ν l → 0 < l → ν = μ ∧ l = lam := by
   {q_hkl}
-  haveI : Nonempty {{x : Fin (2 ^ ({skin}).A) // {qpred}}} := ⟨u⟩
+  have : Nonempty {{x : Fin (2 ^ ({skin}).A) // {qpred}}} := ⟨u⟩
   have hoc := data.oneClass_of {klexpr} ({chain}) (fun _ _ => rfl) hkl tab {clf} {dnf}
     {pkf("RK")} {pkf("DT")} {pkf("DF")} {pkf("PR")} {pkf("NT")} {pkf("NF")} u hu
     (by rw [hA, hM]; exact {tag}_pair) {tag}_tree
@@ -199,7 +199,8 @@ theorem {tag}_unique :
 theorem {tag}_unique_lambda : ∀ ν l, ({chain}).IsQSD ν l → 0 < l → ({lo} : ℝ) ≤ l ∧ l ≤ {hi} := by
   intro ν l hν hl
   obtain ⟨μ, lam, hd, -, huniq⟩ := {tag}_unique
-  obtain ⟨-, rfl⟩ := huniq ν l hν hl
+  obtain ⟨-, hl'⟩ := huniq ν l hν hl
+  rw [hl']
   exact ⟨({rate_clause} μ lam hd).1, ({rate_clause} μ lam hd).2.1⟩
 '''
     return out

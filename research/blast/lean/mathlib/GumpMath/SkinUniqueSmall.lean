@@ -60,7 +60,7 @@ theorem torus1011U_unique :
     intro x; simp
   set u : {x : Fin (2 ^ (ofTorus 1 0 1 1).A) // (x : ℕ) % 2 ^ 3 ≠ 0} :=
     ⟨⟨1, by rw [hA]; norm_num⟩, by norm_num⟩
-  haveI : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 1).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
+  have : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 1).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
   have hoc := data.oneClass_of (fun x => x % 2 ^ 3 == 0) ((ofTorus 1 0 1 1).faceChain 3) (fun _ _ => rfl) hkl tab (fun x => Nat.testBit torus1011U.CL x) (fun x => Nat.testBit torus1011U.DN x)
     (Data.pk 16 torus1011U.RK) (Data.pk 16 torus1011U.DT) (Data.pk 16 torus1011U.DF) (Data.pk 16 torus1011U.PR) (Data.pk 16 torus1011U.NT) (Data.pk 16 torus1011U.NF) u hu
     (by rw [hA, hM]; exact torus1011U_pair) torus1011U_tree
@@ -74,7 +74,8 @@ theorem torus1011U_unique :
 theorem torus1011U_unique_lambda : ∀ ν l, ((ofTorus 1 0 1 1).faceChain 3).IsQSD ν l → 0 < l → (0.5976835774988624412 : ℝ) ≤ l ∧ l ≤ 0.5976835774988624413 := by
   intro ν l hν hl
   obtain ⟨μ, lam, hd, -, huniq⟩ := torus1011U_unique
-  obtain ⟨-, rfl⟩ := huniq ν l hν hl
+  obtain ⟨-, hl'⟩ := huniq ν l hν hl
+  rw [hl']
   exact ⟨(torus1011_rate.2.1 μ lam hd).1, (torus1011_rate.2.1 μ lam hd).2.1⟩
 
 /-! ### `ofTorus 1 0 1 2`: 56 living states; the class C has 39, downstream 17, upstream 0 -/
@@ -121,7 +122,7 @@ theorem torus1012U_unique :
     intro x; simp
   set u : {x : Fin (2 ^ (ofTorus 1 0 1 2).A) // (x : ℕ) % 2 ^ 3 ≠ 0} :=
     ⟨⟨1, by rw [hA]; norm_num⟩, by norm_num⟩
-  haveI : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 2).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
+  have : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 2).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
   have hoc := data.oneClass_of (fun x => x % 2 ^ 3 == 0) ((ofTorus 1 0 1 2).faceChain 3) (fun _ _ => rfl) hkl tab (fun x => Nat.testBit torus1012U.CL x) (fun x => Nat.testBit torus1012U.DN x)
     (Data.pk 16 torus1012U.RK) (Data.pk 16 torus1012U.DT) (Data.pk 16 torus1012U.DF) (Data.pk 16 torus1012U.PR) (Data.pk 16 torus1012U.NT) (Data.pk 16 torus1012U.NF) u hu
     (by rw [hA, hM]; exact torus1012U_pair) torus1012U_tree
@@ -135,7 +136,8 @@ theorem torus1012U_unique :
 theorem torus1012U_unique_lambda : ∀ ν l, ((ofTorus 1 0 1 2).faceChain 3).IsQSD ν l → 0 < l → (0.5452064232196401457 : ℝ) ≤ l ∧ l ≤ 0.5452064232196401458 := by
   intro ν l hν hl
   obtain ⟨μ, lam, hd, -, huniq⟩ := torus1012U_unique
-  obtain ⟨-, rfl⟩ := huniq ν l hν hl
+  obtain ⟨-, hl'⟩ := huniq ν l hν hl
+  rw [hl']
   exact ⟨(torus1012_rate.2.1 μ lam hd).1, (torus1012_rate.2.1 μ lam hd).2.1⟩
 
 /-! ### `ofTorus 1 0 1 3`: 448 living states; the class C has 192, downstream 232, upstream 24 -/
@@ -203,7 +205,7 @@ theorem torus1013U_unique :
     intro x; simp
   set u : {x : Fin (2 ^ (ofTorus 1 0 1 3).A) // (x : ℕ) % 2 ^ 3 ≠ 0} :=
     ⟨⟨10, by rw [hA]; norm_num⟩, by norm_num⟩
-  haveI : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 3).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
+  have : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 3).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
   have hoc := data.oneClass_of (fun x => x % 2 ^ 3 == 0) ((ofTorus 1 0 1 3).faceChain 3) (fun _ _ => rfl) hkl tab (fun x => Nat.testBit torus1013U.CL x) (fun x => Nat.testBit torus1013U.DN x)
     (Data.pk 16 torus1013U.RK) (Data.pk 16 torus1013U.DT) (Data.pk 16 torus1013U.DF) (Data.pk 16 torus1013U.PR) (Data.pk 16 torus1013U.NT) (Data.pk 16 torus1013U.NF) u hu
     (by rw [hA, hM]; exact torus1013U_pair) torus1013U_tree
@@ -217,7 +219,8 @@ theorem torus1013U_unique :
 theorem torus1013U_unique_lambda : ∀ ν l, ((ofTorus 1 0 1 3).faceChain 3).IsQSD ν l → 0 < l → (0.5962191688977803352 : ℝ) ≤ l ∧ l ≤ 0.5962191688977803353 := by
   intro ν l hν hl
   obtain ⟨μ, lam, hd, -, huniq⟩ := torus1013U_unique
-  obtain ⟨-, rfl⟩ := huniq ν l hν hl
+  obtain ⟨-, hl'⟩ := huniq ν l hν hl
+  rw [hl']
   exact ⟨(torus1013_rate.2.1 μ lam hd).1, (torus1013_rate.2.1 μ lam hd).2.1⟩
 
 /-! ### `ofHull 1 1`: 7 living states; the class C has 4, downstream 3, upstream 0 -/
@@ -264,7 +267,7 @@ theorem hull11U_unique :
     intro x; simp
   set u : {x : Fin (2 ^ (ofHull 1 1).A) // (x : ℕ) % 2 ^ 3 ≠ 0} :=
     ⟨⟨7, by rw [hA]; norm_num⟩, by norm_num⟩
-  haveI : Nonempty {x : Fin (2 ^ (ofHull 1 1).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
+  have : Nonempty {x : Fin (2 ^ (ofHull 1 1).A) // (x : ℕ) % 2 ^ 3 ≠ 0} := ⟨u⟩
   have hoc := data.oneClass_of (fun x => x % 2 ^ 3 == 0) ((ofHull 1 1).faceChain 3) (fun _ _ => rfl) hkl tab (fun x => Nat.testBit hull11U.CL x) (fun x => Nat.testBit hull11U.DN x)
     (Data.pk 16 hull11U.RK) (Data.pk 16 hull11U.DT) (Data.pk 16 hull11U.DF) (Data.pk 16 hull11U.PR) (Data.pk 16 hull11U.NT) (Data.pk 16 hull11U.NF) u hu
     (by rw [hA, hM]; exact hull11U_pair) hull11U_tree
@@ -278,7 +281,8 @@ theorem hull11U_unique :
 theorem hull11U_unique_lambda : ∀ ν l, ((ofHull 1 1).faceChain 3).IsQSD ν l → 0 < l → (0.4507005050804512386 : ℝ) ≤ l ∧ l ≤ 0.4507005050804512387 := by
   intro ν l hν hl
   obtain ⟨μ, lam, hd, -, huniq⟩ := hull11U_unique
-  obtain ⟨-, rfl⟩ := huniq ν l hν hl
+  obtain ⟨-, hl'⟩ := huniq ν l hν hl
+  rw [hl']
   exact ⟨(hull11_rate.2.1 μ lam hd).1, (hull11_rate.2.1 μ lam hd).2.1⟩
 
 end Gump.Skin

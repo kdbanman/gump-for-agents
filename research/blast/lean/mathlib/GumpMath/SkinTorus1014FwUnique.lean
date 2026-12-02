@@ -246,7 +246,7 @@ theorem torus1014FwU_unique :
     rw [Torus1014FwData.kl_eq]
   set u : {x : Fin (2 ^ (ofTorus 1 0 1 4).A) // ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) x = false} :=
     ⟨⟨10, by rw [hA]; norm_num⟩, by rw [Torus1014FwData.kl_eq]; decide⟩
-  haveI : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 4).A) // ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) x = false} := ⟨u⟩
+  have : Nonempty {x : Fin (2 ^ (ofTorus 1 0 1 4).A) // ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) x = false} := ⟨u⟩
   have hoc := data.oneClass_of (fun x => x % 2 ^ 3 == 0 || decide (x % 2 ^ 12 < 2 ^ 3)) ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one) (fun _ _ => rfl) hkl tab (fun x => Nat.testBit torus1014FwU.CL x) (fun x => Nat.testBit torus1014FwU.DN x)
     (Data.pk 16 torus1014FwU.RK) (Data.pk 16 torus1014FwU.DT) (Data.pk 16 torus1014FwU.DF) (Data.pk 16 torus1014FwU.PR) (Data.pk 16 torus1014FwU.NT) (Data.pk 16 torus1014FwU.NF) u hu
     (by rw [hA, hM]; exact torus1014FwU_pair) torus1014FwU_tree
@@ -260,7 +260,8 @@ theorem torus1014FwU_unique :
 theorem torus1014FwU_unique_lambda : ∀ ν l, ((ofTorus 1 0 1 4).killedBy bias ((ofTorus 1 0 1 4).fwKill 3 d111 (1 - 2 * 4)) bias_nonneg bias_le_one).IsQSD ν l → 0 < l → (0.9287984539159817 : ℝ) ≤ l ∧ l ≤ 0.9287984539170896 := by
   intro ν l hν hl
   obtain ⟨μ, lam, hd, -, huniq⟩ := torus1014FwU_unique
-  obtain ⟨-, rfl⟩ := huniq ν l hν hl
+  obtain ⟨-, hl'⟩ := huniq ν l hν hl
+  rw [hl']
   exact ⟨(torus1014Fw_rate.2.1 μ lam hd).1, (torus1014Fw_rate.2.1 μ lam hd).2.1⟩
 
 end Gump.Skin
