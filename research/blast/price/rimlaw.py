@@ -2,7 +2,7 @@
 """rimlaw.py (successor): is a thin hull face's one-generation law a function of (p, r) alone (p live cells, r of them
 on the rim)?  Reads data/pkr2_R{9,11}.txt (pkr2.c's "Q p r n mean var" rows).
     python3 research/blast/price/rimlaw.py          (45 -> 63 cells)
-    python3 research/blast/price/rimlaw.py 11 13    (63 -> 84 cells; data/pkr2_R13.txt)
+    python3 research/blast/price/rimlaw.py 11 13    (63 -> 84 cells; data/pkr2_R13.txt; 13b the second run, 13p both)
 Prints, for 6 <= p <= 10: the (p, r) means and variances at 45 and 63 cells side by side, and the 63-cell g(p), w(p)
 predicted from the 45-cell (p, r) rows reweighted by the 63-cell distribution of r given p (law of total variance),
 against the measured ones; and theta = 2(g - 1)/w for both."""
@@ -11,14 +11,14 @@ import numpy as np
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 def read(R):
     Q = {}
-    for l in open(os.path.join(D, f'pkr2_R{R}.txt')):
+    for l in open(os.path.join(D, f'pkr2_R{R}.txt')):  # R may be '13p' (the two 84-cell runs pooled)
         if l.startswith('Q '):
             _, p, r, n, m, v = l.split(); Q[(int(p), int(r))] = (float(n), float(m), float(v))
     return Q
 import sys
-ra, rb = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (9, 11)
+ra, rb = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ('9', '11')
 a, b = read(ra), read(rb)
-AOF = {7: 30, 9: 45, 11: 63, 13: 84}
+AOF = {'7': 30, '9': 45, '11': 63, '13': 84, '13b': 84, '13p': 84}
 worst = 0
 for p in range(6, 11):
     print(f'p = {p}:  r   n, mean, var (R {ra})  |  n, mean, var (R {rb})   diff of means')

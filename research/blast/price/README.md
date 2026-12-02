@@ -13,12 +13,12 @@ plus the drift of that law with the face's size. At 84 cells: V = 0.0914 + 0.136
 0.005, total 0.2166 = gump's slope. The chain built from a face's own law (rows ≤ 5 borrowed from 63 cells, at 108 cells rows 6–12 from 84) gives
 18.090 at 84 cells and 23.262 at 108 against 18.141 and 23.339. A rule with no lifetime in it (the next smaller face's thin rows, the target's own
 living rows) gives gump's slopes 0.2119/0.2147/0.2166 as 0.2150/0.2138/0.2160 and is low in level by one size step's
-drift (0.14). The drift on the hull is the rim leaving the thin face (45 → 63 to 0.007 in the thin root; 63 → 84 within noise). Rimmed against wrapped: the
+drift (0.14). The drift on the hull is the rim leaving the thin face (all of it from 45 to 63 cells, about four fifths from 63 to 84). Rimmed against wrapped: the
 order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is in the laws at equal size, whose
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
 (its crash: boom and bust); the rest is in opposite drifts. Why the laws differ is not explained.
 
-## In brief (successor; state at 09:50 UTC; a second `pkr2` run at 84 cells pending)
+## In brief (successor; state at 09:55 UTC; a second 63-cell seed pending)
 
 1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
    ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
@@ -78,11 +78,13 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    distribution of r given p, gives 2(g − 1)/w = 0.566, 0.564, 0.552, 0.547, 0.537 for p = 6 … 10 against the
    63-cell 0.565, 0.557, 0.547, 0.542, 0.539, while the 45-cell values are 0.534, 0.528, 0.514, 0.506, 0.493. (The
    (p, r) rows themselves are not size-independent: the 63-cell means are higher by 0.04–0.39 cells, forecast 68
-   false; g and w separately are not reproduced, their ratio is.) From 63 to 84 cells (`rimlaw.py 11 13`, one 84-cell
-   run of 150 deaths, thin rows ± 0.02): the rim share of a thin face falls to 0.449 at p = 8 (forecast 74 true), the
-   63-cell (p, r) rows reweighted give g within 0.006 (forecast 69 true) and a rise of the root of +0.024 against
-   +0.018 measured (+0.016 in the two long runs); row by row they miss by 0.018 on average (forecast 73 false). So
-   the rim mix carries most of the hull's drift over both steps, within the noise of the 84-cell thin rows.
+   false; g and w separately are not reproduced, their ratio is.) From 63 to 84 cells (`rimlaw.py 11 13p`, two 84-cell
+   runs of 3,000,000 generations pooled; one run alone: `11 13`, thin rows ± 0.02): the rim share of a thin face falls
+   to 0.451 at p = 8 (0.449 in the first run, forecast 74 true); the 63-cell (p, r) rows reweighted give g within
+   0.006 (forecast 69 true), the root row by row within 0.009 (forecast 77 true; one run alone 0.018, forecast 73
+   false), and a mean rise of the root of +0.023 against +0.018 measured (+0.016 in the two long `pk` runs; forecast
+   77 true). **So the rim mix carries the hull's thin drift over both steps: all of it from 45 to 63 cells, about
+   four fifths of it (±0.009) from 63 to 84.**
    But a wrapped face's thin rows drift as much (48 → 63: +0.03–0.046; 63 → 84: +0.016–0.024, forecast 55 true; at
    equal p, 63 → 84: +0.01 to +0.045 on the wrapped face, +0.01 to +0.035 on the hull), so the rim is not the only
    cause; on a wrapped face the finite periodic size (a thin face's clusters near their own images across the short
@@ -231,9 +233,10 @@ ahead of the commits; the commits count). Clauses in order; **bold** = the main 
 - Block 17 (108-cell law): 70 false (rows reach p = 13); 71 **true** (23.262, −0.077), true; 72 true (0.2137), true.
 - Block 18: 73 false (row by row 0.018), 74 true (0.449).
 - Block 19: 75 true (0.1080), true; 76 true (by 0.097).
-- Block 20: pending at the time of writing (see below if scored).
+- Block 20: 77 true (row by row 0.0094 with the two 84-cell runs pooled), true (rise +0.018 against +0.023).
+- Block 21: pending (second 63-cell seed).
 
-Tally of the successor's decided clauses (blocks 10–19): 32 true, 18 false. The forecasts that carry the account
+Tally of the successor's decided clauses (blocks 10–20): 34 true, 18 false. The forecasts that carry the account
 (49, 54, 60, 71) held; those on tubes all failed.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
