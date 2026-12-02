@@ -5024,3 +5024,37 @@ counts: `python3 research/audit/blastsweep/lead_fit.py 6 5 10 research/audit/bla
 research/audit/blastsweep/results/hist/c12L_all.a3`; the lead's fresh seeds:
 `research/scratch/audit_sweep/bin/sw front 2 2 200 5 1660 1778 3 45 70 200 2000 990001 1 1 OUT` (gump: `… 200 8 0 0
 3 45 …`), `…/an front 3 60 20 100 0 OUT`, kept as `results/hist/lead_c12.a3` and `lead_g12.a3`.
+
+## 2026-12-02: the other session's report entry of 2026-12-02 quotes its own sources correctly, with eight stale or loose statements and nothing of substance wrong
+
+A clerical audit the other session asked for: does the entry "The blast of 2026-12-02" of `research/blast/REPORT.md`
+(lines 1098 to 1440, the whole entry) say what its cited READMEs, proofs, reviews and data files say? Auditor: a
+subagent of the lead; nothing was re-run and the science was not judged. Report:
+`research/audit/REVIEW-blast-report-quotes.md` (the table of every statement that is not a clean match).
+
+[checked by reading] 403 quantitative statements and attributions: 372 match their source, 4 are rounded, 8 differ,
+2 are not in the source they cite, and 17 are outputs of a check command whose log is not kept. Every attribution
+to a referee ("reproduced", "corrected", "found correct") is backed by that referee's verdict table. The sections
+"How deep the skin must be" (44 statements) and "The tube's sweep price" (22) are clean.
+
+The eight that differ, none of which changes a result:
+- Five are stale against the final version of the session's own referee reports, and the entry's own addendum
+  already has the newer figure: the leverage of the 312-cell floor "2–4 nats" (final: 0.8 to 4.6); the referee's
+  63-cell gump runs "2.9σ above the anchor" (final: 2.6σ, 13.649 against 13.633 ± 0.006); two places that say the
+  referee's 84-cell law and 63-cell dead core were pending (final: 0.2130 ± 0.0007 and 13.337 ± 0.017); a place that
+  says the row-lifetime referee's repairs were not made (they are).
+- One is loosely worded: "0.1225 ± 0.0073 at u = 12, 0.069 at u = 14 with the 12-cell players" (`b2tube/PROOF2.md`:
+  0.1225 is against the 18-cell players, 0.103 ± 0.007 against the 12-cell ones; the lead reads the sentence as
+  ambiguous, not wrong).
+- One overstates: the dead-floor chain has "no settled lanes" (the referee: 2 of 105,767 lives at 45 cells).
+- The extreme cores at 63 cells, "0.23–0.28", is the looser of the source's own two pairs (its table gives 0.27 to
+  0.28); two outside programs give 0.32 to 0.34 (CLAIMS FD4).
+Not in the cited source: "0.48 at 84" cites a file that has 45- and 63-cell rows only (the value is in
+`ffs2/data/rows/r84_d4_b002.sum`); a date given to a quotation of the owner that the cited brief does not date.
+
+The lead's spot check [by reading]: four of the findings looked up in the report and the sources (the 2.9σ, the
+0.2130, the 0.8 to 4.6, the missing 84-cell rows of `leverage.sum`): all four as the auditor says.
+
+Not audited: the timings and counts of the session's own check run (no log in the tree); raw data behind the
+READMEs. What this does and does not mean: the entry is a faithful summary of its sources. Whether the sources are
+right is a separate question, answered so far for three parts of it (CLAIMS RW1, RW2, FD1 to FD5, FS1 to FS4).
