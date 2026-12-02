@@ -5,3 +5,12 @@ line L=6 torus H=12 (k=1 periods) geometry realised: True; 1500 random generatio
 line L=7 torus H=14 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 1616   PASS
 line L=8 torus H=16 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 1827   PASS
 line L=11 torus H=22 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 2551   PASS
+line L=4 torus H=16 (k=2 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 965   PASS
+line L=3 torus H=12 (k=2 periods) geometry realised: True; 500 random generations: oracle.step vs closed form mismatches = 0; negative control = 242   PASS
+row L=4 torus H=4 (k=1 periods) geometry realised: False [cell (2, 1, 2) plays roles ['coin2', 'dead']]; 1500 random generations: oracle.step vs closed form mismatches = 2587; negative control = 2704   FAIL
+row L=6 torus H=6 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 1369   PASS
+row L=8 torus H=8 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 1876   PASS
+row L=12 torus H=12 (k=1 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 2781   PASS
+row L=4 torus H=8 (k=2 periods) geometry realised: True; 1500 random generations: oracle.step vs closed form mismatches = 0; negative control = 919   PASS
+L=8: line full, its 3L coins alive, the rest dead: off-line cells of the layer alive after one step: 0 (cell c=(2, -1, 0) has 1 live neighbour)
+      the same with c's own three cells beneath alive too: c has 4 live neighbours and is BORN in one oracle step
