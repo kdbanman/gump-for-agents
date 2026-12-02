@@ -269,7 +269,7 @@ uniform in each layer (the reduction modulo the period lattice puts every cell o
 the hull's other faces (R ≥ 9 for d = 3); R = 5 and 7 are checked by the kernel at witness cells
 (`SkinDepthSmall.lean`), so the iff holds for every odd R ≥ 5. At R = 3 it fails [argument, not in Lean]: with d = 3 the state
 "layers 1 and 2 dead" is closed there, because the hull cuts the coin layers (a layer-2 cell sees at most one face
-cell and two coins).
+cell and two coins, a layer-1 cell two face cells and one coin: at most 3, no birth).
 
 **What this says about the measurements, and what it does not.** Proved: with three real layers there is no
 closed set of dead layers between the face and the coins (the coins can reach every real layer from states
