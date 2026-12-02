@@ -1,0 +1,4 @@
+63-cell hull, four codes pooled: +0.0204 ± 0.0072
+per core cell of layer 4  : hull 45 0.00051 ± 0.00031; hull 63 0.00113 ± 0.00040; wrapped 63 0.00106 ± 0.00014; mean 0.00098, χ² 2.8 on 2; predicted then: hull 45 +0.0088, hull 63 +0.0177, wrapped 63 +0.0619
+per tip cell              : hull 45 0.00153 ± 0.00093; hull 63 0.00226 ± 0.00080; wrapped 63 0.00106 ± 0.00014; mean 0.00111, χ² 2.4 on 2; predicted then: hull 45 +0.0033, hull 63 +0.0100, wrapped 63 +0.0700
+the agent's forecast, +0.0005 per core cell of layer 4: hull 45 +0.0045 against +0.0046 ± 0.0028 (+0.0 σ); hull 63 +0.0090 against +0.0204 ± 0.0072 (+1.6 σ); wrapped 63 +0.0315 against +0.0670 ± 0.0090 (+3.9 σ)
