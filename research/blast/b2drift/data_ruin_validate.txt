@@ -1,0 +1,24 @@
+# 2026-12-02T06:49Z python3 skin.py validate 1000 (re-run by the successor)
+gump on slab (2,2),(0,10), 480 cells: 1000 generations x 3 lanes against the oracle: ALL EQUAL
+   negative control (one neighbour replaced): fails at generation 1, as it must
+gump on slab (1,4),(0,21), 504 cells: 1000 generations x 3 lanes against the oracle: ALL EQUAL
+   negative control (one neighbour replaced): fails at generation 3, as it must
+skin chain L = 5 on (2,2),(0,10): 1000 generations x 3 lanes, each step checked in the oracle: ALL EQUAL; coin shares 0.4043 0.4334 (biases 0.4053 0.4341)
+   negative control (one neighbour of a cell of layer 4 replaced): fails at generation 1, as it must
+VALIDATION PASSED
+# python3 ruin.py validate 4 0 6 1000
+gump on slab (4,0),(0,6), 576 cells: 1000 generations x 3 lanes against the oracle: ALL EQUAL
+   negative control: fails at generation 1, as it must
+skin chain L = 5 on (4,0),(0,6): 1000 generations x 3 lanes, each step lifted into the oracle: ALL EQUAL
+   negative control (layer 4): fails at generation 1, as it must
+VALIDATION PASSED
+seconds 68
+# python3 ruin.py fastvalidate 2 2 10 1000; python3 ruin.py fastvalidate 4 0 6 1000
+fast skin chain L = 5 on (2,2),(0,10): 1000 generations x 3 lanes, each step lifted into the oracle with its coins: ALL EQUAL; coin shares 0.4044 0.4344 (biases 0.4053 0.4341); face density at the end 0.489
+   negative control (one neighbour of a cell of layer 4 replaced): fails at generation 1, as it must
+FAST VALIDATION PASSED
+seconds 27
+fast skin chain L = 5 on (4,0),(0,6): 1000 generations x 3 lanes, each step lifted into the oracle with its coins: ALL EQUAL; coin shares 0.4058 0.4332 (biases 0.4053 0.4341); face density at the end 0.514
+   negative control (one neighbour of a cell of layer 4 replaced): fails at generation 8, as it must
+FAST VALIDATION PASSED
+seconds 37
