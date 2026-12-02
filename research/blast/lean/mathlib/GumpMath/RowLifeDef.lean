@@ -154,6 +154,9 @@ theorem coinPt_inj (L : ℕ) (hL : 0 < L) {m m' : ℕ} (hm : m < 3 * L) (hm' : m
 
 /-! ### The closed form (Lemma 1 of the paper) -/
 
+theorem toNat_mod (n L : ℕ) : (((n : ℤ)) % (L : ℤ)).toNat = n % L := by
+  rw [← Int.natCast_mod]; exact Int.toNat_natCast _
+
 theorem pt_add_mk (a b c d e f : ℤ) : (⟨a, b, c⟩ : Pt) + ⟨d, e, f⟩ = ⟨a + d, b + e, c + f⟩ := rfl
 
 theorem rule_le_five (a : Bool) {n : ℕ} (h : n ≤ 5) :
@@ -230,16 +233,11 @@ theorem line_step {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) :
     cfg_dead hL x ω (by simp [lcell, lay]; omega) (by simp [lcell]) (by simp [lcell, lay]; omega)
   have e2 : (line L).cfg x ω (lcell i + ⟨0, 2, -2⟩) = x.testBit ((i + 1) % L) := by
     have : lcell i + ⟨0, 2, -2⟩ = lcell ((i : ℤ) + 1) := by simp only [lcell, pt_add_mk, Pt.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
-    rw [this, cfg_line hL]; congr 1; omega
+    rw [this, cfg_line hL, show ((i : ℤ) + 1) = ((i + 1 : ℕ) : ℤ) by push_cast; ring, toNat_mod]
   have e3 : (line L).cfg x ω (lcell i + ⟨0, -2, 2⟩) = x.testBit ((i + L - 1) % L) := by
     have : lcell i + ⟨0, -2, 2⟩ = lcell ((i : ℤ) - 1) := by simp only [lcell, pt_add_mk, Pt.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
-    rw [this, cfg_line hL]; congr 1
-    rcases Nat.eq_zero_or_pos i with h0 | h0
-    · subst h0
-      have : ((0 : ℕ) : ℤ) - 1 = -1 * 1 + (L - 1) := by push_cast; ring
-      rw [this, Int.add_mul_emod_self_left] -- fallthrough handled below
-      all_goals omega
-    · omega
+    rw [this, cfg_line hL, show (i : ℤ) - 1 = ((i + L - 1 : ℕ) : ℤ) + (-1) * (L : ℤ) by omega,
+      Int.add_mul_emod_self, toNat_mod]
   have e4 : (line L).cfg x ω (lcell i + ⟨0, -2, -2⟩) = ω.testBit (3 * i + 2) := by
     have : lcell i + ⟨0, -2, -2⟩ = under i 2 := by simp only [lcell, under, pt_add_mk, Pt.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
     rw [this, cfg_under hL x ω i hi 2 (by norm_num)]
@@ -251,7 +249,7 @@ theorem line_step {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) :
     cfg_dead hL x ω (by simp [lcell]) (by simp [lcell, lay]; omega) (by simp [lcell])
   have e8 : (line L).cfg x ω (lcell i + ⟨-1, -1, 0⟩) = ω.testBit (3 * i) := by
     have : lcell i + ⟨-1, -1, 0⟩ = under i 0 := by simp only [lcell, under, pt_add_mk, Pt.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
-    rw [this, cfg_under hL x ω i hi 0 (by norm_num)]; rfl
+    rw [this, cfg_under hL x ω i hi 0 (by norm_num)]
   have e9 : (line L).cfg x ω (lcell i + ⟨1, 0, 1⟩) = false :=
     cfg_dead hL x ω (by simp [lcell]) (by simp [lcell]) (by simp [lcell])
   have e10 : (line L).cfg x ω (lcell i + ⟨1, 0, -1⟩) = false :=
@@ -262,7 +260,7 @@ theorem line_step {L : ℕ} (hL : 0 < L) (x ω : ℕ) {i : ℕ} (hi : i < L) :
     have : lcell i + ⟨-1, 0, -1⟩ = under i 1 := by simp only [lcell, under, pt_add_mk, Pt.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
     rw [this, cfg_under hL x ω i hi 1 (by norm_num)]
   have e0 : (line L).cfg x ω (lcell i) = x.testBit i := by
-    rw [cfg_line hL]; congr 1; omega
+    rw [cfg_line hL, toNat_mod, Nat.mod_eq_of_lt hi]
   have hcount : count ((line L).cfg x ω) (lcell i) = bit x ((i + L - 1) % L) + bit x ((i + 1) % L) +
       (bit ω (3 * i) + bit ω (3 * i + 1) + bit ω (3 * i + 2)) := by
     simp only [count, hnb, List.countP_map, offsets]
