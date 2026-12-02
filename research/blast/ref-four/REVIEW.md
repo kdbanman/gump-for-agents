@@ -10,7 +10,8 @@ Referee `ref-four`, 2026-12-02. Program `rf.c` written from `reference/oracle.py
    of layer 4 alone (+0.0059 ± 0.0030), the d = 4 chain (−0.0007 ± 0.0033), `E24` (+0.0247 ± 0.0033), `E24 − A4`
    (+0.025 ± 0.004), `U3del1 > U3` and `U3del2 < U3` (11 and 11 σ), the face's answer to one cell at first arrival
    (−0.1056, −0.0847, +0.0330, +0.0029) and δ on every link (to 1%). My Δ's run 0.7 σ below theirs on average
-   (0.3 σ of it the two gump references); `only1` is 2.2 σ below theirs on one seed (see the table).
+   (0.3 σ of it the two gump references); `only1` is 2.5 σ below theirs on two seeds (raw ln τ
+   10.1659 ± 0.0043 against their 10.1817 ± 0.0053: not resolved; their row is one seed).
 2. **Claim 2 does not reproduce: texture is worth something** [measured, 3 seeds each]: layers 0–2 reading the core
    of layers ≥ 3 as it was 64 generations ago cost +0.185 ± 0.003, coins +0.203 ± 0.003: difference +0.017 ± 0.004
    (4.9 σ; theirs +0.005 ± 0.007, 1.6 σ from mine). Coins at the chain's own density (0.423 instead of 0.4145) cost
@@ -79,7 +80,7 @@ reference's included; "diff/σ" = (mine − theirs)/σ. Rows of one tag and seve
 ```
 gump reference: pooled 9.8192 ± 0.0020 (239973 deaths); rd.c's three rows 9.8193 ± 0.0025; my row(s) 9.8190 ± 0.0036 (3M gen.)
 row                 theirs             mine  diff/σ  gens   ln τ
-only1      +0.3640 ± 0.0050  +0.3436 ± 0.0077   -2.22   1.0M 10.1629 ± 0.0074  (1 seed)
+only1      +0.3640 ± 0.0050  +0.3467 ± 0.0047   -2.51   3.0M 10.1659 ± 0.0043  (2 seeds)
 only2      +0.2270 ± 0.0050  +0.2286 ± 0.0073   +0.18   1.0M 10.0478 ± 0.0070  (1 seed)
 only3      +0.1850 ± 0.0050  +0.1745 ± 0.0032   -1.77   8.0M 9.9937 ± 0.0024  (2 seeds)
 only4      +0.0114 ± 0.0028  +0.0059 ± 0.0030   -1.33   8.0M 9.8252 ± 0.0022  (2 seeds)
@@ -197,7 +198,7 @@ the 45-cell hull the tip p + 2·far is a coin of the d = 4 chain for only 3 of t
 | 1 | `only3` agrees (0.85) | yes (−1.8 σ, two seeds) |
 | 2 | `only4` agrees, in [0.003, 0.020] (0.8) | yes (+0.0059, −1.3 σ) |
 | 2b | `only4` > 0 by ≥ 2 σ (0.6) | no (1.97 σ) |
-| 3 | `only1`, `only2`, `only5` all agree (0.7) | pending (row running) |
+| 3 | `only1`, `only2`, `only5` all agree (0.7) | no (`only1` −2.5 σ on two seeds; `only2` +0.2 σ, `only5` −0.4 σ) |
 | 4 | `U3` agrees (0.85) | yes (+1.0 σ) |
 | 5 | `U3del64` agrees with theirs and with my `U3` (0.8) | no (agrees with theirs, −1.1 σ; 4.9 σ below my `U3`) |
 | 6 | `U3del1` above my `U3` by ≥ 3 σ (0.75) | yes (11.5 σ) |

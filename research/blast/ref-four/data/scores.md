@@ -3,7 +3,7 @@
 | 1 | `only3` agrees (0.85) | yes (−1.8 σ, two seeds) |
 | 2 | `only4` agrees, in [0.003, 0.020] (0.8) | yes (+0.0059, −1.3 σ) |
 | 2b | `only4` > 0 by ≥ 2 σ (0.6) | no (1.97 σ) |
-| 3 | `only1`, `only2`, `only5` all agree (0.7) | pending (row running) |
+| 3 | `only1`, `only2`, `only5` all agree (0.7) | no (`only1` −2.5 σ on two seeds; `only2` +0.2 σ, `only5` −0.4 σ) |
 | 4 | `U3` agrees (0.85) | yes (+1.0 σ) |
 | 5 | `U3del64` agrees with theirs and with my `U3` (0.8) | no (agrees with theirs, −1.1 σ; 4.9 σ below my `U3`) |
 | 6 | `U3del1` above my `U3` by ≥ 3 σ (0.75) | yes (11.5 σ) |
