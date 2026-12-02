@@ -810,20 +810,22 @@
     867,
     39,
     34,
-    80,
-    120,
+    40,
+    300,
     37,
-    67
+    67,
+    599,
+    80
    ],
-   "quote": "Of the 867 guns at C ≤ 39, 34 survive the echo E changed: left standing, and from then on firing a hole with every rake; with one of them and a healing end E alone turns the line into a clock of period 4N − 12 (or −16, −20), N = 80 to 120. The first objects left alive and changed by a signal. (At C ≤ 37 all 67 guns die, as the sixth push found)",
+   "quote": "Of the 867 guns at C ≤ 39, 34 survive the echo E changed: within 140 generations of an E put on 24 units down the stream each stands in another state of period 4 and from then on fires a hole with every rake (the same after N1 and EE; U kills them). No other gun is left firing anything, and none of the 67 at C ≤ 37 survives (as the sixth push found). With one of the 34 and an end that heals a hole, E alone turns the line into a clock of period 4n + 4, n the units of plain train between end and gun (4N − 12 with end 70 at every N tried from 40 to 300; all 599 healing ends at C ≤ 37 at N = 80). The first objects left alive and changed by a signal",
    "src": "CLAIMS SG36",
    "how": "quoted"
   },
   "gradeSG36": {
    "words": [
-    "nobody has repeated it"
+    "the same 34 and no other"
    ],
-   "quote": "C (the reviewer's code alone, on the oracle's step; nobody has repeated it)",
+   "quote": "A (2026-12-02: a second agent's own enumeration, stepper and tests give the same 34 and no other, the same 867 and 67 and the same clock; the lead re-ran its `validate.py`, `orbit` and `clock`)",
    "src": "CLAIMS SG36, level column",
    "how": "quoted"
   },
@@ -995,15 +997,15 @@
    "words": [
     "do not coexist usefully on one store"
    ],
-   "quote": "Write, read and call do not coexist usefully on one store: push 8b's reader left of the line reads plain wire whatever the count and is destroyed by a release; inside the stretch it tells the stretch but a call then destroys reader, line and wire; 13 or more units right of the wall it survives set, add, add, call and answers the same for counts 1, 3 and 0.",
+   "quote": "Write, read and call do not coexist usefully on one store: push 8b's reader left of the line reads plain wire whatever the count and is destroyed by a release; inside the stretch it tells the stretch but a call then destroys reader and wire, and in 7 of the 10 placements tried the line too (with the reader on the last unit of the stretch, k = 5, 6, 7, the line's cells are all still there 800 generations on); 13 to 30 units right of the wall it survives set, add, add, call and answers the same for counts 1, 3 and 0.",
    "src": "CLAIMS SG41",
    "how": "quoted"
   },
   "gradeSG41": {
    "words": [
-    "not re-run"
+    "identical line for line"
    ],
-   "quote": "C (the reviewer's code; not re-run). Not tried: 8b's other 22 placements, its reader b8",
+   "quote": "A (2026-12-02: a second agent's stepper equals the oracle at every generation of the three scenarios and its five tables are identical line for line; `orc` re-run by the lead)",
    "src": "CLAIMS SG41, level column",
    "how": "quoted"
   },
@@ -1095,7 +1097,7 @@
   },
   {
    "said": "No gun survives an echo (every gun listed, and a search within bounds)",
-   "now": "True of the 67 guns at C ≤ 37. Of the 867 at C ≤ 39, 34 are left standing and changed, and from then on fire a hole with every rake (one code on the oracle's step; nobody has repeated it)",
+   "now": "True of the 67 guns at C ≤ 37. Of the 867 at C ≤ 39, 34 are left standing and changed, and from then on fire a hole with every rake (two codes; the 34 changed guns are exact orbits on the oracle)",
    "by": "a reviewer with independent code (research/audit/REVIEW-signals-7.md)",
    "line": "signals",
    "words": [
