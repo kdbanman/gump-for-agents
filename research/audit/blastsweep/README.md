@@ -41,7 +41,7 @@ below and the seeds in `run.sh`, or refitted from the counts kept under `results
 
 ## Reproduce
 
-    sh validate.sh                       # about 3 minutes; prints 10 (passed) and 3 (negative controls failed)
+    sh validate.sh                       # about 3 minutes; prints 12 (passed) and 3 (negative controls failed)
     B=../../scratch/audit_sweep/bin; S=../../scratch/audit_sweep
     $B/sw front 2 2 200 5 1660 1778 3 45 70 200 2 77 1 1 $S/small_front.bin
     $B/sw band 2 2 240 5 1660 1778 120 180 70 140 2 78 $S/small_band.bin

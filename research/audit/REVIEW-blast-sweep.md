@@ -66,6 +66,7 @@ the recorded fronts are recomputed from the dumped states; coin shares within 5�
 | (2,2),(0,20) | 5 | wall 3, cut 10, both orientations of s | 1000 × 4 each | equal |
 | (4,0),(0,12) | 5 | wall 3, cut 7, both orientations | 1000 × 4 each | equal |
 | (1,3),(0,20) | 5 | wall 12, cut 16 | 1000 × 4 | equal |
+| (1,3),(0,40) | 5 | wall 3, cut 30, both orientations | 600 × 4 each | equal |
 | (2,2),(0,20), (4,0),(0,12) | 8 (gump) | with and without wall and cut | 1000 × 4 each | equal |
 | (2,2),(0,30) | 5 and 8 | band of 14 units, two fronts (A_t, B_t recomputed) | 600 × 4 each | equal |
 | negative controls (one neighbour entry replaced; `SW_BREAK=1`) | 5, 8, 5 | | 60 × 4 | **fail** at generations 3, 12, 15 |
