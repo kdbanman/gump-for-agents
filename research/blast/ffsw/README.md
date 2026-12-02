@@ -11,7 +11,8 @@ tried can do much better:** along real death paths the committor q (the chance t
 coins, dies too) is exactly 1 for the last two generations, passes through middle values for about three generations
 (median, at 63, 84 and 96 cells), and climbs from the floor (an ordinary state) to e^−3.8, e^−4.7, e^−5.8 in the two
 generations before the over-full face is fixed, while every population the state determines looks ordinary and the
-coins look ordinary too: the rarity is paid in the arrangement of the hidden layers 2–4. The variance gain of any
+coins look ordinary too: the rarity is paid in the arrangement of the hidden layers 2–4 (redrawing layer 4 alone at the
+moment the boom is fixed divides the death chance by 8, 20, 41 at 63, 84, 96 cells). The variance gain of any
 estimator that counts crossings of a level and estimates their death chance is at most 1/E[q at the crossing over death
 paths] (proved under stated hypotheses); for the population and cluster-score coordinates that cap is **2.3, 2.8, 3.4
 at 63, 84, 96 cells**; clone look-aheads see the hidden climb and their caps grow, but per step computed they stay at
@@ -408,8 +409,8 @@ The brief's alternatives, against the findings above:
   the flip-one ratios 0.99, 0.97, 0.91, 0.97 (± 0.05 at j = 3, where q is 0.0018); on the 96-cell tube
   (`data/qperturb_1_17_32.txt`, 100 paths) 0.55, 0.40, **0.024**, and at j = 3 no clone of 200,000 died (ratio below
   0.03), flip-one 0.99, 0.95, 0.88, 0.71 ± 0.08. [measured] The deepest real layer carries a growing share of the
-  death chance: at the state that fixes the boom a factor 8, 20, 41 at 63, 84, 96 cells, about e^(0.05 A) — a
-  quarter of the price per cell sits, at that moment, in layer 4 alone.
+  death chance: at the state that fixes the boom a factor 8, 20, 41 at 63, 84, 96 cells (one wide face, two tubes),
+  about e^(0.05 A) — a quarter of the price per cell sits, at that moment, in layer 4 alone.
   [measured; errors about 2% on the flip ratios and 8% on the redraw ratio at j = 3 (counting)] The deepest real
   layer carries a factor 8 of the death chance at the state that fixes the boom and a factor 21 one generation
   earlier; a single flipped cell of it costs 8–18% per branching there. A splitting that perturbed one cell per
