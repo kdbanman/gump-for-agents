@@ -249,10 +249,16 @@ Brute-force lifetimes of the d = 4 chain with EVERY coin at the same bias b (ins
   (45 cells), 0.24–0.31 (63), 0.48 ± 0.06 (84), about 0.010 per cell: the shell alone has a price of 0.202–0.205
   per cell (45→63→84) against gump's 0.212–0.215. The floor (deep chaos, or coins at its density) is worth about
   5% of the price per cell; the four-layer shell carries the other 95%.
-- With the skin thinner or thicker (dead floor, 45 cells; `rs 9 run 4703 200000 1 3 "*:0" -`, likewise 4704 with
-  d = 6): d = 3: 9.588 ± 0.013 (−0.40 from gump's 9.82; with coins at gump's density d = 3 is +0.16), d = 4: 9.698,
-  d = 6: 9.813 ± 0.014 (−0.01). The floor's influence falls by a factor 3–4 per layer: three layers are not a
-  closed system, six nearly are.
+- With the skin thinner or thicker, dead floor (`rs 9 run 4703 200000 1 3 "*:0" -`, seeds 4703–4705 for d = 3, 6, 5 at
+  45 cells; `rs 11 run 6703 600000 1 3 "*:0" -`, seeds 6703, 6705, 6706 for d = 3, 5, 6 at 63; `data/is/leverage.sum`):
+
+| dead floor under d real layers | d = 3 | 4 | 5 | 6 | gump |
+|---|---|---|---|---|---|
+| 45 cells | 9.588 ± 0.013 | 9.698 ± 0.013 | 9.786 ± 0.014 | 9.813 ± 0.014 | 9.82 |
+| 63 cells | 12.634 ± 0.032 | 13.382 ± 0.046 | 13.419 ± 0.047 | 13.592 ± 0.051 | 13.646 ± 0.026 (this code) |
+
+  Three layers over vacuum are not a closed system (−1.0 at 63 cells; with coins at gump's density d = 3 is instead
+  +0.16 and +0.30); four and five carry all but 0.1–0.3 nats; six all but 0.05.
 - Consequences [measured]: (i) no law of the coins can raise the death rate by more than a factor of about e^0.3
   at 63 cells (e^0.5 at 84), so importance sampling over the coin law is dead at the root, not only for the tilts of A6;
   (ii) the coins are not where a face's randomness comes from: the four real layers make their own chaos, and the
