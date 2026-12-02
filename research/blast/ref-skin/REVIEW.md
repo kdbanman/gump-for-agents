@@ -66,8 +66,12 @@ face, three in the layer under it) is fixed by **every** coin pattern in `ofHull
 - R = 5, 7, 9, 11 and d = 4, 5: fixed; d = 2, 3: moved by some pattern [proved by exhaustive check in Python:
   every real cell stepped by `oracle.step` under all ≤ 8 patterns of its own coins; `vertex.py`, `vertex.out`].
 - It is reached from soups: `ofHull 5 4`, coins 0.42, soup 0.35: 1 life of 400 ends in exactly this state (seed 11,
-  `capped.py 400 11 2000`, `capped.out`); CENSUS_RESULT Every step of such a run has positive probability, so
-  from those soup states P(T = ∞) > 0 and E T = ∞ [proved by the exhibited run], not only from the ring.
+  `capped.py 400 11 2000`, `capped.out`); in a census of 1,500 more lives (`capped.py 1500 21 1000`, `census.out`)
+  6 froze (0.4 ± 0.16%), each in a state fixed by every coin pattern: five single vertex cubes (all three vertices
+  occur) and one 16-cell state with two vertex cubes joined along an edge; 1,492 died, 2 reached a firewall. At 45
+  cells one of the ~15,500 lives of the d = 4 run of D1 froze (FROZEN_R9). Every step of such a run has positive
+  probability, so from those soup states P(T = ∞) > 0 and E T = ∞ [proved by the exhibited runs], not only from the
+  ring.
 
 Consequences. `notes/skin.md` §8 step 1 (line 200) proposes killing at "the face is dead **or** the three real layers
 above the coins are all dead" and says "λ < 1 is then the right conjecture". **False on hull faces**: the vertex cube
@@ -145,13 +149,20 @@ mtime 05:34, olean ≈ 05:25; sources equal to the committed ones). The committe
    moved too (`up_0`), Llo one unit above (`lo_0`), one coin index of the table (`tab`).
 8. **Axioms.** `SkinAxiomSweep.lean` (`SkinAxiomSweep.out`, names in `skin_names.txt`); `AxiomsSkin.lean`
    (`AxiomsSkin.out`): 39 × [propext, Classical.choice, Quot.sound].
-FACESTILL_RESULT
+9. **The notes' other measured rows**, each reproduced by code of this directory: §3's one-layer still lifes with
+   every coin tails, hull face R = 5: 7 (sizes 6, 6, 6, 9, 11, 11, 11; `face_still.py`, a face stepper checked against
+   `oracle.step`, mutant fails); wrapped (2,0),(0,2): 56; (1,1),(0,3): 3; (1,0),(0,3): 15; (1,0),(0,1): 0
+   (`wrapped_still.py`, oracle on the array torus); §6's dice surrogate (`skin_ref.py dice`, `dice.out`): skin/dice ln τ
+   0.91051637933/1.39171779818 (torus (1,0),(0,1)), 0.59911145813/0.36098974196 (hull R = 1),
+   2.32136864047/2.39461572523 (tori (1,0),(0,2) and (1,1),(0,2)), largest row total variation 0.1735, 0.2458,
+   0.2154: all as printed in the notes.
 
 ## Not checked
 
-- D1's size at 63 cells and at d = 1, 2; any Lean definition of the measured chains A and B.
-- Other coin-proof debris on hull faces (edge structures, oscillators); a Lean proof of D2 beyond R = 5, d = 4.
-- `ofTorus` periodicity on lattices other than the five tried; no proof that `red` is the quotient in general.
-- §6's dice comparison, §5's kernel costs, the wrapped still-life counts (56, 3, 15).
+- D1 at 63 cells and other sizes; any Lean definition of the measured chains A and B.
+- Coin-proof oscillators on hull or wrapped faces; a Lean proof of D2 beyond R = 5, d = 4.
+- `ofTorus` periodicity on lattices other than the eight tried (five with Lean's `red`, three more in
+  `wrapped_still.py`); no proof that `red` is the quotient in general.
+- §5's kernel costs.
 - The chunk joining of `SkinTorus1013.lean` was trusted to the kernel; `ChainExist.lean` (existence of the dominant
   law) was not re-read (refereed in `ref-chain/`).
