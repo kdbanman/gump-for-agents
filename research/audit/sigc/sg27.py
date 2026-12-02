@@ -13,6 +13,10 @@
                                                 the PRODUCER's sample again, placement for placement (the random
                                                 stream of gapstream.py reproduced), with my stepper
 
+    python3 sg27.py recheck F.jsonl ...         the runs of `sample` that did not heal, judged again with a stricter
+                                                test of the gun (the free line's stream on units 9..11)
+    python3 sg27.py dup --K 40 --seed 9         are gapstream.py's two gaps the same run for odd periods?
+
 Read from committed files, cells only: research/signals/objects/line-C.json (capA, unit, gun, hole_start),
 research/signals/objects/divider-C8.json (capA, unit, gun, osc), research/clockwork/objects/C*.cells.
 Reused as definitions (research/signals/gapstream.py, divgap.py): the line as capA + N units + gun; a placement = a
@@ -385,8 +389,58 @@ def dup(a):
     print(f'{odd} oscillators of odd period, {lost} placements lost early, {n} kept placements with both gaps available: the two gapped runs are the same state 4 generations after the first gap in {same} of {n}; {time.time() - t0:.0f} s')
 
 
+def recheck(files):
+    """Every run of `sample` that did not heal, again, with a test that cannot be fooled by debris: the gun counts as
+    alive only if units 9..11 (between every oscillator and the gun) are, cell for cell, the free line's at that
+    generation, over 2 lcm(4, P) generations.  A listener = oscillator on its free orbit and gun alive in both runs,
+    and the two states different."""
+    N = 12; ln = json.load(open(os.path.join(SIG, 'line-C.json'))); hs0 = tuple(ln['hole_start'])
+    x = S.step(line_cycle(ln, N, 0), 2 * N + 8); TG = [x]
+    for _ in range(3):
+        TG.append(S.step(TG[-1]))
+    allT = np.unique(np.concatenate(TG)); h11, h10 = S.enc([T.tr(hs0, 11)]), S.enc([T.tr(hs0, 10)])
+    up = lambda s: s[(ux(s) >= 9) & (ux(s) <= 11)]
+    UP = [up(t_) for t_ in TG]
+    for fn in files:
+        tot = Counter(); t0 = time.time(); look = []
+        for line in open(fn):
+            r = json.loads(line); Sk = S.enc([tuple(c) for c in r['cells']]); P = r['P']; tg = r['tg']
+            orb = [Sk]
+            for _ in range(P - 1):
+                orb.append(S.step(orb[-1]))
+            supx = S.minus(np.unique(np.concatenate(orb)), allT)
+            orbx = [o_[~np.isin(o_, allT, assume_unique=True)] for o_ in orb]
+            phase = lambda s_: next((k for k in range(P) if np.array_equal(s_[np.isin(s_, supx, assume_unique=True)], orbx[k])), None)
+            p_ = S.step(S.union(Sk, TG[0]), tg)
+            q = h11 if S.has(p_, h11) else h10
+            assert S.has(p_, q)
+            g_ = S.minus(p_, q)
+            p_ = S.step(p_, 1400); g_ = S.step(g_, 1400); t = tg + 1400
+            L = 2 * (4 * P // math.gcd(4, P)); plive = glive = pgun = ggun = True; ps = gs = None
+            for s_ in range(L):
+                a, b = phase(p_), phase(g_)
+                plive &= a is not None; glive &= b is not None
+                pgun &= np.array_equal(up(p_), UP[t % 4]); ggun &= np.array_equal(up(g_), UP[t % 4])
+                if s_ == 0:
+                    ps, gs = a, b
+                p_ = S.step(p_); g_ = S.step(g_); t += 1
+            eq = np.array_equal(p_, g_)
+            v = ('healed after more than 200 generations' if eq else
+                 'plain run: oscillator lost' if not plive else
+                 'plain run: no stream at units 9..11 (the line is already burnt or the gun dead)' if not pgun else
+                 'the gap destroys the oscillator' if not glive else
+                 'the gap kills the stream (oscillator kept)' if not ggun else
+                 'LISTENER: oscillator and stream alive in both runs, states different')
+            tot[v] += 1
+            if v.startswith('LISTENER'):
+                look.append((r['osc'], r['tg'], (gs - ps) % P, len(p_), len(g_)))
+        print(f'{os.path.basename(fn)}: {sum(tot.values())} runs that did not heal within 200 generations: {dict(tot)}; listeners: {look}; {time.time() - t0:.0f} s', flush=True)
+
+
 if __name__ == '__main__':
-    if sys.argv[1] == 'divider':
+    if sys.argv[1] == 'recheck':
+        recheck(sys.argv[2:])
+    elif sys.argv[1] == 'divider':
         divider(int(sys.argv[2]) if len(sys.argv) > 2 else 16)
     else:
         ap = argparse.ArgumentParser(); ap.add_argument('mode')
