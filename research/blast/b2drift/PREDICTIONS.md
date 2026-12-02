@@ -101,3 +101,9 @@ H1. Loop² 12, six new runs pooled: κ* per cell within 0.01 of 0.2018. Probabil
 H2. Loop² 16: κ* per cell within 0.01 of 0.2072. Probability 0.35.
 H3. κ* per cell is larger on loop² 16 than on loop² 12. Probability 0.60.
 H4. On loop² 12 the replications taken one at a time scatter by more than 0.008 per cell (sd). Probability 0.50.
+Fixed at 06:15 UTC, before the new runs are read: the threshold of the geometric tail in `lundberg.py` is G0 = 3 units
+(18 cells) on loop² 12, as in the hand computation, and G0 = 2 units (24 cells) on loop² 16; the next threshold
+(4 and 3) is reported as the sensitivity. Test of the script on the pooled counts of the first three runs:
+0.2020 per cell (0.1955–0.2087 for q ∓ its error) at G0 = 3, 0.2185 (0.207–0.230) at G0 = 4, 0.2436 at G0 = 2
+(the one-unit and two-unit retreats are the flicker of the leading edge, not die-backs); 71% of the die-back term at
+the root comes from retreats larger than any observed, so the number rests on the geometric continuation.
