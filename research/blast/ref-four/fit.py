@@ -59,7 +59,8 @@ def structure():
                 L += 1
             Ls.append(L)
             ws.append(sum(c for p, c in frontier.items() if dep[p][0] == 0))
-        rows[k] = (len(qs), sorted(set(reads)), sorted(set(Ls)), sorted(set(ws)))
+        from collections import Counter
+        rows[k] = (len(qs), sorted(set(reads)), sorted(set(Ls)), sorted(set(ws)), sorted(Counter(zip(Ls, ws)).items()))
     return rows
 
 
@@ -85,7 +86,7 @@ def main():
     st = structure()
     print("Exact (R = 9 hull, core cells): k: cells; reads by (face, layer 1, layer 2); shortest-walk length L; walks w")
     for k, v in st.items():
-        print(f"  layer {k}: {v[0]} cells; reads {v[1]}; L {v[2]}; w {v[3]}")
+        print(f"  layer {k}: {v[0]} cells; reads {v[1]}; (L, w): number of cells {v[4]}")
     cells_n = [3, 3, 9, 9, 9]
     d1 = [float(x) for x in sys.argv[1:6]] if len(sys.argv) >= 6 else [0.364, 0.227, 0.185, 0.0114, 0.003]
     a4 = [0.1061, 0.0848, 0.0328, 0.0028]
@@ -105,6 +106,24 @@ def main():
             show(name, y, yf, r)
         r, yf = fit(y, Lw[:len(y)], ww[:len(y)])
         show(f"walk count w r^L, w = {tuple(ww[:len(y)])}", y, yf, r)
+    # every cell with its own (L, w): y_k = C * sum over the layer's core cells of w r^L (per layer), fitted by a grid in r
+    print("claim 1 per layer, every core cell with its own shortest walks (sum of w r^L over the layer's cells):")
+    for lo, hi in ((0, 4), (0, 5)):
+        y = np.array(d1[lo:hi])
+        best = None
+        for r in np.exp(np.linspace(np.log(1e-3), np.log(1.0), 4000)):
+            m = np.array([sum(c * w * r ** L for (L, w), c in st[k][4]) for k in range(lo + 1, hi + 1)])
+            lnC = np.mean(np.log(np.maximum(y, 1e-6)) - np.log(m))
+            res = np.sum((np.log(np.maximum(y, 1e-6)) - lnC - np.log(m)) ** 2)
+            if best is None or res < best[0]:
+                best = (res, r, np.exp(lnC) * m)
+        show(f"per-cell walks, layers {lo + 1}-{hi}", list(y), list(best[2]), best[1])
+    # claim 4 at first arrival, per cell that the flip can reach then: layer 4 has 3 of 9
+    reach = {k: sum(c for (L, w), c in st[k][4] if L == min(LL for (LL, ww_), cc in st[k][4])) for k in range(1, 5)}
+    a4r = [a4[k - 1] * st[k][0] / reach[k] for k in range(1, 5)]
+    print(f"claim 4 per cell the flip reaches at first arrival (reachable cells {[reach[k] for k in range(1, 5)]} of {[st[k][0] for k in range(1, 5)]}):"
+          f" {['%.4f' % v for v in a4r]}; layer 3 : layer 4 = {a4r[2] / a4r[3]:.2f} ± {a4r[2] / a4r[3] * math.hypot(0.00023 / 0.03282, 0.00005 / 0.00281):.2f}"
+          f" (theirs as published: {a4[2] / a4[3]:.1f}; products of mean answers, their block 11: {0.0237 / 0.0072:.1f}; walk count 4)")
 
 
 if __name__ == "__main__":

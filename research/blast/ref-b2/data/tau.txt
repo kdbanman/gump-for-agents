@@ -41,3 +41,4 @@ line (0.7, 0.7) L= 7: lower       n/a <= ln tau    6.2664 <= upper    25.283  (l
 line (0.7, 0.7) L= 8: lower       n/a <= ln tau    6.5968 <= upper    28.895  (ln tau / upper = 0.2283; power iterations 266)
 line (0.7, 0.7) L= 9: lower       n/a <= ln tau    6.9138 <= upper    32.507  (ln tau / upper = 0.2127; power iterations 306)
 line (0.7, 0.7) L=10: lower       n/a <= ln tau    7.2198 <= upper    36.119  (ln tau / upper = 0.1999; power iterations 347)
+line (0.7, 0.7) L=11: lower       n/a <= ln tau    7.5167 <= upper    39.731  (ln tau / upper = 0.1892; power iterations 389)

@@ -10,6 +10,9 @@
  *       TRIG_FSUB=f: write one fall in f (default 1). TRIG_CTRL=1: one control line per written fall.
  *       TRIG_OWNX=x: own_fresh runs x batches of 512 copies (default 1). TRIG_FULLV=0: only own_own, own_fresh, oth_own,
  *       oth_fresh. LF = 0 makes every counted death of an armed lane a "fall" (replays of deaths).
+ *       TRIG_MIX="3,7,...": transplant variants mixM: in every eligible lane (its own state at t - k), l's real cells of
+ *       the depth classes in the bit mask M (bit 0 face, 1 layer 1, 2 layer 2, 3 depth >= 3 and the other faces' real
+ *       cells there) replace the lane's own; fresh coins; TRIG_OWNX batches. mix3 = l's face and layer 1 on other baths.
  *
  * Time convention: X_s = the real cells at time s, C_s = the coins drawn just before the step s -> s+1 (they are read
  * by that step only). sring_[s % KR] holds (X_s, C_s) for every lane. A fall at time t is made by X_{t-k} and
@@ -86,9 +89,13 @@ static void bcast_cells(const u64 *src, const int *cells, int nc, int l) {      
 }
 static int cgrp[4096];       /* group of coin i: 4, 5 or 6 (= depth >= 6) */
 /* mode: own (1) or other (0) states; coinmask(lag j, coin group) says whether lane l's coin is imposed */
+static int mixmask = 0, *mcell, nmcell;    /* transplant: l's real cells whose depth class is in mixmask go into every eligible lane */
+static int dclass(int c) { return dep0[c] <= 2 ? dep0[c] : 3; }       /* 0 face, 1, 2, 3 = depth >= 3 (and the other faces' real layers there) */
 static int replay(long t, int l, int k, int own, int lagfresh, int depfresh, int allfresh, const uint8_t *elig, int *nel) {
   memcpy(a, sring_[(t - k) % KR], (size_t)(n + 1) * W * 8);
   if (own) bcast_cells(sring_[(t - k) % KR], rcell, nreal, l);
+  else if (mixmask) { nmcell = 0; for (int i = 0; i < nreal; i++) if (mixmask >> dclass(rcell[i]) & 1) mcell[nmcell++] = rcell[i];
+    bcast_cells(sring_[(t - k) % KR], mcell, nmcell, l); }
   static int ok[NL]; for (int m = 0; m < NL; m++) ok[m] = own ? 1 : elig[m];
   for (int j = k; j >= 1; j--) {
     noise_full();
@@ -118,6 +125,7 @@ int main(int argc, char **argv) {
   if (KR < 2 || KR > KRMAX) return 2;
   int NRP = getenv("TRIG_NRP") ? atoi(getenv("TRIG_NRP")) : 0, FSUB = getenv("TRIG_FSUB") ? atoi(getenv("TRIG_FSUB")) : 1, CTRL = getenv("TRIG_CTRL") ? atoi(getenv("TRIG_CTRL")) : 1;
   int OWNX = getenv("TRIG_OWNX") ? atoi(getenv("TRIG_OWNX")) : 1, FULLV = getenv("TRIG_FULLV") ? atoi(getenv("TRIG_FULLV")) : 1;
+  int mixv[8], nmix = 0; if (getenv("TRIG_MIX")) { char buf[64]; strncpy(buf, getenv("TRIG_MIX"), 63); buf[63] = 0; for (char *t = strtok(buf, ","); t && nmix < 8; t = strtok(0, ",")) mixv[nmix++] = atoi(t); }
   int KS[16], nks = 0; { char buf[64]; strncpy(buf, getenv("TRIG_KS") ? getenv("TRIG_KS") : "3,4,5", 63); buf[63] = 0; for (char *t = strtok(buf, ","); t && nks < 16; t = strtok(0, ",")) KS[nks++] = atoi(t); }
   for (int q = 0; q < nks; q++) if (KS[q] > KR) { fprintf(stderr, "lookback > KR\n"); return 2; }
   geom_init(R_, dw, dov); parse_bias_t(argv[4]);
@@ -127,6 +135,7 @@ int main(int argc, char **argv) {
   for (int j = 0; j < nN; j++) { int c = Ncell[j], any = 0; for (int q = 0; q < 12; q++) { int x = nb[12 * c + q]; if (x < n && !isN[x]) any = 1; } if (any) { cgrp[ncoin] = dep0[c] >= 6 ? 6 : dep0[c]; ccell[ncoin++] = c; } }
   rdr = malloc(sizeof(int) * 12 * ncoin); nrdr = calloc(ncoin, sizeof(int));
   for (int i = 0; i < ncoin; i++) for (int j = 0; j < n; j++) if (!isN[j]) for (int q = 0; q < 12; q++) if (nb[12 * j + q] == ccell[i]) { rdr[12 * i + nrdr[i]++] = j; break; }
+  mcell = malloc(sizeof(int) * n);
   fcells = malloc(sizeof(int) * A); for (int i = 0; i < A; i++) fcells[i] = i;
   for (int d = 1; d <= 3; d++) { lcell[d] = malloc(sizeof(int) * n); nlc[d] = 0; for (int i = 0; i < n; i++) if (dep0[i] == d && !isN[i]) lcell[d][nlc[d]++] = i; }
   printf("GEOM R %d A %d n %d DW %d DO %d nN %d ncoin %d KR %d LF %.2f G0 %ld seed %llu bias", R, A, n, DW, DO, nN, ncoin, KR, LF, G0, (unsigned long long)seed);
@@ -175,6 +184,9 @@ int main(int argc, char **argv) {
             printf("RP %llu %ld %d %d own_fresh %d %d\n", (unsigned long long)seed, t, l, k, ss, nn); }
           s = replay(t, l, k, 0, -1, -1, 0, elig, &ne); printf("RP %llu %ld %d %d oth_own %d %d\n", (unsigned long long)seed, t, l, k, s, ne);
           s = replay(t, l, k, 0, -1, -1, 1, elig, &ne); printf("RP %llu %ld %d %d oth_fresh %d %d\n", (unsigned long long)seed, t, l, k, s, ne);
+          for (int q = 0; q < nmix; q++) { int ss = 0, nn = 0; mixmask = mixv[q];
+            for (int xx = 0; xx < OWNX; xx++) { ss += replay(t, l, k, 0, -1, -1, 1, elig, &ne); nn += ne; }
+            mixmask = 0; printf("RP %llu %ld %d %d mix%d %d %d\n", (unsigned long long)seed, t, l, k, mixv[q], ss, nn); }
           if (!FULLV) continue;
           for (int J = 1; J <= k; J++) { s = replay(t, l, k, 1, J, -1, 0, elig, &ne); printf("RP %llu %ld %d %d own_lag%d %d %d\n", (unsigned long long)seed, t, l, k, J, s, ne); }
           for (int D = 4; D <= 6; D++) { s = replay(t, l, k, 1, -1, D, 0, elig, &ne); printf("RP %llu %ld %d %d own_d%d %d %d\n", (unsigned long long)seed, t, l, k, D, s, ne); }
