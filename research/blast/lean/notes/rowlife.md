@@ -119,9 +119,19 @@ P(alive at t, dead at t + 1) ≤ z^{−L}(u₀^L + L·Q·M₀) and ln τ ≥ L·
 when that δ is ≤ 1/4 (u₀ = ε₀z, Q = f/z², M₀ = max(u₀³, u₀⁶(1 + f))). **Instance** `lntau_tenth`: (z, f) = (79/10, 9)
 at ε₀ = 1/10, so for ρ1²ρ2 ≥ 9/10 and every L ≥ 1, ln τ ≥ L·ln 7.9 − ln(0.79^L + 0.3506·L) − ln(4 ln 2 + 2L² ln(1/q))
 **[proved]**: the paper's rate 2.067 at ε = 1/10. **[measured]** (a grid search over this file's certificate
-condition, z on a geometric grid of ratio 1.002, f on a grid of 0.01; the script is in this note's history, not
-committed): the best rates ln z are 0.915, 1.507, 2.072, 2.889, 3.870, 4.575 at ε = 1/5, 3/20, 1/10, 1/20, 1/50,
+condition, z on a geometric grid of ratio 1.002 from 1.01, f on a grid of 0.01 up to 40; the script, run with
+`python3 -c`, is below): the best rates ln z are 0.915, 1.507, 2.072, 2.889, 3.870, 4.575 at ε = 1/5, 3/20, 1/10, 1/20, 1/50,
 1/100, against the paper's 0.916, 1.504, 2.067, 2.888, 3.870, 4.585: the same condition up to the grids.
+
+    import math
+    ok = lambda e, z, f: (1 - e*z - f/z**2*(e*z)**3 > 0 and
+                          1 + f/z**2*(1 + e*z + (e*z)**2) <= (1 + f)*(1 - e*z - f/z**2*(e*z)**3))
+    for e in [0.2, 0.15, 0.1, 0.05, 0.02, 0.01]:
+        z, best = 1.01, None
+        while z < 1/e:
+            if any(ok(e, z, k/100) for k in range(1, 4000)): best = z
+            z *= 1.002
+        print(e, best, math.log(best))
 
 ## 4. Theorem 2: the kagome row over gump's real shared coins (`RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`)
 

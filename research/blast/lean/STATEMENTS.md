@@ -2746,6 +2746,24 @@ theorem deaf_closed {x : ℕ} (h : K.Deaf x) (ω : ℕ) : K.Deaf (K.next x ω)
 - **Meant to be:** What the next closed set must be (the brief: 'say what the next closed set must be').
 - **Difference:** `Deaf x`: along the all-tails orbit of x every coin pattern gives the all-tails step (the skin's whole future is the same for every coin sequence). Closed under every coin pattern; contains every state that every coin pattern fixes (`deaf_of_fixed`) and every state with a dead band (`Layered.deaf_of_band`); `deafKill F` = face dead or deaf is closed when a dead face stays dead (`deafKill_closed`) and contains `fwKill` (`fw_le_deaf`); the vertex cube is deaf (`vcube_deaf`). Whether λ < 1 for the chain killed at `deafKill` is not proved for any hull skin; `deafKill` is defined with classical decidability (it is not a kernel-checkable test).
 
+### `torus1_dice` (`mathlib/GumpMath/SkinDice.lean`)
+
+```lean
+theorem torus1_dice : ∀ x y : Fin 8, (ofTorus 1 0 1 1).Pd ρ42 ⟨x.1, by rw [hAt]; exact x.2⟩ ⟨y.1, by rw [hAt]; exact y.2⟩ = (Dice.torus 1 0 1).P (21 / 50) (21 / 50) ⟨x.1, by rw [hAt1]; exact x.2⟩ ⟨y.1, by rw [hAt1]; exact y.2⟩
+```
+
+- **Meant to be:** The same relation on a wrapped face.
+- **Difference:** The thinnest wrapped face (1,0),(0,1) at d = 1, bias 21/50: `Pd` = `Face.P (torus 1 0 1)` entry for entry (kernel). Each face cell is its own in-layer neighbour twice there; both definitions count it the same way.
+
+### `torus1_ne` (`mathlib/GumpMath/SkinDice.lean`)
+
+```lean
+theorem torus1_ne : (ofTorus 1 0 1 1).P ρ42 ⟨1, by rw [hAt]; norm_num⟩ ⟨0, by rw [hAt]; norm_num⟩ = 2198936629 / 15625000000 ∧ (Dice.torus 1 0 1).P (21 / 50) (21 / 50) ⟨1, by rw [hAt1]; norm_num⟩ ⟨0, by rw [hAt1]; norm_num⟩ = 9125184567461 / 122070312500000
+```
+
+- **Meant to be:** Different joint laws there.
+- **Difference:** From the state with only cell 0 alive: P(face empty next) = 2198936629/15625000000 ≈ 0.1407 in the skin, 9125184567461/122070312500000 ≈ 0.0748 in the dice surrogate (kernel, exact).
+
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 
 ### `tape_run` (`Gump/Tape.lean`)
