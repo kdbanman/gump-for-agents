@@ -137,26 +137,27 @@ theorem root2_le {ε : ℝ} (hε : 0 ≤ ε) (P : σ → σ → ℝ) (hP0 : ∀ 
           show (a, i + 1).2 + 2 = ℓ + 2 by simp [hiℓ], ind_pos hgap, mul_one]
         have e : L - ℓ = 3 + ((L - i - 7) + 3) := by omega
         rw [e, cnt_add, cnt_add, cnt_all_out live y _ 3 hafter]
-        have hlast : cnt live y (a + ↑ℓ + ↑3 + ↑(L - i - 7)) 3 = 3 := by
+        have hlast : cnt live y (a + ↑ℓ + ((3 : ℕ) : ZMod L) + ((L - i - 7 : ℕ) : ZMod L)) 3 = 3 := by
           refine cnt_all_out live y _ 3 fun k hk => ?_
           have := hbefore (2 - k) (by omega)
-          rwa [show a - 1 - ((2 - k : ℕ) : ZMod L) = a + ↑ℓ + ↑3 + ↑(L - i - 7) + k by
+          rwa [show a - 1 - ((2 - k : ℕ) : ZMod L) =
+              a + ↑ℓ + ((3 : ℕ) : ZMod L) + ((L - i - 7 : ℕ) : ZMod L) + (k : ZMod L) by
             rw [Nat.cast_sub (by omega : k ≤ 2)]
             have : ((L : ℕ) : ZMod L) = 0 := ZMod.natCast_self L
             rw [show ((L - i - 7 : ℕ) : ZMod L) = (L : ZMod L) - (i + 7 : ℕ) by
-              rw [← Nat.cast_sub (by omega)]; congr 1; omega]
+              rw [← Nat.cast_sub (by omega)]; congr 1 <;> omega]
             rw [this, hiℓ]; push_cast; ring] at this
-        rw [hlast, pow_add, pow_add, pow_add, show ε ^ 3 * (ε ^ cnt live y (a + ↑ℓ + ↑3) (L - i - 7) * ε ^ 3) =
-          ε ^ 6 * ε ^ cnt live y (a + ↑ℓ + ↑3) (L - i - 7) by ring]
+        rw [hlast, pow_add, pow_add, pow_add, show ε ^ 3 * (ε ^ cnt live y (a + ↑ℓ + ((3 : ℕ) : ZMod L)) (L - i - 7) *
+          ε ^ 3) = ε ^ 6 * ε ^ cnt live y (a + ↑ℓ + ((3 : ℕ) : ZMod L)) (L - i - 7) by ring]
         refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hε _)
-        rw [show a + ((i + 4 : ℕ) : ZMod L) = a + ↑ℓ + ↑3 by rw [hiℓ]; push_cast; ring]
+        rw [show a + ((i + 4 : ℕ) : ZMod L) = a + ↑ℓ + ((3 : ℕ) : ZMod L) by rw [hiℓ]; push_cast; ring]
         refine pal live hε y _ _ _ le_rfl (by omega) ?_ ?_
         · have := hafter 2 (by norm_num)
           rwa [show a + ↑ℓ + ((3 : ℕ) : ZMod L) - 1 = a + ↑ℓ + ((2 : ℕ) : ZMod L) by push_cast; ring]
         · have := hbefore 2 (by norm_num)
           rwa [show a - 1 - ((2 : ℕ) : ZMod L) = a + ↑ℓ + ((3 : ℕ) : ZMod L) + ((L - i - 7 : ℕ) : ZMod L) by
             rw [show ((L - i - 7 : ℕ) : ZMod L) = (L : ZMod L) - (i + 7 : ℕ) by
-              rw [← Nat.cast_sub (by omega)]; congr 1; omega]
+              rw [← Nat.cast_sub (by omega)]; congr 1 <;> omega]
             rw [ZMod.natCast_self, hiℓ]; push_cast; ring] at this
       · simp only [evalS, evalT, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons,
           List.sum_nil, add_zero]
@@ -167,7 +168,7 @@ theorem root2_le {ε : ℝ} (hε : 0 ≤ ε) (P : σ → σ → ℝ) (hP0 : ∀ 
         · have := hbefore (L - ℓ - 1 - k) (by omega)
           rwa [show a - 1 - ((L - ℓ - 1 - k : ℕ) : ZMod L) = a + ↑ℓ + ↑k by
             rw [show ((L - ℓ - 1 - k : ℕ) : ZMod L) = (L : ZMod L) - (ℓ + 1 + k : ℕ) by
-              rw [← Nat.cast_sub (by omega)]; congr 1; omega]
+              rw [← Nat.cast_sub (by omega)]; congr 1 <;> omega]
             rw [ZMod.natCast_self]; push_cast; ring] at this
     rw [hcard]
     refine le_add_of_nonneg_of_le (pow_nonneg hε _) (hterm.trans ?_)
