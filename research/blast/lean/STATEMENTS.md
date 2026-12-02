@@ -1646,6 +1646,365 @@ theorem hull_prices_sym (R : ℕ) (hA : 0 < (Gump.Dice.hull R).A) (μ : {x : Fin
 - **Meant to be:** THEOREMS.md, Theorem 2, on every hull face: equal prices along the triangle's six symmetries.
 - **Difference:** Every R with A > 0, every QSD with λ > 0 (the unique one): c_j = c_i when cell j is the rotation or the reflection of cell i (they generate the six symmetries). No hypothesis.
 
+## The skin chain: gump's own rule over fresh coins (BRIEF-2026-12-02 item 1; mathlib/GumpMath/SkinDef.lean, SkinChain.lean, SkinRate.lean)
+
+### `weight_cylinder` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem weight_cylinder (ρ : ℕ → ℚ) (c : ℕ → Option Bool) : ∑ ω ∈ range (2 ^ K.M), (if ∀ j ∈ range K.M, ∀ b, c j = some b → ω.testBit j = b then K.weight ρ ω else 0) = ∏ j ∈ range K.M, (match c j with | none => 1 | some b => bern (ρ j) b)
+```
+
+- **Meant to be:** The coin cells are independent coins, coin j heads with probability ρ_j, fresh every generation.
+- **Difference:** Stated on the finite space of coin patterns (bit masks ω < 2^M) with weight(ω) = Π_j (ρ_j or 1 − ρ_j): for any choice of faces for any of the coins, the total weight of the patterns that agree is the product of those coins' probabilities. That is independence with the given one-coin laws; no measure-theoretic space is built (the patterns are a finite set with weights). 'Fresh every generation' is the Markov property, which is how the matrix P is used (powers of P); a path space is not constructed.
+
+### `P_eq_filter` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem P_eq_filter (ρ : ℕ → ℚ) (x y : Fin (2 ^ K.A)) : K.P ρ x y = ∑ ω ∈ (range (2 ^ K.M)).filter (fun ω => K.next x ω = y), K.weight ρ ω
+```
+
+- **Meant to be:** P(x, y) is the probability that the real cells are in state y one generation after x: the law of `Gump.step` on the real cells and the coins, read at the real cells.
+- **Difference:** P(x, y) = the total weight of the coin patterns ω with `next x ω = y`, where `next x ω` is `Gump.step (cfg x ω)` read at the real cells and `cfg x ω` is the configuration of the whole lattice with real cell i alive iff bit i of x, coin j alive iff bit j of ω, everything else dead (a point is read through its representative `red`). Nothing is transcribed: the definition calls `Gump.step`. A state is a bit mask in the order of the list of real cells.
+
+### `skin_rows_sum_one` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem skin_rows_sum_one (K : Skin) (ρ : ℕ → ℚ) (x : Fin (2 ^ K.A)) : ∑ y, K.P ρ x y = 1
+```
+
+- **Meant to be:** The rows of the kernel sum to 1.
+- **Difference:** Same, for every skin (any two lists of points, any `red`) and any biases, in ℚ.
+
+### `skin_kernel_nonneg` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem skin_kernel_nonneg (K : Skin) {ρ : ℕ → ℚ} (h0 : ∀ j, 0 ≤ ρ j) (h1 : ∀ j, ρ j ≤ 1) (x y : Fin (2 ^ K.A)) : 0 ≤ K.P ρ x y
+```
+
+- **Meant to be:** The entries are probabilities.
+- **Difference:** Non-negative when every bias is in [0, 1].
+
+### `empty_of_three` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem empty_of_three (h : ∀ i < K.A, K.isCoin (K.red (K.cell i)) = false ∧ (nbrs (K.cell i)).countP (fun q => K.isCoin (K.red q)) ≤ 3) (ω : ℕ) : K.next 0 ω = 0
+```
+
+- **Meant to be:** The empty state is absorbing whenever every real cell has at most three coin neighbours (a birth needs four or five live neighbours).
+- **Difference:** Same, with the hypothesis written out: no real cell's representative is a coin cell, and at most three of its twelve neighbours have a coin cell as representative (counted with multiplicity). Conclusion: every coin pattern sends ∅ to ∅.
+
+### `Layered.coin_nbrs_le_three` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem Layered.coin_nbrs_le_three {K : Skin} {δ : Diag} {L : ℤ} (h : K.Layered δ L) {p : Pt} (hp : L < δ.dot p) : (nbrs p).countP (fun q => K.isCoin (K.red q)) ≤ 3
+```
+
+- **Meant to be:** The geometric fact: under a face, a real cell has at most three coin neighbours (two one layer down, one two layers down: T1).
+- **Difference:** For every skin whose coins lie at or below a level L along a body diagonal (`Layered`) and every point above L, from `Gump.below_le_three`. The skins under hull and wrapped faces are instances (`ofHull_three`, `ofTorus_three`).
+
+### `Layered.dead_above` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem Layered.dead_above {δ : Diag} {L : ℤ} (h : K.Layered δ L) {C : ℤ} (hC : L ≤ C) {x : ℕ} (hx : ∀ i < K.A, x.testBit i = true → δ.dot (K.cell i) ≤ C) (ω : ℕ) : ∀ i < K.A, (K.next x ω).testBit i = true → δ.dot (K.cell i) ≤ C
+```
+
+- **Meant to be:** T2 for the skin: a state with no live real cell above a level has none above it one generation later, whatever the coins show.
+- **Difference:** For any level C ≥ L (L the level of the highest coins). The proof is `Gump.above_sealed` and `Sealed.step_dead` applied to `cfg x ω`.
+
+### `Layered.empty_absorbing` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem Layered.empty_absorbing {δ : Diag} {L : ℤ} (h : K.Layered δ L) (hreal : ∀ i < K.A, L < δ.dot (K.cell i)) (ρ : ℕ → ℚ) : K.P ρ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ = 1
+```
+
+- **Meant to be:** P(∅, ∅) = 1.
+- **Difference:** For every layered skin whose real cells lie above its coins, all biases.
+
+### `Layered.face_closed` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem Layered.face_closed {δ : Diag} {L : ℤ} (h : K.Layered δ L) {C : ℤ} (hC : L ≤ C) {F : ℕ} (hlow : ∀ i < K.A, F ≤ i → δ.dot (K.cell i) ≤ C) (hhigh : ∀ i < K.A, i < F → C < δ.dot (K.cell i)) {x : ℕ} (hx : x % 2 ^ F = 0) (ω : ℕ) : K.next x ω % 2 ^ F = 0
+```
+
+- **Meant to be:** A face that is empty stays empty (so 'the face dies' is an absorbing event).
+- **Difference:** When the first F real cells are exactly the real cells above a level C ≥ L: x mod 2^F = 0 implies (next x ω) mod 2^F = 0 for every coin pattern.
+
+### `Layered.next_of_firewall` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem Layered.next_of_firewall {δ : Diag} {L : ℤ} (h : K.Layered δ L) (hreal : ∀ i < K.A, L < δ.dot (K.cell i)) {x : ℕ} (hx : ∀ i < K.A, x.testBit i = true → L + 6 < δ.dot (K.cell i)) (ω : ℕ) : K.next x ω = K.next x 0
+```
+
+- **Meant to be:** T3 for the skin: live cells more than three layers above the coins never feel the coins.
+- **Difference:** If every live cell of x lies at δ·p > L + 6, then next x ω = next x 0 for every ω (the real cells in the band L < s ≤ L + 6 are dead and stay dead; the others have no coin within reach).
+
+### `Layered.still_of_firewall` (`mathlib/GumpMath/SkinDef.lean`)
+
+```lean
+theorem Layered.still_of_firewall {δ : Diag} {L : ℤ} (h : K.Layered δ L) (hreal : ∀ i < K.A, L < δ.dot (K.cell i)) (x : Fin (2 ^ K.A)) (hx : ∀ i < K.A, (x : ℕ).testBit i = true → L + 6 < δ.dot (K.cell i)) (hfix : K.next x 0 = x) (ρ : ℕ → ℚ) : K.P ρ x x = 1
+```
+
+- **Meant to be:** A still life above a firewall is fixed with probability 1.
+- **Difference:** If x is fixed when every coin shows tails and its live cells lie more than three layers above the coins, then P(x, x) = 1 for all biases.
+
+### `exists_dominant` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem exists_dominant (ρ : ℕ → ℚ) (F : ℕ) (h0 : ∀ j, 0 ≤ ρ j) (h1 : ∀ j, ρ j ≤ 1) [Nonempty (K.Living F)] : ∃ μ lam, (K.killed ρ F h0 h1).IsDominantQSD μ lam
+```
+
+- **Meant to be:** The chain is a killed chain in the sense of ChainTilt.lean, so `exists_qsd` gives a dominant quasi-stationary law for every skin.
+- **Difference:** `Skin.killed ρ F` is the `KilledChain` on the states with a live cell among the first F real cells (F = the face's size: killed at the face's death; F = A: killed at the empty skin). `IsDominantQSD` is the chain arm's: λ maximal among quasi-stationary laws, λ ≥ Q u u, and λ the decay rate of the longest-lived start. Needs one living state. Uniqueness of the law is not proved.
+
+### `skin_face_death` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem skin_face_death (K : Skin) (ρ : ℕ → ℚ) (F : ℕ) (h0 : ∀ j, 0 ≤ ρ j) (h1 : ∀ j, ρ j ≤ 1) (x : K.Living F) : (K.killed ρ F h0 h1).death x = ∑ y ∈ Finset.univ.filter (fun y : Fin (2 ^ K.A) => (y : ℕ) % 2 ^ F = 0), ((K.P ρ x.1 y : ℚ) : ℝ)
+```
+
+- **Meant to be:** The killing is the face's death.
+- **Difference:** The killed chain's death probability from x equals the total probability of the states whose first F cells are dead.
+
+### `log_lifetime` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem log_lifetime {σ : Type*} [Fintype σ] [DecidableEq σ] {C : KilledChain σ} {μ : σ → ℝ} {lam : ℝ} (h : C.IsQSD μ lam) (hl : lam < 1) : Real.log (C.lifetime μ) = -Real.log (1 - lam)
+```
+
+- **Meant to be:** ln τ = −ln(1 − λ) for a quasi-stationary law, τ = E_μ T.
+- **Difference:** τ is `KilledChain.lifetime` = Σ_t P_μ(T > t) (the chain arm's definition; the path space is not constructed). Needs λ < 1.
+
+### `next_eq` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem next_eq {K : Skin} (h : c.tabOK K = true) (x ω : ℕ) : K.next x ω = c.next K.A x ω
+```
+
+- **Meant to be:** (the tie of the certificates to gump) the stepper the kernel runs is the definition's.
+- **Difference:** If `Data.tabOK` holds (decided by the kernel: each real cell is a cell of the lattice, is its own representative and no other real or coin cell; each neighbour's representative is at most one real or coin cell; the table lists them), then the table stepper `Data.next` equals `Skin.next`, i.e. `Gump.step` on `cfg x ω`, for every x and ω.
+
+### `qsd_le` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem qsd_le (v : σ → ℝ) (lamU : ℝ) (hv : ∀ x, 0 < v x) (h : ∀ x, (C.Q *ᵥ v) x ≤ lamU * v x) {μ : σ → ℝ} {lam : ℝ} (hq : C.IsQSD μ lam) : lam ≤ lamU
+```
+
+- **Meant to be:** An upper certificate: Q v ≤ λ v with v > 0 bounds every quasi-stationary eigenvalue.
+- **Difference:** For any `KilledChain`; v must be positive on every living state.
+
+### `surv_le` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem surv_le (v : σ → ℝ) (lamU vmin : ℝ) (hlam : 0 ≤ lamU) (hmin : 0 < vmin) (hv : ∀ x, vmin ≤ v x) (h : ∀ x, (C.Q *ᵥ v) x ≤ lamU * v x) (t : ℕ) (x : σ) : C.survFrom t x ≤ v x / vmin * lamU ^ t
+```
+
+- **Meant to be:** The same vector bounds survival from every state for every t.
+- **Difference:** P_x(T > t) ≤ (v(x)/v_min) λ^t, with `survFrom` = (Q^t 1)(x).
+
+### `dominant_ge` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem dominant_ge (w : σ → ℝ) (mu0 wmax : ℝ) (hmu : 0 ≤ mu0) (hw : ∀ x, 0 ≤ w x) (hmax : ∀ x, w x ≤ wmax) (h : ∀ x, mu0 * w x ≤ (C.Q *ᵥ w) x) (x0 : σ) (hx0 : 0 < w x0) {μ : σ → ℝ} {lam : ℝ} (hd : C.IsDominantQSD μ lam) : mu0 ≤ lam
+```
+
+- **Meant to be:** A lower certificate: Q w ≥ μ w with w ≥ 0, w(x₀) > 0 bounds the dominant eigenvalue below.
+- **Difference:** For the dominant law only (through its decay clause); w may vanish on states that cannot reach the dominant class.
+
+### `Data.rate` (`mathlib/GumpMath/SkinChain.lean`)
+
+```lean
+theorem Data.rate {K : Skin} (c : Data) (F : ℕ) (Vu Vl : ℕ → ℕ) (Lu Mu Ll Ml vmin wmax : ℕ) (h : c.tabOK K = true) (hup : ∀ x < 2 ^ K.A, c.rowUp F K.A K.M Lu Mu Vu x = true) (hlo : ∀ x < 2 ^ K.A, c.rowLo F K.A K.M Ll Ml Vl x = true) (hvu : ∀ x < 2 ^ K.A, Data.vecGe F Vu vmin x = true) (hvl : ∀ x < 2 ^ K.A, Data.vecLe F Vl wmax x = true) (hMu : 0 < Mu) (hMl : 0 < Ml) (hmin : 0 < vmin) (x0 : K.Living F) (hx0 : 0 < Vl x0.1) : (∀ μ lam, (c.chain F K h).IsQSD μ lam → lam ≤ (Lu : ℝ) / Mu) ∧ (∀ t x, (c.chain F K h).survFrom t x ≤ (Vu x.1 : ℝ) / vmin * ((Lu : ℝ) / Mu) ^ t) ∧ (∀ μ lam, (c.chain F K h).IsDominantQSD μ lam → (Ll : ℝ) / Ml ≤ lam ∧ lam ≤ (Lu : ℝ) / Mu)
+```
+
+- **Meant to be:** From a kernel-checked certificate to the rate of a skin.
+- **Difference:** The three conclusions for the chain with every coin of bias n/D, from row checks over all 2^A states (given as ∀ x < 2^A, so that the kernel can check them in chunks).
+
+### `Data.surv` (`mathlib/GumpMath/SkinRate.lean`)
+
+```lean
+theorem Data.surv {K : Skin} (c : Data) (F : ℕ) (Vs : ℕ → ℕ) (Ls Ms smin smax : ℕ) (h : c.tabOK K = true) (hs : ∀ x < 2 ^ K.A, c.rowUp F K.A K.M Ls Ms Vs x = true) (hG : ∀ x < 2 ^ K.A, Data.vecGe F Vs smin x = true) (hL : ∀ x < 2 ^ K.A, Data.vecLe F Vs smax x = true) (hMs : 0 < Ms) (hmin : 0 < smin) (t : ℕ) (x : K.Living F) : (c.chain F K h).survFrom t x ≤ (smax : ℝ) / smin * ((Ls : ℝ) / Ms) ^ t
+```
+
+- **Meant to be:** Survival from every state, with a readable constant.
+- **Difference:** P_x(T > t) ≤ (smax/smin)(Ls/Ms)^t from a third vector.
+
+## Skins under a hull face and under a wrapped face, every size and depth (mathlib/GumpMath/SkinFaces.lean, SkinGeom.lean)
+
+### `mem_octCells` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem mem_octCells (R : ℕ) (p : Pt) : p ∈ octCells R ↔ p.isCell = true ∧ p.x.natAbs + p.y.natAbs + p.z.natAbs ≤ R
+```
+
+- **Meant to be:** The real and coin cells of `ofHull R d` are cells of the hull |x| + |y| + |z| ≤ R.
+- **Difference:** The list `octCells R` holds exactly the cells with |x| + |y| + |z| ≤ R; layer j is its part with x + y + z = R − 2j (`mem_hLayer`). `ofHull R d` takes layers 0 … d − 1 as real (face first) and layers d, d + 1 as coins.
+
+### `ofHull_layered` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_layered (R d : ℕ) : (ofHull R d).Layered d111 ((R : ℤ) - 2 * (d : ℤ))
+```
+
+- **Meant to be:** Under a hull face the coins are the two layers beneath the real ones.
+- **Difference:** `Layered` at L = R − 2d along (1,1,1), every R and d.
+
+### `ofHull_empty` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_empty (R d : ℕ) (hd : 1 ≤ d) (ρ : ℕ → ℚ) : (∀ ω, (ofHull R d).next 0 ω = 0) ∧ (ofHull R d).P ρ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ = 1
+```
+
+- **Meant to be:** The empty state is absorbing under every hull face, every depth.
+- **Difference:** Every R, every d ≥ 1, all biases: every coin pattern sends ∅ to ∅ and P(∅, ∅) = 1. (For even R the face has no cells and the statement is about the deeper layers only.)
+
+### `ofHull_face_closed` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_face_closed (R d : ℕ) (hd : 1 ≤ d) {x : ℕ} (hx : x % 2 ^ hFace R = 0) (ω : ℕ) : (ofHull R d).next x ω % 2 ^ hFace R = 0
+```
+
+- **Meant to be:** A dead hull face stays dead.
+- **Difference:** Every R, d ≥ 1: x mod 2^(face size) = 0 is preserved by every coin pattern.
+
+### `ofHull_three` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_three (R d : ℕ) (hd : 1 ≤ d) {i : ℕ} (hi : i < (ofHull R d).A) : (nbrs ((ofHull R d).cell i)).countP (fun q => (ofHull R d).isCoin ((ofHull R d).red q)) ≤ 3
+```
+
+- **Meant to be:** Every real cell under a hull face has at most three coin neighbours.
+- **Difference:** Every R, d ≥ 1.
+
+### `ofTorus_layered` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofTorus_layered (H K D d : ℕ) : (ofTorus H K D d).Layered d111 (1 - 2 * (d : ℤ))
+```
+
+- **Meant to be:** Under a wrapped face the coins are the two layers beneath the real ones.
+- **Difference:** `ofTorus H K D d`: layer j is the dice arm's `gridCells H D` (the 3HD representatives of the layer x + y + z = 1 modulo the period lattice (H,K),(0,D)) moved by (−2j, 0, 0); a cell is read through `red`, the dice arm's `torus` reduction applied layer by layer. `Layered` at L = 1 − 2d, every H, K, D, d. Not proved here: that `red` identifies exactly the points that differ by the period lattice (the dice arm proves this for its layer, `DiceTorusReg.lean`), and no identification with the oracle's array torus.
+
+### `ofTorus_empty` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofTorus_empty (H K D d : ℕ) (hd : 1 ≤ d) (ρ : ℕ → ℚ) : (∀ ω, (ofTorus H K D d).next 0 ω = 0) ∧ (ofTorus H K D d).P ρ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ ⟨0, Nat.pos_of_ne_zero (by positivity)⟩ = 1
+```
+
+- **Meant to be:** The empty state is absorbing under every wrapped face, every depth.
+- **Difference:** Every H, K, D, every d ≥ 1, all biases.
+
+### `ofTorus_face_closed` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofTorus_face_closed (H K D d : ℕ) (hd : 1 ≤ d) {x : ℕ} (hx : x % 2 ^ wFace H D = 0) (ω : ℕ) : (ofTorus H K D d).next x ω % 2 ^ wFace H D = 0
+```
+
+- **Meant to be:** A dead wrapped face stays dead.
+- **Difference:** Every H, K, D, d ≥ 1.
+
+### `ofTorus_three` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofTorus_three (H K D d : ℕ) (hd : 1 ≤ d) {i : ℕ} (hi : i < (ofTorus H K D d).A) : (nbrs ((ofTorus H K D d).cell i)).countP (fun q => (ofTorus H K D d).isCoin ((ofTorus H K D d).red q)) ≤ 3
+```
+
+- **Meant to be:** Every real cell under a wrapped face has at most three coin neighbours.
+- **Difference:** Every H, K, D, d ≥ 1 (counted with multiplicity through `red`).
+
+## Death is not certain from depth four on: a still life in the face that no coin reaches (mathlib/GumpMath/SkinGeom.lean)
+
+### `ring_still` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ring_still (R : ℕ) (hR : R % 2 = 1) : step (ringCfg R) = ringCfg R
+```
+
+- **Meant to be:** A hexagon ring of six cells in one {111} layer is a still life of gump.
+- **Difference:** The six cells (R−5,1,4), (R−5,2,3), (R−4,0,4), (R−4,2,2), (R−3,0,3), (R−3,1,2) (`ringCfg_iff`), for every odd R, in the whole lattice: `Gump.step` fixes the configuration. By the kernel at R = 5 (`isOsc`) and `step_act`.
+
+### `ringCfg_iff` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ringCfg_iff (R : ℕ) (p : Pt) : ringCfg R p = true ↔ p = ⟨(R : ℤ) - 5, 1, 4⟩ ∨ p = ⟨(R : ℤ) - 5, 2, 3⟩ ∨ p = ⟨(R : ℤ) - 4, 0, 4⟩ ∨ p = ⟨(R : ℤ) - 4, 2, 2⟩ ∨ p = ⟨(R : ℤ) - 3, 0, 3⟩ ∨ p = ⟨(R : ℤ) - 3, 1, 2⟩
+```
+
+- **Meant to be:** The ring's cells.
+- **Difference:** The configuration `ringCfg R` is alive exactly at the six listed points.
+
+### `ofHull_ring_fixed` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_ring_fixed (R d : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) (h4 : 4 ≤ d) : (∀ ω, (ofHull R d).next (ringState R d) ω = ringState R d) ∧ ∀ ρ : ℕ → ℚ, (ofHull R d).P ρ (ringState R d) (ringState R d) = 1
+```
+
+- **Meant to be:** If death is not certain for some skin (a still life in the top layers that no coin can reach), exhibit it.
+- **Difference:** Exhibited for every odd R ≥ 5 and every d ≥ 4: in `ofHull R d` the state `ringState R d` (the ring's six face cells alive, every other real cell dead) is sent to itself by every coin pattern, and P(ring, ring) = 1 for all biases. Three dead real layers lie between the face and the coins; d = 4 is the least depth with room for them.
+
+### `ringState_living` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ringState_living (R d : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) : (ringState R d : ℕ) % 2 ^ hFace R ≠ 0
+```
+
+- **Meant to be:** The ring state has a live face cell.
+- **Difference:** So it is a living state of the chain killed at the face's death.
+
+### `ofHull_ring_forever` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_ring_forever (R d : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) (h4 : 4 ≤ d) (t : ℕ) : ((ofHull R d).faceChain (hFace R)).survFrom t (ringLiving R d hR h5) = 1
+```
+
+- **Meant to be:** From the ring the face never dies.
+- **Difference:** In the face chain (bias 21/50) P_ring(T > t) = 1 for every t. So E T = ∞ from that state and 'death is certain' is false for these skins.
+
+### `ofHull_lambda_one` (`mathlib/GumpMath/SkinGeom.lean`)
+
+```lean
+theorem ofHull_lambda_one (R d : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) (h4 : 4 ≤ d) {μ : (ofHull R d).Living (hFace R) → ℝ} {lam : ℝ} (hd : ((ofHull R d).faceChain (hFace R)).IsDominantQSD μ lam) : lam = 1
+```
+
+- **Meant to be:** Hence λ = 1 for the dominant law.
+- **Difference:** Every dominant quasi-stationary law of the face chain of `ofHull R d` (odd R ≥ 5, d ≥ 4) has λ = 1 exactly. The rate measured on such skins (BRIEF-2026-12-02 item 1, d = 4) is therefore not the dominant eigenvalue of this chain: it belongs to the chaotic class, which this file does not isolate.
+
+## Certified rates of four small skins, coins of bias 21/50 (mathlib/GumpMath/SkinTorus1011.lean, SkinTorus1012.lean, SkinTorus1013.lean, SkinHull11.lean; skin_cert.py)
+
+### `torus1011_rate` (`mathlib/GumpMath/SkinTorus1011.lean`)
+
+```lean
+theorem torus1011_rate : (∃ μ lam, ((ofTorus 1 0 1 1).faceChain 3).IsDominantQSD μ lam) ∧ (∀ μ lam, ((ofTorus 1 0 1 1).faceChain 3).IsDominantQSD μ lam → (0.5976835774988624412 : ℝ) ≤ lam ∧ lam ≤ 0.5976835774988624413 ∧ 0.9105163793 < Real.log (((ofTorus 1 0 1 1).faceChain 3).lifetime μ) ∧ Real.log (((ofTorus 1 0 1 1).faceChain 3).lifetime μ) < 0.9105163794) ∧ (∀ μ lam, ((ofTorus 1 0 1 1).faceChain 3).IsQSD μ lam → lam ≤ 0.5976835774988624413) ∧ (∀ t x, ((ofTorus 1 0 1 1).faceChain 3).survFrom t x ≤ 45 * (0.62 : ℝ) ^ t)
+```
+
+- **Meant to be:** The thinnest wrapped face (three cells a layer), one real layer: λ and ln τ.
+- **Difference:** For the chain killed at the face's death: a dominant quasi-stationary law exists; every dominant law has 0.5976835774988624412 ≤ λ ≤ …413 and 0.9105163793 < ln τ < 0.9105163794; every quasi-stationary law has λ at most the upper bound; P_x(T > t) ≤ 45 · 0.62^t from every state with a live face cell. 'The' law: uniqueness is not proved, but λ is the same for every dominant law.
+
+### `torus1012_rate` (`mathlib/GumpMath/SkinTorus1012.lean`)
+
+```lean
+theorem torus1012_rate : (∃ μ lam, ((ofTorus 1 0 1 2).faceChain 3).IsDominantQSD μ lam) ∧ (∀ μ lam, ((ofTorus 1 0 1 2).faceChain 3).IsDominantQSD μ lam → (0.5452064232196401457 : ℝ) ≤ lam ∧ lam ≤ 0.5452064232196401458 ∧ 0.7879116403 < Real.log (((ofTorus 1 0 1 2).faceChain 3).lifetime μ) ∧ Real.log (((ofTorus 1 0 1 2).faceChain 3).lifetime μ) < 0.7879116404) ∧ (∀ μ lam, ((ofTorus 1 0 1 2).faceChain 3).IsQSD μ lam → lam ≤ 0.5452064232196401458) ∧ (∀ t x, ((ofTorus 1 0 1 2).faceChain 3).survFrom t x ≤ 59 * (0.57 : ℝ) ^ t)
+```
+
+- **Meant to be:** The same face, two real layers (6 real cells, 64 states).
+- **Difference:** Killed at the face's death (56 living states): 0.5452064232196401457 ≤ λ ≤ …458, 0.7879116403 < ln τ < 0.7879116404, same clauses. The brief's '64 states' chain killed at the empty skin has the d = 1 eigenvalue instead (measured, not proved: its dominant law sits on states whose face is already dead).
+
+### `torus1013_rate` (`mathlib/GumpMath/SkinTorus1013.lean`)
+
+```lean
+theorem torus1013_rate : (∃ μ lam, ((ofTorus 1 0 1 3).faceChain 3).IsDominantQSD μ lam) ∧ (∀ μ lam, ((ofTorus 1 0 1 3).faceChain 3).IsDominantQSD μ lam → (0.5962191688977803352 : ℝ) ≤ lam ∧ lam ≤ 0.5962191688977803353 ∧ 0.9068830454 < Real.log (((ofTorus 1 0 1 3).faceChain 3).lifetime μ) ∧ Real.log (((ofTorus 1 0 1 3).faceChain 3).lifetime μ) < 0.9068830455) ∧ (∀ μ lam, ((ofTorus 1 0 1 3).faceChain 3).IsQSD μ lam → lam ≤ 0.5962191688977803353) ∧ (∀ t x, ((ofTorus 1 0 1 3).faceChain 3).survFrom t x ≤ 217 * (0.62 : ℝ) ^ t)
+```
+
+- **Meant to be:** The same face, three real layers (9 real cells, 512 states).
+- **Difference:** Killed at the face's death (448 living states): 0.5962191688977803352 ≤ λ ≤ …353, 0.9068830454 < ln τ < 0.9068830455, survival ≤ 217 · 0.62^t from every state.
+
+### `hull11_rate` (`mathlib/GumpMath/SkinHull11.lean`)
+
+```lean
+theorem hull11_rate : (∃ μ lam, ((ofHull 1 1).faceChain 3).IsDominantQSD μ lam) ∧ (∀ μ lam, ((ofHull 1 1).faceChain 3).IsDominantQSD μ lam → (0.4507005050804512386 : ℝ) ≤ lam ∧ lam ≤ 0.4507005050804512387 ∧ 0.5991114581 < Real.log (((ofHull 1 1).faceChain 3).lifetime μ) ∧ Real.log (((ofHull 1 1).faceChain 3).lifetime μ) < 0.5991114582) ∧ (∀ μ lam, ((ofHull 1 1).faceChain 3).IsQSD μ lam → lam ≤ 0.4507005050804512387) ∧ (∀ t x, ((ofHull 1 1).faceChain 3).survFrom t x ≤ 36 * (0.48 : ℝ) ^ t)
+```
+
+- **Meant to be:** The smallest skin under a hull face that is not trivial.
+- **Difference:** `ofHull 1 1`: the three cells (1,0,0), (0,1,0), (0,0,1) of the face of the hull of radius 1 over the three cells of the opposite face as coins (the six faces of one cube). 0.4507005050804512386 ≤ λ ≤ …387, 0.5991114581 < ln τ < 0.5991114582. The 9-cell hull face (R = 3, d = 1) reads 15 coins: 2^15 coin patterns for each of 512 states is beyond what the kernel did here; not certified.
+
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 
 ### `tape_run` (`Gump/Tape.lean`)

@@ -142,6 +142,26 @@ chain, with Perron–Frobenius built here because Mathlib has none):
 | **U meets K0: both vanish**, from every distance 3 + 2n: the plain train exactly from generation 2n + 4 | `Signals.meet_U_K0` | `Gump/TapeMeet.lean` | `ref-tape`, fourth review |
 | **The fronts of §31, for ever, from every distance**: U–H and E–H give wire B between a lower edge running down and an upper edge running up; E–K0 gives the holed train behind an upward puncher; from generation 2n + g four generations move the configuration two units down below a seam and two units up above it, the medium holding at the seam (E–H's upper edge carries a three-unit inclusion that U–H's has not: the table's "the same two edges" is corrected) | `Signals.meet_UH`, `meet_EH`, `meet_EK`, `stateUH`/`EH`/`EK`, `rigid_front` | `Gump/TapeMeetFront.lean`, `TapeMeetFronts.lean`, `TapeMeetData.lean` (`tape_meet.py`) | `ref-tape`, fourth review |
 
+### Added on 2026-12-02
+
+**The skin chain: lifetime theorems about gump's own rule** (`mathlib/GumpMath/Skin*.lean`; d real layers evolving by
+`Gump.step` itself over cells that are fresh independent coins every generation, the chain the measurements of
+2026-11-24 identify with a face of gump; account in `notes/skin.md`, rows in `STATEMENTS.md`; kernel tier, axioms in
+`mathlib/AxiomsSkin.lean`; not refereed):
+
+| statement | Lean name | file | refereed |
+|---|---|---|---|
+| The definition: P(x, y) = total weight of the coin patterns ω with `Gump.step (cfg x ω)` = y on the real cells; rows sum to 1; the coins are independent (every cylinder has the product of its coins' probabilities) | `Skin.P`, `Skin.next`, `Skin.cfg`; `skin_rows_sum_one`, `weight_cylinder`, `P_eq_filter` | `GumpMath/SkinDef.lean` | no |
+| The empty state is absorbing whenever each real cell has at most three coin neighbours; T2 and T3 for the skin: a state dead above a level stays so whatever the coins show; live cells more than three layers above the coins never feel them | `empty_of_three`, `Layered.dead_above`, `Layered.empty_absorbing`, `Layered.face_closed`, `Layered.next_of_firewall`, `Layered.still_of_firewall` | `GumpMath/SkinDef.lean` | no |
+| The skin as a killed chain (killed at the face's death, or at the empty skin) with a dominant quasi-stationary law; certificates: the table stepper is `Gump.step`, an upper vector bounds every quasi-stationary λ and survival from every state, a lower vector bounds the dominant λ | `Skin.killed`, `exists_dominant`, `skin_face_death`; `Data.next_eq`, `qsd_le`, `surv_le`, `dominant_ge`, `Data.rate`, `Data.surv` | `GumpMath/SkinChain.lean`, `SkinRate.lean` | no |
+| **Under every hull face and every wrapped face, every depth d ≥ 1**: at most three coin neighbours per real cell, P(∅, ∅) = 1, a dead face stays dead | `ofHull_three`, `ofHull_empty`, `ofHull_face_closed`, `ofTorus_three`, `ofTorus_empty`, `ofTorus_face_closed` (`mem_octCells`, `ofHull_layered`, `ofTorus_layered`) | `GumpMath/SkinFaces.lean`, `SkinGeom.lean` | no |
+| **Death is not certain from depth four on**: under the hull face of every odd radius R ≥ 5 with d ≥ 4 real layers, a six-cell hexagon ring in the face (a still life of gump) is fixed by every coin pattern; from it the face never dies, and the dominant λ of the face chain is exactly 1 | `ring_still`, `ringCfg_iff`, `ofHull_ring_fixed`, `ofHull_ring_forever`, `ofHull_lambda_one` | `GumpMath/SkinGeom.lean` | no |
+| **Four certified rates** (coins of bias 21/50, killed at the face's death): thinnest wrapped face with d = 1, 2, 3 real layers, ln τ ∈ (0.9105163793, …94), (0.7879116403, …04), (0.9068830454, …55); the hull face of radius 1 with d = 1, ln τ ∈ (0.5991114581, …82); λ to 19 digits for every dominant law; survival ≤ C·r^t from every state (death certain) | `torus1011_rate`, `torus1012_rate`, `torus1013_rate`, `hull11_rate` | `GumpMath/SkinTorus1011.lean`, `SkinTorus1012.lean`, `SkinTorus1013.lean`, `SkinHull11.lean` (`skin_cert.py`) | no |
+
+Not proved for the skin chain: uniqueness of its quasi-stationary law; that death is certain for d ≤ 3 beyond the four
+certified skins; the eigenvalue of the chaotic class for d ≥ 4 (the dominant one is 1); that `ofTorus`'s reduction is
+exactly the quotient by the period lattice; any rate beyond 512 states (`notes/skin.md`, sections 4 and 6).
+
 ### What is not proved (as of 2026-11-24)
 
 - **The price per cell.** The limit of ln τ/A is proved to exist only under hypotheses (gluing inequalities with
