@@ -753,6 +753,14 @@ _Last updated 2026-11-14 by the lead._
   12:29 UTC, left undone: the Lean build (the owner's say), reading `Skin.P` with `weight_cylinder` against the
   brief's chain, the 108-cell RESTART rows. Next reviews, one at a time: `price` (already refereed inside that
   session), the 108-cell RESTART rows, then `four`, `ffsw`, `b2tube` as time allows.
+  **23:40 UTC 2026-12-02: the lead's own check of the first statement of the other session's study of the constant
+  is recorded** (notebook entry of 2026-12-02, "a face's lifetime is very nearly that of its population chain";
+  CLAIMS PK1; ledger 239: A 122, B 103, C 13, D 1; `research/audit/blastprice/`). The population chain is short of
+  the face's lifetime by 0.0205 ± 0.0001 in ln τ at 45 cells and 0.0011 ± 0.0001 at 63, as that session's referee
+  has it. No outside agent was put on `price`; the rest of it (the carried price 0.2110, rule P, the rim mix) is
+  refereed inside that session only. **No agent is running and no run is going.** Next, one at a time: the 108-cell
+  RESTART rows; reading `Skin.P` with `weight_cylinder` against the brief's chain; `four`, `ffsw`, `b2tube`. The
+  owner's say is still owed on building the Lean proofs.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,

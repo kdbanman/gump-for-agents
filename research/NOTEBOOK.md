@@ -5058,3 +5058,46 @@ The lead's spot check [by reading]: four of the findings looked up in the report
 Not audited: the timings and counts of the session's own check run (no log in the tree); raw data behind the
 READMEs. What this does and does not mean: the entry is a faithful summary of its sources. Whether the sources are
 right is a separate question, answered so far for three parts of it (CLAIMS RW1, RW2, FD1 to FD5, FS1 to FS4).
+
+## 2026-12-02: a face's lifetime is very nearly that of its population chain: the lead's own check of the first statement of the other session's study of the constant
+
+The other session's `price` study (`research/blast/price/`; its REPORT.md, "The constant") was refereed inside that
+session by an agent with its own hull stepper (`research/blast/ref-price/REVIEW.md`), which reproduced the numbers
+and corrected three readings. No outside agent was put on it. The lead checked its first statement with a program
+of its own (`research/audit/blastprice/lead_popchain.py`: gump itself on the octahedral hull from
+`docs/AUTOMATON.md` and `reference/oracle.py`, 512 hulls bit-sliced in numpy, sharing no code with either).
+
+**The statement.** Record only the number n of live cells of a face, generation by generation, and the table
+K(n, m) of how often n is followed by m. Treat n as a Markov chain with that table, absorbed at 0. Its
+quasi-stationary death rate gives a lifetime; the face's real lifetime is face-generations over deaths. The session:
+the two agree "exactly" [withdrawn by its referee]; its referee: the chain is 0.020 short in ln τ at 45 cells and
+0.001 at 63, and what is exact is only the boundary formula Σ π(n)K(n, 0) with π the measured law of n, which holds
+for any stationary process.
+
+**The lead's numbers** [measured; all eight faces of each hull, ages 201 and on].
+
+| cells | face-generations | deaths | ln τ direct | boundary formula | population chain | chain minus direct | the session's referee |
+|---|---|---|---|---|---|---|---|
+| 45 | 4.50·10⁹ | 244,827 | 9.8192 ± 0.0020 | 9.8192 | 9.7987 | −0.0205 ± 0.0001 | −0.020 |
+| 63 | 1.63·10¹⁰ | 19,588 | 13.6348 ± 0.0071 | 13.6348 | 13.6337 | −0.0011 ± 0.0001 | −0.001 |
+
+The direct lifetimes agree with that session's anchors for gump (9.819 and 13.633). The
+difference is made from one set of counts, so its error (a jackknife over four runs) is far smaller than either
+lifetime's. So the referee's correction stands on a third program: a face's population is not a Markov chain, and
+treating it as one costs 2% of the lifetime at 45 cells and 0.1% at 63.
+
+**Reading** [the lead's; not measured further]. This is not in conflict with the review of how a face dies, where
+the face's population alone held a tenth to a quarter of the warning eight to ten generations ahead. A death passes through
+the bottom rows of the table (nine deaths in ten come from a face of three cells or fewer the generation before, at
+both sizes), and there the one-step law is nearly all there is to know. The chain gets the rate right without
+getting the warning right. That the error shrinks from 2% to 0.1% between 45 and 63 cells is the more interesting
+half, and nobody has said why.
+
+**Not checked.** Everything else in that study: the price V = 0.2110 ± 0.0007 of the 84-cell face's law carried to
+other sizes, the account by subtraction, rule P and its slopes, the rim mix, the conjectured price of 0.215 to 0.217
+for an infinite hull face. Those are refereed inside that session only.
+
+Reproduce: `python3 research/audit/blastprice/lead_popchain.py run 9 11 300000 OUT.npy` (seeds 11 to 14; 3.5 min
+each), `… run 11 21 1000000 OUT.npy` (seeds 21 to 24; 15 min each); the count tables are kept:
+`python3 research/audit/blastprice/lead_popchain.py fit research/audit/blastprice/data/p45_1[1234].npy` and
+`… fit research/audit/blastprice/data/p63_2[1234].npy` (`lead_popchain_out.txt`).
