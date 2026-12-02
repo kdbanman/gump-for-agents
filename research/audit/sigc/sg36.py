@@ -95,6 +95,7 @@ def stream():
 
 
 def setup(G, margin=44):
+    """Units >= -(margin - 4) are exact at generation G."""
     ulo = -(G + margin); ulo -= ulo % 2
     tb = T.Tube(ulo, UB)
     base = tb.arr(objs.train0('5f', ulo, KS))
@@ -123,9 +124,9 @@ def run_gun(tb, base, cap, sig, G, keep_from):
 
 
 def survive(G):
-    guns = objs.guns34(); tb, base, ulo = setup(G); o = -tb.ua; t0_ = time.time(); ok = True
+    guns = objs.guns34(); tb, base, ulo = setup(G, G // 2 + 80); o = -tb.ua; t0_ = time.time(); ok = True
     kept = 60
-    states = Counter(); onsets = []; lens = []
+    states = Counter(); onsets = []; lens = []; difs = []
     for i, cap in guns:
         res = {}
         und, _ = run_gun(tb, base, cap, None, 8, 1)
@@ -152,8 +153,9 @@ def survive(G):
             below_train = bool(eqT[:max(k - 4, 0)].all())    # the plain train, in step, from the horizon to 4 units below S
             gunG = tb_cells(tb, seq[G - G % 4][o:], 0)
             # changed: the gun region differs from the undisturbed gun at every phase
-            changed = all(not np.array_equal(seq[G][o + 2:], und[1 + j][o + 2:]) for j in range(4))
-            res[sig] = dict(alive=alive, t1=t1, sbot=sbot, below=below_train, gun=gunG, changed=changed)
+            dif = [int((seq[G][o + KS:] != und[1 + j][o + KS:]).sum()) for j in range(4)]
+            changed = min(dif) > 0
+            res[sig] = dict(alive=alive, t1=t1, sbot=sbot, below=below_train, gun=gunG, changed=changed, dif=min(dif))
             # (3) exact orbit: the changed gun (units >= 0 at t*) on S cut at unit -60: after 4 generations units >= -24 are equal
             if alive:
                 ts = G - G % 4
@@ -165,15 +167,15 @@ def survive(G):
         same = len({r['gun'] for r in three}) == 1
         good = all(r['alive'] and r.get('orbit') and r['changed'] and r['below'] for r in three) and same
         ok &= good
-        states[(len(cap), len(three[0]['gun']))] += 1; onsets += [r['t1'] for r in three]; lens += [-r['sbot'] for r in three]
+        states[(len(cap), len(three[0]['gun']))] += 1; difs.append(three[0]['dif']); onsets += [r['t1'] for r in three]; lens += [-r['sbot'] for r in three]
         print(('PASS' if good else 'FAIL') + f' gun {i} ({len(cap)} cells): ' + '; '.join(
             f'{s}: gun of period 4 with S on the 40 units below at every generation {res[s]["t1"]}..{G}, S on units {res[s]["sbot"]}..-1 at {G} with the plain train below it: {res[s]["below"]}, '
-            f'exact orbit {res[s].get("orbit")}, changed {res[s]["changed"]}' for s in ('E', 'N1', 'EE'))
+            f'exact orbit {res[s].get("orbit")}, differs from the gun before at every phase {res[s]["changed"]} (least {res[s]["dif"]} cells on units >= 6)' for s in ('E', 'N1', 'EE'))
             + f'; the same changed gun for the three: {same} ({len(three[0]["gun"])} cells on units >= 0 at generation {G - G % 4})'
             + f'; U: {"standing, firing S" if res["U"]["alive"] else "not"}', flush=True)
     print(('ALL PASS' if ok else 'SOME FAIL') + f': {len(guns)} guns x (E, N1, EE) watched to generation {G} (train cut at unit {ulo}); onset of "gun of period 4, S below" '
           f'{min(onsets)}..{max(onsets)}; S is {min(lens)}..{max(lens)} units long at generation {G} (= {min(lens) // 2}..{max(lens) // 2} rakes, each with its hole); '
-          f'(cells of the gun, cells of the changed gun): {dict(states)}; {time.time() - t0_:.0f} s')
+          f'(cells of the gun on units >= 6, cells of the changed gun on units >= 0): {dict(states)}; least difference from the gun before, units >= 6, over the four phases: {dict(sorted(Counter(difs).items()))} cells; {time.time() - t0_:.0f} s')
 
 
 def tb_cells(tb, U, ua):
