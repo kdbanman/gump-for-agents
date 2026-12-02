@@ -87,3 +87,9 @@ r_3 = −0.03, r_4 = +0.03.
 19. The core of layer 3 hears ONLY layers 1 and 2 (it reads coins at every neighbour in layers 3, 4, 5:
     "3-3:3-5:0:3") while everybody reads it as it is: Δ smaller than when it hears everything except layers 1 and 2
     ("3-3:1-2:0:3", batch 3): **60%**; Δ ≤ +0.08: **55%**.
+
+## Block 7 (written 05:04 UTC, before any 63-cell row of this directory)
+
+20. 63 cells (R = 11), layers 0–2 see the core of layers ≥ 3 as coins, and as it really was 64 generations ago
+    (8 × 10⁶ generations each, against gump's 13.633): the two Δ differ by less than 0.05: **80%**; both lie in
+    [+0.25, +0.45] (column A's d = 3 there is +0.295 ± 0.023 and +0.311 ± 0.024): **70%**.
