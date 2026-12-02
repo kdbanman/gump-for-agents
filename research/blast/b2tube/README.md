@@ -21,7 +21,8 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    `python3 game2.py scan 4 1 Tmax ρ1s ρ2s` (`data/scan12_K1.txt`); `python3 game18.py star 4 1 T lo hi 6 ρ1 ρ2`
    (`data/star.txt`). Girth-one tube (1,0): min nec 0.419 (`data/scan12_K0.txt`, the whole grid).
 8. **[computed, float64] 18-cell blocks (u = 3) fail too:** nec ≥ 0.218 at four densities ((0.6, 0.5): 0.233 at
-   T = 4; gump's: 0.281), and no good set exists at ε = 0.7 ((0.6, 0.5), T = 4) or ε = 0.8 (gump's, T = 2).
+   T = 4; gump's: 0.281), and no good set exists at ε = 0.7 ((0.6, 0.5), T = 4; there ε* = 0.856) or ε = 0.8
+   (gump's, T = 2).
    From the best 18-cell state the optimal outside empties a half within 4 generations with probability 0.115.
    `python3 game18.py nec 6 1 12 ρ1 ρ2` (`data/nec18.txt`); `python3 game18.py star 6 1 4 0.2 0.7 5 0.6 0.5`.
    Engine: `gamec.c` via `game18.py` (8–10 s per generation at 18 cells), equal to `game2.py` to 8·10⁻¹⁶

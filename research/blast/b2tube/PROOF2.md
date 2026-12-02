@@ -263,7 +263,8 @@ a failure above 0.135.
 and from the best start the optimal outside empties some half within T with probability lo = 0.053, 0.115, 0.165,
 0.199 at T = 3, 4, 5, 6 ((0.6, 0.5)): even the best 18-cell state cannot be kept for four generations with
 probability 0.9. **ε* at 18 cells** (`data/star.txt`): no good set for ε = 0.7 at (0.6, 0.5), T = 4, nor for
-ε = 0.8 at (0.44, 0.42), T = 2. So **ε*(3, T) > 0.7** where nec is smallest: an 18-cell block is as far from S as a
+ε = 0.8 at (0.44, 0.42), T = 2; bisection above 0.7 gives **ε*(3, 4) = 0.856** at (0.6, 0.5) (H of 462 states).
+So **ε*(3, T) > 0.7** where nec is smallest: an 18-cell block is as far from S as a
 12-cell one. (Sanity check of the deletion, same file: for a rule in which nothing dies and any live neighbour
 gives birth, it keeps 52, 63, 63 of the 63 non-empty half-states at ε = 10⁻⁹, T = 1, 2, 3, as it must.)
 
