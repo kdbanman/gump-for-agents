@@ -1,0 +1,4 @@
+scratch:qfeat_1_12_28.npz PHIA 9.0 PHI0 6.0 N 5801: 150 paths; C = 40, n_eff = N/C = 146.6; sd of ln S 0.082; median ln(S/ES) -0.001 (the typical replication reads ln tau that much too high); P(S < ES/2) 0.000
+scratch:qfeat_1_12_28.npz PHIA 11.0 PHI0 8.0 N 27503: 150 paths; C = 16, n_eff = N/C = 1746.9; sd of ln S 0.023; median ln(S/ES) -0.000 (the typical replication reads ln tau that much too high); P(S < ES/2) 0.000
+scratch:qfeat_1_4_21.npz PHIA 7.0 PHI0 4.0 N 15935: 300 paths; C = 5, n_eff = N/C = 3084.9; sd of ln S 0.016; median ln(S/ES) +0.000 (the typical replication reads ln tau that much too high); P(S < ES/2) 0.000
+scratch:qfeat_1_4_21.npz PHIA 9.0 PHI0 6.0 N 65130: 300 paths; C = 6, n_eff = N/C = 10226.9; sd of ln S 0.009; median ln(S/ES) -0.000 (the typical replication reads ln tau that much too high); P(S < ES/2) 0.000

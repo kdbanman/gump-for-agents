@@ -134,10 +134,14 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
 - **The 96-cell row is 0.43 ± 0.13 above gump's 19.7405** (replications 20.05, 19.86, 20.40, 20.38; `ffsw 1 17 32
   ffsphi 41 4 5 0.40533,0.43402 4000000 200000 12 9 0.75`, `data/ffsphi_1_17_32_L5_s41_phi9.txt`). With an error
   taken from four numbers (3 degrees of freedom) a t of 3.3 has p = 0.046, so this is a two-sigma-like excursion or a
-  bias, undecided. What a replication holds: its 33,111 crossing states carry an expected 2.0 × 10⁹/τ ≈ 3.6 deaths'
-  worth of death chance, spread over states with q of order E_d[q] ≈ 0.3–0.4, i.e. about ten effectively lethal
-  states, which predicts a scatter of about 0.3 in ln τ (seen: 0.26) and a skew bias of only about +0.04. A rerun with
-  twelve replications is the check (see "State and next steps").
+  bias, undecided. What a replication holds (`python3 research/blast/ffsw/qskew.py NPZ PHIA PHI0 N …`,
+  `data/qskew.txt`): with the runs' own basins (Φ ≥ PHIA) the spread of q among crossing states is C = 5–6 at 63
+  cells and 16–40 on the 84-cell tube, so a replication's N crossing states act as n_eff = N/C = E/(τ·E_d[q]) ≈ 150 to
+  10⁴ independent ones: root-level scatter 0.01–0.08 in ln τ and no skew; the measured scatters (0.10–0.15 at 84 cells)
+  are mostly the stages'. At 96 cells n_eff ≈ (2.0 × 10⁹/e^19.74)/E_d[q] ≈ 5.5/0.3 ≈ 18, i.e. a scatter of about 0.24
+  (seen: 0.26) and a skew bias of a few hundredths: **the root-level heavy tail does not explain +0.43.** Two checks
+  are running: the 96-cell q-paths count deaths by plain running of the same chain (100 deaths, ± 0.1: is the chain
+  at 96 cells gump?), and a rerun with twelve replications (is the estimator biased there?).
 - **It buys nothing at 63 cells and a factor of about 3 in variance at 84** (the 3–6 of three replications is within the noise; twelve replications give 2.8 ± 1.2; Result 6 bounds it by 2.8). The reason is in the last column: the
   stored states of the deaths descend from a few hundred to a thousand crossing states, about as many as the deaths
   plain running meets in the same basin run (399–426 at 63 cells, 12–24 at 84). From a crossing state the outcome is
