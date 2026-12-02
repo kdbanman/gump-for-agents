@@ -189,3 +189,10 @@ against the 12.64 seen.
 33. `qperturb` on the 84-cell tube's death paths (layer-4 bias 0.4153): the redraw ratio at j = 3 below its 63-cell
     value 0.048 (the hidden layers carry more at the larger face): **60%**; the flip-one ratio at j = 3 below 0.82:
     55%.
+
+## Block 13 (07:33 UTC; the 108-cell replications so far read 22.81, 22.53, 22.52 against gump's 22.1557)
+
+34. The 84-cell tube by `ffsphi` with the settings of the 96- and 108-cell rows (PHIA 12, PHI0 9, M 200,000, eight
+    replications, seed 61): within 2 of its errors of 17.3175: **75%** (i.e. the settings are not what lifts the 96-
+    and 108-cell rows).
+(Item 32 is run with eight replications instead of twelve, for time.)
