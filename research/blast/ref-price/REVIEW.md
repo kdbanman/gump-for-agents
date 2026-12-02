@@ -22,13 +22,13 @@ FAILS at generation 0. `data/validate.txt`; command: `python3 research/blast/ref
 | A1 own-size chain = face's lifetime, "identity" | exact; 13.6300 vs 13.6309 (63) | exact relation is a boundary formula; chain − own run −0.0201 (45), −0.0010/−0.0011 (63, two seeds) | 45 cells: their own table shows the same −0.021 | **false as stated** (an estimator identity up to a measured boundary term; holds for any process, Markov or not) |
 | A2 V(hull 84) | 0.2110 ± 0.0007 | their rows, my code: 0.2110; my rows: PENDING_V84 | PENDING | evaluation reproduces; split ramp/thin/finite is by subtraction; V moves 0.2110–0.2125 with the map's floor |
 | A2 V(hull 63) 84→108 | 0.2082 / 0.2087 (seeds), 0.2084 pooled | 0.2086 (two seeds pooled) | +0.0002 | reproduces |
-| A3 P63 from 45 cells (rows ≤ 5 from the 63-cell face) | 13.507 | 13.517 (my rows, two target seeds 13.5156/13.5199) | +0.010 (≈ 1.5 σ of my base-seed scatter 0.006) | reproduces |
+| A3 P63 from 45 cells (rows ≤ 5 from the 63-cell face) | 13.507 | 13.517 (my rows, two target seeds 13.5156/13.5191) | +0.010 (≈ 1.5 σ of my base-seed scatter 0.006) | reproduces |
 | A3 P63, no row of the target below p_c | — | **13.429 ± 0.006** against gump 13.633 | −0.20 | the rule is low by one size step's worth at 63 too |
 | A3 freeze | block 10, 3518698 | fx.py in that tree = the rule as used; the version 2.5 min earlier (2e758d2) gives P84 17.957, P108 23.064, slope 0.2128 | 0.0004 in slope | **freeze real** (one pre-freeze change, immaterial) |
 | A3 "no lifetime" | none of the target | the base faces' lifetimes carry 0.1857 of the 0.2132 slope (87%) | — | **not a fair summary** (see A3) |
 | A4 rimmed vs wrapped (evaluation) | Pw84 17.250, Pw108 22.102, V 0.2075/0.2070 | 17.2497, 22.1022, 0.2072/0.2070 on their rows | ≤ 0.0003 | evaluation reproduces; measurement not checked; the laws/drift split depends on the map |
 | B floor leverage, 45 cells (ffs2's N) | dead 9.698, full 9.806, 0.2: 9.768 (± 0.013) | dead 9.711, full 9.818, 0.2: 9.775, 0.4157: 9.838, 0.6: 9.836, 0.8: 9.843 (± 0.010); gump 9.817 ± 0.004 | +0.013, +0.012, +0.007 (≤ 0.8 σ) | **reproduces, for ffs2's N** |
-| B the dead floor's chain settles? | not guarded | ffs2's N: 2 of 105,767 lives settle (45 cells), 0 of 10,643 with a tight guard; ln τ unchanged | — | chaotic, does not settle (45 cells); 63 cells PENDING_63 |
+| B the dead floor's chain settles? | not guarded | ffs2's N: 2 of 105,767 lives settle (45 cells), 0 of 10,643 with a tight guard; ln τ unchanged | — | chaotic, does not settle, hazard flat in age (45 and 63 cells) |
 | B what "the floor" is | "everything under four real layers" | ffs2's N = depth ≥ 4 under face 0 AND ≥ 3 under each other face: 27 of 510 cells at 45 (5%), 96/876, 234/1386, 465/2064 | 312 cells lie under four layers at 45 | **the wording is wrong**; with the literal floor (all 312 cells) the leverage is 2–4 nats and the dead-floor chain settles |
 
 ## Claim A1: "a face's ln τ is −ln of the death rate of its population chain's QSD; exact at its own size"
@@ -59,11 +59,11 @@ every run, which also checks the bookkeeping):
 | face | own run ln(8·exposure/deaths) | chain −ln λ_K | chain − run | ⟨h⟩_cens/⟨h⟩_π | censored mean p vs π mean |
 |---|---|---|---|---|---|
 | 45 cells (`g45a`, 81,801 deaths) | 9.8173 ± 0.0035 | 9.7972 | −0.0201 (face 0 alone: −0.0190) | 0.99710 | 18.4 vs 21.6 |
-| 63 cells (`g63a`, 12,107 deaths) | 13.6526 ± 0.0102 | 13.6516 | −0.0010 | 0.99985 | 27.7 vs 31.3 |
+| 63 cells (`g63a`, 12,107 deaths) | 13.6461 ± 0.0091 | 13.6451 | −0.0010 | 0.99985 | 27.7 vs 31.3 |
 | 63 cells (`g63b`, 12,014 deaths) | 13.6538 ± 0.0091 | 13.6526 | −0.0011 | 0.99985 | 27.6 vs 31.3 |
 
-Against the anchors: chain − gump = 9.7972 − 9.819 = **−0.022 ± 0.004** at 45 cells; 13.652 − 13.633 = +0.019 ± 0.007
-at 63 cells, which is my run's own offset from the anchor (my two seeds pooled 13.653 ± 0.007, +2.9 σ from 13.633; their
+Against the anchors: chain − gump = 9.7972 − 9.819 = **−0.022 ± 0.004** at 45 cells; 13.649 − 13.633 = +0.016 ± 0.006
+at 63 cells, which is my run's own offset from the anchor (my two seeds pooled 13.650 ± 0.006, +2.6 σ from 13.633; their
 `pk` runs 13.6309 ± 0.0101 and 13.6386 ± 0.0072; ffs2 13.646–13.659), not the chain's (−0.001). Their own table shows
 the same at 45 cells (chain 9.801 against their run's 9.8216: −0.021) and −0.16 at 30 cells.
 
@@ -139,10 +139,10 @@ rows; the rule's own content is the 0.0275 left.
 
 **Reproduction at 63 cells from my 45-cell rows [measured]** (`python3 $ANA ruleP g45a g63b 11 [g63b]`; base `g45a`,
 seed 4501; targets `g63a`/`g63b`, seeds 6301/6302): rows ≤ 5 from 45 cells (no row of the target below p_c = 11):
-**13.4291** (target `g63b`), 13.4294 (`g63a`), 13.4354 (their 45-cell rows as base): 13.43 ± 0.006, **−0.20 against
-13.633**. Rows ≤ 5 from the 63-cell target (their calibration's choice): 13.5156, 13.5199 against their 13.507. The rule
+**13.4291** (target `g63b`), 13.4285 (`g63a`), 13.4354 (their 45-cell rows as base): 13.43 ± 0.006, **−0.20 against
+13.633**. Rows ≤ 5 from the 63-cell target (their calibration's choice): 13.5156, 13.5191 against their 13.507. The rule
 slides from the base's law to the target's own lifetime as p_c falls: p_c = 16, 11, 9, 6, 1 give 13.33, 13.43, 13.47,
-13.56, 13.65.
+13.56, 13.65 (targets pooled).
 
 **Baselines with the same information [measured from the anchors].** Rule P uses the smaller faces' lifetimes; the
 trivial extrapolations that use them too:
@@ -217,7 +217,11 @@ floor 6 cells): dead floor 9.842 ± 0.010.
 
 **Is the dead-floor chain alive or settled? [measured]** With ffs2's N it is chaotic: 2 of 105,767 lives at 45 cells
 were caught in a cycle of period ≤ 256 (guard every 2,048 generations); with the guard every 128 generations (period
-≤ 64): 0 of 10,643; without any guard (as `rs.c`) 9.712 against 9.711. At 63 cells: PENDING_63_BLOCK.
+≤ 64): 0 of 10,643; without any guard (as `rs.c`) 9.712 against 9.711. At 63 cells (`./hp 11 run 6600 2000000 dead f63_dead`, seed 6610 as `f63_deadA` with the age-resolved output; 3,293
+face-0 deaths): **13.337 ± 0.017** (ffs2 13.382 ± 0.046: −0.045, 0.9 σ), my gump 13.650 ± 0.006: **−0.31**; no lane caught
+in a cycle, an unguarded run is identical, and the hazard of face 0 is flat in age (1.59, 1.71, 1.61, 1.73, 1.79 × 10⁻⁶
+per generation at ages 0–20k, 20–50k, 50–100k, 100–200k, > 200k; `data/f63_deadA_age.txt`). So the dead-floor chain
+lives e^−0.11 (45 cells) and e^−0.31 (63 cells) as long as gump and is chaotic throughout. PENDING_63_COINS
 
 **The floor as worded: every cell under four layers [measured]** (`HP_DO=0 HP_WATCH0=1 ./hp 9 run 4700 200000 FLOOR
 w45_FLOOR`: floor = the 312 cells at depth ≥ 4 under face 0, real = the 198 cells of the four layers, a life ends
@@ -255,7 +259,7 @@ tracks the core's share of the hull (5%, 11%, 17%) [conjectured link, not tested
 5. **A2, presentation**: "thin 0.1362" and "finite steps 0.0167" are differences, the account is an identity; V's
    error omits the map systematic (≈ 0.001). Read `fx.py cmd_account`.
 6. **B, program**: `rs.c` has no settled-lane guard (grep finds none); harmless for ffs2's N at 45 cells (my guarded and
-   unguarded runs agree to 0.001), PENDING at 63.
+   unguarded runs agree to 0.001; at 63 cells no lane cycles and the runs are identical).
 7. **A3, process**: the rule's code was committed in a PI snapshot 2.5 minutes before the freeze commit and changed
    (p_b rounded) between two snapshots 67 seconds apart; immaterial (0.0004 in slope). `git diff 2e758d2 70aa144 --
    research/blast/price/fx.py`.
@@ -268,8 +272,8 @@ tracks the core's share of the hull (5%, 11%, 17%) [conjectured link, not tested
 | 2 | settled < 1% of lives (65%); guard moves ln τ < 0.03 (70%) | 2 of 105,767; 0.001 | true; true |
 | 3 | full ± 0.05 of 9.806; 0.2 ± 0.05 of 9.768; 0.4157 ± 0.03 of 9.819; 0.6, 0.8 ± 0.05 of 9.819 (70–75%) | 9.818; 9.775; 9.838; 9.836; 9.843 | true ×5 |
 | 4 | all six within 0.15 of 9.819 (70%); dead furthest (60%) | max 0.106 (dead) | true; true |
-| 5 | 63 cells dead floor within 0.08 of 13.382 (65%); settled < 1% (55%) | PENDING_F5 | |
-| 6 | gump 45 within 0.02 of 9.819 (90%); 63 within 0.03 of 13.633 (85%) | 9.8173; 13.653 | true; true |
+| 5 | 63 cells dead floor within 0.08 of 13.382 (65%); settled < 1% (55%) | 13.337 ± 0.017; 0 of 40,499 | true; true |
+| 6 | gump 45 within 0.02 of 9.819 (90%); 63 within 0.03 of 13.633 (85%) | 9.8173; 13.650 | true; true |
 | 7 | chain − own run within 0.02 at 63 (70%), 0.05 at 45 (70%); boundary formula to 1e-6 (95%) | −0.001; −0.020; 1e-10 | true ×3 |
 | 8 | P63 (rows ≤ 5 from 45) in [13.40, 13.60] (60%), below 13.633 (90%); their variant within 0.05 of 13.507 (65%) | 13.429; 13.516–13.520 | true ×3 |
 | 9 | ≥ 20 target deaths per 2,000 counts at p_c = 11, 84 cells (60%) | 9.7 | **false** |
@@ -286,8 +290,9 @@ are.
 - The 108-cell law and the 108-cell hull lifetime (one 108-cell living-rows run of mine: PENDING_108); 135 cells.
 - The rim mix (`pkr2.c`, `rimlaw.py`), the falls table, the tangent estimate, the "sweep" section.
 - rule P's seed scan (`fx.py seedslopes`, 0.2143 ± 0.0016) was not re-run; its ingredients' evaluation was.
-- My 63-cell gump runs sit at 13.653 ± 0.007, 2.9 σ above the anchor 13.633 ± 0.001 (their CPU runs 13.631–13.639,
+- My 63-cell gump runs sit at 13.650 ± 0.006, 2.6 σ above the anchor 13.633 ± 0.001 (their CPU runs 13.631–13.639,
   ffs2 13.646–13.659); not resolved. At 45 cells mine is 9.8173 ± 0.0035 against 9.819.
 - An AddressSanitizer/UBSan build of `hp.c` ran 30,000 generations at 63 cells clean (not part of any result).
 - The settled-lane guard sees periods ≤ 256 (≤ 64 in the tight runs); longer cycles are bounded only by the
-  age-resolved exposure (63-cell dead floor: PENDING).
+  age-resolved exposure (63-cell dead floor: hazard flat from age 200 to > 200,000; truncating lives at any age from
+  50,000 up moves ln τ by < 0.01).
