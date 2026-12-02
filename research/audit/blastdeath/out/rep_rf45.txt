@@ -1,0 +1,15 @@
+research/scratch/audit_death/RF45_s4522.rep: PD = 5.4228e-05 (ln tau = 9.822)
+
+FALLS A (first passage to <= LF): 20000 falls replayed
+   k | P(falls at exactly k | own state at t-k, fresh coins) | typical state (c) | other states: own coins / fresh coins at step k   (counts)
+   3 | 0.6257 +- 0.0023 | 0.01166 +- 0.00003 | 0.9980 +- 0.0029   (110038 / 110254)
+   4 | 0.2663 +- 0.0017 | 0.01116 +- 0.00003 | 0.9973 +- 0.0039   (105257 / 105542)
+   5 | 0.0863 +- 0.0006 | 0.01083 +- 0.00003 | 1.0022 +- 0.0041   (102658 / 102437)
+   6 | 0.0323 +- 0.0002 | 0.01060 +- 0.00003 | 0.9980 +- 0.0047   (100062 / 100262)
+
+FALLS B (one-generation drop): 11204 falls replayed
+   k | P(falls at exactly k | own state at t-k, fresh coins) | typical state (c) | other states: own coins / fresh coins at step k   (counts)
+   3 | 0.5738 +- 0.0030 | 0.00463 +- 0.00003 | 1.0050 +- 0.0061   (24663 / 24541)
+   4 | 0.1923 +- 0.0019 | 0.00466 +- 0.00003 | 1.0070 +- 0.0083   (24856 / 24682)
+   5 | 0.0419 +- 0.0005 | 0.00471 +- 0.00003 | 0.9916 +- 0.0091   (24762 / 24972)
+   6 | 0.0113 +- 0.0001 | 0.00468 +- 0.00003 | 1.0144 +- 0.0089   (25123 / 24767)

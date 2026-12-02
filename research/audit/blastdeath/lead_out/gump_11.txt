@@ -1,0 +1,1 @@
+R 9 mode gump seed 11 gens 800000 hulls 512 counted 378952199 deaths 20742 lives 168473 lntau 9.8130 +- 0.0069

@@ -4815,3 +4815,115 @@ Reproduce: `python3 research/audit/blastskin84/pool.py` (1 s, the table from the
 and `ROWS=research/audit/blastskin84/rows_sk_lead.txt sh research/audit/blastskin/run.sh row gump_R13 13 0 0 213101 60000000`
 (seeds 213101 to 213104 and 213201 to 213204; 16 minutes a run).
 
+
+## 2026-12-02: the other session's "How a face dies" refereed from outside: all five claims stand, four reworded; the coins before a death are not exactly ordinary, and what they are short of is the coin law's leverage
+
+The second outside review of that session's results of 2026-12-02 (`research/blast/ffs/`, `research/blast/ffs2/`;
+its REPORT.md, "How a face dies"). None of its own referees had attacked this part. Reviewer: a subagent of the
+lead; its instrument `fd.c` is the earlier outside reviewer's chain (`research/audit/blastskin/sk.c`) with recorders
+added, equal to `reference/oracle.py` cell for cell with coins off and on, negative controls failing; none of the
+session's code was run. Report: `research/audit/REVIEW-blast-facedeath.md`; code, rows and outputs:
+`research/audit/blastdeath/`. The lead then wrote a third program from the definitions alone
+(`research/audit/blastdeath/lead_chain.py`, numpy, sharing nothing with either) and ran the checks listed at the end.
+
+**The object.** The octahedral hull of 510 cells (faces of 45 cells) or 876 (63). Under one watched face four real
+layers of gump; the cells at depth 4 or more under it that also lie 3 or more under each of the other seven faces
+(27 cells at 45, 96 at 63: "the core") are fresh independent coins every generation at gump's own layer density.
+512 hulls from soups; a life ends when any face is empty; a death is a counted generation at which the watched face
+is empty. ln τ of this chain: 9.8223 ± 0.0005 (reviewer, 4,110,423 deaths), 9.8213 ± 0.0021 (the lead's program),
+9.8234 ± 0.0044 (the session); 13.6554 ± 0.0014 at 63 cells (reviewer).
+
+| the session's claim | verdict | what the review adds |
+|---|---|---|
+| the coins before a fall or a death are ordinary coins | stands, reworded | not exactly: see below; what it is used for stands 75 times more tightly |
+| the warning is in the face's own configuration | stands, reworded | it is in the real layers' state; the face itself holds half (45 cells) to three quarters (63) of it in the last 8 to 10 generations and none 16 to 20 before |
+| a death is decided over 15 to 25 generations | stands, reworded | their curve reproduced at every lag by a second code; it is a mean carried by a minority of deaths |
+| the core's coin law has almost no leverage (at most 0.13 at 45 cells) | stands at 45 cells | −0.122 ± 0.002 for a dead core; at 63 cells 0.32 to 0.34, not the 0.23 to 0.28 of REPORT.md |
+| no coin tilt chosen without looking at the state gains more than e^{D_prod} | stands, reworded | proof read and correct for product laws; the inputs are now 1.0002 and 1.03 |
+
+**The coins are not exactly ordinary** [measured; the reviewer, 4.1·10⁶ deaths at 45 cells and 5.4·10⁵ at 63; the
+lead's own program for the rows marked]. The nine coins directly under the fourth layer are alive less often three
+generations before a death and more often four before: mean coin minus bias, in units of 10⁻⁴, +6.2 ± 0.8,
+−21.1 ± 0.8, +12.8 ± 0.8 at lags 2, 3, 4 (63 cells: +4.0, −15.5, +8.8 with errors of 1.6); a quarter as much one
+layer deeper; nothing at lag 1, which cannot reach the face, and nothing in the control. Before a one-generation
+fall of the face from 22 cells or more to 14 or fewer the same coins read −5.7, +36.7, −36.4, +5.9 at lags 2 to 5
+(errors 0.3; 2.2·10⁷ falls). The session's samples were a thousand times smaller and its nulls were correct at
+their resolution; its one "z = −3.6 at lag 4, depth 4" was the edge of this. In nats the conditioned coin means
+are worth D_prod = (1.81 ± 0.04)·10⁻⁴ for a death at 45 cells and (2.5 ± 0.6)·10⁻⁴ at 63, four millionths of a
+nat per face cell against the 0.217 a cell costs; pair correlations among the 648 coins of the last 24 generations
+add −0.0005 ± 0.0008; and a death's whole coin sequence, laid on other living states, kills them as often as fresh
+coins do (ratio 1.009 ± 0.009; the session had 1.096 ± 0.090). So a face's death is not made by an unusual run of
+coins, to two parts in ten thousand of a nat in the means and under 0.03 nats in any combination.
+The lead's program, 205,550 deaths and 17.8·10⁶ falls on other seeds: before a fall −4.9, +35.9, −37.3, +5.5
+(± 0.4) at lags 2 to 5, the reviewer's four numbers within 1.6 errors each; before a death −18.7 ± 3.6 at lag 3 and
++12.4 ± 3.6 at lag 4, the reviewer's two; **at lag 2, −5.2 ± 3.6 against the reviewer's +6.2 ± 0.8, 3.1 errors
+apart** (the two runs at shifted biases read +11.3 and +7.0, ± 5). The sign at lag 2 before a death is not
+confirmed by the third program; two more runs are going and will be added here.
+
+**What the coins are short of is the leverage** [proved by the reviewer, the proof read by the lead; measured].
+Shift every bias by δ. The derivative of the logarithm of the probability of any event in δ is the conditional mean
+of the score Σ (c − p)/(p(1 − p)) over all coins; taking the event "the face dies at T" against "the hull is alive
+at T − 1" gives, summed over lags k ≥ 1 and coins i,
+
+    Σ (p′_ik − p_i) / (p_i(1 − p_i)) = −d ln τ/dδ,
+
+p′_ik the frequency of coin i alive k generations before a death (the survivors' own tilt is a fortieth of this
+and was measured at zero). So "the coins before a death are ordinary" and "the coin law has no leverage" are one
+statement to first order, and exactly ordinary coins would need a lifetime that does not move with the bias. Left
+side, from the 4.1·10⁶ deaths: −0.126 ± 0.026 over 24 lags (−0.153 ± 0.036 over 48); of it only −0.024 ± 0.013
+comes from the six lags where single coins stand out, the rest from lags 7 to 24, where no single coin does. Right
+side, from lifetimes at biases shifted by ±0.05 and ±0.10: d ln τ/dδ = +0.134 ± 0.009 (reviewer); the lead's
+program at ±0.10 gives 9.8310 ± 0.0031 and 9.8126 ± 0.0031, a slope of +0.092 ± 0.022 (1.8 errors below; together
++0.128 ± 0.008). A face lives about 0.13% longer for each percentage point of density in the core, and a death is
+preceded by three hundredths of a live coin too few, out of 270. At 63 cells the two sides are −0.03 ± 0.13 and
+−0.165 ± 0.030: compatible, without power.
+
+**The warning, and how far ahead** [measured; the session's code and the reviewer's]. From the state k generations
+before a death, with fresh coins, the logarithm of the mean chance of dying at exactly step k over the typical
+chance is 9.804, 8.959, 6.875, 4.981, 3.715, 2.23, 1.04, 0.28 ± 0.03 at k = 2, 4, 6, 8, 10, 13, 16, 20 (45 cells;
+the session: 9.78, 8.97, 6.88, 4.95, 3.68, 2.25, 1.20, 0.22) and 13.63 … 1.82 ± 0.16 at 63 cells. Their sentence
+that the last ten generations cost nearly the same at every size is now 6.089 ± 0.011 against 6.41 ± 0.02: the
+difference is real and small, and 92% of what the larger face costs is already in the state ten generations before.
+Two things the number hides. It asks for death at exactly step k, so it mixes loss of doom with loss of timing:
+asked instead whether the copies die within k + 24 generations, the excess risk is still 0.17 ± 0.03 at k = 24 at
+45 cells and 0.33 ± 0.19 at k = 30 at 63, a reach of 24 to 30 generations that grows with the face. And it is a
+mean carried by a minority: the median death becomes more likely than not only 4 to 5 generations before it
+happens, and has a chance under one in ten until 6 to 7 before, at both sizes. Transplants (some layers of the
+dying hull put into other living hulls): the face alone carries 0.58, 0.49, 0.35, 0.14, −0.04 of the warning at
+k = 4, 8, 10, 13, 16 at 45 cells and 0.73, 0.72, 0.67, 0.56, 0.41 at 63; the four layers together 0.80 to 0.86
+(k up to 13) and 0.89 to 0.93 (k up to 16).
+
+**Leverage** [measured; three programs at 45 cells and the lead's as a fourth for the rows marked]. Every coin of
+the 27-cell core at one bias: ln τ moves by −0.122 ± 0.002 (dead), −0.042 (0.2), +0.006 (fair), +0.017 (0.8),
+−0.004 ± 0.003 (alive). The lead's program: dead core −0.114 ± 0.004. At 63 cells the dead and the alive core cost
+0.324 ± 0.004 and 0.343 ± 0.004 (reviewer; the session's own referee had 13.337 and 13.309, which agree; REPORT.md
+quotes the looser pair of `ffs2`). With all 312 cells under the watched face's four layers held alive, −2.58;
+dead, the four layers freeze or cycle and no lifetime exists. Not in the session's report: the six cells that lie
+four layers under all eight faces, held alive, cost 0.097 ± 0.004, more than the twenty-seven held alive (0.004);
+held dead they cost nothing. The lead's program: 9.7274 ± 0.0047 alive and 9.8294 ± 0.0050 dead against the
+reviewer's 9.7258 and 9.8256. Not explained.
+
+**A fault in the lead's first check, kept because it will recur.** With a dead core the chain has no randomness
+after the soup, and about one hull in 5·10⁸ to 10⁹ hull-generations locks into a cycle that never empties a face
+(three in the lead's 1.6·10⁹, three in the reviewer's 3·10⁹). The lead's program has no guard and counts those
+hulls' time: its first run read 9.7156 ± 0.0067, 2.2 errors above the reviewer (whether a locked hull was in it is
+not known; the count of old hulls was added afterwards), and the two later runs read 9.7139 and 9.7047 before and
+9.7112 and 9.7027 after the three hulls older than 30,000 generations are taken out: 9.7069 ± 0.0033 against the
+reviewer's 9.7000 ± 0.0024. Any deterministic variant of a chain needs a guard or this subtraction.
+
+**The reviewer's side findings** [the first read, not run; the second measured]. The session's first code draws
+its "typical states" from lanes still in the same life k generations later, so they are selected for surviving;
+that would explain why its typical state dies half as often as it should at k = 4; no verdict changes. The
+reviewer's own first fall replays took one fall per sampled generation, which biased its typical-state column;
+corrected in the report.
+
+**Not checked.** 84 and 108 cells; skins of five and six layers; wrapped faces; the session's splitting lifetimes,
+tilted runs, flips, feature regressions and q(L). The coins-alone test was run at 45 cells for k = 8, 16, 24 only.
+The score identity was checked for the common shift only. The lead's program checked lifetimes and the nine coins
+of depth 4 and 5 at lags 1 to 6; it did not check D_prod, the replays, the transplants or anything at 63 cells.
+
+Reproduce: `python3 research/audit/blastdeath/validate_fd.py` (1 min); the reviewer's runs and tables as in its
+section 10 (8 core-hours); the lead's: `python3 research/audit/blastdeath/lead_chain.py 9 gump 21 4000000` (seeds
+21, 22; 45 min each), `… 9 shift:0.10 23 4000000`, `… 9 shift:-0.10 24 4000000`, `… 9 0 31 1600000` (and 32),
+`LEAD_DO=4 … 9 1 41 1600000`, `LEAD_DO=4 … 9 0 42 1600000`; outputs kept in `research/audit/blastdeath/lead_out/`;
+`python3 research/audit/blastdeath/lead_pool.py` prints the comparison (`lead_pool_out.txt`).

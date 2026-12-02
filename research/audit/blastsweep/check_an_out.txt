@@ -1,0 +1,12 @@
+front (3, 60, 20, 100, 0) starts 82944 equal
+front (0, 80, 20, 100, 0) starts 82944 equal
+front (5, 100, 20, 100, 1) starts 36937 equal
+front (2, 60, 30, 90, 2) starts 3530 equal
+front (3, 60, 20, 100, 3) starts 41361 equal
+front (3, 60, 20, 100, 4) starts 36947 equal
+front (3, 60, 0, 0, 5) starts 1024 equal
+pair (3, 60, 20, 80) starts 31232 equal
+pair (6, 60, 20, 80) starts 31232 equal
+band (3, 60, 20, 80) starts 62464 skipped lanes 0 equal
+band (6, 40, 20, 60) starts 41984 skipped lanes 0 equal
+AN CHECK PASSED

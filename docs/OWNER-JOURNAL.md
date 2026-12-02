@@ -49,6 +49,13 @@ What speaks to it (the lead, same day):
   the rest by coins, and the faces live 0.3%, 2% and 5% longer at 45, 63 and 84 cells. So the depth that matters grows with the
   face, but slowly: at 84 cells a fifth layer may still leave 1 to 2% and a sixth leaves nothing measurable (two
   programs; a first reading of 3% at six layers came partly from a control that read low by chance, and is withdrawn).
+  *Added 2026-12-02, later:* the isolation seen from the death's side (notebook 2026-12-02, "How a face dies
+  refereed from outside"; CLAIMS FD1, FD2, FD4). Before four million deaths of a face over four real layers, the
+  coins beneath differ from ordinary coins by two parts in ten thousand of a nat, where one cell of the face costs
+  a fifth of a nat: a death is not made by a bad run of what lies below. The small difference there is turns out
+  to be the same number as the amount a face's life changes when the coins are biased (a reviewer proved the
+  equality; both sides measure about 0.13). And the core's content hardly matters at 45 cells: dead, alive or
+  fair, the face's lifetime moves by at most 12%.
 - **Signals as a lens on it.** `research/signals/` (started 2026-11-15): whether anything can carry a signal. In
   the chaos the two numbers above say no usable signal survives a cube or two; the open case is the ordered
   remains (wires, sheets, clocks), where nothing forgets.

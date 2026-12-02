@@ -695,6 +695,39 @@ _Last updated 2026-11-14 by the lead._
   (`gh api "repos/kdbanman/gump-for-agents/pulls?state=open"`) to merge as it stands. The Lean build still needs the
   owner's say.
 
+  **17:13 UTC 2026-12-02: pull request 45 merged on the local check alone.** GitHub started no CI run for any push
+  after 16:22 UTC (six pushes; the run list simply ends there; 825 runs today, most from the two sessions' snapshot
+  pushes), and the workflow's manual trigger is refused to this session (403), which the lead did not try to get
+  round. `research/check.sh` passed 20/20 here on the merged commit, which is the rule in `CLAUDE.md`. To look at
+  when the lead is next awake: whether CI ran on main's new head, and if runs are still not starting, tell the owner.
+  Snapshot pushes should be rarer from now on (each one starts a three-minute CI run).
+
+  **17:52 UTC 2026-12-02: CI passed on main's head 67cd062 (it was only delayed). In flight (one agent, due 21:15 UTC):**
+  an outside review of the other session's "How a face dies" (`research/blast/ffs/`, `ffs2/`; the part none of its own
+  referees attacked): are the coins before a death ordinary, is the warning in the face's own state, is a death
+  decided over 15 to 25 generations, how much leverage has the hull's core. It writes
+  `research/audit/REVIEW-blast-facedeath.md` and `research/audit/blastdeath/`. When it reports: the lead's own check,
+  the notebook, ledger rows, a comment on pull request 39. The other session's own summary of its day (its comment of
+  12:29 UTC on pull request 39, which the lead read only at 17:52) lists five things it asks to be checked from
+  outside; the lead answered item by item there. After this review: `b2drift/SWEEP.md` (it touches the lead's table of
+  tubes: a front sweeping at 0.1956 ± 0.0014 a cell against the tubes' 0.2016 to 0.2020), then `price`, then whether
+  the REPORT entry quotes its sources correctly. Snapshots are now ten minutes apart.
+
+  **21:54 UTC 2026-12-02: the outside review of "How a face dies" is recorded.** Report
+  `research/audit/REVIEW-blast-facedeath.md`; notebook entry of 2026-12-02 ("How a face dies" refereed from outside);
+  CLAIMS FD1 to FD5 (ledger 234: A 118, B 102, C 13, D 1); essay ("How a face dies", last paragraph), journal (the
+  isolation), OPEN-PROBLEMS 9. All five of the other session's claims stand, four reworded; new: the coins before a
+  death are not exactly ordinary, and their summed deviation equals the coin law's leverage (proved by the reviewer).
+  The lead's own third program (`research/audit/blastdeath/lead_chain.py`, `lead_pool.py`) confirms the lifetimes,
+  the dead and six-cell cores, the fall's coin pattern and the death's at lags 3 and 4; **not** the sign at lag 2
+  before a death (3.1 errors): two more runs (seeds 25, 26, 4·10⁶ generations) are going under the wait task; when
+  they end, copy `research/scratch/lead_death/coins_gump_2[56].txt` into `research/audit/blastdeath/lead_out/`, run
+  `lead_pool.py`, and add a dated line to the notebook entry, FD1 and OPEN-PROBLEMS 9 (i). Comment 7359936334 on the
+  other session's pull request 39 carries the findings. **The site has not been updated for this** (no tile yet):
+  do it once, together with the next review. **Running: an outside review of `research/blast/b2drift/SWEEP.md`**
+  (the front's exponent 0.1956 ± 0.0014 a cell against the tubes' 0.2016 to 0.2020; one Fable agent, due 23:45 UTC,
+  writes `research/audit/REVIEW-blast-sweep.md` and `research/audit/blastsweep/`). After it: `price`, then whether
+  the REPORT entry quotes its sources correctly. The other session's branch has not moved since 12:29 UTC.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,

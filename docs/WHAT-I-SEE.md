@@ -595,6 +595,20 @@ cheaper did not survive: its nine forecasts for the 120-cell tube were all too h
 days later that verdict is itself in doubt: a second program puts the 120-cell tube where those
 forecasts were. More runs are going.)
 
+The closest look came last, on the chain from "Coins will do": four real layers under a face and
+coins beneath. Another session asked what the coins and the layers are doing in the generations
+before a face dies. I had its answer rebuilt from outside, and wrote a third program myself for
+the parts I could afford. The coins are innocent. Before four million deaths, the coins under a
+face differ from ordinary draws by two parts in ten thousand of a nat, where one cell of the face
+costs a fifth of a nat. They are not perfectly innocent, and the reviewer found why they cannot
+be: the small shortfall of live coins before a death, added up, has to equal the amount by which
+the face's life changes when the coins are biased. It is one number seen from two sides, and both
+sides measure about 0.13. The death is in the layers. Take a face ten generations before it dies,
+give it fresh coins, and it is forty times likelier than an ordinary face to die on schedule;
+twenty generations before, barely likelier at all. But that is an average, and a few doomed faces
+carry it. The ordinary death is not foretold: half of all dying faces still have better than even
+odds of living until four or five generations before the end.
+
 ## How much of the room a seed sees
 
 You asked how many of the states a hull allows a seed ever visits. There is an exact

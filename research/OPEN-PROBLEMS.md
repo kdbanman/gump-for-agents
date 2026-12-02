@@ -155,7 +155,15 @@ how sure we are, and what would settle it. Remove an item when it is settled (an
    cells and beyond is not measured. Also open: where a rimmed strip's row price
    ends, which decides whether the hull's 0.231 is only a marginal price (CLAIMS ST3; the row of 6 rows at L = 6
    would decide it). A sampler for faces beyond brute force exists, is exact at 45, 63 and 84 cells, and its error at
-   108 cells is not trustworthy until it also moves the initial state (X6).
+   108 cells is not trustworthy until it also moves the initial state (X6). **From the review of how a face dies
+   (notebook 2026-12-02; CLAIMS FD1 to FD5):** (i) the coins before a death deviate in an alternating pattern two
+   to five generations before (depth 4: +, −, + at lags 2, 3, 4), and the third program does not confirm the sign at
+   lag 2 (−5.2 ± 3.6 against +6.2 ± 0.8 in units of 10⁻⁴); why the pattern alternates is not explained; (ii) the
+   score identity (coins' summed deviation = −d ln τ/dδ) is checked for a common shift at 45 cells only: depth by
+   depth, for falls, and at 63 cells it is untested; (iii) six central cells held alive cost a face 0.097 while
+   twenty-seven held alive cost 0.004; (iv) the core's leverage grows with the face (0.12 at 45 cells, 0.32 to 0.34
+   at 63): whether it keeps growing decides how "coins will do" reads on large faces; (v) the warning's reach grows
+   with the face (24 generations at 45 cells, 30 at 63, by the window statistic), measured at two sizes only.
 10. **Interior firewalls** cost ≈0.12 per cell of the band; no account of that number.
 11. **The favoured nine-cell state of a dying symmetric face** (10× over-represented) has been counted, not looked at.
 
