@@ -334,6 +334,57 @@ def replay(a):
           f'{runs} gap runs: {dict(tot)}; {time.time() - t0:.0f}s')
 
 
+def dup(a):
+    """gapstream.py's two gaps per placement, for the oscillators of odd period: the first is hole_start removed at
+    unit 11 at generation 2P + 9, the second hole_start removed at unit 10 two generations later.  Are the two runs
+    the same run?  Tested on placements drawn as in `sample`: the state of the first, four generations after its gap,
+    against the state of the second, two generations after its gap."""
+    N = 12; ln = json.load(open(os.path.join(SIG, 'line-C.json'))); hs0 = tuple(ln['hole_start'])
+    x = S.step(line_cycle(ln, N, 0), 2 * N + 8); TG = [x]
+    for _ in range(3):
+        TG.append(S.step(TG[-1]))
+    allT = np.unique(np.concatenate(TG)); u = ux(allT); zmask = (u >= 4) & (u <= 7)
+    Hz, Hr = halo(allT[zmask]), halo(allT[~zmask])
+    hzc = np.array(list(S.dec(Hz))); zbox = [(int(hzc[:, i].min()), int(hzc[:, i].max())) for i in range(3)]
+    h11, h10 = S.enc([T.tr(hs0, 11)]), S.enc([T.tr(hs0, 10)])
+    rng = np.random.default_rng(a.seed); n = same = odd = lost = 0; t0 = time.time()
+    for fn in sorted(glob.glob(os.path.join(T.ROOT, 'research', 'clockwork', 'objects', 'C*.cells'))):
+        O = read_cells(fn); K0 = S.enc(O); y = K0; P = 0
+        for k in range(1, 400):
+            y = S.step(y)
+            if S.same(y, K0):
+                P = k; break
+        if P % 2 == 0:
+            continue
+        odd += 1; got = 0; tries = 0
+        while got < a.K and tries < 400 * a.K:
+            tries += 1
+            p, s = PERMS[rng.integers(48)]
+            o = S.step(S.enc([(s[0] * q[p[0]], s[1] * q[p[1]], s[2] * q[p[2]]) for q in O]), int(rng.integers(P)))
+            oc = np.array(list(S.dec(o))); obox = [(int(oc[:, i].min()), int(oc[:, i].max())) for i in range(3)]
+            Sk = o + shift([2 * int(rng.integers((zbox[i][0] - obox[i][1] - 2) // 2, (zbox[i][1] - obox[i][0] + 2) // 2 + 1)) for i in range(3)])
+            hS = halo(Sk)
+            if meets(Sk, allT) or not meets(hS, Hz) or meets(hS, Hr):
+                continue
+            got += 1
+            orb = [Sk]
+            for _ in range(P - 1):
+                orb.append(S.step(orb[-1]))
+            supx = S.minus(np.unique(np.concatenate(orb)), allT)
+            tw = 2 * P + 8; y = S.step(S.union(Sk, TG[0]), tw)
+            if not np.array_equal(y[np.isin(y, supx, assume_unique=True)], orb[tw % P][~np.isin(orb[tw % P], allT, assume_unique=True)]):
+                lost += 1; continue                                               # 'plain lost early': not a kept placement
+            plain = S.step(y)                                                     # generation 2P + 9: 3 mod 4
+            if not S.has(plain, h11):
+                continue
+            p2 = S.step(plain, 2)
+            if not S.has(p2, h10):
+                continue
+            n += 1
+            same += np.array_equal(S.step(S.minus(plain, h11), 4), S.step(S.minus(p2, h10), 2))
+    print(f'{odd} oscillators of odd period, {lost} placements lost early, {n} kept placements with both gaps available: the two gapped runs are the same state 4 generations after the first gap in {same} of {n}; {time.time() - t0:.0f} s')
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'divider':
         divider(int(sys.argv[2]) if len(sys.argv) > 2 else 16)
@@ -342,4 +393,4 @@ if __name__ == '__main__':
         ap.add_argument('--K', type=int, default=16); ap.add_argument('--seed', type=int, default=11); ap.add_argument('--zone', default='4,7')
         ap.add_argument('--rakes', type=int, default=4); ap.add_argument('--part', default='0/1'); ap.add_argument('--out')
         a = ap.parse_args()
-        (replay if a.mode == 'replay' else sample)(a)
+        {'replay': replay, 'dup': dup}.get(a.mode, sample)(a)
