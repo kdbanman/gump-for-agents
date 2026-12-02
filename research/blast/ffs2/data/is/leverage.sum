@@ -12,3 +12,5 @@ research/scratch/blast/ffs2/is/lev45_b0.98.txt: R 9 coin bias(es) 0.98000: ln ta
 research/scratch/blast/ffs2/is/lev45_b0.txt: R 9 coin bias(es) 0.00000: ln tau 9.698 +- 0.013 (5705 watched deaths, 44742 life ends, exposure 9.29e+07)
 research/scratch/blast/ffs2/is/lev45_b1.txt: R 9 coin bias(es) 1.00000: ln tau 9.806 +- 0.014 (5066 watched deaths, 48988 life ends, exposure 9.19e+07)
 research/scratch/blast/ffs2/is/lev45_bgump.txt: R 9 coin bias(es) 0.41450 0.41680 0.50000: ln tau 9.799 +- 0.014 (5246 watched deaths, 37345 life ends, exposure 9.45e+07)
+research/scratch/blast/ffs2/is/lev63_b0.02.txt: R 11 coin bias(es) 0.02000: ln tau 13.408 +- 0.047 (460 watched deaths, 5154 life ends, exposure 3.06e+08)
+research/scratch/blast/ffs2/is/lev63_b0.98.txt: R 11 coin bias(es) 0.98000: ln tau 13.356 +- 0.045 (484 watched deaths, 6566 life ends, exposure 3.06e+08)

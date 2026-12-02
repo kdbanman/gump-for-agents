@@ -216,7 +216,25 @@ Brute-force lifetimes of the d = 4 chain with EVERY coin at the same bias b (ins
 200,000 generations at 45 cells (`rs 9 run 4700 200000 1 4 "*:b" -`), 600,000 at 63 (`rs 11 run 6700 600000 1 4
 "*:b" -`); `data/is/leverage.sum`:
 
-PENDING_LEV
+| b (every coin) | 0 (dead floor: a deterministic chain) | 10⁻⁴ | 10⁻³ | 0.01 | 0.02 | 0.1 | 0.2 | 0.3 | 0.5 | 0.7 | 0.9 | 0.98 | 1 (full floor) | gump's biases |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ln τ, 45 cells (± 0.013–0.014) | 9.698 | 9.688 | 9.724 | 9.718 | 9.726 | 9.762 | 9.768 | 9.838 | 9.837 | 9.827 | 9.820 | 9.833 | 9.806 | 9.799 (Part B: 9.8234 ± 0.0044) |
+| ln τ, 63 cells | PENDING_B0 | | | | 13.408 ± 0.047 | | | | | | | 13.356 ± 0.045 | PENDING_B1 | 13.649–13.659 ± 0.012–0.020 (other rows) |
+
+- At 45 cells nothing beneath four layers matters to better than 0.13 nats: a dead interior (every coin dead, so the
+  chain is deterministic and each life is the transient of its initial soup), a full one, or random at any density.
+  At 63 cells the extreme floors cost 0.25–0.30 nats: the floor's leverage grows with the face, but slowly (the
+  slope from 45 to 63 cells is 0.204 per cell with b = 0.02 against 0.213 with gump's biases).
+- Consequences [measured]: (i) no law of the coins can raise the death rate by more than a factor of about e^0.3
+  at 63 cells, so importance sampling over the coin law is dead at the root, not only for the tilts of A6;
+  (ii) the coins are not where a face's randomness comes from: the four real layers make their own chaos, and the
+  death law is very nearly a property of that finite shell (four layers under the watched face, three under the
+  others) [the "very nearly" is the 0.13–0.30 above].
+- [conjectured] Gump's face law is then the escape rate of a deterministic chaotic transient of a thin shell,
+  a "supertransient" in the sense of Crutchfield and Kaneko (Phys. Rev. Lett. 60, 2715 (1988); review: Tél and
+  Lai, Phys. Rep. 460, 245 (2008)), whose lifetimes grow exponentially with the system's size. If so, the price per
+  cell is the escape-rate density of the shell's dynamics, and a theory should start from the deterministic
+  four-layer slab over a dead floor (cited from memory, not looked up today).
 
 And on the fate of a dip: 64 copies of each first passage to ≤ L (L ≤ 10), copies 32–63 with every coin at b for
 the whole fate, copies 0–31 with the chain's own coins (`RS_FATETILT="*:b" rs 9 falls 9081 20000 4 … 22 14 10 22 0`;
