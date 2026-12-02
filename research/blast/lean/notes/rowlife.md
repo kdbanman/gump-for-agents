@@ -3,21 +3,26 @@
 Source: `research/blast/b2free/PROOF.md` (Theorem 1, agent `b2free`), refereed on paper in
 `research/blast/ref-b2/REVIEW.md` (correct as stated for the closed-form chain; defect F1: L = 4 is not realised in
 the oracle's array torus). Files (all new): `mathlib/GumpMath/RowLifeDef.lean`, `RowLifeUpper.lean`,
-`RowLifePeierls.lean`, `RowLifeMain.lean`, `RowLifeQSD.lean`, `mathlib/AxiomsRowLife.lean`, `statements_rowlife.json`,
+`RowLifePeierls.lean`, `RowLifeMain.lean`, `RowLifeQSD.lean`, `RowLifeRoot.lean`, `RowLifeSharp.lean`,
+`mathlib/AxiomsRowLife.lean`, `statements_rowlife.json`,
 this note.
 
 **What is now a theorem of Lean's kernel, about gump's own rule** (`Gump.step`, through the skin of `SkinDef.lean`):
-on a ring of L ≥ 5 cells of one orientation along a line of a {111} layer, over fresh coins with q = ρ1²ρ2 ≥ 4/5,
-every quasi-stationary law of the chain killed at the line's death has
+**Theorem 1 of the paper, as stated there** (`lntau_paper`). On a ring of L ≥ 3 cells of one orientation along a line
+of a {111} layer, over fresh coins with 0 ≤ ρ1, ρ2 < 1 and q = ρ1²ρ2 ≥ 4/5, the chain killed at the line's death has a
+dominant quasi-stationary law, and every quasi-stationary law has
 
-    L·ln(1/(2ε)) − ln((5/2)·L) − ln(4 ln 2 + 4·⌊L/2⌋·L·ln(1/q))  ≤  ln τ  ≤  L·ln(1/β),
+    L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L²·ln(1/q))  ≤  ln τ  ≤  L·ln(1/β),
 
-ε = 1 − q, β = (1 − ρ1)²(1 − ρ2), τ = E_μ T; and from the full line P(alive at t, dead at t + 1) ≤ (5/2)·L·(2ε)^L at
-every t, for every L ≥ 2. **The lifetime grows exponentially in L.** It is the first lower bound on a lifetime in the
-repository that the kernel has checked (until now: upper bounds and certified numbers at fixed sizes only).
+ε = 1 − q, β = (1 − ρ1)²(1 − ρ2), τ = E_μ T; and from the full line P(alive at t, dead at t + 1) ≤ (2ε)^L·(1 + L/4)
+at every t, for every L ≥ 1 (`line_peierls2`). **The lifetime grows exponentially in L.** It is the first lower bound
+on a lifetime in the repository that the kernel has checked (until now: upper bounds, and certified numbers at fixed
+sizes). The formalisation found **no hole** in the paper's proof; it re-organises it (no genealogy trees, no path
+space: an induction over time on families of gaps, §2) and on the way proves the root bound slightly sharper
+(ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4)).
 
 Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean AxiomsRowLife.lean` prints
-`[propext, Classical.choice, Quot.sound]` for 24 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
+`[propext, Classical.choice, Quot.sound]` for 31 theorems and `[propext, Quot.sound]` for `maxgap_overlap`.
 Labels: **[proved]** = kernel-checked Lean theorem. Not refereed.
 
 ## 1. The object (`RowLifeDef.lean`)
@@ -68,35 +73,41 @@ tree per outcome on path space and takes a union bound over encodings. Here no p
    with one generation at a time (`pow_succ` of the matrix). Families whose arcs overlap have probability 0
    (`maxgap_overlap`); the parents of distinct arcs are distinct because their interiors are (`prodTerms_parents`).
    This is the paper's Lemma 3 below the root, with its abstract trees folded into the recursion of W.
-4. `root_le` (**different from the paper**): the ring is cut at one site b outside `inE y` (one exists when y has a
-   live cell), so P(all dead next) ≤ ε · Σ_b (shape sum of the L − 1 sites after b). The paper instead reads the
-   ring from a chosen first parent. The cut costs a constant: the bound is ε·L·W_{t+1}(L − 1).
+4. The root, two ways. `root_le` (first version, cruder): the ring is cut at one site b outside `inE y`, so
+   P(all dead next) ≤ ε·Σ_b (shape sum of the L − 1 sites after b); bound ε·L·W_{t+1}(L − 1), giving (5/2)·L·(2ε)^L.
+   `root2_le` (`RowLifeRoot.lean`, the paper's root): the ring is read from the start a of a run of `inE y`; the
+   parent is a maximal gap of y, the three sites after the run and the three before a are own sites (`own_after`,
+   `own_before`), the rest is a segment for `pal`. With the certificate (`death2_gf`) the root sum is at most
+   ε^L + L·z^{−L}·(f/z²)·max(u³, u⁶(1 + f)); at (1/(2ε), 5) that is ε^L + (5/2)ε²·L·(2ε)^L ≤ (2ε)^L(1 + L/4).
+   (The paper bounds the same sum by ε^L + L z^{−L} κf/(1 − κf) summing over all lengths after the first parent;
+   here the length is fixed by L and the sup is taken, which is why the constant comes out smaller.)
 5. `Wseq_gf` (Lemma 4): if u = εz < 1, Q = f/z², 1 − u − Qu³ > 0 and (1 + Q(1 + u + u²))/(1 − u − Qu³) ≤ 1 + f
    (this is the paper's Ψ(f) ≤ f, rearranged), then Σ_{1 ≤ m ≤ N} W_s(m) z^m ≤ f for every s, N. Proved on partial
    sums: P_{N+1} ≤ 1 + uP_N + Q(1 + u + u² + u³P_N) by a truncated Cauchy product (`sum_range_diag_flip`).
 6. `cert_fifth`: (z, f) = (1/(2ε), 5) is a certificate for 0 < ε ≤ 1/5 (Corollary 3).
 
-| paper | Lean (`RowLifeMain.lean`) | difference |
+| paper | Lean | difference |
 |---|---|---|
-| Prop. 2 + Cor. 3: from the full line P(T = t) ≤ (2ε)^L (1 + L/4), every t ≥ 1 | `line_peierls : … (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (hL2 : 2 ≤ L) (t : ℕ) : ∑ y, (PL ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ 5 / 2 * L * (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L` | constant (5/2)·L instead of 1 + L/4 (the root cut, item 4); same rate |
+| Prop. 2 + Cor. 3: from the full line P(T = t) ≤ (2ε)^L (1 + L/4), every t ≥ 1 | `line_peierls2 : … (hq : 4 / 5 ≤ ρ1 ^ 2 * ρ2) (hq1 : ρ1 ^ 2 * ρ2 < 1) (t : ℕ) : ∑ y, (PL ρ1 ρ2 ^ t) (full L) y * (ind (∃ i, liveL y i = true) * ∑ x, PL ρ1 ρ2 y x * ind (∀ i, dry liveL x i)) ≤ (2 * ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ)) ^ L * (1 + L / 4)` (`RowLifeSharp.lean`) | same, every L ≥ 1 |
+| (first version) | `line_peierls`: the same with (5/2)·L·(2ε)^L, L ≥ 2 (`RowLifeMain.lean`) | weaker, superseded |
 
 ## 3. The quasi-stationary lifetime (`RowLifeUpper.lean`, `RowLifeQSD.lean`)
 
 | paper | Lean | difference |
 |---|---|---|
 | Thm 1′ (iii): 1 − λ ≥ β^L, ln τ ≤ L ln(1/β) | `lifetime_le` (every quasi-stationary law; τ ≤ β^{−L} and ln τ ≤ L·ln(1/β)) | same |
-| Thm 1′ (i): P(T ≤ n) ≤ nδ₁ | `dead_le`: P_full(dead at n) ≤ n·(5/2)L(2ε)^L | δ as above |
+| Thm 1′ (i): P(T ≤ n) ≤ nδ₁ | `dead_le2`: P_full(dead at n) ≤ n·(2ε)^L·(1 + L/4) (`dead_le`: with (5/2)L) | same |
 | Lemma 5 (b): P_x(X_{s₀} = full) ≥ q^{s₀L}, s₀ = ⌊L/2⌋ | `reach_full` | same |
 | Thm 1′ (ii), first display | `lam_pow_ge`: `lam ^ (L / 2 + n) ≥ q^(L·(L/2)) * (1 - deadP n)` | same |
-| Theorem 1, lower bound, L ≥ 3: L ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ | `lntau_ge`, `line_lifetime`: for L ≥ 5, `L * log (1 / (2ε)) - log (5 / 2 * L) - log (4 * log 2 + 4 * (L / 2 : ℕ) * L * log (1 / q)) ≤ log (lifetime μ)` | L ≥ 5 (needed for (5/2)L(2/5)^L ≤ 1/4); second term worse by ≤ ln 10; third term at least as good |
+| Thm 1′ (ii): δ₁ ≤ 1/4 ⇒ ln τ ≥ ln(1/δ₁) − ln(4 ln 2 + 4s₀L ln(1/q)) | `lntau_of_dead` (any δ ∈ (0, 1/4] with P_full(dead at n) ≤ nδ) | same |
+| **Theorem 1**, L ≥ 3: L ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ ≤ L ln(1/β) | `lntau_paper : (∃ μ lam, … IsDominantQSD μ lam) ∧ ∀ {μ lam}, … IsQSD μ lam → (L : ℝ) * Real.log (1 / (2 * ε)) - Real.log (1 + L / 4) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / q)) ≤ Real.log (lifetime μ) ∧ Real.log (lifetime μ) ≤ L * Real.log (1 / β)` (ε, q, β written out as casts of the rationals) | **same**; ρ1, ρ2 < 1 assumed (β > 0) |
+| (first version) | `lntau_ge`, `line_lifetime`: L ≥ 5, ln((5/2)L) in place of ln(1 + L/4) | weaker, superseded |
 
 `line_lifetime` also gives the existence of a dominant quasi-stationary law (`exists_dominant`), so the bounds are not
 about an empty set; it assumes 0 ≤ ρ1, ρ2 < 1 (β > 0, hence λ < 1 and τ finite) and 4/5 ≤ ρ1²ρ2.
 
 ## 4. Not proved here, not checked
 
-- The paper's exact constants (1 + L/4) and L ≥ 3: not yet (the root of item 4 is cruder; see the end of this note
-  for what was done after this section was written).
 - Theorem 2 (the kagome row over shared coins), Theorem 1′ with other certificates as named numbers (the general
   certificate lemma `Wseq_gf` is there, the numbers 1.504 … 4.585 are not instantiated), Corollary 7, Proposition 6.
 - The limit statement liminf/limsup ln τ/L: it follows from `line_lifetime` but is not written as a limit.
@@ -107,6 +118,6 @@ about an empty set; it assumes 0 ≤ ρ1, ρ2 < 1 (β > 0, hence λ < 1 and τ f
 ## Reproduce
 
     cd research/blast/lean/mathlib
-    lake build GumpMath.RowLifeQSD        # builds RowLifeDef, Upper, Peierls, Main, QSD (a few minutes, < 2 GB)
+    lake build GumpMath.RowLifeSharp      # builds RowLifeDef, Upper, Peierls, Main, QSD, Root, Sharp (minutes, < 2 GB)
     lake env lean AxiomsRowLife.lean
     cd .. && python3 statements.py --check

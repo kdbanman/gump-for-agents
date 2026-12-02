@@ -177,6 +177,7 @@ files not refereed):
 | **The Peierls bound as an induction over time**, for any ring process with (D) and (H): P(every arc of a list of distinct arcs is a maximal gap at time s) ≤ Π W_s(|γ|); the root by a cut outside E; Lemma 4 (certificate) on partial sums | `pal`, `one_step`, `bound_all`, `root_le`, `death_le`, `Wseq_gf`, `Wseq_le` | `GumpMath/RowLifePeierls.lean` | no |
 | **The survival bound for gump's line**: ρ1²ρ2 ≥ 4/5, from the full line, P(alive at t, dead at t + 1) ≤ (5/2)·L·(2ε)^L at every t, every L ≥ 2 (the paper: (1 + L/4)(2ε)^L) | `line_hyps`, `line_peierls`, `dead_le` | `GumpMath/RowLifeMain.lean`, `RowLifeQSD.lean` | no |
 | **Theorem 1, both sides, every quasi-stationary law**: L·ln(1/(2ε)) − ln((5/2)L) − ln(4 ln 2 + 4⌊L/2⌋L ln(1/q)) ≤ ln τ ≤ L·ln(1/β), L ≥ 5, 4/5 ≤ ρ1²ρ2, ρ1, ρ2 < 1, a dominant law exists: **the lifetime is exponential in L** | `lifetime_le`, `reach_full`, `lam_pow_ge`, `lntau_ge`, `line_lifetime` | `GumpMath/RowLifeUpper.lean`, `RowLifeQSD.lean` | no |
+| **Theorem 1 as stated in the paper**: the root read from a parent gives P(alive at t, dead at t + 1) ≤ (2ε)^L(1 + L/4) at every t (every L ≥ 1), and for every L ≥ 3 and every quasi-stationary law L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ ≤ L·ln(1/β) (supersedes the two rows above) | `root2_le`, `death2_le`, `death2_gf`, `line_peierls2`, `dead_le2`, `lntau_of_dead`, `lntau_paper` | `GumpMath/RowLifeRoot.lean`, `RowLifeSharp.lean` | no |
 
 ### What is not proved (as of 2026-11-24)
 
