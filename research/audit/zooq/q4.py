@@ -8,7 +8,7 @@
    generation can put a live cell outside, and a 3-cell witness is stepped with lat.py.
 2. Growth of finite seeds in a large array (oracle.step with the rule's birth/survival sets; validate.py shows lat.py
    and oracle.step agree on these rules): seeds are random soups in a box of 6^3 cubes (density 0.4, 4 seeds), the 6
-   faces of one cube, and a closed cube of side 3.  Per generation: the largest excess over the seed's own diagonal
+   faces of one cube, the 12 faces at one vertex, and a closed cube of side 3.  Per generation: the largest excess over the seed's own diagonal
    hull, max over the 8 signed body diagonals d of (max_p d.p - max_p0 d.p) in doubled units; the run stops when a
    live cell comes within 6 of the array edge (H = 96) or after 60 generations.
 """

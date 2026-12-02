@@ -1,0 +1,31 @@
+agreement (should be none-diverging):
+  B45/S345 H=10 dens=0.3: agree 40 gens (final pop 159)
+  B45/S345 H=12 dens=0.2: agree 40 gens (final pop 323)
+  B45/S345 H=14 dens=0.45: agree 40 gens (final pop 473)
+  B45/S345 H=16 dens=0.1: agree 40 gens (final pop 0)
+  B345/S345 H=10 dens=0.3: agree 40 gens (final pop 180)
+  B345/S345 H=12 dens=0.2: agree 40 gens (final pop 296)
+  B345/S345 H=14 dens=0.45: agree 40 gens (final pop 398)
+  B345/S345 H=16 dens=0.1: agree 40 gens (final pop 725)
+  B34/S345 H=10 dens=0.3: agree 40 gens (final pop 101)
+  B34/S345 H=12 dens=0.2: agree 40 gens (final pop 254)
+  B34/S345 H=14 dens=0.45: agree 40 gens (final pop 433)
+  B34/S345 H=16 dens=0.1: agree 40 gens (final pop 632)
+  B3/S345 H=10 dens=0.3: agree 40 gens (final pop 130)
+  B3/S345 H=12 dens=0.2: agree 40 gens (final pop 195)
+  B3/S345 H=14 dens=0.45: agree 40 gens (final pop 366)
+  B3/S345 H=16 dens=0.1: agree 40 gens (final pop 572)
+  B35/S345 H=10 dens=0.3: agree 40 gens (final pop 179)
+  B35/S345 H=12 dens=0.2: agree 40 gens (final pop 259)
+  B35/S345 H=14 dens=0.45: agree 40 gens (final pop 408)
+  B35/S345 H=16 dens=0.1: agree 40 gens (final pop 621)
+sensitivity (each must diverge from the oracle running gump):
+  B4/S345: diverges at gen 1
+  B45/S45: diverges at gen 1
+  B345/S345: diverges at gen 1
+  edge-sharing coplanar four: diverges at gen 1
+PASS in 2.8 s
+
+real	0m2.965s
+user	0m2.945s
+sys	0m0.012s
