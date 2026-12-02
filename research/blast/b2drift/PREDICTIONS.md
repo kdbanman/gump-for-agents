@@ -82,3 +82,22 @@ G1. Cloned κ* per cell (mean of three replications) is within 0.01 of 0.2018. P
 G2. It is within 0.01 of 0.2130. Probability 0.45.
 G3. It is above 0.223 (the estimator is biased upward by unsampled die-backs). Probability 0.30.
 G4. The three replications scatter by more than 0.01 per cell (standard deviation). Probability 0.50.
+
+Scored 06:12 UTC (`sh run_skin.sh`; `data_skin_clone.txt`, `data_skin_tail.txt`): the cloned Λ has NO root on gump's
+tube: Λ = −0.395 ± 0.016 at κ = 1.21 per unit (0.2017 per cell), −0.367 ± 0.025 at 1.28, −0.416 ± 0.025 at 1.60 (three
+replications). G1 and G2 cannot be scored as written (no cloned root); G3 holds only in the sense that the cloning
+sees no root below 0.267 per cell, for a reason the forecast named (unsampled die-backs); G4 void.
+What exists instead: the tail of one-generation die-backs, rate 1.28 ± 0.05 per unit = 0.214 ± 0.008 per cell
+(785 retreats of ≥ 3 units), on the static price 0.2130 as the theory said, 1.5 errors above the lifetime slope.
+
+## 2026-12-02 06:14 UTC (before any run that prints a COUNTS1 line; before `lundberg.py` is run on anything)
+
+New estimator (`lundberg.py`): the adjustment coefficient κ* of the compound model "smooth advance + independent
+die-backs with a geometric tail", from plain-running statistics of the front. By hand on the first three runs it
+gave about 1.20 per unit (0.199 per cell) on the loop² 12 tube; six new replications of 178,500 front-generations
+each are to be run on (2,2),(0,160) and six on the loop² 16 tube (4,0),(0,80) (12 cells a unit; same coin
+thresholds). Prices to compare: loop² 12: 0.2016–0.2020 per cell (84–108 cells), 0.2044 (54–84); loop² 16: 0.2072 (54–84).
+H1. Loop² 12, six new runs pooled: κ* per cell within 0.01 of 0.2018. Probability 0.60.
+H2. Loop² 16: κ* per cell within 0.01 of 0.2072. Probability 0.35.
+H3. κ* per cell is larger on loop² 16 than on loop² 12. Probability 0.60.
+H4. On loop² 12 the replications taken one at a time scatter by more than 0.008 per cell (sd). Probability 0.50.
