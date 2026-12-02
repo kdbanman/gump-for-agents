@@ -20,14 +20,18 @@ program outside Lean becomes a theorem once Lean has checked its certificate.
 
 `sh research/blast/lean/check.sh` (`--long` adds the 4,218-generation log, the differential test and the census;
 `--mathlib` builds and checks the Mathlib package, after `cd research/blast/lean/mathlib && lake exe cache get` once:
-Mathlib v4.36.0, 7 GB on disk). **Last run, 2026-11-24 by the integration, in the shared tree with most modules
-built and nothing else building:** `--mathlib` from 15:48:40 UTC, 193 s wall (it rebuilt `DiceBound3` after a
-comment edit, and the modules that import it); then `--long` from 15:53:16 UTC, 331 s (differential test 185 s,
-census 70 s). Both end `lean: all checks passed`: 52 core modules and 73 Mathlib modules build; `STATEMENTS.md` is
-current (205 rows); 187 `#print axioms` lines in the core package and 221 in the Mathlib package (220 with
-`[propext, Classical.choice, Quot.sound]`, one with `[propext, Quot.sound]`), none beyond the standard three; the
-2012 logs of sides 8 to 11 identical; three soups equal to the oracle for 60 generations; the differential test
-passes with every mutant caught; 1,307 of 1,307 catalogue objects certified. From an empty `.lake` the core check
+Mathlib v4.36.0, 7 GB on disk). **Last run, 2026-12-02 by the integration, in the shared tree with every module
+already built and no other build running:** `--mathlib` from 11:08:39 UTC, 60 s wall; then `--long` from 11:09:48 UTC,
+330 s (differential test 183 s, census 73 s). Both end `lean: all checks passed`: 57 core modules (`Gump/*.lean`) and
+124 Mathlib modules (`mathlib/GumpMath/*.lean`, 31 of them `Skin*`, 18 `RowLife*`) build; `STATEMENTS.md` is current
+(381 rows); 214 `#print axioms` lines in the core package (177 with `[propext, Classical.choice, Quot.sound]`, 6 with
+`[propext, Quot.sound]`, 28 with `[propext]`, 3 with none) and 437 in the Mathlib package (432 with the three, 3 with
+`[propext, Quot.sound]`, 2 with `[propext]`; 120 of them from `AxiomsSkin.lean`, 77 from `AxiomsRowLife.lean`), none
+beyond the standard three; the 2012 logs of sides 8 to 11 identical; three soups equal to the oracle for 60
+generations; the differential test passes with every mutant caught; 1,307 of 1,307 catalogue objects certified. A
+referee's one-file `lake env lean` probe (`research/blast/ref-rowlife/RefRowEval.lean`, 11:10:47–11:10:58 by its file
+times) overlapped the start of the `--long` run; it builds nothing. The run of 2026-11-24 (193 s and 331 s; 52 core
+and 73 Mathlib modules, 205 rows, 187 and 221 axiom lines) passed the same way. From an empty `.lake` the core check
 took 852 s at load 12 to 14 on 4 cores (`notes/tape.md`, 14:15 UTC, before the tape agent's third task); the Dice
 exit modules peak near 7 GB and must be built one at a time.
 
@@ -268,7 +272,7 @@ neighbours for each orientation, 238 soups over nine densities, catalogued objec
 wire C, the rake gun), and the oracle's torus at seven sizes; 15 mutants of the rule (offsets, birth and survival
 sets, parity tests) are each caught.
 
-`STATEMENTS.md` (written by `statements.py`; 205 rows on 2026-11-24) puts each headline theorem's Lean statement,
+`STATEMENTS.md` (written by `statements.py`; 205 rows on 2026-11-24, 381 on 2026-12-02) puts each headline theorem's Lean statement,
 verbatim, next to the sentence it is meant to be and says where the two differ in strength. `check.sh` fails if it is
 stale (`python3 statements.py --check`: writes nothing, exits 1 on any difference; a referee had found it stale and
 the check silent). Several proofs use `decide +kernel` (the kernel evaluates a decision procedure; no axiom is
