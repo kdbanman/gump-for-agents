@@ -38,13 +38,15 @@ static double *Vout;
 static double *Lvec, *Rvec, *T1;
 
 static uint64_t pow14L;
+static int fixL = -1, fixR = -1;     /* >= 0: that side's action is fixed (one-sided play) */
+static int *argOut = NULL;           /* if set: the maximising action of the free side, per x */
 static void leaf(int64_t lo, int64_t hi) {
     const double *W = buf[nI];
     int SL = 1 << nL, SR = 1 << nR;
-    uint64_t prevk2 = ~(uint64_t)0, prevR = ~(uint64_t)0; double prevv = 0;
+    uint64_t prevk2 = ~(uint64_t)0, prevR = ~(uint64_t)0; double prevv = 0; int prevarg = 0;
     for (int64_t t = lo; t < hi; t++) {
         int64_t x = its[t].x;
-        if (its[t].k2 == prevk2) { Vout[x] = prevv; continue; }
+        if (its[t].k2 == prevk2) { Vout[x] = prevv; if (argOut) argOut[x] = prevarg; continue; }
         const unsigned char *cx = codes + x * n;
         for (int a = 0; a < nAL; a++) {
             double *v = Lvec + a * SL;
@@ -75,14 +77,15 @@ static void leaf(int64_t lo, int64_t hi) {
             }
             prevR = rk;
         }
-        double best = 0;
-        for (int ar = 0; ar < nAR; ar++)
-            for (int al = 0; al < nAL; al++) {
+        double best = -1; int barg = 0;
+        for (int ar = (fixR >= 0 ? fixR : 0); ar < (fixR >= 0 ? fixR + 1 : nAR); ar++)
+            for (int al = (fixL >= 0 ? fixL : 0); al < (fixL >= 0 ? fixL + 1 : nAL); al++) {
                 double s = 0; const double *t1 = T1 + ar * SL, *l = Lvec + al * SL;
                 for (int y = 0; y < SL; y++) s += t1[y] * l[y];
-                if (s > best) best = s;
+                if (s > best) { best = s; barg = (fixL >= 0) ? ar : al; }
             }
-        Vout[x] = best; prevk2 = its[t].k2; prevv = best;
+        Vout[x] = best; prevk2 = its[t].k2; prevv = best; prevarg = barg;
+        if (argOut) argOut[x] = barg;
     }
 }
 
@@ -102,6 +105,18 @@ static void walk(int l, int64_t lo, int64_t hi) {
         walk(l + 1, t, u);
         t = u;
     }
+}
+
+/* one-sided play: fL, fR >= 0 fix that side's action index; arg (or NULL) receives the free side's maximiser */
+int step(int n_, int nL_, int nR_, int nI_, const int *Lc_, const int *Rc_, const int *Ic_, const int *inn_,
+         int nAL_, const int *incL_, int nAR_, const int *incR_, const double *tab14, const double *V, double *Vo);
+int step1(int n_, int nL_, int nR_, int nI_, const int *Lc_, const int *Rc_, const int *Ic_, const int *inn_,
+          int nAL_, const int *incL_, int nAR_, const int *incR_, const double *tab14, const double *V, double *Vo,
+          int fL, int fR, int *arg) {
+    fixL = fL; fixR = fR; argOut = arg;
+    int r = step(n_, nL_, nR_, nI_, Lc_, Rc_, Ic_, inn_, nAL_, incL_, nAR_, incR_, tab14, V, Vo);
+    fixL = -1; fixR = -1; argOut = NULL;
+    return r;
 }
 
 /* tab14[7 s + k] = a(s, k) for k = 0..6; increments never push k above 6 (asserted in Python) */

@@ -25,6 +25,10 @@ I = np.ctypeslib.ndpointer(dtype=np.int32, flags='C_CONTIGUOUS')
 D = np.ctypeslib.ndpointer(dtype=np.float64, flags='C_CONTIGUOUS')
 lib.step.argtypes = [ctypes.c_int] * 4 + [I, I, I, I, ctypes.c_int, I, ctypes.c_int, I, D, D, D]
 lib.step.restype = ctypes.c_int
+I1 = np.ctypeslib.ndpointer(dtype=np.int32, flags='C_CONTIGUOUS')
+lib.step1.argtypes = [ctypes.c_int] * 4 + [I, I, I, I, ctypes.c_int, I, ctypes.c_int, I, D, D, D, ctypes.c_int,
+                                          ctypes.c_int, I1]
+lib.step1.restype = ctypes.c_int
 
 
 SOU = os.path.join(HERE, '__pycache__', 'gamecup.so')
@@ -65,6 +69,17 @@ class CGame:
                      np.ascontiguousarray(V, dtype=np.float64), out)
         assert r == 0
         return out
+
+
+def step_onesided(C, V, side, other_action=0):
+    """one step with one side's action fixed (index other_action of the other side's list; 0 = no increments =
+    dead outside) and the other side maximising; returns (V', argmax action of the free side per state)"""
+    out = np.empty(C.N); arg = np.empty(C.N, dtype=np.int32)
+    fL, fR = (-1, other_action) if side == 'L' else (other_action, -1)
+    r = lib.step1(C.n, len(C.Lc), len(C.Rc), len(C.Ic), C.Lc, C.Rc, C.Ic, C.inn, len(C.G.incL), C.incL,
+                  len(C.G.incR), C.incR, C.tab, np.ascontiguousarray(V, dtype=np.float64), out, fL, fR, arg)
+    assert r == 0
+    return out, arg
 
 
 class CGameUp(CGame):
