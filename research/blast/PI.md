@@ -253,6 +253,17 @@ coins drawn 3–4 generations earlier (redraw test), and P(death | fall) hardly 
 independent code; d = 4 −0.001 ± 0.006 at 45, +0.026 ± 0.020 at 63; same wall. `b2free` (3994c78): Theorems 1, 2
 (exponential lifetime of a line / a kagome row of gump's rule over coins, coin density ≥ 0.93 / 0.96), Corollary 7
 (finite-size criterion), Proposition 6 (no-go); at gump's densities these rows are subcritical.
+More ids (Opus): ffs2-successor aa242dbd4ada2f619 · ref-b2 ab384a1f29e8fd540 · leanskin-successor a3add3eca4adcf66e
+(to 09:40) · ref-skin a1ce8a8af15b48818 (to 08:30) · b2tube-successor a11d3a28397609cff (to 09:40: an unconditional
+tube theorem at some coin density by the exact game) · leanrow (05:50, to 09:40: b2free's Theorem 1 in Lean,
+`GumpMath/RowLife*.lean`).
+05:40–05:50: `leanskin` (0626f6d/d353469): skin chain through `Gump.step`; ∅ absorbing and dead face closed for
+every hull and wrapped face; **dominant λ = 1 for d ≥ 4 (a six-cell ring still life behind a firewall of three dead
+real layers)**; four certified rates. `b2tube` (ab57087): Theorem R (reduction of ln τ ≥ c·L on the tube (1,1),(0,L)
+to a finite game statement S, ε ≤ 0.09017), S measured only (0.035–0.044 at 96 cells), Proposition L (logarithmic,
+unconditional). Usage 05:42: Fable 0.67, all-model 0.35. Still on Fable to 06:15–06:20: `b2drift`, `four`. After
+them about 15 Fable points remain for one or two Fable agents to 08:00 (candidates: the price of the trigger as a
+relative entropy; why four = the firewall) and my own turns.
 
 Second-phase Lean agents (Opus): lean-thickness a4e16ed4e4f3a8c9b · lean-link a27ca9c827a98f418.
 
