@@ -149,10 +149,12 @@ dead real layers are a firewall" is the proof, not a hypothesis on other states.
 mtime 05:34, olean ≈ 05:25; sources equal to the committed ones). The committed source re-checks from scratch:
 `cert/RefT1011_ok.lean` (data + theorem in one file) passes (24 s).
 
-## Part 2: the successor's additions (§9 of the notes; modules `SkinKill`, `SkinKillCert`, `SkinDepth`, `SkinTorus1014Fw`, `SkinHullFrozen`, `SkinCorner`, …)
+## Part 2: the successor's additions (§9 of the notes)
 
-Reviewed at commit 2ceef39 (07:29 UTC; the successor was still working: `SkinTorus1014Fw`, `SkinDice`,
-`SkinTorus1014FwUnique`, `SkinUniqueSmall` had no built `.olean` then; see the end of this part for the final sweep).
+First read at commit 2ceef39 (07:29 UTC), then at db46bdc (09:46 UTC), when all 27 Skin modules had built `.olean`s
+(14 of them the successor's: `SkinKill`, `SkinKillCert`, `SkinDepth`, `SkinDepthSmall`, `SkinTorus1014Fw(Data)`,
+`SkinHullFrozen`, `SkinCorner`, `SkinUnique`, `SkinUniqueSmall`, `SkinTorus1014FwUnique`, `SkinDice`, `SkinMarg`,
+`SkinDeaf`).
 
 | addition | the Lean statement against its row and the plain claim | checked here |
 |---|---|---|
@@ -164,9 +166,17 @@ Reviewed at commit 2ceef39 (07:29 UTC; the successor was still working: `SkinTor
 | `SkinUnique`: `OneClass`, `qsd_unique`, `Data.oneClass_of` | **the same, one wording slip**: rows 62/66 call every state outside C and outside the downstream set "upstream (may lead into C)"; for `ofTorus 1 0 1 3` none of the 24 such states reaches C (classes by Tarjan, `skin_ref.py classes`, `classes.out`: C 192, downstream 232, upstream 0, neither 24). The mathematics allows both. Firewall chain at d = 4: C 912, upstream 63, downstream 2,182, neither 420 (the notes' "63 that reach it, 2,602 that cannot"). | class counts [measured] |
 | `SkinDice`: `Pd`, `Pd_marg`, `Pd_rows`, `hull1_dice`, `hull1_ne`, `torus1_dice`, `torus1_ne` | **the same**: `Pd` is the product of the skin's one-cell marginals, equal to the dice arm's `Face.P` on the two 3-cell faces only (the rows say so). | the four values of `hull1_ne`/`torus1_ne` from the oracle's tables (`dice_ne.out`): 24389/125000 and 594823321/15625000000; 2198936629/15625000000 and 9125184567461/122070312500000, all equal; §6's ln τ and total variations reproduced (`dice.out`) |
 
-Axioms [proved]: the second sweep (`SkinAxiomSweep2.lean`, `SkinAxiomSweep2.out`) over the 19 built Skin modules,
-1,119 constants: axioms ⊆ {propext, Classical.choice, Quot.sound}, no declared axiom, opaque, `implemented_by`,
-`extern`; `grep` finds no `sorry` or `native_decide` in `GumpMath/Skin*.lean`. FINAL_SWEEP
+| `SkinDepthSmall`: `ofHull_firewall_iff5` (every odd R ≥ 5) | **the same**; it removes the R ≥ 9 restriction noted above. | the witness cells at R = 5, 7 born under all heads (`depthsmall_check.py`, `.out`) |
+| `SkinUniqueSmall`, `SkinTorus1014FwUnique`: `<name>U_unique`, `_unique_lambda` | **the same**: every QSD with λ > 0 is the dominant one, for the four face chains and the d = 4 firewall chain. | the class structure their `OneClass` marks encode: one cyclic class, every other state on no cycle (`classes.out`) |
+| `SkinMarg`: `sum_heads`, `marg_binom` | **the same**: the number of heads among distinct coins of one bias is binomial; a real cell with m distinct coins has the one-cell law of a dice cell with m private coins (Vandermonde to the dice arm's two depths is not written; the docstring says so). | read only |
+| `SkinDeaf`: `Deaf`, `deaf_closed`, `deaf_of_fixed`, `deaf_of_band`, `deafKill_closed`, `fw_le_deaf`, `vcube_deaf` | **the same**: "deaf" (every coin pattern gives the all-tails step along the all-tails orbit) is closed and contains the fixed and band-dead states; the vertex cube is deaf (R ≥ 7). Whether the chain killed at `deafKill` has λ < 1 is stated as open. | read only |
+Axioms [proved]: the final sweep (`SkinAxiomSweep3.lean`, `SkinAxiomSweep3.out`, names in `skin_names3.txt`) over
+all 27 Skin modules at db46bdc, 1,665 constants: axioms ⊆ {propext, Classical.choice, Quot.sound}, no declared axiom,
+opaque, `implemented_by`, `extern` (the same four `_unsafe_rec` compiler auxiliaries); `grep` finds no `sorry` or
+`native_decide` in `GumpMath/Skin*.lean`; `AxiomsSkin.lean` now prints 99 theorems, all within the three
+(`AxiomsSkin_final.out`); the 78 rows of `statements_skin.json` all resolve and all appear in `AxiomsSkin.lean`.
+Rows to correct: 34 ("So E T = ∞": Lean's `lifetime` is 0 there, D4) and 62/66 ("upstream" for states that need not
+lead into C).
 
 ## Checks that passed (all [measured] unless marked)
 
