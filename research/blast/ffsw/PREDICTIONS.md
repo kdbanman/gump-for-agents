@@ -151,6 +151,6 @@ firewalls per face death at 63, 72, 81 cells), after which the cut faces die qui
 −ln(rate of face deaths + rate of firewalls): 14.619 (the other code's 72-cell loop² 9 tube) − ln 7.5 = 12.60
 against the 12.64 seen.
 
-28. `dens` on (3,0),(0,9), 81 cells: ln τ in [12.45, 12.80] (14.354 + 2.0 − ln 42 ≈ 12.6, i.e. nearly flat): **75%**.
+28. `dens` on (3,0),(0,9), 81 cells: ln τ in [12.45, 12.80] (16.354, the other code's 81-cell loop² 9 tube, − ln 42 ≈ 12.62: nearly flat): **75%**.
 29. (3,0),(0,10), 90 cells: below the 81-cell value (firewalls dominate and their rate grows with the length): **70%**;
     within 0.15 of it: 70%.
