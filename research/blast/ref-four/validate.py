@@ -56,10 +56,11 @@ def run(binary, seed, gens, env_extra):
     return cells, st, im, iw
 
 
-def geometry(cells):
+def geometry(cells, crange=(3, 10 ** 6)):
     index = {p: i for i, p in enumerate(cells)}
     dep = np.array([[(R - sum(d[k] * p[k] for k in range(3))) // 2 for p in cells] for d in FACES])
-    core = (dep[1:] >= 3).all(axis=0)
+    mo = dep[1:].min(axis=0)
+    core = (mo >= crange[0]) & (mo <= crange[1])
     nb = []
     for p in cells:
         a = [k for k in range(3) if p[k] % 2][0]
@@ -100,10 +101,10 @@ def check_gump(binary, seed, gens, negctl):
     return None
 
 
-def check_mode(binary, seed, gens, env, py_img=None, py_full=None, delay=None):
+def check_mode(binary, seed, gens, env, py_img=None, py_full=None, delay=None, crange=(3, 10 ** 6)):
     """Returns dict of check -> bool. py_img = (a, b, c, d) the Python reading of the image spec; py_full = (j, k)."""
     cells, st, im, iw = run(binary, seed, gens, env)
-    dep, core, nb = geometry(cells)
+    dep, core, nb = geometry(cells, crange)
     n = len(cells)
     res = {}
     # image cells in index order, as the Python reading of the spec defines them
@@ -216,6 +217,17 @@ def main():
         ("FULL 4-99", {"RF_FULL": "4-99", "RF_BIAS": BIAS}, None, (4, 99), None),
         ("FULL 1-1", {"RF_FULL": "1-1", "RF_BIAS": BIAS}, None, (1, 1), None),
     ]
+    if len(sys.argv) > 3 and sys.argv[3] == "core":   # the RF_CORE option (added later): the 3 central and the 6 other core cells of layer 4
+        cases = [("FULL 4-4 RF_CORE=4-99", {"RF_FULL": "4-4", "RF_BIAS": BIAS, "RF_CORE": "4-99"}, None, (4, 4), None, (4, 10 ** 6), (3, 3)),
+                 ("FULL 4-4 RF_CORE=3-3", {"RF_FULL": "4-4", "RF_BIAS": BIAS, "RF_CORE": "3-3"}, None, (4, 4), None, (3, 3), (4, 10 ** 6))]
+        for name, env, pimg, pfull, delay, cr, wrong in cases:
+            r = check_mode(binary, 7, gens, env, pimg, pfull, delay, cr)
+            report(f"{name}: Python step with the stated replacement gives rf's next state", r["step"])
+            report(f"{name}: replaced cells: bias z {r['full_bias_z']:+.2f}, corr z over time {r['full_corr_time_z']:+.2f}", abs(r["full_bias_z"]) < 4 and abs(r["full_corr_time_z"]) < 4)
+            rn = check_mode(binary, 7, gens, env, pimg, pfull, delay, wrong)
+            report(f"{name}: negative control, Python step with the complementary core cells replaced must fail", not rn["step"])
+        print("VALIDATION PASSED" if allok else "VALIDATION FAILED")
+        sys.exit(0 if allok else 1)
     for name, env, pimg, pfull, delay in cases:
         env = dict(env)
         if pimg and env.get("RF_SRC") == "coin":

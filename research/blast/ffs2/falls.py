@@ -10,7 +10,7 @@ import sys, math, re, collections
 f = sys.argv[1]
 Ls = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else [4, 6, 8, 10, 12, 14]
 setup = {}; coindep = {}; red = collections.defaultdict(list); rep = {}; ctl = {}; selfok = []; falls = {}
-fates = {}; nat = {}; deaths = []; summ = None; pops = {}; uncond = {}; realdep = {}; dfall = {}; dred = collections.defaultdict(list); hist2 = {}
+fates = {}; nat = {}; deaths = []; summ = None; pops = {}; uncond = {}; realdep = {}; dfall = {}; dred = collections.defaultdict(list); hist2 = {}; dcoins = []
 for l in open(f):
     t = l.split()
     if not t: continue
@@ -37,6 +37,8 @@ for l in open(f):
         jp = t.index("pop(lag:depth:live)")
         dfall[int(t[1])] = dict(prev=int(t[7]), now=int(t[9]), isfall=int(t[11]),
                                 pop={(int(a), int(b)): int(v) for a, b, v in (x.split(":") for x in t[jp + 1:])})
+    elif k == "DCOINS":
+        dcoins.append({(int(a), int(b)): int(v) for a, b, v in (x.split(":") for x in t[t.index("C(t-lag))") + 1:])})
     elif k == "HIST2":
         for x in t[4:]:
             a, b, v = x.split(":"); hist2[(int(a), int(b))] = float(v)
@@ -135,6 +137,20 @@ if dfall and dred:
         for d in sorted(uncond):
             row = [ms([x["pop"][(lag, d)] for x in dfall.values()]) for lag in range(0, 7)]
             print(f"  depth {d}: " + " ".join(f"{m:6.2f}" for m, s_, n in row) + f"   uncond {uncond[d]:6.2f}   (se <= {max(s_ for m, s_, n in row):.2f})")
+if dcoins and coindep:
+    print(f"coins before a watched death ({len(dcoins)} deaths): per depth, the mean deficit in binomial sd of one draw at lags 1..31 (C(t-lag), t = death), and z of the sum over lags 1-10 and 11-31")
+    for d in sorted(coindep):
+        n, e = coindep[d]; p = e / n; sd1 = math.sqrt(n * p * (1 - p))
+        row = []
+        for lag in range(1, 32):
+            xs = [c[(lag, d)] for c in dcoins if (lag, d) in c]
+            row.append((sum(xs) / len(xs) - e) / sd1 if xs else float("nan"))
+        zz = []
+        for lo, hi in ((1, 10), (11, 31)):
+            xs = [sum(c[(lag, d)] for lag in range(lo, hi + 1)) for c in dcoins]
+            m = sum(xs) / len(xs); ex = e * (hi - lo + 1); sdw = sd1 * math.sqrt(hi - lo + 1)
+            zz.append((m - ex) / (sdw / math.sqrt(len(xs))))
+        print(f"  depth {d}: " + " ".join(f"{x:+.2f}" for x in row) + f"   z(1-10) {zz[0]:+.2f}  z(11-31) {zz[1]:+.2f}")
 if fates:
     # q(L): first passages to <= L since the last visit to >= FREC: events with now <= L < min
     print("q(L) = P(watched death before return to >= FREC | first passage to <= L); copies (64 per passage) and the main lane's own outcome (NAT)")
