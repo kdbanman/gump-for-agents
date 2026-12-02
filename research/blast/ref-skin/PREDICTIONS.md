@@ -56,3 +56,14 @@ chain of `density/README.md`'s wrapped-face row "45 cells, L = 4: +0.003 +- 0.00
   0.0048 (`density/data/slab/slab_skin45_L4_s7404.txt`): −0.032 +- 0.009, **within +-0.03: false** (3.6 sigma). The
   geometry is the same (`slab_iso.py`: every neighbour list of the 180 real cells of `ofTorus 1 4 15 4` equals the slab's
   under the map, and 252 of 1 4 21), so the difference is in the protocol or chance; a second seed follows.
+- Second seed (`tlife_1415_4_s32.out`): 9.3218; pooled with seed 31: 9.3224 +- 0.0048. Cause found: `slab.c` run
+  as the row's own command reproduces it bit for bit (9.3554, 43,525 deaths) and, instrumented (`slab_diag.py`), has
+  22 of 512 lanes settled (layers 0-3 unchanged for >= 4,096 generations) at the end and 1.156e7 of 5.032e8 exposure
+  counted while settled; without it ln tau = 9.3322. slab.c has no guard against frozen lanes.
+
+## 7. 2026-12-02 08:02 UTC, before re-running the other wrapped-face rows with the instrumented copy
+
+- F8: the 45-cell gump row (`slab_gump45_s7002`, L = 8) has at least one settled lane at its end: **55%**.
+- F9: with settled exposure removed from both, the 45-cell L = 4 row's Delta ln tau stays within +-0.03 of the
+  reported +0.003: **50%**.
+- F10: the 63-cell L = 4 and L = 5 rows have settled lanes at their end: **70%**.
