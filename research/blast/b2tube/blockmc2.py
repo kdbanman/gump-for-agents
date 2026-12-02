@@ -2,13 +2,16 @@
 """Monte Carlo evidence for the block statement S(u,T,theta,eps) on the tube (1,1)  [measured; heuristic adversaries
 and heuristic worst starts only; this is NOT a proof of S].
 
-Half = u units. Score e(x) of a half = sum over its core cells (units 2..u-3 of the half, whose six neighbours all
-lie in the half) of a(x_i, k_i(x)) = the expected number of live core cells one generation later, a function of the
-half alone. H_theta = {e >= theta}.  Region = two adjacent halves; the ten outside cells are overwritten every
-generation by a fixed policy (dead / alive / coin 1/2 / 'copy' = mirror image of the edge units).
+Half = u units. Score e(x) of a half = sum over its cells i of a(x_i, k_i), k_i counted INSIDE the half only
+(cells outside the half count as dead): a function of the half alone. With mode 'core' the sum runs over the core
+cells only (units 2..u-3 of the half, whose six neighbours all lie in the half: there e is the expected number of
+live core cells one generation later). H_theta = {e >= theta}. Region = two adjacent halves; the outside (two
+units on each side) is overwritten every generation by a policy: dead / alive / coin 1/2 / copy (= the adjacent
+edge units) / greedy (per replica and per side, whichever of dead, alive, copy gives the smallest expected number
+of live cells in the two edge units of the region one generation later).
 Starts: left half drawn from a zoo (coins of several densities, blobs, stripes), kept if theta <= e < theta + width;
 right half empty / full / coin.
-    python3 blockmc2.py u T theta width nstarts reps seed
+    python3 blockmc2.py u T theta width nstarts reps seed [core|half]
 """
 import sys
 import numpy as np
@@ -18,22 +21,28 @@ AT = np.array([[float(x) for x in row] for row in A])
 
 
 class Region:
-    def __init__(self, u):
-        self.u = u
+    def __init__(self, u, mode='core'):
+        self.u = u; self.mode = mode
         self.Lr = Lr = 2 * u + 4
         nbi = np.array(tube(1, Lr + 6))[: 3 * Lr]
         self.nbx = np.where(nbi < 3 * Lr, nbi, 3 * Lr)
         self.lo, self.mid, self.hi = 6, 6 + 3 * u, 6 + 6 * u
         self.coreL = np.arange(self.lo + 6, self.mid - 6)
         self.coreR = np.arange(self.mid + 6, self.hi - 6)
+        inL = (nbi >= self.lo) & (nbi < self.mid); inR = (nbi >= self.mid) & (nbi < self.hi)
+        self.nbL = np.where(inL, nbi, 3 * Lr)[self.lo:self.mid]
+        self.nbR = np.where(inR, nbi, 3 * Lr)[self.mid:self.hi]
 
     def probs(self, x):
         k = x[:, self.nbx].sum(2)
         return AT[x[:, :3 * self.Lr], k]
 
     def scores(self, x):
-        p = self.probs(x)
-        return p[:, self.coreL].sum(1), p[:, self.coreR].sum(1)
+        if self.mode == 'core':
+            p = self.probs(x)
+            return p[:, self.coreL].sum(1), p[:, self.coreR].sum(1)
+        kL = x[:, self.nbL].sum(2); kR = x[:, self.nbR].sum(2)
+        return AT[x[:, self.lo:self.mid], kL].sum(1), AT[x[:, self.mid:self.hi], kR].sum(1)
 
     def run(self, x, T, pol, rng):
         Lr, lo, hi = self.Lr, self.lo, self.hi
@@ -45,8 +54,29 @@ class Region:
             elif pol == 'coin':
                 x[:, :lo] = rng.random((len(x), lo)) < 0.5
                 x[:, hi:3 * Lr] = rng.random((len(x), 3 * Lr - hi)) < 0.5
-            else:                                   # copy: outside = the adjacent edge units
+            elif pol == 'copy':                     # outside = the adjacent edge units
                 x[:, :lo] = x[:, lo:2 * lo]; x[:, hi:3 * Lr] = x[:, hi - 6:hi]
+            else:                                   # greedy
+                cl = x[:, lo:2 * lo].copy(); cr = x[:, hi - 6:hi].copy()
+                best = None
+                for cand in ('dead', 'alive', 'copy'):
+                    if cand == 'dead':
+                        x[:, :lo] = 0; x[:, hi:3 * Lr] = 0
+                    elif cand == 'alive':
+                        x[:, :lo] = 1; x[:, hi:3 * Lr] = 1
+                    else:
+                        x[:, :lo] = cl; x[:, hi:3 * Lr] = cr
+                    p = self.probs(x)
+                    sl = p[:, lo:2 * lo].sum(1); sr = p[:, hi - 6:hi].sum(1)
+                    if best is None:
+                        bl, br = sl.copy(), sr.copy()
+                        ol, orr = x[:, :lo].copy(), x[:, hi:3 * Lr].copy()
+                        best = 1
+                    else:
+                        ml = sl < bl; mr = sr < br
+                        ol[ml] = x[:, :lo][ml]; orr[mr] = x[:, hi:3 * Lr][mr]
+                        bl[ml] = sl[ml]; br[mr] = sr[mr]
+                x[:, :lo] = ol; x[:, hi:3 * Lr] = orr
             x[:, 3 * Lr:] = 0
             p = self.probs(x)
             x[:, :3 * Lr] = rng.random(p.shape) < p
@@ -84,7 +114,8 @@ if __name__ == '__main__':
     theta, width = float(sys.argv[3]), float(sys.argv[4])
     nstarts, reps, seed = [int(v) for v in sys.argv[5:8]]
     rng = np.random.default_rng(seed)
-    R = Region(u)
+    mode = sys.argv[8] if len(sys.argv) > 8 else 'core'
+    R = Region(u, mode)
     # collect near-threshold starts
     keep = []
     tries = 0
@@ -96,10 +127,10 @@ if __name__ == '__main__':
         sel = cand[(eL >= theta) & (eL < theta + width)]
         keep.extend(list(sel[: nstarts - len(keep)]))
     starts = np.array(keep)
-    print('u %d T %d theta %.2f: %d starts with score in [theta, theta+%.2f) (from %d candidates)' % (u, T, theta, len(starts), width, tries * 20000))
+    print('mode %s; ' % mode + 'u %d T %d theta %.2f: %d starts with score in [theta, theta+%.2f) (from %d candidates)' % (u, T, theta, len(starts), width, tries * 20000))
     worst = (0.0, None); tot = []; pooled = []
     for rs in ('empty', 'full', 'coin'):
-        for pol in ('dead', 'alive', 'coin', 'copy'):
+        for pol in ('dead', 'alive', 'coin', 'copy', 'greedy'):
             x = np.zeros((len(starts) * reps, 3 * R.Lr + 18), dtype=np.uint8)
             x[:, R.lo:R.mid] = np.repeat(starts, reps, axis=0)
             if rs == 'full':
@@ -117,7 +148,7 @@ if __name__ == '__main__':
             if f.max() > worst[0]:
                 worst = (f.max(), (rs, pol, ''.join(map(str, starts[j]))))
     pooled = np.concatenate(pooled)
-    qs = [0.5, 1, 2, 3, 4, 5, 6, 8, 10]
+    qs = [0.5, 2, 4, 5, 6, 8, 10, 12, 14]
     print('pooled law of the score at time T: P(e < q) for q =', qs, ':', ' '.join('%.4f' % (pooled < q).mean() for q in qs))
     print('WORST failure frequency %.4f (reps %d per start, so its own noise is about %.3f) at %s' % (worst[0], reps, (worst[0] * (1 - worst[0]) / reps) ** 0.5, worst[1]))
     print('MEAN failure over starts and policies %.4f' % np.mean(tot))
