@@ -77,8 +77,10 @@ follows ("The predecessor's account"), its numbers unchanged.
   short loop lets one form. Rule P and V are the general case (θ depending on x: a fading, branching face); the sweep
   price is the case θ constant. Test frozen in block 12 (`uR84`).
 
-## Scores of blocks 8–11 (successor; commits 3518698, 3bd7945, dcf843c carry blocks 10–12; block headers' clock times
-## run 2–5 minutes ahead of their commits, the commits count)
+## Scores of blocks 8–13 (successor)
+
+Commits 3518698, 3bd7945, dcf843c, 5785532 carry blocks 10–13; the clock times in their headers run 2–5 minutes ahead
+of the commits, and the commits count.
 
 Block 8 (84-cell long run, `pk 13 13002 3000000`: 150 deaths, ln τ 18.2212 ± 0.0816): 39 **true** (rows ≥ 2,000 counts
 down to p = 6); 40 **true** (H5 with that run's rows, p_c = 6: 18.086, −0.055); 41 g(8) = 1.2155 **true**, θ(8) = 0.578
@@ -286,7 +288,35 @@ within 0.20, below: true; 30 false by 0.0016 (0.2050); 31 false (0.013 at x = 0.
 0.460 ± 0.006), not measurable at 135 (rows end at x = 0.741); 38 open (and item 4 above withdrew its argument: the
 two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34 false.
 
-## What a referee should re-measure first
+## What a referee should re-measure first (successor)
+
+1. **The 84-cell laws, hull and wrapped, with new seeds and an independent stepper** (`pk 13 SEED 3000000`, 12 min;
+   `pkw 1 4 28 SEED 6000000`, 9 min): V(84) = 0.2125 (hull) and 0.2074 (wrapped) carry items 2, 3 and 5; each is one
+   seed (150 and 157 deaths; thin rows 6 ≤ p ≤ 10 with 2,800–19,000 counts). The successor's second hull seed is in
+   "Second seed" below if it finished.
+2. **The equal-density drift of the thin rows** (item 4): θ(x) for x < 0.15 at 63 and 84 cells from independent runs.
+   It is the whole of the deficit of rule P and of the hull–wrapped residual.
+3. **The fixed-law map** (`fx.py` `scaled_row`): that carrying a law to another size at equal density (branching
+   scaling, floor 6) keeps its Cramér roots (checked on synthetic Gaussian rows to 0.003, not on the measured rows
+   beyond the printed θ lists), and that V does not depend on the floor (6 was not varied).
+4. The predecessor's items below (bust map, route costs) still stand.
+
+## Not checked (successor)
+
+- Every law is ONE seed; no error bars on V, on the drift or on rule P's values beyond the lifetimes' own (± 0.08 at 84
+  cells). The quasi-stationary law is computed by power iteration (`fw.qsd1`) or eigenvectors (`fx.qsd_eig`); they agree
+  where both were run (63, 84 cells), and the chains lose precision above about 160 cells (ln τ ≈ 35), so no V was
+  read beyond 135 cells.
+- Rows p ≤ 5 are taken from the 63-cell face at every size (they drift: q(5) 0.109 → 0.095 from 63 to 84 cells,
+  ± 0.008); this costs −0.055 at 84 cells against the anchor (18.086 against 18.141) and is inside every V quoted.
+- The geometric continuation of the drift (items 4, 5; forecast 61) rests on three laws per target; it is a guess
+  with a rule, not a measurement. The limit 0.219 is the same guess.
+- Why a thin hull face is quieter than a thin wrapped face (w 0.75 against 0.95 at p = 8) and why a wrapped face's
+  ramp is steeper: not studied. The rim/inner regression (`pkr.c`) is a fit of next-generation counts on two counts
+  without intercept over 5 ≤ p ≤ 12; it attributes offspring, it does not follow them, and gives no variances.
+- Tubes: the long tube run (`uR84`) is queued (block 12); nothing about tubes here is measured yet.
+
+## What a referee should re-measure first (predecessor)
 
 1. The bust map of hull and wrapped faces at equal area (E[p'|p] for p = 0.7–0.85 A) with an independent stepper: it
    is the whole of item 4 and needs only living-state runs (minutes).
@@ -296,7 +326,7 @@ two routes do not cross as I wrote there). Count of clauses decided: 25 true, 34
    face has the two routes within 0.07, so which is cheaper there is not established).
 4. `fw.py hybrid` rules H4, H5 from a second pair of seeds (every row here is one seed).
 
-## Not checked
+## Not checked (predecessor)
 
 - Every histogram is ONE seed (7001, 9001, 11001, 13001, 15001, 17001; 48001, 63001, 84001); no error bars on m, v,
   θ, V or the route costs. Statistical errors of θ in rows with < 10⁵ counts (p ≤ 6 at 63 cells) are a few per cent.
@@ -321,4 +351,9 @@ sh research/blast/price/run_hull.sh; sh research/blast/price/run_wrap.sh; sh res
 F="python3 research/blast/price/fw.py"; $F tab 7 9 11 w48 w63; $F theta 7 9 11 13 w63; $F quasi 7 9 11 w48 w63
 $F gauss 11 63 84 108; $F scale 11 84 108; $F scale2 11 84; $F hybrid 11 13 15 17; $F ruin 9 11 w63
 $F routes 7 9 11 w48 w63; $F boom 9 11 w48 w63; $F hroutes 11 13 15 17; $F mv 11 13      # all run from data/ alone
+# successor: the long rows (one process at a time; about 70 min in all), then rule P, the fixed laws, the chimeras
+sh research/blast/price/run_q2.sh; sh research/blast/price/run_q3.sh; sh research/blast/price/run_q4.sh
+X="python3 research/blast/price/fx.py"; $X pred 11 13; $X pred 11 15; $X pred b13 15; BASE5=w63 $X pred w63 w84
+BASE5=w63 $X pred x84 w108; $X pred 11 b13 6; $X vee 7:11 9:11 11 b13:11 w48 w63 x84:w63; $X chim 11 w63 0.25
+python3 research/blast/price/fw.py theta 9 11 b13 15; python3 research/blast/price/fw.py quasi 11 b13
 ```
