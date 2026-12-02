@@ -258,7 +258,7 @@ H = sum_i (c_i - p_i) e_i by reader depth). A control line (C) = a uniformly dra
 **Replays** (first TRIG_NRP falls; the basin's state is saved and restored): the state at t - k is loaded into all
 512 lanes and run k steps; a lane "falls at exactly step k" if p > LF at steps 1..k-1, p <= LF at step k and no other
 face is empty. Variants: `own_own` (l's state and l's coins in every lane: must be all lanes; it is, in every one of the
-6,000 + 6,000 + 15,000 checks, `own_own_mismatch 0`), `own_fresh` (l's state, fresh coins), `oth_own` (the other
+about 55,000 (event, k) checks of all the runs quoted here, `own_own_mismatch 0`), `own_fresh` (l's state, fresh coins), `oth_own` (the other
 eligible lanes' own states, l's coins), `oth_fresh` (the same lanes, fresh coins), `own_lagJ` (l's coins except lag J
 fresh), `own_dD` (l's coins except depth D fresh).
 
