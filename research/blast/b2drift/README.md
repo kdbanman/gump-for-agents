@@ -39,13 +39,18 @@ The PI's test: is a tube's price per unit length the Cramér–Lundberg root κ*
      preceded by thinning (density of the 4 units behind the front 0.156, 0.303, 0.411, 0.468, 0.495, 0.509 at 1…6
      generations before a retreat ≥ 3 units, against 0.524), not by a boom: the front retreats by thinning, a ring
      dies by boom and bust (ffsw). Two mechanisms, two prices.
-   - Verdict (SWEEP.md §7.5): on the surrogate the front's exponent is the tube price; on gump the free front's
-     exponent (0.1956) is below the price of the measured tubes (0.2018), because those tubes (84–108 cells) die by
-     a flash of the whole ring (ffsw's boom and bust), not by a sweep. [conjectured, argued] The front bounds the
+   - Verdict (SWEEP.md §7.5): on the surrogate the front's exponent is the tube price (two tubes); on gump it is the
+     price at loop² 16 (0.2064 against 0.2072) and 0.006 below it at loop² 12 (0.1956 against 0.2018, 4.5σ), where the
+     measured tubes (84–108 cells) die by a flash of the whole ring (ffsw's boom and bust), not by a sweep. [conjectured, argued] The front bounds the
      long-tube price from above, so the loop² 12 price must keep falling towards ≈ 0.195 (the card's 108→120 chord
      0.1957 ± 0.0016 is already there).
-   - Second girth, loop² 16 (`run_plain2.sh`, interim, one run; `X1=2 X2=5 python3 compound.py 2 3 …/plain16_*.txt`):
-     slope over 24–60 cells 0.195 ± 0.007 per cell, the same as loop² 12, against its lifetime price 0.2072 (54–84 cells).
+   - Other girths (SWEEP.md §7.7; `X1=2 X2=5 python3 compound.py 2 3 …/plain16_20*.txt`): loop² 16, four runs: front
+     **0.2064 ± 0.0030 per cell** over 24–60 cells against its tubes' price 0.2072 (54–84 cells): the conjecture holds
+     there within 0.001; the tighter girth's front is cheaper by 0.011 ± 0.003 at 24–48 cells, the direction of the
+     lifetimes. Girth 6 ((6,0), one run, stepper validated on (6,0),(0,4)): 0.1846 ± 0.0010 over 18–54 cells, but a
+     fresh cut is pushed back one unit 150 times less often than the free front: the shallow curve of a wide front
+     measures the raggedness of its leading unit (face density 0.18 there), not the bulk; no statement on the wide
+     price 0.2087 [reading conjectured]. Loop² 13 and surrogate wide tubes under way.
    - Lifetimes (`tubemodel.py`; SWEEP.md §7.6): ten loop² 12 tubes (60–132 cells) fit "flash of the ring +
      nucleate-and-sweep at a fixed price κ" with χ² 6.1 on 7 at κ = 0.180, but only because of the card's 120-cell
      value; without it, or with the CPU code's, every κ from 0.17 to 0.20 fits. Lifetimes up to 132 cells do not
