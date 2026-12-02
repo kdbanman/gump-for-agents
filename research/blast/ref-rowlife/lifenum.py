@@ -3,7 +3,7 @@
 by objects.py), and every numerical inequality of the RowLife headline theorems, at chosen rational densities.
 
   python3 lifenum.py run Lmax     table of truth vs bound for the line (L = 1..Lmax) and the row (2N = 2..Lmax)
-  python3 lifenum.py mp L         the same quantities in 60-digit arithmetic (mpmath) for one small L, as a check
+  python3 lifenum.py mp L [i]     ln tau and inc_max in 50-digit decimal arithmetic, one small L, density i
 
 Quantities (all from the full start or the quasi-stationary law of the chain killed at the empty ring):
   inc_max = max_t P_full(alive at t, dead at t + 1)   (line_peierls2, line_peierls_cert, row_peierls2)
@@ -264,47 +264,48 @@ def run(Lmax):
     print('NO VIOLATION')
 
 
-def mp_check(L):
-    """the line's ln tau and inc_max at one density in 60-digit arithmetic, against the float code"""
-    import mpmath as mp
-    mp.mp.dps = 60
-    name, a, b = dens()[0]
-    r1, r2 = mp.mpf(a.numerator) / a.denominator, mp.mpf(b.numerator) / b.denominator
-    pb = [mp.mpf(0)] * 4
+def mp_check(L, which=0, iters=3000):
+    """the line's ln tau and inc_max at one density in 50-digit decimal arithmetic, against the float code"""
+    import decimal
+    from decimal import Decimal as D
+    decimal.getcontext().prec = 50
+    name, a, b = dens()[which]
+    r1, r2 = D(a.numerator) / D(a.denominator), D(b.numerator) / D(b.denominator)
+    pb = [D(0)] * 4
     for x in range(3):
         for c in range(2):
-            pb[x + c] += mp.binomial(2, x) * r1 ** x * (1 - r1) ** (2 - x) * (r2 if c else 1 - r2)
-    alive = [sum(pb[bb] for bb in range(4) if s + bb >= 4) for s in range(4)]
+            pb[x + c] += math.comb(2, x) * r1 ** x * (1 - r1) ** (2 - x) * (r2 if c else 1 - r2)
+    alive = [sum((pb[bb] for bb in range(4) if s + bb >= 4), D(0)) for s in range(4)]
     n = 1 << L
-    P = mp.matrix(n, n)
+    P = [[D(0)] * n for _ in range(n)]
     for x in range(n):
         bx = [(x >> i) & 1 for i in range(L)]
         for y in range(n):
-            pr = mp.mpf(1)
+            pr = D(1)
             for i in range(L):
                 s = bx[(i - 1) % L] + bx[i] + bx[(i + 1) % L]
                 pr *= alive[s] if (y >> i) & 1 else 1 - alive[s]
-            P[x, y] = pr
-    mu = [mp.mpf(1) / (n - 1)] * (n - 1)
-    for it in range(3000):
-        m2 = [sum(mu[x - 1] * P[x, y] for x in range(1, n)) for y in range(1, n)]
+            P[x][y] = pr
+    mu = [D(1) / (n - 1)] * (n - 1)
+    for it in range(iters):
+        m2 = [sum((mu[x - 1] * P[x][y] for x in range(1, n)), D(0)) for y in range(1, n)]
         lam = sum(m2)
         mu = [v / lam for v in m2]
-    haz = sum(mu[x - 1] * P[x, 0] for x in range(1, n))
-    v = [mp.mpf(0)] * (n - 1)
-    v[n - 2] = mp.mpf(1)
-    best = mp.mpf(0)
-    for t in range(400):
-        inc = sum(v[x - 1] * P[x, 0] for x in range(1, n))
+    haz = sum((mu[x - 1] * P[x][0] for x in range(1, n)), D(0))
+    v = [D(0)] * (n - 1)
+    v[n - 2] = D(1)
+    best = D(0)
+    for t in range(300):
+        inc = sum((v[x - 1] * P[x][0] for x in range(1, n)), D(0))
         best = max(best, inc)
-        v = [sum(v[x - 1] * P[x, y] for x in range(1, n)) for y in range(1, n)]
+        v = [sum((v[x - 1] * P[x][y] for x in range(1, n)), D(0)) for y in range(1, n)]
     A = analyse(line_kernel(L, float(a), float(b)))
-    print(f"mp line {name} L={L}: lntau = {mp.nstr(-mp.log(haz), 15)} (float code {A['lntau']:.12f}); "
-          f"inc_max = {mp.nstr(best, 15)} (float code {A['inc_max']:.12e})")
+    print(f"decimal-50 line {name} L={L}: lntau = {-haz.ln():.15f} (float code {A['lntau']:.15f}); "
+          f"inc_max = {best:.15e} (float code {A['inc_max']:.15e})")
 
 
 if __name__ == '__main__':
     if sys.argv[1] == 'run':
         run(int(sys.argv[2]))
     elif sys.argv[1] == 'mp':
-        mp_check(int(sys.argv[2]))
+        mp_check(int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 0)
