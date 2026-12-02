@@ -17,7 +17,7 @@ order comes out (frozen forecast); about half of the gap (0.0037 of 0.0079) is i
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
 (its crash: boom and bust); the rest is in opposite drifts. Why the laws differ is not explained.
 
-## In brief (successor; state at 08:35 UTC; `dR15` and `pkr2` at 84 cells pending)
+## In brief (successor; state at 09:35 UTC; `pkr2` at 84 cells and the (1,4),(0,36) rows pending)
 
 1. **The formula [the identity proved, everything else measured].** A face's lifetime is that of its population chain:
    ln τ(A) = L_A(K_A) := −ln Σ_p π(p) K_A(0|p), K_A(p'|p) the face's one-generation law (pair histogram of its
@@ -38,7 +38,9 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    cell lost); the finite-step loss is what a path saves by taking large steps (a fall) instead of a ladder of small
    ones. (At the face's own size the rows p ≤ 5 take a further constant ≈ 1.05 nats: Σθ/A = 0.0914 + 0.1244 = 0.2158
    at 84 cells.) **Gump's slope 84 → 108, 0.2166, = V 0.2116 + a drift of 0.005; 63 → 84, 0.2147, = 0.2061 + 0.0086.**
-   The laws of the 45-, 63-, 84-cell faces are worth 0.2046, 0.2096, 0.2124 (slopes 108 → 135).
+   The laws of the 45-, 63-, 84-cell faces are worth 0.2046, 0.2096, 0.2124 (slopes 108 → 135), **the 108-cell law
+   0.2137** (own rows p ≥ 13 from 15,000,000 generations, `pool.py eR15 bR15 dR15`; rows 6–12 from 84 cells; forecast
+   72 true): the increments 0.0050, 0.0028, 0.0013 halve per size step.
 3. **Predictions, frozen before computing (rule P = the drift set to zero: the thin rows of the next smaller face).**
    P84 = **17.974** (gump 18.141 ± 0.005: −0.167); P108 = **23.091** (gump 23.3392 ± 0.0099: −0.248); **slope
    (P108 − P84)/24 = 0.2132 against gump's 0.2166: within 0.01 (forecast 40%: true; off by −0.0034)**. From the
@@ -60,9 +62,13 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    per size step of the law (L_108 of the laws of 45, 63, 84 cells: 22.482, 22.954, 23.167; L_135: 28.007, 28.614,
    28.902); continued geometrically (post hoc, "rule PG") it gives 23.26 at 108 cells (−0.08) and 29.10 + (the small
    rows' drift, 0–0.1) at 135 (forecast 61, frozen before the second seed: 29.20 ± 0.08). The price of an infinite
-   hull face's law, from V = 0.2046, 0.2096, 0.2124 (laws of 45, 63, 84; slopes 108 → 135): 0.216 if the increments
-   fall geometrically, 0.220 if like 1/k² **[conjectured: three laws]**; gump's own slopes (0.2119, 0.2147, 0.2166)
-   extrapolate to 0.2206 geometrically. On the hull the thin face's growth rate follows the rim's share of its live
+   hull face's law, from V = 0.2046, 0.2096, 0.2124, 0.2137 (laws of 45, 63, 84, 108; slopes 108 → 135), is about
+   0.215 if the increments keep halving, plus about 0.001 for V's own creep with the size it is read at (0.2116 →
+   0.2124 for the 84-cell law between 84→108 and 108→135) **[conjectured: four laws, the last partly borrowed]**;
+   gump's own slopes (0.2119, 0.2147, 0.2166) extrapolate to 0.2206 geometrically. The two disagree because gump's
+   slope also carries the drift term, whose fate is not measured. **The 108-cell law at its own size** (`fx.py pred
+   b13 e15`, rows ≥ 13 its own): 23.262 against 23.339 (−0.077; forecast 71 true); its rows at x = 0.12–0.19 are
+   +0.0095 above the 84-cell law's at equal density (the drift continues: +0.03, +0.013, +0.0095 per step). On the hull the thin face's growth rate follows the rim's share of its live
    cells (`pkr.c`): next-generation cells per live rim cell 1.007, 1.015, 1.022, per live inner cell 1.327, 1.326,
    1.346 at 30, 45, 63 cells (forecasts 43, 44 true), the rim's share of a thin face's live cells (p = 8) 0.613,
    0.527, 0.483 (forecast 45 true); the mixture gives g(8) = 1.218 at 84 cells, measured 1.2155 (forecast 41 true).
@@ -211,7 +217,8 @@ Block 14: 62 **true** (V = 0.2109 for seed 13003, 0.2125 for 13002), **true** (+
 (0.2091 against 0.2074); 64 false (0.0018 against 0.0051).
 Block 16: 68 false (largest difference of (p, r) means 0.326 cells), not run at 84 cells (pkr2 at 84 is block 18); 69
 not run.
-Block 13: 61 is a forecast for a future 135-cell measurement (none here).
+Block 13: 61 is a forecast for a future 135-cell measurement (none here). Block 17: 70 false (rows reach p = 13);
+71 **true** (23.262, −0.077), true; 72 **true** (0.2137 > 0.2129), **true** (within 0.0008 of 0.2145).
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
 
