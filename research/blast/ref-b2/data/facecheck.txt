@@ -8,3 +8,4 @@ face (1,1),(0,3), 9 cells: ln tau = 2.6946
 face (2,0),(0,2), 12 cells: ln tau = 3.9818
   T=1: beta_T = 0.786837, certified ln tau = 1.546 (39% of ln tau)
   T=2: beta_T = 0.783259, certified ln tau = 2.163 (54% of ln tau)
+  T=3: beta_T = 0.770932, certified ln tau = 2.488 (62% of ln tau)

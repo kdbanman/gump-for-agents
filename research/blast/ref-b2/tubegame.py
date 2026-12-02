@@ -118,7 +118,7 @@ def game(tmax, units=4):
             newV[c0:c0 + 256] = E.reshape(E.shape[0], -1).max(1)
         V = newV
         out.append(V[xX])
-        print(f't={t:2d}  V_t(x_X) = {V[xX]:.7f}', flush=True)
+        print(f't={t:2d}  V_t(x_X) = {V[xX]:.7f}   max over non-empty starts {V[1:].max():.6f}', flush=True)
     return out
 
 
