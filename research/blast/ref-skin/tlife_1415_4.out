@@ -8,3 +8,4 @@
   gen 80000: deaths 14341, 365s
   gen 90000: deaths 16093, 408s
   gen 100000: deaths 17890, 450s
+  gen 110000: deaths 19708, 493s
