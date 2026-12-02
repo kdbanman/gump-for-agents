@@ -1,6 +1,6 @@
 # Review of "the skin" (blast branch at 2acf2af): does a face with four real layers over a memoryless bath die as gump's face does?
 
-Reviewer: a subagent of the lead, 2026-12-02 (04:15 to 08:15 UTC). Subject: `research/blast/density/README.md` (third
+Reviewer: a subagent of the lead, 2026-12-02. Subject: `research/blast/density/README.md` (third
 task: section 2, the skin on the hull, and section 4, the wrapped face), `research/blast/REPORT.md` ("The last-day
 blast") and the referee's `research/blast/ref-density/REVIEW.md` ("Second review"), read in the read-only checkout
 `research/scratch/blast-wt3`. Every number marked "here" comes from this directory's own chain,
@@ -395,6 +395,30 @@ coins five layers down (2.6 and 3.4 errors from zero, 4.0 pooled): on the larger
 faces are not quite deaf to the centre. New, from one program, not explained; CLAIMS X4 has +0.027 ± 0.038 at the
 same size with coins under one face, which neither confirms nor contradicts it.
 
+## Proposed wording for the record
+
+For the lead to use or change; every number is this review's (rows named in the sections above).
+
+- [measured] On the closed hull with every cell at depth ≥ d under **every** face replaced each generation by a
+  fresh coin at gump's own density (eight faces counted), ln τ exceeds gump's by +0.1665 ± 0.0011, +0.3181 ± 0.0047, +0.460 ± 0.027
+  at d = 3 (45, 63, 84 cells); +0.0031 ± 0.0006, +0.0222 ± 0.0028, +0.056 ± 0.011 at d = 4; +0.0033 ± 0.0036, +0.037 ± 0.011 at d = 5
+  (63, 84 cells); +0.029 ± 0.011 at d = 6 (84 cells, six coins). In the author's column A (one face watched, three real
+  layers under the other seven) d = 4 reads +0.0009 ± 0.0013, +0.0205 ± 0.0055, +0.016 ± 0.023.
+- [measured] Correction to "d = 4 has gump's lifetime": four real layers are not a threshold. What they leave
+  grows with the face (0.3%, 2%, 6%), the author's +0.016 ± 0.012 at 63 cells was that excess, and at 84 cells a
+  fifth and a sixth layer still leave 3 to 4% (one program, 3.4 and 2.6 errors, 4.0 pooled;
+  to be repeated by a second program before it is leaned on).
+- [measured] Correction to "a finite Markov chain for each face": the chain that comes close keeps four layers
+  under all eight faces and replaces only the core of the hull. The watched face with three layers under it and
+  every other cell a coin lives +0.0477 ± 0.0026 (45 cells) and +0.0880 ± 0.0077 (63 cells) longer than gump's.
+- [measured] The wrapped-face corroboration does not hold: `slab.c` keeps settled hulls, which never die; with
+  them replaced the wrapped face with four real layers reads +0.0633 ± 0.0017 (45 cells) and +0.0559 ± 0.0070 (63 cells), of
+  which about 0.01 to 0.02 belongs to the far face of the eight-layer slab.
+- [measured] Stands as claimed: d = 1, 2, 3 at 45 and 63 cells; gump's density by depth; a shift of ± 0.01 in the
+  coins' bias at d = 4 (45 cells); death from one cell at 45 cells (0.7718 ± 0.0005 against 0.7717 ± 0.0004); the density
+  control (fair +0.678 ± 0.016, matched +0.535 ± 0.015).
+- [conjectured] Why the excess outlasts the fourth layer on the larger hull is not known.
+
 ## Not checked
 
 - Faces above 84 cells. Column A at d = 5 on the 84-cell hull (the eight-face rows were run instead: eight times
@@ -423,14 +447,21 @@ same size with coins under one face, which neither confirms nor contradicts it.
 ## Reproduce
 
 ```sh
-sh research/audit/blastskin/run.sh check            # validate.py: 2 minutes, ends VALIDATION PASSED
-python3 research/audit/blastskin/validate.py darts  # the darts mode (5 s);  validate.py slab: the wrapped faces (25 s)
-sh research/audit/blastskin/run.sh table            # collect.py: every number above, from rows.txt
-python3 research/audit/blastskin/fill.py            # this file again from review.tmpl.md and rows.txt
+sh research/audit/blastskin/run.sh check            # validate.py: 2 minutes on one core, ends VALIDATION PASSED
+python3 research/audit/blastskin/validate.py darts  # the darts mode, 5 s;   validate.py slab: the wrapped faces, 25 s
+sh research/audit/blastskin/run.sh table            # collect.py: every number above from rows.txt, under 1 s
+python3 research/audit/blastskin/fill.py            # this file again from review.tmpl.md and rows.txt, under 1 s
 python3 research/audit/blastskin/checkrows.py       # rows.txt against the list below: nothing else, nothing twice
-sh research/audit/blastskin/run.sh all              # every row as it was run: tag, vessel, region, seed, generations
-#   one row:  sh research/audit/blastskin/run.sh row B13_d6 13 6 6 13206 60000000 --key orbit      (12 minutes, one core)
-#   the whole list is about 11 core-hours; speeds on this machine (one core, AVX-512, 512 hulls a step):
-#   45 cells 5 us, 63 cells 8 us, 84 cells 12 us a generation (18 us with the 234 coins of column A)
+sh research/audit/blastskin/run.sh all              # every row as it was run (tag, vessel, region, seed, generations):
+                                                    # about 11 core-hours; each line of the list stands alone
+# One headline number without touching rows.txt (ROWS sends the line elsewhere; new seeds):
+C=research/scratch/audit_skin/chk.txt
+ROWS=$C sh research/audit/blastskin/run.sh row B11_d4 11 4 4 21204 24000000 --key orbit   # 3.5 minutes, one core
+ROWS=$C sh research/audit/blastskin/run.sh row B11_d5 11 5 5 21205 24000000 --key orbit   # 3.5 minutes
+python3 research/audit/blastskin/collect.py $C      # the two starred ln tau: four layers minus five, +0.019 +- 0.004 expected
+#   45 cells (1 minute each):  row B9_d4 9 4 4 <seed> 12000000 --key orbit  against  row gump_R9 9 0 0 <seed> 12000000
+#   84 cells (12 minutes a seed, +- 0.018 a seed):  row B13_d6 13 6 6 <seed> 60000000 --key orbit
+#   speeds on this machine (one core, AVX-512, 512 hulls a step): 45 cells 5 us, 63 cells 8 us, 84 cells 12 us a
+#   generation (18 us with the 234 coins of column A)
 #   do not edit run.sh while one of its rows is running: sh reads the file as it goes (write a new file and mv it)
 ```

@@ -15,7 +15,7 @@ A strip (w, L) is their prism |x+y| + |z| ≤ 2w − 1 with period L·(2,−2,0)
 |---|---|---|
 | 1. the firewall set-aside | **stands, with a correction** that touches the 3-row strips only | a censoring, not a selection; same rule here: walls 6.0, 44.3, 85.6, 97.4, 99.5, 3.0, 32.2% / 6.1, 44.3, 85.6, 97.4, 99.5, 3.0, 32.6%. Kinked walls missed by the test: (3, 6) 12.2927 ± 0.0035 with any sealed set as the cut, 12.1447 ± 0.0032 / 12.1464 ± 0.0084 by their rule; (4, 6) moves by 0.0006, (4, 7) by 0.002 |
 | 2. rows on one code | **stand**; one derived statement is weaker than written | (4, 7) 19.0694 ± 0.0181 / 19.1106 ± 0.0239 (−1.4σ); (5, 6) 20.2948 ± 0.0312 / 20.3003 ± 0.0216 (−0.1σ); (6, 5) 19.9579 ± 0.0252 / 19.9156 ± 0.0328 (+1.0σ); χ² 11.2 on 20 rows. Length price L 6→7 at 4 rows 0.2144 ± 0.0018 / 0.2177 ± 0.0021: still falling, not "flattening near 0.217" |
-| 3. the inference | **the rows stand; the inference stays a conjecture and the table does not favour it** | row price 4 → 5 rows at L = 6: 0.2112 ± 0.0011, 0.0026 ± 0.0011 (2.4σ) above the wrapped price and rising; marginal price of the 5 → 6 pair 0.2262 ± 0.0077, 0.5 combined errors from the hull's 0.2307 ± 0.0047; decided by (6 rows, L = 6) |
+| 3. the inference | **the rows stand; the inference is not carried by them** and stays the conjecture it is labelled (at even odds, not their 0.65) | row price 4 → 5 rows at L = 6: 0.2112 ± 0.0011, 0.0026 ± 0.0011 (2.4σ) above the wrapped price and rising; marginal price of the 5 → 6 pair 0.2262 ± 0.0077, 0.5 combined errors from the hull's 0.2307 ± 0.0047; decided by (6 rows, L = 6) |
 
 1. **The firewall set-aside: stands, with a correction that touches only the 3-row strips.** It is a censoring,
    not a selection: a life's exposure is kept up to its first wall and only its death is left out, which estimates
@@ -327,9 +327,9 @@ the lead enters from it. Lifetimes are ln τ_face with no firewall before, `stri
   largest is 0.0026 ± 0.0011 (2.4σ).
 - [measured] A strip's marginal price (mixed second difference) is 0.267, 0.249, 0.2412 ± 0.0069 from 4 → 5 rows at L 3→4, 4→5, 5→6
   and 0.264, 0.2262 ± 0.0077 from 5 → 6 rows, with no corner anywhere.
-- [conjectured, and not favoured by the rows] That this marginal price comes down to the wrapped price once the
-  strip is thick. For it: the 5 → 6 row price at L = 5 lies 0.0044 ± 0.0018 under the continuation of its own first two points.
-  Against it: the 4 → 5 row price follows 0.2252 − 0.50/L² through four points (χ² 0.3 on 2) and has passed the wrapped
+- [conjectured; the rows do not decide it] That this marginal price comes down to the wrapped price once the
+  strip is thick. For it: the 5 → 6 row price at L = 5 lies 0.0044 ± 0.0018 under the continuation of its own first two points,
+  and the 4-row length price is still falling. Against it: the 4 → 5 row price follows 0.2252 − 0.50/L² through four points (χ² 0.3 on 2) and has passed the wrapped
   price; the 5 → 6 pair's marginal price is 0.5 combined errors from the hull's 0.2307 ± 0.0047 and 2.3 errors from 0.2087;
   the hull's own first differences per added cell (0.2120, 0.2146, 0.2166) are above 0.2087 and rising. The sentence
   "three independent lines now say that 0.231 is not a second asymptotic price" should count the strips as

@@ -351,3 +351,11 @@ if all(S(w, L, 'pooled') for w, L in [(4, 6), (5, 6), (6, 5), (5, 5), (4, 5)]):
           f'a geometric continuation ends at {ls[3] + (ls[3] - ls[2]) * rr / (1 - rr):.4f}')
     d65 = pool['prism_11_5']['D_t3'] + 927; d55 = pool['prism_9_5']['D_t3'] + 10768
     print(f'  deaths in hand: (6, 5) {int(d65)}, (5, 5) {int(d55)}; for ± 0.010 and ± 0.005: 10000 and 40000')
+if all(f'prism_5_{L}' in poolk for L in (4, 5, 6, 7, 8)):
+    k3 = {L: lt(poolk[f'prism_5_{L}'], 'k') for L in (4, 5, 6, 7, 8)}
+    print('  3-row strip, any dead sealed set as the cut: ' + ', '.join(f'{k3[L][0]:.3f}' for L in k3) + ' at L = 4 ... 8; length prices '
+          + ', '.join(f'{(k3[L + 1][0] - k3[L][0]) / 9:.4f}' for L in (4, 5, 6, 7)) + '; by their rule (theirs) '
+          + ', '.join(f'{(THEIRS[f"prism_5_{L + 1}"][2] - THEIRS[f"prism_5_{L}"][2]) / 9:.4f}' for L in (4, 5, 6, 7)))
+    line = lambda L, x: 2 * S(4, L, x)[0] - S(5, L, x)[0]
+    print('  3-row strip minus the line through 4 and 5 rows (pooled): sealed booking ' + ', '.join(f'{k3[L][0] - line(L, "pooled"):+.2f}' for L in (4, 5, 6))
+          + '; their rule, theirs ' + ', '.join(f'{THEIRS[f"prism_5_{L}"][2] - line(L, "theirs"):+.2f}' for L in (4, 5, 6)))
