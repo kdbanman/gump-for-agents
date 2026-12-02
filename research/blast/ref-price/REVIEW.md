@@ -19,17 +19,17 @@ FAILS at generation 0. `data/validate.txt`; command: `python3 research/blast/ref
 
 | claim | theirs | mine | difference | verdict |
 |---|---|---|---|---|
-| A1 own-size chain = face's lifetime, "identity" | exact; 13.6300 vs 13.6309 (63) | exact relation is a boundary formula; chain − own run −0.0201 (45), −0.0010/−0.0011 (63, two seeds) | 45 cells: their own table shows the same −0.021 | **false as stated** (an estimator identity up to a measured boundary term; holds for any process, Markov or not) |
+| A1 own-size chain = face's lifetime, "identity" | exact; 13.6300 vs 13.6309 (63) | exact relation is a boundary formula [proved]; chain − own run −0.160 (30), −0.0201 (45), −0.0010/−0.0011 (63), −0.0000 (84) | 45 cells: their own table shows the same −0.021 | **false as stated** (an estimator identity up to a measured boundary term; holds for any process, Markov or not) |
 | A2 V(hull 84) | 0.2110 ± 0.0007 (three seeds) | their rows, my code: 0.2110; my three seeds: **0.2130 ± 0.0005** (0.2119, 0.2136, 0.2127) | +0.0020 (2.4 σ) | evaluation reproduces exactly; measurement 2.4 σ high (six seeds: 0.2120 ± 0.0005); split ramp/thin/finite is by subtraction; map systematic ≈ 0.001 |
 | A2 V(hull 63) 84→108 | 0.2082 / 0.2087 (seeds), 0.2084 pooled | 0.2086 (two seeds pooled) | +0.0002 | reproduces |
-| A3 P63 from 45 cells (rows ≤ 5 from the 63-cell face) | 13.507 | 13.517 (my rows, two target seeds 13.5156/13.5191) | +0.010 (≈ 1.5 σ of my base-seed scatter 0.006) | reproduces |
+| A3 P63 from 45 cells (rows ≤ 5 from the 63-cell face) | 13.507 | 13.517 (my rows, two target seeds 13.5156/13.5191) | +0.010 (≈ 1.7 σ of the base-seed scatter 0.006) | reproduces |
 | A3 P63, no row of the target below p_c | — | **13.429 ± 0.006** against gump 13.633 | −0.20 | the rule is low by one size step's worth at 63 too |
 | A3 rule P with my own rows at 84 and 108 | P84 17.974 (frozen), 18.012; slope 0.2132 (frozen), 0.2143 ± 0.0016 | P84 18.048; P108 23.172–23.265; slope 0.2135 (p_c 21), 0.2154 (p_c 18, the rule's choice), 0.2174 (p_c 16) | +0.0003 at equal p_c | reproduces; p_c moves it by 0.004 |
 | A3 freeze | block 10, 3518698 | fx.py in that tree = the rule as used; the version 2.5 min earlier (2e758d2) gives P84 17.957, P108 23.064, slope 0.2128 | 0.0004 in slope | **freeze real** (one pre-freeze change, immaterial) |
 | A3 "no lifetime" | none of the target | the base faces' lifetimes carry 0.1857 of the 0.2132 slope (87%) | — | **not a fair summary** (see A3) |
 | A4 rimmed vs wrapped (evaluation) | Pw84 17.250, Pw108 22.102, V 0.2075/0.2070 | 17.2497, 22.1022, 0.2072/0.2070 on their rows | ≤ 0.0003 | evaluation reproduces; measurement not checked; the laws/drift split depends on the map |
 | B floor leverage, 45 cells (ffs2's N) | dead 9.698, full 9.806, 0.2: 9.768 (± 0.013) | dead 9.711, full 9.818, 0.2: 9.775, 0.4157: 9.838, 0.6: 9.836, 0.8: 9.843 (± 0.010); gump 9.817 ± 0.004 | +0.013, +0.012, +0.007 (≤ 0.8 σ) | **reproduces, for ffs2's N** |
-| B the dead floor's chain settles? | not guarded | ffs2's N: 2 of 105,767 lives settle (45 cells), 0 of 10,643 with a tight guard; ln τ unchanged | — | chaotic, does not settle, hazard flat in age (45 and 63 cells) |
+| B the dead floor's chain settles? | not guarded | ffs2's N: 2 of 105,767 lives settle (45 cells), 0 of 10,643 with a tight guard; ln τ unchanged | — | chaotic, does not settle, hazard flat in age; lives e^−0.11 (45) and e^−0.31 (63 cells: 13.337 ± 0.017 against 13.650) as long as gump |
 | B what "the floor" is | "everything under four real layers" | ffs2's N = depth ≥ 4 under face 0 AND ≥ 3 under each other face: 27 of 510 cells at 45 (5%), 96/876, 234/1386, 465/2064 | 312 cells lie under four layers at 45 | **the wording is wrong**; with the literal floor (all 312 cells) the leverage is 2–4 nats and the dead-floor chain settles |
 
 ## Claim A1: "a face's ln τ is −ln of the death rate of its population chain's QSD; exact at its own size"
