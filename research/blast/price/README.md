@@ -1,6 +1,6 @@
 # research/blast/price: where the hull face's constant comes from (agent `price` 05:48–06:37 UTC; successor 06:38–11:05 UTC, 2026-12-02)
 
-Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (18 blocks, each committed before
+Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (20 blocks, each committed before
 its numbers) and their scores: `PREDICTIONS.md`, scores also below. Bulk output: `research/scratch/blast/price/`; what
 the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`, `pkr_*.txt`), so
 `fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
@@ -111,7 +111,8 @@ ladder prices are equal (a costlier thin face against a cheaper ramp) while the 
    the reverse 0.186–0.189. **And the two laws drift in opposite directions:** the hull's ramp has converged
    (Σ_{x≥0.25} θ/A = 0.0823, 0.0893, 0.0914, 0.0912, 0.0910 at 45 … 135) and its thin part rises (0.112, 0.119, 0.124);
    the wrapped ramp keeps falling (0.1373, 0.1229, 0.1146, 0.1095 at 48, 63, 84, 108; at equal density the 108-cell
-   ramp is 0.01–0.026 below the 84-cell one for x ≥ 0.3) while its thin part rises (0.077, 0.0945, ≈ 0.102 at 48, 63,
+   ramp is 0.01–0.026 below the 84-cell one for x ≥ 0.3; within the one family (1,4),(0,D): 0.1229, 0.1146, 0.1080
+   at D = 21, 28, 36, so the fall is size, not shape: forecast 75 true twice) while its thin part rises (0.077, 0.0945, ≈ 0.102 at 48, 63,
    84). The wrapped line stays straight because its two drifts cancel; the hull's slope climbs because only one is
    left. That is why rule P (which drops the drift) is right on the hull's slope and low by 0.006 on the wrapped one.
    **Not explained: why a thin hull face is quieter, why a wrapped face's ramp is steeper and falls with size, and
@@ -221,7 +222,8 @@ gump's 17.3175 − 17.5387 = −0.221 (not forecast). 66 false (21.622, −0.534
 Block 14: 62 **true** (V = 0.2109 for seed 13003, 0.2125 for 13002), **true** (+0.011 against +0.014); 63 **true**
 (0.2091 against 0.2074); 64 false (0.0018 against 0.0051).
 Block 16: 68 false (largest difference of (p, r) means 0.326 cells), not decidable at 84 cells (no (p, r) row with
-20,000 counts); 69 **true** (mean |Δg| 0.006). Block 18: 73 false (mean |Δθ| 0.018; signed +0.006), 74 **true** (0.449).
+20,000 counts); 69 **true** (mean |Δg| 0.006). Block 18: 73 false (mean |Δθ| 0.018; signed +0.006), 74 **true** (0.449). Block 19: 75 **true** (0.1080), **true**
+(within 0.0015 of 0.1095); 76 **true** (22.071 against 22.168, by 0.097).
 Block 13: 61 is a forecast for a future 135-cell measurement (none here). Block 17: 70 false (rows reach p = 13);
 71 **true** (23.262, −0.077), true; 72 **true** (0.2137 > 0.2129), **true** (within 0.0008 of 0.2145).
 
