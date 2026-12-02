@@ -46,10 +46,13 @@ Referee `ref-four`, 2026-12-02. Program `rf.c` written from `reference/oracle.py
    Corr(x_q, S) on every link read from depth ≥ 2 (0.095–0.131 from depths 0–1): the ordinary equal-time positive correlation of a cell with the other neighbours
    of its reader. Layer 4 is as "in step" with layer 2 (0.00740) as layer 3 with layer 1 (0.00744).
 6. **"Four layers by a near-cancellation" is not shown** [measured + arithmetic]: `E24` is a private coin, a different
-   perturbation, not a term of `A4`. The d = 4 excess per layer-4 tip cell is constant within errors from 45 to 63
-   cells, hull and wrapped (≈ 0.0011 per cell; χ² 3.6 on 2 with my 45-cell rows): a small number that grows with
-   the number of layer-4 cells a face sees in two generations [conjectured; 3 vessels]. The agent's own growth
-   forecast misses the 63-cell wrapped face by 3.9 σ. My 63-cell d = 4 row: pending (row running)
+   perturbation, not a term of `A4`. **Four layers are not enough at 63 cells** [measured]: my d = 4 chain on the
+   63-cell hull face is +0.0235 ± 0.0090 (21 × 10⁶ generations, stopped by the clock as declared, against 13.633;
+   forecast 0.003–0.025 committed first); with the four published codes +0.0216 ± 0.0056 (3.9 σ). At 45 cells it is
+   −0.0007 ± 0.0033 (mine) and +0.0046 ± 0.0028 (theirs); on the 63-cell wrapped face +0.067 ± 0.009. The excess
+   grows with the face; neither "per layer-4 core cell" (χ² 9.1 on 2) nor "per tip cell" (χ² 5.9) fits all three
+   vessels exactly (`data/scale_final.txt`); the agent's own forecast (+0.0005 per core cell) is 2.2 σ low at the
+   63-cell hull and 3.9 σ low on the wrapped face.
 7. **Lean** [proved]: the four theorems check with the agent's route (`lake env lean`, nothing built), no `sorry`,
    axioms as the README states, and they say what it says. "The cause is reading [proved]" overreaches its label.
 
@@ -123,6 +126,7 @@ U3 − U3hi: mine +0.0036 ± 0.0047 (+0.8 σ from 0); theirs —
 U3 − U3rnd: mine +0.0237 ± 0.0047 (+5.1 σ from 0); theirs +0.009 ± 0.007
 U3 − U3cell: mine -0.0084 ± 0.0047 (-1.8 σ from 0); theirs −0.004 ± 0.007
 U3cell − U3rnd: mine +0.0321 ± 0.0056 (+5.7 σ from 0); theirs +0.013 ± 0.007
+A4 at R = 11 (63 cells): ln τ 13.6565 ± 0.0089 (21.0M gen.); against the anchor 13.633 ± 0.001: +0.0235 ± 0.0090; against rd.c's two R = 11 gump rows 13.6336 ± 0.0108: +0.0228 ± 0.0140
 only3 / only4 = 29.4 (1σ range 19.2 .. 61.0); theirs 16 ± 4
 ```
 
@@ -166,14 +170,16 @@ gump, which restores part of the correlation inside the reader's neighbourhood t
 (+0.179 against +0.203); images with no common time do not, and cost as coins do [the numbers measured; the
 mechanism conjectured].
 
-**Is "four layers" exact, a cancellation, or a small number that grows with the face?** At 45 cells my d = 4 chain is
-−0.0007 ± 0.0033 (two seeds; theirs +0.0046 ± 0.0028): indistinguishable from gump. Per layer-4 coin cell that is the
-tip of a face cell's cone (3 at 45 cells, 9 at 63, 63 on the 63-cell wrapped face) the excess is constant within
-errors: 45-cell hull −0.0002 ± 0.0011 (mine) or +0.0015 ± 0.0009 (theirs), 63-cell hull +0.0023 ± 0.0008 (four codes
-pooled), 63-cell wrapped +0.00106 ± 0.00014 (χ² 3.6 and 2.4 on 2; `data/scale_mine.txt`, `data/scale_theirs.txt`).
-Per core cell (the agent's measure) my 45-cell value is 2.8 σ off the others. So the data fit "about 0.001 per
-layer-4 cell the face sees in two generations" [conjectured], which is 3 cells at 45, 9 at 63, 18 at 84 and the whole
-area on a wrapped face: four layers are enough only while that number is small. Nothing requires a cancellation:
+**Is "four layers" exact, a cancellation, or a small number that grows with the face?** A small number that grows
+with the face [measured]: 45-cell hull −0.0007 ± 0.0033 (mine, two seeds) and +0.0046 ± 0.0028 (theirs);
+63-cell hull +0.0235 ± 0.0090 (mine, one seed of 21 × 10⁶ generations) and +0.0216 ± 0.0056 with the four published
+codes; 63-cell wrapped face +0.067 ± 0.009. So "four layers" is exact at neither size and fails at 63 cells by 3.9 σ.
+How it grows is not settled: per layer-4 cell that is the tip of a face cell's cone (3, 9, 63 such cells) the
+excess is −0.0002 ± 0.0011, +0.0024 ± 0.0006 and +0.00106 ± 0.00014 (χ² 5.9 on 2); per core cell of layer 4 (the
+agent's measure: 9, 18, 63) −0.00008 ± 0.00037, +0.0012 ± 0.0003, +0.00106 ± 0.00014 (χ² 9.1 on 2;
+`data/scale_final.txt`). Both say "about 0.001 per layer-4 cell, once there are more than a handful" [conjectured];
+the 45-cell hull, where most layer-4 core cells sit under another face's rim, is the outlier. Nothing requires a
+cancellation:
 `E24` (+0.025) is a coin read by layer 2 alone, which also puts layers 2 and 3 out of agreement about layer 4, and is
 not a term of `A4`; the README's −0.026 "given back" is δ-shifts charged at coin-row prices, a model. My
 `only4 − A4` = +0.0066 ± 0.0034 (theirs +0.0068 ± 0.004): coins in layers 5–6 do lower the cost of layer 4's coins,
@@ -239,8 +245,8 @@ the 45-cell hull the tip p + 2·far is a coin of the d = 4 chain for only 3 of t
 | 22 | `only6` agrees with theirs (0.7) | yes (−0.8 σ) |
 | 23 | 63 cells: layer 3 : layer 4 at t = 2 in [6.5, 9.5] (0.7) | yes (9.3 ± 0.3) |
 | 24 | 63 cells: tip / layer-3 cell in [0.2, 0.32] (0.65) | yes (0.215) |
-| 25 | `A4R11` in [+0.003, +0.025] (0.7) | pending (row running) |
-| 26 | `A4R11` > 0 by ≥ 2 σ (0.45) | pending (row running) |
+| 25 | `A4R11` in [+0.003, +0.025] (0.7) | yes (+0.0235 ± 0.0090) |
+| 26 | `A4R11` > 0 by ≥ 2 σ (0.45) | yes (2.6 σ) |
 | 27 | two seeds: central three cost more than the other six (0.55) | no |
 | 28 | `U3 − U3del64` > 0 by ≥ 2 σ, three seeds (0.5) | yes (4.9 σ) |
 | 29 | `U3hi` within 2 σ of `U3del64` (0.5) | no (2.9 σ above) |

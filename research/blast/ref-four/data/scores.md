@@ -25,8 +25,8 @@
 | 22 | `only6` agrees with theirs (0.7) | yes (−0.8 σ) |
 | 23 | 63 cells: layer 3 : layer 4 at t = 2 in [6.5, 9.5] (0.7) | yes (9.3 ± 0.3) |
 | 24 | 63 cells: tip / layer-3 cell in [0.2, 0.32] (0.65) | yes (0.215) |
-| 25 | `A4R11` in [+0.003, +0.025] (0.7) | pending (row running) |
-| 26 | `A4R11` > 0 by ≥ 2 σ (0.45) | pending (row running) |
+| 25 | `A4R11` in [+0.003, +0.025] (0.7) | yes (+0.0235 ± 0.0090) |
+| 26 | `A4R11` > 0 by ≥ 2 σ (0.45) | yes (2.6 σ) |
 | 27 | two seeds: central three cost more than the other six (0.55) | no |
 | 28 | `U3 − U3del64` > 0 by ≥ 2 σ, three seeds (0.5) | yes (4.9 σ) |
 | 29 | `U3hi` within 2 σ of `U3del64` (0.5) | no (2.9 σ above) |

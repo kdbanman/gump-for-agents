@@ -14,11 +14,13 @@ import math, sys
 
 a45 = (float(sys.argv[1]), float(sys.argv[2])) if len(sys.argv) > 2 else (0.0046, 0.0028)
 codes63 = [(0.016, 0.012), (0.013, 0.018), (0.026, 0.012), (0.026, 0.020)]
+if len(sys.argv) > 4:   # a fifth 63-cell value (mine: A4R11_s43005 against the anchor 13.633)
+    codes63.append((float(sys.argv[3]), float(sys.argv[4])))
 w = [1 / e ** 2 for _, e in codes63]
 a63 = (sum(v * wi for (v, _), wi in zip(codes63, w)) / sum(w), 1 / math.sqrt(sum(w)))
 wr63 = (0.067, 0.009)
 vessels = [("hull 45", a45, 9, 3), ("hull 63", a63, 18, 9), ("wrapped 63", wr63, 63, 63)]
-print(f"63-cell hull, four codes pooled: {a63[0]:+.4f} ± {a63[1]:.4f}")
+print(f"63-cell hull, {len(codes63)} codes pooled: {a63[0]:+.4f} ± {a63[1]:.4f}")
 for name, idx in (("per core cell of layer 4", 2), ("per tip cell", 3)):
     rates = [(v[0] / x[idx], v[1] / x[idx]) for x in vessels for v in [x[1]]]
     ww = [1 / e ** 2 for _, e in rates]

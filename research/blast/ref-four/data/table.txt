@@ -36,4 +36,5 @@ U3 − U3hi: mine +0.0036 ± 0.0047 (+0.8 σ from 0); theirs —
 U3 − U3rnd: mine +0.0237 ± 0.0047 (+5.1 σ from 0); theirs +0.009 ± 0.007
 U3 − U3cell: mine -0.0084 ± 0.0047 (-1.8 σ from 0); theirs −0.004 ± 0.007
 U3cell − U3rnd: mine +0.0321 ± 0.0056 (+5.7 σ from 0); theirs +0.013 ± 0.007
+A4 at R = 11 (63 cells): ln τ 13.6565 ± 0.0089 (21.0M gen.); against the anchor 13.633 ± 0.001: +0.0235 ± 0.0090; against rd.c's two R = 11 gump rows 13.6336 ± 0.0108: +0.0228 ± 0.0140
 only3 / only4 = 29.4 (1σ range 19.2 .. 61.0); theirs 16 ± 4
