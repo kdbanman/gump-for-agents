@@ -157,7 +157,7 @@ units before the first letter, capR after the last). Nothing else.
 
 Beyond that, cp equals `oracle.step` at every generation of the 19 whole-call runs of section 4.
 
-`python3 base.py` (4 s, ALL PASS, 51 PASS lines; parts `S A B C D E F G`; output in `out/base_all.txt`):
+`python3 base.py` (8 s, ALL PASS, 53 PASS lines; parts `S A B C D E F G H`; output in `out/base_all.txt`):
 
 | part | fact | result |
 |---|---|---|
@@ -166,9 +166,10 @@ Beyond that, cp equals `oracle.step` at every generation of the 19 whole-call ru
 | B | Lf is the line at rest at every generation from 41 (the review: from 42; two cells differ at 40); Λ has 287 cells, none in the tube; Q has 29 cells; their closed neighbourhoods meet the tube in units 34 .. 38 = c − 1 .. c + 3; e1 is in Q and in unit c | PASS |
 | C | lemma T, 512 words on c − 3 .. c + 5 | PASS |
 | D | k = 1 .. 20: V_k is the standing store to 28; whole state = capped plain wire with k units b at lead(t) + 2j at every even t from 2k + 34 to 124 and at no earlier even t; W(k) on 44 .. 124; end units standing | PASS |
-| E | H(12) by my own search (path m − w = 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 … then down and along the train); the review's printed path passes my agreement test and every condition; H(K0) paths exist for K0 = 8 .. 12, none for 6, 7; V_12 glued along the path = V_13 at every generation 31 .. 124; the path is a seam of V_k for k = 13 .. 20; continued by m = lead + 3 (even t), m(t − 1) (odd t) it stays a seam with its conditions to generation 160, both parities (wire with 96 units to the left) | PASS |
+| E | H(12) by my own search (path m − w = 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 … then down and along the train); the review's printed path passes my agreement test and every condition; H(K0) paths exist for K0 = 8 .. 12, none for 6, 7; V_12 glued along the path = V_13 at every generation 31 .. 124; the path is a seam of V_k for k = 13 .. 20; continued by m = lead + 3 (even t), m(t − 1) (odd t) it stays a seam with its conditions to generation 160, both parities (wire with 96 units to the left); control: a path moved two units aside for ten generations is not a seam and does not glue to V_13 | PASS |
 | F | k = 1 .. 18: X_k(t) = V_k(t) ∪ Lf(t), disjoint, t = 0 .. 46; e1 is born by the rule in X_k at 29 and not in the wire alone; V_k = V_18 on units ≤ c + 3 for t ≤ 43, k = 19 .. 24 | PASS |
 | G | in the standing capped object the units first + 1 .. first + 3 and last − 3 .. last − 1 are those of plain infinite wire at both phases | PASS |
+| H | the induction step itself at every k = 12 .. 40, not only at 12: the review's path (continued) is a seam of V_k, and V_k glued along it is V_{k+1} at every generation 31 .. 2k + 60 | PASS |
 
 ## 4 Attempts to break it
 
@@ -196,6 +197,7 @@ robust to the one thing the statement left implicit.
 
 Tried against the argument: a different seam (mine runs up the standing stretch to w + 10 before the front arrives;
 the review's stays within w − 1 .. w + 3 until 48): the gluing, H(13 .. 20) and the continuation hold for it too.
+The induction step run as such at every k = 12 .. 40 (`base.py H`): V_k glued along the review's path is V_{k+1}.
 The smallest base, above. The lemma the text does not cite (S) is true.
 
 ## 5 A second proof of (b), and the Lean files
@@ -284,7 +286,7 @@ the files compile was not checked here (`research/audit/REVIEW-blast-lean.md`, s
 > units ≤ U − 1 (≥ U + 1), and two generations of a unit are decided by five units.
 >
 > **Base facts**, all finite runs: `python3 proof9.py [A B C D E F]` on the oracle; again with other code,
-> `research/audit/callproof/base.py [S A B C D E F G]`.
+> `research/audit/callproof/base.py [S A B C D E F G H]`.
 >
 > **Lemma S (the store stands;** push 8, `research/signals/push8/README.md` section 1**).** S_k has period 2 for
 > every k ≥ 1. *Proof.* The capped stores `7^8 d^k f 7^8`, k = 1 .. 6, have period 2 (part S). Every run of five

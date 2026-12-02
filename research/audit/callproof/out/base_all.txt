@@ -29,6 +29,7 @@ PASS  E  H(12): a path m(t), t = 31..124, exists in V_12 with |m(t+1) - m(t)| <=
 PASS  E  the path printed by proof9.py (m - w = 3 3 2 1 1 0 0 0 0 1 1 2 2 3 2 1 0 -1 ...) is a seam of V_12 by my agreement sets and has every condition of H(12); it stays in w - 1 .. w + 3 for t <= 48: True; failures []
       a path with the conditions of H(K0) in V_K0: K0 = 6: no, K0 = 7: no, K0 = 8: yes, K0 = 9: yes, K0 = 10: yes, K0 = 11: yes, K0 = 12: yes
 PASS  E  V_12 glued along the path (V_12(t) on units <= m + 1, tau V_12(t-2) on units >= m) is V_13(t) on every unit from first + 4 to the last + 1 - 4 of V_12's wire, t = 31..124; first differences []
+PASS  E  control: the path moved two units to the right during generations 40..50 is not a seam of V_12 and the glued state is not V_13 at generations [42, 43, 44, 45].. (9 generations): the test can fail
 PASS  E  the same path is a seam of V_k (V_k(t) = tau V_k(t-2) on m-1..m+1, t = 31..124) for k = 13..20, as the induction says; failures {}
 PASS  E  continuation: with m(t) = lead(t) + 3 at even t > 124 and m(t) = m(t-1) at odd t the path stays a seam of V_12 and keeps its conditions to generation 160 (wire 7^96 ...), both parities; failures []
 PASS  F  k = 1: X_k(t) = V_k(t) + Lf(t), disjoint, t = 0..46; E1 is born by the rule in X_k at generation 29 and is not born in the wire alone; end units standing: True
@@ -51,5 +52,6 @@ PASS  F  k = 17: X_k(t) = V_k(t) + Lf(t), disjoint, t = 0..46; E1 is born by the
 PASS  F  k = 18: X_k(t) = V_k(t) + Lf(t), disjoint, t = 0..46; E1 is born by the rule in X_k at generation 29 and is not born in the wire alone; end units standing: True
 PASS  F  V_k(t) = V_18(t) on all units <= c + 3 for t = 0..43, k = 19..24 (direct; it is the speed limit); failures []; 1 s
 PASS  G  in the standing capped object the units first+1..first+3 and last-3..last-1 are those of plain infinite wire at both phases (k = 1, 2, 5, 13); plain wire without caps has period 2 on the units away from its ends: True
-4 s
+PASS  H  for every k = 12..40: the review's path (continued by lead + 3) is a seam of V_k, and V_k glued along it is V_(k+1) at every generation 31..2k + 60 on every unit compared; failures [] []; 5 s
+8 s
 ALL PASS
