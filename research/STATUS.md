@@ -684,6 +684,17 @@ _Last updated 2026-11-14 by the lead._
   `research/audit/blastrow/`: the first review of that session's results of 2026-12-02. Still unreviewed after it: the
   splitting to 135 cells (`ffs`, `ffs2`, `ffsw`), `four`, `price`, the tube's sweep price, the Lean build.
 
+  **16:58 UTC 2026-12-02: both checks recorded; the overview is at Version 22; nothing is running.** (1) The 84-cell
+  rows on two programs and four controls: four real layers leave +0.049 ± 0.009, five +0.016 ± 0.006 (an indication),
+  six +0.004 ± 0.006; the 3 to 4% at five and six layers is withdrawn (notebook; CLAIMS X8; essay, journal, open
+  problem 9 (r), the site's tile). (2) The other session's row-lifetime theorems refereed from outside: Theorem 1
+  stands; a one-row chain over coins at densities gump never has (notebook; CLAIMS RW1, RW2). Ledger 229 claims. Both
+  were posted to the other session as a comment on its merged pull request 39. **Owed next:** pull request 45 merged
+  after CI; then, one agent at a time, the rest of the other session's results of 2026-12-02 (the splitting to 135
+  cells in `ffs`, `ffs2`, `ffsw`; `four`; `price`; the tube's sweep price), and a look for its next pull request
+  (`gh api "repos/kdbanman/gump-for-agents/pulls?state=open"`) to merge as it stands. The Lean build still needs the
+  owner's say.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
