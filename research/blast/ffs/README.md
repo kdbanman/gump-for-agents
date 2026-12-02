@@ -78,6 +78,9 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
 - `pool.py` (replications → ln τ with replication errors), `levels.py` (dips and their deadliness by level),
   `paths.py` (how a face dies, from death paths), `biases.py` (coin biases by depth from a gump layer run),
   `row.sh` (one row of replications).
+- `trig.c` (the successor's): the skin chain with a ring of past states, fall and death records (coins, layers, pushes) and
+  replay tests; header comment = exact definitions. `anat.py` (coin and layer tables), `warn.py` (the state's warning).
+  `data/trig/`: their outputs quoted in "The anatomy of a fall".
 - `PREDICTIONS.md`: forecasts, each block committed before its runs. `data/validate_nzd_1200.txt`: my run of
   `density/validate.py`.
 
@@ -301,7 +304,7 @@ controls (45 cells: 21.4 and 9.25 per generation in both). D_prod over 24 lags: 
 | R^2 of ln P on the populations | 0.006 | 0.007 | 0.008 | 0.077 | 0.18 | 0.19 | 0.19 | 0.06 | 0.02 | |
 
 (The ln of the mean enrichment is ln E[P(D|X)^2]/P(D)^2, a collision information; the mean of ln is floored by
-P = 0 in 2-80% of the deaths at k >= 8 and is not quoted.) A 45-cell death is decided over about 16 generations, at
+P = 0, in 2.5% (k = 6) to 79% (k = 24) of the deaths, and is not quoted.) A 45-cell death is decided over about 16 generations, at
 0.65 nats a generation on average between k = 16 and 4 and 1.0 between 8 and 4; the populations explain at most a fifth
 of the warning, at k = 8-13 (fewer face cells, earlier death).
 
@@ -348,19 +351,23 @@ the first stage). 4 true (+0.159, +0.302). 5: 84 cells true (+0.012 ± 0.068, to
 measured. 6, 7, 8, 10, 12, 14: not measured. 9 **false** (± 0.068 with 30 replications; value inside the interval).
 11 not measured. 13 true. 15 true (acceptance 1.000). 16 true for K = 3 (9.8231 ± 0.0060), **open for K = 2** (9.8352 ± 0.0070, 2.7 errors from its own brute). 17 first part true (0.17/0.45), second false (0.37).
 18 **false** (mean acceptance 0.08-0.13 at K = 3). Not forecast and found: the one-generation fall of the carriers.
+Successor's block 4: 19 true (13.6505 +- 0.0112). 20 open (60 replications: +0.013 +- 0.058, error not yet <= 0.05).
+21 true. 22 **false** (neither glut nor drought: every excess within noise). 23 **false** in its main branch (enrichment
+1.0; the "below 3" branch, 25%). 24 true (the product part is ~0 of 5.6 nats). 25 **false** (D_prod / A ~ 0.00003).
 
-## State and next steps (for a successor; written at 05:42 UTC)
+## State and next steps (successor; written at 06:05 UTC)
 
-**Running when I stopped** (all write under `research/scratch/blast/ffs/`; `.part` until a row is complete):
-- PID 25056 `chain5.sh` (scratch): `ffr_prod` (= `ffr.c`), K = 2, d = 4, death paths: `rows/pp45r_d4_s41001.txt` +
-  `out/paths45.txt` (done), now PID 28076 writing `rows/pp63r_d4_s42001.part` + `out/paths63.part` (40 replications,
-  about 06:10; **this is the check of `ffr` K = 2 at 63 cells**), then `rows/pp84r_d4_s43001.txt` + `out/paths84.txt` (30,
-  about 07:00), then rows `rows/p84r_d6_s27001.txt`, `_s28001`, ... (84 cells, d = 6, `ffr` K = 3, 30 replications
-  each) until 07:10 (a row started before then finishes by about 07:45).
-- PID 27154 `chunks.sh p84_d4 ... 22001` (`ffs_prod` PID 27162): `rows/p84_d4_s22001.txt`, about 06:00; a waiting
-  shell (PID 27521, cwd `research/scratch/blast/ffs`, looping on `sleep 5`) then runs `chunks.sh p84_d4 13 4 1 51001 30 60000 150000 16 <R13 biases> <07:10>`: rows `p84_d4_s51001`,
-  `_s52001`, ... (validated estimator, same settings as `p84_d4_s21001`: pool them all).
-  To stop everything: `pkill -f chain5.sh; pkill -f chunks.sh; pkill ffs_prod; pkill ffr_prod`.
+**Stopped at 06:00 at the PI's instruction (two processes at most):** the predecessor's `ffr` queue (`chain5.sh`) after
+its 63-cell check row (`rows/pp63r_d4_s42001.txt`, done); its next row `rows/pp84r_d4_s43001.part` (2 of 30 replications,
+an incomplete file, not used) and the d = 6 rows at 84 cells (`p84r_d6_*`) were not produced. To restart them:
+```sh
+cd research/scratch/blast/ffs; B13=4:0.4165,5:0.4156,6:0.4157,7:0.4157,8:0.4156,9:0.4165,10:0.4150
+FFS_K=2 FFS_M1F=16 FFS_PATHS=out/paths84.part FFS_NPATH=300 nice -n 10 ./ffr_prod 13 4 3 $B13 43001 30 60000 150000 7500 0.1 > rows/pp84r_d4_s43001.part
+FFS_BIN=ffr_prod ./chunks.sh p84r_d6 13 6 3 27001 30 60000 150000 16 6:0.4157,7:0.4157,8:0.4156,9:0.4165,10:0.4150 <until-epoch>
+```
+**Running:** `chunks.sh p84_d4 13 4 1 51001 ...` (validated `ffs`, the setting of `p84_d4_s21001`), rows
+`rows/p84_d4_s51001.txt`, `_s52001`, ... started until 07:10 (each about 20-40 minutes at the present load): pool them all
+with `python3 research/blast/ffs/pool.py research/scratch/blast/ffs/rows/p84_d4_s*.txt`. My `trig` runs (one at a time).
 
 **Commands for the next rows** (`row.sh TAG R D K SEED NREP G0 M M1F BIAS`; `ffs` needs 2K <= d - 1; `FFS_BIN=ffr_prod`
 for the lookback variant; binaries: `gcc -O3 -march=native -o research/scratch/blast/ffs/ffs_prod research/blast/ffs/ffs.c -lm`):
@@ -377,19 +384,18 @@ python3 research/blast/ffs/pool.py research/scratch/blast/ffs/rows/p84_d4_s*.txt
 ```
 **Pitfalls.** (1) The rate estimates are heavy-tailed: use ln of the mean rate over >= 30 replications (`pool.py`),
 never the mean of ln τ; a row whose single-replication s.d. exceeds 0.3 needs about 100 replications before its
-error can be believed. (2) Do not pool rows of different settings with equal weights. (3) `ffr` at K >= 2 is not
-yet cleared at 63 cells (above). (4) A layer-weighted coordinate (`FFS_W`) with `ffr` is hopelessly slow (the layers
+error can be believed. (2) Do not pool rows of different settings with equal weights. (3) `ffr` at K = 2 is cleared
+at 63 cells (13.6505 +- 0.0112), 2.1 errors high at 45 cells; K = 3 not cleared at 63 cells. (4) A layer-weighted coordinate (`FFS_W`) with `ffr` is hopelessly slow (the layers
 are not reproduced). (5) Do not rewrite a shell script that is running; do not delete a `.part` file of a live job.
 (6) Path mode (`FFS_PATHS`) costs about 1.5 times a plain row.
 
-**With three more hours, in order.** (a) Pool `pp63r_d4` and `pp45r_d4`: is `ffr` K = 2 unbiased at ± 0.012? If yes,
-run every further row with it (2.6 times cheaper); if no, find the bias (suspects: the helper lanes at a stage's
-tail; the extended state's "lowest m since A" during the replay) and use `ffs` only. (b) 84 cells, d = 4 to ± 0.03
-(about 150 replications of `p84_d4` in all), then d = 6 and d = 5 to ± 0.05: does skin(4) - skin(6) show at 84 cells?
-(c) `paths.py` on `out/paths45.txt`, `paths63.txt`, `paths84.txt`: does the one-generation fall stay half the face
-and the fade 9 generations at 84 cells (forecast 14)? (d) Read `research/blast/ffs2/` and compare tables (not done).
-(e) One 30-replication row at 108 cells to measure the gain there (expected 10-20, i.e. useless for ± 0.05);
-135 cells is out of reach of any estimator that clones this chain along the population: the obstruction is item 3.
+**Next steps, in order.** (a) Learn the committor: the configuration carries the warning (populations explain at most
+a fifth). `trig` makes labelled pairs cheaply (a state 4-10 generations before a fall or a death, and its replayed
+probability); fit P on local features of the face and layers 1-2 (counts of cells by state and live-neighbour number,
+by row from the rim), then use the fit as the progress coordinate of `ffs`/`ffr` or as a Doob-type feedback tilt of
+the coins. That is the only route to 108-135 cells left open by the obstruction above. (b) The death horizon at 63
+cells (`dr63`, running) and 84 cells: does it grow with the face? (c) Pool the 84-cell `ffs` rows to +- 0.03.
+(d) `research/blast/ffs2/` was not read by either agent of `ffs`.
 
 ## Not checked
 
@@ -401,6 +407,12 @@ and the fade 9 generations at 84 cells (forecast 14)? (d) Read `research/blast/f
 - Death paths: one ensemble at 63 cells from a 5,000-generation basin (116 effective families); errors of its
   statistics not computed; paths of gump itself not compared here (see `research/dying/`).
 - `research/blast/ffs2/` was not read.
+- Trigger anatomy: only d = 4, only 45 and 63 cells; falls at one level each (0.27 A); coins of the last 6 (falls) or 24
+  (deaths) generations only; the push feature is the coin's effect given the other coins of its generation (not a
+  predictable feature, so the beta = 0 statement is a first-order measurement, not a bound); D_prod's errors are the
+  null (chi-square) errors, not bootstrapped. The obstruction is proved for state-independent tilts only.
+- The replay criterion "falls at exactly step k" ignores whether the lane had visited the mean since its last fall
+  (the basin's arming) within the replayed window; the comparisons are between variants with the same criterion.
 
 ## Reproduce
 
@@ -414,4 +426,5 @@ python3 research/blast/ffs/pool.py research/blast/ffs/data/rows/*.txt     # ever
 FFS_K=2 $S/ffr_prod 11 4 3 4:0.4165,5:0.4157,6:0.4157,7:0.4165,8:0.4150 32001 30 5000 30000   # an ffr test row
 FFS_FEAT=feat.txt $S/ffs_prod 11 4 3 <biases> 6101 6 5000 150000; python3 research/blast/ffs/carriers.py feat.txt
 FFS_PATHS=p.txt FFS_NPATH=3000 $S/ffs_prod 11 4 3 <biases> 6201 8 5000 200000; python3 research/blast/ffs/paths.py p.txt
+sh research/scratch/blast/ffs/trig/runA.sh; sh research/scratch/blast/ffs/trig/runB.sh      # the anatomy runs (a few minutes each)
 ```
