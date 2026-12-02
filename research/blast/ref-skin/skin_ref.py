@@ -567,8 +567,58 @@ def check_reads(lists):
         print(f"{tag}: neighbour reads of real cells {cnt}; deepest layer's reads below it {deep}")
 
 
+def table1014(lists):
+    """next[x][w] of torus 1 0 1 4 by the batched oracle step, cached under research/scratch (not in git)."""
+    path = os.path.join(ROOT, "research", "scratch", "blast", "ref-skin", "next1014.npy")
+    if os.path.exists(path):
+        return np.load(path).tolist()
+    tag = "torus 1 0 1 4"
+    real, coin = lists[tag]
+    st = stepper(tag, real, coin)
+    rows = [batched_row(st, x, len(coin)) for x in range(1 << len(real))]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    np.save(path, np.array(rows, np.int64))
+    return rows
+
+
+def fw4(lists):
+    """The successor's firewall chain on the thin face at d = 4 (SkinTorus1014Fw.lean): killed when the face
+    (real cells 0-2) is dead or the band (real cells 3-11, layers 1-3) is dead."""
+    rows = table1014(lists)
+    P, den = kernel_int(rows, 6)
+    living = [x for x in range(4096) if (x & 7) and (x >> 3)]
+    L = set(living)
+    # closedness of the killing set, from the table
+    leak = sum(1 for x in range(4096) if x not in L for y in rows[x] if y in L)
+    succ = {x: [y for y in P[x] if y in L] for x in living}
+    comps = sccs(living, succ)
+    rads = []
+    for c in comps:
+        if len(c) == 1 and c[0] not in succ[c[0]]:
+            continue
+        cs = sorted(c)
+        pos = {q: i for i, q in enumerate(cs)}
+        Qf = np.zeros((len(cs), len(cs)))
+        for q in cs:
+            for y, v in P[q].items():
+                if y in pos:
+                    Qf[pos[q], pos[y]] = v / den
+        rads.append((max(abs(np.linalg.eigvals(Qf))), cs))
+    rads.sort(key=lambda t: -t[0])
+    lam, res, vmin = perron_hp(P, den, rads[0][1])
+    lamD = Decimal(lam.numerator) / Decimal(lam.denominator)
+    print(f"fw chain torus 1 0 1 4: living {len(living)}, killed-set exits {leak}, classes {len(comps)}, "
+          f"classes with a cycle {len(rads)}, dominant {len(rads[0][1])} states, next radius "
+          f"{rads[1][0] if len(rads) > 1 else 0:.6f}; residual {res:.1e}")
+    print(f"   lambda = {str(lamD)[:32]}")
+    print(f"   ln tau = {str(-(Decimal(1) - lamD).ln())[:32]}")
+
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what == "fw4":
+        lists, *_ = parse_eval()
+        fw4(lists); return
     if what == "reads":
         lists, *_ = parse_eval()
         check_reads(lists); return

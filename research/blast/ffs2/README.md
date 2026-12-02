@@ -235,8 +235,8 @@ Brute-force lifetimes of the d = 4 chain with EVERY coin at the same bias b (ins
   for gump's biases: the floor carries about 4% of the price per cell).
 - With the skin thinner or thicker (dead floor, 45 cells; `rs 9 run 4703 200000 1 3 "*:0" -`, likewise 4704 with
   d = 6): d = 3: 9.588 ± 0.013 (−0.40 from gump's 9.82; with coins at gump's density d = 3 is +0.16), d = 4: 9.698,
-  d = 6: 9.813 ± 0.014 (−0.01). The floor's influence falls by about a factor 4 per layer: three layers are not a
-  closed system, six are.
+  d = 6: 9.813 ± 0.014 (−0.01). The floor's influence falls by a factor 3–4 per layer: three layers are not a
+  closed system, six nearly are.
 - Consequences [measured]: (i) no law of the coins can raise the death rate by more than a factor of about e^0.3
   at 63 cells, so importance sampling over the coin law is dead at the root, not only for the tilts of A6;
   (ii) the coins are not where a face's randomness comes from: the four real layers make their own chaos, and the
@@ -286,7 +286,25 @@ Item by item; "agree" means within 2 combined standard errors where both have er
 
 ### A9. 84 cells by RESTART, and a state-dependent sampler [measured]
 
-PENDING_A9
+*A state-dependent sampler* (`rs R sel SEED REPS GENS D BIAS G NX K BETA LK WA WB`; comment above `selmode`). Since no
+law of the coins chosen without looking at the state can help (A6, A7, and the other code's bound), the coins must be
+chosen against the state. A lineage starts at a stationary x (as in `is`); each generation its K lanes hold the same
+state X_t and draw K independent coin fields from the chain's own law, giving children Y_1..Y_K; one child J is kept
+with probability G_J/ΣG, G = exp(−β·Z), Z the watched population forecast LK generations ahead (Part B's fixed-field
+forecast), G = 1 for a child whose life ends by the watched face at T ∈ [WA, WB], G = 0 for any other ended life; the
+lineage's weight is multiplied by (ΣG/K)/G_J. *Unbiased [proved]*: for any f ≥ 0, E[(ΣG/K)/G_J · f(Y_J) | X_t] =
+Σ_j E[(G_j/ΣG)(ΣG/K)/G_j f(Y_j)] = (1/K) Σ_j E[f(Y_j) 1{G_j > 0}] = E[f(Y) | X_t] whenever f vanishes where G does
+(true here: a child with G = 0 has no future score); the tower property over generations gives E[weight × score] =
+P_x(life ends at T ∈ [WA, WB] by the watched face), and the stationarity step of A6 finishes the argument. ∎
+(A sequential Monte Carlo with one survivor; its weakness is the variance of the weight product, which grows with
+the window unless G is close to the committor.)
+
+PENDING_SEL
+
+*84 cells by Part B's RESTART with the forecast importance* (`RS_LOOK=4 RSBIN=… sh research/blast/ffs2/row.sh r84_d4 13
+4 30,27,24,21,18,15,12,9,6,3,0 8401 10000 60 8000 8`; d = 6: `RS_LOOK=5 … r84_d6 13 6 … 8601 …`):
+
+PENDING_R84ROWS
 
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
