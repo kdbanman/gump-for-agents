@@ -56,3 +56,23 @@ of a death at 63 cells cross the first level by a one-generation fall from a sli
 17. At 63 cells, G0 = 5,000, M = 30,000 (where `ffs` has a single-replication s.d. of about 0.65), `ffr` with K = 3
     has an s.d. at most half of that: **35%**; with the best K in 2..5, at most a third: **20%**.
 18. Mean acceptance at K = 3, d = 4, 63 cells lies in [0.3, 0.7]: **70%**.
+
+## Block 4, 2026-12-02 05:58 UTC (successor of `ffs`; before any look at the rows finishing now and before any run of
+## the trigger anatomy). Facts used: at d = 4 the watched face's real layers read only the coins at depths 4 and 5
+## under the face's interior (9+9, 18+21, 30+36, 45+54, 63+75 coins per generation at 45, 63, 84, 108, 135 cells:
+## a triangle of side k - 3 and k - 2 under a face of side k), so the face at t is a function of the real cells at
+## t - 1 and is untouched by the coins drawn at t - 1 [proved: depth 4 and 5 reach depth 2 at the earliest].
+
+19. `ffr` K = 2 at 63 cells (`pp63r_d4_s42001`, 40 replications) reads within 2 of its errors of 13.654: **55%**.
+20. All 84-cell d = 4 rows of the validated `ffs` pooled: |skin(4) - 18.141| < 2 errors and the error is <= 0.05: **55%**.
+21. Falls (first entry to <= 17 of 63 cells, or <= 12 of 45, since the face was last at its mean): the coins drawn
+    one generation before (lag 1) have the product law (every depth within 3 s.e.): **97%** (a failure is a bug).
+22. The coins at lags 3-5 before a fall are a GLUT: summed over depths 4 and 5 their excess of live coins over the
+    biases is positive and above 3 s.e., at both sizes: **60%**. A drought (negative, above 3 s.e.): **25%**.
+23. Coins alone: the fall's own coin sequence (lags 1-4) imposed on independent living states (the other lanes at
+    t - 4) gives a fall at exactly the fourth step with an enrichment over fresh coins on the same states of 3 to 30:
+    **55%**; above 30: **20%**; below 3: **25%**.
+24. The product (mean-shift) part of the fall-conditioned coin law, sum over coins and lags of D(p'||p), is less than
+    half of -ln P(fall at exactly step 4 | typical state): **60%** (the trigger is mostly pattern or state, not drift).
+25. For DEATHS at 45 cells (coins over the last 20 generations): the product part of the death-conditioned coin law,
+    divided by A, lies within a factor 2 of 0.217: **35%**.
