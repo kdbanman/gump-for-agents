@@ -12,3 +12,13 @@ row n=4: non-vessel cells adjacent to the vessel, by layer offset: max number of
 row n=6: non-vessel cells adjacent to the vessel, by layer offset: max number of real+coin neighbours {-8: 1, -6: 2, -4: 4, -2: 3, 0: 4, 2: 2, 4: 1}; cells with >= 4 (can be born) {-4: 6, 0: 6}
 line n=2 H=12: 256 (x, coins) pairs exhaustive; steps with a live cell outside the real cells after oracle.step: 81; by layer offset {-2: 192, -4: 192}
 line n=3 H=12: 4096 (x, coins) pairs exhaustive; steps with a live cell outside the real cells after oracle.step: 1295; by layer offset {-2: 3072, -4: 1536}
+line n=4 H=16: 65536 (x, coins) pairs exhaustive; steps with a live cell outside the real cells after oracle.step: 27653; by layer offset {-2: 65536, -4: 32768}
+row n=1 H=12: 128 (x, coins) pairs exhaustive; steps with a live cell outside the real cells after oracle.step: 89; by layer offset {-2: 756, -4: 432, 0: 48}
+row n=2 H=12: 16384 (x, coins) pairs exhaustive; steps with a live cell outside the real cells after oracle.step: 14215; by layer offset {-2: 89856, -4: 43008, 0: 6144}
+line n=6 rho=(0.9284,0.9284): 2000 steps of the vessel chain (restart from full at death): in-layer non-vessel cells gump makes alive per step 0.000 (per period), steps with at least one 0
+line n=6 rho=(0.9,0.98765): 2000 steps of the vessel chain (restart from full at death): in-layer non-vessel cells gump makes alive per step 0.000 (per period), steps with at least one 0
+row n=6 rho=(0.965,0.965): 2000 steps of the vessel chain (restart from full at death): in-layer non-vessel cells gump makes alive per step 5.581 (per period), steps with at least one 2000
+row n=6 rho=(0.98,0.98): 2000 steps of the vessel chain (restart from full at death): in-layer non-vessel cells gump makes alive per step 5.759 (per period), steps with at least one 2000
+row n=6 rho=(0.44,0.42): 2000 steps of the vessel chain (restart from full at death): in-layer non-vessel cells gump makes alive per step 0.469 (per period), steps with at least one 685
+line n=8 rho=(0.9283,0.9283) 1000 steps: live in-layer non-vessel neighbours after one oracle step: mean 0.000 per step (steps with any: 0); live cells above: 0
+row n=4 rho=(0.965,0.965) 1000 steps: live in-layer non-vessel neighbours after one oracle step: mean 1.820 per step (steps with any: 649); live cells above: 0
