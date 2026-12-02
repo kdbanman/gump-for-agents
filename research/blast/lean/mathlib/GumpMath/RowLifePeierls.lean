@@ -888,7 +888,6 @@ theorem Wseq_gf {ε z f : ℝ} (hε : 0 ≤ ε) (hz : 0 < z) (hf : 0 ≤ f)
         have hC : ∑ n ∈ range N, ∑ i ∈ range (n + 1), a i * b (n - i) ≤
             (∑ i ∈ range N, a i) * (∑ r ∈ range N, b r) := by
           have hflip := sum_range_diag_flip N (fun i j => a i * b j)
-          simp only at hflip
           rw [hflip, sum_mul]
           refine sum_le_sum fun i hi => ?_
           rw [← mul_sum]
