@@ -622,6 +622,12 @@ _Last updated 2026-11-14 by the lead._
   in order: the findings on pull request 39; the other session's commit 2acf2af merged into this branch;
   `research/check.sh`; pull request 43 merged; the site's skin tiles and Version 21 of the overview.
 
+  **11:36 UTC 2026-12-02: the other session's commit 2acf2af is merged into the lead's branch** (560 files, all
+  under `research/blast/`; `research/check.sh` 20/20), the findings are on pull request 39 (comment 7344121804),
+  and the Lean reading audit has its ledger row (LN1: B for the reading, C for the build). Ledger: 227 claims,
+  A 114, B 99, C 13, D 1. Owed next: pull request 43 merged once CI passes; the site's skin tiles and Version 21
+  of the overview; the other session's results of 2026-12-02 when it names a commit (one agent at a time).
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
