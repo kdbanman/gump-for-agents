@@ -9,11 +9,11 @@ Rule P (frozen in PREDICTIONS.md block 10 before any 84- or 108-cell value of it
   rows p >= p_c : the target's own measured rows (fw.kernel1 of its living-state run; p_c = lowest row with >= 2,000
                   counts, or PC);
   rows p <= 5   : the base face's measured rows at equal POPULATION (63-cell face unless BASE5 is set);
-  rows 6 <= p < p_c : the base face's rows at equal DENSITY, Cramer-scaled: base row p_b = p A_b / A_T (fractional,
-                  ln K interpolated linearly between integer rows and columns), raised to the power r = p / p_b and
-                  renormalised, increments stretched by r (fw.scale1's map for one row); with a floor p_b >= 6, so that
-                  no small-number row of the base is stretched (below the floor r = p / 6: the branching scaling, a row
-                  of p parents is the (p/6)-fold convolution of a row of 6 in large-deviation form).
+  rows 6 <= p < p_c : the base face's rows at equal DENSITY, Cramer-scaled: base row p_b = the integer nearest to
+                  max(p A_b / A_T, 6), raised to the power r = p / p_b and renormalised, increments stretched by r (ln K
+                  interpolated linearly between integer columns): the branching scaling (a row of p parents is the
+                  r-fold convolution of a row of p_b parents in large-deviation form). The floor p_b >= 6 keeps the
+                  small-number rows of the base (p <= 5) from being stretched.
   ln tau = -ln(sum_p pi(p) K(0|p)), pi the quasi-stationary law of that kernel (fw.qsd1).
 The map preserves the Cramer root at equal density (theta_T(p) = theta_b(p_b)) [exact for the LD form; checked on rows].
 """
@@ -50,7 +50,7 @@ def build(base, target, pc=None, base5=None):
         if p >= pc: K[p] = Kt[p]
         elif p <= 5: K[p, :min(A5, AT) + 1] = K5[p, :min(A5, AT) + 1]; K[p] /= K[p].sum()
         else:
-            pb = max(p * Ab / AT, FLOOR); r = p / pb
+            pb = int(round(max(p * Ab / AT, FLOOR))); r = p / pb
             K[p] = scaled_row(Lb, pb, r, AT, p)
     return K, Db, Dt, pc
 
