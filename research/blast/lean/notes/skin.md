@@ -348,7 +348,10 @@ whenever a dead face stays dead), `fw_le_deaf` (it contains the firewall chain's
 vertex cube is deaf, every odd R ≥ 7), `ring_deaf` (the ring of §3, every odd R ≥ 5, d ≥ 4), `hull54_deaf`,
 `hull75_deaf`. `deafKill` uses classical decidability; `SkinDeafB.lean` gives the kernel-checkable test:
 `deaf_iff_upTo` (x < 2^A is deaf iff the first 2^A + 1 all-tails steps are coin-proof for every pattern below
-2^M: the orbit repeats within 2^A + 1 steps) and `deafKillB_eq`. Whether λ < 1 for that chain on hull
+2^M: the orbit repeats within 2^A + 1 steps) and `deafKillB_eq`. [measured, exact Python on the tables, numpy for
+λ] On the thin wrapped face at d = 4, 404 states with a live face are deaf, 397 of them with a live band (they run
+deterministically to a dead face); the chain killed at `deafKill` (3,180 living states) has λ = 0.92879845391600,
+the same as the firewall chain and the face chain. Whether λ < 1 for that chain on hull
 skins is open.
 
 **Other skins for hull faces** [measured, SAT, `skin_frozen.py surround`; not in Lean]. Two other skins under
