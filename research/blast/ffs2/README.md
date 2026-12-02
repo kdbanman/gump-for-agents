@@ -180,6 +180,26 @@ factor per copy (defensive mixture). ∎ To be attacked by a referee: that the c
 P-lanes have exactly q_c and p_c (16-bit comparison, as `cointest` checks for p_c), that L uses the same 16-bit
 values, and the stationarity hypothesis.
 
+*Validation and leverage [measured]* (d = 4; window = generations 0–5 of each copy, deaths scored at 6–30; 8
+replications each; `data/is/is_45_63.sum`; brute: 9.8234 ± 0.0044 (Part B) and 13.633 / 13.659 ± 0.020):
+
+| cells | α | tilt (q by depth) | ln τ | deaths scored under Q / under P |
+|---|---|---|---|---|
+| 45 | 0 | none (plain copies) | 9.854 ± 0.018 | – / 4,060 |
+| 45 | 0.5 | depth 4: 0.417 → 0.35 | 9.793 ± 0.014 | 2,138 / 2,194 |
+| 45 | 0.5 | depth 4: 0.417 → 0.47 | 9.841 ± 0.025 | 2,054 / 2,072 |
+| 45 | 0.5 | every coin 0.38 | 9.782 ± 0.016 | 2,160 / 2,152 |
+| 45 | 0.9 | depths 4, 5: 0.39 | 9.797 ± 0.034 | 3,881 / 447 |
+| 63 | 0 | none | 13.647 ± 0.030 | – / 722 |
+
+Commands: `$S/rs 9 is 4501 8 4000 4 $(cat …bias_R9.txt) 5 8 0 6 6 30 0.0 - 22 14` (seeds 4501–4505 in the order
+of the table; 63 cells: `11 is 6301 8 30000 4 $(cat …bias_R11.txt) 5 8 0 6 6 30 0.0 - 32 20`), then `iscollect.py`.
+The five 45-cell values scatter about the brute value with χ² = 15.6 for 5 (p ≈ 0.01; errors from 8 replications are
+themselves ± 25%); a 40-replication check is in A7. **No tilt changes the death rate:** the copies that drew their
+window coins from Q die exactly as often as those that drew them from P (ratios 0.97–1.01), so every tilt only adds
+weight noise and none gains over α = 0 by more than its error (relative variance × CPU second per replication 0.0025,
+0.0015, 0.0051, 0.0020, 0.0090 at 45 cells). The obstruction is measured in A7: the coin law has almost no leverage.
+
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
 
