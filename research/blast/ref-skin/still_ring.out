@@ -7,3 +7,4 @@ D. the ring alone in an empty lattice (no coins), oracle.step on an array torus
   most live neighbours of a dead cell next to the ring: 2
 A. ring state (every other real cell dead) under fresh coins
   R=5 d=4: face 18 cells, real 78, coins 36; ring fixed every generation: True
+  R=5 d=5: face 18 cells, real 96, coins 18; ring fixed every generation: True
