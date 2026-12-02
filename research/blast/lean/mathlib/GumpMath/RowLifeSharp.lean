@@ -191,7 +191,9 @@ theorem lntau_paper {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤
   have hq1 : ρ1 ^ 2 * ρ2 < 1 := by
     calc ρ1 ^ 2 * ρ2 ≤ ρ1 ^ 2 * 1 := by gcongr
       _ < 1 := by nlinarith
-  refine ⟨(line_lifetime (L := L) h1 h1' h2 h2' hq (by omega)).1, fun {μ lam} hμ => ⟨?_, ?_⟩⟩
+  refine ⟨?_, fun {μ lam} hμ => ⟨?_, ?_⟩⟩
+  · have : Nonempty ((line L).Living L) := ⟨fullL⟩
+    exact (line L).exists_dominant _ _ _ _
   rotate_left
   · have hβ : (0 : ℚ) < (1 - ρ1) ^ 2 * (1 - ρ2) := by
       have : 0 < 1 - ρ1 := by linarith
@@ -210,7 +212,7 @@ theorem lntau_paper {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤
   have hδ0 : 0 < δ := by positivity
   have hδ : δ ≤ 1 / 4 := by
     have h2e : (2 * ε) ^ L ≤ (2 / 5) ^ L := pow_le_pow_left₀ (by positivity) (by linarith) L
-    calc δ ≤ (2 / 5) ^ L * (1 + L / 4) := by gcongr
+    calc δ ≤ (2 / 5) ^ L * (1 + L / 4) := mul_le_mul_of_nonneg_right h2e (by positivity)
       _ ≤ 1 / 4 := small_L3 L hL3
   have hmain := lntau_of_dead h1 h1' h2 h2' (by linarith) hδ0 hδ
     (fun n => dead_le2 h1 h1'.le h2 h2'.le hq hq1 n) hμ
