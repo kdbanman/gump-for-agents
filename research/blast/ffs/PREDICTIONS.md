@@ -113,3 +113,6 @@ Transplant of the dying state's face and layer 1, split by the rim: the outer ba
 34. The five settings (no tilt; depths 4 and 5 both -0.05; both +0.05; depth 4 -0.1; depth 5 -0.1, in the last 10 of
     12 steps) estimate the same P(death at exactly step 12) within 2.5 combined replication errors: **85%**.
 35. Every tilted setting has a larger per-sample relative variance than the untilted one (gain < 1): **85%**.
+36. (06:25 UTC, before `ca45`) Deaths at 45 cells: the dying lane's coins of the last k generations (k = 4, 8, 12, 16,
+    24) imposed on about 450 independent living states kill them at exactly step k with an enrichment over P(D) in
+    [0.7, 1.4] for every k (about 37 expected successes per k under no enrichment): **70%**.
