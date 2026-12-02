@@ -47,12 +47,12 @@ Kernel tier only: no `native_decide`, no `sorry`, no new axiom. `lake env lean A
 `[propext]` for the two periodicity lemmas.
 Labels: **[proved]** = kernel-checked Lean theorem; **[measured]** = computed by a program. Not refereed.
 
-`sh research/blast/lean/check.sh --mathlib`, 09:31–09:39 UTC on 2026-12-02: the core part passed (STATEMENTS.md current,
-347 rows; 214 core headline theorems; the 2012 logs identical; three soups equal to the oracle); the Mathlib build
-failed on **another agent's unfinished, untracked file** `GumpMath/SkinMarg.lean` (errors at its lines 55–190), and
-on nothing else. With that one file left out (`lake build GumpMath` and every other module, 18,535 jobs, 09:41 UTC)
-everything builds, no `sorry` or `native_decide` in `RowLife*.lean`, and every `Axioms*.lean` runs: 401 lines, none
-beyond the allowed axiom sets.
+`sh research/blast/lean/check.sh --mathlib` **passed** at 09:57–09:59 UTC on 2026-12-02 ("lean: all checks passed":
+STATEMENTS.md current, 370 rows; 214 core headline theorems; the 2012 logs identical; three soups equal to the oracle;
+the whole Mathlib package builds). Its count "117 theorems" was read while another agent's run was rewriting the same
+`.lake/axioms.txt`; the same loop run separately at 10:00 UTC gives 418 lines, 73 of them from `AxiomsRowLife.lean`,
+none beyond the allowed axiom sets. (An earlier run, 09:31–09:39, failed only on another agent's then-unfinished
+`GumpMath/SkinMarg.lean`.)
 
 ## 1. The objects and Lemma 1 (`RowLifeDef.lean`, `RowLifeKagome.lean`)
 
