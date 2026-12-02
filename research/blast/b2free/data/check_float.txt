@@ -35,3 +35,5 @@ eps=0.2 L=6: max_t P(T=t) percolation 1.0151e-04, line chain (rho=0.9283) 2.4884
 eps=0.2 L=7: max_t P(T=t) percolation 2.5583e-05, line chain (rho=0.9283) 1.3173e-17; delta_1 2.8800e-03; ratios 0.0089 0.0000
 eps=0.2 L=8: max_t P(T=t) percolation 6.5928e-06, line chain (rho=0.9283) 7.2542e-20; delta_1 1.3133e-03; ratios 0.0050 0.0000
 eps=0.2 L=9: max_t P(T=t) percolation 1.7275e-06, line chain (rho=0.9283) 3.9224e-22; delta_1 5.9034e-04; ratios 0.0029 0.0000
+eps=0.2 L=10: max_t P(T=t) percolation 4.5837e-07, line chain (rho=0.9283) 2.1483e-24; delta_1 2.6225e-04; ratios 0.0017 0.0000
+eps=0.2 L=11: max_t P(T=t) percolation 1.2281e-07, line chain (rho=0.9283) 1.1732e-26; delta_1 1.1536e-04; ratios 0.0011 0.0000
