@@ -10,9 +10,9 @@ Per tag (seeds pooled: exposures and deaths summed):
                                                          (a slab s<h>-<k>-<d>, SK_NF=2: its two faces, 2 exposure / sum)
   Delta     = ln tau - gump's ln tau_8 of the same vessel (in gump the faces are equivalent, so tau_8 is tau_w with
               eight times the deaths); errors in quadrature.  At 84 cells (R 13) the control is the ANCHOR: the
-              weighted mean of this directory's gump rows, the lead's two rows of 2026-11-18 (another program,
-              research/audit/blastnoisy/data/brute/b13_M0_s130{0,4}.txt) and the 18.141 +- 0.005 quoted by
-              research/blast; "indep" = against the first two only.
+              weighted mean of this directory's gump rows pooled with the five rows of another program (nb.c,
+              research/audit/blastnoisy/data/brute/*b13_M0_s13*.txt, 2026-11-18) and of the project's 18.141 +- 0.005
+              (the lead's, from a third program, fd.c); "indep" = against the first two only.
   chi2      = the scatter of the seeds' own ln tau about the pooled value (dof = seeds - 1)
   dips      = descents of the watched face from >= H to < H per unit exposure; deadl = d0 / dips;
   P1        = d0 / hit1 (descents to <= 1 cell that end in the face's death; the claim's convention, cut ones kept);
@@ -20,7 +20,9 @@ Per tag (seeds pooled: exposures and deaths summed):
 """
 import math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-LEAD13 = (23039384793 + 23039416791, 334 + 345 + 325 + 315 + 309 + 314 + 317 + 305 + 360 + 259 + 312 + 292 + 320 + 267 + 313 + 281)
+# research/audit/blastnoisy/data/brute/{b13_M0_s1300,b13_M0_s1304,lead_b13_M0_s1311,lead_b13_M0_s1312,lead_b13_M0_s1313}.txt:
+# plain gump on the 84-cell hull by nb.c, 45,000,000 generations each (exposure, deaths of all eight faces)
+LEAD13 = (23039384793 + 23039416791 + 23039419995 + 23039417375 + 23039400194, 2564 + 2404 + 2388 + 2401 + 2487)
 QUOTED13 = (18.141, 0.005)
 
 
@@ -148,8 +150,8 @@ def main():
         d1 = sum(g['d']); v1 = math.log(8 * g['E'] / d1)
         v2 = math.log(8 * LEAD13[0] / LEAD13[1])
         ci = control(pool, '13', True); ca = control(pool, '13')
-        print(f'ANCHOR 84 cells: this directory {v1:.4f} +- {1 / math.sqrt(d1):.4f} ({d1} deaths); the lead\'s nb.c rows {v2:.4f} +- '
-              f'{1 / math.sqrt(LEAD13[1]):.4f} ({LEAD13[1]}); both (indep) {ci[0]:.4f} +- {ci[1]:.4f}; quoted by research/blast '
+        print(f'ANCHOR 84 cells: this directory {v1:.4f} +- {1 / math.sqrt(d1):.4f} ({d1} deaths); the five nb.c rows {v2:.4f} +- '
+              f'{1 / math.sqrt(LEAD13[1]):.4f} ({LEAD13[1]}); both (indep) {ci[0]:.4f} +- {ci[1]:.4f}; the project\'s (fd.c) '
               f'{QUOTED13[0]} +- {QUOTED13[1]}; weighted mean of indep and quoted {ca[0]:.4f} +- {ca[1]:.4f}')
         for t in tags:
             p = pool[t]

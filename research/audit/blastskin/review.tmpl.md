@@ -108,10 +108,12 @@ counter equals the per-cell counts. (5) The darts mode and the wrapped-face vess
 | 63-cell hull [gump_R11] | {L8:gump_R11} | {N8:gump_R11} | 13.633 ± 0.001 (the project's) |
 | 84-cell hull [gump_R13] | {L8:gump_R13} | {N8:gump_R13} | 18.141 ± 0.005 (the project's) |
 
-At 84 cells the lead's rows of 2026-11-18 (another program, `research/audit/blastnoisy/data/brute/b13_M0_s130{0,4}.txt`,
-4,968 deaths) pooled with this directory's give {ANCHORI} ("independent control": nothing in it comes from the other
-session); its weighted mean with the quoted 18.141 ± 0.005 is **{ANCHOR}**, the control used for every 84-cell Δ
-below, with the Δ against the independent control beside it where it matters. Seeds: χ² {CHI8:gump_R9} (45 cells),
+At 84 cells three programs give gump: this directory's `sk` ({L8:gump_R13}, {N8:gump_R13} deaths, seeds χ²
+{CHI8:gump_R13}); `nb.c` of the earlier audit (`research/audit/blastnoisy/data/brute/*b13_M0_s13*.txt`, five rows of
+2026-11-18, 12,244 deaths: 18.137 ± 0.009); and the project's 18.141 ± 0.005 (the lead's `fd.c`). The first two
+pooled are the "independent control", {ANCHORI}: nothing in it comes from the session under review or from the
+anchor. Its weighted mean with the third is **{ANCHOR}**, "the anchor", the control of every 84-cell Δ below; the Δ
+against the independent control is given beside it. Seeds at the smaller sizes: χ² {CHI8:gump_R9} (45 cells),
 {CHI8:gump_R11} (63).
 
 ## 2. Their rows at 45 and 63 cells, rebuilt [measured]
@@ -171,8 +173,8 @@ coin code: against this directory's gump rows alone it reads {DD8:B13_d6|gump_R1
   under every face, lengthen every face's life about as much as 114 coins do**. At 63 cells the six central cells do
   nothing measurable ({D8:B11_d5}; four layers there minus five: {DD8:B11_d4|B11_d5}, no control entering), and at
   45 cells they are the whole d = 4 row ({D8:B9_d4}).
-- What could make this wrong: the three controls (this chain's gump {L8:gump_R13}, the lead's program 18.122 ± 0.014,
-  the project's 18.141 ± 0.005) are three programs and agree; the coin rows and the gump rows of this directory are
+- What could make this wrong: the three controls (this chain's gump {L8:gump_R13}, `nb.c` 18.137 ± 0.009, the
+  project's 18.141 ± 0.005) are three programs and agree; the coin rows and the gump rows of this directory are
   one binary and one protocol and differ only by the coins (the guards never fired in either); the chain with coins
   is bit-exact against the slow reference at this size. What remains is chance: each coin row alone is two to four
   errors from the control. [Conjectured, not tested: a bath can never fall quiet, and on the 84-cell hull the centre

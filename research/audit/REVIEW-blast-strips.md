@@ -40,9 +40,8 @@ PARTIAL: the long runs are still going; sections 2 and 3 and the verdicts are re
    5 → 6 pair says otherwise at L = 5 (XXT5, nearly level), the two pairs differing there by XXD5; but its
    marginal price, rebuilt, is XXN45, nearer the hull's 0.2307 ± 0.0047 than 0.2087. "The 4-row strip is thin" is
    one of two readings of that difference, and the hull's own average of the same kind (first difference per added
-   cell: 0.2120, 0.2146, 0.2166) is above 0.2087 and climbing too. One row separates the readings: (6 rows, L = 6),
-   XXC66 if rows beyond the fourth cost what the 5 → 6 pair says, XXB66 if the 4 → 5 pair's price is every row's;
-   about 13 core-hours.
+   cell: 0.2120, 0.2146, 0.2166) is above 0.2087 and climbing too. The row that separates the readings is (6 rows, L = 6):
+   XXC66 if the 5 → 6 pair has levelled, XXB66 if the 4 → 5 pair's price is every row's; about 13 core-hours for ± 0.06.
 
 ## 0. What was rebuilt and how it is anchored
 
@@ -253,12 +252,14 @@ theirs pooled; `table.py` sections E, F):
    two rows from a rim.
 
 **What would separate the readings.**
-- **(6 rows, L = 6), to ± 0.06.** If rows cost the same at every depth it is ln τ(5, 6) + 18 × XXP6v = XXB66; if the
-  thick pair has levelled near 0.201 it is XXC66. About 280 deaths; with this stepper (N = 1,296, 164 s a death on one
-  core) 13 core-hours of plain running, no splitting sampler needed.
-- **(6, 5) to ± 0.012** (4,000 more deaths, 2.7 core-hours) would put the depth difference at L = 5 beyond 4σ or
-  remove it.
-- (7 rows, L = 5), 22.9 to 23.0: whether the curve in w at L = 5 is one low point (4 rows) or goes on; 19
+- **(6 rows, L = 6).** It gives the 5 → 6 row price at a loop of 6, which nobody has. XXC66 if that price has levelled at
+  its L = 5 value, XXE66 if the depth difference of L = 5 carries over, XXB66 if the 4 → 5 pair's price is every row's
+  (0.2087 a cell would be XXW66). To ± 0.06 (the row price to ± 0.0035): about 280 deaths, 13 core-hours of plain running
+  with this stepper (N = 1,296, 164 s a death on one core), no splitting sampler needed. That tells the first from
+  the third; telling the second from either needs ± 0.02 (about 115 core-hours, or the sampler).
+- **(6, 5) to ± 0.010 and (5, 5) to ± 0.005** (XXMORE more deaths, about 7 core-hours) would put the depth difference at
+  L = 5, now XXD5, to ± 0.001: real or gone.
+- (7 rows, L = 5), 22.9 to 23.0: whether the curve in w at L = 5 has one low point (4 rows) or goes on bending; 19
   core-hours for ± 0.03.
 - The hull face of 165 cells: 35.72 ± 0.07 (theirs) against 35.81 to XXH165. The 135-cell face does not separate
   them (29.20 against 29.23 to XXH135), as the report says.
