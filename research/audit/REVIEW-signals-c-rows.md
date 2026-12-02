@@ -51,8 +51,8 @@ stators, sites, line and CALL of `push9/objects/call9.json` and the reader and p
 its cells of units ≥ 6 with the train below; the names of the kinds in file order (the review's `NAMES`); the mirror
 (x,y,z) → (z−4, y, x+4) between receiving end and gun frame; the hex letters of the wire family; the definitions
 of each experiment (where a signal is put, what "healed" and "read" mean), rewritten in own code.
-**Re-run, the reviewer's code**: `research/audit/signals7/enum7.py` for the two lists (below); the list of guns
-was then also enumerated by own code (`enum_own.py`), the list of receiving ends was not. Nothing under
+**Re-run, the reviewer's code**: `research/audit/signals7/enum7.py` for the two lists (below); both lists were
+then enumerated again by own code (`enum_own.py`) and are the same sets of caps. Nothing under
 `research/scratch/` outside `audit_sigc/` was read.
 
 ## 1. SG36: the guns that survive the echo
@@ -169,7 +169,8 @@ hole" is the push's census column; it equals my own test on the line, one H at u
 
 **Every end at C ≤ 37.** The list of receiving ends was made again with the review's enumerator
 (`cd ../signals7 && python3 enum7.py fb 37 --minutes 30 --out $S/fb_37_enum7.json`, 112 s: 753 solutions,
-complete). `python3 sg36.py ends37 $S/fb_37_enum7.json` (101 s): 741 distinct ends, each mirrored and placed as the
+complete) and with mine (`python3 enum_own.py 37 --frame fb --compare $S/fb_37_enum7.json`, 93 s: 753, complete,
+the same set of caps). `python3 sg36.py ends37 $S/fb_37_enum7.json` (101 s): 741 distinct ends, each mirrored and placed as the
 review places them; every line with gun 723 and N = 80 has period 4 from generation 0. E alone at unit 32:
 
 | the end | ends | after E alone |
@@ -353,8 +354,8 @@ catalogue. **"None found" is a statement about these samples; it is not "none ex
 
 ## 5. Not checked
 
-- **SG36.** The list of receiving ends at C ≤ 37 by an enumeration of my own (the review's `enum7.py` was re-run for
-  it; only the §1.3 table of all ends rests on it). What the 833 other guns leave further than 76 units below the gun. All
+- **SG36.** An UNSAT certificate for either enumeration (three solvers' encodings agree on the lists; none
+  certifies completeness). What the 833 other guns leave further than 76 units below the gun. All
   867 guns on the oracle itself. Lines with the other 33 guns at N other than 80, and with ends other than 70 at N
   other than 80; ends at C = 39; lines with a gun that is not one of the 34 (the review's "with gun 4: debris").
   The review's `where` on the line (signals at other places and times, U, E followed by holes) and the riders of
