@@ -158,6 +158,10 @@ one right), at even distances the count is re-stored. Both signals are made by h
 
 ## 3 A proof of the call law for every k
 
+*Refereed 2026-12-02 (`research/audit/REVIEW-call-proof.md`): the proof stands, with repairs of exposition; the
+repaired text, with the standing lemma, the odd generations at the seam and the phase hypothesis written in, is
+section 7 of that report. The text below is as first written.*
+
 **Theorem.** Let the store wire be an infinite wire B with the stretch `d^k f` on units c + 1 .. c + k + 1, the
 call line (the finite object of `call9.json`) across unit c, and the two cells of the CALL made live at
 generation 0. Then for every k ≥ 1, with V_k and Lf as in section 2.2:

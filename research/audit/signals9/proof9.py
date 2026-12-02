@@ -9,7 +9,8 @@ across unit c, and at generation 0 the two cells of the CALL (seed at line unit 
 even t >= 2k + 34 the whole state is plain wire B carrying exactly k units b two apart, the leading one at unit
 c + 3 - (t - 28)/2, together with the free line Lf(t), which is the line at rest from generation 42.
 
-Proof (the argument is written out in research/audit/REVIEW-signals-9.md, section 2).  Notation: X_k the orbit above;
+Proof (the argument is written out in research/audit/REVIEW-signals-9.md, section 3;
+refereed 2026-12-02, repaired text in research/audit/REVIEW-call-proof.md, section 7).  Notation: X_k the orbit above;
 Lf the orbit of the line alone with the CALL; V_k the orbit of the wire ALONE in which the one cell e1 = (1,2,0) of
 unit c is made live at generation 29; tau = the move by one unit along the wire.
   P1  V_k ends as k pulses for every k: direct for k <= K0 (part D); for k -> k + 1 by push 8's gluing along a seam
