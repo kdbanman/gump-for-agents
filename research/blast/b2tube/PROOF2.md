@@ -51,7 +51,10 @@ adversary empties a half for certain).
 - `gamec.c` + `game18.py`: the same recursion in C (ctypes), for segments up to 21–24 cells: the interior cells
   are summed out along a prefix tree of their (state, count) codes, so each partial sum is computed once for all
   states sharing it; 18 cells take 8–10 s per generation on the loaded machine. **Check:** `python3 game18.py
-  check` equals `game2.py` to 7.8·10⁻¹⁶ (12 cells, tubes (1,1) and (1,0), three densities, six generations).
+  check` equals `game2.py` to 7.8·10⁻¹⁶ (12 cells, tubes (1,1) and (1,0), three densities, six generations); and
+  at the largest size used, `python3 check24.py 3` recomputes one step of the 24-cell girth-one game for a random V
+  at three random states by a direct sum over all 2²⁴ next states and all 32 outside patterns, neighbour counts
+  read from `geom.py`'s ring: largest difference 5.6·10⁻¹⁶ (`data/check24.txt`).
 - `gamecup.c` (`game18.CGameUp`, `game18.certify_S`): the C engine in integer arithmetic with every rounding
   upward (as `gameup.py`): the rigorous version for 18–24-cell games. **Check:** `python3 game18.py checkup`: after
   8 generations its values minus the float ones lie in [0, 8.9·10⁻⁷], the same range as `certify.py`'s. And
@@ -162,7 +165,8 @@ non-negative numbers, at most ~2·10⁵ roundings deep (s₀ = 200 levels of a d
 the relative error is below 3·10⁻¹¹. **And with no floating point at all:** `python3 verifyB2.py exact ε x s₀`
 computes lb_s by the same dynamic programme in Python integers at scale 2⁻⁶⁴ with every product rounded down (each
 value a lower bound by induction, all operations monotone); the four certificates above pass with these bounds
-(`data/verifyB2_exact.txt`; e.g. G′^{(200)}_1 ≥ 0.040348742 at ε = 27/200). `python3 verifyB2.py check` (same file): the dynamic programme equals
+(`data/verifyB2_exact.txt`; e.g. G′^{(200)}_1 ≥ 0.040348742 at ε = 27/200). (With s₀ = 400, ε = 0.1355 still
+certifies, with x = 1.95; 0.136 does not.) `python3 verifyB2.py check` (same file): the dynamic programme equals
 `verifyBstar.py`'s brute-force subset sums to 4·10⁻¹⁸; G′^{(s)} is non-decreasing in s (s < 60); and (∗) holds
 to 12 digits at ε = 0.12, y = 1.5 and 2.5, s = 5, 20, 59. **[computed]** The recursion G′ itself converges at ε = 0.135
 (G′^{(s)}_1 = 0.04032, 0.04035, 0.04035 at s = 100, 200, 400) and diverges at 0.1375 (G′^{(400)}_1 overflows):
