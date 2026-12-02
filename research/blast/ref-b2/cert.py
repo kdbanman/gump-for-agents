@@ -4,6 +4,7 @@ Theorems 1, 2 and Corollary 7.
 
   cert.py      prints each check and PASS/FAIL
 """
+import sys
 from fractions import Fraction as Fr
 import math
 
@@ -83,5 +84,40 @@ def main():
     print('PASS' if ok else 'FAIL')
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and len(sys.argv) == 1:
     main()
+
+
+def certificate_range():
+    """F-R1: a certificate exists iff eps <= u(1-u)/(1+u^2) for some u in (0,1); max at u = sqrt2 - 1.
+    Cross-check by bisection on a float grid of (z, f)."""
+    import numpy as np
+    g = lambda u: u * (1 - u) / (1 + u * u)
+    u0 = math.sqrt(2) - 1
+    print(f'analytic: max_u u(1-u)/(1+u^2) = {g(u0):.7f} at u = {u0:.6f}; (sqrt2-1)/2 = {(math.sqrt(2) - 1) / 2:.7f}')
+
+    def ok(e, z, f):
+        u = e * z
+        if u >= 1:
+            return False
+        k = u ** 3 / (z * z * (1 - u))
+        return k * f < 1 and u / (1 - u) + f / (z * z * (1 - u) ** 2 * (1 - k * f)) <= f
+
+    def exists(e):
+        for z in np.linspace(1.0001, 1 / e - 1e-6, 3000):
+            for f in np.linspace(0.01, 60, 1500):
+                if ok(e, z, f):
+                    return True
+        return False
+    lo, hi = 0.2, 0.21
+    for _ in range(14):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if exists(mid) else (lo, mid)
+    print(f'grid bisection: last certified eps = {lo:.7f}')
+    for e in (0.1, 0.2):
+        us = (1 + math.sqrt(1 - 4 * e * (1 + e))) / (2 * (1 + e))
+        print(f'best rate at eps={e}: u* = {us:.5f}, ln z* = {math.log(us / e):.4f}')
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'range':
+    certificate_range()
