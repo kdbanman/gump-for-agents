@@ -21,14 +21,24 @@ The PI's test: is a tube's price per unit length the Cramér–Lundberg root κ*
    `ruin.py fast`/`plain` (`FastSkin`, cell-major numpy), bit-exact against `reference/oracle.py` with every step
    lifted with its coins, 1000 generations × 3 lanes on (2,2),(0,10) and (4,0),(0,6), negative controls fail
    (`data_ruin_validate.txt`; the predecessor's `skin.py validate` re-run too).
-   - Surrogate tube (1,1) [measured, splitting, 11 replications]: slope of −ln ψ over x = 8…20 units = 0.665 ± 0.022
-     per unit (0.630 ± 0.029 from ln of the mean ψ); over 4…25: 0.668 ± 0.013; lifetime slope 0.674 at D = 14→16,
-     cloned κ* 0.72 ± 0.03. `python3 ruinsum.py 3 8 20 ../../scratch/blast/b2drift/s2/ruin_d11_*.txt`.
-   - Gump: splitting collapses to one ancestor by level 4–8 (ffsw's obstruction); not usable. Plain counting
-     (`run_plain.sh`, 20000 free fronts × 140 generations a run; `python3 compound.py 3 3 …/plain12_*.txt`), two runs:
-     local slope of −ln ψ per cell 0.266, 0.235, 0.197, 0.201, 0.189, 0.179 ± 0.024 over 3-unit windows from 6–18 to
-     36–48 cells, i.e. FALLING below the tube price 0.2018 [interim; ten more runs queued]. Profile behind the free
-     front: the face 2–3 units behind it is over-full (0.56, 0.54 against 0.515), relaxing by 5 units.
+   - Surrogate [measured, splitting; SWEEP.md §7.3]: tube (1,1), 11 replications: slope of −ln ψ over x = 8…20 =
+     0.665 ± 0.022 per unit (lifetime slope 0.674 at D = 14→16; cloned κ* 0.72 ± 0.03); tube (2,0), 8 replications:
+     1.564 ± 0.046 over x = 6…16 (lifetime slopes 1.51–1.60; cloned 1.6 ± 0.1). The front's exponent IS the tube's
+     price on the surrogate, three estimators agreeing, nothing fitted. `python3 ruinsum.py 3 8 20 …/ruin_d11_*.txt`,
+     `python3 ruinsum.py 6 6 16 …/ruin_d20_*.txt` (data: `data_ruin_dice.txt`).
+   - Gump, splitting: collapses to one ancestor by level 4–8 (ffsw's obstruction); not usable
+     (`data_ruin_gump_split.txt`). R1–R4, R6 not scorable as posed.
+   - Gump, plain counting [measured, interim: five runs of 20000 free fronts × 140 generations; `run_plain.sh A`,
+     `run_plain2.sh`; `python3 compound.py 3 3 ../../scratch/blast/b2drift/s2/plain12_*.txt`]: slope of −ln ψ over
+     x = 3…8 units (18–48 cells) **1.172 ± 0.013 per unit = 0.1953 ± 0.0022 per cell**, local slopes 0.266 (6–18 cells),
+     0.235, 0.196, 0.197, 0.192 ± 0.005 (30–42 cells), 0.193 ± 0.017 (36–48): below the lifetime slope 0.2016–0.2020
+     and the compound κ* 0.2008. Band of two independent fronts: 0.204 ± 0.004 over the same window. A fresh edge of
+     old living tube is pushed back half as often at 1–2 units (0.50 ± 0.02, 0.55 ± 0.04), alike at 3–4.
+     Profile behind the free front: the face 2–3 units behind it is over-full (0.5615, 0.5373 against bulk 0.5154).
+   - Lifetimes (`tubemodel.py`): ten loop² 12 tubes (60–132 cells) fit "flash of the ring + nucleate-and-sweep at a
+     fixed price κ" with χ² 6.1 on 7 at κ = 0.180 (Δχ² = 1: 0.168–0.191), but only because of the card's 120-cell
+     value; without it, or with the CPU code's, every κ from 0.17 to 0.20 fits (χ² 1.7–3.5). Lifetimes alone do not
+     measure the sweep price.
 
 ## Results (first task)
 
