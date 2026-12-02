@@ -238,3 +238,19 @@ estimate far below its mean. Reason: clones are identical on the face for two ge
 chances of going on differ by orders of magnitude (ffsw, Results 1, 5, 6). The pre-registered splitting read-out
 (slope over x = 10 … 20) is therefore not available; forecasts R1–R4 and R6 are not scorable as posed.
 On the surrogate (coins in every cell, clones diverge at once) the same splitting works (§7.4).
+
+### 7.3 The surrogate: the ruin curve agrees with the cloned root and with the lifetimes [measured]
+
+Splitting, M = 5000 trials a level, a = 3 (`run_ruin.sh B`, `run_ruin2.sh`; files `…/s2/ruin_d11_*.txt`,
+`ruin_d20_*.txt`; `python3 ruinsum.py 3 8 20 …/ruin_d11_*.txt`, `python3 ruinsum.py 6 6 16 …/ruin_d20_*.txt`).
+"Mean slope" = mean over replications of the least-squares slope of −ln ψ̂ (error sd/√n); "ln-mean" = slope of the
+log of the replications' mean ψ̂ (unbiased average taken before the log; bootstrap error).
+
+| tube | replications | slope of −ln ψ per unit (window) | ln-mean | cloned κ* (§4) | slope of ln τ, largest sizes |
+|---|---|---|---|---|---|
+| (1,1) | 11 | **0.665 ± 0.022** (x = 8…20); 0.668 ± 0.013 (4…25) | 0.630 ± 0.029 | 0.72 ± 0.03 | 0.694, 0.679, 0.674 (D = 12→16) |
+| (2,0) | RUN20 | RES20 | LM20 | 1.6 ± 0.1 | 1.60, 1.67, 1.58, 1.51 ± 0.03 (D = 3→7) |
+
+On the surrogate, where every cell draws its own coins and clones diverge at once, splitting works (distinct
+ancestors at level 5: about 220 of 5000) and the three estimates of the front's exponent (ruin curve, cloning,
+compound model) agree with the slope of ln τ within their errors, with nothing fitted.
