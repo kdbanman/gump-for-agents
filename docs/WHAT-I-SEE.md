@@ -373,7 +373,9 @@ that coins are too thick or too thin. It is that they take no notice of the face
 face over layers that follow it dies sooner than a face over layers that ignore it. The same
 rebuild took something back. "Two or three layers thick" is right at 63 cells and less right as
 the face grows: keep four real layers under every face, put coins below, and the life is longer
-by 0.3 percent at 45 cells, 2 percent at 63 and 6 percent at 84. How many layers a large face
+by 0.3 percent at 45 cells, 2 percent at 63 and 5 percent at 84. (At 84 cells a fifth layer
+brings that under 2 percent and a sixth to nothing I can measure; my first figure for those was
+too high, partly from a control run that read low by chance.) How many layers a large face
 needs is open, and so the other session's hope of one small chain for each face does not hold
 as it was first worded.
 

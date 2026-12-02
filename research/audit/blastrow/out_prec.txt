@@ -1,0 +1,13 @@
+# L  rho      ln tau (float)        ln tau (60-digit decimal)   difference
+  3  0.9283   18.097143438037   18.097143438037   8.88e-14   (52 decimal iterations)
+  3  0.9655   24.909925115101   24.909925115101   1.63e-13   (35 decimal iterations)
+  3  0.7      4.703820785559   4.703820785559   4.53e-14   (177 decimal iterations)
+  4  0.9283   23.162963274725   23.162963274725   9.24e-14   (55 decimal iterations)
+  4  0.9655   32.116736048791   32.116736048791   1.71e-13   (37 decimal iterations)
+  4  0.7      5.136695966621   5.136695966621   1.02e-13   (271 decimal iterations)
+  5  0.9283   28.456871144942   28.456871144942   1.14e-13   (57 decimal iterations)
+  5  0.9655   39.760936233861   39.760936233862   2.13e-13   (39 decimal iterations)
+  5  0.7      5.549937027917   5.549937027917   1.14e-13   (367 decimal iterations)
+  6  0.9283   33.622507544374   33.622507544374   1.21e-13   (60 decimal iterations)
+  6  0.9655   47.121034078134   47.121034078134   2.34e-13   (41 decimal iterations)
+  6  0.7      5.918521292533   5.918521292533   2.00e-13   (481 decimal iterations)

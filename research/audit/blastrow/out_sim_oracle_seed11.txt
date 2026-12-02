@@ -1,0 +1,1 @@
+line L=5 rho=(0.7,0.7) on the oracle's torus H=10: 3000 deaths in 788014 oracle generations; mean lifetime from the full line 262.67 +- 4.80 (s.e.); exact E_full T = 264.05; z = -0.29;  exact tau (quasi-stationary) = 257.22

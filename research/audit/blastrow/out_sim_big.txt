@@ -1,0 +1,6 @@
+L=16 eps=0.2: line (gump's coins, rho1 = rho2 = 0.92832): 20000 replicas x 1000 generations from the full ring: deaths 0 (Theorem 1 / Proposition 2 allow at most 42.9 in expectation); smallest population seen 14
+L=16 eps=0.2: percolation chain (open w.p. 0.80): 20000 replicas x 1000 generations from the full ring: deaths 0 (Theorem 1 / Proposition 2 allow at most 42.9 in expectation); smallest population seen 2
+
+real	0m8.049s
+user	0m8.058s
+sys	0m0.036s

@@ -1,0 +1,4 @@
+(a) eps=3/20, z=2, f=50: certificate valid: True (kappa f = 0.4821, Psi(f) = 49.6897 <= 50); delta_1(L=3) = 0.3525, delta_1(L=4) = 0.2333, delta_1(L=5) = 0.1456  (Theorem 1' needs <= 1/4)
+(b) 1 - 2 rho^3 + rho^5 = 1/25 at rho = 0.964652; values at 0.9646, 0.9647: 0.040066, 0.039940
+(d) Proposition 6: alpha_- = min(P(b=0),P(b=3)), alpha_+ = 1 - alpha_- on a 199 x 199 grid of densities; max 7 alpha_-(1 - alpha_+^6) = 0.482304
+(c, corrected columns) inside the hypothesis (80 rows, L = 3..12): ln tau / upper between 0.463 and 0.900; ln tau - lower between 17.82 and 132.80; lower / ln tau between 0.011 and 0.248

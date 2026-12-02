@@ -4615,6 +4615,9 @@ What it means for the picture: a face's death is still decided almost entirely i
 layers leave +0.17 to +0.46 in ln τ, four leave +0.003 to +0.06), but the depth that matters grows with the face, and the larger hull
 is not quite deaf to its centre. The owner's journal note "The isolation" is touched by this: at 63 cells six
 central coins change nothing; at 84 cells they seem to.
+*Corrected later the same day (entry "the 84-cell rows on two programs and four controls"): at 84 cells six central
+coins change nothing measurable either; the 3 to 4% at five and six layers came from a control that read low by chance
+and from two rows that a second program reads lower.*
 
 Reproduce: `sh research/audit/blastskin/run.sh check`; a headline pair, 3.5 minutes each on one core:
 `C=research/scratch/audit_skin/chk.txt; ROWS=$C sh research/audit/blastskin/run.sh row B11_d4 11 4 4 21204 24000000 --key orbit; ROWS=$C sh research/audit/blastskin/run.sh row B11_d5 11 5 5 21205 24000000 --key orbit; python3 research/audit/blastskin/collect.py $C`.
@@ -4688,4 +4691,127 @@ $S/sf $S/slab_4_0_4.bin life 23 1000 100000000 60 0.4 16; $S/sf $S/prism_9_5.bin
 $S/sf $S/slab_5_0_4.bin life 29 1000 100000000 500 0.4 16`
 (read `lt_t3`, `lt_k`, `sealed_before_death_no_wall`, `walls`; the slab vessels are written by
 `python3 research/audit/blaststrips/vessel.py slab 4 0 4` and `… slab 5 0 4`).
+
+## 2026-12-02: the other session's row-lifetime theorems, refereed from outside: the mathematics stands; it is a one-row chain over coins at densities gump never has
+
+The first outside review of that session's results of 2026-12-02 (its branch was merged as it stands earlier today;
+`research/blast/b2free/PROOF.md`). Referee: a subagent of the lead with its own code from `docs/AUTOMATON.md` and
+`reference/oracle.py`, who read the proof and listed its gaps before opening the session's own referee's report.
+Report: `research/audit/REVIEW-blast-rowproof.md`; code and outputs: `research/audit/blastrow/`.
+
+**The object** [proved by the referee; checked against the oracle]. A ring of L cells of one orientation along a
+line of a {111} layer; the three cells beneath each cell are redrawn every generation as independent coins of
+densities ρ1, ρ1, ρ2; every other cell is dead. Gump's rule then reads X′(j) = 1{X(j−1) + X(j) + X(j+1) + b_j ≥ 4},
+b_j the number of the cell's three coins that are alive, and τ is the mean lifetime from the quasi-stationary law.
+On the lattice periodic under (0, 2L, −2L) the line exists for every L ≥ 3; in the oracle's torus of side 2L it
+exists for every L except 4. `oracle.step` agrees with the closed form in 1,500 random generations each at L = 3, 5,
+6, 7, 8, 11, and the whole transition kernel through `oracle.step` equals it at L = 3 and 5.
+
+**Theorem 1 stands** [proved; re-derived line by line by two referees, one outside the session]. If ρ1²ρ2 ≥ 4/5 then
+L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ ≤ L·ln(1/β) for every L ≥ 3, with q = ρ1²ρ2, ε = 1 − q,
+β = (1 − ρ1)²(1 − ρ2). No step is wrong; one detail is supplied (the wrap-around on the ring in Lemma 2 (b)). The
+counting lemmas were tested on every trajectory for 36 pairs (L, t) up to L = 16. Against exact chains: 140 grid
+rows for L = 3 to 12 and 18,000 random points for L = 3 to 8, at, inside and just outside the hypothesis, with no
+violation.
+
+| L | ρ1 | ρ2 | lower bound | exact ln τ (referee) | exact ln τ (the lead) | upper bound |
+|---|---|---|---|---|---|---|
+| 3 | 0.92832 | 0.92832 | 0.274 | 18.099 | 18.100 | 23.720 |
+| 8 | 0.92832 | 0.92832 | 2.787 | 44.070 | 44.071 | 63.252 |
+| 8 | 0.90 | 0.98765 | 2.787 | 47.152 | 47.151 | 71.997 |
+| 8 | 0.96549 | 0.96549 | 8.988 | 62.105 | 62.106 | 80.796 |
+| 8 | 0.92443 | 0.92443 | 2.347 | 42.748 | 42.747 | 61.986 |
+| 12 | 0.44 | 0.42 | −15.273 | 0.423 | 0.423 | 20.452 |
+
+The lead's column is its own check: a short program that shares nothing with the referee's
+(`research/audit/blastrow/lead_exact.py`; the differences in the last digit are the rounding of the densities). The
+lower bound is far from sharp (2.8 against 44 at the edge of the hypothesis), which the theorem does not claim to be.
+
+**The other statements** [the referee's verdicts]. Theorem 1′ (sharper rates by certificates) stands as stated in
+the proof's section 5; its summary omits the hypothesis δ₁ ≤ 1/4 and rounds three rates up (one above what the
+method can give, 4.585 for a supremum of 4.584963). Theorem 2 (a kagome row over shared coins) stands for the
+closed-form chain; **as gump it needs a wall**: the third face of each cube lies in the row's own layer and gump's
+rule gives it birth (six births in one `oracle.step` at L = 12), which the session's first referee missed and its
+Lean referee found. Corollary 7 and Proposition 6 stand as mathematics; Corollary 7 is applied to nothing.
+
+**Scope** [measured, the densities; the rest is reading]. The hypothesis needs ρ1²ρ2 ≥ 0.8, a density of 0.93 or
+more under the row. Gump's layers run at 0.41 to 0.43, where ρ1²ρ2 is 0.07 to 0.08 and this same chain dies in about
+one generation at every length (exact ln τ 0.34 to 0.42, flat in L). The coins are independent in space and time and
+the row does not act back on them; the vessel is one row. So this is a correct Peierls argument for a relative of
+gump with coins in place of the cells beneath, in the same family as the tape theorem of 2026-11-15, and it says
+nothing about gump's faces. The session says as much in its own section 7.
+
+**The Lean statement** [read, not built]. `lntau_paper` (`research/blast/lean/mathlib/GumpMath/RowLifeSharp.lean`)
+states the same theorem for `Gump.step` on the periodic lattice, with one more hypothesis: ρ1 and ρ2 rational, so
+the proof's own example (4/5)^(1/3) is not an instance of it. No `sorry`, `axiom`, `native_decide` or `admit` in
+the 18 files or the 14 modules they import (grep). That it builds is the session's claim (CLAIMS LN1).
+
+**Not checked**: the Lean build and the proofs inside the Lean files; Corollary 7 numerically; exact chains beyond
+L = 12; the full kernel through the oracle beyond L = 3 and 5; the session's remarks on a threshold between 0.66 and
+0.70, which its own referee calls a conjecture.
+
+Reproduce: `python3 research/audit/blastrow/lead_exact.py` (20 s: the lead's column); the referee's commands are
+in section 5 of its report, run from `research/audit/blastrow/` (`python3 chain.py …`, `python3 geom.py exist 14`).
+
+## 2026-12-02: the 84-cell rows on two programs and four controls: four real layers leave 5%, a fifth perhaps 1 to 2%, a sixth nothing; the earlier 3 to 4% is withdrawn
+
+The outside rebuild of the other session's skin (entry above) found, on one program (`sk`), that at 84 cells four real
+layers under every face leave +0.056 ± 0.011 in ln τ and that a fifth and a sixth layer still leave +0.037 and +0.029.
+That part was graded B− and owed a second program. It has now been run three ways.
+
+1. A subagent ran **the other session's own chain** (`research/blast/density/nzd.c`, unmodified,
+   `NZD_FULL=1 nzd 13 brute SEED GENS 0 d d BIAS`: d real layers under every face, a fresh coin in every deeper cell,
+   eight faces counted) on new seeds, after checking that with the coins off it equals `reference/oracle.py` on every
+   cell at R = 13 for 1,200 generations, that the coin region has 114, 36 and 6 cells for d = 4, 5, 6, and that its
+   63-cell rows agree with the reviewer's (`research/audit/REVIEW-skin-84.md`).
+2. The lead recomputed that table from the raw rows, re-ran the validation (`ALL OK`), and **extended the nzd rows on
+   other seeds**: d = 5, d = 6 and, above all, the plain rule as the control on the same chunking (36,254 deaths).
+3. The lead then ran **the reviewer's program on the plain rule** with eight more seeds (25,573 deaths).
+
+ln τ at 84 cells, deaths in brackets [measured; `python3 research/audit/blastskin84/pool.py`]:
+
+| row | nzd, the subagent | nzd, the lead | nzd, all | sk, the review | sk, with the lead's rows |
+|---|---|---|---|---|---|
+| gump | 18.1305 ± 0.0123 (6,570) | 18.1570 ± 0.0053 (36,254) | 18.1530 ± 0.0048 (42,824) | 18.1315 ± 0.0101 (9,845) | 18.1505 ± 0.0053 (35,418) |
+| d = 4 | 18.1975 ± 0.0128 (6,144) | | 18.1975 ± 0.0128 | 18.1949 ± 0.0104 (9,240) | |
+| d = 5 | 18.1553 ± 0.0079 (16,023) | 18.1624 ± 0.0082 (14,848) | 18.1587 ± 0.0057 (30,871) | 18.1757 ± 0.0103 (9,419) | |
+| d = 6 | 18.1486 ± 0.0074 (18,280) | 18.1444 ± 0.0076 (17,278) | 18.1466 ± 0.0053 (35,558) | 18.1677 ± 0.0103 (9,495) | |
+
+- **The review's control was low by chance** [measured]. Its four seeds gave 18.131 ± 0.010; the lead's eight read
+  18.158 ± 0.006; the twelve agree with one another (χ² 8.7 on 11). The subagent's six nzd chunks happened to read low
+  as well (18.1305), which is why its control looked confirmed. Gump's lifetime at 84 cells from four programs is now
+  **18.1471 ± 0.0028** (`sk` 18.1505 ± 0.0053, `nb.c` 18.137 ± 0.009, the lead's `fd.c` 18.141 ± 0.005, `nzd`
+  18.1530 ± 0.0048; χ² 4.7 on 3). It replaces the review's anchor of 18.1386 ± 0.0040.
+- With all four controls and both programs' rows pooled, four real layers leave +0.049 ± 0.009 at 84 cells, five +0.016 ± 0.006 and six +0.004 ± 0.006.
+- **Four layers: stands** (5.7 errors; by each program's own control +0.044 ± 0.012 and +0.045 ± 0.014). What four
+  layers leave still grows with the face: 0.3%, 2%, 5% at 45, 63, 84 cells.
+- **Five layers: an indication, 2.7 errors.** By own controls `sk` reads +0.025 ± 0.012 and `nzd` +0.006 ± 0.008.
+- **Six layers: nothing.** The six central coins change no face's life measurably at 84 cells, as at 63.
+- **Withdrawn**: "+0.037 ± 0.011 at d = 5 and +0.029 ± 0.011 at d = 6, 4.0 errors pooled". A quarter to a third of each
+  figure was the low control; the rest is that the second program's rows read lower than the first's.
+- The two programs against each other over the four rows: χ² 5.6 on 4. Their coin rows differ by 1.4 and 1.8 errors at
+  d = 5 and 6 (`nzd` lower), so by own controls the excess at five and six layers together is +0.021 ± 0.009 on `sk`
+  and −0.001 ± 0.006 on `nzd`, two errors apart. Not a contradiction, and not a sign that the question is closed at
+  the half-percent level.
+- The review's three-layer row at 84 cells, against the new control: +0.452 ± 0.027 (one program).
+
+What it means. The depth a face needs does grow with the face, but slowly: five layers are enough at 63 cells
+(+0.0033 ± 0.0036), and at 84 cells five leave 2% at most and six are enough to within 1%. The larger hull is as deaf
+to its centre as the smaller one. This answers the owner's journal note "The isolation" as far as 84 cells.
+
+What it teaches about method: a difference of 0.03 in ln τ cannot rest on a control of 10⁴ deaths (± 0.01). The
+interim figure "about 2% at five and six layers" (given to the owner and posted to the other session at 13:54 UTC) used
+the old anchor and is superseded by the numbers above.
+
+**Not checked**: the coin densities fed to `nzd` are the reviewer's measurement, averaged by depth; chunk lengths
+differ (20 M generations on `nzd`, 60 M on `sk`), though the two controls now agree (+0.003 ± 0.007); three layers at
+84 cells on a second program; faces of 108 cells and more.
+
+Reproduce: `python3 research/audit/blastskin84/pool.py` (1 s, the table from the rows on disk; output kept in
+`pool_out.txt`); `python3 research/audit/blastskin84/validate84.py 1200`; rows by
+`sh research/audit/blastskin84/run.sh chunks …` (the subagent's, in its report),
+`sh research/audit/blastskin84/lead_chunks.sh B13_d5 5 5:0.41552,6:0.41547,7:0.41547,8:0.41552 251001 14 20000000`,
+`… B13_d6 6 0.41532 261001 16 20000000`, `… gump_R13 0 - 273001 17 20000000` and `… 283001 17 …` (9 minutes a chunk),
+and `ROWS=research/audit/blastskin84/rows_sk_lead.txt sh research/audit/blastskin/run.sh row gump_R13 13 0 0 213101 60000000`
+(seeds 213101 to 213104 and 213201 to 213204; 16 minutes a run).
 

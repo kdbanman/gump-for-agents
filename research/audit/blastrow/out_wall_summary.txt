@@ -1,0 +1,10 @@
+L=3 line: max neighbours inside (vessel+coins) of any outside cell: 2; in the vessel layer s=+1: 2
+L=4 line: max neighbours inside (vessel+coins) of any outside cell: 2; in the vessel layer s=+1: 2
+L=4 row: max neighbours inside (vessel+coins) of any outside cell: 4; in the vessel layer s=+1: 4
+L=5 line: max neighbours inside (vessel+coins) of any outside cell: 2; in the vessel layer s=+1: 2
+L=6 line: max neighbours inside (vessel+coins) of any outside cell: 2; in the vessel layer s=+1: 2
+L=6 row: max neighbours inside (vessel+coins) of any outside cell: 4; in the vessel layer s=+1: 4
+L=7 line: max neighbours inside (vessel+coins) of any outside cell: 2; in the vessel layer s=+1: 2
+L=9 line: max neighbours inside (vessel+coins) of any outside cell: 2; in the vessel layer s=+1: 2
+L=16 line: max neighbours inside (vessel+coins) of any outside cell: 2; in the vessel layer s=+1: 2
+L=16 row: max neighbours inside (vessel+coins) of any outside cell: 4; in the vessel layer s=+1: 4

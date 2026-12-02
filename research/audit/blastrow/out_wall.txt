@@ -1,0 +1,36 @@
+line L=8: cells outside (vessel + coins), by layer s (vessel layer is s=1): max number of neighbours inside the set
+    s=+5:   8 cells, max 1, cells with >= 4 (can be born): 0
+    s=+3:  16 cells, max 2, cells with >= 4 (can be born): 0
+    s=+1:  32 cells, max 2, cells with >= 4 (can be born): 0
+    s=-1:  48 cells, max 2, cells with >= 4 (can be born): 0
+    s=-3:  40 cells, max 2, cells with >= 4 (can be born): 0
+    s=-5:  32 cells, max 1, cells with >= 4 (can be born): 0
+    s=-7:   8 cells, max 1, cells with >= 4 (can be born): 0
+    oracle.step (torus H=16) from 'vessel full, all coins alive': 0 cells born outside the set, of which in the vessel's layer (s = 1 mod H): 0
+row L=8: cells outside (vessel + coins), by layer s (vessel layer is s=1): max number of neighbours inside the set
+    s=+5:   8 cells, max 1, cells with >= 4 (can be born): 0
+    s=+3:  24 cells, max 2, cells with >= 4 (can be born): 0
+    s=+1:  24 cells, max 4, cells with >= 4 (can be born): 4   <-- in the vessel's own layer: the model needs a WALL here
+    s=-1:  20 cells, max 3, cells with >= 4 (can be born): 0
+    s=-3:  24 cells, max 4, cells with >= 4 (can be born): 4
+    s=-5:  16 cells, max 2, cells with >= 4 (can be born): 0
+    s=-7:   8 cells, max 1, cells with >= 4 (can be born): 0
+    oracle.step (torus H=8) from 'vessel full, all coins alive': 8 cells born outside the set, of which in the vessel's layer (s = 1 mod H): 8
+line L=12: cells outside (vessel + coins), by layer s (vessel layer is s=1): max number of neighbours inside the set
+    s=+5:  12 cells, max 1, cells with >= 4 (can be born): 0
+    s=+3:  24 cells, max 2, cells with >= 4 (can be born): 0
+    s=+1:  48 cells, max 2, cells with >= 4 (can be born): 0
+    s=-1:  72 cells, max 2, cells with >= 4 (can be born): 0
+    s=-3:  60 cells, max 2, cells with >= 4 (can be born): 0
+    s=-5:  48 cells, max 1, cells with >= 4 (can be born): 0
+    s=-7:  12 cells, max 1, cells with >= 4 (can be born): 0
+    oracle.step (torus H=24) from 'vessel full, all coins alive': 0 cells born outside the set, of which in the vessel's layer (s = 1 mod H): 0
+row L=12: cells outside (vessel + coins), by layer s (vessel layer is s=1): max number of neighbours inside the set
+    s=+5:  12 cells, max 1, cells with >= 4 (can be born): 0
+    s=+3:  36 cells, max 2, cells with >= 4 (can be born): 0
+    s=+1:  36 cells, max 4, cells with >= 4 (can be born): 6   <-- in the vessel's own layer: the model needs a WALL here
+    s=-1:  30 cells, max 3, cells with >= 4 (can be born): 0
+    s=-3:  36 cells, max 4, cells with >= 4 (can be born): 6
+    s=-5:  24 cells, max 2, cells with >= 4 (can be born): 0
+    s=-7:  12 cells, max 1, cells with >= 4 (can be born): 0
+    oracle.step (torus H=12) from 'vessel full, all coins alive': 12 cells born outside the set, of which in the vessel's layer (s = 1 mod H): 6

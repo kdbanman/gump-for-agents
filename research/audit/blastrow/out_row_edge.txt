@@ -1,0 +1,26 @@
+# row R_L over shared coins at the edge of Theorem 2 (eps~ = 1/5) and just beyond: lower <= ln tau <= upper
+  eps~=1/5 exactly (32/33, 297/320)  eps~=0.2000 hyp=yes L= 4     1.008 <=   25.399 <=   38.503  ok;  max_t P_full(T=t) = 9.32e-12 <= 5.12e-02: True
+  eps~=1/5 exactly (32/33, 297/320)  eps~=0.2000 hyp=yes L= 6     2.050 <=   37.357 <=   57.755  ok;  max_t P_full(T=t) = 5.97e-17 <= 1.02e-02: True
+  eps~=1/5 exactly (32/33, 297/320)  eps~=0.2000 hyp=yes L= 8     3.226 <=   49.091 <=   77.007  ok;  max_t P_full(T=t) = 4.79e-22 <= 1.97e-03: True
+  eps~=1/5 exactly (32/33, 297/320)  eps~=0.2000 hyp=yes L=10     4.509 <=   60.884 <=   96.258  ok;  max_t P_full(T=t) = 3.62e-27 <= 3.67e-04: True
+  eps~=1/5 exactly (32/33, 297/320)  eps~=0.2000 hyp=yes L=12     5.872 <=   72.630 <=  115.510  ok;  max_t P_full(T=t) = 2.86e-32 <= 6.71e-05: True
+  equal, rho=0.964653                eps~=0.2000 hyp=yes L= 4     1.143 <=   26.960 <=   40.111  ok;  max_t P_full(T=t) = 1.96e-12 <= 5.12e-02: True
+  equal, rho=0.964653                eps~=0.2000 hyp=yes L= 6     2.226 <=   39.750 <=   60.166  ok;  max_t P_full(T=t) = 5.45e-18 <= 1.02e-02: True
+  equal, rho=0.964653                eps~=0.2000 hyp=yes L= 8     3.423 <=   52.314 <=   80.221  ok;  max_t P_full(T=t) = 1.91e-23 <= 1.97e-03: True
+  equal, rho=0.964653                eps~=0.2000 hyp=yes L=10     4.717 <=   64.936 <=  100.276  ok;  max_t P_full(T=t) = 6.29e-29 <= 3.67e-04: True
+  equal, rho=0.964653                eps~=0.2000 hyp=yes L=12     6.087 <=   77.510 <=  120.332  ok;  max_t P_full(T=t) = 2.18e-34 <= 6.71e-05: True
+  rho=0.965 (session's row)          eps~=0.1989 hyp=yes L= 4     1.171 <=   27.056 <=   40.229  ok;  max_t P_full(T=t) = 1.78e-12 <= 5.01e-02: True
+  rho=0.965 (session's row)          eps~=0.1989 hyp=yes L= 6     2.266 <=   39.898 <=   60.343  ok;  max_t P_full(T=t) = 4.70e-18 <= 9.91e-03: True
+  rho=0.965 (session's row)          eps~=0.1989 hyp=yes L= 8     3.475 <=   52.512 <=   80.458  ok;  max_t P_full(T=t) = 1.56e-23 <= 1.88e-03: True
+  rho=0.965 (session's row)          eps~=0.1989 hyp=yes L=10     4.781 <=   65.185 <=  100.572  ok;  max_t P_full(T=t) = 4.91e-29 <= 3.47e-04: True
+  rho=0.965 (session's row)          eps~=0.1989 hyp=yes L=12     6.162 <=   77.808 <=  120.687  ok;  max_t P_full(T=t) = 1.62e-34 <= 6.28e-05: True
+  rho=0.96 (outside)                 eps~=0.2142 hyp=no  L= 4     0.796 <=   25.746 <=   38.627  ok;  max_t P_full(T=t) = 6.59e-12 <= 6.74e-02: True
+  rho=0.96 (outside)                 eps~=0.2142 hyp=no  L= 6     1.718 <=   37.885 <=   57.940  ok;  max_t P_full(T=t) = 3.52e-17 <= 1.55e-02: True
+  rho=0.96 (outside)                 eps~=0.2142 hyp=no  L= 8     2.766 <=   49.825 <=   77.253  ok;  max_t P_full(T=t) = 2.30e-22 <= 3.41e-03: True
+  rho=0.96 (outside)                 eps~=0.2142 hyp=no  L=10     3.917 <=   61.812 <=   96.566  ok;  max_t P_full(T=t) = 1.43e-27 <= 7.30e-04: True
+  rho=0.96 (outside)                 eps~=0.2142 hyp=no  L=12     5.145 <=   73.756 <=  115.880  ok;  max_t P_full(T=t) = 9.29e-33 <= 1.53e-04: True
+  gump (0.44,0.42)                   eps~=0.9233 hyp=no  L= 4    -7.566 <=    0.879 <=    6.817  ok;  max_t P_full(T=t) = 2.23e-01 <= 2.33e+01: True
+  gump (0.44,0.42)                   eps~=0.9233 hyp=no  L= 6    -9.808 <=    0.605 <=   10.226  ok;  max_t P_full(T=t) = 2.35e-01 <= 9.91e+01: True
+  gump (0.44,0.42)                   eps~=0.9233 hyp=no  L= 8   -11.786 <=    0.497 <=   13.635  ok;  max_t P_full(T=t) = 2.37e-01 <= 4.05e+02: True
+  gump (0.44,0.42)                   eps~=0.9233 hyp=no  L=10   -13.610 <=    0.495 <=   17.044  ok;  max_t P_full(T=t) = 2.37e-01 <= 1.61e+03: True
+  gump (0.44,0.42)                   eps~=0.9233 hyp=no  L=12   -15.333 <=    0.495 <=   20.452  ok;  max_t P_full(T=t) = 2.29e-01 <= 6.28e+03: True

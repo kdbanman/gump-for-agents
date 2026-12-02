@@ -46,8 +46,9 @@ What speaks to it (the lead, same day):
   other session's skin"; CLAIMS X8 to X11). Why the coins lengthen a life: mostly because they are independent of
   the face above them, not because they are dense (with the density matched, four fifths of the effect remains).
   And the isolation is not quite complete on a bigger face: keep four real layers under every face and replace
-  the rest by coins, and the faces live 0.3%, 2% and 6% longer at 45, 63 and 84 cells; at 84 cells even six real
-  layers seem to leave 3% (one program so far). So the depth that matters grows with the face.
+  the rest by coins, and the faces live 0.3%, 2% and 5% longer at 45, 63 and 84 cells. So the depth that matters grows with the
+  face, but slowly: at 84 cells a fifth layer may still leave 1 to 2% and a sixth leaves nothing measurable (two
+  programs; a first reading of 3% at six layers came partly from a control that read low by chance, and is withdrawn).
 - **Signals as a lens on it.** `research/signals/` (started 2026-11-15): whether anything can carry a signal. In
   the chaos the two numbers above say no usable signal survives a cube or two; the open case is the ordered
   remains (wires, sheets, clocks), where nothing forgets.
