@@ -30,7 +30,11 @@ Referee `ref-four`, 2026-12-02. Program `rf.c` written from `reference/oracle.py
    costs the watched face +0.009 ± 0.004 (theirs +0.014 ± 0.005), the size of layer 4's. At R = 9, 36 of the 42 core
    cells are in layer 3 of some other face [exact]. The README's account of layer 4 (seen through one far link into
    the support, the tip of the cone) is not what carries its cost, and the agent's conjecture "the cost of a coin cell
-   is proportional to the face's answer to that cell" fails at the tip cells by 3.4 σ.
+   is proportional to the face's answer to that cell" fails at the tip cells by 3.4 σ. The same split of `E24`
+   ("layer 4 is seen: read as coins by layer 2 alone it costs +0.027"): the 3 layer-2 cells that the face reads,
+   reading coins at their tips, cost +0.0018 ± 0.0042; the 6 layer-2 cells that NO face cell reads (each is in layer 1
+   of another face) cost +0.0147 ± 0.0042 (difference 2.5 σ, one seed each). What claim 5 calls "layer 4 seen by the
+   face through layer 2's far link" is, at 45 cells, carried by cells the face does not read.
 5. **"In step" is measured and does no work for "three"** [measured]: δ > 0 on every link, reproduced to 1%, the same
    at every depth (readers at depths 2–5: edge-sharing links 0.0100–0.0114, far and corner 0.0071–0.0080), and δ = (0.091–0.103) ×
    Corr(x_q, S) on every link read from depth ≥ 2 (0.095–0.131 from depths 0–1): the ordinary equal-time positive correlation of a cell with the other neighbours
@@ -91,6 +95,8 @@ E13        +0.0950 ± 0.0050  +0.0917 ± 0.0057   -0.43   1.5M 9.9109 ± 0.0053 
 E23        +0.1680 ± 0.0050  +0.1593 ± 0.0059   -1.12   1.5M 9.9786 ± 0.0055  (1 seed)
 only4c                   —  +0.0048 ± 0.0030    +nan   8.0M 9.8240 ± 0.0022  (2 seeds)
 only4r                   —  +0.0123 ± 0.0030    +nan   8.0M 9.8315 ± 0.0022  (2 seeds)
+E24c                     —  +0.0018 ± 0.0042    +nan   3.0M 9.8210 ± 0.0036  (1 seed)
+E24r                     —  +0.0147 ± 0.0042    +nan   3.0M 9.8340 ± 0.0036  (1 seed)
 U3hi                     —  +0.1991 ± 0.0045    +nan   3.0M 10.0183 ± 0.0040  (1 seed)
 
 E24 − A4: mine +0.0254 ± 0.0036 (+7.0 σ from 0); theirs +0.0225 ± 0.004
@@ -101,6 +107,7 @@ U3 − U3del2: mine +0.0649 ± 0.0060 (+10.8 σ from 0); theirs +0.056 ± 0.007
 U3 − U3del64: mine +0.0174 ± 0.0036 (+4.9 σ from 0); theirs +0.005 ± 0.007
 only3 − only4: mine +0.1686 ± 0.0033 (+51.5 σ from 0); theirs +0.174 ± 0.006
 only4c − only4r: mine -0.0075 ± 0.0031 (-2.4 σ from 0); theirs —
+E24c − E24r: mine -0.0129 ± 0.0051 (-2.5 σ from 0); theirs —
 U3hi − U3del64: mine +0.0138 ± 0.0047 (+2.9 σ from 0); theirs —
 U3 − U3hi: mine +0.0036 ± 0.0047 (+0.8 σ from 0); theirs —
 only3 / only4 = 29.4 (1σ range 19.2 .. 61.0); theirs 16 ± 4
@@ -117,8 +124,8 @@ only3 / only4 = 29.4 (1σ range 19.2 .. 61.0); theirs 16 ± 4
    3 and 4 are both one link beyond the support (S3 itself says both arrive at t = 2); per walk they answer alike.
 2. **Claim 2 ("texture is worth nothing") is refuted at 4.9 σ** [measured]. `collect.py`: rows `U3` (3 seeds),
    `U3del64` (3 seeds), `U3hi`. The README's test pooled eleven images against one coin row of ± 0.005.
-3. **Layer 4's coin cost is not its tip** [measured]: `collect.py` rows `only4c`, `only4r`, `only6`, and `E24` split
-   the same way (`E24c`, `E24r`). With 36 of 42 core cells in another face's layer 3
+3. **Layer 4's coin cost is not its tip, and claim 5's "seen through layer 2's far link" is carried by layer-2 cells the
+   face does not read** [measured; exact counts]: `collect.py` rows `only4c`, `only4r`, `only6`, `E24c`, `E24r`. With 36 of 42 core cells in another face's layer 3
    (`python3 -c "import sys; sys.path.insert(0,'research/blast/ref-four'); import fit; c,d,n,k=fit.hull(); print(sum(1 for p in k if min(d[p][1:])==3), len(k))"`),
    the single-layer costs at layers 4–6 (+0.006, +0.000, +0.009 mine) do not isolate the watched face's reading.
 4. **"Near-cancellation" reads a difference between two different perturbations** [measured + arithmetic]:
@@ -218,8 +225,8 @@ the 45-cell hull the tip p + 2·far is a coin of the d = 4 chain for only 3 of t
 | 28 | `U3 − U3del64` > 0 by ≥ 2 σ, three seeds (0.5) | yes (4.9 σ) |
 | 29 | `U3hi` within 2 σ of `U3del64` (0.5) | no (2.9 σ above) |
 | 30 | `U3hi` below `U3` by ≥ 2 σ (0.4) | no (0.8 σ) |
-| 31 | `E24r` > `E24c` (0.6) | pending (row running) |
-| 32 | `E24c` < +0.010 (0.6) | pending (row running) |
+| 31 | `E24r` > `E24c` (0.6) | yes (+0.0147 against +0.0018, 2.5 σ) |
+| 32 | `E24c` < +0.010 (0.6) | yes (+0.0018 ± 0.0042) |
 | 33 | `only6` > 0 by ≥ 2 σ (0.5) | yes, barely (2.05 σ) |
 
 ## Not checked
