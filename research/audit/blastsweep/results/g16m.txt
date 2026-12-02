@@ -1,0 +1,103 @@
+== g16m reviewed protocol: a=3, horizon 60, starts 20..100, window 24-60 cells: 6 files, 373248000 starts, censored 29269, lanes skipped 0, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -3.2261 0.0004   14822693   0.2617 +- 0.0001
+   2   24   -6.2802 0.0022     699097   0.2315 +- 0.0003
+   3   36   -8.7825 0.0082      57252   0.2025 +- 0.0010
+   4   48  -11.1393 0.0253       5423   0.1929 +- 0.0030
+   5   60  -13.4116 0.0752        559   0.1877 +- 0.0072
+   6   72  -15.6434 0.1877         60   0.1676 +- 0.0206
+   7   84  -17.4352 0.4898         10   0.1706 +- 27.8821
+   8   96  -19.7378 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2063 +- 0.0007   U 0.1979 +- 0.0020   C 0.1981 +- 0.0021
+  W slope file by file: mean 0.2062, sd 0.0016, error of the mean 0.0007 (6 files)
+  slope of -ln psi per cell over x = 3..6 (36-72 cells): W 0.1950 +- 0.0020   U 0.1905 +- 0.0048   C 0.1906 +- 0.0051
+  W slope file by file: mean 0.1951, sd 0.0068, error of the mean 0.0028 (6 files)
+== g16m barrier a=1, horizon 100: 6 files, 373173318 starts, censored 22628, lanes skipped 922, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -3.2823 0.0004   14010187   0.2659 +- 0.0001
+   2   24   -6.3825 0.0021     630977   0.2342 +- 0.0003
+   3   36   -8.9042 0.0070      50683   0.2034 +- 0.0009
+   4   48  -11.2633 0.0223       4790   0.1935 +- 0.0028
+   5   60  -13.5493 0.0690        487   0.1893 +- 0.0074
+   6   72  -15.8057 0.1870         51   0.1663 +- 0.0220
+   7   84  -17.5403 0.5186          9   0.1638 +- 27.8834
+   8   96  -19.7376 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2076 +- 0.0006   U 0.1988 +- 0.0018   C 0.1991 +- 0.0019
+  W slope file by file: mean 0.2076, sd 0.0012, error of the mean 0.0005 (6 files)
+== g16m barrier a=2, horizon 100: 6 files, 373173318 starts, censored 27309, lanes skipped 922, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -3.2305 0.0004   14754375   0.2621 +- 0.0001
+   2   24   -6.2895 0.0022     692509   0.2318 +- 0.0003
+   3   36   -8.7944 0.0079      56563   0.2026 +- 0.0010
+   4   48  -11.1525 0.0239       5351   0.1930 +- 0.0031
+   5   60  -13.4276 0.0767        550   0.1878 +- 0.0073
+   6   72  -15.6600 0.1901         59   0.1670 +- 0.0209
+   7   84  -17.4350 0.4898         10   0.1699 +- 27.8828
+   8   96  -19.7376 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2065 +- 0.0007   U 0.1981 +- 0.0020   C 0.1983 +- 0.0021
+  W slope file by file: mean 0.2064, sd 0.0015, error of the mean 0.0006 (6 files)
+== g16m barrier a=5, horizon 100: 6 files, 373173318 starts, censored 33148, lanes skipped 922, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -3.2253 0.0004   14831884   0.2616 +- 0.0001
+   2   24   -6.2780 0.0022     700531   0.2315 +- 0.0003
+   3   36   -8.7806 0.0084      57350   0.2025 +- 0.0010
+   4   48  -11.1373 0.0256       5433   0.1929 +- 0.0030
+   5   60  -13.4096 0.0748        560   0.1877 +- 0.0071
+   6   72  -15.6432 0.1877         60   0.1677 +- 0.0206
+   7   84  -17.4350 0.4898         10   0.1706 +- 27.8821
+   8   96  -19.7376 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2063 +- 0.0007   U 0.1979 +- 0.0020   C 0.1981 +- 0.0021
+  W slope file by file: mean 0.2063, sd 0.0016, error of the mean 0.0007 (6 files)
+== g16m no barrier: 6 files, 373173318 starts, censored 0, lanes skipped 922, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -3.2253 0.0004   14831998   0.2616 +- 0.0001
+   2   24   -6.2779 0.0022     700551   0.2315 +- 0.0003
+   3   36   -8.7806 0.0084      57352   0.2025 +- 0.0010
+   4   48  -11.1373 0.0256       5433   0.1929 +- 0.0030
+   5   60  -13.4096 0.0748        560   0.1877 +- 0.0071
+   6   72  -15.6432 0.1877         60   0.1677 +- 0.0206
+   7   84  -17.4350 0.4898         10   0.1706 +- 27.8821
+   8   96  -19.7376 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2063 +- 0.0007   U 0.1979 +- 0.0020   C 0.1981 +- 0.0021
+  W slope file by file: mean 0.2063, sd 0.0016, error of the mean 0.0007 (6 files)
+== g16m a=3, ladder starts: 6 files, 113431269 starts, censored 1685, lanes skipped 922, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -2.3718 0.0004   10584715   0.2267 +- 0.0001
+   2   24   -5.4408 0.0022     491826   0.2361 +- 0.0003
+   3   36   -8.0377 0.0070      36643   0.2074 +- 0.0008
+   4   48  -10.4178 0.0199       3391   0.1951 +- 0.0023
+   5   60  -12.7207 0.0596        339   0.1840 +- 0.0070
+   6   72  -14.8331 0.1809         41   0.1617 +- 0.0203
+   7   84  -16.6008 0.4994          7   0.1547 +- 27.8810
+   8   96  -18.5467 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2132 +- 0.0006   U 0.2018 +- 0.0016   C 0.2022 +- 0.0016
+  W slope file by file: mean 0.2132, sd 0.0013, error of the mean 0.0005 (6 files)
+== g16m a=3, the fresh cut: 6 files, 4608000 starts, censored 40, lanes skipped 0, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -4.8531 0.0052      35960   0.3065 +- 0.0007
+   2   24   -7.3568 0.0164       2941   0.2043 +- 0.0027
+   3   36   -9.7561 0.0638        267   0.2147 +- 0.0114
+   4   48  -12.5101 0.2772         17   
+  slope of -ln psi per cell over x = 2..4 (24-48 cells): W 0.2031 +- 0.0049   U 0.2147 +- 0.0114   C 0.2147 +- 0.0114
+  W slope file by file: mean 0.2021, sd 0.0087, error of the mean 0.0035 (6 files)
+== g16m PAIR: two independent fronts, a=3, starts 20..80: 6 files, 140544000 starts, censored 0, lanes skipped 0, jackknife over 32 groups
+  x cells   ln psi   +-      events   local slope/cell (x-1..x+1)
+   1   12   -3.0796 0.0004    6461807   0.2426 +- 0.0001
+   2   24   -5.8230 0.0020     415848   0.2220 +- 0.0003
+   3   36   -8.4084 0.0073      31339   0.2084 +- 0.0010
+   4   48  -10.8237 0.0234       2800   0.1982 +- 0.0035
+   5   60  -13.1663 0.0844        269   0.1850 +- 0.0098
+   6   72  -15.2645 0.2349         33   0.1661 +- 0.0290
+   7   84  -17.1516 0.7120          5   0.1457 +- 27.8803
+   8   96  -18.7610 669.1888          1   
+  slope of -ln psi per cell over x = 2..5 (24-60 cells): W 0.2130 +- 0.0006   U 0.2037 +- 0.0022   C 0.2040 +- 0.0023
+  W slope file by file: mean 0.2129, sd 0.0013, error of the mean 0.0005 (6 files)
+ONEGEN n 741888000 speed 0.30387 var1 0.27341 var20/20 0.06750
+RETREAT>= 8 1 1.3479e-09
+RETREAT>= 7 5 6.7396e-09
+RETREAT>= 6 32 4.3133e-08
+RETREAT>= 5 337 4.5425e-07
+RETREAT>= 4 3723 5.0183e-06
+RETREAT>= 3 46627 6.2849e-05
+RETREAT>= 2 734050 9.8944e-04
+RETREAT>= 1 21327955 2.8748e-02

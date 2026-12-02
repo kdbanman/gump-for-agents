@@ -1,5 +1,5 @@
 #!/bin/sh
-# validate.sh: sw.c against reference/oracle.py (see validate.py).  Writes validate_out.txt.  About one minute.
+# validate.sh: sw.c against reference/oracle.py (see validate.py).  Writes validate_out.txt.  About three minutes.
 cd "$(dirname "$0")"
 B=../../scratch/audit_sweep/bin; mkdir -p $B
 gcc -O3 -march=native -o $B/sw sw.c || exit 1
@@ -10,6 +10,8 @@ python3 validate.py $B/sw 2 2 20 5 1660 1778 3 10 500 500 12 -1
 python3 validate.py $B/sw 4 0 12 5 1660 1778 3 7 500 500 13 1
 python3 validate.py $B/sw 4 0 12 5 1660 1778 3 7 500 500 14 -1
 python3 validate.py $B/sw 1 3 20 5 1660 1778 12 16 500 500 15 1
+python3 validate.py $B/sw 1 3 40 5 1660 1778 3 30 300 300 17 -1
+python3 validate.py $B/sw 1 3 40 5 1660 1778 3 30 300 300 18 1
 # gump itself (L = 8, no coins), with and without a wall and a cut
 python3 validate.py $B/sw 2 2 20 8 0 0 3 10 500 500 21 1
 python3 validate.py $B/sw 2 2 20 8 0 0 0 20 500 500 22 1

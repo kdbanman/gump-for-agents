@@ -74,6 +74,17 @@ c12L|g12L)  # the long runs counted by pipe.sh
   cat results/hist/${set}_*.pair3 | python3 fit.py 6 8 12 "$set PAIR a=3" | tail -2
   cat results/hist/${set}_*.done | sort | uniq -c
   } > results/$set.txt ;;
+c13|c13m)   # loop^2 13 front; 3 cells a unit; their barrier is 6 units (18 cells)
+  {
+  h a6 front 6 60 20 80 0 | python3 fit.py 3 6 14 "$set reviewed protocol: a=6 units, horizon 60, starts 20..80, window 18-42 cells"
+  h a6 x | python3 fit.py 3 6 16 "$set the same, window 18-48 cells" | tail -2
+  h a6 x | python3 fit.py 3 8 16 "$set the same, window 24-48 cells" | tail -2
+  h a6 x | python3 fit.py 3 10 20 "$set the same, window 30-60 cells" | tail -2
+  h a6 x | python3 fit.py 3 12 22 "$set the same, window 36-66 cells" | tail -2
+  h a0 front 0 60 20 80 0 | python3 fit.py 3 10 20 "$set no barrier, window 30-60 cells" | tail -2
+  h a6ladder front 6 60 20 80 1 | python3 fit.py 3 10 20 "$set a=6, ladder starts, window 30-60 cells" | tail -2
+  [ -s results/hist/$set.onegen ] || $B/an onegen 20 120 $F > results/hist/$set.onegen; head -1 results/hist/$set.onegen
+  } > results/$set.txt ;;
 n12|ng12)   # the nucleus: a fresh band of 3 units; depth = widening before the band has closed
   {
   h nuc3 band 3 60 0 0 5 | python3 fit.py 6 2 6 "$set NUCLEUS: a fresh band of 3 units in a ring, widening before it closes"

@@ -752,6 +752,8 @@ x7 = hv("x7"); assert [r[7] for r in dep[::-1]] == x7[0:9:2] + [x7[9]] and [r[8]
 assert all(abs((r[3] - r[1]) - r[5]) < 0.0015 for r in dep)   # the difference column is nb minus nz
 out["beneath"] = {"depth": sorted(dep), "layers": hv("layers"), "setup": hv("setup"), "agree": hv("agree"), "iso": hv("iso"), "seven": hv("seven"), "region": hv("region"),
                   "skin4": hv("skin4"), "skin84": hv("skin84"), "chain": hv("chain"), "dens": hv("dens")}   # 2026-12-02: the skin rebuilt (X8, X9, X11)
+out["beneath"].update({"coins": hv("coins"), "score": hv("score"), "warn": hv("warn"), "median": hv("median"), "core": hv("core")})   # 2026-12-02: how a face dies, refereed (FD1 to FD4)
+out["wrap"]["w2"].update({"front18": tv("front18"), "front30": tv("front30"), "frontgap": tv("frontgap")})   # 2026-12-02: the front of an empty band (FS1)
 out["project"]["lean"] = {"tie": N2["lean"]["tie"]["value"]}
 
 # the footer's date: the newest date among the files the data were gathered into (update-<date>*.json); the stamp under it
