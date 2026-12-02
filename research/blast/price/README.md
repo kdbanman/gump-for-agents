@@ -1,6 +1,6 @@
 # research/blast/price: where the hull face's constant comes from (agent `price` 05:48–06:37 UTC; successor 06:38–11:05 UTC, 2026-12-02)
 
-Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (24 blocks, each committed before
+Standing account. Labels **[proved]**, **[measured]**, **[conjectured]**. Forecasts (25 blocks, each committed before
 its numbers) and their scores: `PREDICTIONS.md`, scores also below. Bulk output: `research/scratch/blast/price/`; what
 the analysis needs is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`, `pkr_*.txt`), so
 `fw.py` and `fx.py` run from the repository alone. The successor's sections come first; the predecessor's account
@@ -18,7 +18,7 @@ drift (0.14). The drift on the hull is the rim leaving the thin face (all of it 
 order comes out (frozen forecast); about 40% of the gap (0.0031 of 0.0079) is in the laws at equal size, whose
 ladder prices are equal (a costlier thin face against a cheaper ramp) while the wrapped law loses more to large steps
 (its crash: boom and bust); the rest is in opposite drifts. Over 84 → 108 the three vessels split exactly into fixed
-law + drift as hull 0.2110 + 0.0056, wide wrapped 0.2079 + 0.0005, tube 0.2074 − 0.0058: the laws at equal size set
+law + drift as hull 0.2110 + 0.0056, wide wrapped 0.2079 + 0.0005, tube 0.2070 − 0.0054: the laws at equal size set
 the hull apart, the drifts order all three. Why the laws and drifts differ is not explained beyond the hull's rim.
 
 ## In brief (successor; final, 10:30 UTC)
@@ -134,7 +134,8 @@ the hull apart, the drifts order all three. Why the laws and drifts differ is no
 6. **The tangent estimate is the ladder price with a plateau and a tangent** (0.2245 against the ladder 0.2283 at 84
    cells with λ = 0.59; it misses the finite-step loss and the drift);
    **the sweep price is not in the roots of a tube's law** (at fixed size the tube's law is worth what the wide face's
-   is, 0.2074 against 0.2079), it shows as the living state's pull weakening with the tube's length ("Relations").
+   is, 0.2070 against 0.2079, three and two seeds), it shows as the living state's pull weakening with the tube's
+   length ("Relations").
 7. **The fall's own exponent is a third to a half of the price and the same on hull and wrapped faces** (section
    "The brief's framing").
 
@@ -148,7 +149,7 @@ same kind; `fx.py roots`, `ramp`, `vee`). Hull: `f13` (two seeds, 6,000,000 gene
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | hull 84 | 0.590 | 0.607 | 0.589 | 0.583 | 0.567 | 0.539 | 0.506 | 0.466 | 0.411 | 0.333 | 0.228 | 0.088 | 0.0914 | 0.1244 | 0.2158 | 0.2116 (0.2110, three seeds) | 0.2166 |
 | wrapped 84 | 0.458 | 0.494 | 0.513 | 0.489 | 0.498 | 0.484 | 0.491 | 0.509 | 0.503 | 0.451 | 0.348 | 0.181 | 0.1146 | 0.1028 | 0.2174 | 0.2079 | 0.2087 |
-| tube 84 | 0.459 | 0.493 | 0.506 | 0.516 | 0.513 | 0.518 | 0.516 | 0.502 | 0.462 | 0.399 | 0.308 | 0.167 | 0.1076 | 0.1062 | 0.2138 | 0.2074 | 0.2016 |
+| tube 84 | 0.459 | 0.493 | 0.506 | 0.516 | 0.513 | 0.518 | 0.516 | 0.502 | 0.462 | 0.399 | 0.308 | 0.167 | 0.1076 | 0.1062 | 0.2138 | 0.2074 (0.2070, three seeds) | 0.2016 |
 | hull 63 | 0.554 | 0.590 | 0.584 | 0.578 | 0.566 | 0.534 | 0.499 | 0.463 | 0.411 | 0.332 | 0.223 | 0.078 | 0.0893 | 0.1193 | 0.2086 | 0.2082 | 0.2147 |
 | wrapped 63 | 0.383 | 0.458 | 0.469 | 0.474 | 0.476 | 0.468 | 0.477 | 0.514 | 0.533 | 0.500 | 0.400 | 0.224 | 0.1229 | 0.0945 | 0.2174 | 0.2059 | 0.2087 |
 
@@ -169,7 +170,7 @@ laws pooled over two or three seeds (`fx.py vee o13:11 g84:w63 k84:w63`; anchors
 |---|---|---|---|---|---|
 | hull (three seeds, `o13`) | 18.081 | 23.144 | 0.2110 | +0.0056 | 0.2166 |
 | wide wrapped (1,4),(0,28) | 17.465 | 22.455 | 0.2079 | +0.0005 | 0.2084 |
-| tube (1,12),(0,28) | 17.201 | 22.179 | 0.2074 | −0.0058 | 0.2016 |
+| tube (1,12),(0,28) (three seeds, `r84`) | 17.200 | 22.168 | 0.2070 | −0.0054 | 0.2016 |
 
 The laws at equal size separate the hull from both wrapped vessels (by 0.0031–0.0036); they do not separate the tube
 from the wide face. The drifts separate all three: the hull's law gains with size (the rim leaving the thin face),
@@ -198,13 +199,14 @@ the wide face's barely moves (its thin rows rise, its ramp weakens), the tube's 
   the tube's θ is flat at 0.51–0.52 for 0.10 ≤ x ≤ 0.27 — above the wide wrapped face's 0.47–0.49 (forecast 57,
   "below by 0.04", false) — and falls above (0.455 at x = 0.36 against the wide face's 0.53); its range is not smaller
   than the wide face's (forecast 58 false). Carried at equal density, the tube's law is worth V = 0.2074/0.2099
-  (84→108/108→135; two seeds pooled, `k84`; the seeds alone 0.2111 and 0.2055, forecasts 59 and 80 false) against
+  (84→108/108→135; two seeds pooled, `k84`; the seeds alone 0.2111 and 0.2055, forecasts 59 and 80 false; a third
+  seed 0.2072, three pooled 0.2070/0.2093, forecast 83 true twice) against
   0.2079/0.2106 for the wide (1,4),(0,28) face of the same area (two seeds): the same within the seeds' scatter. The
   fixed law does not separate the tube from the wide face; the lifetimes do (17.3175 against 17.5387; slope 0.2016
   against 0.2087). Two things are left of the sweep: at equal area the tube's ramp (x ≥ 0.3) is the cheaper
   one (Σ_{x≥0.25} θ/A 0.1076 against 0.1146 on the living rows), and rule P with the tube's own living rows and the
   wide 63-cell thin rows gives the tube's discount at 84 cells, Pt84 − Pw84 = −0.194 against gump's −0.221; and the
-  tube's law loses worth with length (drift −0.0058 per cell against the wide face's +0.0005 and the hull's +0.0050;
+  tube's law loses worth with length (drift −0.0054 per cell against the wide face's +0.0005 and the hull's +0.0056;
   table in "The three laws at 84 cells"). So the sweep price, if right, is in how a tube's law changes with its length (bands can start
   anywhere: an entropy the population chain carried at equal density does not hold), not in the roots of one law.
   Rule P on the tube (block 15): Pt84 = 17.056 (−0.262), Pt108 = 21.622 ((1,16),(0,36), 1,500,000 generations of
@@ -236,7 +238,7 @@ ramp's restoring pull also keeps weakening with size (item 5). The handed-over s
 follows them" holds only if "a deep fall" means a first passage to ≤ 5 cells, i.e. includes the failed regrowth
 (and q(5) itself drifts a little: 0.118, 0.109, 0.095 ± 0.008 at 45, 63, 84).
 
-## Scores of blocks 8–20 (successor)
+## Scores of blocks 8–25 (successor)
 
 The predecessor froze blocks 8–9; the successor's blocks 10–20 are in commits 3518698, 3bd7945, dcf843c, 5785532,
 0fb805e, b4de351, 7fb3b6e, 4284b6e, 6901e10, a3b78c1, b9b3f25 (the clock times in their headers run 2–5 minutes
@@ -265,8 +267,9 @@ ahead of the commits; the commits count). Clauses in order; **bold** = the main 
 - Block 22: 80 false (pooled tube 0.2074 below 0.2079), false (second seed 0.2055).
 - Block 23: 81 true (0.2053), true (0.2084 − 0.2056 = 0.0028).
 - Block 24: 82 true (0.2100), true (0.2110 − 0.2079 = 0.0031).
+- Block 25: 83 true (0.2072), true (0.2070 against 0.2079).
 
-Tally of the successor's decided clauses (blocks 10–24): 41 true, 20 false. The forecasts that carry the account
+Tally of the successor's decided clauses (blocks 10–25): 43 true, 20 false. The forecasts that carry the account
 (49, 54, 60, 71) held; those on tubes all failed.
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)

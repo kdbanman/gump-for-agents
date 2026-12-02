@@ -334,3 +334,8 @@ pooled wrapped 0.2079.
 
 83. V of the third tube seed's law (`fx.py vee q84:w63`, 84 → 108) within 0.003 of the two-seed 0.2074: **55%**; the
     three-seed tube V within 0.002 of the wide wrapped 0.2079: **65%**.
+
+## Scores of blocks 8–25
+
+Item by item in `README.md`, section "Scores of blocks 8–25 (successor)". The successor's
+decided clauses (blocks 10–25): 43 true, 20 false; 61 (a 135-cell measurement) unscored.
