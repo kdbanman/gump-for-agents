@@ -213,5 +213,120 @@
     "`ofHull 1 1`: the three cells (1,0,0), (0,1,0), (0,0,1) of the face of the hull of radius 1 over the three cells of the opposite face as coins (the six faces of one cube). 0.4507005050804512386 ≤ λ ≤ …387, 0.5991114581 < ln τ < 0.5991114582. The 9-cell hull face (R = 3, d = 1) reads 15 coins: 2^15 coin patterns for each of 512 states is beyond what the kernel did here; not certified."
    ]
   ]
+ },
+ {
+  "section": "The chain killed at a closed set; the firewall as a killing set; states no coin moves (2026-12-02, successor; mathlib/GumpMath/SkinKill.lean)",
+  "rows": [
+   [
+    "closed_absorbing",
+    "The killing set of the chain for d ≥ 4 ('the face is dead OR the three real layers above the coins are dead') is absorbing, so the chain is a killed chain whose killing time is the first entrance into it.",
+    "Stated for any skin and any killing set given by a Boolean test `kl` that is `ClosedBy` (no coin pattern leads out of it): P(x, y) = 0 from every killed x to every living y, for every bias. `killedBy ρ kl` is the `KilledChain` on the states with kl x = false (Q = P restricted). Closedness of the firewall set itself is `Layered.fw_closed`, `ofHull_fw_closed`, `ofTorus_fw_closed`."
+   ],
+   [
+    "killedBy_death",
+    "The death probability of that chain is the probability of entering the killing set.",
+    "Same, as a sum of P(x, y) over the killed y."
+   ],
+   [
+    "Layered.band_closed",
+    "T3 for the skin: once the three real layers just above the coins are dead they stay dead, whatever the coins show and whatever the face does.",
+    "For every layered skin whose real cells lie above the coins (δ·p > L): `bandDead δ L x` (every real cell with δ·p ≤ L + 6 dead) is preserved by every coin pattern; nothing is assumed about the cells above L + 6. Through `band_sealed` (T3's count)."
+   ],
+   [
+    "Layered.deaf",
+    "Behind a dead band the skin no longer hears the coins.",
+    "Every coin pattern gives the same next state as the all-tails pattern (`next_of_firewall`, restated with `bandDead`). So from then on the whole skin, the face included, evolves deterministically."
+   ],
+   [
+    "Layered.fw_closed",
+    "The killing set 'face dead or band dead' is closed.",
+    "For a layered skin whose first F real cells are exactly those above a level C ≥ L (the face): the union of the two closed sets (`face_closed`, `band_closed`)."
+   ],
+   [
+    "fixed_lambda_one",
+    "A living state that the chain never leaves forces λ = 1.",
+    "For any killed chain: Q(u, u) = 1 at a living u implies that every dominant quasi-stationary law has λ = 1 (`fixed_survival`: P_u(T > t) = 1 for every t). `killedBy_fixed`: in a skin chain, a state that every coin pattern sends to itself has Q(u, u) = 1."
+   ],
+   [
+    "frozen_spec",
+    "A kernel-checkable test that a state is sent to itself by every coin pattern.",
+    "With the tables checked (`tabOK`), `frozenOK`: every real cell keeps its state for every number of heads h, 0 ≤ h ≤ (its number of coin neighbours, with multiplicity), on top of its live real neighbours. This is sufficient (every pattern gives some such h); on a wrapped skin where two neighbours are one coin it asks more than needed."
+   ]
+  ]
+ },
+ {
+  "section": "Three real layers against four: the firewall as a theorem about depth (2026-12-02, successor; mathlib/GumpMath/SkinDepth.lean)",
+  "rows": [
+   [
+    "countP_offsets_dot",
+    "T1 used as a count: the neighbours of a cell lie 1, 2, 6, 2, 1 at Δs = −4, −2, 0, 2, 4.",
+    "For any test f on the layer offset d111·o of the twelve neighbour offsets, the count is f(−4) + 2f(−2) + 6f(0) + 2f(2) + f(4); diagonal (1,1,1) only (the skins are layered along it). `count_layers`: hence the live-neighbour count of a configuration that depends only on the layer."
+   ],
+   [
+    "ofTorus_firewall",
+    "With d ≥ 4, on every wrapped face: once real layers d − 3, d − 2, d − 1 are dead they stay dead whatever the coins and whatever the face does, and the face then evolves by a rule that reads no coin.",
+    "Every H, K, D and every d ≥ 4: the face's cells lie strictly above the band (first clause), and for every x with `bandDead` and every coin pattern ω, `bandDead (next x ω)` and next x ω = next x 0. 'The face evolves by a rule that reads no coin' is stated for the whole skin (all real cells), which is more."
+   ],
+   [
+    "ofHull_firewall",
+    "The same for every hull face.",
+    "Every R and every d ≥ 4, same clauses, level R − 2d."
+   ],
+   [
+    "ofTorus_fw_closed",
+    "The killing set of the firewall chain is closed on every wrapped face.",
+    "Every H, K, D and d ≥ 1 (for d ≤ 3 the band contains the face and 'band dead' is the empty skin)."
+   ],
+   [
+    "ofHull_fw_closed",
+    "The same for every hull face.",
+    "Every R and d ≥ 1."
+   ],
+   [
+    "ofTorus_no_firewall",
+    "With d ≤ 3 there is no such closed set short of the empty skin; for d = 3, a state with every real layer below the face dead from which a coin pattern gives a birth.",
+    "For d = 2, 3, every wrapped face with H, D ≥ 1, and EVERY nonempty set S of real layers strictly below the face (levels 1 − 2j, 1 ≤ j ≤ d − 1): a state x < 2^A with every layer of S dead and a coin pattern ω with a live cell of S in next x ω. The witnesses (all coins heads): if S holds the bottom layer, x = the whole face alive and every other real cell dead (a bottom cell then sees 1 live face cell and 3 heads at d = 3, 2 and 3 at d = 2: a birth); otherwise (d = 3, S = layer 1) x = face and layer 2 alive, layer 1 dead (2 + 2 + 1 = 5). The brief's d = 3 witness is the first case. For d = 1 there is no real layer below the face."
+   ],
+   [
+    "ofHull_no_firewall",
+    "The same for hull faces.",
+    "For every odd R ≥ 9 (the witness cell (R − 4 − 2j, 2, 2) must have all its neighbours at non-negative coordinates, i.e. away from the hull's other faces); R = 5, 7 are not covered."
+   ],
+   [
+    "ofTorus_firewall_iff",
+    "The structural difference between three real layers and four.",
+    "On every wrapped face (H, D ≥ 1) and every d ≥ 1: a nonempty set of real layers strictly below the face whose death is preserved by every coin pattern (`LayersClosed`; whatever the other cells do) exists iff d ≥ 4. Nothing here is about rates: the measured cliff in ln τ between d = 3 and d = 4 is not derived from it (`notes/skin.md`, section 9)."
+   ],
+   [
+    "ofHull_firewall_iff",
+    "The same for hull faces.",
+    "Every odd R ≥ 9."
+   ]
+  ]
+ },
+ {
+  "section": "The firewall chain: certified rate on the thin wrapped face at d = 4, and λ = 1 on hull faces (2026-12-02, successor; SkinKillCert.lean, SkinTorus1014Fw.lean, SkinHullFrozen.lean)",
+  "rows": [
+   [
+    "Data.rateK",
+    "A certificate for the rate of a skin killed at any set, checked in one pass over the coin patterns.",
+    "Like `Data.rate` (SkinChain.lean) for `killedBy` with any test kl: the summand U(y)·2^E + V(y) carries both vectors (rows `Data.rowK`, entries `Data.entK`); requires D^M·wmax < 2^E so that the two sums separate. Conclusions: every quasi-stationary law has λ ≤ Lu/Mu; every dominant one has Ll/Ml ≤ λ ≤ Lu/Mu; P_x(T > t) ≤ (vmax/vmin)(Lu/Mu)^t from every living state."
+   ],
+   [
+    "torus1014Fw_rate",
+    "d = 4 on the thin wrapped face (4,096 states): the certified rate of the chain of item 1 (killed when the face is dead or the band is dead).",
+    "`ofTorus 1 0 1 4`, coins of bias 21/50, killed by `fwKill 3 d111 (1 − 2·4)` (3,577 living states): a dominant quasi-stationary law exists; every dominant law has 0.9287984539159817 ≤ λ ≤ 0.9287984539170896 and 2.6422407461 < ln τ < 2.6422407462 (τ = E_μ T, T = first entrance into the killing set); every quasi-stationary law has λ at most the upper end; P_x(T > t) ≤ 151574119278605159028246 · λ_up^t from every living state (the constant is the ratio of the upper vector's extreme entries, astronomically loose; it proves that the killing set is reached with probability 1 and E_x T < ∞). Twelve digits of λ, not nineteen: the second eigenvalue is 0.92697, so the float eigenvector was not refined further. numpy: λ = 0.928798453916, the same as the chain killed at the face alone (measured, both)."
+   ],
+   [
+    "hull54_fw_lambda_one",
+    "If a still life or an oscillator survives even in the firewall chain (cells in layers 1 to 3 that no coin can change), exhibit it.",
+    "Exhibited: in `ofHull 5 4` the six faces of the cube centred at (0, 0, 4), at the hull's vertex (0, 0, 5) (three cells in the face, three in layer 1, inside the band), are sent to themselves by every coin pattern; the state is living for `fwKill` (face alive, band alive); so every dominant quasi-stationary law of the firewall chain has λ = 1. Only R = 5 is kernel-checked; SAT finds the same cube at R = 7, 9, 11, 13 (`skin_frozen.py`)."
+   ],
+   [
+    "hull75_fw_lambda_one",
+    "The same at depth 5.",
+    "In `ofHull 7 5`: a hexagon ring in the hull's adjacent face −x + y + z = 7 crossing layers 0, 1, 2 (the band at d = 5 is layers 2 to 4). Only R = 7, d = 5 is kernel-checked; SAT finds such states at d = 6 (R = 9) and d = 7 (R = 11) as well (not checked in Lean)."
+   ]
+  ]
  }
 ]
