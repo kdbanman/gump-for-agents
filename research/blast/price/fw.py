@@ -365,7 +365,30 @@ def cmd_save(Rs):
         np.savetxt(os.path.join(DATA, f'H2_{name}.txt'), D['H2'], fmt='%d')
         src = os.path.join(S, f'pk_{name}.txt')
         if os.path.exists(src): open(os.path.join(DATA, f'pk_{name}.txt'), 'w').write(open(src).read())
+        for o in (3, 4):
+            ls = os.path.join(S, f'h{o}_{name}.bin.land')
+            if os.path.exists(ls): open(os.path.join(DATA, f'land_{name}.txt'), 'w').write(open(ls).read())
         print('saved', name)
+
+
+def cmd_ruin(Rs):
+    """The kill as a ruin problem of the population chain: h(p) = P(0 before >= lamA | p) from the measured kernel
+    (a linear system), and the chain's q(k) = sum_p LAND[k][p] h(p) / N[k] against the measured q(k) = N[0] / N[k]
+    (LAND = where first falls to <= k land; this comparison is NOT an identity: it tests that the population alone
+    carries the fate of a fallen face)."""
+    for R in Rs:
+        D = load(R); A = D['A']; lamA = D['lamA']; K = kernel1(D['H2']); nk = D['nk']
+        Kl = K[1:lamA, 1:lamA]; h = np.linalg.solve(np.eye(lamA - 1) - Kl, K[1:lamA, 0]); h = np.concatenate([[1.0], h])
+        name = f'R{R}' if isinstance(R, int) else f'{R[0]}R{R[1:]}'
+        fl = [os.path.join(S, f'h4_{name}.bin.land'), os.path.join(S, f'h3_{name}.bin.land'), os.path.join(DATA, f'land_{name}.txt')]
+        fl = [x for x in fl if os.path.exists(x)]
+        land = [np.array(l.split(), float) for l in open(fl[0])] if fl else None
+        t = {int(r[0]): r[1] for r in theta_rows(D['H2'])}
+        print(f'== {name} A {A} lamA {lamA}:  k   h(k)   -ln h(k)   step   theta(k)   q(k) measured   q(k) chain   ratio')
+        for k in range(1, lamA):
+            if k > 16 and k % 3: continue
+            qm = nk[0] / nk[k] if nk.get(k) else float('nan'); qc = float((land[k] * h[:k + 1]).sum() / land[k].sum()) if land is not None and land[k].sum() > 0 else float('nan')
+            print(f'   {k:3d} {h[k]:10.3e} {-math.log(h[k]):8.4f} {math.log(h[k - 1] / h[k]):7.4f} {t.get(k, float("nan")):8.4f} {qm:12.4e} {qc:12.4e} {qc / qm:7.3f}')
 
 
 def tok(x): return int(x) if x.isdigit() else x
@@ -380,6 +403,7 @@ if __name__ == '__main__':
     elif mode == 'gauss': cmd_gauss(tok(sys.argv[2]), [int(x) for x in sys.argv[3:]])
     elif mode == 'theta': cmd_theta([tok(x) for x in sys.argv[2:]])
     elif mode == 'hybrid': cmd_hybrid(tok(sys.argv[2]), [tok(x) for x in sys.argv[3:]])
+    elif mode == 'ruin': cmd_ruin([tok(x) for x in sys.argv[2:]])
     elif mode == 'save': cmd_save([tok(x) for x in sys.argv[2:]])
     elif mode == 'quasi': cmd_quasi([tok(x) for x in sys.argv[2:]])
     elif mode == 'mv': cmd_mv([tok(x) for x in sys.argv[2:]])

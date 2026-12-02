@@ -11,6 +11,7 @@ Feature sets, each fitted by least squares over the replayed events (R^2 in-samp
          six in-face neighbours dead, the largest dead and live clusters, the number of live clusters, the population
          of the outer row (cells with an in-face neighbour count < 6), and the counts of face cells by (state, number of
          live in-face neighbours 0..6)
+  regions  pops + look + the densities of the face's four sub-triangles (three corners, centre), sorted
 Bootstrap errors of the ln-mean enrichment profile are printed too (deaths: P(D) from the END line).
 """
 import math, random, sys
@@ -48,6 +49,8 @@ for i, (x, y, z) in enumerate(cells):
         j = idx.get((x + o[0], y + o[1], z + o[2]))
         if j is not None: nbr[i].append(j)
 outer = [len(nbr[i]) < 6 for i in range(A)]
+Rf = sum(cells[0])          # the face is x + y + z = R; corner sub-triangle q: coordinate q above R/2; centre: none
+regions = [[i for i in range(A) if cells[i][q] > Rf / 2] for q in range(3)] + [[i for i in range(A) if max(cells[i]) <= Rf / 2]]
 
 def bits(h):
     b = bytes.fromhex(h); return [(b[i >> 3] >> (i & 7)) & 1 for i in range(A)]
@@ -75,7 +78,8 @@ def features(key, k):
     loc = [0] * 14         # face cells by (alive, number of live in-face neighbours 0..6)
     for i in range(A):
         loc[7 * b[i] + sum(b[v] for v in nbr[i])] += 1
-    return base, look, hol + loc
+    reg = sorted(sum(b[i] for i in g) / len(g) for g in regions)     # the four sub-triangles' densities, sorted
+    return base, look, hol + loc, reg
 
 def lstsq(X, y):
     n = len(X[0]); M = [[sum(r[i] * r[j] for r in X) + (1e-9 if i == j else 0) for j in range(n)] for i in range(n)]; v = [sum(r[i] * w for r, w in zip(X, y)) for i in range(n)]
@@ -110,7 +114,8 @@ for k in ks:
     if KR - k + 1 > KR: print(); continue
     y = [math.log((s + 0.5) / (e + 1)) for _, (s, e, _) in rows]
     F = [features(key, k) for key, _ in rows]
-    sets = {'pops': [[1.0] + a for a, b, c in F], 'look': [[1.0] + a + b for a, b, c in F], 'holes': [[1.0] + a + b + c for a, b, c in F]}
+    sets = {'pops': [[1.0] + a for a, b, c, d in F], 'look': [[1.0] + a + b for a, b, c, d in F], 'holes': [[1.0] + a + b + c for a, b, c, d in F],
+            'regions': [[1.0] + a + b + d for a, b, c, d in F]}
     out = []
     for nm, X in sets.items():
         ri, _ = r2(X, y)
