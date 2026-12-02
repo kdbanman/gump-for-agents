@@ -108,9 +108,11 @@ exact):
 
 The 34 are the review's 34, the same in the three rows: no survivor outside its list, none of its list missing. No
 gun has the plain train below it out of step, and none a third moving stream (tested: any pattern that moves a unit
-in two generations). The U row is the review's row number for number; the E, N1 and EE rows agree with the review's
-(taken 260 generations earlier) in the columns that do not move (0, 34, and for N1 and EE "nothing") and the other
-columns have the same sums.
+in two generations). The table is by what is below the gun; the gun region itself is not of period ≤ 12 in 124
+more guns under E (1 each under N1 and EE). The U row is the review's row number for number. The N1 and EE rows
+agree with the review's, taken 260 generations earlier, in "restored", S and "nothing", and the three other columns
+have the review's sums (50 and 70). Under E only 0 and 34 can be compared: the fronts are still passing at
+generation 338 (157 "nothing" there, 281 here).
 
 Under E, 137 guns were not settled at generation 600 (gun region or the units below not of period ≤ 12).
 `python3 sg36.py late $S/5f_39_enum7.json 2400` (4.6 min; train cut at −2,484): **all 137 are periodic on the units
@@ -179,9 +181,9 @@ at random (seed 5), 792 lines: every one a clock of period 4n + 4 (n = 74, 75, 7
   in §4.
 - "left standing, and from then on firing a hole with every rake": true as stated; the onset can be given (by
   generation 141 after an E put on 24 units down the stream at generation 1).
-- "measured (exact orbits on the oracle)": true for the 34 changed guns and for the clock at N = 80 (700
-  generations here; five lengths in the review). The count "34 and no other" rests on steppers checked against the
-  oracle (the review's fast7, and now `tube.py`), not on oracle runs of all 867.
+- "measured (exact orbits on the oracle)": true for the 34 changed guns and for the clock (N = 80 and 96 here,
+  every generation through one period; five lengths in the review). The count "34 and no other" rests on steppers
+  checked against the oracle (the review's fast7, and now `tube.py`), not on oracle runs of all 867.
 
 ## 2. SG41: write, read and call on one store
 
@@ -211,11 +213,12 @@ from the wall; `write`: j = −12..30):
   does not restore (7 of 7).
 - *inside the stretch it tells the stretch*: 10 arrangements with the reader on a unit of the stretch (j ≥ 3): 10
   of 10 read "nothing".
-- *but a call then destroys reader, line and wire*: **true in 7 of the 10; in 3 the line is not destroyed.** With
-  the reader on the last unit before the edge, (k, j) = (5, 4), (6, 5), (7, 6), the state after the CALL has 479,
-  510 and 505 cells, reader and store wire gone, and **all 162 cells of the line present** at generations 400, 402
-  and 800 after the CALL (the rest is not yet periodic at 800, so what finally stands was not seen). The rows are
-  in the review's own committed table; its prose and the ledger row generalise from the oracle scenario (5, 3).
+- *but a call then destroys reader, line and wire*: **true in 7 of the 10; in 3 the line is not destroyed.** At
+  (k, j) = (5, 4), (6, 5), (7, 6), the reader on the last `d` of the stretch, the state after the CALL has 479, 510
+  and 505 cells, reader and store wire gone, and **all 162 cells of the line present** at generations 400, 402 and
+  800 after the CALL (the rest is not yet periodic at 800, so what finally stands was not seen). At (4, 3), the
+  same place for k = 4, the line is destroyed. The three rows are in the review's own committed table ("line ok;
+  reader changed"); its prose and the ledger row generalise from the oracle scenario (5, 3).
 - *13 or more units right of the wall it survives set, add, add, call and answers the same for counts 1, 3 and 0*:
   j = 13..30, 18 of 18: every step leaves the exact word, and the three reads are echo, echo, echo. At j = 3..12
   and −12..−3 the set destroys the reader; at −2..2 reader and line do not stand together. Beyond 30 was not run.
@@ -310,20 +313,19 @@ for the stream, not for a period at the gun's place.
 N = 12 only, placements whose halo touches the halo of units 4..7 (or of units 0..2 and the cap) and of no other
 part of the line, one hole of one cell on one rake, runs judged 1,400 generations after a hole that did not heal
 in 200. The README puts the full list of such placements at some 10⁴ per oscillator and zone; the producer drew 150
-and 100 of them, this audit 216 and 130 more (seeds 11, 21 and 12, 22). Not covered: placements touching two parts of the line, other N,
-other places along the wire, words of holes, two oscillators, oscillators outside the catalogue, and the
-"healed" criterion itself beyond 200 generations (a run that differs for more than 200 generations and then
-heals is classed by its state at 1,400). **"None found" is a statement about these samples; it is not "none
-exists".**
+and 100 of them, this audit 216 and 130 more (seeds 11, 21 and 12, 22). Not covered: placements touching two
+parts of the line, other N, other places along the wire, words of holes, two oscillators, oscillators outside the
+catalogue. **"None found" is a statement about these samples; it is not "none exists".**
 
 ## 4. Wording proposed for the rows
 
-- **SG36.** "Of the 867 guns at C ≤ 39, 34 survive the echo E changed: by generation 141 each stands in another
-  state of period 4 and from then on fires a hole with every rake (the same after N1 and EE; U kills them). No
+- **SG36.** "Of the 867 guns at C ≤ 39, 34 survive the echo E changed: within 140 generations of an E put on 24
+  units down the stream each stands in another state of period 4 and from then on fires a hole with every rake
+  (the same after N1 and EE; U kills them). No
   other gun is left firing anything, and none of the 67 at C ≤ 37 survives. With one of the 34 and an end that
   heals a hole, E alone turns the line into a clock of period 4n + 4, n the units of plain train between end and
   gun (4N − 12 with end 70 at every N tried from 40 to 300; all 599 healing ends at C ≤ 37 at N = 80)."
-  Tag: measured (the 34 changed guns and the clock at N = 80: exact orbits on the oracle; the counts: two steppers,
+  Tag: measured (the 34 changed guns and the clock at N = 80, 96: exact orbits on the oracle; the counts: two steppers,
   each checked against the oracle). Level: A (this audit: own stepper and tests; the list of guns by the review's
   enumerator re-run).
 - **SG41.** Replace "a call then destroys reader, line and wire" by "a call then destroys reader and wire, and in 7
@@ -340,11 +342,11 @@ exists".**
 ## 5. Not checked
 
 - **SG36.** The list of guns by an enumeration of my own (the review's `enum7.py` was re-run; the push's solver and
-  the review's had already agreed on it). The 833 non-survivors further than 76 units below the gun, and under N1
-  and EE likewise. All 867 guns on the oracle itself. Lines with the other 33 guns at N other than 80 and with ends other than 70 at N other than
-  80; ends at C = 39; lines with a gun that is not one of the 34 (the review's "with gun 4: debris"). The review's
-  `where` (E, N1, EE at other places and times; E followed by holes) and the riders of S. Whether anything turns a
-  changed gun back. Why these 34.
+  the review's had already agreed on it). What the 833 other guns leave further than 76 units below the gun. All
+  867 guns on the oracle itself. Lines with the other 33 guns at N other than 80, and with ends other than 70 at N
+  other than 80; ends at C = 39; lines with a gun that is not one of the 34 (the review's "with gun 4: debris").
+  The review's `where` on the line (signals at other places and times, U, E followed by holes) and the riders of
+  S. Whether anything turns a changed gun back. Why these 34.
 - **SG41.** Nothing beyond the review's own arrangements, except the three inside placements followed to 800
   generations. 8b's other 22 placements and its reader b8; readers of wire C; a reader more than 30 units from the
   wall; k above 7. The final fate of the line in the three placements where its cells survive.
