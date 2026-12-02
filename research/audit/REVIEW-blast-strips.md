@@ -202,7 +202,7 @@ theirs pooled; `table.py` sections E, F):
   below the tube and XXT2 below what the 1/L² form through its own first two points gives (0.2054). Their answer is
   that the 4-row strip is "thin" from L = 5 on, so that the first pair is inflated; that reading rests on (6, 5)
   alone. Rebuilt here that row is XX65 (theirs 19.9156 ± 0.0328), so the two pairs differ at L = 5 by XXD5 on two
-  codes. At L = 3 the difference has the other sign (+0.0019 ± 0.0003, 6σ: the deeper row is the dearer one XX73), so
+  codes. At L = 3 the difference has the other sign (+0.0019 ± 0.0003, 6σ: the deeper row is the dearer one), so
   "thin strips die early" is not a rule that holds at every loop.
 - [conjectured] So the table allows a row price for long rimmed rows anywhere from about 0.200 (the thick pair has
   levelled, below the wrapped price) to 0.225 (rows cost the same at every depth and the thin pair's curve is the
@@ -218,14 +218,18 @@ theirs pooled; `table.py` sections E, F):
 2. [conjectured] *Rows cost less the deeper they lie once the loop is long (and more when it is short).* Then there
    is no single price of a rimmed row to compare with 0.2087 or 0.231, and the 4 → 5 pair is not "inflated", only
    shallower. The table cannot tell this from thinness: both say ln τ(4, 5) lies under the line through 5 and 6 rows.
-3. [measured, arithmetic on the anchors] *The strip's width price does not see what the hull's number is made of.*
-   It is a difference at fixed rims, so it is blind to the rim rows and to corners. The hull's own first
-   differences per added cell are 0.2119, 0.2146, 0.2166 for rows of 6, 7, 8 units (63, 84, 108 cells): above the
-   wrapped price already and still rising, where the strip's deep rows sit at 0.200 to 0.212. And in a triangle of
-   side 6 to 8 no cell is more than two rows from a rim and its third shell has side 0 to 2: its second difference is
-   not the price of long interior rows on any reading. The step from "a strip's row price depends on its loop" to
-   "a triangle's rows are 1 to k units long, so its second difference sinks when they pass 5 or 6" treats an open
-   row as a loop of the same length; nothing measured supports or forbids that.
+3. [measured, arithmetic on the anchors; `table.py` section H] *In the hull the average is above the wrapped price
+   too.* The report's algebra makes 0.231 a marginal price that sits above an average still climbing towards 0.2087.
+   The hull's average of that kind, its first difference per added cell, is 0.2010, 0.2120, 0.2146, 0.2166 (± 0.0002 to
+   0.0005) for added rows of 5, 6, 7, 8 units (faces of 45 to 108 cells): past 0.2087 from the row of 6 units on and
+   still climbing. The strip's row price at the same loop: XXH5 at 5 (4 → 5 rows; XXT5 from 5 → 6), XXP6 at 6; the
+   thin pair's law p∞ − b/L² continues XXH678 at 6, 7, 8. [conjectured] If an open row of k units is priced like a
+   loop of k units, which is what the README's own reading of the hull assumes, the strips say as easily that the
+   hull's first differences are row prices on their way to about 0.225 as that 0.231 is on its way down to 0.209:
+   the 135- and 165-cell faces are then XXH135 and XXH165, against 29.229 and 35.811 if the second difference
+   repeats and their 29.20 ± 0.03 and 35.72 ± 0.07. It is not a derivation either way: the width price is a
+   difference at fixed rims, blind to rim rows and corners, and in a triangle of side 6 to 8 no cell is more than
+   two rows from a rim.
 
 **What would separate the readings.**
 - **(6 rows, L = 6), to ± 0.06.** If rows cost the same at every depth it is ln τ(5, 6) + 18 × XXP6v = XXB66; if the
@@ -235,7 +239,8 @@ theirs pooled; `table.py` sections E, F):
   remove it.
 - (7 rows, L = 5), 22.9 to 23.0: whether the curve in w at L = 5 is one low point (4 rows) or goes on; 19
   core-hours for ± 0.03.
-- The 135-cell hull face does not separate them (29.20 against 29.23), as the report says.
+- The hull face of 165 cells: 35.72 ± 0.07 (theirs) against 35.81 to XXH165. The 135-cell face does not separate
+  them (29.20 against 29.23 to XXH135), as the report says.
 
 ## 4. `strips/PREDICTIONS.md` scored against the rows
 
