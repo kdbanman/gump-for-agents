@@ -324,6 +324,7 @@ on an independent reading of the definitions the catalogue laws hold on the orac
     for s in 1 2 3; do python3 -B $L/oracle_states.py $S/soup$s.txt $s 60 $((4+s)) 0.4; done
     python3 -B laws_oracle.py     # under 15 s: the statements at small sizes ("states" needs the three files above)
     (cd $L && python3 -B statements.py --check)
+    python3 -B refs_check.py      # the file:line references of this review are where it says (76, all found)
 
 `run.log` holds the output of the first, second and fourth command as run for this review. The scripts read the
 Lean files from the checkout named in `leanlib.py` (`BLAST_LEAN` overrides it).
