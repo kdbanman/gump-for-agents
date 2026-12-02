@@ -4336,7 +4336,7 @@ the rows (the runs' json files are not in git).
   read 24.550 ± 0.017. The codes agree at 108 cells, so no difference between them grows with the face.
 - **[measured] The price per cell falls gently with length.** Chords: 0.2023 ± 0.0004 (84 to 96 cells), 0.2013 ±
   0.0008 (96 to 108), 0.1974 ± 0.0012 (108 to 120), 0.207 ± 0.005 (120 to 126), 0.189 ± 0.011 (126 to 132); 0.1978
-  ± 0.0025 from 108 to 132. The straight line through 84, 96 and 108 cells is 0.060 ± 0.016, 0.032 ± 0.033 and
+  ± 0.0025 from 108 to 132 (the card's figure; the rows as rounded here give 0.1977). The straight line through 84, 96 and 108 cells is 0.060 ± 0.016, 0.032 ± 0.033 and
   0.107 ± 0.060 above the three long tubes. Nothing sharper than that is supported.
 - **[measured; not understood] Over-dispersion between runs.** χ² of the seeds about their mean: the card 27.9 on
   15 at 120 cells, 21.4 on 8 at 126, 12.0 on 7 at 132; `fr.c` 17.6 on 11 at 120 and 18.7 on 11 at 108; together

@@ -564,6 +564,17 @@ _Last updated 2026-11-14 by the lead._
   results will come to pull request 39 before 11:00 UTC and are to be reviewed after that. **Usage:** this session
   cannot read it; the other session's notes say both windows read 3% at 03:51 UTC, the weekly window resets at
   11:00 UTC 2026-12-02, and that it stops at 95%. After the reset: moderate again, no big pushes.
+  **05:03 UTC 2026-12-02: Version 20 of the overview is published** (same private link; 104 supporting files; 219
+  claims). The site's refresh of 2 December (an Opus agent; `site/collect/REFRESHES.md`, "Refresh of 2026-12-02"):
+  the 120-cell drop is gone from every plate, tile and data file and the final tube rows are drawn (law page,
+  `#wrap`, `#constant`); a new plate `#beneath` (dying page) for coins under a hull face (X4, X5, X7); a "proofs
+  read, not built" note for the Lean files (`#checked`, pointer on `#memory`). The lead looked at the changed
+  plates and ran `bash site/check.sh --quick` and the artifact check: all pass. The record was tidied where the
+  site agent found it stale: CLAIMS WL11 now leads with what stands and keeps the first reading as withdrawn; open
+  problem 9's first statement of the drop is marked withdrawn; the notebook says the 108-to-132 chord 0.1978 is the
+  card's figure (0.1977 from the rounded rows). Not on the site yet: the skin, the density control (reviews
+  running). A fourth agent is running: a referee of the call-law proof (CLAIMS SG38, "proof not refereed";
+  `research/audit/REVIEW-signals-9.md` section 3), due 08:30 UTC, writes `research/audit/REVIEW-call-proof.md`.
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
