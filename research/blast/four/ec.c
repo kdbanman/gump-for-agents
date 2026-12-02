@@ -512,10 +512,10 @@ static void xc_init(void) {
   for (int k = 0; k <= 6; k++) { sprintf(xname[xncls], "S%d", k);
     for (int i = 0; i < n; i++) if (dep0[i] == k && dmo[i] >= DO && xnp < XCMAX) { xpc[xnp] = i; xpq[xnp] = i; xpcl[xnp++] = xncls; }
     xncls++; }
-  xhist = aligned_alloc(64, (size_t)XL * (n + 1) * W * 8); memset(xhist, 0, (size_t)XL * (n + 1) * W * 8);
 }
-static void xc_accum(const u64 *cm) {     /* after observe(); cm = counted lanes (age > T0, so the history is this life's) */
-  xpos = (xpos + 1) % XL; memcpy(xhist + (size_t)xpos * (n + 1) * W, a, (size_t)(n + 1) * W * 8);
+static void hist_init(void) { xhist = aligned_alloc(64, (size_t)XL * (n + 1) * W * 8); memset(xhist, 0, (size_t)XL * (n + 1) * W * 8); }
+static void hist_push(void) { xpos = (xpos + 1) % XL; memcpy(xhist + (size_t)xpos * (n + 1) * W, a, (size_t)(n + 1) * W * 8); }   /* after observe(), every generation */
+static void xc_accum(const u64 *cm) {     /* after hist_push(); cm = counted lanes (age > T0 + XL, so the history is this life's) */
   int cnt = 0; for (int w = 0; w < W; w++) cnt += __builtin_popcountll(cm[w]);
   if (!cnt) return;
   xNn += cnt; const u64 *now = xhist + (size_t)xpos * (n + 1) * W;
@@ -537,7 +537,8 @@ static void xc_report(void) {
 
 /* ---- joint law along a link (NZD_JT=1): for classes of ordered neighbour pairs (c, q) as in NZD_XC (c at depth k,
    q at depth k' and >= DO under the other faces), every 4th generation over the counted hull-generations: the
-   histogram of (x_c, S, x_q), S = the number of live cells among c's OTHER neighbours (all but q), over all counted
+   histogram of (x_c(t), S(t), x_q(t - lag)), lag = 0 .. 4, S = the number of live cells among c's OTHER neighbours (all
+   but q), over all counted
    lanes and over those whose watched face has <= JTLOW live cells. From it
      delta = sum_{x,S} P(x, S) [rho_q - P(x_q = 1 | x, S)] [f(x, S + 1) - f(x, S)],   f = the rule,
    the change of c's chance to be alive next generation when x_q is replaced by an independent coin of q's density:
@@ -545,7 +546,8 @@ static void xc_report(void) {
 #define JTLOW 15
 #define JTC 40
 static int jt_on = 0, jnp = 0, jpc[XCMAX], jpq[XCMAX], jpslot[XCMAX], jpcl[XCMAX], jncls = 0; static char jname[JTC][24];
-static double JT[JTC][2][2][13][2];
+#define JL 5
+static double JT[JTC][2][JL][2][13][2];      /* [class][all, low][lag of q][x_c][S][x_q] */
 static void jt_init(void) {
   for (int k = 0; k <= 5; k++) for (int dk = -2; dk <= 2; dk++) { int kq = k + dk; if (kq < 0 || kq > 7 || jncls >= JTC) continue;
     sprintf(jname[jncls], "%d<-%d", k, kq); int any = 0;
@@ -558,33 +560,34 @@ static void jt_accum(const u64 *cm) {
   for (int l = 0; l < NL; l++) if (pop[l] <= JTLOW) low[l >> 6] |= 1ULL << (l & 63);
   for (int p = 0; p < jnp; p++) { const int *qq = nb + 12 * (size_t)jpc[p]; vec x[12], me, xq;
     for (int t = 0; t < 12; t++) memcpy(&x[t], a + (size_t)qq[t] * W, 64);
-    xq = x[jpslot[p]]; x[jpslot[p]] = (vec){0}; memcpy(&me, a + (size_t)jpc[p] * W, 64);
+    x[jpslot[p]] = (vec){0}; memcpy(&me, a + (size_t)jpc[p] * W, 64); (void)xq;
     vec s0, c0, s1, c1, s2, c2, s3, c3, u, cu, b0, cv, pp, cp, q_, cq, b1, cw, b2, b3;
     FA(s0, c0, x[0], x[1], x[2]); FA(s1, c1, x[3], x[4], x[5]); FA(s2, c2, x[6], x[7], x[8]); FA(s3, c3, x[9], x[10], x[11]);
     FA(u, cu, s0, s1, s2); b0 = u ^ s3; cv = u & s3; FA(pp, cp, c0, c1, c2); FA(q_, cq, c3, cu, cv); b1 = pp ^ q_; cw = pp & q_; FA(b2, b3, cp, cq, cw);
-    u64 B[4][W], M[W], Q[W]; memcpy(B[0], &b0, 64); memcpy(B[1], &b1, 64); memcpy(B[2], &b2, 64); memcpy(B[3], &b3, 64); memcpy(M, &me, 64); memcpy(Q, &xq, 64);
-    double (*T)[2][13][2] = JT[jpcl[p]];
+    u64 B[4][W], M[W]; const u64 *Q[JL]; memcpy(B[0], &b0, 64); memcpy(B[1], &b1, 64); memcpy(B[2], &b2, 64); memcpy(B[3], &b3, 64); memcpy(M, &me, 64);
+    for (int lg = 0; lg < JL; lg++) Q[lg] = xhist + (size_t)((xpos - lg + XL) % XL) * (n + 1) * W + (size_t)jpq[p] * W;     /* q as it was lg generations ago */
+    double (*T)[JL][2][13][2] = JT[jpcl[p]];
     for (int S = 0; S <= 11; S++) for (int w = 0; w < W; w++) { u64 m = cm[w];
       for (int k = 0; k < 4; k++) m &= ((S >> k) & 1) ? B[k][w] : ~B[k][w];
       if (!m) continue;
       for (int xc = 0; xc < 2; xc++) { u64 mc = m & (xc ? M[w] : ~M[w]);
-        for (int xv = 0; xv < 2; xv++) { u64 mq = mc & (xv ? Q[w] : ~Q[w]);
-          T[0][xc][S][xv] += __builtin_popcountll(mq); T[1][xc][S][xv] += __builtin_popcountll(mq & low[w]); } } } }
+        for (int lg = 0; lg < JL; lg++) for (int xv = 0; xv < 2; xv++) { u64 mq = mc & (xv ? Q[lg][w] : ~Q[lg][w]);
+          T[0][lg][xc][S][xv] += __builtin_popcountll(mq); T[1][lg][xc][S][xv] += __builtin_popcountll(mq & low[w]); } } } }
 }
 static void jt_report(void) {
   for (int k = 0; k < jncls; k++) { int np = 0; for (int p = 0; p < jnp; p++) np += jpcl[p] == k;
-    for (int z = 0; z < 2; z++) { double N_ = 0, nq = 0, nc = 0;
-      for (int xc = 0; xc < 2; xc++) for (int S = 0; S <= 11; S++) for (int xv = 0; xv < 2; xv++) { double v = JT[k][z][xc][S][xv]; N_ += v; nq += xv * v; nc += xc * v; }
+    for (int z = 0; z < 2; z++) for (int lg = 0; lg < JL; lg++) { double N_ = 0, nq = 0, nc = 0; double (*J)[13][2] = JT[k][z][lg];
+      for (int xc = 0; xc < 2; xc++) for (int S = 0; S <= 11; S++) for (int xv = 0; xv < 2; xv++) { double v = J[xc][S][xv]; N_ += v; nq += xv * v; nc += xc * v; }
       if (!N_) continue; double rho = nq / N_, part[3] = {0, 0, 0};
       /* part 0: c dead, S = 3 (a live q gives a birth); part 1: c alive, S = 2 (a live q lets it survive); part 2: S = 5 (a live q crowds it out) */
-      part[0] = (rho * (JT[k][z][0][3][0] + JT[k][z][0][3][1]) - JT[k][z][0][3][1]) / N_;
-      part[1] = (rho * (JT[k][z][1][2][0] + JT[k][z][1][2][1]) - JT[k][z][1][2][1]) / N_;
-      part[2] = -(rho * (JT[k][z][0][5][0] + JT[k][z][0][5][1] + JT[k][z][1][5][0] + JT[k][z][1][5][1]) - JT[k][z][0][5][1] - JT[k][z][1][5][1]) / N_;
-      printf("JT %s %s pairs %d samples %.4e dens_c %.5f dens_q %.5f delta %+.6f birth %+.6f survival %+.6f crowd %+.6f | P(q|S) c dead:", jname[k], z ? "low" : "all", np, N_, nc / N_, rho, part[0] + part[1] + part[2], part[0], part[1], part[2]);
-      for (int S = 0; S <= 8; S++) { double t = JT[k][z][0][S][0] + JT[k][z][0][S][1]; printf(" %d:%.4f", S, t ? JT[k][z][0][S][1] / t : -1.0); }
-      printf(" | c alive:"); for (int S = 0; S <= 8; S++) { double t = JT[k][z][1][S][0] + JT[k][z][1][S][1]; printf(" %d:%.4f", S, t ? JT[k][z][1][S][1] / t : -1.0); }
-      printf(" | P(S) dead:"); for (int S = 0; S <= 8; S++) printf(" %d:%.5f", S, (JT[k][z][0][S][0] + JT[k][z][0][S][1]) / N_);
-      printf(" | alive:"); for (int S = 0; S <= 8; S++) printf(" %d:%.5f", S, (JT[k][z][1][S][0] + JT[k][z][1][S][1]) / N_);
+      part[0] = (rho * (J[0][3][0] + J[0][3][1]) - J[0][3][1]) / N_;
+      part[1] = (rho * (J[1][2][0] + J[1][2][1]) - J[1][2][1]) / N_;
+      part[2] = -(rho * (J[0][5][0] + J[0][5][1] + J[1][5][0] + J[1][5][1]) - J[0][5][1] - J[1][5][1]) / N_;
+      printf("JT %s %s lag %d pairs %d samples %.4e dens_c %.5f dens_q %.5f delta %+.6f birth %+.6f survival %+.6f crowd %+.6f | P(q|S) c dead:", jname[k], z ? "low" : "all", lg, np, N_, nc / N_, rho, part[0] + part[1] + part[2], part[0], part[1], part[2]);
+      for (int S = 0; S <= 8; S++) { double t = J[0][S][0] + J[0][S][1]; printf(" %d:%.4f", S, t ? J[0][S][1] / t : -1.0); }
+      printf(" | c alive:"); for (int S = 0; S <= 8; S++) { double t = J[1][S][0] + J[1][S][1]; printf(" %d:%.4f", S, t ? J[1][S][1] / t : -1.0); }
+      printf(" | P(S) dead:"); for (int S = 0; S <= 8; S++) printf(" %d:%.5f", S, (J[0][S][0] + J[0][S][1]) / N_);
+      printf(" | alive:"); for (int S = 0; S <= 8; S++) printf(" %d:%.5f", S, (J[1][S][0] + J[1][S][1]) / N_);
       printf("\n"); } }
 }
 
@@ -683,6 +686,7 @@ int main(int argc, char **argv) {
   if (layers) layer_init();
   if (getenv("NZD_JT")) { jt_on = atoi(getenv("NZD_JT")); if (jt_on) jt_init(); }
   if (getenv("NZD_XC")) { xc_on = atoi(getenv("NZD_XC")); if (xc_on) xc_init(); }
+  if (xc_on || jt_on) hist_init();
   if (getenv("NZD_OLDSTREAM")) oldstream = atoi(getenv("NZD_OLDSTREAM"));
   sm = seed0 * 0x2545F4914F6CDD1DULL + 7; sm2 = stream2_start(seed0);
   static long age[NL]; double E = 0, dw = 0, sp = 0, spp = 0; long Dany = 0, n0 = 0, n0alone = 0, nsettled = 0, maxage = 0;
@@ -698,7 +702,8 @@ int main(int argc, char **argv) {
       u64 cm[W]; for (int w = 0; w < W; w++) cm[w] = 0; for (int l = 0; l < NL; l++) if (g >= T0 && age[l] + 1 > T0) cm[l >> 6] |= 1ULL << (l & 63);
       cond_measure(cm); cell_measure(cm); }
     if (xc_on) { u64 cm[W]; for (int w = 0; w < W; w++) cm[w] = 0; for (int l = 0; l < NL; l++) if (g >= T0 && age[l] + 1 > T0 + XL) cm[l >> 6] |= 1ULL << (l & 63); xc_accum(cm); }
-    if (jt_on && (g & 3) == 0) { u64 cm[W]; for (int w = 0; w < W; w++) cm[w] = 0; for (int l = 0; l < NL; l++) if (g >= T0 && age[l] + 1 > T0) cm[l >> 6] |= 1ULL << (l & 63); jt_accum(cm); }
+    if (xc_on || jt_on) hist_push();
+    if (jt_on && (g & 3) == 0) { u64 cm[W]; for (int w = 0; w < W; w++) cm[w] = 0; for (int l = 0; l < NL; l++) if (g >= T0 && age[l] + 1 > T0 + XL) cm[l >> 6] |= 1ULL << (l & 63); jt_accum(cm); }
     if (dump) { static uint8_t buf[2 * NL]; for (int l = 0; l < NL; l++) { buf[l] = (uint8_t)pop[l]; buf[NL + l] = (uint8_t)((od[l >> 6] >> (l & 63)) & 1); } fwrite(buf, 1, 2 * NL, dump); }
     for (int l = 0; l < NL; l++) {
       age[l]++;

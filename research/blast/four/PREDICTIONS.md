@@ -69,3 +69,15 @@ replaced by an independent coin (`NZD_JT`). Claim: Δ of a set of reads ≈ K(la
     the δ's): within ± 35% of Δ("1-1:3-3") × 6 δ(1←2) / (9 δ(1←3)): **45%**.
 17. In the chain where the core of layer 3 does not hear layer 2 ("3-3:2-2:0:3"), δ(2←3) is between 0.3 and 0.75 of
     gump's: **55%**.
+
+## Block 5 (written 04:58 UTC, before any run of the joint-law diagnostic `NZD_JT`)
+
+Seen: layers 0–2 seeing layers ≥ 3 as they were g generations ago give Δ(g) = +0.285, +0.141, +0.202, +0.191, +0.192
+for g = 1 … 5, coins +0.197. If the "in step" reading of block 4 is right, a stale read costs
+Δ(g) = Δ(coins) × (1 − r_g), r_g = δ_g / δ_0, where δ_g is δ of block 4 computed IN GUMP with x_q(t − g) in place of
+x_q(t) (what a reader of the stale image keeps of the dependence, to first order), averaged over the reads with the
+weights 0.36 (1←3) and 0.64 (2←3) of the rows "1-1:3-3" and "2-2:3-3". The rows say r_1 = −0.45, r_2 = +0.28,
+r_3 = −0.03, r_4 = +0.03.
+
+18. Signs in gump: r_1 < 0 < r_2: **80%**. r_1 in [−0.65, −0.25]: **50%**. r_2 in [+0.13, +0.43]: **50%**.
+    |r_3| and |r_4| both ≤ 0.10: **60%**.
