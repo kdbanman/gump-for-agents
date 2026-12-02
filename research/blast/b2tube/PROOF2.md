@@ -159,7 +159,10 @@ the grid up to ε = 0.135; largest x on a 0.05 grid: 4.40 at 0.10, 3.05 at 0.12,
 scalar part (h_s, g′, the inequality at g′) is exact rational arithmetic with h rounded up to 2⁻⁴⁰; lb_s is
 float64 at a float ε′ ≤ ε (G′ increases with ε), multiplied by 1 − 10⁻⁶: every operation is a sum or product of
 non-negative numbers, at most ~2·10⁵ roundings deep (s₀ = 200 levels of a dynamic programme over ≤ 205 sites), so
-the relative error is below 3·10⁻¹¹. `python3 verifyB2.py check` (same file): the dynamic programme equals
+the relative error is below 3·10⁻¹¹. **And with no floating point at all:** `python3 verifyB2.py exact ε x s₀`
+computes lb_s by the same dynamic programme in Python integers at scale 2⁻⁶⁴ with every product rounded down (each
+value a lower bound by induction, all operations monotone); the four certificates above pass with these bounds
+(`data/verifyB2_exact.txt`; e.g. G′^{(200)}_1 ≥ 0.040348742 at ε = 27/200). `python3 verifyB2.py check` (same file): the dynamic programme equals
 `verifyBstar.py`'s brute-force subset sums to 4·10⁻¹⁸; G′^{(s)} is non-decreasing in s (s < 60); and (∗) holds
 to 12 digits at ε = 0.12, y = 1.5 and 2.5, s = 5, 20, 59. **[computed]** The recursion G′ itself converges at ε = 0.135
 (G′^{(s)}_1 = 0.04032, 0.04035, 0.04035 at s = 100, 200, 400) and diverges at 0.1375 (G′^{(400)}_1 overflows):
@@ -356,8 +359,8 @@ but needs blocks beyond 24 cells too.
   each (u = 12 has two).
 - p_c^{site} ≈ 0.7055 is a numerical literature value, not a rigorous bound; the ceiling statement depends on it.
 - Theorem B*'s checks are on the same small rings as `verifyB.py` (n ≤ 7); Steps 4′–5′ are algebra, checked at
-  three points on series truncated at ℓ ≤ 14. Theorem B** rests on `verifyB2.py` (one program; its float part is
-  bounded by an error estimate, not by interval arithmetic). The referee read §3 (B*), not §3a (B**).
+  three points on series truncated at ℓ ≤ 14. Theorem B** rests on one program, `verifyB2.py` (its `exact` mode
+  uses integers and rationals only). The referee read §3 (B*), not §3a (B**).
 - Route 2's first bullet is a sketch, not a written proof.
 - No stepper here was compared with `reference/oracle.py`: the object is the dice surrogate; its kernel comes from
   `rigour/geom.py` (the referee rebuilt the tube's neighbour lists from `oracle.offsets` and found them identical).

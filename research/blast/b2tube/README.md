@@ -54,7 +54,8 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    `data/verifyBstar.txt`, `ALL CHECKS PASSED`). **[proved with a computer certificate] Theorem B**:** the same
    count, with the length-1 words removed exactly and a finite lower bound on G′^{(s)}_1, certifies ε ≤ 27/200 =
    0.135 (x = 2; ε = 0.12: x = 3.05); the count diverges at 0.1375. `python3 verifyB2.py scan 200`,
-   `python3 verifyB2.py 27/200 2 200` (`data/verifyB2.txt`). So **Theorem R holds for ε ≤ 0.135**. The
+   `python3 verifyB2.py 27/200 2 200` (`data/verifyB2.txt`); with no floating point at all:
+   `python3 verifyB2.py exact 27/200 2 200` (`data/verifyB2_exact.txt`). So **Theorem R holds for ε ≤ 0.135**. The
    predecessor's worst measured failure at u = 12, 0.103 ± 0.007 (which the referee noted refutes S at u = 12
    under φ⁻⁵), is below it.
 11. **[proved given the literature value p_c^site ≈ 0.7055] The ceiling of the method:** no lemma with Theorem B's
@@ -161,7 +162,7 @@ F3 wrong (no count-based H at u ≤ 12 came below 0.09: 0.21–0.34 at u = 8; wi
 F4 wrong. F5 right (0.39–0.72 at u = 4). F6 right at 12 cells, not 18 as written (factor 14 over the best fixed
 outside at T = 10; the 18-cell game was not run). 4 of 6. Second part: G1 wrong (no density near 0.09: 0.328),
 G2 wrong, G3 not scorable, G4 right for T ≤ 8; G5 wrong (u = 10: 0.185, forecast below 0.135 at p = 0.55), G6
-right (u = 8: 0.31 > 0.135). 2 of 5.
+right (u = 8: 0.31 > 0.135), G7 wrong (narrowly), G9 right, G10 right, G11 wrong, G12 wrong. 4 of 10 scored.
 
 ## Files
 

@@ -48,6 +48,35 @@ def G1_lower(eps, s0):
     return lb
 
 
+def G1_lower_exact(eps, s0, P=64):
+    """rigorous lower bounds lb[s] <= G'^(s)_1, s = 0..s0, as Fractions: the same dynamic programme in Python
+    integers at scale 2^P, every product rounded DOWN (floor of non-negative integers), every input a lower bound,
+    every operation monotone; so each value is a lower bound of the exact one (no floating point anywhere)."""
+    eps = Fr(eps)
+    E = (eps.numerator << P) // eps.denominator             # floor(eps 2^P)
+    ONE = 1 << P
+    Lm = s0 + 3
+    G = [0] * (Lm + 2)
+    lb = [Fr(0)]
+    for s in range(s0):
+        M = Lm + 1
+        st = [0] * (M + 1); g1 = [0] * (M + 1); g2 = [0] * (M + 1); rn = [0] * (M + 1)
+        st[0] = ONE
+        sg = [0] * (M + 1)                                   # st + g2
+        sg[0] = ONE
+        for m in range(1, M + 1):
+            g2[m] = (E * (sg[m - 1] + g1[m - 1])) >> P        # st[m-1] + g2[m-1] = sg[m-1]
+            g1[m] = (E * rn[m - 1]) >> P
+            rn[m] = sum(G[j] * sg[m - j] for j in range(1, m + 1)) >> P
+            sg[m] = g2[m]                                    # st[m] = 0 for m >= 1
+        new = [0] * (Lm + 2)
+        for l in range(1, Lm + 1):
+            new[l] = g1[l + 1] + g2[l + 1] + rn[l + 1]
+        G = new
+        lb.append(Fr(G[1], ONE))
+    return lb
+
+
 def certify(eps, x, s0, verbose=False, lb=None):
     """eps, x: Fractions (or floats, converted exactly). The scalar part is exact rational arithmetic; h is rounded up
     to a multiple of 2^-40 at every step; lb comes from G1_lower at a float eps' <= eps (G' is increasing in eps)."""
@@ -58,9 +87,9 @@ def certify(eps, x, s0, verbose=False, lb=None):
     c2 = a * a / (1 - a); ch2 = 1 / (1 - a) ** 2
     if lb is None:
         lb = G1_lower(np.nextafter(float(eps), 0.0), s0)
-    if not all(np.isfinite(lb)):
+    if not all(isinstance(v, Fr) or np.isfinite(v) for v in lb):
         return None                           # the recursion overflowed: G' diverges at this eps
-    lbF = [Fr(float(v)) for v in lb]
+    lbF = [v if isinstance(v, Fr) else Fr(float(v)) for v in lb]
     Q = 1 << 40
     # Psi(g) - eps x = c2 + ch2 g / (1 - c2 g)   (c - eps x = c2 exactly)
     h = Fr(0)
@@ -146,6 +175,17 @@ if __name__ == '__main__':
             if ok:
                 best = (e, ok)
         print('largest certified eps on the grid:', best[0] if best else None)
+    elif sys.argv[1] == 'exact':
+        # python3 verifyB2.py exact eps x s0: the certificate with lb from G1_lower_exact (no floating point)
+        import time
+        e, x, s0 = Fr(sys.argv[2]), Fr(sys.argv[3]), int(sys.argv[4])
+        t0 = time.time(); lb = G1_lower_exact(e, s0)
+        lbf = G1_lower(float(e), s0)
+        print('lower bounds in integers (scale 2^-64, rounded down): G\'^(s0)_1 >= %.9f (float version %.9f), %.0f s'
+              % (float(lb[-1]), lbf[-1] / (1 - 1e-6), time.time() - t0))
+        r = certify(e, x, s0, verbose=True, lb=lb)
+        if r is None:
+            print('no certificate')
     else:
         e, x, s0 = Fr(sys.argv[1]), Fr(sys.argv[2]), int(sys.argv[3])
         r = certify(e, x, s0, verbose=True)
