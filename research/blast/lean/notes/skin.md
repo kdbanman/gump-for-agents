@@ -236,9 +236,10 @@ New files: `mathlib/GumpMath/SkinKill.lean`, `SkinKillCert.lean`, `SkinDepth.lea
 `statements_skin.json` (sections "The chain killed at a closed set …" to "Item 4 …"), theorems in `AxiomsSkin.lean`. Nothing of sections 1 to 8 was changed. Labels as above: **[proved]** = kernel-checked
 Lean theorem (kernel tier only, `decide +kernel`, standard axioms); **[measured]** = exact or floating-point
 computation by a program, not checked by Lean; **[argument]** = a proof written here, not formalised.
-`sh research/blast/lean/check.sh --mathlib` passed at 09:45 UTC on 2026-12-02 with all of these files built ("mathlib
-package: 403 theorems, no sorry, no axiom beyond the standard three", "lean: all checks passed", 170 s); every new
-theorem named in this section is printed by `mathlib/AxiomsSkin.lean`.
+`sh research/blast/lean/check.sh --mathlib` passed at 10:14 UTC on 2026-12-02 with all of these files built ("mathlib
+package: 431 theorems, no sorry, no axiom beyond the standard three", "lean: all checks passed", about 2 min with
+everything built; the count includes other agents' modules); every new theorem named in this section is printed
+by `mathlib/AxiomsSkin.lean`.
 
 ### 9.1 The chain killed at a closed set (`SkinKill.lean`) [proved]
 
@@ -255,13 +256,14 @@ pattern fixes a state (each real cell keeps its state for every number of heads 
 
 ### 9.2 Three real layers against four, for every face (`SkinDepth.lean`) [proved]
 
-For every wrapped face (H, D ≥ 1, any K) and every hull face (odd R ≥ 9 where said):
+For every wrapped face (H, D ≥ 1, any K) and every hull face (every R for d ≥ 4; odd R ≥ 5 for d ≤ 3, by a general
+proof for R ≥ 9 and the kernel for R = 5, 7):
 
 | d | statement | Lean |
 |---|---|---|
 | ≥ 4 | the band (layers d − 3 … d − 1) lies strictly below the face; once dead it stays dead whatever the coins and the face do, and every coin pattern gives the same next state, i.e. the whole skin, face included, evolves by a rule that reads no coin | `ofTorus_firewall`, `ofHull_firewall` (every R) |
 | ≥ 1 | "face dead or band dead" is closed | `ofTorus_fw_closed`, `ofHull_fw_closed` (every R) |
-| 2, 3 | for EVERY nonempty set S of real layers strictly below the face, a state with S dead goes, under all coins heads, to a state with a live cell in S | `ofTorus_no_firewall`, `ofHull_no_firewall` (R ≥ 9) |
+| 2, 3 | for EVERY nonempty set S of real layers strictly below the face, a state with S dead goes, under all coins heads, to a state with a live cell in S | `ofTorus_no_firewall`, `ofHull_no_firewall` (R ≥ 9), `hull52_nf` … `hull73_nf` (R = 5, 7) |
 | ≥ 1 | a nonempty set of real layers strictly below the face whose death is closed exists **iff d ≥ 4** | `ofTorus_firewall_iff`, `ofHull_firewall_iff` (R ≥ 9), `ofHull_firewall_iff5` (every odd R ≥ 5) |
 
 The witnesses for d ≤ 3, all coins heads (counts by T1, `countP_offsets_dot`): at d = 3, "the face alive, every
