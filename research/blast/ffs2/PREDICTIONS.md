@@ -82,3 +82,11 @@ d = 4, every coin at 0.02 / 0.30 / 0.98 gave ln τ 9.64 / 9.78 / 9.78 ± 0.045, 
 | 4.7 | RESTART, 84 cells, d = 6: \|ln τ − 18.141\| < 0.04 | 65% |
 | 4.8 | coin importance sampling at 45 cells, α = 0, 40 replications: within 2σ of the brute 9.8234 ± 0.0044 | 75% |
 | 4.9 | coins before a watched death (45 and 63 cells): no (depth, 10-lag window) sum deviates from its bias by \|z\| > 4 | 55% |
+
+## Block 5 (2026-12-02 09:03 UTC; before the 108-cell row and the second 84-cell seed have started)
+
+| # | statement | probability |
+|---|---|---:|
+| 5.1 | 108 cells, d = 4, RESTART (k = 4, 40 replications): ln τ − 23.339 in [0, +0.12] | 50% |
+| 5.2 | that row's sd of one replication is below 0.5 (so its error is believable) | 45% |
+| 5.3 | 84 cells, d = 4, second seed (8411): within 2σ of 18.180 ± 0.020 | 90% |
