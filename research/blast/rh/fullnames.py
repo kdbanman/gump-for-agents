@@ -29,3 +29,8 @@ for ln in open(os.path.join(idx, 'decls.tsv'), encoding='utf-8'):
         cur, buf = m, []
     buf.append((int(l), 1, k, a))
 flush(cur, buf); out.close()
+# plain lists used by where.py
+with open(os.path.join(idx, 'mods.txt'), 'w', encoding='utf-8') as f:
+    for ln in open(os.path.join(idx, 'files.tsv'), encoding='utf-8'): f.write(ln.split('\t')[0] + '\n')
+with open(os.path.join(idx, 'names.txt'), 'w', encoding='utf-8') as f:
+    for ln in open(os.path.join(idx, 'full.tsv'), encoding='utf-8'): f.write(ln.rstrip('\n').split('\t')[3] + '\n')
