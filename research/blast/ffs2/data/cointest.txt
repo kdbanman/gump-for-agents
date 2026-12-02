@@ -1,0 +1,82 @@
+COINTEST R 11 D 4 NC 876 real 780 coins-read 93 coins-unread 3 reps 400 coin32 0: words changed outside the read coins: 0
+COINTEST depth 4 bias 0.41660 (P16/65536 0.416595) n 3686400 freq 0.416825 z +0.89; against bias+0.002: z -6.9
+COINTEST depth 5 bias 0.41570 (P16/65536 0.415695) n 4300800 freq 0.415682 z -0.05; against bias+0.002: z -8.5
+COINTEST depth 6 bias 0.41570 (P16/65536 0.415695) n 3686400 freq 0.415902 z +0.81; against bias+0.002: z -7.0
+COINTEST depth 7 bias 0.41650 (P16/65536 0.416504) n 3686400 freq 0.416245 z -1.01; against bias+0.002: z -8.8
+COINTEST depth 8 bias 0.41500 (P16/65536 0.414993) n 3686400 freq 0.414732 z -1.02; against bias+0.002: z -8.8
+COINTEST covariance, consecutive coin cells, same lane: -1.18e-05 (z -0.21)
+COINTEST covariance, adjacent lanes, same cell: -5.10e-05 (z -0.92)
+COINTEST covariance, one cell in two successive draws: +3.71e-05 (z +0.67)
+COINTEST R 11 D 4 NC 876 real 780 coins-read 93 coins-unread 3 reps 100 coin32 1: words changed outside the read coins: 0
+COINTEST depth 4 bias 0.41660 (P16/65536 0.416595) n 921600 freq 0.417261 z +1.30; against bias+0.002: z -2.6
+COINTEST depth 5 bias 0.41570 (P16/65536 0.415695) n 1075200 freq 0.415563 z -0.28; against bias+0.002: z -4.5
+COINTEST depth 6 bias 0.41570 (P16/65536 0.415695) n 921600 freq 0.415496 z -0.39; against bias+0.002: z -4.3
+COINTEST depth 7 bias 0.41650 (P16/65536 0.416504) n 921600 freq 0.417623 z +2.18; against bias+0.002: z -1.7
+COINTEST depth 8 bias 0.41500 (P16/65536 0.414993) n 921600 freq 0.414918 z -0.15; against bias+0.002: z -4.0
+COINTEST covariance, consecutive coin cells, same lane: -4.61e-05 (z -0.41)
+COINTEST covariance, adjacent lanes, same cell: -1.27e-04 (z -1.14)
+COINTEST covariance, one cell in two successive draws: -4.73e-05 (z -0.42)
+COINTEST R 17 D 4 NC 2934 real 2121 coins-read 579 coins-unread 234 reps 100 coin32 0: words changed outside the read coins: 0
+COINTEST depth 4 bias 0.41660 (P16/65536 0.416595) n 3225600 freq 0.416580 z -0.05; against bias+0.002: z -7.3
+COINTEST depth 5 bias 0.41570 (P16/65536 0.415695) n 3840000 freq 0.416039 z +1.37; against bias+0.002: z -6.6
+COINTEST depth 6 bias 0.45000 (P16/65536 0.449997) n 2304000 freq 0.450031 z +0.10; against bias+0.002: z -6.0
+COINTEST depth 7 bias 0.41570 (P16/65536 0.415695) n 2304000 freq 0.415569 z -0.39; against bias+0.002: z -6.5
+COINTEST depth 8 bias 0.41570 (P16/65536 0.415695) n 2304000 freq 0.415249 z -1.37; against bias+0.002: z -7.5
+COINTEST depth 9 bias 0.41570 (P16/65536 0.415695) n 2304000 freq 0.415568 z -0.39; against bias+0.002: z -6.6
+COINTEST depth 10 bias 0.41570 (P16/65536 0.415695) n 2304000 freq 0.416563 z +2.67; against bias+0.002: z -3.5
+COINTEST depth 11 bias 0.41570 (P16/65536 0.415695) n 2304000 freq 0.415563 z -0.41; against bias+0.002: z -6.6
+COINTEST depth 12 bias 0.41570 (P16/65536 0.415695) n 2304000 freq 0.415753 z +0.18; against bias+0.002: z -6.0
+COINTEST depth 13 bias 0.41570 (P16/65536 0.415695) n 3225600 freq 0.415306 z -1.42; against bias+0.002: z -8.7
+COINTEST depth 14 bias 0.41570 (P16/65536 0.415695) n 3225600 freq 0.415310 z -1.40; against bias+0.002: z -8.7
+COINTEST covariance, consecutive coin cells, same lane: +5.52e-05 (z +1.23)
+COINTEST covariance, adjacent lanes, same cell: +4.71e-05 (z +1.05)
+COINTEST covariance, one cell in two successive draws: +8.53e-05 (z +1.91)
+COINTEST R 15 D 6 NC 2064 real 1698 coins-read 309 coins-unread 57 reps 1500 coin32 0: words changed outside the read coins: 0
+COINTEST depth 6 bias 0.41000 (P16/65536 0.410004) n 41472000 freq 0.410086 z +1.08; against bias+0.002: z -25.1
+COINTEST depth 7 bias 0.43000 (P16/65536 0.429993) n 43776000 freq 0.430052 z +0.79; against bias+0.002: z -25.9
+COINTEST depth 8 bias 0.41000 (P16/65536 0.410004) n 27648000 freq 0.410045 z +0.44; against bias+0.002: z -20.9
+COINTEST depth 9 bias 0.43000 (P16/65536 0.429993) n 27648000 freq 0.430027 z +0.37; against bias+0.002: z -20.9
+COINTEST depth 10 bias 0.41000 (P16/65536 0.410004) n 27648000 freq 0.409995 z -0.09; against bias+0.002: z -21.5
+COINTEST depth 11 bias 0.43000 (P16/65536 0.429993) n 34560000 freq 0.429899 z -1.11; against bias+0.002: z -24.9
+COINTEST depth 12 bias 0.41000 (P16/65536 0.410004) n 34560000 freq 0.409949 z -0.66; against bias+0.002: z -24.6
+COINTEST covariance, consecutive coin cells, same lane: -1.04e-05 (z -0.66)
+COINTEST covariance, adjacent lanes, same cell: +1.31e-04 (z +8.32)
+COINTEST covariance, one cell in two successive draws: +1.19e-04 (z +7.52)
+# the three blocks above pooled cells of different bias in one covariance (an artefact: +1e-4 = variance of the cell means when biases are 0.41/0.43); below, covariances about each cell's own bias
+COINTEST R 15 D 6 NC 2064 real 1698 coins-read 309 coins-unread 57 reps 1500 coin32 0: words changed outside the read coins: 0
+COINTEST depth 6 bias 0.41000 (P16/65536 0.410004) n 41472000 freq 0.410086 z +1.08; against bias+0.002: z -25.1
+COINTEST depth 7 bias 0.43000 (P16/65536 0.429993) n 43776000 freq 0.430052 z +0.79; against bias+0.002: z -25.9
+COINTEST depth 8 bias 0.41000 (P16/65536 0.410004) n 27648000 freq 0.410045 z +0.44; against bias+0.002: z -20.9
+COINTEST depth 9 bias 0.43000 (P16/65536 0.429993) n 27648000 freq 0.430027 z +0.37; against bias+0.002: z -20.9
+COINTEST depth 10 bias 0.41000 (P16/65536 0.410004) n 27648000 freq 0.409995 z -0.09; against bias+0.002: z -21.5
+COINTEST depth 11 bias 0.43000 (P16/65536 0.429993) n 34560000 freq 0.429899 z -1.11; against bias+0.002: z -24.9
+COINTEST depth 12 bias 0.41000 (P16/65536 0.410004) n 34560000 freq 0.409949 z -0.66; against bias+0.002: z -24.6
+COINTEST covariance (about each cell's bias), consecutive coin cells, same lane: +2.44e-05 (z +1.55)
+COINTEST covariance, adjacent lanes, same cell: +3.27e-05 (z +2.07)
+COINTEST covariance, one cell in two successive draws: +1.97e-05 (z +1.25)
+COINTEST R 15 D 6 NC 2064 real 1698 coins-read 309 coins-unread 57 reps 300 coin32 1: words changed outside the read coins: 0
+COINTEST depth 6 bias 0.41000 (P16/65536 0.410004) n 8294400 freq 0.410095 z +0.54; against bias+0.002: z -11.2
+COINTEST depth 7 bias 0.43000 (P16/65536 0.429993) n 8755200 freq 0.430155 z +0.97; against bias+0.002: z -11.0
+COINTEST depth 8 bias 0.41000 (P16/65536 0.410004) n 5529600 freq 0.409603 z -1.91; against bias+0.002: z -11.5
+COINTEST depth 9 bias 0.43000 (P16/65536 0.429993) n 5529600 freq 0.429915 z -0.37; against bias+0.002: z -9.9
+COINTEST depth 10 bias 0.41000 (P16/65536 0.410004) n 5529600 freq 0.409894 z -0.52; against bias+0.002: z -10.1
+COINTEST depth 11 bias 0.43000 (P16/65536 0.429993) n 6912000 freq 0.429919 z -0.39; against bias+0.002: z -11.0
+COINTEST depth 12 bias 0.41000 (P16/65536 0.410004) n 6912000 freq 0.410140 z +0.73; against bias+0.002: z -10.0
+COINTEST covariance (about each cell's bias), consecutive coin cells, same lane: +1.95e-05 (z +0.55)
+COINTEST covariance, adjacent lanes, same cell: -9.68e-06 (z -0.27)
+COINTEST covariance, one cell in two successive draws: -9.48e-05 (z -2.69)
+COINTEST R 17 D 4 NC 2934 real 2121 coins-read 579 coins-unread 234 reps 800 coin32 0: words changed outside the read coins: 0
+COINTEST depth 4 bias 0.41640 (P16/65536 0.416397) n 25804800 freq 0.416403 z +0.06; against bias+0.002: z -20.6
+COINTEST depth 5 bias 0.41550 (P16/65536 0.415497) n 30720000 freq 0.415521 z +0.27; against bias+0.002: z -22.2
+COINTEST depth 6 bias 0.41570 (P16/65536 0.415695) n 18432000 freq 0.415753 z +0.50; against bias+0.002: z -16.9
+COINTEST depth 7 bias 0.41560 (P16/65536 0.415604) n 18432000 freq 0.415717 z +0.98; against bias+0.002: z -16.4
+COINTEST depth 8 bias 0.41570 (P16/65536 0.415695) n 18432000 freq 0.415717 z +0.19; against bias+0.002: z -17.2
+COINTEST depth 9 bias 0.41570 (P16/65536 0.415695) n 18432000 freq 0.415751 z +0.49; against bias+0.002: z -16.9
+COINTEST depth 10 bias 0.41560 (P16/65536 0.415604) n 18432000 freq 0.415534 z -0.61; against bias+0.002: z -18.0
+COINTEST depth 11 bias 0.41570 (P16/65536 0.415695) n 18432000 freq 0.415643 z -0.46; against bias+0.002: z -17.9
+COINTEST depth 12 bias 0.41550 (P16/65536 0.415497) n 18432000 freq 0.415493 z -0.03; against bias+0.002: z -17.5
+COINTEST depth 13 bias 0.41640 (P16/65536 0.416397) n 25804800 freq 0.416332 z -0.67; against bias+0.002: z -21.3
+COINTEST depth 14 bias 0.41510 (P16/65536 0.415100) n 25804800 freq 0.415055 z -0.46; against bias+0.002: z -21.1
+COINTEST covariance (about each cell's bias), consecutive coin cells, same lane: -2.23e-06 (z -0.14)
+COINTEST covariance, adjacent lanes, same cell: +1.60e-06 (z +0.10)
+COINTEST covariance, one cell in two successive draws: +2.18e-05 (z +1.38)

@@ -1,0 +1,29 @@
+  gen 5000: deaths 449, exposure 9740872, 13s
+  gen 10000: deaths 882, exposure 19892471, 25s
+  gen 15000: deaths 1347, exposure 30038908, 36s
+  gen 20000: deaths 1803, exposure 40187535, 49s
+  gen 25000: deaths 2255, exposure 50336636, 64s
+  gen 30000: deaths 2722, exposure 60482630, 79s
+  gen 35000: deaths 3193, exposure 70627793, 95s
+  gen 40000: deaths 3639, exposure 80778937, 109s
+  gen 45000: deaths 4107, exposure 90924644, 122s
+  gen 50000: deaths 4549, exposure 101075614, 135s
+  gen 55000: deaths 4975, exposure 111230164, 148s
+  gen 60000: deaths 5381, exposure 121389495, 162s
+  gen 65000: deaths 5829, exposure 131539031, 176s
+  gen 70000: deaths 6265, exposure 141691841, 191s
+  gen 75000: deaths 6707, exposure 151842309, 204s
+  gen 80000: deaths 7155, exposure 161992333, 218s
+  gen 85000: deaths 7586, exposure 172145923, 233s
+  gen 90000: deaths 8038, exposure 182295157, 247s
+  gen 95000: deaths 8528, exposure 192436820, 262s
+  gen 100000: deaths 8977, exposure 202586030, 277s
+  gen 105000: deaths 9416, exposure 212739291, 291s
+  gen 110000: deaths 9888, exposure 222883729, 304s
+  gen 115000: deaths 10337, exposure 233033154, 320s
+  gen 120000: deaths 10755, exposure 243189528, 332s
+hull 9 d=2 p=0.42 seed 13: 120000 generations x 2048 lanes, deaths 10755, exposure 243189528; ln tau = 10.0262 +- 0.0105 (8 groups); lanes unchanged for the last 1000 generations (frozen): 0; oldest lane 120000
+
+real	5m32.006s
+user	1m56.378s
+sys	0m0.385s

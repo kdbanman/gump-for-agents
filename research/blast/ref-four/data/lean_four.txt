@@ -1,0 +1,7 @@
+$ cd research/blast/lean && export PATH=$HOME/.elan/bin:$PATH && lake env lean /home/user/gump-for-agents/research/blast/four/Four.lean
+(2026-12-02 05:59 UTC; Four.lean identical to commit 416014e; Gump/Basic.lean, Gump/Layers.lean .olean built Nov 18 from the committed sources; nothing built)
+'Gump.Four.two_steps_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Four.far_shares_none' does not depend on any axioms
+'Gump.Four.far_unique' does not depend on any axioms
+'Gump.Four.far_late_invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 (no error, no sorry warning); 18 s CPU

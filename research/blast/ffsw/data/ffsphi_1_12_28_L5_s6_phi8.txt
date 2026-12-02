@@ -1,0 +1,18 @@
+FFSPHI 1 12 28 A 84 L 5 biases 0.40527 0.43408 seed 6 reps 3 G0 1000000 M 100000 PHIA 11.00 PHI0 8.00 DPHI 0.75 PMAX 28 stages 11
+  basin: exposure 5.1200e+08 crossings 27503 stored 27503 deaths 24 flux 5.371730e-05
+  stage  0 lam   8.00 ->   7.25 pool   27503 P 0.56253 cum_lnP   -0.5753 dur_succ    0.18 dur_fail    2.50 mean_time_since_lam0     0.09 roots 15160
+  stage  1 lam   7.25 ->   6.50 pool   56253 P 0.54317 cum_lnP   -1.1856 dur_succ    0.20 dur_fail    2.72 mean_time_since_lam0     0.22 roots 8227
+  stage  2 lam   6.50 ->   5.75 pool   54317 P 0.53230 cum_lnP   -1.8162 dur_succ    0.24 dur_fail    2.98 mean_time_since_lam0     0.37 roots 4521
+  stage  3 lam   5.75 ->   5.00 pool   53230 P 0.54337 cum_lnP   -2.4262 dur_succ    0.23 dur_fail    3.22 mean_time_since_lam0     0.53 roots 2608
+  stage  4 lam   5.00 ->   4.25 pool   54337 P 0.51994 cum_lnP   -3.0802 dur_succ    0.29 dur_fail    3.50 mean_time_since_lam0     0.74 roots 1512
+  stage  5 lam   4.25 ->   3.50 pool   51994 P 0.52987 cum_lnP   -3.7153 dur_succ    0.33 dur_fail    3.81 mean_time_since_lam0     1.00 roots 924
+  stage  6 lam   3.50 ->   2.75 pool   52987 P 0.48544 cum_lnP   -4.4380 dur_succ    0.45 dur_fail    4.29 mean_time_since_lam0     1.30 roots 561
+  stage  7 lam   2.75 ->   2.00 pool   48544 P 0.55353 cum_lnP   -5.0295 dur_succ    0.59 dur_fail    4.90 mean_time_since_lam0     1.57 roots 392
+  stage  8 lam   2.00 ->   1.25 pool   55353 P 0.49489 cum_lnP   -5.7329 dur_succ    0.78 dur_fail    5.60 mean_time_since_lam0     2.12 roots 293
+  stage  9 lam   1.25 ->   0.50 pool   49489 P 0.46755 cum_lnP   -6.4931 dur_succ    1.22 dur_fail    6.60 mean_time_since_lam0     3.10 roots 218
+  stage 10 lam   0.50 ->   0.00 pool   46755 P 0.43560 cum_lnP   -7.3242 dur_succ    3.60 dur_fail    8.23 mean_time_since_lam0     6.03 roots 195
+  lane-generations in trials 2.7915e+06
+REP 0 seed 6 flux 5.371730e-05 lntau 17.15594
+REP 1 seed 1000009 flux 5.278742e-05 lntau 17.44097
+REP 2 seed 2000012 flux 5.299054e-05 lntau 17.38769
+RESULT 1 12 28 A 84 L 5 reps 3 finite 3 mean_lntau 17.32820 sd_rep 0.15154 sem 0.08749 | ln_tau_of_mean_rate 17.32037 +- 0.09045

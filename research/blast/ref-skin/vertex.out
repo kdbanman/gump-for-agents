@@ -1,0 +1,16 @@
+R=5 d=2: vertex cube (3 face cells): moved by some pattern; ring (6 face cells): moved by some pattern
+R=5 d=3: vertex cube (3 face cells): moved by some pattern; ring (6 face cells): moved by some pattern
+R=5 d=4: vertex cube (3 face cells): FIXED by every pattern; ring (6 face cells): FIXED by every pattern
+R=5 d=5: vertex cube (3 face cells): FIXED by every pattern; ring (6 face cells): FIXED by every pattern
+R=7 d=2: vertex cube (3 face cells): moved by some pattern; ring (6 face cells): moved by some pattern
+R=7 d=3: vertex cube (3 face cells): moved by some pattern; ring (6 face cells): moved by some pattern
+R=7 d=4: vertex cube (3 face cells): FIXED by every pattern; ring (6 face cells): FIXED by every pattern
+R=7 d=5: vertex cube (3 face cells): FIXED by every pattern; ring (6 face cells): FIXED by every pattern
+R=9 d=2: vertex cube (3 face cells): moved by some pattern; ring (6 face cells): moved by some pattern
+R=9 d=3: vertex cube (3 face cells): moved by some pattern; ring (6 face cells): moved by some pattern
+R=9 d=4: vertex cube (3 face cells): FIXED by every pattern; ring (6 face cells): FIXED by every pattern
+R=9 d=5: vertex cube (3 face cells): FIXED by every pattern; ring (6 face cells): FIXED by every pattern
+R=11 d=2: vertex cube (3 face cells): moved by some pattern; ring (6 face cells): moved by some pattern
+R=11 d=3: vertex cube (3 face cells): moved by some pattern; ring (6 face cells): moved by some pattern
+R=11 d=4: vertex cube (3 face cells): FIXED by every pattern; ring (6 face cells): FIXED by every pattern
+R=11 d=5: vertex cube (3 face cells): FIXED by every pattern; ring (6 face cells): FIXED by every pattern

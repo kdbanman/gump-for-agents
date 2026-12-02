@@ -1,0 +1,54 @@
+eps 1/9 x 9/4 s0 100: G'^(s0)_1 >= 0.020576, h_s0 <= 0.080477, g' = 0.080477, c2 g' = 0.0067, K = 0.0068: CERTIFIED (exact check of Psi(g') - eps x - x L <= x g')
+eps 1/10 x 3 s0 100: G'^(s0)_1 >= 0.015360, h_s0 <= 0.088151, g' = 0.088151, c2 g' = 0.0113, K = 0.0115: CERTIFIED (exact check of Psi(g') - eps x - x L <= x g')
+eps 13/100 x 12/5 s0 200: G'^(s0)_1 >= 0.034296, h_s0 <= 0.311474, g' = 0.311528, c2 g' = 0.0441, K = 0.0461: CERTIFIED (exact check of Psi(g') - eps x - x L <= x g')
+eps 27/200 x 2 s0 200: G'^(s0)_1 >= 0.040349, h_s0 <= 0.258966, g' = 0.263149, c2 g' = 0.0263, K = 0.0270: CERTIFIED (exact check of Psi(g') - eps x - x L <= x g')
+eps 0.1000: certified, largest x on grid 4.40 (K = 0.154)
+eps 0.1025: certified, largest x on grid 4.20 (K = 0.136)
+eps 0.1050: certified, largest x on grid 4.00 (K = 0.117)
+eps 0.1075: certified, largest x on grid 3.85 (K = 0.128)
+eps 0.1100: certified, largest x on grid 3.65 (K = 0.101)
+eps 0.1125: certified, largest x on grid 3.50 (K = 0.101)
+eps 0.1150: certified, largest x on grid 3.35 (K = 0.099)
+eps 0.1175: certified, largest x on grid 3.20 (K = 0.096)
+eps 0.1200: certified, largest x on grid 3.05 (K = 0.090)
+eps 0.1225: certified, largest x on grid 2.90 (K = 0.082)
+eps 0.1250: certified, largest x on grid 2.75 (K = 0.075)
+eps 0.1275: certified, largest x on grid 2.60 (K = 0.068)
+eps 0.1300: certified, largest x on grid 2.40 (K = 0.046)
+eps 0.1325: certified, largest x on grid 2.25 (K = 0.043)
+eps 0.1350: certified, largest x on grid 2.00 (K = 0.027)
+eps 0.1375: no certificate
+eps 0.1400: no certificate
+eps 0.1425: no certificate
+eps 0.1450: no certificate
+eps 0.1475: no certificate
+eps 0.1500: no certificate
+eps 0.1525: no certificate
+eps 0.1550: no certificate
+eps 0.1575: no certificate
+eps 0.1600: no certificate
+eps 0.1625: no certificate
+eps 0.1650: no certificate
+eps 0.1675: no certificate
+eps 0.1700: no certificate
+eps 0.1725: no certificate
+eps 0.1750: no certificate
+eps 0.1775: no certificate
+eps 0.1800: no certificate
+eps 0.1825: no certificate
+eps 0.1850: no certificate
+eps 0.1875: no certificate
+eps 0.1900: no certificate
+eps 0.1925: no certificate
+eps 0.1950: no certificate
+eps 0.1975: no certificate
+largest certified eps on the grid: 27/200
+# python3 verifyB2.py check
+(i) DP against brute-force subset sums (eps = 0.12, s <= 4, l <= 7 - s): largest difference 3.5e-18
+(ii) G'^(s)_l non-decreasing in s for s < 60, l < 300 - s: True
+(iii) eps 0.12, y 1.5, s  5: y g_(s+1) = 0.079291510214, Psi(g_s) - eps y - y G_1 = 0.079291510214
+(iii) eps 0.12, y 1.5, s 20: y g_(s+1) = 0.086121682193, Psi(g_s) - eps y - y G_1 = 0.086121682193
+(iii) eps 0.12, y 1.5, s 59: y g_(s+1) = 0.086282151290, Psi(g_s) - eps y - y G_1 = 0.086282151290
+(iii) eps 0.12, y 2.5, s  5: y g_(s+1) = 0.314222169070, Psi(g_s) - eps y - y G_1 = 0.314222169070
+(iii) eps 0.12, y 2.5, s 20: y g_(s+1) = 0.376565781029, Psi(g_s) - eps y - y G_1 = 0.376565781029
+(iii) eps 0.12, y 2.5, s 59: y g_(s+1) = 0.380037993901, Psi(g_s) - eps y - y G_1 = 0.380037993901

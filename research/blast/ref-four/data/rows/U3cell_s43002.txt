@@ -1,0 +1,51 @@
+SETUP R 9 NC 510 face 45 seed 43002 gens 3000000 FULL - (0 cells) IMG 0-2:3-99 SRC cell:64:64 (18 image cells, 36 edges) JT 0
+GROUPS core: 0 3 3 9 9 9 9 0 0 0
+BIAS 0:0.500000 1:0.500000 2:0.500000 3:0.500000 4:0.500000 5:0.500000 6:0.500000 7:0.500000 8:0.500000
+RESULT R 9 seed 43002 gens 500000 expo 236117267 deaths 10432 lntau 10.02721 err 0.00979 deaths_any8 94820 maxage 43975
+FACE mean 21.6903 sd 4.5111
+DENS core 1 n 3 0.42885
+DENS core 2 n 3 0.43050
+DENS core 3 n 9 0.42287
+DENS core 4 n 9 0.41706
+DENS core 5 n 9 0.41576
+DENS core 6 n 9 0.41458
+RESULT R 9 seed 43002 gens 1000000 expo 472194302 deaths 20744 lntau 10.03289 err 0.00694 deaths_any8 190243 maxage 43975
+FACE mean 21.6903 sd 4.5108
+DENS core 1 n 3 0.42883
+DENS core 2 n 3 0.43049
+DENS core 3 n 9 0.42288
+DENS core 4 n 9 0.41705
+DENS core 5 n 9 0.41575
+DENS core 6 n 9 0.41459
+RESULT R 9 seed 43002 gens 1500000 expo 708129024 deaths 31082 lntau 10.03375 err 0.00567 deaths_any8 286352 maxage 43975
+FACE mean 21.6906 sd 4.5106
+DENS core 1 n 3 0.42884
+DENS core 2 n 3 0.43050
+DENS core 3 n 9 0.42288
+DENS core 4 n 9 0.41706
+DENS core 5 n 9 0.41575
+DENS core 6 n 9 0.41459
+RESULT R 9 seed 43002 gens 2000000 expo 944265397 deaths 41506 lntau 10.03232 err 0.00491 deaths_any8 381534 maxage 43975
+FACE mean 21.6904 sd 4.5107
+DENS core 1 n 3 0.42884
+DENS core 2 n 3 0.43049
+DENS core 3 n 9 0.42288
+DENS core 4 n 9 0.41706
+DENS core 5 n 9 0.41575
+DENS core 6 n 9 0.41459
+RESULT R 9 seed 43002 gens 2500000 expo 1180396529 deaths 51931 lntau 10.03145 err 0.00439 deaths_any8 476760 maxage 43975
+FACE mean 21.6904 sd 4.5108
+DENS core 1 n 3 0.42885
+DENS core 2 n 3 0.43050
+DENS core 3 n 9 0.42288
+DENS core 4 n 9 0.41706
+DENS core 5 n 9 0.41575
+DENS core 6 n 9 0.41459
+RESULT R 9 seed 43002 gens 3000000 expo 1416522190 deaths 62391 lntau 10.03029 err 0.00400 deaths_any8 571981 maxage 43975
+FACE mean 21.6906 sd 4.5108
+DENS core 1 n 3 0.42885
+DENS core 2 n 3 0.43049
+DENS core 3 n 9 0.42288
+DENS core 4 n 9 0.41706
+DENS core 5 n 9 0.41575
+DENS core 6 n 9 0.41459

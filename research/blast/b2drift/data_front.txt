@@ -1,0 +1,18 @@
+front of 2 unit cells on (230,0),(0,2): 3000 of 3000 replicas kept; v = 0.1887, D = 0.2031 per unit cell of front, 2v/D = 1.8587 per unit cell of area, 2v/(3D) = 0.6196 per cell
+front Nb=2 (kappa per unit cell of area) lag  1:  1260000 increments, mean 0.3773 var 0.7625 min -10  P(<=0) 0.56560  P(<=-3) 0.004256  root 0.7871 (effective sample 65174)
+front Nb=2 (kappa per unit cell of area) lag  2:   630000 increments, mean 0.7547 var 1.2229 min -12  P(<=0) 0.38702  P(<=-3) 0.006940  root 0.7773 (effective sample 890)
+front Nb=2 (kappa per unit cell of area) lag  5:   252000 increments, mean 1.8867 var 2.4179 min -12  P(<=0) 0.16489  P(<=-3) 0.009075  root 0.7824 (effective sample 111)
+front Nb=2 (kappa per unit cell of area) lag 10:   126000 increments, mean 3.7734 var 4.4217 min -15  P(<=0) 0.06369  P(<=-3) 0.006603  root 0.7306 (effective sample 5)
+front Nb=2 (kappa per unit cell of area) lag 20:    60000 increments, meanTraceback (most recent call last):
+front Nb=3 (kappa per unit cell of area) lag  1:  1260000 increments, mean 0.6558 var 1.0983 min -8  P(<=0) 0.43793  P(<=-3) 0.004101  root 0.9991 (effective sample 25148)
+front Nb=3 (kappa per unit cell of area) lag  2:   630000 increments, mean 1.3115 var 1.7194 min -11  P(<=0) 0.25103  P(<=-3) 0.004684  root 1.0327 (effective sample 52)
+front Nb=3 (kappa per unit cell of area) lag  5:   252000 increments, mean 3.2788 var 3.2142 min -13  P(<=0) 0.06132  P(<=-3) 0.002345  root 0.9195 (efTraceback (most recent call last):
+front of 4 unit cells on (230,0),(0,4): 3000 of 3000 replicas kept; v = 0.2269, D = 0.1651 per unit cell of front, 2v/D = 2.7485 per unit cell of area, 2v/(3D) = 0.9162 per cell
+front Nb=4 (kappa per unit cell of area) lag  1:  1260000 increments, mean 0.9081 var 1.4914 min -9  P(<=0) 0.35787  P(<=-3) 0.005409  root 1.0173 (effective sample 9327)
+front Nb=4 (kappa per unit cell of area) lag  2:   630000 increments, mean 1.8163 var 2.3262 min -12  P(<=0) 0.18121  P(<=-3) 0.004678  root 1.0065 (effective sample 13)
+front Nb=4 (kappa per unit cell of area) lag  5:   252000 increments, mean 4.5407 var 4.3360 min -10  P(<=0) 0.02944  P(<=-3) 0.001147  root 1.2014 (effective sample 2)
+front Nb=4 (kappa per unit cell of area) lag 10:   126000 increments, mean 9.0815 var 7.6295 min -7  P(<=0) 0.00202  P(<=-3) 0.000103  root 1.6641 (effective sample 1)
+front Nb=4 (kappa per unit cell of area) lag 20:    60000 increments, mean 18.1570 var 14.1762 min 0  P(<=0) 0.00003  P(<=-3) 0.000000  root nan (effective sample 0)
+front Nb=4 (kappa per unit cell of area) lag 40:    30000 increments, mean 36.3140 var 26.8961 min 16  P(<=0) 0.00000  P(<=-3) 0.000000  root nan (effective sample 0)
+front of 8 unit cells on (230,0),(0,8): 600 of 600 replicas kept; v = 0.2372, D = 0.1914 per unit cell of front, 2v/D = 2.4791 per unit cell of area, 2v/(3D) = 0.8264 per cell
+front of 16 unit cells on (230,0),(0,16): 600 of 600 replicas kept; v = 0.2417, D = 0.2495 per unit cell of front, 2v/D = 1.9372 per unit cell of area, 2v/(3D) = 0.6457 per cell

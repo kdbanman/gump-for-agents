@@ -1,0 +1,6 @@
+pooled estimate of P(death at exactly step T) over all settings: 4.9996e-05 (not used below); basin death rate per lane-generation 5.3943e-05 (41142 deaths)
+delta4 +0.0000 delta5 +0.0000: estimate 5.5145e-05 +- 2.5e-06 (10 replications, 1045 scoring lanes); (estimate - untilted)/combined error +0.00; relative variance per sample 1.813e+04; gain over no tilt 1.000
+delta4 -0.1000 delta5 +0.0000: estimate 4.5334e-05 +- 5.2e-06 (10 replications, 1026 scoring lanes); (estimate - untilted)/combined error -1.69; relative variance per sample 2.328e+05; gain over no tilt 0.078
+delta4 -0.0500 delta5 -0.0500: estimate 5.2508e-05 +- 3.6e-06 (10 replications, 1048 scoring lanes); (estimate - untilted)/combined error -0.61; relative variance per sample 6.549e+04; gain over no tilt 0.277
+delta4 +0.0000 delta5 -0.1000: estimate 4.4503e-05 +- 4.7e-06 (10 replications, 1037 scoring lanes); (estimate - untilted)/combined error -2.00; relative variance per sample 1.863e+05; gain over no tilt 0.097
+delta4 +0.0500 delta5 +0.0500: estimate 5.2499e-05 +- 4.4e-06 (10 replications, 966 scoring lanes); (estimate - untilted)/combined error -0.52; relative variance per sample 1.401e+05; gain over no tilt 0.129

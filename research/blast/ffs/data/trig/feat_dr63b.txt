@@ -1,0 +1,7 @@
+dr63b.txt: A 63 LF 0.0 KR 24, 1500 replayed events
+k  8: ln(mean P_X / P(D)) =   8.60 +- 0.05 (bootstrap, 1500 events)
+k 10: ln(mean P_X / P(D)) =   7.24 +- 0.06 (bootstrap, 1500 events)
+k 13: ln(mean P_X / P(D)) =   5.30 +- 0.10 (bootstrap, 1500 events)
+k 16: ln(mean P_X / P(D)) =   3.89 +- 0.21 (bootstrap, 1500 events)
+k 20: ln(mean P_X / P(D)) =   1.14 +- 0.24 (bootstrap, 1500 events)
+k 24: ln(mean P_X / P(D)) =   0.43 +- 0.29 (bootstrap, 1500 events)

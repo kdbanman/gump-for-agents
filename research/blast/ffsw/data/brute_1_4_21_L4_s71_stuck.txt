@@ -1,0 +1,3 @@
+BRUTE 1 4 21 seed 71 gens 6000000 L 4 biases 0.41577 0.40576
+BASIN mode 1 A 63 L 4 exposure 3.070896e+09 deaths 5510 (layer0 5510 layer7 0) pop_mean 32.5768 pop_sd 4.9404 lntau_face 13.2309 +- 0.0135
+STUCK faces restarted (population unchanged for 2000 generations; their exposure removed) 1 mean_pop 9.00

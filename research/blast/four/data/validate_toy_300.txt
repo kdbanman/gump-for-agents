@@ -1,0 +1,10 @@
+1. strip 20 x 16, 300 generations x 3 lanes: OK
+1. strip 12 x 8, 300 generations x 3 lanes: OK
+1. strip 16 x 6, 300 generations x 3 lanes: OK
+1. one neighbour read from x + 3 (negative control): fails as it must: generation 1, lane 0: 65 cells differ
+2. coin rows 3 (0.2), 5 (0.42), 9 (0.7): OK
+2. bias 0.42 checked as 0.40 (negative control): fails as it must: row 5 from all-dead: density 0.42353, bias 0.39999 +- 0.00229
+3. chain, rows >= 1 coins, strip 20 x 8: OK
+3. chain, rows >= 3 coins, strip 20 x 8: OK
+3. chain, rows >= 4 coins, strip 20 x 8: OK
+TOY VALIDATION PASSED

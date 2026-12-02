@@ -1,0 +1,6 @@
+RESULT R 9 seed 41004 gens 500000 expo 235268868 deaths 12693 lntau 9.82743 err 0.00888 deaths_any8 98716 maxage 26710
+RESULT R 9 seed 41004 gens 500000 expo 235268868 deaths 12693 lntau 9.82743 err 0.00888 deaths_any8 98716 maxage 26710
+RESULT R 9 seed 41007 gens 500000 expo 236084062 deaths 10352 lntau 10.03476 err 0.00983 deaths_any8 94937 maxage 28369
+RESULT R 9 seed 41007 gens 500000 expo 236084062 deaths 10352 lntau 10.03476 err 0.00983 deaths_any8 94937 maxage 28369
+RESULT R 9 seed 41010 gens 500000 expo 235932322 deaths 10899 lntau 9.98263 err 0.00958 deaths_any8 95571 maxage 33924
+RESULT R 9 seed 41010 gens 500000 expo 235932322 deaths 10899 lntau 9.98263 err 0.00958 deaths_any8 95571 maxage 33924

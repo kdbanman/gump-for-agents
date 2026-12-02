@@ -1,0 +1,19 @@
+L=3 eps=0.3 line_rho=None: 3000 deaths, Lemma 2 (1),(a),(b),(c),(d) hold on every one; mean T = 37.0, mean nodes = 1.00 (max 1), mean closed sites in the genealogy = 3.00 (max 3; L = 3)
+L=4 eps=0.3 line_rho=None: 3000 deaths, Lemma 2 (1),(a),(b),(c),(d) hold on every one; mean T = 103.0, mean nodes = 1.29 (max 6), mean closed sites in the genealogy = 4.57 (max 14; L = 4)
+L=8 eps=0.4 line_rho=None: 3000 deaths, Lemma 2 (1),(a),(b),(c),(d) hold on every one; mean T = 193.4, mean nodes = 4.72 (max 26), mean closed sites in the genealogy = 15.43 (max 58; L = 8)
+L=12 eps=0.45 line_rho=None: 2000 deaths, Lemma 2 (1),(a),(b),(c),(d) hold on every one; mean T = 152.0, mean nodes = 12.46 (max 93), mean closed sites in the genealogy = 34.92 (max 196; L = 12)
+L=9 eps=0.0 line_rho=0.65: 2000 deaths, Lemma 2 (1),(a),(b),(c),(d) hold on every one; mean T = 54.4, mean nodes = 12.86 (max 61), mean closed sites in the genealogy = 32.72 (max 129; L = 9)
+L=16 eps=0.0 line_rho=0.6: 2000 deaths, Lemma 2 (1),(a),(b),(c),(d) hold on every one; mean T = 23.2, mean nodes = 18.56 (max 69), mean closed sites in the genealogy = 51.13 (max 152; L = 16)
+Lemma 4: W_d(m) z^m <= f for d <= 5, m <= 7 at (eps, z, f) = (1/5, 5/2, 5): OK; sum_m<=7 W_5(m) z^m = 1.2434
+exact P(arc {0..m-1} is a gap at time s) on a ring of 10 against W_{s-1}(m):
+  s=1: 1.28e-01<=2.00e-01  2.56e-02<=4.00e-02  5.12e-03<=8.00e-03  1.02e-03<=1.60e-03  2.05e-04<=3.20e-04  4.10e-05<=6.40e-05  8.19e-06<=1.28e-05
+  s=2: 1.29e-01<=2.08e-01  2.69e-02<=4.48e-02  5.73e-03<=9.92e-03  1.24e-03<=2.24e-03  2.74e-04<=5.13e-04  6.08e-05<=1.18e-04  1.37e-05<=2.74e-05
+  s=3: 1.29e-01<=2.10e-01  2.71e-02<=4.62e-02  5.86e-03<=1.06e-02  1.30e-03<=2.51e-03  2.94e-04<=6.08e-04  6.77e-05<=1.50e-04  1.59e-05<=3.73e-05
+  s=4: 1.29e-01<=2.11e-01  2.71e-02<=4.67e-02  5.89e-03<=1.09e-02  1.31e-03<=2.63e-03  3.00e-04<=6.56e-04  6.99e-05<=1.67e-04  1.67e-05<=4.32e-05
+  s=5: 1.29e-01<=2.11e-01  2.71e-02<=4.70e-02  5.90e-03<=1.10e-02  1.32e-03<=2.69e-03  3.02e-04<=6.81e-04  7.06e-05<=1.77e-04  1.70e-05<=4.67e-05
+  s=6: 1.29e-01<=2.11e-01  2.71e-02<=4.71e-02  5.90e-03<=1.11e-02  1.32e-03<=2.72e-03  3.03e-04<=6.94e-04  7.09e-05<=1.82e-04  1.70e-05<=4.87e-05
+PASS
+
+real	0m0.785s
+user	0m0.337s
+sys	0m0.025s

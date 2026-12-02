@@ -1,0 +1,106 @@
+GEOM R 9 A 45 n 510 DW 4 DO 3 nN 27 K 3 alpha 0.0000 W 0.000,0.000,0.000,0.000 G0 20000 M 100000 M1F 1.0 MP 5000 PT 0.100 CA 0.00 C0 1.50 bias : 4(9):0.41679 5(9):0.41679 6(9):0.41451
+BASIN seed 31001 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.622 pre_sd 4.557 exposure 9.395443e+06 N0 286811 flux 3.052661e-02 Pbar 21.5935 sigP 4.5493 watched 508 deaths_any 3555 lntau_brute 9.8253 +- 0.0444
+STAGE seed 31001 i 1 from 15.000 to 10.000 parents 286811 M 100000 S 15105 p 0.151050 attempts 342342 accept 0.292 giveups 0 censored 329 steps_succ 5.3 steps_fail 8.0 distinct_parents 14081
+STAGE seed 31001 i 2 from 10.000 to 6.000 parents 15105 M 100000 S 15853 p 0.158530 attempts 403507 accept 0.248 giveups 0 censored 843 steps_succ 4.9 steps_fail 11.0 distinct_parents 6592
+STAGE seed 31001 i 3 from 6.000 to 2.000 parents 15853 M 100000 S 14327 p 0.143270 attempts 408613 accept 0.245 giveups 0 censored 1320 steps_succ 5.4 steps_fail 14.0 distinct_parents 6402
+STAGE seed 31001 i 4 from 2.000 to -1.000 parents 14327 M 100000 S 51406 p 0.514060 attempts 269628 accept 0.371 giveups 0 censored 1087 steps_succ 5.2 steps_fail 17.3 distinct_parents 12499
+RESULT seed 31001 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 4 flux 3.052661e-02 lnP -6.34040 rate 5.383687e-05 lntau 9.82955 deaths 51406 ancestors 3113 stagesteps 14129 lanegens 17841342 sec 2.1
+BASIN seed 31002 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.626 pre_sd 4.506 exposure 9.372495e+06 N0 285760 flux 3.048921e-02 Pbar 21.5974 sigP 4.5432 watched 533 deaths_any 3666 lntau_brute 9.7748 +- 0.0433
+STAGE seed 31002 i 1 from 15.000 to 10.000 parents 285760 M 100000 S 14850 p 0.148500 attempts 355766 accept 0.281 giveups 0 censored 332 steps_succ 5.3 steps_fail 8.0 distinct_parents 13887
+STAGE seed 31002 i 2 from 10.000 to 6.000 parents 14850 M 100000 S 16376 p 0.163760 attempts 419969 accept 0.238 giveups 0 censored 774 steps_succ 4.9 steps_fail 11.0 distinct_parents 6619
+STAGE seed 31002 i 3 from 6.000 to 2.000 parents 16376 M 100000 S 14452 p 0.144520 attempts 384851 accept 0.260 giveups 0 censored 1267 steps_succ 5.4 steps_fail 14.0 distinct_parents 6481
+STAGE seed 31002 i 4 from 2.000 to -1.000 parents 14452 M 100000 S 50692 p 0.506920 attempts 274293 accept 0.365 giveups 0 censored 1206 steps_succ 5.2 steps_fail 17.3 distinct_parents 12535
+RESULT seed 31002 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 4 flux 3.048921e-02 lnP -6.33026 rate 5.431851e-05 lntau 9.82065 deaths 50692 ancestors 3141 stagesteps 14167 lanegens 17847218 sec 2.1
+BASIN seed 31003 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.628 pre_sd 4.530 exposure 9.375450e+06 N0 285472 flux 3.044889e-02 Pbar 21.5901 sigP 4.5502 watched 491 deaths_any 3665 lntau_brute 9.8572 +- 0.0451
+STAGE seed 31003 i 1 from 15.000 to 10.000 parents 285472 M 100000 S 14805 p 0.148050 attempts 343074 accept 0.291 giveups 0 censored 353 steps_succ 5.3 steps_fail 8.0 distinct_parents 13814
+STAGE seed 31003 i 2 from 10.000 to 5.000 parents 14805 M 100000 S 10223 p 0.102230 attempts 492567 accept 0.203 giveups 0 censored 948 steps_succ 5.3 steps_fail 11.2 distinct_parents 4821
+STAGE seed 31003 i 3 from 5.000 to -1.000 parents 10223 M 100000 S 11833 p 0.118330 attempts 354580 accept 0.282 giveups 0 censored 1495 steps_succ 7.0 steps_fail 15.2 distinct_parents 4619
+RESULT seed 31003 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.044889e-02 lnP -6.32501 rate 5.453220e-05 lntau 9.81672 deaths 11833 ancestors 2582 stagesteps 11571 lanegens 16453218 sec 1.9
+BASIN seed 31004 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.698 pre_sd 4.534 exposure 9.383439e+06 N0 285969 flux 3.047593e-02 Pbar 21.5882 sigP 4.5488 watched 512 deaths_any 3609 lntau_brute 9.8161 +- 0.0442
+STAGE seed 31004 i 1 from 15.000 to 10.000 parents 285969 M 100000 S 15084 p 0.150840 attempts 360829 accept 0.277 giveups 0 censored 345 steps_succ 5.3 steps_fail 8.0 distinct_parents 14050
+STAGE seed 31004 i 2 from 10.000 to 5.000 parents 15084 M 100000 S 10325 p 0.103250 attempts 482947 accept 0.207 giveups 0 censored 855 steps_succ 5.3 steps_fail 11.2 distinct_parents 4801
+STAGE seed 31004 i 3 from 5.000 to -1.000 parents 10325 M 100000 S 11986 p 0.119860 attempts 334979 accept 0.299 giveups 0 censored 1594 steps_succ 7.1 steps_fail 15.2 distinct_parents 4749
+RESULT seed 31004 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.047593e-02 lnP -6.28357 rate 5.689024e-05 lntau 9.77439 deaths 11986 ancestors 2605 stagesteps 11509 lanegens 16406461 sec 1.8
+BASIN seed 31005 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.668 pre_sd 4.497 exposure 9.392852e+06 N0 285522 flux 3.039780e-02 Pbar 21.6013 sigP 4.5452 watched 547 deaths_any 3594 lntau_brute 9.7510 +- 0.0428
+STAGE seed 31005 i 1 from 15.000 to 10.000 parents 285522 M 100000 S 14870 p 0.148700 attempts 368942 accept 0.271 giveups 0 censored 345 steps_succ 5.3 steps_fail 8.0 distinct_parents 13928
+STAGE seed 31005 i 2 from 10.000 to 6.000 parents 14870 M 100000 S 16205 p 0.162050 attempts 438490 accept 0.228 giveups 0 censored 745 steps_succ 4.9 steps_fail 11.0 distinct_parents 6569
+STAGE seed 31005 i 3 from 6.000 to 2.000 parents 16205 M 100000 S 14277 p 0.142770 attempts 392880 accept 0.255 giveups 0 censored 1348 steps_succ 5.3 steps_fail 14.0 distinct_parents 6332
+STAGE seed 31005 i 4 from 2.000 to -1.000 parents 14277 M 100000 S 50586 p 0.505860 attempts 271225 accept 0.369 giveups 0 censored 1172 steps_succ 5.2 steps_fail 17.2 distinct_parents 12439
+RESULT seed 31005 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 4 flux 3.039780e-02 lnP -6.35369 rate 5.290167e-05 lntau 9.84708 deaths 50586 ancestors 3088 stagesteps 14365 lanegens 17971935 sec 2.1
+BASIN seed 31006 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.532 pre_sd 4.591 exposure 9.368980e+06 N0 285139 flux 3.043437e-02 Pbar 21.6005 sigP 4.5507 watched 524 deaths_any 3689 lntau_brute 9.7914 +- 0.0437
+STAGE seed 31006 i 1 from 15.000 to 10.000 parents 285139 M 100000 S 14814 p 0.148140 attempts 363977 accept 0.275 giveups 0 censored 312 steps_succ 5.3 steps_fail 8.0 distinct_parents 13845
+STAGE seed 31006 i 2 from 10.000 to 5.000 parents 14814 M 100000 S 9891 p 0.098910 attempts 430433 accept 0.232 giveups 0 censored 900 steps_succ 5.4 steps_fail 11.2 distinct_parents 4781
+STAGE seed 31006 i 3 from 5.000 to -1.000 parents 9891 M 100000 S 11538 p 0.115380 attempts 330954 accept 0.302 giveups 0 censored 1659 steps_succ 7.2 steps_fail 15.2 distinct_parents 4589
+RESULT seed 31006 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.043437e-02 lnP -6.38267 rate 5.145261e-05 lntau 9.87485 deaths 11538 ancestors 2542 stagesteps 11212 lanegens 16248135 sec 1.7
+BASIN seed 31007 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.557 pre_sd 4.554 exposure 9.391859e+06 N0 286309 flux 3.048481e-02 Pbar 21.5908 sigP 4.5444 watched 517 deaths_any 3583 lntau_brute 9.8073 +- 0.0440
+STAGE seed 31007 i 1 from 15.000 to 10.000 parents 286309 M 100000 S 15071 p 0.150710 attempts 365906 accept 0.273 giveups 0 censored 312 steps_succ 5.3 steps_fail 8.0 distinct_parents 14054
+STAGE seed 31007 i 2 from 10.000 to 5.000 parents 15071 M 100000 S 10053 p 0.100530 attempts 440096 accept 0.227 giveups 0 censored 854 steps_succ 5.4 steps_fail 11.2 distinct_parents 4796
+STAGE seed 31007 i 3 from 5.000 to -1.000 parents 10053 M 100000 S 11943 p 0.119430 attempts 372557 accept 0.268 giveups 0 censored 1739 steps_succ 7.0 steps_fail 15.2 distinct_parents 4656
+RESULT seed 31007 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.048481e-02 lnP -6.31472 rate 5.516132e-05 lntau 9.80525 deaths 11943 ancestors 2608 stagesteps 11496 lanegens 16414367 sec 1.8
+BASIN seed 31008 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.559 pre_sd 4.590 exposure 9.382363e+06 N0 285903 flux 3.047239e-02 Pbar 21.5902 sigP 4.5487 watched 498 deaths_any 3612 lntau_brute 9.8437 +- 0.0448
+STAGE seed 31008 i 1 from 15.000 to 9.000 parents 285903 M 100000 S 9666 p 0.096660 attempts 365312 accept 0.274 giveups 0 censored 379 steps_succ 5.7 steps_fail 8.3 distinct_parents 9124
+STAGE seed 31008 i 2 from 9.000 to 5.000 parents 9666 M 100000 S 15492 p 0.154920 attempts 406878 accept 0.246 giveups 0 censored 850 steps_succ 4.9 steps_fail 11.7 distinct_parents 4958
+STAGE seed 31008 i 3 from 5.000 to -1.000 parents 15492 M 100000 S 11495 p 0.114950 attempts 353537 accept 0.283 giveups 0 censored 1584 steps_succ 7.1 steps_fail 15.2 distinct_parents 5728
+RESULT seed 31008 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.047239e-02 lnP -6.36466 rate 5.245293e-05 lntau 9.85559 deaths 11495 ancestors 2621 stagesteps 11254 lanegens 16312284 sec 1.8
+BASIN seed 31009 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.586 pre_sd 4.514 exposure 9.360575e+06 N0 284897 flux 3.043584e-02 Pbar 21.5965 sigP 4.5469 watched 521 deaths_any 3727 lntau_brute 9.7963 +- 0.0438
+STAGE seed 31009 i 1 from 15.000 to 10.000 parents 284897 M 100000 S 14925 p 0.149250 attempts 361654 accept 0.277 giveups 0 censored 340 steps_succ 5.3 steps_fail 8.0 distinct_parents 13853
+STAGE seed 31009 i 2 from 10.000 to 5.000 parents 14925 M 100000 S 10199 p 0.101990 attempts 406620 accept 0.246 giveups 0 censored 813 steps_succ 5.3 steps_fail 11.2 distinct_parents 4831
+STAGE seed 31009 i 3 from 5.000 to -1.000 parents 10199 M 100000 S 11980 p 0.119800 attempts 357617 accept 0.280 giveups 0 censored 1625 steps_succ 7.0 steps_fail 15.2 distinct_parents 4672
+RESULT seed 31009 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.043584e-02 lnP -6.30694 rate 5.550270e-05 lntau 9.79908 deaths 11980 ancestors 2576 stagesteps 11167 lanegens 16244707 sec 1.7
+BASIN seed 31010 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.544 pre_sd 4.550 exposure 9.376893e+06 N0 285299 flux 3.042575e-02 Pbar 21.5939 sigP 4.5491 watched 529 deaths_any 3647 lntau_brute 9.7828 +- 0.0435
+STAGE seed 31010 i 1 from 15.000 to 10.000 parents 285299 M 100000 S 14983 p 0.149830 attempts 433995 accept 0.230 giveups 0 censored 316 steps_succ 5.3 steps_fail 8.0 distinct_parents 13977
+STAGE seed 31010 i 2 from 10.000 to 5.000 parents 14983 M 100000 S 10027 p 0.100270 attempts 439935 accept 0.227 giveups 0 censored 878 steps_succ 5.3 steps_fail 11.2 distinct_parents 4716
+STAGE seed 31010 i 3 from 5.000 to -1.000 parents 10027 M 100000 S 11629 p 0.116290 attempts 312501 accept 0.320 giveups 0 censored 1650 steps_succ 7.0 steps_fail 15.1 distinct_parents 4608
+RESULT seed 31010 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.042575e-02 lnP -6.34981 rate 5.315614e-05 lntau 9.84228 deaths 11629 ancestors 2519 stagesteps 11545 lanegens 16427054 sec 1.7
+BASIN seed 31011 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.593 pre_sd 4.629 exposure 9.375009e+06 N0 285719 flux 3.047666e-02 Pbar 21.5944 sigP 4.5480 watched 499 deaths_any 3666 lntau_brute 9.8410 +- 0.0448
+STAGE seed 31011 i 1 from 15.000 to 9.000 parents 285719 M 100000 S 9678 p 0.096780 attempts 372014 accept 0.269 giveups 0 censored 348 steps_succ 5.8 steps_fail 8.3 distinct_parents 9133
+STAGE seed 31011 i 2 from 9.000 to 5.000 parents 9678 M 100000 S 15593 p 0.155930 attempts 397595 accept 0.252 giveups 0 censored 975 steps_succ 4.9 steps_fail 11.7 distinct_parents 4951
+STAGE seed 31011 i 3 from 5.000 to -1.000 parents 15593 M 100000 S 11820 p 0.118200 attempts 352726 accept 0.284 giveups 0 censored 1674 steps_succ 7.0 steps_fail 15.1 distinct_parents 5832
+RESULT seed 31011 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.047666e-02 lnP -6.32904 rate 5.436260e-05 lntau 9.81983 deaths 11820 ancestors 2645 stagesteps 11239 lanegens 16294822 sec 1.7
+BASIN seed 31012 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.661 pre_sd 4.488 exposure 9.368459e+06 N0 285573 flux 3.048239e-02 Pbar 21.5967 sigP 4.5458 watched 515 deaths_any 3707 lntau_brute 9.8087 +- 0.0441
+STAGE seed 31012 i 1 from 15.000 to 10.000 parents 285573 M 100000 S 15122 p 0.151220 attempts 411952 accept 0.243 giveups 0 censored 346 steps_succ 5.3 steps_fail 8.0 distinct_parents 14061
+STAGE seed 31012 i 2 from 10.000 to 5.000 parents 15122 M 100000 S 10054 p 0.100540 attempts 400349 accept 0.250 giveups 0 censored 991 steps_succ 5.4 steps_fail 11.3 distinct_parents 4827
+STAGE seed 31012 i 3 from 5.000 to -1.000 parents 10054 M 100000 S 11489 p 0.114890 attempts 372953 accept 0.268 giveups 0 censored 1550 steps_succ 7.1 steps_fail 15.2 distinct_parents 4585
+RESULT seed 31012 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.048239e-02 lnP -6.35000 rate 5.324506e-05 lntau 9.84061 deaths 11489 ancestors 2628 stagesteps 11551 lanegens 16429771 sec 1.8
+BASIN seed 31013 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.561 pre_sd 4.587 exposure 9.404597e+06 N0 285675 flux 3.037610e-02 Pbar 21.5991 sigP 4.5479 watched 501 deaths_any 3531 lntau_brute 9.8401 +- 0.0447
+STAGE seed 31013 i 1 from 15.000 to 9.000 parents 285675 M 100000 S 9580 p 0.095800 attempts 371238 accept 0.269 giveups 0 censored 364 steps_succ 5.7 steps_fail 8.3 distinct_parents 9002
+STAGE seed 31013 i 2 from 9.000 to 5.000 parents 9580 M 100000 S 15736 p 0.157360 attempts 411995 accept 0.243 giveups 0 censored 948 steps_succ 4.9 steps_fail 11.7 distinct_parents 4938
+STAGE seed 31013 i 3 from 5.000 to -1.000 parents 15736 M 100000 S 12106 p 0.121060 attempts 371239 accept 0.269 giveups 0 censored 1710 steps_succ 7.0 steps_fail 15.2 distinct_parents 5814
+RESULT seed 31013 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.037610e-02 lnP -6.30618 rate 5.543609e-05 lntau 9.80028 deaths 12106 ancestors 2566 stagesteps 11409 lanegens 16360688 sec 1.9
+BASIN seed 31014 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.562 pre_sd 4.532 exposure 9.381804e+06 N0 285625 flux 3.044457e-02 Pbar 21.5953 sigP 4.5488 watched 521 deaths_any 3633 lntau_brute 9.7985 +- 0.0438
+STAGE seed 31014 i 1 from 15.000 to 10.000 parents 285625 M 100000 S 14893 p 0.148930 attempts 359932 accept 0.278 giveups 0 censored 351 steps_succ 5.3 steps_fail 8.0 distinct_parents 13915
+STAGE seed 31014 i 2 from 10.000 to 6.000 parents 14893 M 100000 S 16476 p 0.164760 attempts 441062 accept 0.227 giveups 0 censored 747 steps_succ 4.8 steps_fail 11.0 distinct_parents 6592
+STAGE seed 31014 i 3 from 6.000 to 2.000 parents 16476 M 100000 S 14337 p 0.143370 attempts 350239 accept 0.286 giveups 0 censored 1379 steps_succ 5.3 steps_fail 14.0 distinct_parents 6534
+STAGE seed 31014 i 4 from 2.000 to -1.000 parents 14337 M 100000 S 51210 p 0.512100 attempts 244088 accept 0.410 giveups 0 censored 1110 steps_succ 5.2 steps_fail 17.3 distinct_parents 12457
+RESULT seed 31014 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 4 flux 3.044457e-02 lnP -6.31911 rate 5.484751e-05 lntau 9.81095 deaths 51210 ancestors 3147 stagesteps 13941 lanegens 17728874 sec 2.0
+BASIN seed 31015 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.618 pre_sd 4.562 exposure 9.365392e+06 N0 285034 flux 3.043482e-02 Pbar 21.5941 sigP 4.5506 watched 532 deaths_any 3718 lntau_brute 9.7759 +- 0.0434
+STAGE seed 31015 i 1 from 15.000 to 10.000 parents 285034 M 100000 S 14946 p 0.149460 attempts 377074 accept 0.265 giveups 0 censored 369 steps_succ 5.3 steps_fail 8.0 distinct_parents 13945
+STAGE seed 31015 i 2 from 10.000 to 5.000 parents 14946 M 100000 S 10042 p 0.100420 attempts 418083 accept 0.239 giveups 0 censored 915 steps_succ 5.4 steps_fail 11.3 distinct_parents 4727
+STAGE seed 31015 i 3 from 5.000 to -1.000 parents 10042 M 100000 S 11882 p 0.118820 attempts 323355 accept 0.309 giveups 0 censored 1663 steps_succ 7.1 steps_fail 15.2 distinct_parents 4618
+RESULT seed 31015 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.043482e-02 lnP -6.32927 rate 5.427570e-05 lntau 9.82143 deaths 11882 ancestors 2533 stagesteps 11150 lanegens 16242936 sec 1.7
+BASIN seed 31016 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.596 pre_sd 4.536 exposure 9.377623e+06 N0 285557 flux 3.045089e-02 Pbar 21.5918 sigP 4.5529 watched 552 deaths_any 3666 lntau_brute 9.7403 +- 0.0426
+STAGE seed 31016 i 1 from 15.000 to 10.000 parents 285557 M 100000 S 15100 p 0.151000 attempts 375091 accept 0.267 giveups 0 censored 317 steps_succ 5.3 steps_fail 8.0 distinct_parents 14090
+STAGE seed 31016 i 2 from 10.000 to 5.000 parents 15100 M 100000 S 9867 p 0.098670 attempts 398619 accept 0.251 giveups 0 censored 887 steps_succ 5.3 steps_fail 11.2 distinct_parents 4776
+STAGE seed 31016 i 3 from 5.000 to -1.000 parents 9867 M 100000 S 11879 p 0.118790 attempts 351269 accept 0.285 giveups 0 censored 1739 steps_succ 7.0 steps_fail 15.1 distinct_parents 4596
+RESULT seed 31016 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.045089e-02 lnP -6.33685 rate 5.389420e-05 lntau 9.82849 deaths 11879 ancestors 2653 stagesteps 11155 lanegens 16255165 sec 1.7
+BASIN seed 31017 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.733 pre_sd 4.533 exposure 9.382156e+06 N0 286360 flux 3.052177e-02 Pbar 21.5921 sigP 4.5469 watched 472 deaths_any 3618 lntau_brute 9.8973 +- 0.0460
+STAGE seed 31017 i 1 from 15.000 to 9.000 parents 286360 M 100000 S 9675 p 0.096750 attempts 358102 accept 0.279 giveups 0 censored 371 steps_succ 5.8 steps_fail 8.3 distinct_parents 9140
+STAGE seed 31017 i 2 from 9.000 to 5.000 parents 9675 M 100000 S 15544 p 0.155440 attempts 397713 accept 0.251 giveups 0 censored 897 steps_succ 4.9 steps_fail 11.7 distinct_parents 4957
+STAGE seed 31017 i 3 from 5.000 to -1.000 parents 15544 M 100000 S 11684 p 0.116840 attempts 344242 accept 0.290 giveups 0 censored 1652 steps_succ 7.0 steps_fail 15.2 distinct_parents 5734
+RESULT seed 31017 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.052177e-02 lnP -6.34407 rate 5.363089e-05 lntau 9.83339 deaths 11684 ancestors 2609 stagesteps 11116 lanegens 16210747 sec 1.7
+BASIN seed 31018 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.627 pre_sd 4.507 exposure 9.388861e+06 N0 285439 flux 3.040188e-02 Pbar 21.6003 sigP 4.5467 watched 480 deaths_any 3586 lntau_brute 9.8812 +- 0.0456
+STAGE seed 31018 i 1 from 15.000 to 10.000 parents 285439 M 100000 S 15002 p 0.150020 attempts 386090 accept 0.259 giveups 0 censored 326 steps_succ 5.3 steps_fail 8.1 distinct_parents 14010
+STAGE seed 31018 i 2 from 10.000 to 5.000 parents 15002 M 100000 S 10425 p 0.104250 attempts 423756 accept 0.236 giveups 0 censored 814 steps_succ 5.3 steps_fail 11.3 distinct_parents 4814
+STAGE seed 31018 i 3 from 5.000 to -1.000 parents 10425 M 100000 S 12033 p 0.120330 attempts 359849 accept 0.278 giveups 0 censored 1686 steps_succ 7.1 steps_fail 15.2 distinct_parents 4842
+RESULT seed 31018 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.040188e-02 lnP -6.27547 rate 5.721364e-05 lntau 9.76872 deaths 12033 ancestors 2614 stagesteps 11452 lanegens 16388319 sec 1.7
+BASIN seed 31019 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.596 pre_sd 4.542 exposure 9.377940e+06 N0 285233 flux 3.041532e-02 Pbar 21.5947 sigP 4.5520 watched 548 deaths_any 3655 lntau_brute 9.7476 +- 0.0427
+STAGE seed 31019 i 1 from 15.000 to 10.000 parents 285233 M 100000 S 14939 p 0.149390 attempts 360835 accept 0.277 giveups 0 censored 353 steps_succ 5.3 steps_fail 8.0 distinct_parents 13946
+STAGE seed 31019 i 2 from 10.000 to 5.000 parents 14939 M 100000 S 10239 p 0.102390 attempts 396732 accept 0.252 giveups 0 censored 924 steps_succ 5.4 steps_fail 11.3 distinct_parents 4847
+STAGE seed 31019 i 3 from 5.000 to -1.000 parents 10239 M 100000 S 11707 p 0.117070 attempts 326907 accept 0.306 giveups 0 censored 1435 steps_succ 7.1 steps_fail 15.2 distinct_parents 4697
+RESULT seed 31019 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 3 flux 3.041532e-02 lnP -6.32514 rate 5.446494e-05 lntau 9.81795 deaths 11707 ancestors 2670 stagesteps 10960 lanegens 16128356 sec 1.7
+BASIN seed 31020 R 9 A 45 DW 4 lamA 22.000 lam0 15.000 pre_mean 21.588 pre_sd 4.575 exposure 9.390141e+06 N0 286146 flux 3.047302e-02 Pbar 21.5973 sigP 4.5421 watched 447 deaths_any 3592 lntau_brute 9.9526 +- 0.0473
+STAGE seed 31020 i 1 from 15.000 to 10.000 parents 286146 M 100000 S 14945 p 0.149450 attempts 363898 accept 0.275 giveups 0 censored 320 steps_succ 5.3 steps_fail 8.0 distinct_parents 13959
+STAGE seed 31020 i 2 from 10.000 to 6.000 parents 14945 M 100000 S 16347 p 0.163470 attempts 422236 accept 0.237 giveups 0 censored 786 steps_succ 4.9 steps_fail 11.0 distinct_parents 6714
+STAGE seed 31020 i 3 from 6.000 to 2.000 parents 16347 M 100000 S 13913 p 0.139130 attempts 387353 accept 0.258 giveups 0 censored 1400 steps_succ 5.5 steps_fail 14.0 distinct_parents 6414
+STAGE seed 31020 i 4 from 2.000 to -1.000 parents 13913 M 100000 S 50370 p 0.503700 attempts 262450 accept 0.381 giveups 0 censored 1140 steps_succ 5.2 steps_fail 17.3 distinct_parents 12134
+RESULT seed 31020 R 9 A 45 DW 4 DO 3 K 3 lamA 22.000 lam0 15.000 stages 4 flux 3.047302e-02 lnP -6.37004 rate 5.217258e-05 lntau 9.86095 deaths 50370 ancestors 3148 stagesteps 14226 lanegens 17875777 sec 2.1

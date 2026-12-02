@@ -1,0 +1,40 @@
+# gump splitting (fails; section 7.2): python3 ruin.py fast 2 2 84 5 5000 24 3 SEED 1660 1778
+## ruin12_1.txt
+  level  1 (  6 cells): P = 0.0822  ln psi =  -2.4986  distinct roots   270  unfinished 0  replica-generations 24261
+  level  2 ( 12 cells): P = 0.2304  ln psi =  -3.9665  distinct roots    68  unfinished 0  replica-generations 51110
+  level  3 ( 18 cells): P = 0.2466  ln psi =  -5.3665  distinct roots    25  unfinished 0  replica-generations 85634
+  level  4 ( 24 cells): P = 0.2846  ln psi =  -6.6232  distinct roots    11  unfinished 0  replica-generations 124251
+  level  5 ( 30 cells): P = 0.4996  ln psi =  -7.3171  distinct roots     5  unfinished 0  replica-generations 155596
+  level  6 ( 36 cells): P = 0.5794  ln psi =  -7.8629  distinct roots     1  unfinished 0  replica-generations 182302
+  level  7 ( 42 cells): P = 0.6850  ln psi =  -8.2412  distinct roots     1  unfinished 0  replica-generations 224383
+  level  8 ( 48 cells): P = 0.0078  ln psi = -13.0949  distinct roots     1  unfinished 0  replica-generations 312404
+  level  9 ( 54 cells): P = 0.3296  ln psi = -14.2047  distinct roots     1  unfinished 0  replica-generations 382352
+  level 10 ( 60 cells): P = 0.0776  ln psi = -16.7609  distinct roots     1  unfinished 0  replica-generations 484404
+  level 11 ( 66 cells): P = 0.0116  ln psi = -21.2177  distinct roots     1  unfinished 0  replica-generations 604597
+  level 12 ( 72 cells): P = 0.0358  ln psi = -24.5475  distinct roots     1  unfinished 0  replica-generations 725198
+  level 13 ( 78 cells): P = 0.0072  ln psi = -29.4812  distinct roots     1  unfinished 0  replica-generations 863096
+  level 14 ( 84 cells): P = 0.1866  ln psi = -31.1600  distinct roots     1  unfinished 0  replica-generations 981179
+  level 15 ( 90 cells): P = 0.5012  ln psi = -31.8507  distinct roots     1  unfinished 0  replica-generations 1062741
+  level 16 ( 96 cells): P = 0.0002  ln psi = -40.3679  distinct roots     1  unfinished 0  replica-generations 1228453
+  level 17 (102 cells): P = 1.0000  ln psi = -40.3679  distinct roots     1  unfinished 0  replica-generations 1233453
+  level 18 (108 cells): P = 1.0000  ln psi = -40.3679  distinct roots     1  unfinished 0  replica-generations 1233453
+  level 19 (114 cells): P = 1.0000  ln psi = -40.3679  distinct roots     1  unfinished 0  replica-generations 1233453
+  level 20 (120 cells): P = 0.0002  ln psi = -48.8851  distinct roots     1  unfinished 0  replica-generations 1428031
+  level 21 (126 cells): P = 0.0016  ln psi = -55.3228  distinct roots     1  unfinished 0  replica-generations 1647558
+  level 22 (132 cells): P = 0.0066  ln psi = -60.3435  distinct roots     1  unfinished 0  replica-generations 1876754
+  level 23 (138 cells): P = 0.1484  ln psi = -62.2514  distinct roots     1  unfinished 0  replica-generations 2078872
+  level 24 (144 cells): P = 0.0048  ln psi = -67.5905  distinct roots     1  unfinished 0  replica-generations 2322240
+RESULT gump (2,2) levels 10..20: slope of -ln psi = 2.8697 per unit = 0.47828 per cell (6 cells a unit)
+LNPSI 0.00000 -2.49860 -3.96654 -5.36653 -6.62320 -7.31714 -7.86291 -8.24124 -13.09487 -14.20475 -16.76094 -21.21769 -24.54750 -29.48117 -31.15996 -31.85071 -40.36790 -40.36790 -40.36790 -40.36790 -48.88509 -55.32285 -60.34353 -62.25138 -67.59051
+## ruin12_2.txt
+  level  1 (  6 cells): P = 0.0786  ln psi =  -2.5434  distinct roots   257  unfinished 0  replica-generations 24636
+  level  2 ( 12 cells): P = 0.1842  ln psi =  -4.2351  distinct roots    58  unfinished 0  replica-generations 52111
+  level  3 ( 18 cells): P = 0.1818  ln psi =  -5.9400  distinct roots    19  unfinished 0  replica-generations 87074
+  level  4 ( 24 cells): P = 0.1144  ln psi =  -8.1080  distinct roots    11  unfinished 0  replica-generations 135919
+  level  5 ( 30 cells): P = 0.6304  ln psi =  -8.5694  distinct roots     5  unfinished 0  replica-generations 160331
+  level  6 ( 36 cells): P = 0.6856  ln psi =  -8.9469  distinct roots     3  unfinished 0  replica-generations 191569
+  level  7 ( 42 cells): P = 0.7848  ln psi =  -9.1892  distinct roots     3  unfinished 0  replica-generations 208950
+  level  8 ( 48 cells): P = 0.0746  ln psi = -11.7848  distinct roots     1  unfinished 0  replica-generations 297811
+  level  9 ( 54 cells): P = 0.1192  ln psi = -13.9118  distinct roots     1  unfinished 0  replica-generations 386694
+  level 10 ( 60 cells): P = 0.0776  ln psi = -16.4680  distinct roots     1  unfinished 0  replica-generations 488029
+  level 11 ( 66 cells): P = 0.3186  ln psi = -17.6118  distinct roots     1  unfinished 0  replica-generations 578638

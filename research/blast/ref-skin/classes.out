@@ -1,0 +1,5 @@
+torus 1 0 1 1 face chain: living 7, C 6, downstream 1, upstream 0, neither 0, cyclic classes 1, both up and down 0
+torus 1 0 1 2 face chain: living 56, C 39, downstream 17, upstream 0, neither 0, cyclic classes 1, both up and down 0
+torus 1 0 1 3 face chain: living 448, C 192, downstream 232, upstream 0, neither 24, cyclic classes 1, both up and down 0
+hull 1 1 face chain: living 7, C 4, downstream 3, upstream 0, neither 0, cyclic classes 1, both up and down 0
+torus 1 0 1 4 firewall chain: living 3577, C 912, downstream 2182, upstream 63, neither 420, cyclic classes 1, both up and down 0

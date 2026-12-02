@@ -1,0 +1,20 @@
+'Gump.Skin.closed_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Skin.Layered.fw_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Skin.fixed_lambda_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Skin.Data.frozen_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Skin.ofTorus_firewall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Skin.ofHull_firewall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Skin.torus1014Fw_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Skin.hull54_fw_lambda_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Skin.hull75_fw_lambda_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Skin.vcube_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gump.Skin.ofHull4_fw_lambda_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ofHull4_fw_lambda_one : ∀ (R : ℕ),
+  R % 2 = 1 →
+    5 ≤ R →
+      ∀ (μ : (ofHull R 4).LivingBy ((ofHull R 4).fwKill (hFace R) Dice.d111 (↑R - 2 * 4)) → ℝ) (lam : ℝ),
+        ((ofHull R 4).killedBy bias ((ofHull R 4).fwKill (hFace R) Dice.d111 (↑R - 2 * 4)) bias_nonneg
+                bias_le_one).IsDominantQSD
+            μ lam →
+          lam = 1
+vcube_fixed : ∀ (R : ℕ), R % 2 = 1 → 7 ≤ R → ∀ (ω : ℕ), (ofHull R 4).next (vcubeState R) ω = vcubeState R

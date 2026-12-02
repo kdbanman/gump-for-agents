@@ -1,0 +1,34 @@
+R 9 floor gump gens 1000 lanes 0-2 NC 510 real 483 floor 27 NEG 0: mean real density 0.4621; floor frequency 0.4155
+PASS
+R 9 floor gump gens 1000 lanes 0-2 NC 510 real 483 floor 27 NEG 1: mean real density 0.4135; floor frequency 0.4146
+FAIL at (0, 0, 'step')
+R 11 floor gump gens 1000 lanes 0-2 NC 876 real 780 floor 96 NEG 0: mean real density 0.4623; floor frequency 0.4147
+PASS
+R 11 floor gump gens 1000 lanes 0-2 NC 876 real 780 floor 96 NEG 1: mean real density 0.4615; floor frequency 0.4150
+FAIL at (0, 0, 'step')
+R 9 floor dead gens 300 lanes 0-2 NC 510 real 483 floor 27 NEG 0: mean real density 0.4588; floor frequency 0.0000
+PASS
+R 9 floor dead gens 300 lanes 0-2 NC 510 real 483 floor 27 NEG 1: mean real density 0.4683; floor frequency 0.0000
+FAIL at (0, 0, 'step')
+R 9 floor full gens 300 lanes 0-2 NC 510 real 483 floor 27 NEG 0: mean real density 0.4479; floor frequency 1.0000
+PASS
+R 9 floor full gens 300 lanes 0-2 NC 510 real 483 floor 27 NEG 1: mean real density 0.4428; floor frequency 1.0000
+FAIL at (0, 0, 'step')
+R 9 floor p:0.4157 gens 300 lanes 0-2 NC 510 real 483 floor 27 NEG 0: mean real density 0.4578; floor frequency 0.4174
+PASS
+R 9 floor p:0.4157 gens 300 lanes 0-2 NC 510 real 483 floor 27 NEG 1: mean real density 0.4470; floor frequency 0.4174
+FAIL at (0, 0, 'step')
+R 11 floor dead gens 300 lanes 0-2 NC 876 real 780 floor 96 NEG 0: mean real density 0.4758; floor frequency 0.0000
+PASS
+R 11 floor dead gens 300 lanes 0-2 NC 876 real 780 floor 96 NEG 1: mean real density 0.4752; floor frequency 0.0000
+FAIL at (0, 0, 'step')
+R 9 floor dead gens 300 lanes 0-2 NC 510 real 504 floor 6 NEG 0: mean real density 0.4612; floor frequency 0.0000
+PASS
+R 9 floor gump gens 300 lanes 0-2 NC 510 real 483 floor 27 NEG 0: mean real density 0.4641; floor frequency 0.4159
+PASS
+R 9 floor gump gens 300 lanes 0-2 NC 510 real 483 floor 27 NEG 1: mean real density 0.4566; floor frequency 0.4144
+FAIL at (0, 0, 'step')
+R 13 floor gump gens 200 lanes 0-2 NC 1386 real 1152 floor 234 NEG 0: mean real density 0.4624; floor frequency 0.4144
+PASS
+R 9 floor p:0.8 gens 300 lanes 0-2 NC 510 real 483 floor 27 NEG 0: mean real density 0.4418; floor frequency 0.8021
+PASS

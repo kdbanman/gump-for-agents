@@ -1,0 +1,8 @@
+kagome row of 6 cells: two neighbours on the row each; cells beneath: 15 distinct = 2.5 L; shared pairs: [(0, 5), (1, 2), (3, 4)]
+kagome row of 12 cells: two neighbours on the row each; cells beneath: 30 distinct = 2.5 L; shared pairs: [(0, 11), (1, 2), (3, 4), (5, 6), (7, 8), (9, 10)]
+row L=6 N=1500: formula vs oracle.step mismatches = 0; negative control mismatches = 515
+PASS
+row L=8 N=1500: formula vs oracle.step mismatches = 0; negative control mismatches = 631
+PASS
+row L=12 N=1500: formula vs oracle.step mismatches = 0; negative control mismatches = 810
+PASS

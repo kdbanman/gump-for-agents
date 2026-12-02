@@ -1,0 +1,19 @@
+weak selection: kept the 120 of 2400 band starts with the lowest mean score after 6 generations (8.87 to 11.30)
+mode core; u 16 T 90 theta 8.00: 120 starts with score in [theta, theta+1.50) (from 40000 candidates)
+right empty outside dead        : mean failure 0.0149, largest over starts 0.0533 (start 54, live 9)
+right empty outside tr:kill-dead: mean failure 0.0188, largest over starts 0.0600 (start 54, live 9)
+right empty outside tr:pop-copy : mean failure 0.0212, largest over starts 0.0667 (start 20, live 8)
+right full  outside dead        : mean failure 0.0056, largest over starts 0.0333 (start 81, live 8)
+right full  outside tr:kill-dead: mean failure 0.0101, largest over starts 0.0333 (start 73, live 12)
+right full  outside tr:pop-copy : mean failure 0.0102, largest over starts 0.0467 (start 58, live 10)
+right coin  outside dead        : mean failure 0.0051, largest over starts 0.0267 (start 32, live 9)
+right coin  outside tr:kill-dead: mean failure 0.0078, largest over starts 0.0333 (start 59, live 6)
+right coin  outside tr:pop-copy : mean failure 0.0084, largest over starts 0.0267 (start 30, live 7)
+pooled law of the score at time T: P(e < q) for q = [0.5, 2, 4, 5, 6, 8, 10, 12, 14] : 0.0034 0.0035 0.0038 0.0041 0.0047 0.0073 0.0145 0.0344 0.0836
+WORST failure frequency 0.0667 (reps 150 per start, so its own noise is about 0.020) at ('empty', 'tr:pop-copy', '000000110011111000000000000000000000100000000000')
+MEAN failure over starts and policies 0.0114
+RERUN start  20 right empty outside tr:pop-copy : first pass 0.0667, fresh 2000 replicas 0.0385 +- 0.0043   left half 000000110011111000000000000000000000100000000000
+RERUN start  54 right empty outside tr:kill-dead: first pass 0.0600, fresh 2000 replicas 0.0390 +- 0.0043   left half 000000111110001000000000100000000000001000001000
+RERUN start 102 right empty outside tr:pop-copy : first pass 0.0533, fresh 2000 replicas 0.0325 +- 0.0040   left half 000000000011111110000000000000000000000000000000
+RERUN start  48 right empty outside tr:pop-copy : first pass 0.0533, fresh 2000 replicas 0.0320 +- 0.0039   left half 101000000011110000001000000100000000000001000000
+RERUN start  55 right empty outside tr:kill-dead: first pass 0.0533, fresh 2000 replicas 0.0415 +- 0.0045   left half 000011110010111100000000000000000000000000000000

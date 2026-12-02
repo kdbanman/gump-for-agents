@@ -1,0 +1,3 @@
+/home/user/gump-for-agents/research/blast/ref-skin/cert/RefT1011_badVup2.lean:70:2: error: Tactic `decide` proved that the proposition
+  Data.rowsFrom (data.rowUp 3 3 6 Lup Mup (Data.pk 256 Vup)) 0 8 = true
+is false

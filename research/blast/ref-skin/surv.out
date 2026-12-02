@@ -1,0 +1,4 @@
+torus 1 0 1 1: max_x,t<=400 P_x(T > t) / 0.62^t = 1.510 (Lean's constant 45)
+torus 1 0 1 2: max_x,t<=400 P_x(T > t) / 0.57^t = 2.761 (Lean's constant 59)
+torus 1 0 1 3: max_x,t<=400 P_x(T > t) / 0.62^t = 6.635 (Lean's constant 217)
+hull 1 1: max_x,t<=400 P_x(T > t) / 0.48^t = 2.032 (Lean's constant 36)

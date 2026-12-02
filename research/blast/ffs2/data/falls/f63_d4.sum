@@ -1,0 +1,59 @@
+# research/scratch/blast/ffs2/falls/f63_d4.txt
+# R=11 face=63 D=4 coins-read=93 FHI=32 FLO=20 LFATE=14 FREC=32
+# FALLSUM gens 500000 expo 255498224 watched_deaths 309 any_deaths 1996 lntau_brute 13.6254 falls 390488 (rate per counted lane-generation 1.5283e-03) fates 327457
+unconditional fall rate per exposure lane-generation: 1.5283e-03 (1 in 654); brute ln tau 13.6254 +- 0.0569 (309 deaths)
+SELF replays (must all be exact): 20 of 20 exact
+redraw: lag k, falls tested, reproduction P(fall at t | X(t-k)) +- se, ratio to the unconditional rate, P(F'(t) <= F(t)), mean F'(t) - F(t)
+  k 1: n 4000  1.0000 +- 0.0000  (1 in 1.0)  ratio 654.30  low 1.000  meanF'-F -19.00
+  k 2: n 4000  0.8875 +- 0.0035  (1 in 1.1)  ratio 580.68  low 0.779  meanF'-F -19.00
+  k 3: n 4000  0.4467 +- 0.0049  (1 in 2.2)  ratio 292.30  low 0.301  meanF'-F -19.00
+  k 4: n 4000  0.0993 +- 0.0021  (1 in 10.1)  ratio 64.94  low 0.080  meanF'-F -19.00
+  k 5: n 4000  0.0137 +- 0.0004  (1 in 72.8)  ratio 8.99  low 0.023  meanF'-F -19.00
+  k 6: n 4000  0.0039 +- 0.0001  (1 in 259.4)  ratio 2.52  low 0.020  meanF'-F -19.00
+replay of the fall's coins C(t-6..t-1) on 64 independent living states: fall rate 1.4688e-03 +- 8.1e-05; same states, fresh coins 1.5430e-03 +- 7.8e-05; difference -7.42e-05 +- 1.1e-04; ratio 0.95 (n 4000 falls)
+  P(F' <= F(t) of the fall) after the replay 0.0000 +- 0.0000; fresh coins 0.0001 +- 0.0000
+coins before a fall: lag, depth, coins n, mean live (expected), z of the mean, mean per-fall deficit in binomial sd
+  lag 1 depth 4: n 18 mean 7.450 (7.499)  z -1.49  deficit -0.024
+  lag 1 depth 5: n 21 mean 8.731 (8.730)  z +0.02  deficit +0.000
+  lag 1 depth 6: n 18 mean 7.476 (7.483)  z -0.22  deficit -0.003
+  lag 1 depth 7: n 18 mean 7.503 (7.499)  z +0.11  deficit +0.002
+  lag 1 depth 8: n 18 mean 7.416 (7.468)  z -1.57  deficit -0.025
+  lag 2 depth 4: n 18 mean 7.446 (7.499)  z -1.60  deficit -0.025
+  lag 2 depth 5: n 21 mean 8.706 (8.730)  z -0.67  deficit -0.011
+  lag 2 depth 6: n 18 mean 7.437 (7.483)  z -1.39  deficit -0.022
+  lag 2 depth 7: n 18 mean 7.471 (7.499)  z -0.85  deficit -0.013
+  lag 2 depth 8: n 18 mean 7.462 (7.468)  z -0.20  deficit -0.003
+  lag 3 depth 4: n 18 mean 7.578 (7.499)  z +2.39  deficit +0.038
+  lag 3 depth 5: n 21 mean 8.814 (8.730)  z +2.35  deficit +0.037
+  lag 3 depth 6: n 18 mean 7.480 (7.483)  z -0.09  deficit -0.001
+  lag 3 depth 7: n 18 mean 7.481 (7.499)  z -0.56  deficit -0.009
+  lag 3 depth 8: n 18 mean 7.484 (7.468)  z +0.48  deficit +0.008
+  lag 4 depth 4: n 18 mean 7.379 (7.499)  z -3.64  deficit -0.057
+  lag 4 depth 5: n 21 mean 8.701 (8.730)  z -0.80  deficit -0.013
+  lag 4 depth 6: n 18 mean 7.506 (7.483)  z +0.71  deficit +0.011
+  lag 4 depth 7: n 18 mean 7.488 (7.499)  z -0.33  deficit -0.005
+  lag 4 depth 8: n 18 mean 7.531 (7.468)  z +1.91  deficit +0.030
+  lag 5 depth 4: n 18 mean 7.499 (7.499)  z +0.00  deficit +0.000
+  lag 5 depth 5: n 21 mean 8.722 (8.730)  z -0.22  deficit -0.003
+  lag 5 depth 6: n 18 mean 7.433 (7.483)  z -1.52  deficit -0.024
+  lag 5 depth 7: n 18 mean 7.443 (7.499)  z -1.70  deficit -0.027
+  lag 5 depth 8: n 18 mean 7.442 (7.468)  z -0.79  deficit -0.012
+  lag 6 depth 4: n 18 mean 7.482 (7.499)  z -0.51  deficit -0.008
+  lag 6 depth 5: n 21 mean 8.743 (8.730)  z +0.37  deficit +0.006
+  lag 6 depth 6: n 18 mean 7.501 (7.483)  z +0.54  deficit +0.008
+  lag 6 depth 7: n 18 mean 7.484 (7.499)  z -0.47  deficit -0.007
+  lag 6 depth 8: n 18 mean 7.482 (7.468)  z +0.43  deficit +0.007
+falls: mean F(t-1) 35.42, F(t) 19.00 (n 4000)
+q(L) = P(watched death before return to >= FREC | first passage to <= L); copies (64 per passage) and the main lane's own outcome (NAT)
+  L 2: passages 559 (rate 2.188e-06); q 4.9620e-01 +- 1.9e-02 (other 1.4e-03, open 0.0e+00); NAT 282/559 = 0.5045; nu*q 1.086e-06 vs brute 1.209e-06; one-generation falls from >= FHI among them 0, their q nan +- nan
+  L 3: passages 964 (rate 3.773e-06); q 3.0503e-01 +- 1.3e-02 (other 7.9e-04, open 0.0e+00); NAT 297/964 = 0.3081; nu*q 1.151e-06 vs brute 1.209e-06; one-generation falls from >= FHI among them 0, their q nan +- nan
+  L 4: passages 1602 (rate 6.270e-06); q 1.8920e-01 +- 8.4e-03 (other 6.4e-04, open 0.0e+00); NAT 306/1602 = 0.1910; nu*q 1.186e-06 vs brute 1.209e-06; one-generation falls from >= FHI among them 0, their q nan +- nan
+  L 5: passages 2712 (rate 1.061e-05); q 1.1381e-01 +- 5.1e-03 (other 4.8e-04, open 0.0e+00); NAT 307/2712 = 0.1132; nu*q 1.208e-06 vs brute 1.209e-06; one-generation falls from >= FHI among them 0, their q nan +- nan
+  L 6: passages 4676 (rate 1.830e-05); q 6.4735e-02 +- 2.9e-03 (other 5.0e-04, open 0.0e+00); NAT 307/4676 = 0.0657; nu*q 1.185e-06 vs brute 1.209e-06; one-generation falls from >= FHI among them 0, their q nan +- nan
+  L 8: passages 13165 (rate 5.153e-05); q 2.2928e-02 +- 1.0e-03 (other 7.1e-04, open 0.0e+00); NAT 308/13165 = 0.0234; nu*q 1.181e-06 vs brute 1.209e-06; one-generation falls from >= FHI among them 2, their q 5.0781e-01 +- 4.9e-01
+  L 10: passages 36018 (rate 1.410e-04); q 8.4689e-03 +- 3.5e-04 (other 6.0e-04, open 0.0e+00); NAT 308/36017 = 0.0086; nu*q 1.194e-06 vs brute 1.209e-06; one-generation falls from >= FHI among them 46, their q 1.2466e-01 +- 4.6e-02
+  L 12: passages 95527 (rate 3.739e-04); q 3.1210e-03 +- 1.2e-04 (other 4.4e-04, open 0.0e+00); NAT 308/95525 = 0.0032; nu*q 1.167e-06 vs brute 1.209e-06; one-generation falls from >= FHI among them 430, their q 2.4382e-02 +- 6.4e-03
+  L 14: passages 243045 (rate 9.513e-04); q 1.2128e-03 +- 4.4e-05 (other 3.5e-04, open 0.0e+00); NAT 308/243041 = 0.0013; nu*q 1.154e-06 vs brute 1.209e-06; one-generation falls from >= FHI among them 3348, their q 7.6398e-03 +- 1.2e-03
+deaths with a fall in the last 25 generations: 120/308 = 0.390 +- 0.028; generations from that (last) fall to death: mean 7.68, median 7; F 38.1 -> 16.5
+  largest one-generation drop in the last 25: mean 16.86 cells, from 35.9 to 19.0, mean 10.1 generations before death
+  mean F at lag 0..40 before death: 0.0 1.5 3.1 6.2 9.8 12.6 15.6 18.4 21.1 23.0 24.0 25.5 27.1 28.0 28.6 29.1 29.3 29.9 30.4 30.1 30.5 30.5 30.3 30.1 30.6 30.4 30.9 30.6 31.1 31.0 31.3 31.4 31.2 31.4 31.5 31.3 30.8 31.0 31.2 31.1 30.9

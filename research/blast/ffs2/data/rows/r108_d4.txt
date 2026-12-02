@@ -1,0 +1,123 @@
+SETUP R 15 NC 2064 face 108 D 4 real 1599 coins-read 369 coins-unread 96 seed 10801 gens 10000 reps 40 coin32 0 lookahead 4 lmin 4 ldep 99
+BIAS 0:0.50000 1:0.50000 2:0.50000 3:0.41510 4:0.41640 5:0.41560 6:0.41570 7:0.41560 8:0.41560 9:0.41570 10:0.41560 11:0.41640 12:0.41510 13:0.50000 14:0.50000 15:0.50000
+REP 0 expo 5017600 score 2.903462688e-04 lntau 23.5729 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 73063 cut_work 0 wgens 12807 worker_lanegens 6389249 loads 5289702 maxstack 647 secs 18.3
+LEVELS rep 0: 42:133285 39:133993 36:136150 33:135820 30:132155 27:131962 24:119770 21:147455 18:166448 15:135506 12:126750 9:126304 6:91642 3:87160 0:75029
+DFROM rep 0 (deaths by depth before the fatal step: count, share of the score): 15:73063:1.0000
+REP 1 expo 5017600 score 2.616148518e-04 lntau 23.6771 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 65833 cut_work 0 wgens 12401 worker_lanegens 6127356 loads 5140826 maxstack 823 secs 18.2
+LEVELS rep 1: 42:133430 39:134462 36:134486 33:132601 30:127106 27:128190 24:125065 21:144375 18:150309 15:158650 12:115573 9:94981 6:70958 3:105832 0:90056
+DFROM rep 1 (deaths by depth before the fatal step: count, share of the score): 15:65833:1.0000
+REP 2 expo 5017600 score 2.676075180e-04 lntau 23.6545 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 67341 cut_work 0 wgens 12174 worker_lanegens 6099130 loads 5000290 maxstack 647 secs 18.1
+LEVELS rep 2: 42:134538 39:134326 36:135050 33:138211 30:132655 27:127059 24:121830 21:137777 18:161251 15:127556 12:106254 9:96497 6:86415 3:77722 0:67543
+DFROM rep 2 (deaths by depth before the fatal step: count, share of the score): 15:67341:1.0000
+REP 3 expo 5017600 score 3.105536348e-04 lntau 23.5056 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 78148 cut_work 0 wgens 13220 worker_lanegens 6629592 loads 5449154 maxstack 600 secs 18.9
+LEVELS rep 3: 42:134669 39:135403 36:137495 33:138331 30:133138 27:137701 24:143086 21:176471 18:139996 15:145712 12:135262 9:121412 6:86676 3:87755 0:81703
+DFROM rep 3 (deaths by depth before the fatal step: count, share of the score): 15:78148:1.0000
+REP 4 expo 5017600 score 2.715814346e-04 lntau 23.6397 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 68341 cut_work 0 wgens 12267 worker_lanegens 6091100 loads 5024506 maxstack 618 secs 18.2
+LEVELS rep 4: 42:133634 39:134228 36:135202 33:136104 30:133877 27:132307 24:127731 21:152112 18:133288 15:129771 12:115703 9:104410 6:81884 3:75493 0:70053
+DFROM rep 4 (deaths by depth before the fatal step: count, share of the score): 15:68341:1.0000
+REP 5 expo 5017600 score 1.841115563e-04 lntau 24.0284 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 46330 cut_work 0 wgens 10663 worker_lanegens 5085095 loads 4291072 maxstack 496 secs 15.9
+LEVELS rep 5: 42:133361 39:133234 36:133776 33:132844 30:127456 27:119696 24:112559 21:131824 18:121794 15:92311 12:79424 9:70061 6:64452 3:53810 0:46667
+DFROM rep 5 (deaths by depth before the fatal step: count, share of the score): 15:46330:1.0000
+REP 6 expo 5017600 score 2.598782502e-04 lntau 23.6838 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 65396 cut_work 0 wgens 12937 worker_lanegens 6495636 loads 5449555 maxstack 674 secs 20.1
+LEVELS rep 6: 42:134826 39:136039 36:137431 33:139023 30:137914 27:136805 24:134032 21:138765 18:142375 15:160290 12:152589 9:103370 6:115669 3:85471 0:66231
+DFROM rep 6 (deaths by depth before the fatal step: count, share of the score): 15:65396:1.0000
+REP 7 expo 5017600 score 6.111009475e-04 lntau 22.8287 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 153778 cut_work 0 wgens 15564 worker_lanegens 7935017 loads 5936950 maxstack 708 secs 22.5
+LEVELS rep 7: 42:133885 39:134302 36:135331 33:135633 30:134740 27:131820 24:120502 21:172008 18:123121 15:128731 12:158487 9:169184 6:170752 3:159545 0:149371
+DFROM rep 7 (deaths by depth before the fatal step: count, share of the score): 15:153778:1.0000
+REP 8 expo 5017600 score 2.591549974e-04 lntau 23.6865 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 65214 cut_work 0 wgens 12446 worker_lanegens 6118189 loads 5067228 maxstack 778 secs 17.9
+LEVELS rep 8: 42:133552 39:134304 36:135861 33:135350 30:134259 27:127215 24:135902 21:144256 18:121474 15:137216 12:147842 9:101388 6:78047 3:70313 0:64197
+DFROM rep 8 (deaths by depth before the fatal step: count, share of the score): 15:65214:1.0000
+REP 9 expo 5017600 score 3.268069537e-04 lntau 23.4546 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 82238 cut_work 0 wgens 12491 worker_lanegens 6340503 loads 5142311 maxstack 487 secs 19.0
+LEVELS rep 9: 42:133711 39:134562 36:135317 33:134937 30:131517 27:129138 24:112446 21:145075 18:136061 15:124973 12:135832 9:133512 6:85918 3:92626 0:84685
+DFROM rep 9 (deaths by depth before the fatal step: count, share of the score): 15:82238:1.0000
+REP 10 expo 5017600 score 2.062264022e-04 lntau 23.9150 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 51895 cut_work 0 wgens 11749 worker_lanegens 5768804 loads 4857162 maxstack 612 secs 17.8
+LEVELS rep 10: 42:134110 39:134587 36:133746 33:134731 30:129001 27:129895 24:121874 21:143227 18:134627 15:166841 12:97813 9:77378 6:72926 3:57222 0:52947
+DFROM rep 10 (deaths by depth before the fatal step: count, share of the score): 15:51895:1.0000
+REP 11 expo 5017600 score 2.096638400e-04 lntau 23.8985 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 52760 cut_work 0 wgens 11731 worker_lanegens 5750022 loads 4814335 maxstack 745 secs 17.4
+LEVELS rep 11: 42:134564 39:134301 36:134662 33:134514 30:130848 27:131326 24:121244 21:158440 18:138635 15:113995 12:119400 9:87876 6:65420 3:59127 0:52822
+DFROM rep 11 (deaths by depth before the fatal step: count, share of the score): 15:52760:1.0000
+REP 12 expo 5017600 score 4.298784286e-04 lntau 23.1805 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 108175 cut_work 0 wgens 13371 worker_lanegens 6598150 loads 5263852 maxstack 670 secs 20.7
+LEVELS rep 12: 42:133751 39:133425 36:134132 33:131467 30:127030 27:124525 24:117353 21:141005 18:132569 15:133048 12:135699 9:117111 6:117264 3:117682 0:111945
+DFROM rep 12 (deaths by depth before the fatal step: count, share of the score): 15:108175:1.0000
+REP 13 expo 5017600 score 4.324535266e-04 lntau 23.1745 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 108823 cut_work 0 wgens 13028 worker_lanegens 6558144 loads 5238376 maxstack 645 secs 19.6
+LEVELS rep 13: 42:134243 39:135134 36:136213 33:138804 30:132879 27:127906 24:125244 21:146331 18:128862 15:126390 12:120659 9:123499 6:109221 3:105680 0:108411
+DFROM rep 13 (deaths by depth before the fatal step: count, share of the score): 15:108823:1.0000
+REP 14 expo 5017600 score 2.528762092e-04 lntau 23.7111 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 63634 cut_work 0 wgens 11921 worker_lanegens 5949511 loads 4963389 maxstack 732 secs 18.4
+LEVELS rep 14: 42:133766 39:134282 36:135433 33:135820 30:130802 27:135058 24:125601 21:146340 18:131995 15:110243 12:123343 9:125666 6:67782 3:76351 0:64130
+DFROM rep 14 (deaths by depth before the fatal step: count, share of the score): 15:63634:1.0000
+REP 15 expo 5017600 score 2.097035792e-04 lntau 23.8983 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 52770 cut_work 0 wgens 11678 worker_lanegens 5590581 loads 4622743 maxstack 576 secs 17.7
+LEVELS rep 15: 42:134037 39:134223 36:135220 33:133633 30:128248 27:127490 24:120265 21:138449 18:120980 15:110357 12:117644 9:76666 6:69930 3:58845 0:53710
+DFROM rep 15 (deaths by depth before the fatal step: count, share of the score): 15:52770:1.0000
+REP 16 expo 5017600 score 2.622467045e-04 lntau 23.6747 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 65992 cut_work 0 wgens 12112 worker_lanegens 5988041 loads 4962568 maxstack 730 secs 17.2
+LEVELS rep 16: 42:134698 39:135214 36:135471 33:135902 30:133014 27:133073 24:126004 21:144580 18:137043 15:113327 12:121952 9:96549 6:84131 3:80725 0:67126
+DFROM rep 16 (deaths by depth before the fatal step: count, share of the score): 15:65992:1.0000
+REP 17 expo 5017600 score 6.688975906e-04 lntau 22.7383 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 168322 cut_work 0 wgens 15687 worker_lanegens 7804891 loads 5808427 maxstack 742 secs 21.3
+LEVELS rep 17: 42:134452 39:135055 36:136263 33:137392 30:135864 27:138999 24:133461 21:135196 18:144215 15:142649 12:139189 9:145626 6:143034 3:159958 0:160425
+DFROM rep 17 (deaths by depth before the fatal step: count, share of the score): 15:168322:1.0000
+REP 18 expo 5017600 score 3.133512721e-04 lntau 23.4966 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 78852 cut_work 0 wgens 12558 worker_lanegens 6269863 loads 5137301 maxstack 882 secs 17.9
+LEVELS rep 18: 42:134006 39:134756 36:137171 33:135629 30:132107 27:131812 24:129677 21:158371 18:151410 15:120495 12:115453 9:104814 6:89945 3:82761 0:82192
+DFROM rep 18 (deaths by depth before the fatal step: count, share of the score): 15:78852:1.0000
+REP 19 expo 5017600 score 3.061982222e-04 lntau 23.5197 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 77052 cut_work 0 wgens 12621 worker_lanegens 6297213 loads 5189265 maxstack 635 secs 18.6
+LEVELS rep 19: 42:134239 39:134548 36:134544 33:135113 30:128868 27:129312 24:118011 21:138244 18:121311 15:140713 12:151267 9:128824 6:91156 3:92374 0:80727
+DFROM rep 19 (deaths by depth before the fatal step: count, share of the score): 15:77052:1.0000
+REP 20 expo 5017600 score 3.160813528e-04 lntau 23.4880 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 79539 cut_work 0 wgens 13347 worker_lanegens 6697700 loads 5514714 maxstack 809 secs 19.4
+LEVELS rep 20: 42:134049 39:134646 36:135424 33:138110 30:138272 27:138866 24:142054 21:173888 18:172135 15:134500 12:137107 9:107890 6:94352 3:89645 0:81060
+DFROM rep 20 (deaths by depth before the fatal step: count, share of the score): 15:79539:1.0000
+REP 21 expo 5017600 score 5.365224546e-04 lntau 22.9589 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 135011 cut_work 0 wgens 13163 worker_lanegens 6321034 loads 4928762 maxstack 651 secs 18.5
+LEVELS rep 21: 42:133819 39:134181 36:134127 33:132409 30:125755 27:126261 24:112605 21:133893 18:110898 15:104507 12:105291 9:99007 6:114384 3:131850 0:138565
+DFROM rep 21 (deaths by depth before the fatal step: count, share of the score): 15:135011:1.0000
+REP 22 expo 5017600 score 5.910883035e-04 lntau 22.8620 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 148742 cut_work 0 wgens 14643 worker_lanegens 7091870 loads 5369267 maxstack 790 secs 20.3
+LEVELS rep 22: 42:133434 39:132751 36:132809 33:133363 30:129475 27:132037 24:121222 21:130733 18:117033 15:131653 12:128208 9:119933 6:138713 3:148169 0:143419
+DFROM rep 22 (deaths by depth before the fatal step: count, share of the score): 15:148742:1.0000
+REP 23 expo 5017600 score 2.843337330e-04 lntau 23.5938 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 71550 cut_work 0 wgens 12878 worker_lanegens 6476237 loads 5367540 maxstack 691 secs 19.2
+LEVELS rep 23: 42:134826 39:135465 36:136963 33:139529 30:133185 27:134637 24:128141 21:152078 18:144070 15:139213 12:134545 9:154707 6:80833 3:84727 0:71895
+DFROM rep 23 (deaths by depth before the fatal step: count, share of the score): 15:71550:1.0000
+REP 24 expo 5017600 score 4.481266537e-04 lntau 23.1389 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 112767 cut_work 0 wgens 14214 worker_lanegens 7086227 loads 5689033 maxstack 715 secs 19.4
+LEVELS rep 24: 42:134102 39:134877 36:135084 33:136554 30:131111 27:139539 24:128959 21:160628 18:144405 15:178407 12:134302 9:132758 6:110637 3:119447 0:116993
+DFROM rep 24 (deaths by depth before the fatal step: count, share of the score): 15:112767:1.0000
+REP 25 expo 5017600 score 5.955351162e-04 lntau 22.8545 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 149861 cut_work 0 wgens 14993 worker_lanegens 7423873 loads 5557791 maxstack 836 secs 20.7
+LEVELS rep 25: 42:133793 39:133698 36:133788 33:132519 30:127346 27:129167 24:122614 21:129524 18:112529 15:125135 12:145919 9:141446 6:157001 3:166181 0:150151
+DFROM rep 25 (deaths by depth before the fatal step: count, share of the score): 15:149861:1.0000
+REP 26 expo 5017600 score 2.897859466e-04 lntau 23.5748 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 72922 cut_work 0 wgens 11521 worker_lanegens 5681171 loads 4629273 maxstack 751 secs 16.9
+LEVELS rep 26: 42:133400 39:134442 36:135547 33:136882 30:135361 27:130497 24:117236 21:139269 18:101289 15:106812 12:101499 9:87258 6:76280 3:77828 0:74638
+DFROM rep 26 (deaths by depth before the fatal step: count, share of the score): 15:72922:1.0000
+REP 27 expo 5017600 score 2.214663723e-04 lntau 23.8437 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 55730 cut_work 0 wgens 11383 worker_lanegens 5458356 loads 4569242 maxstack 627 secs 16.6
+LEVELS rep 27: 42:134226 39:134900 36:136201 33:133667 30:131623 27:133232 24:127703 21:146724 18:112092 15:93870 12:86695 9:92666 6:70391 3:58976 0:57315
+DFROM rep 27 (deaths by depth before the fatal step: count, share of the score): 15:55730:1.0000
+REP 28 expo 5017600 score 2.558049857e-04 lntau 23.6996 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 64371 cut_work 0 wgens 12305 worker_lanegens 5992518 loads 5020325 maxstack 906 secs 17.8
+LEVELS rep 28: 42:133913 39:134255 36:135482 33:135134 30:133815 27:131237 24:127455 21:143977 18:140628 15:150623 12:101421 9:106440 6:75697 3:68654 0:67669
+DFROM rep 28 (deaths by depth before the fatal step: count, share of the score): 15:64371:1.0000
+REP 29 expo 5017600 score 3.170191971e-04 lntau 23.4850 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 79775 cut_work 0 wgens 13400 worker_lanegens 6696686 loads 5447789 maxstack 779 secs 19.3
+LEVELS rep 29: 42:133426 39:133666 36:133373 33:133292 30:130924 27:132812 24:125864 21:157560 18:165812 15:156398 12:125314 9:115577 6:108171 3:94540 0:81816
+DFROM rep 29 (deaths by depth before the fatal step: count, share of the score): 15:79775:1.0000
+REP 30 expo 5017600 score 2.317309989e-04 lntau 23.7984 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 58313 cut_work 0 wgens 11812 worker_lanegens 5787279 loads 4850005 maxstack 625 secs 17.5
+LEVELS rep 30: 42:134306 39:134516 36:134895 33:135055 30:133009 27:126989 24:128971 21:148777 18:149149 15:117022 12:112046 9:90963 6:63952 3:61660 0:57114
+DFROM rep 30 (deaths by depth before the fatal step: count, share of the score): 15:58313:1.0000
+REP 31 expo 5017600 score 2.556619247e-04 lntau 23.7001 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 64335 cut_work 0 wgens 12554 worker_lanegens 6271122 loads 5241125 maxstack 567 secs 18.3
+LEVELS rep 31: 42:133357 39:133984 36:134415 33:133032 30:125863 27:126126 24:120110 21:126815 18:172844 15:194184 12:110096 9:113615 6:77631 3:74350 0:64628
+DFROM rep 31 (deaths by depth before the fatal step: count, share of the score): 15:64335:1.0000
+REP 32 expo 5017600 score 2.361738377e-04 lntau 23.7794 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 59431 cut_work 0 wgens 11481 worker_lanegens 5540811 loads 4615313 maxstack 831 secs 16.5
+LEVELS rep 32: 42:133672 39:133503 36:133704 33:133350 30:133976 27:128166 24:114736 21:138797 18:142789 15:100695 12:104659 9:77923 6:64301 3:63345 0:61274
+DFROM rep 32 (deaths by depth before the fatal step: count, share of the score): 15:59431:1.0000
+REP 33 expo 5017600 score 3.426668548e-04 lntau 23.4072 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 86229 cut_work 0 wgens 12449 worker_lanegens 6155916 loads 4964552 maxstack 678 secs 17.9
+LEVELS rep 33: 42:134397 39:135367 36:136681 33:135714 30:132509 27:128827 24:122386 21:140944 18:113129 15:110257 12:110047 9:104897 6:112636 3:94542 0:92358
+DFROM rep 33 (deaths by depth before the fatal step: count, share of the score): 15:86229:1.0000
+REP 34 expo 5017600 score 3.187796421e-04 lntau 23.4795 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 80218 cut_work 0 wgens 13287 worker_lanegens 6620970 loads 5428580 maxstack 714 secs 19.5
+LEVELS rep 34: 42:134135 39:134004 36:136006 33:133807 30:134883 27:139017 24:137000 21:157430 18:126089 15:156248 12:162188 9:105468 6:96265 3:94770 0:81119
+DFROM rep 34 (deaths by depth before the fatal step: count, share of the score): 15:80218:1.0000
+REP 35 expo 5017600 score 3.032694456e-04 lntau 23.5294 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 76315 cut_work 0 wgens 12828 worker_lanegens 6201273 loads 5074807 maxstack 975 secs 18.4
+LEVELS rep 35: 42:133672 39:133998 36:134675 33:133428 30:132068 27:126967 24:130636 21:141757 18:118755 15:138316 12:127590 9:109307 6:89023 3:88598 0:82958
+DFROM rep 35 (deaths by depth before the fatal step: count, share of the score): 15:76315:1.0000
+REP 36 expo 5017600 score 3.626993684e-04 lntau 23.3504 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 91270 cut_work 0 wgens 12958 worker_lanegens 6458487 loads 5232337 maxstack 669 secs 20.0
+LEVELS rep 36: 42:134235 39:134763 36:135531 33:137010 30:133296 27:131906 24:122447 21:150491 18:158868 15:119573 12:128733 9:104777 6:97638 3:100560 0:92434
+DFROM rep 36 (deaths by depth before the fatal step: count, share of the score): 15:91270:1.0000
+REP 37 expo 5017600 score 1.883715949e-04 lntau 24.0056 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 47402 cut_work 0 wgens 11067 worker_lanegens 5368672 loads 4534049 maxstack 586 secs 17.4
+LEVELS rep 37: 42:134071 39:134958 36:136200 33:136758 30:135252 27:129121 24:129092 21:156436 18:114798 15:107162 12:99456 9:65428 6:54027 3:48321 0:48526
+DFROM rep 37 (deaths by depth before the fatal step: count, share of the score): 15:47402:1.0000
+REP 38 expo 5017600 score 2.269185859e-04 lntau 23.8194 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 57102 cut_work 0 wgens 12072 worker_lanegens 5920220 loads 4946485 maxstack 588 secs 18.5
+LEVELS rep 38: 42:134230 39:134314 36:134547 33:134359 30:129917 27:123886 24:127004 21:150396 18:178818 15:106639 12:110955 9:93636 6:73743 3:65902 0:59216
+DFROM rep 38 (deaths by depth before the fatal step: count, share of the score): 15:57102:1.0000
+REP 39 expo 5017600 score 3.141698989e-04 lntau 23.4940 deaths_main 0 lntau_brute 0.0000 any_main 0 deaths_work 79058 cut_work 0 wgens 12970 worker_lanegens 6309629 loads 5157885 maxstack 810 secs 19.7
+LEVELS rep 39: 42:134184 39:134372 36:133602 33:132991 30:131428 27:132728 24:122658 21:128574 18:104258 15:100319 12:142972 9:113422 6:141230 3:127921 0:83889
+DFROM rep 39 (deaths by depth before the fatal step: count, share of the score): 15:79058:1.0000
+POOLED expo 200704000 score 1.297045846e-02 lntau 23.4624

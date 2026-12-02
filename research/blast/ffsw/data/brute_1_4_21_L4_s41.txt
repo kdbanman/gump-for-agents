@@ -1,0 +1,2 @@
+BRUTE 1 4 21 seed 41 gens 6000000 L 4 biases 0.41577 0.40576
+BASIN mode 1 A 63 L 4 exposure 3.070892e+09 deaths 5537 (layer0 5537 layer7 0) pop_mean 32.5631 pop_sd 4.9716 lntau_face 13.2260 +- 0.0134

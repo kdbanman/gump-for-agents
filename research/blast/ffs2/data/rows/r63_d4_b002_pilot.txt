@@ -1,0 +1,34 @@
+SETUP R 11 NC 876 face 63 D 4 real 780 coins-read 93 coins-unread 3 seed 506302 gens 8000 reps 8 coin32 0 lookahead 6 lmin 6 ldep 99
+BIAS 0:0.02000 1:0.02000 2:0.02000 3:0.02000 4:0.02000 5:0.02000 6:0.02000 7:0.02000 8:0.02000 9:0.02000 10:0.02000 11:0.02000
+REP 0 expo 3980738 score 7.000000000e+00 lntau 13.2511 deaths_main 7 lntau_brute 13.2511 any_main 65 deaths_work 0 cut_work 0 wgens 0 worker_lanegens 0 loads 0 maxstack 0 secs 1.7
+LEVELS rep 0: 21:116866 18:38681 15:11158 12:2923 9:735 6:174 3:42 0:12
+DFROM rep 0 (deaths by depth before the fatal step: count, share of the score): 8:7:1.0000
+PILOT round 0 T 21,18,15,12,9,6,3,0 r 3.021,3.467,3.817,3.977,4.224,1.000,1.000,1.000
+REP 1 expo 4083758 score 7.274690671e+00 lntau 13.2381 deaths_main 5 lntau_brute 13.6131 any_main 61 deaths_work 4881 cut_work 121 wgens 7521 worker_lanegens 2113513 loads 1636024 maxstack 244 secs 5.2
+LEVELS rep 1: 21:120581 18:119770 15:118899 12:122487 9:123280 6:136227 3:36664 0:11740
+DFROM rep 1 (deaths by depth before the fatal step: count, share of the score): 8:4886:1.0000
+PILOT round 1 T 21,18,15,12,9,6,3,0 r 3.042,3.492,3.705,3.951,3.823,3.716,3.123,2.403
+REP 2 expo 4083860 score 6.136921111e+00 lntau 13.4082 deaths_main 6 lntau_brute 13.4308 any_main 61 deaths_work 101716 cut_work 72 wgens 8348 worker_lanegens 3210600 loads 2201561 maxstack 725 secs 6.0
+LEVELS rep 2: 21:120177 18:120569 15:121930 12:119861 9:117884 6:107724 3:104462 0:88997
+DFROM rep 2 (deaths by depth before the fatal step: count, share of the score): 8:101722:1.0000
+PILOT round 2 T 21,18,15,12,9,6,3,0 r 3.032,3.453,3.769,4.018,4.183,3.832,3.666,2.102
+REP 3 expo 4081422 score 6.774016626e+00 lntau 13.3089 deaths_main 5 lntau_brute 13.6125 any_main 72 deaths_work 132648 cut_work 317 wgens 8571 worker_lanegens 3674515 loads 2456248 maxstack 847 secs 6.3
+LEVELS rep 3: 21:119775 18:119209 15:118290 12:118372 9:117945 6:128302 3:126845 0:143873
+DFROM rep 3 (deaths by depth before the fatal step: count, share of the score): 8:132653:1.0000
+PILOT round 3 T 21,18,15,12,9,6,3,0 r 3.046,3.480,3.767,4.032,3.846,3.876,3.232,2.280
+REP 4 expo 4083693 score 7.160974020e+00 lntau 13.2539 deaths_main 4 lntau_brute 13.8362 any_main 62 deaths_work 126613 cut_work 372 wgens 8582 worker_lanegens 3506768 loads 2349679 maxstack 968 secs 6.2
+LEVELS rep 4: 21:120579 18:120854 15:121157 12:120605 9:123799 6:116756 3:116780 0:119902
+DFROM rep 4 (deaths by depth before the fatal step: count, share of the score): 8:126617:1.0000
+PILOT round 4 T 21,18,15,12,9,6,3,0 r 3.039,3.471,3.784,3.928,4.077,3.875,3.148,2.159
+REP 5 expo 4079760 score 7.142801220e+00 lntau 13.2554 deaths_main 11 lntau_brute 12.8237 any_main 82 deaths_work 120262 cut_work 1839 wgens 8753 worker_lanegens 3664771 loads 2454530 maxstack 1069 secs 6.1
+LEVELS rep 5: 21:119982 18:120218 15:120281 12:122487 9:123132 6:132730 3:137591 0:141237
+DFROM rep 5 (deaths by depth before the fatal step: count, share of the score): 8:120273:1.0000
+PILOT round 5 T 21,18,15,12,9,6,3,0 r 3.033,3.469,3.716,3.907,3.783,3.738,3.066,2.535
+REP 6 expo 4082393 score 5.284084581e+00 lntau 13.5575 deaths_main 3 lntau_brute 14.1236 any_main 68 deaths_work 88757 cut_work 366 wgens 8035 worker_lanegens 2984030 loads 2057279 maxstack 696 secs 5.6
+LEVELS rep 6: 21:119752 18:119402 15:118310 12:113639 9:110459 6:97807 3:84350 0:76544
+DFROM rep 6 (deaths by depth before the fatal step: count, share of the score): 8:88760:1.0000
+PILOT round 6 T 21,18,15,12,9,6,3,0 r 3.042,3.501,3.869,4.020,4.272,4.334,3.379,2.186
+REP 7 expo 4084054 score 5.918296517e+00 lntau 13.4446 deaths_main 6 lntau_brute 13.4308 any_main 59 deaths_work 134119 cut_work 207 wgens 8789 worker_lanegens 3851186 loads 2602619 maxstack 861 secs 6.4
+LEVELS rep 7: 21:120765 18:120860 15:119204 12:122003 9:122807 6:128132 3:147717 0:137078
+DFROM rep 7 (deaths by depth before the fatal step: count, share of the score): 8:134125:1.0000
+PILOT round 7 T 21,18,15,12,9,6,3,0 r 3.040,3.550,3.780,3.994,4.094,3.760,3.641,2.235

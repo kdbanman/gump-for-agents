@@ -1,0 +1,50 @@
+TOY X 20 Y 16 seed 77 gens 150000 rows - exposure 7.118613e+07 watched 7664 other_edge 7727 cuts 2614 settled 34 longest_life 43542 lntau_watched 9.1365 +- 0.0114
+ROW density (over 7.1168e+07 counted lane-generations in which no life ended): 0:0.57635 1:0.50734 2:0.45347 3:0.46759 4:0.47382 5:0.47171 6:0.47121 7:0.47161 8:0.47152 9:0.47131 10:0.47185 11:0.47405 12:0.46758 13:0.45337 14:0.50724 15:0.57617
+COIN bias:
+POP mean 11.5269 : 1:2.799e-04 2:6.780e-04 3:2.386e-03 4:5.619e-03 5:1.240e-02 6:2.295e-02 7:3.881e-02 8:6.118e-02 9:8.756e-02 10:1.139e-01 11:1.331e-01 12:1.396e-01 13:1.298e-01 14:1.062e-01 15:7.392e-02 16:4.284e-02 17:1.990e-02 18:6.926e-03 19:1.653e-03 20:2.721e-04
+TJT row 0 link row+-1 samples 7.117e+08 dens_q 0.57633 A -0.05942 delta +0.02759 self 0.16345
+TJT row 0 link row+-2 samples 7.117e+08 dens_q 0.57633 A -0.06546 delta +0.01840 self 0.16345
+TJT row 0 link down1 samples 3.558e+08 dens_q 0.50734 A -0.06540 delta +0.03103 self 0.16345
+TJT row 0 link down2 samples 3.558e+08 dens_q 0.45345 A -0.08950 delta +0.02016 self 0.16345
+TJT row 1 link row+-1 samples 7.117e+08 dens_q 0.50734 A -0.08882 delta +0.02777 self 0.14598
+TJT row 1 link row+-2 samples 7.117e+08 dens_q 0.50734 A -0.09494 delta +0.01782 self 0.14598
+TJT row 1 link up1 samples 3.558e+08 dens_q 0.57633 A -0.07112 delta +0.02605 self 0.14598
+TJT row 1 link down1 samples 3.558e+08 dens_q 0.45345 A -0.09584 delta +0.02480 self 0.14598
+TJT row 1 link down2 samples 3.558e+08 dens_q 0.46759 A -0.09158 delta +0.01952 self 0.14598
+TJT row 2 link row+-1 samples 7.117e+08 dens_q 0.45345 A -0.10662 delta +0.02428 self 0.12847
+TJT row 2 link row+-2 samples 7.117e+08 dens_q 0.45345 A -0.10813 delta +0.01668 self 0.12847
+TJT row 2 link up1 samples 3.558e+08 dens_q 0.50734 A -0.10278 delta +0.02616 self 0.12847
+TJT row 2 link up2 samples 3.558e+08 dens_q 0.57633 A -0.09342 delta +0.01805 self 0.12847
+TJT row 2 link down1 samples 3.558e+08 dens_q 0.46759 A -0.10353 delta +0.02209 self 0.12847
+TJT row 2 link down2 samples 3.558e+08 dens_q 0.47385 A -0.10614 delta +0.01411 self 0.12847
+TJT row 3 link row+-1 samples 7.117e+08 dens_q 0.46759 A -0.10218 delta +0.02367 self 0.13231
+TJT row 3 link row+-2 samples 7.117e+08 dens_q 0.46759 A -0.10352 delta +0.01655 self 0.13231
+TJT row 3 link up1 samples 3.558e+08 dens_q 0.45345 A -0.10465 delta +0.02282 self 0.13231
+TJT row 3 link up2 samples 3.558e+08 dens_q 0.50734 A -0.09663 delta +0.01839 self 0.13231
+TJT row 3 link down1 samples 3.558e+08 dens_q 0.47385 A -0.10084 delta +0.02205 self 0.13231
+TJT row 3 link down2 samples 3.558e+08 dens_q 0.47172 A -0.10458 delta +0.01469 self 0.13231
+TJT row 4 link row+-1 samples 7.117e+08 dens_q 0.47385 A -0.09846 delta +0.02331 self 0.13488
+TJT row 4 link row+-2 samples 7.117e+08 dens_q 0.47385 A -0.09993 delta +0.01640 self 0.13488
+TJT row 4 link up1 samples 3.558e+08 dens_q 0.46759 A -0.09879 delta +0.02198 self 0.13488
+TJT row 4 link up2 samples 3.558e+08 dens_q 0.45345 A -0.10304 delta +0.01558 self 0.13488
+TJT row 4 link down1 samples 3.558e+08 dens_q 0.47172 A -0.09896 delta +0.02321 self 0.13488
+TJT row 4 link down2 samples 3.558e+08 dens_q 0.47124 A -0.10008 delta +0.01623 self 0.13488
+TJT row 5 link row+-1 samples 7.117e+08 dens_q 0.47172 A -0.10022 delta +0.02331 self 0.13383
+TJT row 5 link row+-2 samples 7.117e+08 dens_q 0.47172 A -0.10153 delta +0.01641 self 0.13383
+TJT row 5 link up1 samples 3.558e+08 dens_q 0.47385 A -0.10000 delta +0.02317 self 0.13383
+TJT row 5 link up2 samples 3.558e+08 dens_q 0.46759 A -0.10234 delta +0.01590 self 0.13383
+TJT row 5 link down1 samples 3.558e+08 dens_q 0.47124 A -0.10047 delta +0.02330 self 0.13383
+TJT row 5 link down2 samples 3.558e+08 dens_q 0.47159 A -0.10165 delta +0.01633 self 0.13383
+TJT row 6 link row+-1 samples 7.117e+08 dens_q 0.47124 A -0.10095 delta +0.02340 self 0.13343
+TJT row 6 link row+-2 samples 7.117e+08 dens_q 0.47124 A -0.10218 delta +0.01642 self 0.13343
+TJT row 6 link up1 samples 3.558e+08 dens_q 0.47172 A -0.10094 delta +0.02326 self 0.13343
+TJT row 6 link up2 samples 3.558e+08 dens_q 0.47385 A -0.10171 delta +0.01624 self 0.13343
+TJT row 6 link down1 samples 3.558e+08 dens_q 0.47159 A -0.10105 delta +0.02333 self 0.13343
+TJT row 6 link down2 samples 3.558e+08 dens_q 0.47148 A -0.10240 delta +0.01634 self 0.13343
+TJT row 7 link row+-1 samples 7.117e+08 dens_q 0.47159 A -0.10066 delta +0.02333 self 0.13364
+TJT row 7 link row+-2 samples 7.117e+08 dens_q 0.47159 A -0.10190 delta +0.01637 self 0.13364
+TJT row 7 link up1 samples 3.558e+08 dens_q 0.47124 A -0.10068 delta +0.02329 self 0.13364
+TJT row 7 link up2 samples 3.558e+08 dens_q 0.47172 A -0.10176 delta +0.01632 self 0.13364
+TJT row 7 link down1 samples 3.558e+08 dens_q 0.47148 A -0.10071 delta +0.02331 self 0.13364
+TJT row 7 link down2 samples 3.558e+08 dens_q 0.47129 A -0.10209 delta +0.01633 self 0.13364
+REC H 5 : 0:7664/7664 1:16412/7663 2:41637/7662 3:124463/7662 4:371490/7662 5:371490/7662 6:371490/7662 7:371490/7662 8:371490/7662 9:371490/7662 10:371490/7662 11:371490/7662

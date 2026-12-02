@@ -1,0 +1,22 @@
+# python3 blockmc2.py 10 50 5 1.5 120 150 41 core dead,greedy,tr:kill-dead,tr:pop-copy
+mode core; u 10 T 50 theta 5.00: 120 starts with score in [theta, theta+1.50) (from 20000 candidates)
+right empty outside dead        : mean failure 0.0944, largest over starts 0.2200 (start 9, live 6)
+right empty outside greedy      : mean failure 0.1023, largest over starts 0.1933 (start 51, live 5)
+right empty outside tr:kill-dead: mean failure 0.1168, largest over starts 0.2400 (start 35, live 11)
+right empty outside tr:pop-copy : mean failure 0.1196, largest over starts 0.2533 (start 104, live 6)
+right full  outside dead        : mean failure 0.0759, largest over starts 0.1467 (start 42, live 7)
+right full  outside greedy      : mean failure 0.0920, largest over starts 0.2133 (start 102, live 26)
+right full  outside tr:kill-dead: mean failure 0.1096, largest over starts 0.2133 (start 70, live 26)
+right full  outside tr:pop-copy : mean failure 0.1119, largest over starts 0.1933 (start 25, live 23)
+right coin  outside dead        : mean failure 0.0720, largest over starts 0.1333 (start 110, live 19)
+right coin  outside greedy      : mean failure 0.0755, largest over starts 0.1267 (start 43, live 23)
+right coin  outside tr:kill-dead: mean failure 0.0946, largest over starts 0.1667 (start 75, live 7)
+right coin  outside tr:pop-copy : mean failure 0.0923, largest over starts 0.1533 (start 76, live 5)
+pooled law of the score at time T: P(e < q) for q = [0.5, 2, 4, 5, 6, 8, 10, 12, 14] : 0.0131 0.0178 0.0337 0.0540 0.0917 0.2517 0.5921 0.9411 0.9998
+WORST failure frequency 0.2533 (reps 150 per start, so its own noise is about 0.036) at ('empty', 'tr:pop-copy', '001010011011000000000000000000')
+MEAN failure over starts and policies 0.0964
+RERUN start 104 right empty outside tr:pop-copy : first pass 0.2533, fresh 2000 replicas 0.1850 +- 0.0087   left half 001010011011000000000000000000
+RERUN start  35 right empty outside tr:kill-dead: first pass 0.2400, fresh 2000 replicas 0.1795 +- 0.0086   left half 111111111000010000010000000000
+RERUN start   9 right empty outside dead        : first pass 0.2200, fresh 2000 replicas 0.1385 +- 0.0077   left half 100100000100100100100000000000
+RERUN start  70 right full  outside tr:kill-dead: first pass 0.2133, fresh 2000 replicas 0.1440 +- 0.0079   left half 111111111110111000111111111111
+RERUN start 102 right full  outside greedy      : first pass 0.2133, fresh 2000 replicas 0.1640 +- 0.0083   left half 111111111011011101111111011111

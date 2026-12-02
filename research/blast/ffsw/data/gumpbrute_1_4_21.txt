@@ -1,0 +1,3 @@
+DENS 1 4 21 seed 11 gens 3000000
+BASIN mode 0 A 63 L 8 exposure 1.534779e+09 deaths 6102 (layer0 3019 layer7 3083) pop_mean 32.5830 pop_sd 4.9433 lntau_face 13.1284 +- 0.0128
+LAYERS 0.51718 0.43453 0.40564 0.41568 0.41569 0.40564 0.43455 0.51721

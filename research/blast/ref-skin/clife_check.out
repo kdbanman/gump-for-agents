@@ -1,0 +1,12 @@
+hull 9 4: A=198 M=114; 150 random (x, w) lanes against oracle.step: 0 differ
+hull 9 4 MUTANT: A=198 M=114; 150 random (x, w) lanes against oracle.step: 14 differ
+hull 9 3: A=144 M=111; 150 random (x, w) lanes against oracle.step: 0 differ
+hull 9 3 MUTANT: A=144 M=111; 150 random (x, w) lanes against oracle.step: 20 differ
+hull 9 2: A=90 M=108; 150 random (x, w) lanes against oracle.step: 0 differ
+hull 9 2 MUTANT: A=90 M=108; 150 random (x, w) lanes against oracle.step: 18 differ
+hull 9 1: A=45 M=99; 150 random (x, w) lanes against oracle.step: 0 differ
+hull 9 1 MUTANT: A=45 M=99; 150 random (x, w) lanes against oracle.step: 20 differ
+hull 9 1: 150 generations x 3 lanes, lane stepper against oracle.step: 0 differing states; final populations {0: 24, 777: 22, 2047: 30}
+hull 9 3: 150 generations x 3 lanes, lane stepper against oracle.step: 0 differing states; final populations {0: 67, 777: 77, 2047: 67}
+hull 11 4: A=276 M=162; 150 random (x, w) lanes against oracle.step: 0 differ
+hull 11 4 MUTANT: A=276 M=162; 150 random (x, w) lanes against oracle.step: 19 differ

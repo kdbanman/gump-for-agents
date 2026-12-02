@@ -1,0 +1,12 @@
+skin chain L=5 on (4,0),(0,120): 1500 replicas x 120 generations of a free front; speed 0.2972, variance per generation 0.0712 (lag 20)
+COUNTS1 cells_per_unit 12 n 178500 v 0.29719 var20 0.07121 var1 0.29454 retreats>=g(1..20): 7146 232 12 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+skin chain L=5 on (4,0),(0,120): 1500 replicas x 120 generations of a free front; speed 0.2993, variance per generation 0.0706 (lag 20)
+COUNTS1 cells_per_unit 12 n 178500 v 0.29929 var20 0.07062 var1 0.29590 retreats>=g(1..20): 7241 191 19 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+skin chain L=5 on (4,0),(0,120): 1500 replicas x 120 generations of a free front; speed 0.2980, variance per generation 0.0690 (lag 20)
+COUNTS1 cells_per_unit 12 n 178500 v 0.29803 var20 0.06901 var1 0.29463 retreats>=g(1..20): 7083 247 13 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+skin chain L=5 on (4,0),(0,120): 1500 replicas x 120 generations of a free front; speed 0.2990, variance per generation 0.0715 (lag 20)
+COUNTS1 cells_per_unit 12 n 178500 v 0.29896 var20 0.07152 var1 0.29671 retreats>=g(1..20): 7286 224 14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+skin chain L=5 on (4,0),(0,120): 1500 replicas x 120 generations of a free front; speed 0.2979, variance per generation 0.0704 (lag 20)
+COUNTS1 cells_per_unit 12 n 178500 v 0.29793 var20 0.07035 var1 0.29612 retreats>=g(1..20): 7248 237 13 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+skin chain L=5 on (4,0),(0,120): 1500 replicas x 120 generations of a free front; speed 0.2988, variance per generation 0.0702 (lag 20)
+COUNTS1 cells_per_unit 12 n 178500 v 0.29882 var20 0.07018 var1 0.29681 retreats>=g(1..20): 7260 242 14 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

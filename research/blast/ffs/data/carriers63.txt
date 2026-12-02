@@ -1,0 +1,23 @@
+# FFS_FEAT=out/feat63.txt ffs 11 4 3 4:0.4165,5:0.4157,6:0.4157,7:0.4165,8:0.4150 6101 6 5000 150000   (K = 1: the stored state is one generation before the crossing)
+background sample 8183, crossings with a death among their descendants 2199, deaths 262184, effective number of carriers (sum w)^2/sum w^2 = 112.2
+populations of layers 0..7 in the stored state:
+  background mean      [29.56 25.76 33.5  33.79 37.33 36.97 36.95 37.24]
+  background s.d.      [4.42 4.87 5.25 4.97 4.9  4.82 4.9  4.85]
+  carriers, unweighted [31.89 27.51 34.92 34.56 37.66 37.19 37.19 37.34]
+  carriers, by deaths  [33.71 30.13 37.02 35.56 37.27 36.85 37.64 37.56]
+face population, last 6 generations up to the crossing:
+  background           [31.17 31.13 31.17 31.19 29.56 22.02]
+  carriers, unweighted [30.94 31.05 30.7  31.44 31.89 19.63]
+  carriers, by deaths  [30.39 31.45 30.3  30.73 33.71 19.08]
+
+# FFS_K=0 FFS_FEAT=out/feat63_K0.txt ffs 11 4 3 (same biases) 6301 8 5000 150000   (K = 0: the stored state is the crossing)
+background sample 10432, crossings with a death among their descendants 1710, deaths 256758, effective number of carriers (sum w)^2/sum w^2 = 57.0
+populations of layers 0..7 in the stored state:
+  background mean      [21.82 24.19 32.98 33.89 37.33 36.96 36.96 37.29]
+  background s.d.      [1.35 4.27 5.09 4.95 4.81 4.88 4.84 4.95]
+  carriers, unweighted [19.5  17.47 26.79 29.99 36.28 36.58 37.11 37.2 ]
+  carriers, by deaths  [17.78 15.3  25.43 28.72 36.77 37.49 36.56 37.49]
+face population, last 6 generations up to the crossing:
+  background           [31.11 31.13 31.16 31.13 29.35 21.82]
+  carriers, unweighted [30.88 30.86 30.67 31.61 31.84 19.5 ]
+  carriers, by deaths  [30.27 30.11 30.46 31.32 34.21 17.78]

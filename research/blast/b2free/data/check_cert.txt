@@ -1,0 +1,20 @@
+eps=1/5 z=5/2 f=5: Psi(f)=5.000000 <= f True; x=0.20000; rate ln z=0.9163; delta_1(L=20)=5.498e-08
+eps=1/10 z=5 f=5: Psi(f)=1.842105 <= f True; x=0.05000; rate ln z=1.6094; delta_1(L=20)=1.104e-14
+eps=1/20 z=10 f=5: Psi(f)=1.202532 <= f True; x=0.01250; rate ln z=2.3026; delta_1(L=20)=2.532e-21
+eps=1/100 z=50 f=5: Psi(f)=1.008004 <= f True; x=0.00050; rate ln z=3.9120; delta_1(L=20)=1.049e-36
+eps=3/20 z=9/2 f=6: Psi(f)=5.975078 <= f True; x=0.28038; rate ln z=1.5041; delta_1(L=20)=6.721e-13
+eps=1/10 z=79/10 f=8: Psi(f)=7.919962 <= f True; x=0.30095; rate ln z=2.0669; delta_1(L=20)=9.615e-18
+eps=1/20 z=359/20 f=17: Psi(f)=16.754540 <= f True; x=0.37213; rate ln z=2.8876; delta_1(L=20)=9.926e-25
+eps=1/50 z=959/20 f=40: Psi(f)=39.929271 <= f True; x=0.37424; rate ln z=3.8702; delta_1(L=20)=3.002e-33
+eps=1/100 z=1959/20 f=80: Psi(f)=79.899068 <= f True; x=0.38224; rate ln z=4.5845; delta_1(L=20)=1.973e-39
+search (z on a grid of 1/20, f in 1..60): largest certified z
+  eps=0.24: no certificate on the grid
+  eps=0.22: no certificate on the grid
+  eps=0.21: no certificate on the grid
+  eps=0.20: z=2.50 f=5 rate ln z=0.9163 (eps z = 0.500; ln(1/eps) = 1.6094)
+  eps=0.15: z=4.50 f=6 rate ln z=1.5041 (eps z = 0.675; ln(1/eps) = 1.8971)
+  eps=0.10: z=7.90 f=8 rate ln z=2.0669 (eps z = 0.790; ln(1/eps) = 2.3026)
+  eps=0.05: z=17.95 f=17 rate ln z=2.8876 (eps z = 0.897; ln(1/eps) = 2.9957)
+  eps=0.02: z=47.95 f=40 rate ln z=3.8702 (eps z = 0.959; ln(1/eps) = 3.9120)
+  eps=0.01: z=97.95 f=80 rate ln z=4.5845 (eps z = 0.980; ln(1/eps) = 4.6052)
+PASS

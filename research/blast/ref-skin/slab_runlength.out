@@ -1,0 +1,15 @@
+exposure 1.257481e+08
+lntau_watched 9.3303
+SETTLED lanes_at_end 6
+FACEGUARD lanes_at_end 6 exposure 1.037809e+06 lntau_without 9.3220
+-- gens 250000
+exposure 2.515354e+08
+lntau_watched 9.3392
+SETTLED lanes_at_end 11
+FACEGUARD lanes_at_end 11 exposure 3.127755e+06 lntau_without 9.3267
+-- gens 500000
+exposure 1.006850e+09
+lntau_watched 9.3802
+SETTLED lanes_at_end 45
+FACEGUARD lanes_at_end 47 exposure 4.643679e+07 lntau_without 9.3330
+-- gens 2000000

@@ -1,0 +1,5 @@
+BRUTE R 13 A 84 n 1386 DW 1 DO 3 nN 300 B 2048 M 0 eps 0.000000 seed 7113 exposure 1.024000e+07 deaths_any 0 watched 0 watched_alone 0 watched_weighted 0.000 Pbar 42.4469 sigP 5.9587 settled 0 longest_life 0
+# counted hull-generations 10240000
+1:0.4313,2:0.4086,3:0.4150,4:0.4165,5:0.4156,6:0.4157,7:0.4157,8:0.4156,9:0.4165,10:0.4150
+# sizes 1(18) 2(18) 3(30) 4(30) 5(36) 6(36) 7(36) 8(36) 9(30) 10(30)
+# face density 0.5053; whole layers 1:0.4439 2:0.4516 3:0.4463 4:0.4518 5:0.4476 6:0.4489 7:0.4488 8:0.4476

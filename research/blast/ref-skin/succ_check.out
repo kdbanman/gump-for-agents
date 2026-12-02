@@ -1,0 +1,15 @@
+(a) hull 5 4: [(0, 0, 5), (0, 1, 4), (1, 0, 4), (-1, 0, 4), (0, -1, 4), (0, 0, 3)]: fixed by every coin pattern: True; face cells 3, band cells 3; a still life of the empty lattice: True
+(a) hull 7 5: [(0, 3, 4), (0, 4, 3), (-1, 2, 4), (-1, 4, 2), (-2, 2, 3), (-2, 3, 2)]: fixed by every coin pattern: True; face cells 2, band cells 2; a still life of the empty lattice: True
+(b) hull 5 2: face alive -> bottom layer 1: 18 births
+(b) hull 5 3: face alive -> bottom layer 2: 9 births; face + layer 2 alive -> layer 1: 18 births
+(b) hull 7 2: face alive -> bottom layer 1: 30 births
+(b) hull 7 3: face alive -> bottom layer 2: 21 births; face + layer 2 alive -> layer 1: 30 births
+(b) hull 9 2: face alive -> bottom layer 1: 45 births
+(b) hull 9 3: face alive -> bottom layer 2: 36 births; face + layer 2 alive -> layer 1: 45 births
+(b) hull 11 2: face alive -> bottom layer 1: 63 births
+(b) hull 11 3: face alive -> bottom layer 2: 54 births; face + layer 2 alive -> layer 1: 63 births
+(b) torus 1 0 1 2: face alive -> bottom layer: 3 births
+(b) torus 1 0 1 3: face alive -> bottom layer: 3 births; face + layer 2 alive -> layer 1: 3 births
+(b) torus 2 1 3 3: face alive -> bottom layer: 18 births; face + layer 2 alive -> layer 1: 18 births
+(b) torus 3 2 2 2: face alive -> bottom layer: 18 births
+(b) torus 1 1 3 2: face alive -> bottom layer: 9 births

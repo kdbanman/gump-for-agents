@@ -1,0 +1,4 @@
+ring of 8 cells; in-layer neighbours on the line: [(0, 2, -2), (0, -2, 2)]
+cells beneath: one layer in [(-1, -1, 0), (-1, 0, -1)]  two layers in [(0, -2, -2)]
+coin cells: 24 distinct, none shared, none on the line: OK
+kagome row of 8 cells: two neighbours on the row each; cells beneath: 20 distinct = 2.5 L; shared pairs: [(0, 7), (1, 2), (3, 4), (5, 6)]
