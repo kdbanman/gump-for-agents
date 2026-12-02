@@ -34,7 +34,7 @@ import skin_cert as sc  # noqa: E402
 NUM, DEN = 21, 50
 getcontext().prec = 60
 PK = 128          # bits per packed entry
-SCALE = 100       # integer vectors are float vectors times 2^SCALE (well inside PK bits)
+SCALE = 120       # the Perron part: float vector (max 1) times 2^SCALE (inside PK bits)
 
 
 def certificate(nxt, A, M, kill, log=print):
@@ -115,9 +115,18 @@ def certificate(nxt, A, M, kill, log=print):
                 QZ[zi[x], zi[y]] = c / W
         s = np.linalg.solve(lam_f * np.eye(len(Z)) - QZ, np.ones(len(Z)))
         assert s.min() > 0
-        smax = s.max()
+        # scale the Z part so that its contribution to a row of Rp stays below 1e-19 of lambda v(x):
+        # (Q_{x,Z} s)(x) * zs <= 1e-19 * lam * Vlo(x) for every x in Rp
+        zs = None
+        for x in Rp:
+            m = sum(cc / W * s[zi[y]] for y, cc in rows[x].items() if y in zi)
+            if m > 0:
+                b = 1e-19 * lam_f * Vlo[x] / m
+                zs = b if zs is None or b < zs else zs
+        zs = 2.0 ** 60 if zs is None else min(zs, 2.0 ** 60)
+        log(f'  Z part scaled by 2^{np.log2(zs):.1f} (the Rp part by 2^{SCALE})')
         for x in Z:
-            Vup[x] = max(1, int(s[zi[x]] / smax * 2.0 ** 52)) << (SCALE - 52)
+            Vup[x] = max(1, int(s[zi[x]] * zs))
     qu = Qv(Vup)
     hi_all = max(Fraction(qu[x], W * Vup[x]) for x in living)
     return dict(Vup=Vup, Vlo=Vlo, lo=lo, hi=hi_all, lam_f=lam_f, second=second, living=living, Rp=Rp, Z=Z,
