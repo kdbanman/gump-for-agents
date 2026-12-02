@@ -35,7 +35,8 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
    30% (45 cells) and 42% (63 cells) of the spread of these probabilities, cross-validated, and nothing at k = 3-4.
 5. **[proved] Therefore importance sampling that tilts the coins cannot work.** For any product law Q of the coins
    over a window (a bias per coin and generation, chosen without looking at the state), the gain over brute force is
-   at most exp(D_prod) (proof below): at most 1.01 at 45 cells for a death, 1.0003 for a 63-cell fall. Items 3 and 4
+   at most exp(D_prod) (proof below): at most 1.01 at 45 cells for a death, 1.3 at 63 cells (352 deaths only), 1.001
+   for a 63-cell fall; and any open-loop coin law, correlated or not, at most about 1.08 for a fall. Items 3 and 4
    of the brief fail at their premise: the price of a death is not the relative entropy of a coin fluctuation
    (D_prod / A <= 0.0003 nats per face cell against 0.217); all of it lies in correlations between coins and the state.
    Forecasts 22, 23 (the triggering class) and 25 failed; 21, 24 held.
@@ -90,8 +91,11 @@ Standing account. Labels: **[proved]**, **[measured]**, **[conjectured]**. Bulk 
   `paths.py` (how a face dies, from death paths), `biases.py` (coin biases by depth from a gump layer run),
   `row.sh` (one row of replications).
 - `trig.c` (the successor's): the skin chain with a ring of past states, fall and death records (coins, layers, pushes) and
-  replay tests; header comment = exact definitions. `anat.py` (coin and layer tables), `warn.py` (the state's warning).
-  `data/trig/`: their outputs quoted in "The anatomy of a fall".
+  replay tests (own state / other states, own coins / fresh coins, lag and depth knock-outs, transplants by depth or by
+  rim band); header comment = exact definitions. `anat.py` (coin and layer tables), `warn.py` (the state's warning),
+  `feat.py` (feature regressions, bootstrap errors of the death profile), `tx.py` (transplant tables). `isd.c`:
+  importance sampling with tilted coin biases (the check of the obstruction). `data/trig/`: every table quoted in
+  "The anatomy of a fall". Run scripts: `research/scratch/blast/ffs/trig/run[A-G].sh`, `runF2.sh`.
 - `PREDICTIONS.md`: forecasts, each block committed before its runs. `data/validate_nzd_1200.txt`: my run of
   `density/validate.py`.
 
