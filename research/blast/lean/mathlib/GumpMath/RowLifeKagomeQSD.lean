@@ -402,8 +402,10 @@ theorem lntau_of_deadR {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 
       Real.log (((row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)).lifetime μ) := by
   set K := (row N).killed (biasR ρ1 ρ2) (2 * N) (biasR_nonneg h1 h2) (biasR_le_one h1'.le h2'.le)
   have hq1 : ρ1 ^ 3 * ρ2 ^ 2 < 1 := by
-    calc ρ1 ^ 3 * ρ2 ^ 2 ≤ ρ1 ^ 3 * 1 := by gcongr; nlinarith
-      _ < 1 := by nlinarith
+    have a : ρ1 ^ 3 < 1 := pow_lt_one₀ h1 h1' (by norm_num)
+    have b : ρ2 ^ 2 ≤ 1 := pow_le_one₀ h2 h2'.le
+    calc ρ1 ^ 3 * ρ2 ^ 2 ≤ ρ1 ^ 3 * 1 := mul_le_mul_of_nonneg_left b (by positivity)
+      _ < 1 := by linarith
   set q : ℝ := ((ρ1 ^ 3 * ρ2 ^ 2 : ℚ) : ℝ)
   have hq0 : 0 < q := by simp only [q]; exact_mod_cast hq
   have hqle : q ≤ 1 := by simp only [q]; exact_mod_cast hq1.le
@@ -549,8 +551,10 @@ theorem lntau_row {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ �
       exact_mod_cast this
     have hlogq : 0 ≤ Real.log (1 / q) := Real.log_nonneg (by rw [le_div_iff₀ hqpos]; linarith)
     have hlog3 : Real.log (1 / q3) ≤ 2 * Real.log (1 / q) := by
-      rw [one_div, one_div, Real.log_inv, Real.log_inv, ← Real.log_pow]
+      rw [one_div, one_div, Real.log_inv, Real.log_inv]
       have := Real.log_le_log (by positivity) hq3q
+      rw [Real.log_pow] at this
+      push_cast at this
       linarith
     have hlog3nn : 0 ≤ Real.log (1 / q3) := Real.log_nonneg (by
       rw [le_div_iff₀ hq3pos]
