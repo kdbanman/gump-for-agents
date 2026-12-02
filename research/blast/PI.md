@@ -74,7 +74,40 @@ after its own check; the PI never merges it.
   without warning: after every milestone bring this file up to date ("State"), and within 60,000 tokens of the
   threshold do it at once.
 
-## State (overwritten; last written 04:25 UTC 2026-12-02)
+## State (overwritten; last written 12:30 UTC 2026-12-02)
+
+**The blast of 2026-12-02 is finished and recorded; nothing is running.** The record: `REPORT.md`, entry "The blast
+of 2026-12-02" (what stands, what was withdrawn, a correction to the entry of 2026-11-24, the last two referees'
+final verdicts) and the short version; `lean/README.md` (tables "Added on 2026-12-02", what is not proved, refereed
+paragraph); `PREDICTIONS.md` block 8 scored; reviews `ref-{b2,four,skin,rowlife,price}/REVIEW.md`; `rh/README.md`
+and `rh/CORE.md` (the map of the RH archive the owner shared). `check.sh --mathlib` and `--long` pass at the tip
+(57 core and 124 Mathlib modules; 214 + 437 axiom lines; 381 statement rows). Comment for the lead posted on PR 39
+at 12:29 UTC (`pi/COMMENT-DRAFT-1202.md`). The usage window reset at 11:00 UTC (it ended at Fable 0.94, all-model
+0.88); **the standing rule is back: subagents allowed, no big pushes.** The branch carries about 400 "safety
+snapshot" commits from that day's background job.
+**Lessons for whoever runs the next blast:** eight Fable agents at the highest effort burn about 40 Fable points an
+hour: read usage after 20 minutes, not 80; a hand-back or a hook firing costs the PI about a tenth of a point with
+a full context; never start successors while the predecessors' queued jobs still run (load 24 on 4 cores); tell
+simulation agents to write live output under scratch; a first agent's striking claim must be re-measured by a
+second code before the PI repeats it to the owner (three of mine that morning were wrong).
+**What stands, in one paragraph:** a death of a hull face is decided over 15 to 25 generations in the face's own
+configuration and the hidden arrangement of a few layers, with ordinary coins (bath) before it; splitting cannot
+reach 135 cells; four real layers leave +0.02 at 63 cells on hull faces and are not enough on wrapped faces (five
+are); exponential lifetime is proved, refereed and kernel-checked for a LINE of gump's rule over coins of rational
+density with ρ1²ρ2 ≥ 0.793 (the kagome-row version is about a clamped row); tubes: a correct reduction to a finite
+game, no theorem; the front of gump's loop² 12 tube sweeps at 0.1956 ± 0.0014 per cell, below the measured tubes'
+0.2016–0.2020, and the measured tubes die by flash; the population-chain account of the constant reproduces
+numerically but is neither an identity nor lifetime-free.
+**Next, when the owner says:** (1) a learned committor on face configurations as the splitting coordinate (the one
+route to 108 and 135 cells that three agents named independently); (2) the front's ruin curve beyond 54 cells, to
+see whether long loop² 12 tubes fall to about 0.195; (3) a potential certificate at block size 12 to 14 for the
+tube game, towards a six-neighbour face; (4) the Lean object for a hull face that IS the measured vessel (the
+"surround skin"), and λ < 1 for the deaf-killed chain.
+Left for the owner: an empty stray file `/overlap.log` at the filesystem root (an agent's mistyped redirect; a
+safety check refuses its removal to me); the unpacked RH archive, 1.9 GB, in the session scratchpad under `rh/`.
+The paragraphs below are older states and stand only where this one does not replace them.
+
+### State of 04:25 UTC 2026-12-02 (the plan of that morning)
 
 **A new blast is running, on the owner's word of 2026-12-02** (after sharing a formally verified proof of the
 Riemann Hypothesis made with Claude, `https://alpo.ge/remark.pdf`, whose Lean archive I downloaded and audited by
