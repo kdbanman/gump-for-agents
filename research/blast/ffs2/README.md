@@ -6,26 +6,33 @@ from `reference/oracle.py` and `research/blast/ref-density/rd.c` only (no code o
 
 **Where it stands (successor).** The final source passes the 1,000-generation oracle validation. The claim handed to
 me ("a death starts with a one-generation fall made by the coins of 3–4 generations earlier on a state with no
-warning; the size dependence is all in how often falls happen") was tested with my own definitions. What holds:
-deaths are preceded by a large one-generation drop (16.9 cells, 35.9 → 19.0 at 63 cells), the layers beneath fall
-with it, and P(death | first passage to ≤ L) is size-independent for L ≤ 5 cells. What does not hold, at 45, 63 and
-84 cells: the state carries a strong warning 4–5 generations ahead (redrawing the coins from 4 generations before a
-fall reproduces it 0.19, 0.10, 0.054 of the time, 41, 65 and ≈ 100 times the unconditional rate); the coins before a
-fall are ordinary (every depth and lag within 0.06 binomial sd of its bias) and replaying a fall's own coins on
-independent living states gives the fresh-coin rate (ratio 1.01 ± 0.04, 0.95 ± 0.07, 1.09 ± 0.2): no class of coin
-patterns triggers a fall, so it has no price in nats. Deepening the skin moves the decision deeper in time (lag
-of 50% reproduction 2.9, 3.5, 4.3 at d = 4, 5, 6, 63 cells) at the same lifetime, so the lag is where the noise is
-injected, not a property of gump. With my definition of a fall, about a third of the size dependence of ln τ from 45
-to 63 cells is in the fall rate and two thirds in P(death | fall).
+warning; the size dependence is all in how often falls happen") was tested with my own definitions and then with the
+other code's. What holds: deaths contain a large one-generation drop (16.9 cells, 35.9 → 19.0 at 63 cells), the
+layers beneath fall with it, and P(death | first passage to ≤ L) is size-independent for L ≤ 5 cells. What does not
+hold, at 45, 63 and 84 cells: the state warns 4–6 generations ahead (redrawing the coins from 4 generations before a
+fall reproduces it 41–105 times more often than a typical state falls); the coins before falls and deaths are
+ordinary (within 0.06 binomial sd at every depth and lag) and a fall's own coins replayed on other living states do
+nothing (ratio 1.01 ± 0.04, 0.95 ± 0.07, 1.09 ± 0.19): no class of coin patterns triggers a fall, so it has no
+price in nats. Deeper skins move the decision later (lag of 50% reproduction 2.9, 3.5, 4.3 at d = 4, 5, 6) at equal
+lifetime: the lag says where the noise enters, not what gump does. **The coin law has almost no leverage on a
+face's death** (A7): with the floor beneath four layers dead (a deterministic chain), full, or random at any density,
+ln τ moves by ≤ 0.13 at 45 cells and ≈ 0.3 at 63; so importance sampling over the coins cannot gain (validated
+unbiased at 45 and 63 cells, gain ≤ 1), and the face's death law is very nearly a property of the four-layer shell's
+own deterministic chaos. The other code (`ffs`) agrees with every number that both measured, item by item (A8); the
+84-cell RESTART rows and the state-dependent sampler are in A9.
 
 ## Files
 
 - `rs.c`: everything (stepper, coins, life protocol, RESTART, forecast importance, validation modes; Part A adds the
-  modes `falls` and `is`). Header and the comments above `fallsmode` and `ismode` = usage and definitions.
+  modes `falls`, `is` and `sel`, and the options RS_FATETILT and RS_ENTRY of `falls`). Header and the comments above
+  `fallsmode`, `ismode`, `selmode` = usage and definitions.
 - `validate.py`: bit-exact comparison with `reference/oracle.py`, gump and skin chain, with negative controls.
-- `falls.py`: tables from `rs R falls` output. `bias.py`, `collect.py`, `row.sh`: Part B (see there).
-- `data/`: `validate_final_1000.txt` (final source), `falls/*.sum` (Part A tables), `bias_R*.txt`, Part B's rows.
-- `PREDICTIONS.md`: blocks 1–2 (Part B, ce2905b), block 3 (Part A, 16573a2, before any Part A result).
+- `falls.py`: tables from `rs R falls` output. `iscollect.py`: pools `is`/`sel` replications. `leverage.py`: the coin
+  law's leverage (A7). `bias.py`, `collect.py`, `row.sh`: Part B (see there).
+- `data/`: `validate_final_1000.txt` (final source), `falls/*.sum` and `is/*.sum` (Part A tables), `bias_R*.txt`,
+  Part B's rows (`rows/` also holds the 84-cell RESTART rows of A9).
+- `PREDICTIONS.md`: blocks 1–2 (Part B, ce2905b), block 3 (Part A, 16573a2, before any Part A result), block 4
+  (eb6b005).
 
 ## Part A (successor): falls, coins, and importance sampling
 
@@ -272,6 +279,10 @@ Item by item; "agree" means within 2 combined standard errors where both have er
 | q(L) depends on the face? | "nearly the same at 45, 63, 84 cells" | the same for L ≤ 5; drifts beyond (ln q(45) − ln q(63) = 0.12 … 0.52 at L = 6 … 12, 4–20 se) | mine is sharper: size-independent only for L ≤ 5 |
 | where the size dependence is paid | 10–25 generations before death, carried by the face's configuration (transplants) | not measured that way; d = 5, 6 move the decision lag at equal lifetime (A3) | complementary |
 
+### A9. 84 cells by RESTART, and a state-dependent sampler [measured]
+
+PENDING_A9
+
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
 
@@ -451,6 +462,12 @@ same direction seven times: the state's warning lasts two generations longer tha
 9.8234 ± 0.0044 and 9.8294 ± 0.0044). 1.5 hit (+0.026 ± 0.020). 1.6 not run. 1.7 hit. Block 2: 2.1 and 2.2 undecided
 (+0.031 ± 0.052); 2.3–2.10 not reached; 2.11 and 2.12 **missed** (no 135- or 165-cell value). I did not forecast
 that splitting on F would fail; I would have given it 20%.
+
+## Forecasts scored, block 4 (`PREDICTIONS.md`, commit eb6b005)
+
+4.1 hit (63 cells, every coin 0.02: 13.408, 0.23 below). 4.2 hit (0.98: 13.356). 4.3 **miss** (every coin dead at
+45 cells: 9.698, lives end as often as with coins). 4.4 hit (0.001: 9.724 against 9.799). 4.5 hit, barely (+18% ± 6%).
+4.8 hit (9.8162 ± 0.0092). 4.9 hit (largest window |z| 1.8 at 63 cells, 1.0 at 45). 4.6, 4.7: A9.
 
 ## Not checked (Part A)
 
