@@ -230,8 +230,9 @@ Next steps, in the order of what they would buy:
 ## 9. The firewall chain, and three layers against four (2026-12-02, the successor of `leanskin`)
 
 New files: `mathlib/GumpMath/SkinKill.lean`, `SkinKillCert.lean`, `SkinDepth.lean`, `SkinTorus1014Fw.lean` with
-`SkinTorus1014FwData.lean`, `SkinHullFrozen.lean`; `skin_fwcert.py`, `skin_frozen.py`; 20 rows in
-`statements_skin.json`. Nothing of sections 1 to 8 was changed. Labels as above: **[proved]** = kernel-checked
+`SkinTorus1014FwData.lean`, `SkinHullFrozen.lean`, `SkinCorner.lean`, `SkinUnique.lean`, `SkinUniqueSmall.lean`,
+`SkinTorus1014FwUnique.lean`, `SkinDice.lean`; `skin_fwcert.py`, `skin_frozen.py`, `skin_unique.py`; rows in
+`statements_skin.json` (sections "The chain killed at a closed set …" to "Item 4 …"), theorems in `AxiomsSkin.lean`. Nothing of sections 1 to 8 was changed. Labels as above: **[proved]** = kernel-checked
 Lean theorem (kernel tier only, `decide +kernel`, standard axioms); **[measured]** = exact or floating-point
 computation by a program, not checked by Lean; **[argument]** = a proof written here, not formalised.
 
@@ -368,14 +369,23 @@ interval. So the λ intervals of §4 and §9.3 are those of THE quasi-stationary
 | `ofHull 1 1`, face | 7 | 4 | 3 | 0 | 0 |
 | `ofTorus 1 0 1 4`, firewall | 3,577 | 912 | 2,182 | 483 | 3 |
 
-### 9.5 Not done, not checked
+### 9.5 The skin at d = 1 against the dice surrogate (brief item 4, second half) (`SkinDice.lean`)
 
-- The dice relation at d = 1 (brief item 4, second half): not stated in Lean. What it takes: the product of a
-  skin's one-cell marginals has the skin's one-cell marginals (a sum-over-bits lemma like `weight_cylinder`); that
-  product equals `Face.P` of the dice arm when each real cell's coin neighbours are distinct coin cells (a binomial
-  lemma for the number of heads among distinct coins, and Vandermonde for the two depths at one bias; on the
-  thinnest wrapped face two neighbours can be one coin cell, so there it is not `Face.P`); and one entry where
-  the skin's kernel and the product differ (numpy, §6: largest row distance 0.17 to 0.25).
+[proved] For every skin and every bias, `Pd` (the product of the skin's one-cell marginals `marg`: every real cell
+alive next independently with its own marginal) has the skin's one-cell marginals (`Pd_marg`) and rows summing
+to 1 (`Pd_rows`). For the hull face of radius 1 at d = 1 (three face cells over three coin cells, each coin seen
+by two face cells), bias 21/50: `Pd` is the dice arm's `Face.P (hull 1)` with ρ₁ = ρ₂ = 21/50 entry for entry
+(`hull1_dice`, kernel), so the skin and the dice surrogate have equal one-cell marginals; and the joint laws
+differ: from the full face the face is empty one generation later with probability (29/50)³ = 24389/125000 in
+the skin (every coin tails: each face cell keeps only its two live neighbours) and 594823321/15625000000 ≈ 0.038
+in the dice surrogate (`hull1_ne`). [measured] the largest total variation between a row of the two kernels on
+that face is 0.2458 (§6). Not proved: `Pd` = `Face.P` on any other face. In general it needs a binomial lemma for
+the heads among distinct coins and Vandermonde for the two depths at one bias, and the two definitions' in-layer
+counts to agree where a cell is its own neighbour (on the thinnest wrapped face each cell sees itself twice in
+its layer; not checked against `Face.nb`).
+
+### 9.6 Not done, not checked
+
 - λ < 1 for the firewall chain on any wrapped face but the thinnest, and any general argument for it.
 - Whether the rates of the face chain and of the firewall chain coincide beyond the thin face (they do there to
   15 digits, numpy).
