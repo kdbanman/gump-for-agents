@@ -1990,6 +1990,42 @@ theorem lntau_wide {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ 
 - **Meant to be:** ref-b2/REVIEW.md (remark; F-R1): the certificate works for ε ≤ u(1 − u)/(1 + u²), i.e. up to ε = (√2 − 1)/2 ≈ 0.2071; the line is supercritical for ρ1²ρ2 > 0.79289.
 - **Difference:** For ρ1²ρ2 ≥ 793/1000 (ε ≤ 0.207) and every L ≥ 1: ln τ ≥ L·ln 2 − ln((207/500)^L + L·(9/8)·max((207/500)³, (207/500)⁶·(11/2))) − ln(4 ln 2 + 2L² ln(1/q)); certificate (z, f) = (2, 9/2) at ε₀ = 207/1000. Beyond the paper's 4/5; not the referee's full range (0.79289).
 
+### `lntau_inst` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_inst {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 0 < ρ1 ^ 2 * ρ2) {ε₀ z f : ℝ} (hε : ((1 - ρ1 ^ 2 * ρ2 : ℚ) : ℝ) ≤ ε₀) (hε₀ : 0 ≤ ε₀) (hz : 1 ≤ z) (hf : 0 ≤ f) (hu₀ : ε₀ * z ≤ 1) (hden : 0 < 1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3) (hcert : 1 + f / z ^ 2 * (1 + ε₀ * z + (ε₀ * z) ^ 2) ≤ (1 + f) * (1 - ε₀ * z - f / z ^ 2 * (ε₀ * z) ^ 3)) (hc1 : 4 * (ε₀ * z) + 4 * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f))) ≤ z) (hc2 : 4 * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f))) ≤ z - 1) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log z - Real.log ((ε₀ * z) ^ L + L * (f / z ^ 2 * max ((ε₀ * z) ^ 3) ((ε₀ * z) ^ 6 * (1 + f)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′ with a certificate checked in exact arithmetic.
+- **Difference:** `lntau_cert` with δ ≤ 1/4 reduced to two linear checks on the numbers (`delta_le`, Bernoulli), every L ≥ 1.
+
+### `lntau_3_20` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_3_20 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 17 / 20 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log (9 / 2) - Real.log ((3 / 20 * (9 / 2) : ℝ) ^ L + L * ((289 / 50) / (9 / 2) ^ 2 * max ((3 / 20 * (9 / 2)) ^ 3) ((3 / 20 * (9 / 2)) ^ 6 * (1 + 289 / 50)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′: rate ln z = 1.504 at ε = 3/20.
+- **Difference:** Same rate (ln 4.5 = 1.5041), certificate (9/2, 289/50), every L ≥ 1, ρ1²ρ2 ≥ 17/20.
+
+### `lntau_1_20` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_1_20 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 19 / 20 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log (179 / 10) - Real.log ((1 / 20 * (179 / 10) : ℝ) ^ L + L * ((721 / 50) / (179 / 10) ^ 2 * max ((1 / 20 * (179 / 10)) ^ 3) ((1 / 20 * (179 / 10)) ^ 6 * (1 + 721 / 50)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′: rate 2.888 at ε = 1/20.
+- **Difference:** Rate ln 17.9 = 2.8848 (slightly below the paper's 2.888: a coarser certificate), (179/10, 721/50), every L ≥ 1, ρ1²ρ2 ≥ 19/20.
+
+### `lntau_1_100` (`mathlib/GumpMath/RowLifeCert.lean`)
+
+```lean
+theorem lntau_1_100 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 < 1) (hq : 99 / 100 ≤ ρ1 ^ 2 * ρ2) {μ : (line L).Living L → ℝ} {lam : ℝ} (hμ : ((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).IsQSD μ lam) : L * Real.log 97 - Real.log ((1 / 100 * 97 : ℝ) ^ L + L * ((747 / 20) / 97 ^ 2 * max ((1 / 100 * 97) ^ 3) ((1 / 100 * 97) ^ 6 * (1 + 747 / 20)))) - Real.log (4 * Real.log 2 + 2 * (L : ℝ) ^ 2 * Real.log (1 / ((ρ1 ^ 2 * ρ2 : ℚ) : ℝ))) ≤ Real.log (((line L).killed (bias ρ1 ρ2) L (bias_nonneg h1 h2) (bias_le_one h1'.le h2'.le)).lifetime μ)
+```
+
+- **Meant to be:** PROOF.md Theorem 1′: rate 4.585 at ε = 1/100.
+- **Difference:** Rate ln 97 = 4.5747 (below the paper's 4.585: this file's certificate condition does not reach it on the grid searched), (97, 747/20), every L ≥ 1, ρ1²ρ2 ≥ 99/100.
+
 ## The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)
 
 ### `row_step_Y` (`mathlib/GumpMath/RowLifeKagome.lean`)
@@ -2623,7 +2659,7 @@ theorem ofHull_no_firewall (hR : R % 2 = 1) (h9 : 9 ≤ R) (hd2 : 2 ≤ d) (hd3 
 ```
 
 - **Meant to be:** The same for hull faces.
-- **Difference:** For every odd R ≥ 9 (the witness cell (R − 4 − 2j, 2, 2) must have all its neighbours at non-negative coordinates, i.e. away from the hull's other faces); R = 5, 7 are not covered.
+- **Difference:** For every odd R ≥ 9 (the witness cell (R − 4 − 2j, 2, 2) must have all its neighbours at non-negative coordinates, i.e. away from the hull's other faces); R = 5, 7 are covered by `SkinDepthSmall.lean` (kernel witnesses, `ofHull_firewall_iff5`); at R = 3 the statement is false (argument in `notes/skin.md` §9.2).
 
 ### `ofTorus_firewall_iff` (`mathlib/GumpMath/SkinDepth.lean`)
 
@@ -2632,7 +2668,7 @@ theorem ofTorus_firewall_iff (hH : 0 < H) (hD : 0 < D) (hd : 1 ≤ d) : (∃ S :
 ```
 
 - **Meant to be:** The structural difference between three real layers and four.
-- **Difference:** On every wrapped face (H, D ≥ 1) and every d ≥ 1: a nonempty set of real layers strictly below the face whose death is preserved by every coin pattern (`LayersClosed`; whatever the other cells do) exists iff d ≥ 4. Nothing here is about rates: the measured cliff in ln τ between d = 3 and d = 4 is not derived from it (`notes/skin.md`, section 9).
+- **Difference:** On every wrapped face (H, D ≥ 1) and every d ≥ 1: a nonempty set of real layers strictly below the face whose death is preserved by every coin pattern (`LayersClosed`; whatever the other cells do) exists iff d ≥ 4. Nothing here is about rates: the measured cliff in ln τ between d = 3 and d = 4 is not derived from it (`notes/skin.md`, section 9.2).
 
 ### `ofHull_firewall_iff` (`mathlib/GumpMath/SkinDepth.lean`)
 
@@ -2688,7 +2724,7 @@ theorem hull54_fw_lambda_one : (∀ ω, (ofHull 5 4).next Hull54Frozen.x ω = Hu
 ```
 
 - **Meant to be:** If a still life or an oscillator survives even in the firewall chain (cells in layers 1 to 3 that no coin can change), exhibit it.
-- **Difference:** Exhibited: in `ofHull 5 4` the six faces of the cube centred at (0, 0, 4), at the hull's vertex (0, 0, 5) (three cells in the face, three in layer 1, inside the band), are sent to themselves by every coin pattern; the state is living for `fwKill` (face alive, band alive); so every dominant quasi-stationary law of the firewall chain has λ = 1. Only R = 5 is kernel-checked; SAT finds the same cube at R = 7, 9, 11, 13 (`skin_frozen.py`).
+- **Difference:** Exhibited: in `ofHull 5 4` the six faces of the cube centred at (0, 0, 4), at the hull's vertex (0, 0, 5) (three cells in the face, three in layer 1, inside the band), are sent to themselves by every coin pattern; the state is living for `fwKill` (face alive, band alive); so every dominant quasi-stationary law of the firewall chain has λ = 1. By the kernel on the whole skin; every odd R ≥ 7 is `ofHull4_fw_lambda_one` (SkinCorner.lean), which uses this instance for R = 5.
 
 ### `hull75_fw_lambda_one` (`mathlib/GumpMath/SkinHullFrozen.lean`)
 

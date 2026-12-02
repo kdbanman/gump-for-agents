@@ -191,6 +191,26 @@
     "lntau_wide",
     "ref-b2/REVIEW.md (remark; F-R1): the certificate works for ε ≤ u(1 − u)/(1 + u²), i.e. up to ε = (√2 − 1)/2 ≈ 0.2071; the line is supercritical for ρ1²ρ2 > 0.79289.",
     "For ρ1²ρ2 ≥ 793/1000 (ε ≤ 0.207) and every L ≥ 1: ln τ ≥ L·ln 2 − ln((207/500)^L + L·(9/8)·max((207/500)³, (207/500)⁶·(11/2))) − ln(4 ln 2 + 2L² ln(1/q)); certificate (z, f) = (2, 9/2) at ε₀ = 207/1000. Beyond the paper's 4/5; not the referee's full range (0.79289)."
+   ],
+   [
+    "lntau_inst",
+    "PROOF.md Theorem 1′ with a certificate checked in exact arithmetic.",
+    "`lntau_cert` with δ ≤ 1/4 reduced to two linear checks on the numbers (`delta_le`, Bernoulli), every L ≥ 1."
+   ],
+   [
+    "lntau_3_20",
+    "PROOF.md Theorem 1′: rate ln z = 1.504 at ε = 3/20.",
+    "Same rate (ln 4.5 = 1.5041), certificate (9/2, 289/50), every L ≥ 1, ρ1²ρ2 ≥ 17/20."
+   ],
+   [
+    "lntau_1_20",
+    "PROOF.md Theorem 1′: rate 2.888 at ε = 1/20.",
+    "Rate ln 17.9 = 2.8848 (slightly below the paper's 2.888: a coarser certificate), (179/10, 721/50), every L ≥ 1, ρ1²ρ2 ≥ 19/20."
+   ],
+   [
+    "lntau_1_100",
+    "PROOF.md Theorem 1′: rate 4.585 at ε = 1/100.",
+    "Rate ln 97 = 4.5747 (below the paper's 4.585: this file's certificate condition does not reach it on the grid searched), (97, 747/20), every L ≥ 1, ρ1²ρ2 ≥ 99/100."
    ]
   ]
  },
