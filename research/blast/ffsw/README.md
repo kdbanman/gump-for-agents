@@ -132,11 +132,12 @@ Chain L = 5; "gain" = (error of plain running on the basin's exposure / scatter 
   13.1564 ± 0.0130 (`data/brute_1_4_21_L5_s51.txt`), within 0.4, 1.0, 1.9, 0.4 and 0.5 combined errors; at 84 cells the
   nine replications pool to 17.352 ± 0.043 against gump's 17.3175 ± 0.0031.
 - **The 96-cell row is 0.43 ± 0.13 above gump's 19.7405** (replications 20.05, 19.86, 20.40, 20.38; `ffsw 1 17 32
-  ffsphi 41 4 5 0.40533,0.43402 4000000 200000 12 9 0.75`, `data/ffsphi_1_17_32_L5_s41_phi9.txt`). [conjectured] Not
-  a property of the chain (five layers match gump at 63 and 84 cells to ± 0.04) but of the estimator: its rate is
-  unbiased but carried by few roots whose death chances spread by C in the hundreds (Result 6), so the typical
-  replication underestimates the rate and four replications neither find the rare large ones nor give a trustworthy
-  error. Not checked by plain running (its basin met 5 deaths).
+  ffsphi 41 4 5 0.40533,0.43402 4000000 200000 12 9 0.75`, `data/ffsphi_1_17_32_L5_s41_phi9.txt`). With an error
+  taken from four numbers (3 degrees of freedom) a t of 3.3 has p = 0.046, so this is a two-sigma-like excursion or a
+  bias, undecided. What a replication holds: its 33,111 crossing states carry an expected 2.0 × 10⁹/τ ≈ 3.6 deaths'
+  worth of death chance, spread over states with q of order E_d[q] ≈ 0.3–0.4, i.e. about ten effectively lethal
+  states, which predicts a scatter of about 0.3 in ln τ (seen: 0.26) and a skew bias of only about +0.04. A rerun with
+  twelve replications is the check (see "State and next steps").
 - **It buys nothing at 63 cells and a factor of about 3 in variance at 84** (the 3–6 of three replications is within the noise; twelve replications give 2.8 ± 1.2; Result 6 bounds it by 2.8). The reason is in the last column: the
   stored states of the deaths descend from a few hundred to a thousand crossing states, about as many as the deaths
   plain running meets in the same basin run (399–426 at 63 cells, 12–24 at 84). From a crossing state the outcome is
