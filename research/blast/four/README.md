@@ -256,3 +256,23 @@ in step with each other. That difference alone, 0.124 of `E23`'s price, is 0.021
 the cells under the face, so the excess of the four-layer chain should grow with the face, by about +0.0005 per core
 cell of layer 4 (0.3% of the price per cell) [conjectured; at 63 cells, 18 such cells, that is +0.009, and the
 published rows there are +0.016 ± 0.012 and +0.013 ± 0.018].
+
+## Reproduce
+
+```sh
+python3 research/blast/four/validate_base.py 1200; python3 research/blast/four/validate_edge.py 300   # both PASSED
+python3 research/blast/four/validate_toy.py 300                                                         # TOY VALIDATION PASSED
+python3 research/blast/four/structure.py                 # the exact layer facts, the cone, its brute-force check
+(cd research/blast/lean && lake env lean ../four/Four.lean)   # prints the axioms of four theorems, nothing else
+python3 research/blast/four/run.py research/blast/four/batch1.txt      # … batch7.txt: every hull row, as run
+python3 research/blast/four/collect.py                   # the table (Δ against the pooled `gump` rows)
+python3 research/blast/four/collect.py --pool 9 U3del3 U3del4 U3del5 U3del6 U3del8 U3del16 U3del64 U3del128 U3rnd U3cell U3twin
+python3 research/blast/four/links.py research/blast/four/data/rows/jtgump_s4301.txt        # δ and link correlations in gump
+python3 research/blast/four/links.py research/blast/four/data/rows/jtgump_s4301.txt research/blast/four/data/rows/jtA4_s4306.txt
+python3 research/blast/four/theory.py; python3 research/blast/four/answer.py               # stale reads; answers and importance
+python3 research/blast/four/toyrun.py research/blast/four/toybatch1.txt; python3 research/blast/four/toycollect.py
+python3 research/blast/four/toyanswer.py research/blast/four/data/toy_jt_nocoins_s77.txt   # the relative's importance profile
+```
+
+A row is one line of a batch file: `TAG R SEED GENS DW DO BIAS ENV=…`; the program's `EDGE` line in each output file
+repeats the specification. One hull row of 2 × 10⁶ generations at 45 cells takes 30 s on a free core.
