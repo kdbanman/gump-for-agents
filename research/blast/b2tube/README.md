@@ -8,7 +8,7 @@ Object: the one-layer dice surrogate S (ρ1 = 0.44, ρ2 = 0.42, and in the secon
 statement S(u, T, H, ε), an unconditional logarithmic bound, and the evidence for S; the referee `ref-b2`
 (`../ref-b2/REVIEW.md`) found Theorem B, Lemma A, Claims 1–2, Theorem R, Lemma P and the Corollary correct as
 stated. `PROOF2.md` (second part) shows that **no coin density lets an exactly solvable block (12 or 18 cells,
-tubes (1,1) and (1,0)) satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9** (Theorem B*,
+tubes (1,1) and (1,0); 24 cells of (1,0) at its best density) satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9** (Theorem B*,
 found correct by the referee) and, with a computer certificate, to **0.135** (Theorem B**, not refereed).
 
 ## Second part (`PROOF2.md`; results 7–12)
@@ -129,15 +129,16 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
    2483, 4540, ≥ 14,300 at L = 16, 24, 32, 48 (400 runs each; 8 still alive at 60,000 at L = 48): ln grows by
    0.11, 0.075, ≥ 0.07 per unit, 0.024 per cell; fronts move 0.02 units per generation against 0.30 on (1,1)
    (`python3 sim.py life 0 L 400 7 60000`; `python3 sim.py spread K 120 400 200 1`). One seed; no error bars.
+   (At gump's densities. At (0.6, 0.7) it is the better family for exact block games: result 8a.)
 
 ## State and next steps (for a successor with only the repository)
 
 - **What remains between the reduction and the theorem:** S(u, T, H, ε) with ε ≤ 0.135 (Theorem B**), for one
   (u, T, H), at any coin density. Then Theorem R gives ln τ ≥ (ln x(ε)/2u)·L − 3 ln L − C.
-- **Exact games cannot supply it** (results 7–8): at 12 and 18 cells no good set exists even at ε = 0.7, at every
-  density tried; the defect is geometric (5 of the 6 or 9 cells of a half touch the outside) and holds at all
-  densities. The measured block size where S might hold is u ≈ 12–16 (72–96 cells; result 3), against heuristic
-  adversaries only.
+- **Exact games cannot supply it** (results 7–8b): on (1,1) at 12 and 18 cells no good set exists even at ε = 0.7,
+  at every density tried; the defect is geometric (5 of the 6 or 9 cells of a half touch the outside) and holds at
+  all densities. The measured block size where S might hold under 0.135 is u ≈ 11–12 (66–72 cells; results 3, 12),
+  with a thin margin against the strongest players tried (0.12–0.13); u = 14 is safer.
 - **The girth-one tube (1,0) is where exact games come closest** (5 exposed cells; 18 cells cost under 1 s per
   generation, 24 cells 3–4 min): ε* = 0.49 at 18 cells, bound by lone live cells; at 24 cells no good set at
   ε = 0.135 at T = 14, ρ = (0.6, 0.7) (result 8b; one density and one T, the best of the 18-cell scan). Exact games
@@ -145,10 +146,14 @@ found correct by the referee) and, with a computer certificate, to **0.135** (Th
 - **So the next step is a method that certifies large blocks without enumerating them:** route 2 of `PROOF.md`
   §6, reshaped by `PROOF2.md` §6: a potential that vanishes within a few units of the block's ends (the outside can
   empty anything there), H defined by a core, the drift condition checked as a max-plus / joint-spectral-radius
-  computation on windows of 6–8 units with an adversary at both ends. Not started. A cheaper step first: optimal
-  one-sided adversaries of 18-cell segments (the C engine makes them cheap) as outside policies in `blockmc2.py`,
-  to learn whether u = 12 really sits below 1/9 against a strong adversary.
-- **Do not repeat:** exact games of ≤ 18 cells at any density and either tube (results 7–8a); (2,−1) (it is
+  computation on windows of 6–8 units with an adversary at both ends. Not started; its first probe (result 8c)
+  finds the adversarial reproductive value roughly additive over separated clumps. (The cheaper step proposed
+  here before, 18-cell players in the Monte Carlo, is done: result 12.) A second, independent lever: a better
+  percolation lemma — the union bound stops at 0.1375, the method's ceiling is ≈ 0.2945, and `PROOF2.md` §3a
+  sketches why a supermartingale over run lengths might reach further; at 0.2 the measured block size would
+  drop to u ≈ 10.
+- **Do not repeat:** exact games of ≤ 18 cells at any density and either tube, and 24 cells of (1,0) at (0.6, 0.7),
+  T = 14 (results 7–8b); (2,−1) (it is
   (1,1) with units paired, `PROOF2.md` §4); separate persistence/spreading failures (`PROOF2.md` §5); enumeration
   of blocks ≤ 24 cells as a route to S (items 3, 4); a one-step monotone minorant on 9-cell blocks (item 5);
   functionals of the form Π_blocks u(block state) as a global certificate P U ≤ (1 − μ) + μU with 1 − μ
