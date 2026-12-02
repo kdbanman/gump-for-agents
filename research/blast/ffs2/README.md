@@ -19,7 +19,8 @@ face's death** (A7): with the floor beneath four layers dead (a deterministic ch
 ln τ moves by ≤ 0.13 at 45 cells, ≈ 0.3 at 63 and ≈ 0.5 at 84 (the floor is worth ≈ 0.010 of the ≈ 0.21 per
 cell); so importance sampling over the coins cannot gain (validated unbiased at 45 and 63 cells, gain ≤ 1), and
 about 95% of the face's price per cell is a property of the four-layer shell's own deterministic chaos. RESTART at
-84 cells: d = 4 18.180 ± 0.020, d = 6 18.146 ± 0.026 (gump 18.141; A9). A state-dependent sampler (selection among
+84 cells: d = 4 18.170 ± 0.014 (two seeds), d = 6 18.146 ± 0.026 (gump 18.141); 108 cells, d = 4: 23.46 ± 0.06
+(gump 23.339; heavy-tailed, A9). A state-dependent sampler (selection among
 coin fields by a forecast) is unbiased and 50–80 times worse than brute force (A9). The other code (`ffs`) agrees
 with every number that both measured, item by item, including its own definition of a fall run on this code (A8).
 
@@ -350,6 +351,8 @@ attempted here.
 | row | ln τ | − gump (18.141 ± 0.005) | sd of one replication | CPU | file |
 |---|---|---|---|---|---|
 | 84 cells, d = 4, k = 4, seed 8401, 60 × 10,000 generations | **18.1797 ± 0.0197** | +0.039 ± 0.020 | 0.153 | 592 s | `data/rows/r84_d4.{txt,sum}`, pilot `r84_d4_pilot.txt` |
+| 84 cells, d = 4, second seed 8411 (own pilot), 60 × 10,000 generations | **18.1614 ± 0.0192** | +0.020 ± 0.020 | 0.149 | 666 s | `data/rows/r84_d4_s2.{txt,sum}` |
+| 84 cells, d = 4, both seeds (inverse-variance) | **18.170 ± 0.014** | +0.029 ± 0.015 | | | |
 | 84 cells, d = 6, k = 5, seed 8601, 60 × 10,000 generations | **18.1455 ± 0.0262** | +0.005 ± 0.026 | 0.203 | 661 s | `data/rows/r84_d6.{txt,sum}` |
 | 108 cells, d = 4, k = 4, seed 10801, 40 × 10,000 generations (T = 42, 39, …, 3, 0; pilot 10 × 8,000) | **23.462 ± 0.060** | +0.123 ± 0.061 | 0.38 | 745 s | `data/rows/r108_d4.{txt,sum}`, `r108_d4_pilot.txt` |
 
@@ -358,11 +361,11 @@ seeds 6805, 6806 with d = 5, 6 and `$(cat …bias_R11.txt)`; `data/is/anchors63.
 deaths; anchor 13.633), d = 5 **13.672 ± 0.027**, d = 6 **13.644 ± 0.026**.
 
 The d = 4 offset from gump grows with the face: −0.001 ± 0.006 (45 cells, brute), +0.026 ± 0.020 (63, RESTART;
-earlier codes +0.016 ± 0.012, +0.013 ± 0.018), +0.039 ± 0.020 (84) [measured; each step under 2σ]; d = 6 at 84 cells sits on gump (+0.005 ± 0.026), d = 4 minus
+earlier codes +0.016 ± 0.012, +0.013 ± 0.018), +0.039 ± 0.020 (84; with the second seed +0.029 ± 0.015) [measured; each step under 2σ]; d = 6 at 84 cells sits on gump (+0.005 ± 0.026), d = 4 minus
 d = 6 = +0.034 ± 0.033. Both rows: crossings by level flat within 15%, all score at the deepest level. The 108-cell
 row is the first skin value at that size here; its single replications scatter by 0.38 (heavy-tailed: its running
 mean read 23.60 after 4 replications, 23.39 after 27), so its error is the least trustworthy of the table; a second
-seed is in PENDING_108S2. Offsets of d = 4 from gump: −0.001, +0.026, +0.039, +0.12 ± 0.06 at 45, 63, 84, 108 cells.
+seed is in PENDING_108S2. Offsets of d = 4 from gump: −0.001 ± 0.006, +0.026 ± 0.020, +0.029 ± 0.015, +0.12 ± 0.06 at 45, 63, 84, 108 cells.
 
 ## Part B (predecessor, 04:14–05:45 UTC): the chain, RESTART, the 45–84-cell rows
 
