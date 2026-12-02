@@ -157,7 +157,12 @@ cell is positively correlated (0.075–0.112) with the other eleven neighbours o
 uniformly in depth. That every layer has it is the README's own finding ("the same size in every layer"); as an
 explanation of why three layers, it does no work: layer 4 is in step with layer 2 exactly as layer 3 with layer 1.
 "A coin props the support up exactly where gump lets it go" is an interpretation of δ's sign; the stale-read rows
-(one generation late costs more than a coin) are not predicted by it, as the README says.
+(one generation late costs more than a coin) are not predicted by it, as the README says. The texture split
+fits this reading of δ better than the README's: a layer-2 cell reads three image cells (its two triangle cells in
+layer 3 and its far cell in layer 4); an out-of-step snapshot keeps those three correlated with one another as in
+gump, which restores part of the correlation inside the reader's neighbourhood that coins destroy, and costs less
+(+0.179 against +0.203); images with no common time do not, and cost as coins do [the numbers measured; the
+mechanism conjectured].
 
 **Is "four layers" exact, a cancellation, or a small number that grows with the face?** At 45 cells my d = 4 chain is
 −0.0007 ± 0.0033 (two seeds; theirs +0.0046 ± 0.0028): indistinguishable from gump. Per layer-4 coin cell that is the
