@@ -154,3 +154,12 @@ against the 12.64 seen.
 28. `dens` on (3,0),(0,9), 81 cells: ln τ in [12.45, 12.80] (16.354, the other code's 81-cell loop² 9 tube, − ln 42 ≈ 12.62: nearly flat): **75%**.
 29. (3,0),(0,10), 90 cells: below the 81-cell value (firewalls dominate and their rate grows with the length): **70%**;
     within 0.15 of it: 70%.
+
+## Scores of blocks 6 and 9 (06:25 UTC; rows `data/gumpbrute_3_0_*.txt`, README Result 8)
+
+| item | forecast | outcome |
+|---|---|---|
+| 19. chords 0.196, 0.193, 0.191 per cell | | **void as posed / false as numbers**: 0.052 (63→72), 0.002 (72→81); the runs measure firewalls plus face deaths |
+| 19. chord 72→81 below 0.2019 | 85% | true in letter (0.002), void in meaning |
+| 19. ln τ(63) = 12.4 ± 0.3 | | 12.176 ± 0.008: inside the stated range, for the same wrong reason |
+| 28. 81 cells in [12.45, 12.80] (the firewall reading) | 75% | **true**: 12.6624 ± 0.0044 (reading predicted 12.62) |

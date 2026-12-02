@@ -453,8 +453,8 @@ does the exact committor's ceiling keep falling? This is the measured basis for 
 on death paths, how much denser than their bias the coins under a breath are (rerun `qpath` keeping the coins of the
 last 31 generations); if the excess is a few percent over a few generations, the likelihood-ratio cost is small. (3) For
 the 120-cell question: the section above (exposure on an independent code; the cheap lattice-specific checks first).
-(4) The predecessor's other open items (band holes on other girths, the 99-cell loop² 9 tube) are in its list of
-commands below.
+(4) The predecessor's other open items (band holes on other girths) are in its list of commands below; the loop² 9
+tubes need a firewall test in `dens` first (Result 8).
 
 **Commands for the splitting rows** (the predecessor's; build `gcc -O3 -march=native -o research/scratch/blast/ffsw/ffsw
 research/blast/ffsw/ffsw.c -lm`; `run.sh` measures gump's layer densities for the lattice first and uses layers 5, 6):
@@ -463,7 +463,7 @@ R=research/blast/ffsw/run.sh
 MODE=ffsphi TAG=_phi12 sh $R 1 18 40 5 8 16000000 200000 51 15 12 0.75     # 120-cell tube: expect +- 0.15 at best (Result 6)
 # long tubes of loop^2 12: (1,13),(0,54) 162, (1,16),(0,66) 198, (2,2),(0,40) 240 cells; loop^2 9: (3,0),(0,D), 9 D cells
 # band holes: holes.sh 1 27 81 31 5000000; holes.sh 1 20 80 21 5000000; holes.sh 9 0 9 41 5000000 (7 minutes each)
-# the 99-cell loop^2 9 tube: ffsw 3 0 11 dens SEED 60000000 (about 40 minutes on a free core)
+# loop^2 9 tubes: dens does not end a life at a firewall, so it measures firewalls + face deaths (Result 8); fix that first
 ```
 
 **Pitfalls.** (1) The chain has an immortal class (a face still life over dead layers; "The chain" above): trials are
