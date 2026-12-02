@@ -644,6 +644,17 @@ _Last updated 2026-11-14 by the lead._
   and `research/audit/blastskin84/`. When it reports: the lead's own check of one row, then CLAIMS X8 (its B− part), the
   notebook, the site's tile on the plate "What lies beneath a face" (chip "B− at 84"), pull request 44.
 
+  **13:55 UTC 2026-12-02: the second program on the 84-cell rows is back** (`research/audit/REVIEW-skin-84.md`,
+  `research/audit/blastskin84/`; the other session's own `nzd.c`, unmodified, validated against the oracle). Four real
+  layers leaving about 6% stands on two programs (+0.057 ± 0.009 pooled). Five and six layers: about 2%, not 3 to 4%
+  (pooled +0.025 ± 0.007 and +0.017 ± 0.007; together +0.021 ± 0.006, 3.5 errors; on the second program alone +0.013
+  ± 0.007). The lead recomputed the table from the raw rows and is extending the nzd rows with new seeds (d = 5,
+  d = 6, two streams of gump; `blastskin84/lead_chunks.sh`, rows in `blastskin84/rows_lead.txt`, ending about 15:50
+  UTC). Posted on pull request 39. **Owed when the lead's rows are in:** the notebook entry; CLAIMS X8 reworded (the
+  84-cell part at five and six layers); the site's tile on the plate "What lies beneath a face" (it still says +0.037
+  and +0.029, one program) and the essay's paragraph if its "6 percent at 84" needs nothing more; Version 22; the
+  totals posted on pull request 39; pull request 44 merged after CI.
+
   **A sustained Fable agent on open problem 13 (can anything carry a signal?) was started 07:16 UTC** at the
   owner's suggestion (`research/signals/`: README is its standing account, the lead's forecasts S1–S5 in
   PREDICTIONS.md). When it hands back: read its README, have a second agent try to break any positive finding,
