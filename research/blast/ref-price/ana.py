@@ -28,6 +28,8 @@ PD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'price', 'da
 
 
 def load(name):
+    if '+' in name:
+        parts = [load(x) for x in name.split('+')]; D = parts[0]; D['H'] = sum(x['H'] for x in parts); D['name'] = name; return D
     if name.startswith('theirs:'):
         H = np.loadtxt(os.path.join(PD, name[7:] + '.txt')); return dict(H=H, A=H.shape[0] - 1, hdr={}, name=name)
     face0 = name.endswith('/0'); nm = name[:-2] if face0 else name

@@ -81,7 +81,7 @@ def check(N, samples=2000, seed=11):
           f" ({'closed' if max(worst.values()) <= 3 else 'NOT closed: some can be born'})")
 
 
-def kernel(N, r1, r2):
+def kernel(N, r1, r2, wall=False):
     """P[x, y] = prod_k g_k(x, y restricted to pair k's three cells); coins of pair k reach only Y_k, X_k, T_k"""
     real, coin, reps, nb = vessel(N)
     A = len(real)
@@ -105,7 +105,7 @@ def kernel(N, r1, r2):
                 for t, c in enumerate(cells):
                     rn, cn = nb[c]
                     m = sum((x >> j) & 1 for j in rn) + sum((w >> cc) & 1 for cc in cn)
-                    if rule((x >> c) & 1, m):
+                    if rule((x >> c) & 1, m) and not (wall and c >= 2 * N):
                         b |= 1 << t
                 g[x, b] += wt
         idx = ((ys >> cells[0]) & 1) | (((ys >> cells[1]) & 1) << 1) | (((ys >> cells[2]) & 1) << 2)
@@ -120,8 +120,10 @@ def tau(r1, r2, Nmax):
         Pf = kernel(N, r1, r2)
         assert np.allclose(Pf.sum(1), 1)
         Af = analyse(Pf)
+        Ac = analyse(kernel(N, r1, r2, wall=True))   # control: T held dead must give the walled row back
         print(f"rho=({r1},{r2}) 2N={2 * N}: ln tau walled row (Theorem 2's chain) {Aw['lntau']:.4f}; "
-              f"freed row ({3 * N} cells) {Af['lntau']:.4f}", flush=True)
+              f"freed row ({3 * N} cells) {Af['lntau']:.4f}; control (freed code, T held dead) {Ac['lntau']:.4f}",
+              flush=True)
 
 
 if __name__ == '__main__':
