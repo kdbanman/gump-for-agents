@@ -1,0 +1,28 @@
+Skin modules: [(GumpMath.SkinFaces, 9),
+ (GumpMath.SkinTorus1013Data, 17),
+ (GumpMath.SkinKill, 35),
+ (GumpMath.SkinTorus1011Data, 17),
+ (GumpMath.SkinRate, 11),
+ (GumpMath.SkinHull11Data, 17),
+ (GumpMath.SkinHullFrozen, 26),
+ (GumpMath.SkinKillCert, 29),
+ (GumpMath.SkinTorus1011, 46),
+ (GumpMath.SkinGeom, 147),
+ (GumpMath.SkinDepth, 155),
+ (GumpMath.SkinTorus1013, 88),
+ (GumpMath.SkinUnique, 43),
+ (GumpMath.SkinCorner, 115),
+ (GumpMath.SkinChain, 140),
+ (GumpMath.SkinTorus1012Data, 17),
+ (GumpMath.SkinDef, 112),
+ (GumpMath.SkinHull11, 49),
+ (GumpMath.SkinTorus1012, 46)]
+869 theorems, 238 definitions, 12 other constants; axiom sets seen: [([propext, Quot.sound], 211),
+ ([propext], 230),
+ ([], 242),
+ ([propext, Classical.choice, Quot.sound], 436)]
+UNSAFE/PARTIAL DEF: Gump.Skin.bits._unsafe_rec in GumpMath.SkinDef
+UNSAFE/PARTIAL DEF: Gump.Skin.cnt._unsafe_rec in GumpMath.SkinChain
+UNSAFE/PARTIAL DEF: Gump.Skin.Data.rowsFrom._unsafe_rec in GumpMath.SkinChain
+UNSAFE/PARTIAL DEF: Gump.Skin.Data.sumCoins._unsafe_rec in GumpMath.SkinChain
+4 findings (declared axioms, opaques, unsafe, implemented_by, extern, nonstandard axioms)

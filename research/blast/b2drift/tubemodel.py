@@ -93,7 +93,7 @@ print('loop^2 12 tubes, %d faces from %d to %d cells' % (n, A.min(), A.max()))
 print('LIN  c = %.5f            chi2 %.2f on %d' % (b1[1], c1, n - 2))
 print('LNA  c = %.5f            chi2 %.2f on %d' % (b2[1], c2, n - 2))
 print('TWO  kappa fixed %.4f: aF %.3f thF %.5f aS %.3f   chi2 %.2f on %d' % (KAP, aF, thF, aS, c3, n - 3))
-for AA in (144, 162, 198, 240, 300):
+for AA in (120, 144, 162, 198, 240, 300):
     print('  A = %3d: LIN %.3f  LNA %.3f  TWO %.3f   (TWO local slope %.4f; sweep share of the rate %.2f)'
           % (AA, b1[0] + b1[1] * AA, b2[0] + b2[1] * AA + np.log(AA), two((aF, thF, aS), AA),
              two((aF, thF, aS), AA + 1) - two((aF, thF, aS), AA),
