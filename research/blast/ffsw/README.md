@@ -275,6 +275,8 @@ an ordinary state dies inside the window, (k + 20)/τ ≈ e^−9.5 at 63 cells, 
 | 63 cells: share of deaths with 0.1 < q < 0.9 | 0 | 0.23 | 0.72 | 0.82 | 0.63 | 0.34 | 0.23 | 0.16 | 0.13 | 0.04 |
 | 84-cell tube: median ln q | 0 | −0.02 | −0.26 | −0.70 | −1.65 | −3.03 | −5.76 | −9.15 | ≤ −11 | ≤ −11 |
 | 84-cell tube: share with 0.1 < q < 0.9 | 0 | 0.21 | 0.73 | 0.81 | 0.59 | 0.41 | 0.28 | 0.19 | 0.19 | 0.08 |
+| 96-cell tube: median ln q | 0 | −0.02 | −0.33 | −0.94 | −1.88 | −3.64 | −4.76 | −8.45 | ≤ −11 | ≤ −11 |
+| 96-cell tube: share with 0.1 < q < 0.9 | 0 | 0.27 | 0.76 | 0.79 | 0.56 | 0.37 | 0.24 | 0.16 | 0.11 | 0.05 |
 
 Aligned on the boom (the largest face population in the last 30 generations; median 47 of 63 cells and 62 of 84, at
 k = 6 in the median), j = generations before the boom:
@@ -283,10 +285,14 @@ k = 6 in the median), j = generations before the boom:
 |---|---|---|---|---|---|---|---|
 | 63 cells: median ln q | −9.30 | −6.64 | −3.84 | −1.98 | −1.08 | −0.46 | −0.19 |
 | 84-cell tube: median ln q | ≤ −11 | −9.01 | −4.70 | −2.76 | −1.35 | −0.94 | −0.41 |
+| 96-cell tube: median ln q | ≤ −11 | ≤ −11 | −5.82 | −3.22 | −2.02 | −1.27 | −0.70 |
 
-Per death (quantiles in `qpathtab_*`): the last k with q ≥ 1/2 has median 5 at both sizes; the number of generations
-with 0.1 < q < 0.9 has median 3 (mean 3.41 at 63 cells, 3.74 at 84); the largest one-generation rise of ln q has median
-4.14 (63) and 4.74 (84), 0.44 and 0.43 of the whole rise, two generations before the boom (median).
+Per death (quantiles in `qpathtab_*`): the last k with q ≥ 1/2 has median 5, 5, 4 (63, 84, 96 cells); the number of
+generations with 0.1 < q < 0.9 has median 3 at all three (mean 3.41, 3.74, 3.48); the largest one-generation rise of
+ln q has median 4.14, 4.74, 5.07, about 0.45 of the whole rise, two generations before the boom (median). The 96-cell
+tube (1,17),(0,32): `ffsw 1 17 32 qpath 213 150000000 5 0.40532,0.43402 100 20 32768 40 …` (100 deaths;
+`data/qpath_1_17_32_L5.txt`, `data/qpathtab_1_17_32.txt`). [measured] The steepest step grows with the face, by about
+0.045 per cell; the state that fixes the boom sits at ln q = −3.84, −4.70, −5.82.
 - **[measured] A second, independent run agrees**: the predecessor's aggregate commitment table (`ffsw 1 4 21 commit 81
   20000000 5 0.40576,0.43457 4000 64`, mode `commit`, 4,000 deaths, 64 clones a state; `data/commit_1_4_21_L5.txt`)
   has mean p = 0.709, 0.462, 0.277, 0.166, 0.108, 0.073 at k = 4 … 9 against 0.722, 0.472, 0.258, 0.164, 0.114, 0.077
@@ -345,11 +351,13 @@ spends its effort on.
 |---|---|---|---|
 | face population next generation (`ffs`), any level | ≤ 2.3 ± 0.1 | ≤ 2.8 ± 0.2 | 130–140 / 440–1050 |
 | cluster score Φ of the next face (`ffsphi`), any level | ≤ 2.3 ± 0.1 | ≤ 2.8 ± 0.2 | 130–140 / 430–910 |
+| the same two at the 96-cell tube | | ≤ 3.4 ± 0.4 | 550–760 |
 | face two generations ahead ≥ θ (the boom), θ = 0.54–0.67 A | ≤ 24 | ≤ 52 | 260–300 / 430–550 |
 | fitted score of Result 5, θ = −8 / −5 / −3 | ≤ 11 / 3.7 / 2.4 | ≤ 14 / 4.1 / 2.7 | 96 / 135 at θ = −8; 16 / 117 at −5 |
 | share of 16 clones that die within the window (binomial from the measured q; clones free) | ≤ 4.5 ± 0.2 | ≤ 4.3 ± 0.4 | 3.8 / 3.4 |
 | one clone's smallest face over 6 generations (`ffslook`; arm ≥ 0.35 A, cross ≤ 0.22 A) | ≤ 11.8 ± 1.0 | ≤ 22.5 ± 3.3 | |
 | share of 16 clones that bust (face ≤ 0.22 A within 6 generations) ≥ 1/16 / ≥ 8/16 (the predecessor's proposed ladder) | ≤ 64–74 / 12 | ≤ 131–139 / 25–27 | |
+| at the 96-cell tube: one clone / 16 clones bust ≥ 1/16 / 16-clone death share / exact committor e^−8, e^−6 | | ≤ 27 ± 7 / 222–249 / 4.3 ± 0.4 / 78 ± 18, 22 ± 4 | |
 | the exact committor, θ = e^−8 / e^−6 / e^−4 (not computable) | ≤ 127 / 29 / 8.1 | ≤ 61 / 23 / 8.7 | 7.4 / 12.6 at e^−8; 4.1 / 3.4 at e^−6 |
 
 - **[measured] The bound agrees with the measured gains:** 1.0 (population, λ_0 = 11), 1.0 and 0.4 (Φ at 4 and 6) at 63
@@ -362,10 +370,11 @@ spends its effort on.
   at 84 cells `… 1 12 28 … 0.40532,0.43402 6 29 19 …`; `data/qlook_*.txt`; spread over 8 and 2 independent sets of
   clones): a clone's bust shows the coming boom while the face is ordinary, so these caps are high and **double from
   63 to 84 cells** (11.8 → 22.5, 70 → 135), where the population, cluster-score and death-share caps stay flat (2.3 →
-  2.8, 4.5 → 4.3). But evaluated every generation of the basin run they cost 1 + M·LK steps a generation, so per step
-  computed the caps are ≤ 1.7 → 3.2 (one clone) and ≤ 0.8 → 1.4 (16 clones × 6 generations); the measured one-clone
-  run had 2.1 per basin generation (cap 11.8) and 0.3 per step computed. [conjectured] If the caps keep growing as
-  from 63 to 84 cells (e^(0.031 A)), at 120 cells they are about 10 (one clone) and 4 (16 clones) per step computed:
+  2.8, 4.5 → 4.3), and keep growing at 96 cells (27, 222–249; population and Φ 3.4). But evaluated every generation of
+  the basin run they cost 1 + M·LK steps a generation, so per step computed the caps are ≤ 1.7 → 3.2 → 3.9 (one
+  clone) and ≤ 0.8 → 1.4 → 2.6 (16 clones × 6 generations) at 63, 84, 96 cells; the measured one-clone run had 2.1 per
+  basin generation (cap 11.8) and 0.3 per step computed. [conjectured] Extrapolated at the growth seen from 84 to 96
+  cells (about e^(0.04 A)), at 120 cells they are about 10 (one clone) and 6 (16 clones) per step computed:
   two orders of magnitude short of the 10³ the 120-cell question needs, and caps, not gains (evaluating the clones
   only every third generation would raise them about threefold).
 - **[measured] Where a cheap crossing is early enough to pay** (the boom, the fitted score at −8), its crossing states
