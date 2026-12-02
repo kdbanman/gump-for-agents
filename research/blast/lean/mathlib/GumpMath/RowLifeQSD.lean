@@ -299,7 +299,7 @@ theorem lam_pow_ge {μ : (line L).Living L → ℝ} {lam : ℝ}
   have hA : 0 ≤ 1 - deadP (L := L) ρ1 ρ2 n := by
     rw [← alive_sum h1 h1' h2 h2' n]; exact sum_nonneg fun y _ => hQ n _ y
   rw [← hμ.survival_eq, KilledChain.survival]
-  have e : ∑ y, (μ ᵥ* (K.Q ^ (L / 2 + n))) y =
+  have e : ∑ y, (Matrix.vecMul μ (K.Q ^ (L / 2 + n))) y =
       ∑ x, μ x * ∑ z, (K.Q ^ (L / 2)) x z * ∑ y, (K.Q ^ n) z y := by
     simp only [pow_add, Matrix.vecMul, dotProduct, Matrix.mul_apply, mul_sum]
     rw [sum_comm]
@@ -408,7 +408,8 @@ theorem lntau_ge {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤ ρ
   have hc0 : 0 < c := by rw [hc]; positivity
   have hlam : c / 2 ≤ lam ^ (s0 + n) := by
     refine le_trans ?_ hpow
-    have : deadP (L := L) ρ1 ρ2 n ≤ 1 / 2 := hdead.trans (by simpa [δ] using hnδ)
+    have hdead' : deadP (L := L) ρ1 ρ2 n ≤ n * δ := hdead
+    have : deadP (L := L) ρ1 ρ2 n ≤ 1 / 2 := hdead'.trans hnδ
     nlinarith
   have hlam0 : 0 < lam := by
     rcases (hμ.lam_nonneg).lt_or_eq with h | h
