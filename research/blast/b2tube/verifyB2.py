@@ -21,9 +21,10 @@ give P(D_t = Z_n, D_{t-1} != Z_n) <= eps^n + n x^-n K, K = c2 g'/(1 - c2 g').
     python3 verifyB2.py eps x s0            one certificate
     python3 verifyB2.py scan s0             the largest certified eps on a grid, with its x
 """
-import sys
+import sys, warnings
 from fractions import Fraction as Fr
 import numpy as np
+warnings.filterwarnings('ignore', category=RuntimeWarning)
 
 
 def G1_lower(eps, s0):
@@ -57,6 +58,8 @@ def certify(eps, x, s0, verbose=False, lb=None):
     c2 = a * a / (1 - a); ch2 = 1 / (1 - a) ** 2
     if lb is None:
         lb = G1_lower(np.nextafter(float(eps), 0.0), s0)
+    if not all(np.isfinite(lb)):
+        return None                           # the recursion overflowed: G' diverges at this eps
     lbF = [Fr(float(v)) for v in lb]
     Q = 1 << 40
     # Psi(g) - eps x = c2 + ch2 g / (1 - c2 g)   (c - eps x = c2 exactly)
