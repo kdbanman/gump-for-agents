@@ -239,18 +239,19 @@ theorem pal {ε : ℝ} (hε : 0 ≤ ε) (y : σ) : ∀ f (p : ZMod L) n, n ≤ f
             unfold cnt; exact sum_eq_zero fun k hk => by simp [hℓrun k (mem_range.mp hk)]
           have hown : cnt live y (p + ℓ) j = j := by
             unfold cnt
-            rw [← card_range j, card_eq_sum_ones, card_range]
-            refine sum_congr rfl fun k hk => ?_
-            have hk3 : k < 3 := by have := mem_range.mp hk; omega
-            have : ¬ inE live y (p + ℓ + k) := by
-              interval_cases k
-              · simpa using hℓr
-              · intro h; exact hlive (by simpa using h.2.1)
-              · intro h
-                apply hlive
-                have := h.1
-                rwa [show p + ↑ℓ + ((2 : ℕ) : ZMod L) - 1 = p + ℓ + 1 by push_cast; ring] at this
-            simp [this]
+            have hall : ∀ k ∈ range j, (if inE live y (p + ℓ + k) then 0 else 1) = 1 := by
+              intro k hk
+              have hk3 : k < 3 := by have := mem_range.mp hk; omega
+              have : ¬ inE live y (p + ℓ + k) := by
+                interval_cases k
+                · simpa using hℓr
+                · intro h; exact hlive (by simpa using h.2.1)
+                · intro h
+                  apply hlive
+                  have := h.1
+                  rwa [show p + ↑ℓ + ((2 : ℕ) : ZMod L) - 1 = p + ℓ + 1 by push_cast; ring] at this
+              simp [this]
+            rw [sum_congr rfl hall]; simp
           rw [hrun0, hown, zero_add, show p + (ℓ : ZMod L) + (j : ZMod L) = p + ((i + 1 + j : ℕ) : ZMod L) by
             rw [hiℓ]; push_cast; ring]
         rw [hsplit, pow_add]
@@ -269,13 +270,10 @@ theorem pal {ε : ℝ} (hε : 0 ≤ ε) (y : σ) : ∀ f (p : ZMod L) n, n ≤ f
               rw [hj']
               intro h
               apply hlive
-              have := h.2.2
-              rwa [show p + ((i + 1 + 3 : ℕ) : ZMod L) - 1 = p + ℓ + 1 + 1 by rw [hiℓ]; push_cast; ring] at this
-              <;> exact absurd h.1 (by
-                rw [show p + ((i + 1 + 3 : ℕ) : ZMod L) - 1 - 1 = p + ℓ + 1 by rw [hiℓ]; push_cast; ring]
-                exact hlive)
+              have := h.1
+              rwa [show p + ((i + 1 + 3 : ℕ) : ZMod L) - 1 - 1 = p + ℓ + 1 by rw [hiℓ]; push_cast; ring] at this
             · rwa [show p + ((i + 1 + j : ℕ) : ZMod L) + ((n - i - j : ℕ) : ZMod L) = p + ((n + 1 : ℕ) : ZMod L) by
-                rw [← Nat.cast_add, ← add_assoc, ← Nat.cast_add]; congr 2; omega]
+                rw [add_assoc, ← Nat.cast_add]; congr 2; omega]
         refine hblock.trans ?_
         simp only [shapesF]
         rw [evalS_append]
