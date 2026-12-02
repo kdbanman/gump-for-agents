@@ -226,3 +226,16 @@ cell, i.e. a constant Cramér root κ*/ρ ≈ 0.39 per live cell lost if the pop
     face's: **35%**.
 59. V of the tube's law (`fx.py vee u84:w63`, slope 108 → 135) within 0.005 of the tube's lifetime slope 0.2018:
     **35%**; below the wide wrapped 63-cell law's 0.2072: **70%**.
+
+## Block 13 (successor, 07:08 UTC): before `bR15` (hull 108, 3,000,000 generations) is read; and the 135-cell face
+
+Seen: the fixed-law chains (`fx.py vee`): the 84-cell law gives 23.186 at 108 cells, the 63-cell law 22.954, the
+45-cell law 22.482; at 135 cells 28.933, 28.614, 28.007. Not seen: any row of `bR15`.
+
+P108c := `fx.py pred b13 b15` (rule P unchanged; the target's living rows from the long 108-cell run, p_c = its lowest
+row with ≥ 2,000 counts).
+
+60. P108c within 0.15 of 23.339: **35%**; above P108b = 23.091: **75%**.
+61. For a future measurement of the 135-cell hull face (not made here): ln τ = 29.20 ± 0.08 (the 135-cell chain
+    with the law's drift continued geometrically, ratio 0.5: 28.933 + 0.319 (0.53 + 0.53²) ≈ 29.19, plus 0.0–0.1
+    for the small rows' drift); P(ln τ > 29.163) = **70%**; P(|ln τ − 29.20| < 0.08) = **50%**.
