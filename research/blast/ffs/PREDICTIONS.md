@@ -129,3 +129,11 @@ Transplant of the dying state's face and layer 1, split by the rim: the outer ba
     than 0.03: **50%**.
 40. skin(6) - skin(4) at 84 cells (brute counts) is below -0.03: **35%**; within +-0.05: **55%**.
     (Not blind for 39: before writing it I had seen `dr84`'s first 101 deaths, 18.20 +- 0.10.)
+
+## Block 12, 2026-12-02 07:45 UTC (before the single-cell flips `fl45` and the 63-cell profile `dr63b`)
+
+41. 45 cells: inverting one uniformly drawn face cell of the dying state 8 generations before death changes
+    ln P(death at exactly step 8) by more than 0.5 on average (over deaths where both are resolved): **60%**; at k = 4
+    by more than 0.3: **50%**. A layer-1 cell changes it less than a face cell: **55%**.
+42. 63 cells, 1,500 deaths, 16,384 copies: L(13), L(16), L(20) exceed the 45-cell values (2.25, 1.20, 0.22) by more
+    than 2 nats each: **60%**.
