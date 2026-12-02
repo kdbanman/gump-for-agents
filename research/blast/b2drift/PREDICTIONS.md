@@ -136,3 +136,8 @@ R6. Loop² 12: the local slope of −ln ψ̂ over x = 2 … 6 units exceeds that
 Scored 06:46 UTC (`python3 lundberg.py 2 ../../scratch/blast/b2drift/tail16_*.txt`, six runs, pre-registered G0 = 2):
 H2 HIT: κ* = 0.2030 per cell (0.1983 … 0.2079) on the loop² 16 tube, within 0.0042 of 0.2072. H3 HIT, not
 significant: 0.2030 > 0.2008 (difference 0.0022 ± 0.0065). Record of the block H1–H4: four hits.
+
+## 2026-12-02 06:51 UTC (before `ruin.py dice 2 0 …` has been run; two (1,1) replications seen: 0.571, 0.635 per unit)
+
+R7. Surrogate tube (2,0): κ*_R per unit (slope of −ln ψ̂ over x = 6 … 16 units, 36–96 cells, mean of the
+    replications) within 0.15 of 1.55 (cloned 1.552 ± 0.042; slopes of ln τ 1.51–1.60). Probability 0.55.
