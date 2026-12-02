@@ -278,3 +278,12 @@ own rows ≥ the lowest with ≥ 2,000 counts, rows below from the 84-cell long 
 71. L108own within 0.10 of 23.339: **55%**; above P108c = 23.214: **75%**.
 72. V of the 108-cell law (`fx.py vee e15:11` is not used; the law = L108own's rows, carried to 135 by `fixed_chain`),
     slope 108 → 135, above the 84-cell law's 0.2129: **70%**; within 0.002 of 0.2145: **40%**.
+
+## Block 18 (successor, 08:31 UTC): the rim mix at 84 cells (`run_q8.sh`, `pkr2 13 13201 3000000`), before it runs
+
+Seen: pkr2 at 45 and 63 cells (`rimlaw.py`): the 45-cell (p, r) rows reweighted by the 63-cell distribution of r give
+2(g − 1)/w within 0.007 of the 63-cell value for p = 6..10 (g and w separately are off by 0.01 and 0.03).
+
+73. The 63-cell (p, r) rows reweighted by the 84-cell distribution of r reproduce the 84-cell 2(g − 1)/w (pkr2's own
+    84-cell rows) within 0.010 on average over p = 6..10: **60%**.
+74. The 84-cell mean rim share of thin faces' live cells at p = 8 lies in [0.42, 0.45]: **55%**.

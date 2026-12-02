@@ -53,6 +53,12 @@ follows ("The predecessor's account"), its numbers unchanged.
    cells (`pkr.c`): next-generation cells per live rim cell 1.007, 1.015, 1.022, per live inner cell 1.327, 1.326,
    1.346 at 30, 45, 63 cells (forecasts 43, 44 true), the rim's share of a thin face's live cells (p = 8) 0.613,
    0.527, 0.483 (forecast 45 true); the mixture gives g(8) = 1.218 at 84 cells, measured 1.2155 (forecast 41 true).
+   **The hull's drift of the thin root from 45 to 63 cells is the rim leaving the thin face [measured]**
+   (`pkr2.c`, `rimlaw.py`): the 45-cell law at fixed (p, r) (r = live rim cells), reweighted by the 63-cell
+   distribution of r given p, gives 2(g − 1)/w = 0.566, 0.564, 0.552, 0.547, 0.537 for p = 6 … 10 against the
+   63-cell 0.565, 0.557, 0.547, 0.542, 0.539, while the 45-cell values are 0.534, 0.528, 0.514, 0.506, 0.493. (The
+   (p, r) rows themselves are not size-independent: the 63-cell means are higher by 0.04–0.39 cells, forecast 68
+   false; g and w separately are not reproduced, their ratio is.)
    But a wrapped face's thin rows drift as much (48 → 63: +0.03–0.046; 63 → 84: +0.016–0.024, forecast 55 true), so
    the rim is not the only cause.
 5. **Rimmed against wrapped [measured; the order and size come out, the cause does not].** Rule P on wrapped faces
@@ -159,6 +165,8 @@ Block 12: 57 false (θ of the tube above the wide face's, +0.04 to +0.05 at 0.12
 gump's 17.3175 − 17.5387 = −0.221 (not forecast). 66 false (21.622, −0.534); 67 false (0.1903, −0.0113), true.
 Block 14: 62 **true** (V = 0.2109 for seed 13003, 0.2125 for 13002), **true** (+0.011 against +0.014); 63 **true**
 (0.2091 against 0.2074); 64 false (0.0018 against 0.0051).
+Block 16: 68 false (largest difference of (p, r) means 0.326 cells), not run at 84 cells (pkr2 at 84 is block 18); 69
+not run.
 Block 13: 61 is a forecast for a future 135-cell measurement (none here).
 
 ## The predecessor's account (agent price, 06:32 UTC; numbers unchanged)
