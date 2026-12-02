@@ -11,12 +11,13 @@ is copied to `data/` (pair histograms `H2_*.txt`, `pk_*.txt`, `land_*.txt`), so 
    0.9–2.2 × 10⁻³ against 1.35 × 10⁻³); the population before explains 1–10% of the step's variance. The chain "p'
    is Gaussian with mean A·m(p/A) and variance A·v(p/A)" has ln τ 6.725, 9.886, 13.640 against 6.636, 9.801, 13.630
    (hull faces of 30, 45, 63 cells). Two measured functions of the density x = p/A carry the lifetime.
-2. **The formula.** ln τ = (cost of the cheapest route to p = 0 in that chain) + C, C = 0.75–1.05 on four faces.
+2. **The formula.** ln τ = (cost of the cheapest route to p = 0 in that chain) + C, C = 0.75–1.05 on four faces
+   (0.40 on the wrapped 63-cell face, where two routes tie).
    For the route that fades (the hull's): cost = A·V, V = min Σ (x_{i+1} − m(x_i))²/(2v(x_i)) ≈ ∫₀^{x*} θ(x) dx with
    **θ(x) = 2(m(x) − x)/v(x)**, the Cramér–Lundberg root of the one-generation increment of the population at
    density x; x* = the fixed point of m. On a thin face θ is a plateau **λ = 2(g − 1)/w**: g = cells next generation
    per live cell (1.20 at 63 cells), w = their variance per live cell (0.74), λ = 0.53–0.59. That λ is the "tail
-   price per live cell lost" of the first brief, and V ≈ λρ − λ²s²/2 (the tangent estimate) to 0.004–0.008.
+   price per live cell lost" of the first brief, and V ≈ λρ − λ²s²/2 (the tangent estimate) to 0.001–0.008.
    For fixed m, v the chain's ln τ is a straight line in A of slope V with no power of A in front **[measured on the
    chain, 45–165 cells]**.
 3. **[measured] It fails as a prediction of the hull's slope, cleanly.** With the 63-cell functions at every size
@@ -168,7 +169,7 @@ rows were not reached (28 deaths), so the tube's discount is not decomposed.
 - *Which per-cell quantity sets the tail*: g − 1 and w of the thin face (regrowth per live cell and its variance), through
   λ = 2(g − 1)/w. The rim enters through them (both rise with the face) and through the bust map.
 - *The tangent estimate*: it is this formula with θ(x) replaced by min(λ, (ρ − x)/s²); with λ := the plateau of θ it
-  gives V to 0.004–0.008 (table). It cannot give gump's slope for the same reason V cannot (item 3). With the hull's
+  gives V to 0.001–0.008 (table). It cannot give gump's slope for the same reason V cannot (item 3). With the hull's
   own ρ it has the wrong sign for hull against wrapped (the hull face holds 1.3 fewer cells at 63 and lives longer).
 - *The sweep price on tubes* **[proved for the form, not measured on gump]**: if a tube's population moves by its two
   fronts (increments of p independent of p: mean 2uρG, variance 2Dρ²G² per generation, G cells per unit length), the
