@@ -32,8 +32,8 @@ Referee `ref-four`, 2026-12-02. Program `rf.c` written from `reference/oracle.py
    the support, the tip of the cone) is not what carries its cost, and the agent's conjecture "the cost of a coin cell
    is proportional to the face's answer to that cell" fails at the tip cells by 3.4 σ.
 5. **"In step" is measured and does no work for "three"** [measured]: δ > 0 on every link, reproduced to 1%, the same
-   at every depth (edge links 0.0100–0.0103 at depths 2–6, far and corner 0.0071–0.0074), and δ = (0.093–0.101) ×
-   Corr(x_q, S) on every bulk link: the ordinary equal-time positive correlation of a cell with the other neighbours
+   at every depth (readers at depths 2–5: edge-sharing links 0.0100–0.0114, far and corner 0.0071–0.0080), and δ = (0.091–0.103) ×
+   Corr(x_q, S) on every link read from depth ≥ 2 (0.095–0.131 from depths 0–1): the ordinary equal-time positive correlation of a cell with the other neighbours
    of its reader. Layer 4 is as "in step" with layer 2 (0.00740) as layer 3 with layer 1 (0.00744).
 6. **"Four layers by a near-cancellation" is not shown** [measured + arithmetic]: `E24` is a private coin, a different
    perturbation, not a term of `A4`. The d = 4 excess per layer-4 tip cell is constant within errors from 45 to 63
@@ -133,7 +133,7 @@ only3 / only4 = 29.4 (1σ range 19.2 .. 61.0); theirs 16 ± 4
 **Is "in step" measured or an interpretation?** Its sign and size are measured and reproduce: face ← 1 0.01418
 (theirs 0.01418), face ← 2 0.00885 (0.00884), 1 ← 3 0.00744 (0.00746), 2 ← 3 0.01000 (0.01003), 2 ← 4 0.00740
 (0.00740), positive in all three parts (birth, survival, crowding). Exactly, δ = −Cov(x_q, f(x_c, S+1) − f(x_c, S))
-[proved: algebra]; on every bulk link δ = (0.093–0.101) × Corr(x_q, S) [measured]. Its measured content is that a
+[proved: algebra]; on every link read from depth ≥ 2, δ = (0.091–0.103) × Corr(x_q, S) [measured]. Its measured content is that a
 cell is positively correlated (0.077–0.11) with the other eleven neighbours of each of its readers, at one time,
 uniformly in depth. That every layer has it is the README's own finding ("the same size in every layer"); as an
 explanation of why three layers, it does no work: layer 4 is in step with layer 2 exactly as layer 3 with layer 1.
