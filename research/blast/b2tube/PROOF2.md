@@ -198,8 +198,12 @@ good set (`python3 game18.py star 6 0 T lo hi 7 0.6 0.7`, `data/star18_K0.txt`) 
 |---|---|---|---|---|---|---|---|
 | ε*(3, T) | 0.739 | 0.594 | 0.525 | **0.492** | 0.497 | 0.507 | 0.521 |
 
-with H* of 481–493 of the 511 non-empty half-states (the excluded ones are crowded halves and a lone Z cell):
-nec is far below ε* because S must hold from the worst other half too. 0.49 > ε_c: excluded for every lemma.
+with H* of 481–493 of the 511 non-empty half-states. What binds (`data/diag18_K0.txt`, T = 14, ε = 0.4925):
+H* excludes 30 crowded halves only, and its worst members are **a lone live cell at the outer end of a half whose
+partner half is empty** (failure 0.492, of which 0.403 is "some half empty at T") and crowded halves next to a
+full partner (0.477). Deleting the lone cells makes "some half is a lone cell at T" a failure for everything else,
+and the deletion then empties H: every good set must contain states that die. 0.49 > ε_c: excluded for every
+lemma.
 
 **18 cells, tube (1,1) (u = 3)** (`python3 game18.py nec 6 1 12 ρ1 ρ2`; `data/nec18.txt`):
 
