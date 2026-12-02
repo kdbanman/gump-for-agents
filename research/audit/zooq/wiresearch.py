@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Two checks on the Z13 states whose moving part z13.py finds as an infinite line (rank-1 direct-link component).
 
-    python3 research/audit/zooq/wiresearch.py      # ~2-4 min
+    python3 research/audit/zooq/wiresearch.py [--pieces]     # ~1 min; --pieces: part A only, < 5 s
 
 A. Decomposition: for each state, the torus orbit splits exactly into the moving line part, the finite moving parts
    and the remaining cells: each piece, stepped alone on the slab torus, reproduces its own restriction of the orbit.
@@ -36,12 +36,17 @@ def main():
             r, cube, _ = rank2d(diffs)
             if r == 1 and own_period(q) > 1:
                 lines.append((q, cube[0]))
-        if not lines:
-            continue
         # A: each piece alone reproduces its restriction (pieces = direct-link components; they partition the orbit)
         alone = all(T.step(pc[t]) == pc[(t + 1) % P] for pc in pieces for t in range(P))
         partition = all(frozenset().union(*[pc[t] for pc in pieces]) == ph[t] for t in range(P)) and \
             sum(len(pc[0]) for pc in pieces) == len(ph[0])
+        desc = []
+        for (lift, diffs), pc in zip(comps, pieces):
+            r, cube, _ = rank2d(diffs)
+            desc.append('%s P%d %dc' % (['finite', 'line', 'sheet'][r], own_period(pc), len(frozenset().union(*pc))))
+        print(f'state {n:2d} P{P}: direct-link pieces {sorted(desc)}; partition {partition}; each alone exact on the torus {alone}')
+        if '--pieces' in sys.argv:
+            continue
         for q, v in lines:
             Pl = own_period(q); V = tuple(2 * c for c in v)
             mov = {p for p in set().union(*q) if own_period([p in x for x in q]) > 1}
