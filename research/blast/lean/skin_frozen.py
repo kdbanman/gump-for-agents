@@ -185,7 +185,7 @@ theorem hull{nm}_fw_lambda_one :
   have hfix := fun ω => Hull{nm}Frozen.data.frozen_spec Hull{nm}Frozen.tab Hull{nm}Frozen.frozen ω
   refine ⟨hfix, Hull{nm}Frozen.living, fun μ lam hd => ?_⟩
   exact fixed_lambda_one _ ⟨⟨Hull{nm}Frozen.x, Hull{nm}Frozen.x_lt⟩, Hull{nm}Frozen.living⟩
-    (killedBy_fixed _ _ _ _ _ _ hfix) hd
+    (killedBy_fixed _ _ _ _ _ ⟨⟨Hull{nm}Frozen.x, Hull{nm}Frozen.x_lt⟩, Hull{nm}Frozen.living⟩ hfix) hd
 '''
     with open(os.path.join(HERE, 'mathlib', 'GumpMath', 'SkinHullFrozen.lean'), 'w') as f:
         f.write(head + ''.join(out) + tail + '\nend Gump.Skin\n')

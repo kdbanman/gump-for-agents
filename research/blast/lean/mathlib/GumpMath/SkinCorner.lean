@@ -352,7 +352,7 @@ theorem ofHull4_fw_lambda_one (R : ℕ) (hR : R % 2 = 1) (h5 : 5 ≤ R) :
   · intro μ lam hd
     have hfix : ∀ ω, (ofHull R 4).next (vcubeState R) ω = vcubeState R := vcube_fixed R hR h7
     exact fixed_lambda_one _ ⟨⟨vcubeState R, bits_lt _ _⟩, vcube_living R hR h5⟩
-      (killedBy_fixed _ _ _ _ _ _ hfix) hd
+      (killedBy_fixed _ _ _ _ _ ⟨⟨vcubeState R, bits_lt _ _⟩, vcube_living R hR h5⟩ hfix) hd
 
 end Skin
 end Gump

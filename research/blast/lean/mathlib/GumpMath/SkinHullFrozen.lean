@@ -87,7 +87,7 @@ theorem hull54_fw_lambda_one :
   have hfix := fun ω => Hull54Frozen.data.frozen_spec Hull54Frozen.tab Hull54Frozen.frozen ω
   refine ⟨hfix, Hull54Frozen.living, fun μ lam hd => ?_⟩
   exact fixed_lambda_one _ ⟨⟨Hull54Frozen.x, Hull54Frozen.x_lt⟩, Hull54Frozen.living⟩
-    (killedBy_fixed _ _ _ _ _ _ hfix) hd
+    (killedBy_fixed _ _ _ _ _ ⟨⟨Hull54Frozen.x, Hull54Frozen.x_lt⟩, Hull54Frozen.living⟩ hfix) hd
 
 /-- **The firewall chain of `ofHull 7 5` has λ = 1.** The state `Hull75Frozen.x` (the cells
 `Hull75Frozen.cells` alive, every other real cell dead) has a live face cell and a live band cell, and every coin
@@ -101,6 +101,6 @@ theorem hull75_fw_lambda_one :
   have hfix := fun ω => Hull75Frozen.data.frozen_spec Hull75Frozen.tab Hull75Frozen.frozen ω
   refine ⟨hfix, Hull75Frozen.living, fun μ lam hd => ?_⟩
   exact fixed_lambda_one _ ⟨⟨Hull75Frozen.x, Hull75Frozen.x_lt⟩, Hull75Frozen.living⟩
-    (killedBy_fixed _ _ _ _ _ _ hfix) hd
+    (killedBy_fixed _ _ _ _ _ ⟨⟨Hull75Frozen.x, Hull75Frozen.x_lt⟩, Hull75Frozen.living⟩ hfix) hd
 
 end Gump.Skin
