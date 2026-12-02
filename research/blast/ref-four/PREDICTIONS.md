@@ -20,3 +20,16 @@ pooled with my own gump row). "Agree" = |mine − theirs| < 2 σ, σ the two err
 | 11 | my gump row | rd.c pooled 9.8191 ± 0.0025 | agrees | 0.95 |
 | 12 | δ(c ← q) from my own joint statistics in gump, every link from a reader at depth 0–4 down to a core cell | δ > 0 on every link | positive on every downward link type | 0.8 |
 | 13 | the same | | δ has the sign of Cov(x_q, S) on every link type (i.e. "in step" = q positively correlated with the rest of its reader's neighbourhood) | 0.6 |
+
+Block 2, 2026-12-02 06:07 UTC (seen before writing it: only3_s41003 at 2.5 × 10⁶ of 4 × 10⁶ generations, ln τ 9.9957 ±
+0.0043; nothing else). Exact fact behind it (`python3 research/blast/ref-four/fit.py`, hull graph from the oracle's
+offsets): of the nine core cells of layer 4 at R = 9, only the three central ones (depth ≥ 4 under every other face)
+lie at the tip of a face cell's two-generation cone; for the other six the far-far cell is outside the hull, so the
+face cannot see them before generation 3. All nine core cells of layer 3 have four two-step walks to the face.
+
+| # | row | forecast | P |
+|---|---|---|---:|
+| 14 | `only4c`: the 3 central core cells of layer 4 alone as coins (`RF_CORE=4-99`) | Δ in [+0.004, +0.014] | 0.6 |
+| 15 | `only4r`: the 6 other core cells of layer 4 alone as coins (`RF_CORE=3-3`) | Δ < +0.006 | 0.65 |
+| 16 | the two | `only4c` > `only4r` (central three cost more than the other six together) | 0.7 |
+| 17 | the two | cost per cell: central ≥ 2 × other | 0.65 |
