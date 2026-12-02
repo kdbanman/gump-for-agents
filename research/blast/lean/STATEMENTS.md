@@ -1900,6 +1900,98 @@ theorem lntau_paper {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 < 1) (h2 : 0 ≤
 - **Meant to be:** PROOF.md Theorem 1: if ρ1²ρ2 ≥ 4/5 then for every L ≥ 3, L·ln(1/(2ε)) − ln(1 + L/4) − ln(4 ln 2 + 2L² ln(1/q)) ≤ ln τ(Λ_L) ≤ L·ln(1/β).
 - **Difference:** **Same statement**, for every quasi-stationary law of the line killed at its death, with ρ1, ρ2 < 1 (β > 0; the paper takes 0 < ρ < 1), plus existence of a dominant law. τ = E_μ T. The realisation is the one-period quotient (see `line_step`).
 
+## The kagome row over shared coins: Theorem 2 of research/blast/b2free/PROOF.md (mathlib/GumpMath/RowLifeKagome*.lean)
+
+### `row_step_Y` (`mathlib/GumpMath/RowLifeKagome.lean`)
+
+```lean
+theorem row_step_Y {N : ℕ} (hN : 0 < N) (x ω : ℕ) {k : ℕ} (hk : k < N) : step ((row N).cfg x ω) (rc (2 * k : ℕ)) = decide (4 ≤ bit x ((2 * k + 2 * N - 1) % (2 * N)) + bit x (2 * k) + bit x ((2 * k + 1) % (2 * N)) + (bit ω (5 * k + 1) + bit ω (5 * k) + bit ω (5 * k + 2)))
+```
+
+- **Meant to be:** PROOF.md §1, the row: Lemma 1 holds verbatim (k ≤ 2, b ≤ 3) with b_m = the number of live cells among the three beneath p_m, two cells of one cube sharing one cell beneath.
+- **Difference:** Proved against `Gump.step` for the y-oriented cells r_{2k} of the row r_m = (m, 1 − m, 0), every N ≥ 1 (L = 2N), in the one-period quotient by (2N, −2N, 0) (`redR`); the row is the paper's shifted by one cell, so the sharing pairs are (r_{2k}, r_{2k+1}). Coins 5k + r, r = 0 shared.
+
+### `row_step_X` (`mathlib/GumpMath/RowLifeKagome.lean`)
+
+```lean
+theorem row_step_X {N : ℕ} (hN : 0 < N) (x ω : ℕ) {k : ℕ} (hk : k < N) : step ((row N).cfg x ω) (rc (2 * k + 1 : ℕ)) = decide (4 ≤ bit x (2 * k) + bit x (2 * k + 1) + bit x ((2 * k + 2) % (2 * N)) + (bit ω (5 * k + 3) + bit ω (5 * k) + bit ω (5 * k + 4)))
+```
+
+- **Meant to be:** The same for the x-oriented cells.
+- **Difference:** r_{2k+1}: coins 5k + 3, 5k, 5k + 4.
+
+### `coinR_inj` (`mathlib/GumpMath/RowLifeKagome.lean`)
+
+```lean
+theorem coinR_inj (N : ℕ) (hN : 0 < N) {j j' : ℕ} (hj : j < 5 * N) (hj' : j' < 5 * N) (h : coinR N j = coinR N j') : j = j'
+```
+
+- **Meant to be:** PROOF.md §1: 2.5·L distinct cells beneath; only one cell per pair shared.
+- **Difference:** The 5N coins (2.5·L) are distinct cells; that each is beneath exactly the cells the formula says is `row_step_Y`/`row_step_X` (every one of the twelve neighbours computed).
+
+### `rowR_open` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem rowR_open {N : ℕ} (hN : 0 < N) (x ω : ℕ) {m : ℕ} (hm : m < 2 * N) (h : nbLiveR N x m) (hh : headsR ω m = 1) : ((row N).next x ω).testBit m = true
+```
+
+- **Meant to be:** PROOF.md §1 (O) for the row.
+- **Difference:** Same (headsR = all three coins of the cell heads).
+
+### `blocks` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem blocks (W : ℕ → Bool → ℚ) (G : ℕ → (ℕ → Bool) → ℚ) (hG : ∀ k (f f' : ℕ → Bool), (∀ r < 5, f r = f' r) → G k f = G k f') : ∀ n : ℕ, ∑ ω ∈ range (2 ^ (5 * n)), (∏ j ∈ range (5 * n), W j (ω.testBit j)) * ∏ k ∈ range n, G k (fun r => ω.testBit (5 * k + r)) = ∏ k ∈ range n, ∑ v ∈ range (2 ^ 5), (∏ r ∈ range 5, W (5 * k + r) (v.testBit r)) * G k (fun r => v.testBit r)
+```
+
+- **Meant to be:** PROOF.md §1: the b_{m,t} are independent for different cubes.
+- **Difference:** E[Π_k G_k(block k)] = Π_k E[G_k] for functions of the five coins of each pair, under the skin's product weights.
+
+### `block_E` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem block_E (ρ1 ρ2 : ℚ) (S : Finset ℕ) (k : ℕ) : ∑ v ∈ range (2 ^ 5), (∏ r ∈ range 5, Wb ρ1 ρ2 r (v.testBit r)) * Gk S k (fun r => v.testBit r) = Ek ρ1 ρ2 S k
+```
+
+- **Meant to be:** PROOF.md (0): P(both closed) = 1 − 2q + ρ1³ρ2², P(one given site closed) = ε.
+- **Difference:** Same: the expectation of the product of (1 − heads) over the cells of one pair that lie in S is 1, 1 − ρ1²ρ2 or 1 − 2ρ1²ρ2 + ρ1³ρ2².
+
+### `rowR_dead_le` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem rowR_dead_le {N : ℕ} (hN : 0 < N) {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (x : ℕ) (S : Finset ℕ) (hS : S ⊆ range (2 * N)) (hlive : ∀ m ∈ S, nbLiveR N x m) : ∑ ω ∈ range (2 ^ (row N).M), (row N).weight (biasR ρ1 ρ2) ω * (if ∀ m ∈ S, ((row N).next x ω).testBit m = false then 1 else 0) ≤ ∏ k ∈ range N, Ek ρ1 ρ2 S k
+```
+
+- **Meant to be:** PROOF.md (0) and the remark on dependent sites: P(all of S closed) ≤ ε̃^|S|.
+- **Difference:** P(every cell of S dead next) ≤ Π_k E_k(S), for every S whose cells have a live cell in their closed neighbourhood.
+
+### `prod_Ek_le` (`mathlib/GumpMath/RowLifeKagomeH.lean`)
+
+```lean
+theorem prod_Ek_le {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (N : ℕ) (S : Finset ℕ) (hS : S ⊆ range (2 * N)) : ((∏ k ∈ range N, Ek ρ1 ρ2 S k : ℚ) : ℝ) ≤ epsT ρ1 ρ2 ^ S.card
+```
+
+- **Meant to be:** PROOF.md (0): hence P(all of S closed) ≤ ε̃^|S| (ε ≤ ε̃).
+- **Difference:** Same, with ε̃ = `epsT` = Real.sqrt(1 − 2ρ1²ρ2 + ρ1³ρ2²).
+
+### `row_hyps` (`mathlib/GumpMath/RowLifeKagomeMain.lean`)
+
+```lean
+theorem row_hyps {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) : (∀ x y, 0 ≤ PR (N := N) ρ1 ρ2 x y) ∧ (∀ y x, PR (N := N) ρ1 ρ2 y x ≠ 0 → ∀ i, inE liveR y i → dry liveR x i) ∧ (∀ y (S : Finset (ZMod (2 * N))), (∀ i ∈ S, ¬ inE liveR y i) → ∑ x, PR ρ1 ρ2 y x * ind (∀ i ∈ S, dry liveR x i) ≤ epsT ρ1 ρ2 ^ S.card)
+```
+
+- **Meant to be:** PROOF.md §6, proof of Theorem 2: Lemma 1, (D), (O), §2 and §3 do not involve the law of the coins; with (0), Proposition 2 holds with ε̃.
+- **Difference:** (D) and (H) with ε̃ for the row's kernel `PR` read on ℤ/2N.
+
+### `row_peierls2` (`mathlib/GumpMath/RowLifeKagomeMain.lean`)
+
+```lean
+theorem row_peierls2 {ρ1 ρ2 : ℚ} (h1 : 0 ≤ ρ1) (h1' : ρ1 ≤ 1) (h2 : 0 ≤ ρ2) (h2' : ρ2 ≤ 1) (hq1 : ρ1 ^ 2 * ρ2 < 1) (hε : epsT ρ1 ρ2 ≤ 1 / 5) (t : ℕ) : ∑ y, (PR (N := N) ρ1 ρ2 ^ t) (fullR N) y * (ind (∃ i, liveR y i = true) * ∑ x, PR ρ1 ρ2 y x * ind (∀ i, dry liveR x i)) ≤ (2 * epsT ρ1 ρ2) ^ (2 * N) * (1 + ((2 * N : ℕ) : ℝ) / 4)
+```
+
+- **Meant to be:** PROOF.md Theorem 2: if ε̃ ≤ 1/5 then from the full row P(T = t) ≤ (2ε̃)^L (1 + L/4) for every t ≥ 1, every even L ≥ 4.
+- **Difference:** Same, for every L = 2N ≥ 2, with ρ1²ρ2 < 1 (so ε̃ > 0). The ln τ bounds of Theorem 2 are not formalised (the line's are, `lntau_paper`; the same argument needs Lemma 5 for the row).
+
 ## The skin chain: gump's own rule over fresh coins (BRIEF-2026-12-02 item 1; mathlib/GumpMath/SkinDef.lean, SkinChain.lean, SkinRate.lean)
 
 ### `weight_cylinder` (`mathlib/GumpMath/SkinDef.lean`)
@@ -2527,6 +2619,42 @@ theorem torus1014FwU_unique : ∃ μ lam, ((ofTorus 1 0 1 4).killedBy bias ((ofT
 
 - **Meant to be:** Uniqueness for the firewall chain of item 1 on the thin wrapped face, d = 4.
 - **Difference:** The chain killed by `fwKill` (stated with it; the kernel checks use the cheap test, equal by `kl_eq`): every quasi-stationary law with λ > 0 is the dominant one; `torus1014FwU_unique_lambda`: its λ lies in the interval of `torus1014Fw_rate`.
+
+### `Pd_marg` (`mathlib/GumpMath/SkinDice.lean`)
+
+```lean
+theorem Pd_marg (x : Fin (2 ^ K.A)) {i : ℕ} (hi : i < K.A) : ∑ y : Fin (2 ^ K.A), (if (y : ℕ).testBit i then K.Pd ρ x y else 0) = K.marg ρ x i
+```
+
+- **Meant to be:** The skin at d = 1 and the dice surrogate have equal one-cell marginals (first half).
+- **Difference:** For every skin and every bias: the product `Pd` of the skin's one-cell marginals (each real cell alive next independently with its own marginal) has the skin's one-cell marginals. `Pd_rows`: its rows sum to 1. That `Pd` is the dice arm's surrogate is `hull1_dice`, for one face only.
+
+### `hull1_dice` (`mathlib/GumpMath/SkinDice.lean`)
+
+```lean
+theorem hull1_dice : ∀ x y : Fin 8, (ofHull 1 1).Pd ρ42 ⟨x.1, by rw [hA11]; exact x.2⟩ ⟨y.1, by rw [hA11]; exact y.2⟩ = (Dice.hull 1).P (21 / 50) (21 / 50) ⟨x.1, by rw [hA1]; exact x.2⟩ ⟨y.1, by rw [hA1]; exact y.2⟩
+```
+
+- **Meant to be:** The dice surrogate is the product of the skin's one-cell marginals.
+- **Difference:** Only for the hull face of radius 1 at d = 1, bias 21/50 at both depths: `Pd` = `Face.P (hull 1)` entry for entry (kernel). Not proved for any other face.
+
+### `hull1_ne` (`mathlib/GumpMath/SkinDice.lean`)
+
+```lean
+theorem hull1_ne : (ofHull 1 1).P ρ42 ⟨7, by rw [hA11]; norm_num⟩ ⟨0, by rw [hA11]; norm_num⟩ = 24389 / 125000 ∧ (Dice.hull 1).P (21 / 50) (21 / 50) ⟨7, by rw [hA1]; norm_num⟩ ⟨0, by rw [hA1]; norm_num⟩ = 594823321 / 15625000000
+```
+
+- **Meant to be:** Different joint laws.
+- **Difference:** On the same face, from the full face: P(face empty next) = 24389/125000 = (29/50)³ in the skin and 594823321/15625000000 = (29/50)⁶ in the dice surrogate (kernel, exact rationals).
+
+### `deaf_closed` (`mathlib/GumpMath/SkinDeaf.lean`)
+
+```lean
+theorem deaf_closed {x : ℕ} (h : K.Deaf x) (ω : ℕ) : K.Deaf (K.next x ω)
+```
+
+- **Meant to be:** What the next closed set must be (the brief: 'say what the next closed set must be').
+- **Difference:** `Deaf x`: along the all-tails orbit of x every coin pattern gives the all-tails step (the skin's whole future is the same for every coin sequence). Closed under every coin pattern; contains every state that every coin pattern fixes (`deaf_of_fixed`) and every state with a dead band (`Layered.deaf_of_band`); `deafKill F` = face dead or deaf is closed when a dead face stays dead (`deafKill_closed`) and contains `fwKill` (`fw_le_deaf`); the vertex cube is deaf (`vcube_deaf`). Whether λ < 1 for the chain killed at `deafKill` is not proved for any hull skin; `deafKill` is defined with classical decidability (it is not a kernel-checkable test).
 
 ## The catalogue's "for every N" laws: the tape, the gun's line, the rake train's signals (tape files)
 

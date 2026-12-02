@@ -106,9 +106,30 @@ tree per outcome on path space and takes a union bound over encodings. Here no p
 `line_lifetime` also gives the existence of a dominant quasi-stationary law (`exists_dominant`), so the bounds are not
 about an empty set; it assumes 0 ≤ ρ1, ρ2 < 1 (β > 0, hence λ < 1 and τ finite) and 4/5 ≤ ρ1²ρ2.
 
-## 4. Not proved here, not checked
 
-- Theorem 2 (the kagome row over shared coins), Theorem 1′ with other certificates as named numbers (the general
+## 4. Theorem 2: the kagome row over gump's real shared coins (`RowLifeKagome.lean`, `RowLifeKagomeH.lean`, `RowLifeKagomeMain.lean`)
+
+**The object.** `Row.row N`: the 2N cells r_m = (m, 1 − m, 0) of the layer x + y + z = 1 (normal y for m even, x for
+m odd; consecutive cells nearest neighbours), closed by the single period (2N, −2N, 0); coins the 5N cells beneath,
+pair k = (r_{2k}, r_{2k+1}) owning five: coin 5k = (2k, −2k, −1) beneath **both** (one layer in), 5k + 1, 5k + 2
+beneath r_{2k} only, 5k + 3, 5k + 4 beneath r_{2k+1} only. This is the paper's row (1 + m, −m, 0) shifted by one
+cell. Real coins of gump: the shared cell is one coin, read by both cells.
+
+| paper | Lean | |
+|---|---|---|
+| Lemma 1 for the row, sharing pattern of `line.py rowgeom` | `row_step_Y`, `row_step_X` (against `Gump.step`, every N ≥ 1), `coinR_inj`, `rowR_next` | **[proved]** |
+| (D), (O) | `rowR_dry`, `rowR_open` | **[proved]** |
+| the b's independent for different cubes | `blocks` (E[Π_k G_k] = Π_k E[G_k] over the skin's product weights) | **[proved]** |
+| identity (0): P(both closed) = 1 − 2q + ρ1³ρ2² = ε̃², one closed: ε ≤ ε̃; so P(all of S closed) ≤ ε̃^|S| | `block_E`, `rowR_dead_le`, `prod_Ek_le` | **[proved]** |
+| **Theorem 2, survival**: if ε̃ ≤ 1/5, from the full row P(T = t) ≤ (2ε̃)^L (1 + L/4) | `row_peierls2 : … (hq1 : ρ1 ^ 2 * ρ2 < 1) (hε : epsT ρ1 ρ2 ≤ 1 / 5) (t : ℕ) : ∑ y, (PR ρ1 ρ2 ^ t) (fullR N) y * (ind (∃ i, liveR y i = true) * ∑ x, PR ρ1 ρ2 y x * ind (∀ i, dry liveR x i)) ≤ (2 * epsT ρ1 ρ2) ^ (2 * N) * (1 + ((2 * N : ℕ) : ℝ) / 4)` | **[proved]**, every L = 2N ≥ 2 |
+
+The abstract Peierls theorems (`death2_le`, `death2_gf`) are used unchanged: only (H) changes (ε̃ for ε), which is
+the paper's "remark on dependent sites" made literal.
+
+## 5. Not proved here, not checked
+
+- Theorem 2's bounds on ln τ (the survival bound is proved, §4; Lemma 5 and Theorem 1′ (ii) for the row are not
+  written: the line's proofs carry over with q^(2N·N) replaced by (ρ1³ρ2²)^(N·N) ≥ q^(2N·N)). Theorem 1′ with other certificates as named numbers (the general
   certificate lemma `Wseq_gf` is there, the numbers 1.504 … 4.585 are not instantiated), Corollary 7, Proposition 6.
 - The limit statement liminf/limsup ln τ/L: it follows from `line_lifetime` but is not written as a limit.
 - Uniqueness of the quasi-stationary law (the paper quotes it; the bounds do not need it).
