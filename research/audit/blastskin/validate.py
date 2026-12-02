@@ -432,7 +432,8 @@ if __name__ == '__main__':
         ok &= trace_check(R, 0, 0, 1200, 3)
     ok &= not trace_check(11, 0, 0, 300, 3, neg='nbr')
     for R, DW, DO, gens, key in ((9, 4, 3, 300, 'depth'), (9, 1, 3, 300, 'depth'), (11, 4, 3, 300, 'depth'), (11, 3, 3, 200, 'orbit'),
-                                 (11, 1, 3, 200, 'depth'), (11, 4, 4, 300, 'orbit'), (13, 4, 3, 120, 'depth'), (13, 5, 5, 200, 'orbit')):
+                                 (11, 1, 3, 200, 'depth'), (11, 4, 4, 300, 'orbit'), (13, 4, 3, 120, 'depth'), (13, 5, 5, 200, 'orbit'),
+                                 (13, 4, 4, 200, 'orbit'), (13, 6, 6, 300, 'orbit')):
         ok &= trace_check(R, DW, DO, gens, 41 + R + DW, key)
     for neg in ('thr', 'before', 'swapN'):
         ok &= not trace_check(11, 4, 3, 200, 9, neg=neg)
