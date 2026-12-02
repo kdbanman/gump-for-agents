@@ -490,3 +490,31 @@ def twoH(kind, n, H2, samples=300, seed=7):
 
 if __name__ == '__main__' and sys.argv[1] == 'twoH':
     twoH(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+
+
+def bearable(kind, n):
+    """list the non-vessel cells with >= 4 vessel (real or coin) neighbours, with those neighbours"""
+    if kind == 'line':
+        real, v = line_obj(n); coin = line_coins(n); red = lambda p: red_line(n, p)
+    else:
+        real, v = row_obj(n); coin = row_coins(n); red = lambda p: red_row(n, p)
+    reps = [red(p) for p in real]
+    live = set(reps) | set(coin)
+    out = set()
+    for p in real:
+        for q in nbrs(p):
+            r = red(q)
+            if r in live:
+                continue
+            c = [u for u in nbrs(r) if red(u) in live]
+            if len(c) >= 4:
+                out.add((r, LAYER(r), 'XYZ'[axis(r)], tuple(sorted(('real%d' % reps.index(red(u))) if red(u) in reps
+                                                              else ('coin%d' % coin.index(red(u))) for u in c))))
+    for o in sorted(out):
+        print(f"{kind} n={n}: non-vessel cell {o[0]} (layer {o[1]}, normal {o[2]}) has vessel neighbours {o[3]}")
+    if not out:
+        print(f"{kind} n={n}: no non-vessel neighbour of a real cell has >= 4 vessel neighbours")
+
+
+if __name__ == '__main__' and sys.argv[1] == 'bearable':
+    bearable(sys.argv[2], int(sys.argv[3]))

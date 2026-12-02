@@ -21,4 +21,6 @@ python3 objects.py fullcoins row 3
 python3 objects.py twoH line 3 24
 python3 objects.py twoH row 2 24
 python3 objects.py twoH line 2 16
+python3 objects.py bearable row 3
+python3 objects.py bearable line 5
 } > vessel.out 2>&1

@@ -27,3 +27,7 @@ row n=3: with full coin layers beneath, an in-layer non-vessel neighbour of the 
 line n=3: oracle.step read at the vessel, H=12 vs H=24: 0 / 300 differ
 row n=2: oracle.step read at the vessel, H=12 vs H=24: 0 / 300 differ
 line n=2: oracle.step read at the vessel, H=12 vs H=16: 0 / 300 differ
+row n=3: non-vessel cell (0, 0, 1) (layer 1, normal Z) has vessel neighbours ('coin1', 'coin3', 'real0', 'real1')
+row n=3: non-vessel cell (2, -2, 1) (layer 1, normal Z) has vessel neighbours ('coin6', 'coin8', 'real2', 'real3')
+row n=3: non-vessel cell (4, -4, 1) (layer 1, normal Z) has vessel neighbours ('coin11', 'coin13', 'real4', 'real5')
+line n=5: no non-vessel neighbour of a real cell has >= 4 vessel neighbours
