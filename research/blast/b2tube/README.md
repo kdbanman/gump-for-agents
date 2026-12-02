@@ -26,6 +26,10 @@ satisfy S**, and sharpens Theorem B's threshold from φ⁻⁵ = 0.0902 to **1/9*
    Engine: `gamec.c` via `game18.py` (8–10 s per generation at 18 cells), equal to `game2.py` to 8·10⁻¹⁶
    (`python3 game18.py check`); `game2.py` equals `game.py` to 3·10⁻¹⁶ and brute force over all outside patterns
    in exact Fractions (`python3 certify.py --brute 4 1 1 11/25 21/50 30`).
+8a. **[computed, float64] The girth-one tube (1,0) fails too, less badly:** nec ≥ 0.419 at 12 cells (all densities
+   of the grid), ≥ 0.184 at 18 cells (121 densities; min at (0.6, 0.7), T = 8); ε*(3, T) at (0.6, 0.7) = 0.739,
+   0.594, 0.525, 0.492, 0.497, 0.507, 0.521 at T = 6, 8, 11, 14, 18, 24, 32. `python3 game18.py scan 6 0 16 …`
+   (`data/scan18_K0.txt`), `python3 game18.py star 6 0 14 0.1 0.9 7 0.6 0.7` (`data/star18_K0.txt`).
 9. **[proved] Lemma M:** good sets are closed under union; the largest one is found by deletion; nec ≤ ε*. So
    "a wider good set" cannot help, and the negative answers above hold for every H.
 10. **[proved; checked exactly on small rings] Theorem B*:** Theorem B with the eroded-set constraint kept in the

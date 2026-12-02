@@ -15,8 +15,9 @@ reached, and the exact-game route is closed at every size an exact game can reac
    satisfy S with any useful ε.** The necessary value nec (§2, Lemma M (d)) is ≥ 0.328 on 128 densities of
    [0,1]² for T ≤ 8 (≥ 0.497 for T ≥ 2), and the least ε for which ANY good set exists, ε*, exceeds 0.8 at the
    three best (density, T) pairs at 12 cells, and exceeds 0.7 at the best 18-cell pair. At 18 cells nec ≥ 0.218
-   at the four densities tried (0.218 at (0.8, 0.3), T = 1; 0.233 at (0.6, 0.5), T = 4). The girth-one tube (1,0)
-   is worse (nec ≥ 0.420 at 12 cells). Tables in §4.
+   at the four densities tried (0.218 at (0.8, 0.3), T = 1; 0.233 at (0.6, 0.5), T = 4). The girth-one tube (1,0),
+   the cheapest to compute and the hardest for the outside to kill, does better but not nearly enough: nec ≥ 0.419
+   at 12 cells, ≥ 0.184 at 18 cells (121 densities), and ε* = 0.49 at its best (T = 14). Tables in §4.
 2. **[proved] Lemma M**: S is monotone in the terminal function, good sets are closed under union, the largest good
    set is found by deletion, and nec ≤ ε* — so the scan's negative answer covers every good set H, not only the
    ones tried.
@@ -185,6 +186,20 @@ leave the set with probability > 0.9 within T. So ε*(2, T) > 0.8 where nec is s
 `data/scan12_K0.txt`, ρ1 ∈ {1, 0.95, 0.9, 0.85, 0.8, 0.7} and four points at 0.6, stopped at the PI's request):**
 min nec 0.420 at (0.7, 0.6), T = 4 (0.796, 0.551, 0.467 at T = 1, 2, 3). Only five cells are exposed, but a half is
 refilled slowly (range 1: the far unit of the other half is two generations away).
+
+**18 cells, girth-one tube (1,0) (u = 3)**: the cheapest large game (five exposed cells, under 1 s per generation
+with `gamec.c`). nec at 18 cells, 121 densities (`python3 game18.py scan 6 0 16 …`, `data/scan18_K0.txt`): min
+**0.184 at (0.6, 0.7), T = 8** (0.184 at (0.7, 0.6); 12 cells: 0.419). From the best start the optimal outside
+empties some half within T with probability lo = 0.075, 0.156, 0.182 at T = 4, 8, 14, rising by about 0.004 per
+generation after T = 8 (on (1,1) about 0.03): the girth-one block is much harder to kill. But the least ε with a
+good set (`python3 game18.py star 6 0 T lo hi 7 0.6 0.7`, `data/star18_K0.txt`) is
+
+| T | 6 | 8 | 11 | 14 | 18 | 24 | 32 |
+|---|---|---|---|---|---|---|---|
+| ε*(3, T) | 0.739 | 0.594 | 0.525 | **0.492** | 0.497 | 0.507 | 0.521 |
+
+with H* of 481–493 of the 511 non-empty half-states (the excluded ones are crowded halves and a lone Z cell):
+nec is far below ε* because S must hold from the worst other half too. 0.49 > ε_c: excluded for every lemma.
 
 **18 cells, tube (1,1) (u = 3)** (`python3 game18.py nec 6 1 12 ρ1 ρ2`; `data/nec18.txt`):
 
