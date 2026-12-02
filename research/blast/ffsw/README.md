@@ -387,7 +387,7 @@ The brief's alternatives, against the findings above:
   ≤ 61 at 84 for θ = e^−8, with C = 7–13 there because q rises by e^2–e^4 in single generations): tens, not the 10³
   that the 120-cell question needs; and the populations, cluster scores and look-ahead faces leave 2.8 e-folds of
   scatter in exactly that range (Result 5).
-- **[conjectured, not tried] What remains open:** importance sampling of the coins (tilt the coin bias of layers 5–6
+- **Importance sampling of the coins, the one exact idea left [a uniform tilt now closed by measurement]:** (tilt the coin bias of layers 5–6
   towards dense during a breath, carry the likelihood ratio). It is exact; the weight's second moment per tilted
   generation is (1 + δ²/(p(1−p)))^(2A), e.g. 5.6 for δ = 0.05 at 84 cells, so it can pay only if a tilt of a few
   generations raises the breath's frequency by more than that; nobody has measured how dense the coins under a breath
@@ -498,9 +498,8 @@ face above 84 cells, L = 4 or 6 inside the estimator.
 
 **Next steps, in order.** (1) The 96-cell q-paths (command above): do the caps of Result 6 stay flat at 96 cells, and
 does the exact committor's ceiling keep falling? This is the measured basis for "splitting cannot reach 120 cells".
-(2) If anyone wants to try a sampler anyway, the one untested exact idea is the coin tilt of Result 7: first measure,
-on death paths, how much denser than their bias the coins under a breath are (rerun `qpath` keeping the coins of the
-last 31 generations); if the excess is a few percent over a few generations, the likelihood-ratio cost is small. (3) For
+(2) The uniform coin tilt is closed (Result 7: the coins under deaths are ordinary). A tilt that depends on the
+real layers' arrangement would need the committor again; not pursued. (3) For
 the 120-cell question: the section above (exposure on an independent code; the cheap lattice-specific checks first).
 (4) The predecessor's other open items (band holes on other girths) are in its list of commands below; the loop² 9
 tubes need a firewall test in `dens` first (Result 8).
