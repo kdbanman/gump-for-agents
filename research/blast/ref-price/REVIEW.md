@@ -248,7 +248,23 @@ tracks the core's share of the hull (5%, 11%, 17%) [conjectured link, not tested
 
 ## Forecasts scored (`PREDICTIONS.md`, blocks 1–2, commits 4d30365 and 4e11b00)
 
-PENDING_SCORES
+| # | forecast (probability) | outcome | score |
+|---|---|---|---|
+| 1 | dead floor within 0.05 of 9.698 (70%); > 0.05 below gump (80%) | 9.711; −0.106 | true; true |
+| 2 | settled < 1% of lives (65%); guard moves ln τ < 0.03 (70%) | 2 of 105,767; 0.001 | true; true |
+| 3 | full ± 0.05 of 9.806; 0.2 ± 0.05 of 9.768; 0.4157 ± 0.03 of 9.819; 0.6, 0.8 ± 0.05 of 9.819 (70–75%) | 9.818; 9.775; 9.838; 9.836; 9.843 | true ×5 |
+| 4 | all six within 0.15 of 9.819 (70%); dead furthest (60%) | max 0.106 (dead) | true; true |
+| 5 | 63 cells dead floor within 0.08 of 13.382 (65%); settled < 1% (55%) | PENDING_F5 | |
+| 6 | gump 45 within 0.02 of 9.819 (90%); 63 within 0.03 of 13.633 (85%) | 9.8173; 13.653 | true; true |
+| 7 | chain − own run within 0.02 at 63 (70%), 0.05 at 45 (70%); boundary formula to 1e-6 (95%) | −0.001; −0.020; 1e-10 | true ×3 |
+| 8 | P63 (rows ≤ 5 from 45) in [13.40, 13.60] (60%), below 13.633 (90%); their variant within 0.05 of 13.507 (65%) | 13.429; 13.516–13.520 | true ×3 |
+| 9 | ≥ 20 target deaths per 2,000 counts at p_c = 11, 84 cells (60%) | 9.7 | **false** |
+| 10 | W dead below 9.0 (75%), below 8.0 (50%) | 5.2–6.9 with the cycling exposure removed; the raw 9.23 / 13.33 are not lifetimes | true; true (only after removing cycles) |
+| 11 | W coins 0.4157 within 0.15 of 9.819 (45%); below it (70%) | 9.793 | true; true |
+| 12 | W full below 9.0 (60%) | 7.245 | true |
+
+Most forecasts were safe ones, conservative in probability; the one miss (9) was about how cheap rule P's 84-cell rows
+are.
 
 ## Not checked
 
